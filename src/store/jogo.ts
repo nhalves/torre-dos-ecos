@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import { comprarConstrucao } from '../game/acampamento';
 import { tick } from '../game/tick';
-import type { EventoJogo, GameState } from '../game/types';
+import type { ConstrucaoId, EventoJogo, GameState, ModoCompra } from '../game/types';
 import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
@@ -15,6 +16,9 @@ interface StoreJogo {
   estado: GameState;
   aba: Aba;
   toasts: Toast[];
+  modoCompra: ModoCompra;
+  setModoCompra: (m: ModoCompra) => void;
+  comprarConstrucao: (id: ConstrucaoId) => void;
   setAba: (aba: Aba) => void;
   avancar: (dt: number) => void;
   salvar: () => void;
@@ -30,6 +34,9 @@ export const useJogo = create<StoreJogo>((set, get) => ({
   estado: inicial.estado,
   aba: 'torre',
   toasts: [],
+  modoCompra: 1,
+  setModoCompra: (modoCompra) => set({ modoCompra }),
+  comprarConstrucao: (id) => set((s) => ({ estado: comprarConstrucao(s.estado, id, s.modoCompra) })),
   setAba: (aba) => set({ aba }),
   avancar: (dt) => {
     const r = tick(get().estado, dt);

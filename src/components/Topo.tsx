@@ -1,3 +1,4 @@
+import { calcularOuroPorSegundo } from '../game/acampamento';
 import { useEstado } from '../store/jogo';
 import { useFormato } from './useFormato';
 
@@ -5,7 +6,7 @@ export function Topo() {
   const fmt = useFormato();
   const ouro = useEstado((s) => s.ouro);
   const ecos = useEstado((s) => s.ecos);
-  const ouroPorSegundo = 0;
+  const ouroPorSegundo = useEstado(calcularOuroPorSegundo);
   return (
     <header className="topo">
       <div className="topo-item">

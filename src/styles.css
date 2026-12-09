@@ -370,3 +370,26 @@ textarea {
     transform: translateY(-8px);
   }
 }
+
+.contador {
+  font-weight: 800;
+  color: var(--dourado);
+  font-variant-numeric: tabular-nums;
+}
+
+.escondida {
+  opacity: 0.6;
+}
+
+.barra-mini {
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--fundo-3);
+  overflow: hidden;
+}
+
+.barra-mini > div {
+  height: 100%;
+  background: var(--roxo);
+}

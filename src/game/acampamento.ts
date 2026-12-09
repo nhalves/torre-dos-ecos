@@ -1,0 +1,56 @@
+import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MULT_MARCO_CONSTRUCAO } from './config';
+import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
+import { oferta, type Oferta } from './custos';
+import { clonarEstado } from './estado';
+import { multOuroGlobal } from './multiplicadores';
+import type { ConstrucaoId, GameState, ModoCompra } from './types';
+
+export function marcosAtingidos(quantidade: number, marcos: number[]): number {
+  return marcos.filter((m) => quantidade >= m).length;
+}
+
+export function proximoMarco(quantidade: number, marcos: number[]): number | null {
+  return marcos.find((m) => quantidade < m) ?? null;
+}
+
+/** Custo da próxima unidade: custoBase × 1,15^quantidade. */
+export function custoConstrucao(id: ConstrucaoId, quantidade: number): number {
+  return CONSTRUCAO_POR_ID[id].custoBase * FATOR_CUSTO_CONSTRUCAO ** quantidade;
+}
+
+/** Produção de uma construção, sem os multiplicadores globais. */
+export function producaoBase(id: ConstrucaoId, quantidade: number): number {
+  const def = CONSTRUCAO_POR_ID[id];
+  const marcos = marcosAtingidos(quantidade, MARCOS_CONSTRUCAO);
+  return def.ouroBase * quantidade * MULT_MARCO_CONSTRUCAO ** marcos;
+}
+
+/** Ouro por segundo do acampamento — ponto único com os multiplicadores globais. */
+export function calcularOuroPorSegundo(s: GameState): number {
+  let total = 0;
+  for (const c of CONSTRUCOES) total += producaoBase(c.id, s.construcoes[c.id]);
+  const r = total * multOuroGlobal(s);
+  return Number.isFinite(r) && r > 0 ? r : 0;
+}
+
+export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {
+  const def = CONSTRUCAO_POR_ID[id];
+  return oferta(modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
+}
+
+/** Construção aparece como "???" até o jogador ter 50% do custo (ou já ter comprado alguma vez). */
+export function construcaoRevelada(s: GameState, id: ConstrucaoId): boolean {
+  if (s.construcoes[id] > 0 || s.estatisticas.construcoesCompradas[id] > 0) return true;
+  return s.ouro >= custoConstrucao(id, 0) * FRACAO_REVELAR_CONSTRUCAO;
+}
+
+export function comprarConstrucao(estado: GameState, id: ConstrucaoId, modo: ModoCompra): GameState {
+  const o = ofertaConstrucao(estado, id, modo);
+  if (!o.podeComprar) return estado;
+  const s = clonarEstado(estado);
+  s.ouro = Math.max(0, s.ouro - o.custo);
+  s.construcoes[id] += o.quantidade;
+  s.estatisticas.construcoesCompradas[id] += o.quantidade;
+  return s;
+}
+
