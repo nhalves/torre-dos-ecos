@@ -1,0 +1,75 @@
+import {
+  ANDAR_TROCA_FATOR_HP,
+  DIVISOR_OURO_MONSTRO,
+  FATOR_HP_ANDAR,
+  FATOR_HP_ANDAR_TARDIO,
+  HP_BASE_MONSTRO,
+  INTERVALO_CHEFE,
+  MULT_HP_CHEFE,
+  MULT_OURO_CHEFE,
+  PASSIVA_KIRA_OURO,
+} from './config';
+import { SUFIXOS_TARDIOS, TEMAS } from './data/temas';
+import { multOuroAmuletos } from './itens';
+import { multOuroGlobal } from './multiplicadores';
+import type { GameState } from './types';
+
+const HP_MAXIMO = 1e300;
+
+export function ehAndarChefe(andar: number): boolean {
+  return andar > 0 && andar % INTERVALO_CHEFE === 0;
+}
+
+/** HP de um monstro normal no andar n (GDD §6). */
+export function hpMonstro(andar: number): number {
+  const n = Math.max(1, Math.floor(andar));
+  let hp: number;
+  if (n <= ANDAR_TROCA_FATOR_HP) hp = HP_BASE_MONSTRO * FATOR_HP_ANDAR ** (n - 1);
+  else hp = HP_BASE_MONSTRO * FATOR_HP_ANDAR ** (ANDAR_TROCA_FATOR_HP - 1) * FATOR_HP_ANDAR_TARDIO ** (n - ANDAR_TROCA_FATOR_HP);
+  if (!Number.isFinite(hp) || hp > HP_MAXIMO) return HP_MAXIMO;
+  return Math.max(1, Math.round(hp));
+}
+
+/** HP do inimigo do andar (chefe = ×10). */
+export function hpInimigo(andar: number): number {
+  return Math.min(HP_MAXIMO, hpMonstro(andar) * (ehAndarChefe(andar) ? MULT_HP_CHEFE : 1));
+}
+
+/** Ouro base de um inimigo, sem multiplicadores: HP/15 (mín. 1), chefe ×5. */
+export function ouroBaseInimigo(andar: number, chefe = ehAndarChefe(andar)): number {
+  const base = Math.max(1, hpMonstro(andar) / DIVISOR_OURO_MONSTRO);
+  return base * (chefe ? MULT_OURO_CHEFE : 1);
+}
+
+/** Multiplicador de ouro por monstro: global × Kira × amuletos. */
+export function multOuroMonstro(s: GameState): number {
+  const kira = s.herois.kira.nivel > 0 ? 1 + PASSIVA_KIRA_OURO : 1;
+  return multOuroGlobal(s) * kira * multOuroAmuletos(s);
+}
+
+export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(andar)): number {
+  const r = ouroBaseInimigo(andar, chefe) * multOuroMonstro(s);
+  return Number.isFinite(r) && r > 0 ? r : 0;
+}
+
+export function temaDoAndar(andar: number): { nome: string; indice: number } {
+  const indice = TEMAS.findIndex((t) => andar <= t.ate);
+  const tema = TEMAS[indice];
+  let nome = tema.nome;
+  if (indice === TEMAS.length - 1 && andar > 200) {
+    const ciclo = Math.floor((andar - 201) / 100);
+    nome = `${tema.nome} ${SUFIXOS_TARDIOS[ciclo % SUFIXOS_TARDIOS.length]}${ciclo >= SUFIXOS_TARDIOS.length ? ` ${Math.floor(ciclo / SUFIXOS_TARDIOS.length) + 1}` : ''}`;
+  }
+  return { nome, indice };
+}
+
+/** Aparência do inimigo (emoji + nome), determinística por andar e posição. */
+export function aparenciaInimigo(andar: number, posicao: number): { emoji: string; nome: string } {
+  const tema = TEMAS[temaDoAndar(andar).indice];
+  if (ehAndarChefe(andar)) {
+    const c = tema.chefes[Math.floor(andar / INTERVALO_CHEFE) % tema.chefes.length];
+    return { emoji: c.emoji, nome: c.nome };
+  }
+  const i = (andar * 7 + posicao * 3) % tema.monstros.length;
+  return { emoji: tema.monstros[i], nome: tema.nomes[i] };
+}

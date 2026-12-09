@@ -72,6 +72,7 @@ describe('acampamento', () => {
   it('o tick gera ouro do acampamento', () => {
     const s = criarEstadoInicial(0);
     s.construcoes.horta = 1;
+    s.herois.bruna.nivel = 0; // sem combate
     const r = tick(s, 2.5).estado;
     expect(r.ouro).toBeCloseTo(15 + 10);
     expect(r.estatisticas.ouroTotal).toBeCloseTo(10);

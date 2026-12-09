@@ -393,3 +393,259 @@ textarea {
   height: 100%;
   background: var(--roxo);
 }
+
+/* ---------- Torre ---------- */
+.andar-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+}
+
+.andar-info {
+  flex: 1;
+  text-align: center;
+}
+
+.andar-numero {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.seta {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--fundo-3);
+  font-size: 18px;
+}
+
+.seta:disabled {
+  opacity: 0.3;
+}
+
+.arena {
+  position: relative;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #2c2445 0%, var(--fundo-2) 70%);
+}
+
+.tema-1 .arena {
+  background: radial-gradient(circle at 50% 40%, #26303a 0%, var(--fundo-2) 70%);
+}
+
+.tema-2 .arena {
+  background: radial-gradient(circle at 50% 40%, #2f2a1c 0%, var(--fundo-2) 70%);
+}
+
+.tema-3 .arena {
+  background: radial-gradient(circle at 50% 40%, #3d1d1d 0%, var(--fundo-2) 70%);
+}
+
+.tema-4 .arena {
+  background: radial-gradient(circle at 50% 40%, #1d2c45 0%, var(--fundo-2) 70%);
+}
+
+.inimigo-nome {
+  font-weight: 700;
+  min-height: 24px;
+}
+
+.selo-chefe {
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.inimigo {
+  font-size: 110px;
+  line-height: 1;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+  touch-action: none;
+}
+
+.inimigo.chefe {
+  font-size: 130px;
+  filter: drop-shadow(0 0 18px rgba(229, 72, 77, 0.6));
+}
+
+.inimigo.surgindo {
+  opacity: 0.25;
+  transform: scale(0.85);
+}
+
+.inimigo.tremer {
+  animation: tremer 0.18s linear;
+}
+
+@keyframes tremer {
+  0% { transform: translate(0, 0) scale(0.97); }
+  25% { transform: translate(-5px, 2px) scale(0.97); }
+  50% { transform: translate(5px, -2px) scale(0.97); }
+  75% { transform: translate(-3px, 1px) scale(0.98); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.flutuante {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 900;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 2px 4px #000, 0 0 2px #000;
+  transform: translate(-50%, -50%);
+  animation: flutuar 0.9s ease-out forwards;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.flutuante.critico {
+  color: var(--dourado);
+  font-size: 30px;
+}
+
+@keyframes flutuar {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(0.9);
+  }
+}
+
+.barra-hp {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  border-radius: 13px;
+  background: #3a1518;
+  overflow: hidden;
+  border: 1px solid #00000066;
+}
+
+.barra-hp-preench {
+  height: 100%;
+  background: linear-gradient(90deg, #c7323a, var(--vermelho));
+  transition: width 0.1s linear;
+}
+
+.barra-hp-texto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra-chefe {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--fundo-3);
+  overflow: hidden;
+}
+
+.barra-chefe > div {
+  height: 100%;
+  background: var(--dourado);
+  transition: width 0.1s linear;
+}
+
+.barra-chefe > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+.progresso-andar {
+  display: flex;
+  gap: 5px;
+  height: 22px;
+  align-items: center;
+}
+
+.progresso-andar span {
+  width: 16px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--fundo-3);
+}
+
+.progresso-andar span.feito {
+  background: var(--roxo);
+}
+
+.dica-toque {
+  font-size: 12px;
+  color: var(--texto-2);
+}
+
+.estatisticas-torre {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cartao.mini {
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.botao.ligado {
+  border-color: var(--roxo);
+}
+
+/* ---------- Heróis ---------- */
+.heroi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nao-recrutado {
+  border-style: dashed;
+}
+
+.passiva {
+  font-size: 13px;
+  color: #b9a8ff;
+}
+
+.botao-heroi {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+}

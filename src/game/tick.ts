@@ -1,15 +1,17 @@
 import { calcularOuroPorSegundo } from './acampamento';
+import { passoCombate, type Rng } from './combate';
 import { PASSO_MAX_TICK_S } from './config';
 import { ganharOuro } from './ouro';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
 
-export type Rng = () => number;
+export type { Rng };
 
 /** Avança um passo (dt ≤ PASSO_MAX_TICK_S) sobre um rascunho mutável. */
-function passo(s: GameState, dt: number, _rng: Rng, _eventos: EventoJogo[]): void {
+function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
   s.estatisticas.tempoJogadoS += dt;
   ganharOuro(s, calcularOuroPorSegundo(s) * dt);
+  passoCombate(s, dt, rng, eventos);
 }
 
 /** Avança o jogo `dtSegundos`, em passos de no máximo 1 s. Função pura. */

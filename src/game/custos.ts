@@ -8,7 +8,7 @@ function seguro(n: number): number {
 export function custoN(base: number, fator: number, atual: number, n: number): number {
   if (n <= 0) return 0;
   const primeiro = base * fator ** atual;
-  const total = fator === 1 ? primeiro * n : (primeiro * (fator ** n - 1)) / (fator - 1);
+  const total = n === 1 ? primeiro : fator === 1 ? primeiro * n : (primeiro * (fator ** n - 1)) / (fator - 1);
   return Number.isFinite(total) ? Math.max(0, total) : Number.MAX_VALUE;
 }
 
