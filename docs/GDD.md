@@ -1,0 +1,115 @@
+# GDD — Torre dos Ecos (documento de referência)
+
+> Fonte da verdade das regras do jogo. Em caso de dúvida, este documento manda.
+
+## 1. Visão geral
+- **Gênero:** idle / incremental com combate automático.
+- **Plataforma:** jogo web (navegador), mobile-first em tela vertical, instalável como PWA; também jogável no PC.
+- **Idioma da interface:** português do Brasil.
+- **Offline:** o jogo inteiro roda sem internet. Sem login, sem servidor, sem anúncios.
+- **Sessão típica:** abrir, coletar ganhos offline, gastar ouro em melhorias, subir alguns andares, fechar.
+
+## 2. Loop principal
+1. Heróis atacam o monstro do andar atual automaticamente.
+2. Monstro derrotado → ganha **Ouro** (e às vezes um **Equipamento**).
+3. A cada 10 monstros derrotados no andar → sobe 1 andar (monstros mais fortes, mais ouro).
+4. A cada 10 andares tem um **Chefe** com tempo limite de 30 s. Se falhar, volta 1 andar e fica "farmando" até ficar forte.
+5. Ouro compra: níveis dos heróis, construções do acampamento, recrutamento de novos heróis.
+6. Quando travar, faz **Prestígio (Eco)**: reseta andar, ouro, heróis e construções; ganha **Ecos** permanentes.
+
+## 3. Moedas
+| Moeda | Como ganha | Reseta no prestígio? | Uso |
+|---|---|---|---|
+| Ouro | Monstros + acampamento | Sim | Níveis, construções, recrutar |
+| Ecos | Prestígio | Não | Árvore de Ecos (bônus permanentes) |
+| Fragmentos | Desmontar equipamento | Não | Melhorar equipamento |
+
+## 4. Heróis (6)
+| Herói | Função | Dano base | Custo de recrutar | Habilidade passiva |
+|---|---|---|---|---|
+| Bruna, a Guerreira | Dano | 5 | Inicial (grátis) | — |
+| Ravi, o Arqueiro | Dano | 22 | 250 | +5% chance de crítico do grupo |
+| Lúcia, a Maga | Dano | 110 | 4.000 | Dano em chefes +25% |
+| Tomé, o Clérigo | Suporte | 40 | 50.000 | Dano do grupo +15% |
+| Kira, a Ladina | Dano | 900 | 600.000 | Ouro por monstro +20% |
+| Ícaro, o Paladino | Dano | 6.500 | 8.000.000 | Tempo de chefe +5 s |
+
+- **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
+- **Dano do herói:** `danoBase × nível × multiplicadores`.
+- **Marcos:** nos níveis 25, 50, 100, 200, 400 o dano do herói **dobra** (×2 cada marco).
+- **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
+
+## 5. Toque (ataque manual)
+- Tocar no monstro causa `1 + 5% do DPS do grupo` de dano.
+- Mostrar número de dano flutuando e um leve tremor no monstro.
+
+## 6. Andares e monstros
+- **HP do monstro no andar n:** `10 × 1,55^(n−1)` (arredondado), até o andar 140; depois `× 1,145` por andar.
+- **Ouro por monstro:** `HP / 15` (mínimo 1).
+- **Chefe:** HP ×10, ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
+- Monstros normais não têm tempo limite.
+- Nomes/temas por faixa: 1–10 Porão Úmido, 11–25 Salões Esquecidos, 26–50 Biblioteca Viva, 51–100 Forja Rubra, 101+ Céu Partido (sufixos genéricos depois disso).
+
+## 7. Acampamento (geração passiva de ouro)
+| Construção | Ouro/s base | Custo base |
+|---|---|---|
+| Fogueira | 0,5 | 15 |
+| Horta | 4 | 120 |
+| Mina | 30 | 1.500 |
+| Ferraria | 220 | 20.000 |
+| Mercado | 1.600 | 300.000 |
+| Biblioteca | 12.000 | 5.000.000 |
+
+- **Custo da próxima unidade:** `custoBase × 1,15^quantidade`.
+- **Produção:** `ouroBase × quantidade × multiplicadores`.
+- Marcos de quantidade 25/50/100: produção daquela construção ×2.
+- Opções de compra: ×1, ×10, ×Máx.
+
+## 8. Equipamentos
+- Slots por herói: **Arma** (bônus de dano do herói), **Armadura** (metade do bônus da arma, também em dano do herói), **Amuleto** (metade do bônus da arma, em ouro por monstro do grupo).
+- Chance de drop: 3% por monstro normal, 100% por chefe.
+- Raridades e bônus de dano: Comum +10%, Incomum +25%, Raro +60%, Épico +150%, Lendário +400%.
+- Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
+- Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
+- Inventário máximo 40 itens. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +10.
+- **Equipamento NÃO reseta no prestígio.**
+
+## 9. Ganhos offline
+- Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
+- Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
+- Mostrar janela "Bem-vindo de volta" com tempo fora e ganhos, botão "Coletar".
+
+## 10. Prestígio (Eco)
+- Liberado ao alcançar o **andar 30**.
+- **Ecos ganhos:** `piso( ((andarMáx − 25) / 5) ^ 1,5 )`.
+- Cada Eco não gasto: **+5% de dano e ouro** (multiplicativo com o resto).
+- Reseta: ouro, andar, heróis (volta só Bruna nível 1), acampamento.
+- Mantém: Ecos, árvore de Ecos, equipamentos, fragmentos, conquistas, estatísticas.
+- **Árvore de Ecos** (gastar Ecos remove o bônus de +5% daquele Eco, então é escolha):
+  - Ganância: +25% ouro por nível (custo 1, 2, 4, 8…)
+  - Fúria: +25% dano por nível
+  - Paciência: +2 h de limite offline por nível (máx 4 níveis)
+  - Herança: começa o prestígio com X de ouro (1.000 × 10^nível)
+  - Salto: começa no andar 5 × nível (máx 10 níveis)
+  - Sorte: +1% chance de drop por nível (máx 5)
+
+## 11. Missões e conquistas
+- **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados.
+
+## 12. Números grandes
+- Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
+- Usar `number` do JavaScript (até ~1e308 é suficiente para este jogo).
+
+## 13. Telas (barra inferior com 5 abas)
+1. **Torre** — monstro, barra de HP, andar, timer do chefe, ouro/s, DPS.
+2. **Heróis** — lista dos heróis, subir nível (×1/×10/×Máx), recrutar.
+3. **Acampamento** — construções.
+4. **Mochila** — equipamentos, equipar, desmontar, melhorar.
+5. **Mais** — Prestígio, Missões, Conquistas, Estatísticas, Configurações.
+
+## 14. Estilo visual
+- Tema escuro, fantasia medieval, cores: fundo #14121c, roxo arcano #7c5cff, dourado #f2c14e, vermelho #e5484d.
+- Sem imagens externas: monstros e heróis com emojis grandes ou SVG simples.
+- Botões grandes (mínimo 48 px de altura), fonte legível, nada que dependa de hover.
