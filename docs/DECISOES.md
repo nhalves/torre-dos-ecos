@@ -41,3 +41,12 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - A janela "Bem-vindo de volta" só aparece com 60 s ou mais de ausência. Ausências menores, ao voltar de outra aba, são simuladas normalmente pelo `tick`.
 - A volta de outra aba é detectada pelo `visibilitychange` (relógio real) e também por um salto de 60 s ou mais entre quadros do rAF (celular que dormiu sem avisar).
 - Enquanto a janela não é fechada com "Coletar", o save já inclui esses ganhos, para eles nunca se perderem se o jogo for fechado.
+
+## Fase 6 — Prestígio
+- O andar usado na fórmula de Ecos é o `andarMax` da run atual.
+- Herança nível n começa a run com 1.000 × 10^n de ouro (nível 1 = 10.000). Sem Herança, começa com os 15 de ouro normais.
+- Salto: começa no andar 5 × nível. Se esse andar for de chefe (10, 20…), começa um andar antes, para não cair direto num chefe sem heróis.
+- Todos os nós da árvore custam 2^nível (1, 2, 4, 8…). Ganância, Fúria e Herança não têm limite de níveis.
+- As missões ativas continuam após o prestígio (o progresso delas vem das estatísticas, que não resetam).
+- O equipamento continua no herói. Para os heróis voltarem a usá-lo, basta recrutá-los de novo.
+- A confirmação do prestígio é um segundo toque no mesmo botão (pode ser desligada nas Configurações). A animação dura 2 s e o estado troca no meio dela.

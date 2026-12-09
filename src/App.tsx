@@ -1,3 +1,4 @@
+import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
 import { BarraAbas } from './components/BarraAbas';
 import { BemVindo } from './components/BemVindo';
 import { Topo } from './components/Topo';
@@ -26,6 +27,7 @@ export default function App() {
       <BarraAbas />
       <Toasts />
       <BemVindo />
+      <AnimacaoPrestigio />
     </div>
   );
 }

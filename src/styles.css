@@ -882,3 +882,118 @@ textarea {
 .ganhos .ouro {
   white-space: nowrap;
 }
+
+/* ---------- Mais ---------- */
+.entrada-menu {
+  text-align: left;
+  width: 100%;
+  min-height: 64px;
+}
+
+.entrada-menu.destaque {
+  border-color: var(--roxo);
+  box-shadow: 0 0 0 1px var(--roxo), 0 0 18px rgba(124, 92, 255, 0.25);
+}
+
+.centro {
+  text-align: center;
+}
+
+.grande-numero {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.cartao > .botao-largo {
+  margin-top: 8px;
+}
+
+/* ---------- Animação de prestígio ---------- */
+.animacao-prestigio {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: radial-gradient(circle, #3b2a8a 0%, #0b0912 70%);
+  animation: prestigio-fundo 2s ease-in-out forwards;
+  overflow: hidden;
+}
+
+.espiral {
+  font-size: 120px;
+  animation: girar 2s cubic-bezier(0.5, 0, 0.5, 1) forwards;
+}
+
+.anel {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--roxo);
+  animation: anel 1.6s ease-out forwards;
+  opacity: 0;
+}
+
+.anel.a2 {
+  animation-delay: 0.25s;
+  border-color: #b9a8ff;
+}
+
+.anel.a3 {
+  animation-delay: 0.5s;
+  border-color: var(--dourado);
+}
+
+.texto-eco {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #e7e0ff;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0) scale(0.3);
+  }
+  50% {
+    transform: rotate(540deg) scale(1.4);
+  }
+  to {
+    transform: rotate(1080deg) scale(0.9);
+  }
+}
+
+@keyframes anel {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+
+@keyframes prestigio-fundo {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

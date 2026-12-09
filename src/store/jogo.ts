@@ -6,11 +6,14 @@ import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, m
 import { NOMES_RARIDADE } from '../game/data/itens';
 import { OFFLINE_MIN_S_JANELA } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
+import { comprarNo, ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, Raridade, Slot } from '../game/types';
+import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Slot } from '../game/types';
 import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
+
+export type PainelMais = 'prestigio' | 'missoes' | 'conquistas' | 'estatisticas' | 'configuracoes' | 'dev';
 
 export interface Toast {
   id: number;
@@ -22,6 +25,12 @@ interface StoreJogo {
   estado: GameState;
   aba: Aba;
   toasts: Toast[];
+  painel: PainelMais | null;
+  abrirPainel: (p: PainelMais) => void;
+  fecharPainel: () => void;
+  animandoPrestigio: boolean;
+  prestigiar: () => void;
+  comprarNo: (id: NoEcoId) => void;
   ganhosOffline: GanhosOffline | null;
   coletarOffline: () => void;
   voltarDeAusencia: (segundos: number) => void;
@@ -55,6 +64,25 @@ export const useJogo = create<StoreJogo>((set, get) => ({
   estado: inicial.estado,
   aba: 'torre',
   toasts: [],
+  painel: null,
+  abrirPainel: (painel) => set({ painel }),
+  fecharPainel: () => set({ painel: null }),
+  animandoPrestigio: false,
+  prestigiar: () => {
+    const antes = get().estado;
+    const ganho = ecosAoPrestigiar(antes);
+    const depois = prestigiar(antes);
+    if (depois === antes) return;
+    set({ animandoPrestigio: true, painel: null });
+    // troca o estado no meio da animação
+    setTimeout(() => {
+      set({ estado: depois, aba: 'torre' });
+      get().salvar();
+      get().avisar(`🌀 Você ecoou e ganhou ${ganho} Eco${ganho === 1 ? '' : 's'}!`, 'bom');
+    }, 900);
+    setTimeout(() => set({ animandoPrestigio: false }), 2000);
+  },
+  comprarNo: (id) => set((s) => ({ estado: comprarNo(s.estado, id) })),
   ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
   coletarOffline: () => {
     const g = get().ganhosOffline;
