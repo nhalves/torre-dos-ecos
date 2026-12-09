@@ -4,6 +4,7 @@ import { useJogo, type PainelMais } from '../store/jogo';
 import { PainelConfiguracoes, SecaoInstalar } from './mais/PainelConfiguracoes';
 import { jaInstalado } from '../pwa';
 import { PainelConquistas } from './mais/PainelConquistas';
+import { PainelDev } from './mais/PainelDev';
 import { PainelEstatisticas } from './mais/PainelEstatisticas';
 import { PainelMissoes } from './mais/PainelMissoes';
 import { PainelPrestigio } from './mais/PainelPrestigio';
@@ -67,12 +68,13 @@ export function TelaMais() {
         </div>
       )}
       {painel && (
-        <Painel titulo={TITULOS[painel]} aoFechar={fechar}>
+        <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar}>
           {painel === 'prestigio' && <PainelPrestigio />}
           {painel === 'missoes' && <PainelMissoes />}
           {painel === 'conquistas' && <PainelConquistas />}
           {painel === 'estatisticas' && <PainelEstatisticas />}
           {painel === 'configuracoes' && <PainelConfiguracoes />}
+          {painel === 'dev' && <PainelDev />}
         </Painel>
       )}
     </section>

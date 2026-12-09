@@ -16,18 +16,18 @@ describe('prestígio', () => {
     s.andarMax = 30;
     expect(prestigioLiberado(s)).toBe(true);
   });
-  it('fórmula de Ecos', () => {
+  it('fórmula de Ecos: piso(((andar − 20) / 5) ^ 1,5) a partir do andar 30', () => {
     expect(ecosPorAndar(29)).toBe(0);
-    expect(ecosPorAndar(30)).toBe(1);
-    expect(ecosPorAndar(35)).toBe(2); // 2^1,5 = 2,83
-    expect(ecosPorAndar(45)).toBe(8);
-    expect(ecosPorAndar(75)).toBe(31); // 10^1,5 = 31,6
+    expect(ecosPorAndar(30)).toBe(2); // 2^1,5 = 2,83
+    expect(ecosPorAndar(35)).toBe(5); // 3^1,5 = 5,19
+    expect(ecosPorAndar(45)).toBe(11); // 5^1,5 = 11,18
+    expect(ecosPorAndar(75)).toBe(36); // 11^1,5 = 36,48
     expect(ecosPorAndar(NaN)).toBe(0);
   });
   it('próximo andar com mais Ecos', () => {
     const s = criarEstadoInicial(0);
     s.andarMax = 30;
-    expect(proximoAndarComMaisEcos(s)).toBe(33); // (8/5)^1,5 = 2,02
+    expect(proximoAndarComMaisEcos(s)).toBe(31); // (11/5)^1,5 = 3,26
   });
   it('reseta e mantém o que deve', () => {
     const s = criarEstadoInicial(0);
@@ -44,8 +44,8 @@ describe('prestígio', () => {
     s.construcoes.mina = 10;
     s.estatisticas.monstrosDerrotados = 5000;
     const r = prestigiar(s, 99);
-    expect(r.ecos).toBe(3 + 8);
-    expect(r.estatisticas.ecosTotais).toBe(8);
+    expect(r.ecos).toBe(3 + 11);
+    expect(r.estatisticas.ecosTotais).toBe(11);
     expect(r.estatisticas.prestigios).toBe(1);
     expect(r.estatisticas.monstrosDerrotados).toBe(5000);
     expect(r.estatisticas.inicioRun).toBe(99);

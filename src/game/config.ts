@@ -97,7 +97,7 @@ export const OFFLINE_MIN_S_JANELA = 60; // ausência mínima para mostrar a jane
 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;
-export const PRESTIGIO_ANDAR_DESCONTO = 25;
+export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;
 export const BONUS_POR_ECO = 0.05;

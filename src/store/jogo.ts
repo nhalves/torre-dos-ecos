@@ -56,6 +56,9 @@ interface StoreJogo {
   melhorar: (itemId: string) => void;
   marcarItensVistos: () => void;
   setAba: (aba: Aba) => void;
+  velocidade: number;
+  setVelocidade: (v: number) => void;
+  devAplicar: (fn: (e: GameState) => GameState) => void;
   setConfig: (c: Partial<Configuracoes>) => void;
   importarSave: (codigo: string) => boolean;
   apagarProgresso: () => void;
@@ -146,6 +149,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (get().aba === 'mochila' && aba !== 'mochila') get().marcarItensVistos();
     set(aba === 'mais' ? { aba, novidadesMais: false } : { aba });
   },
+  velocidade: 1,
+  setVelocidade: (velocidade) => set({ velocidade }),
+  devAplicar: (fn) => aplicar(fn(get().estado)),
   setConfig: (c) => set((s) => ({ estado: { ...s.estado, configuracoes: { ...s.estado.configuracoes, ...c } } })),
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
@@ -159,7 +165,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   avancar: (dt) => {
-    const r = tick(get().estado, dt);
+    const r = tick(get().estado, dt * get().velocidade);
     set({ estado: r.estado });
     processarEventos(r.eventos);
   },
