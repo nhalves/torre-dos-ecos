@@ -50,3 +50,11 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - As missões ativas continuam após o prestígio (o progresso delas vem das estatísticas, que não resetam).
 - O equipamento continua no herói. Para os heróis voltarem a usá-lo, basta recrutá-los de novo.
 - A confirmação do prestígio é um segundo toque no mesmo botão (pode ser desligada nas Configurações). A animação dura 2 s e o estado troca no meio dela.
+
+## Fase 7 — Missões e conquistas
+- Missões são concluídas e pagas **automaticamente** (com aviso), sem botão de resgatar, e uma nova é sorteada na hora. As 3 ativas têm tipos diferentes.
+- O progresso vem das estatísticas: cada missão guarda o valor da estatística quando começou. "Alcance o andar N" usa o andar máximo da run atual.
+- As metas escalam com o maior andar já alcançado (`andarMaxHistorico`). Recompensas: 2/3 das vezes ouro (≈ 60 monstros do andar máximo atual), 1/3 das vezes fragmentos (5 + andar/3).
+- 26 conquistas, cada uma com +1% de dano global (somadas: 10 conquistas = +10%).
+- A bolinha vermelha na aba Mais aparece quando uma conquista ou missão é concluída e some ao abrir a aba. A aba Mochila ganha bolinha quando há itens novos.
+- Conquistas e missões são conferidas no fim de cada `tick` e depois de cada ação do jogador.

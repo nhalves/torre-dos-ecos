@@ -997,3 +997,43 @@ textarea {
     opacity: 0;
   }
 }
+
+.barra-mini.grossa {
+  height: 10px;
+  border-radius: 5px;
+  margin: 8px 0 6px;
+}
+
+.barra-mini.grossa > div {
+  background: linear-gradient(90deg, var(--roxo), #a38bff);
+}
+
+.lista-conquistas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conquista {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  opacity: 0.55;
+}
+
+.conquista.feita {
+  opacity: 1;
+  border-color: #5a4a1e;
+  background: #241e12;
+}
+
+.conquista-emoji {
+  font-size: 28px;
+  width: 40px;
+  text-align: center;
+  flex: none;
+}

@@ -12,7 +12,8 @@ export function BarraAbas() {
   const aba = useJogo((s) => s.aba);
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
-  const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila' };
+  const novidadesMais = useJogo((s) => s.novidadesMais);
+  const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila', mais: novidadesMais };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.map((a) => (

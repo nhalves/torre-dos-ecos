@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { comprarConstrucao } from './acampamento';
+import { CONQUISTAS } from './data/conquistas';
+import { criarEstadoInicial } from './estado';
+import { multDanoGlobal } from './herois';
+import { arredondarBonito, atualizarProgresso, gerarMissao, progressoMissao } from './progresso';
+import { tick } from './tick';
+
+const rng = () => 0.5;
+
+describe('conquistas', () => {
+  it('tem pelo menos 20 conquistas com ids únicos', () => {
+    expect(CONQUISTAS.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(CONQUISTAS.map((c) => c.id)).size).toBe(CONQUISTAS.length);
+  });
+  it('desbloqueia e cada uma dá +1% de dano', () => {
+    const s = criarEstadoInicial(0);
+    s.estatisticas.andarMaxHistorico = 25;
+    s.estatisticas.monstrosDerrotados = 1500;
+    const r = atualizarProgresso(s, rng);
+    expect(r.estado.conquistas).toEqual(expect.arrayContaining(['andar10', 'andar25', 'monstros1k']));
+    expect(r.eventos.filter((e) => e.tipo === 'conquista').length).toBe(3);
+    expect(multDanoGlobal(r.estado)).toBeCloseTo(1.03);
+    // não repete
+    expect(atualizarProgresso(r.estado, rng).eventos.length).toBe(0);
+  });
+});
+
+describe('missões', () => {
+  it('arredonda metas', () => {
+    expect(arredondarBonito(1234)).toBe(1200);
+    expect(arredondarBonito(7.4)).toBe(7);
+    expect(arredondarBonito(NaN)).toBe(1);
+  });
+  it('sempre há 3 missões ativas de tipos diferentes', () => {
+    const r = atualizarProgresso(criarEstadoInicial(0), Math.random);
+    expect(r.estado.missoes.length).toBe(3);
+    expect(new Set(r.estado.missoes.map((m) => m.tipo)).size).toBe(3);
+  });
+  it('concluir paga a recompensa e sorteia outra', () => {
+    let s = criarEstadoInicial(0);
+    s.missoes = [{ id: 'mx', tipo: 'comprarConstrucao', construcao: 'fogueira', alvo: 1, inicio: 0, recompensa: { tipo: 'fragmentos', valor: 9 } }];
+    s = comprarConstrucao(s, 'fogueira', 1);
+    expect(progressoMissao(s, s.missoes[0])).toBe(1);
+    const r = atualizarProgresso(s, rng);
+    expect(r.estado.fragmentos).toBe(9);
+    expect(r.estado.estatisticas.missoesConcluidas).toBe(1);
+    expect(r.estado.missoes.some((m) => m.id === 'mx')).toBe(false);
+    expect(r.estado.missoes.length).toBe(3);
+    expect(r.eventos.some((e) => e.tipo === 'missao')).toBe(true);
+  });
+  it('metas escalam com o progresso', () => {
+    const cedo = criarEstadoInicial(0);
+    const tarde = criarEstadoInicial(0);
+    tarde.estatisticas.andarMaxHistorico = 100;
+    tarde.andarMax = 100;
+    const sempre = (tipo: number) => () => tipo;
+    const a = gerarMissao(cedo, sempre(0));
+    const b = gerarMissao(tarde, sempre(0));
+    expect(a.tipo).toBe(b.tipo);
+    expect(b.alvo).toBeGreaterThan(a.alvo);
+  });
+  it('o tick também confere o progresso', () => {
+    const s = criarEstadoInicial(0);
+    s.herois.bruna.nivel = 500;
+    const r = tick(s, 30, rng);
+    expect(r.estado.missoes.length).toBe(3);
+    expect(r.estado.conquistas).toContain('andar10');
+  });
+});

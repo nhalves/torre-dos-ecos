@@ -2,6 +2,7 @@ import { calcularOuroPorSegundo } from './acampamento';
 import { passoCombate, type Rng } from './combate';
 import { PASSO_MAX_TICK_S } from './config';
 import { ganharOuro } from './ouro';
+import { atualizarProgressoRascunho } from './progresso';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
 
@@ -25,5 +26,6 @@ export function tick(estado: GameState, dtSegundos: number, rng: Rng = Math.rand
     passo(s, dt, rng, eventos);
     restante -= dt;
   }
+  atualizarProgressoRascunho(s, rng, eventos);
   return { estado: s, eventos };
 }
