@@ -1,0 +1,126 @@
+import { VERSAO_SAVE } from './config';
+import { criarEstadoInicial } from './estado';
+import { RARIDADES } from './config';
+import type { GameState, Item } from './types';
+
+type Obj = Record<string, unknown>;
+
+function ehObjeto(v: unknown): v is Obj {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+const SLOTS = ['arma', 'armadura', 'amuleto'];
+
+function itemValido(v: unknown): v is Item {
+  if (!ehObjeto(v)) return false;
+  return (
+    typeof v.id === 'string' &&
+    typeof v.nome === 'string' &&
+    SLOTS.includes(v.slot as string) &&
+    (RARIDADES as readonly string[]).includes(v.raridade as string) &&
+    typeof v.andar === 'number' && Number.isFinite(v.andar) && v.andar >= 1 &&
+    typeof v.melhoria === 'number' && Number.isFinite(v.melhoria) && v.melhoria >= 0
+  );
+}
+
+/**
+ * Copia de `fonte` apenas os campos que existem no `padrao` com o mesmo tipo.
+ * Números inválidos (NaN, Infinity, negativos) ficam com o valor padrão.
+ */
+function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
+  if (padrao === null) {
+    // campos que podem ser nulos: equipamento e chefeTempoRestante
+    if (fonte === null || fonte === undefined) return null;
+    if (chave === 'chefeTempoRestante') {
+      return typeof fonte === 'number' && Number.isFinite(fonte) && fonte >= 0 ? fonte : null;
+    }
+    return itemValido(fonte) ? { ...fonte, novo: Boolean(fonte.novo) } : null;
+  }
+  if (typeof padrao === 'number') {
+    return typeof fonte === 'number' && Number.isFinite(fonte) && fonte >= 0 ? fonte : padrao;
+  }
+  if (typeof padrao === 'boolean') return typeof fonte === 'boolean' ? fonte : padrao;
+  if (typeof padrao === 'string') return typeof fonte === 'string' ? fonte : padrao;
+  if (Array.isArray(padrao)) {
+    if (!Array.isArray(fonte)) return padrao;
+    if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
+    if (chave === 'conquistas') return fonte.filter((x) => typeof x === 'string');
+    if (chave === 'missoes') {
+      return fonte.filter(
+        (m) => ehObjeto(m) && typeof m.id === 'string' && typeof m.tipo === 'string' &&
+          Number.isFinite(m.alvo) && Number.isFinite(m.inicio) && ehObjeto(m.recompensa),
+      );
+    }
+    return fonte;
+  }
+  if (ehObjeto(padrao)) {
+    const fonteObj = ehObjeto(fonte) ? fonte : {};
+    const r: Obj = {};
+    for (const k of Object.keys(padrao)) r[k] = mesclar(padrao[k], fonteObj[k], k);
+    return r;
+  }
+  return padrao;
+}
+
+/** Migrações entre versões de save. Cada função leva da versão N para N+1. */
+const MIGRACOES: Record<number, (s: Obj) => Obj> = {
+  // 1: (s) => ({ ...s, novoCampo: 0 }),
+};
+
+export function migrar(dados: Obj): Obj {
+  let s = dados;
+  let v = typeof s.versaoSave === 'number' ? s.versaoSave : 0;
+  while (v < VERSAO_SAVE) {
+    const fn = MIGRACOES[v];
+    if (fn) s = fn(s);
+    v++;
+  }
+  return { ...s, versaoSave: VERSAO_SAVE };
+}
+
+export function serializar(estado: GameState): string {
+  return JSON.stringify(estado);
+}
+
+export type ResultadoCarga =
+  | { ok: true; estado: GameState }
+  | { ok: false; motivo: 'vazio' | 'corrompido' };
+
+/** Lê um save em texto. Nunca lança exceção. */
+export function desserializar(texto: string | null, agora: number = Date.now()): ResultadoCarga {
+  if (!texto) return { ok: false, motivo: 'vazio' };
+  try {
+    const dados: unknown = JSON.parse(texto);
+    if (!ehObjeto(dados)) return { ok: false, motivo: 'corrompido' };
+    const migrado = migrar(dados);
+    const estado = mesclar(criarEstadoInicial(agora), migrado, '') as GameState;
+    if (estado.andarAtual < 1) estado.andarAtual = 1;
+    if (estado.andarMax < estado.andarAtual) estado.andarMax = estado.andarAtual;
+    if (!(estado.combate.hpMax > 0)) estado.combate.hpMax = 1;
+    if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
+    if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
+    estado.andarAtual = Math.floor(estado.andarAtual);
+    estado.andarMax = Math.floor(estado.andarMax);
+    return { ok: true, estado };
+  } catch {
+    return { ok: false, motivo: 'corrompido' };
+  }
+}
+
+/** Exporta o save em Base64 (com suporte a acentos). */
+export function exportarBase64(estado: GameState): string {
+  const bytes = new TextEncoder().encode(serializar(estado));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+export function importarBase64(codigo: string, agora: number = Date.now()): ResultadoCarga {
+  try {
+    const bin = atob(codigo.trim());
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return desserializar(new TextDecoder().decode(bytes), agora);
+  } catch {
+    return { ok: false, motivo: 'corrompido' };
+  }
+}
