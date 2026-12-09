@@ -2,8 +2,10 @@ import { create } from 'zustand';
 import { comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo } from '../game/combate';
 import { comprarNiveisHeroi } from '../game/herois';
+import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
+import { NOMES_RARIDADE } from '../game/data/itens';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra } from '../game/types';
+import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, Raridade, Slot } from '../game/types';
 import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
@@ -26,6 +28,12 @@ interface StoreJogo {
   alternarAutoSubir: () => void;
   desafiarChefe: () => void;
   mudarAndar: (delta: number) => void;
+  equipar: (itemId: string, heroi: HeroiId) => void;
+  desequipar: (heroi: HeroiId, slot: Slot) => void;
+  desmontar: (itemId: string) => void;
+  desmontarRaridade: (r: Raridade) => void;
+  melhorar: (itemId: string) => void;
+  marcarItensVistos: () => void;
   setAba: (aba: Aba) => void;
   avancar: (dt: number) => void;
   salvar: () => void;
@@ -54,7 +62,22 @@ export const useJogo = create<StoreJogo>((set, get) => ({
   alternarAutoSubir: () => set((s) => ({ estado: alternarAutoSubir(s.estado) })),
   desafiarChefe: () => set((s) => ({ estado: desafiarChefe(s.estado) })),
   mudarAndar: (delta) => set((s) => ({ estado: mudarAndar(s.estado, delta) })),
-  setAba: (aba) => set({ aba }),
+  equipar: (itemId, heroi) => set((s) => ({ estado: equipar(s.estado, itemId, heroi) })),
+  desequipar: (heroi, slot) => {
+    const antes = get().estado;
+    const depois = desequipar(antes, heroi, slot);
+    if (depois === antes) get().avisar('A mochila está cheia.', 'ruim');
+    set({ estado: depois });
+  },
+  desmontar: (itemId) => set((s) => ({ estado: desmontar(s.estado, itemId) })),
+  desmontarRaridade: (r) => set((s) => ({ estado: desmontarRaridade(s.estado, r) })),
+  melhorar: (itemId) => set((s) => ({ estado: melhorar(s.estado, itemId) })),
+  marcarItensVistos: () => set((s) => ({ estado: marcarItensVistos(s.estado) })),
+  setAba: (aba) => {
+    // ao sair da Mochila, os itens deixam de ser "novos"
+    if (get().aba === 'mochila' && aba !== 'mochila') get().marcarItensVistos();
+    set({ aba });
+  },
   avancar: (dt) => {
     const r = tick(get().estado, dt);
     set({ estado: r.estado });
@@ -78,7 +101,11 @@ function processarEventos(eventos: EventoJogo[]): void {
   const { avisar } = useJogo.getState();
   for (const e of eventos) {
     if (e.tipo === 'chefeFalhou') avisar(`⏱️ O chefe do andar ${e.andar} venceu. Fique mais forte e desafie de novo!`, 'ruim');
-    else if (e.tipo === 'novoAndar' && e.andar % 10 === 0) avisar(`⚠️ Andar ${e.andar}: um chefe se aproxima!`, 'info');
+    else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
+      avisar(`${e.item.raridade === 'lendario' ? '🌟' : '💜'} Item ${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}!${e.desmontadoAuto ? ' (mochila cheia: virou fragmentos)' : ''}`, 'raro');
+    } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum') {
+      avisar(`🎒 Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info');
+    } else if (e.tipo === 'novoAndar' && e.andar % 10 === 0) avisar(`⚠️ Andar ${e.andar}: um chefe se aproxima!`, 'info');
   }
 }
 

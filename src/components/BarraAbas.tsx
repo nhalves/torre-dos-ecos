@@ -1,4 +1,4 @@
-import { useJogo, type Aba } from '../store/jogo';
+import { useEstado, useJogo, type Aba } from '../store/jogo';
 
 const ABAS: { id: Aba; rotulo: string; icone: string }[] = [
   { id: 'torre', rotulo: 'Torre', icone: '🗼' },
@@ -11,6 +11,8 @@ const ABAS: { id: Aba; rotulo: string; icone: string }[] = [
 export function BarraAbas() {
   const aba = useJogo((s) => s.aba);
   const setAba = useJogo((s) => s.setAba);
+  const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
+  const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila' };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.map((a) => (
@@ -23,6 +25,7 @@ export function BarraAbas() {
         >
           <span className="aba-icone">{a.icone}</span>
           <span className="aba-rotulo">{a.rotulo}</span>
+          {bolinhas[a.id] && <span className="bolinha" />}
         </button>
       ))}
     </nav>

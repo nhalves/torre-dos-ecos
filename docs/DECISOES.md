@@ -25,3 +25,12 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - As setas ◀ ▶ navegam entre andares já alcançados. Descer desliga o auto-subir para o jogador poder farmar.
 - Recrutar compra sempre 1 nível (preço de recrutamento), qualquer que seja o modo ×1/×10/×Máx. A lista mostra os heróis recrutados e só o próximo a recrutar.
 - O HP do monstro é limitado a 1e300 para nunca virar Infinity.
+
+## Fase 4 — Equipamentos
+- Bônus do item = bônus da raridade × (1 + andar/100) × (1 + 10% × melhoria). Arma soma o valor inteiro ao dano do herói; armadura soma metade ao dano do herói; amuleto soma metade ao ouro por monstro do grupo. Os bônus somam entre si (dano do herói × (1 + arma + armadura/2)).
+- Só herói recrutado pode equipar. Amuletos de heróis não recrutados (ex.: depois do prestígio) não contam até o herói ser recrutado de novo; os itens continuam equipados nele.
+- Custo de melhoria = fragmentos da raridade × 2 × (melhoria atual + 1). Ex.: Raro +0→+1 custa 20, +9→+10 custa 200.
+- Desmontar devolve os fragmentos da raridade **mais metade** dos fragmentos gastos em melhorias, para melhorar não ser um desperdício.
+- Mochila cheia (40): o item novo é desmontado na hora e vira fragmentos (com aviso se for Incomum ou melhor).
+- Itens equipados não podem ser desmontados direto; é preciso desequipar antes. "Desmontar Comuns" nunca mexe em itens equipados.
+- Um item continua marcado como "novo" até o jogador sair da aba Mochila.

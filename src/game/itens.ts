@@ -1,11 +1,203 @@
-import type { HeroiEstado } from './types';
+import {
+  BONUS_POR_MELHORIA,
+  BONUS_RARIDADE,
+  BONUS_SORTE,
+  CHANCE_DROP_CHEFE,
+  CHANCE_DROP_NORMAL,
+  CHANCES_RARIDADE_CHEFE,
+  CHANCES_RARIDADE_NORMAL,
+  DIVISOR_ANDAR_ITEM,
+  FATOR_CUSTO_MELHORIA,
+  FRACAO_AMULETO,
+  FRACAO_ARMADURA,
+  FRAGMENTOS_DESMONTAR,
+  INVENTARIO_MAX,
+  MELHORIA_MAX,
+  RARIDADES,
+} from './config';
+import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
+import { IDS_HEROIS } from './data/herois';
+import { clonarEstado } from './estado';
+import type { EventoJogo, GameState, HeroiEstado, HeroiId, Item, Raridade, Slot } from './types';
 
-/** Multiplicador de dano vindo do equipamento do herói (preenchido na fase 4). */
-export function multDanoEquipamento(_h: HeroiEstado): number {
-  return 1;
+export type Rng = () => number;
+
+const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
+
+function escolher<T>(lista: readonly T[], rng: Rng): T {
+  return lista[Math.min(lista.length - 1, Math.floor(rng() * lista.length))];
 }
 
-/** Multiplicador de ouro por monstro vindo dos amuletos do grupo (preenchido na fase 4). */
-export function multOuroAmuletos(_s: import('./types').GameState): number {
-  return 1;
+/** Bônus bruto do item: raridade × (1 + andar/100) × (1 + 10% por melhoria). */
+export function bonusItem(item: Item): number {
+  const r = BONUS_RARIDADE[item.raridade] * (1 + item.andar / DIVISOR_ANDAR_ITEM) * (1 + BONUS_POR_MELHORIA * item.melhoria);
+  return Number.isFinite(r) && r > 0 ? r : 0;
+}
+
+/** Efeito real do item no slot dele (arma inteira, armadura e amuleto pela metade). */
+export function efeitoItem(item: Item): number {
+  const b = bonusItem(item);
+  if (item.slot === 'armadura') return b * FRACAO_ARMADURA;
+  if (item.slot === 'amuleto') return b * FRACAO_AMULETO;
+  return b;
+}
+
+/** Multiplicador de dano do herói vindo da arma e da armadura. */
+export function multDanoEquipamento(h: HeroiEstado): number {
+  let m = 1;
+  if (h.equip.arma) m += efeitoItem(h.equip.arma);
+  if (h.equip.armadura) m += efeitoItem(h.equip.armadura);
+  return m;
+}
+
+/** Multiplicador de ouro por monstro vindo dos amuletos de heróis recrutados. */
+export function multOuroAmuletos(s: GameState): number {
+  let m = 1;
+  for (const id of IDS_HEROIS) {
+    const h = s.herois[id];
+    if (h.nivel > 0 && h.equip.amuleto) m += efeitoItem(h.equip.amuleto);
+  }
+  return m;
+}
+
+export function chanceDrop(s: GameState, chefe: boolean): number {
+  if (chefe) return CHANCE_DROP_CHEFE;
+  return Math.min(1, CHANCE_DROP_NORMAL + BONUS_SORTE * s.arvoreEcos.sorte);
+}
+
+export function sortearRaridade(chefe: boolean, rng: Rng): Raridade {
+  const tabela = chefe ? CHANCES_RARIDADE_CHEFE : CHANCES_RARIDADE_NORMAL;
+  const total = RARIDADES.reduce((t, r) => t + tabela[r], 0);
+  let x = rng() * total;
+  for (const r of RARIDADES) {
+    if (x < tabela[r]) return r;
+    x -= tabela[r];
+  }
+  return 'comum';
+}
+
+export function gerarItem(s: GameState, andar: number, chefe: boolean, rng: Rng, raridade?: Raridade): Item {
+  const r = raridade ?? sortearRaridade(chefe, rng);
+  const slot = escolher(SLOTS, rng);
+  const nome = `${escolher(BASES_ITEM[slot], rng)} ${escolher(SUFIXOS_ITEM[r], rng)}`;
+  const id = `i${s.proximoId++}`;
+  return { id, nome, slot, raridade: r, andar: Math.max(1, Math.floor(andar)), melhoria: 0, novo: true };
+}
+
+/** Coloca o item na mochila; se estiver cheia, desmonta na hora. */
+export function receberItem(s: GameState, item: Item, eventos: EventoJogo[]): void {
+  s.estatisticas.itensObtidos++;
+  if (item.raridade === 'lendario') s.estatisticas.lendariosObtidos++;
+  if (s.inventario.length >= INVENTARIO_MAX) {
+    s.fragmentos += FRAGMENTOS_DESMONTAR[item.raridade];
+    eventos.push({ tipo: 'drop', item, desmontadoAuto: true });
+  } else {
+    s.inventario.push(item);
+    eventos.push({ tipo: 'drop', item, desmontadoAuto: false });
+  }
+}
+
+export function tentarDrop(s: GameState, chefe: boolean, rng: Rng, eventos: EventoJogo[]): void {
+  if (rng() >= chanceDrop(s, chefe)) return;
+  receberItem(s, gerarItem(s, s.andarAtual, chefe, rng), eventos);
+}
+
+// ---------- Ações da mochila ----------
+
+export interface LocalItem {
+  item: Item;
+  heroi: HeroiId | null; // null = na mochila
+}
+
+export function acharItem(s: GameState, itemId: string): LocalItem | null {
+  const i = s.inventario.find((x) => x.id === itemId);
+  if (i) return { item: i, heroi: null };
+  for (const id of IDS_HEROIS) {
+    for (const slot of SLOTS) {
+      const e = s.herois[id].equip[slot];
+      if (e && e.id === itemId) return { item: e, heroi: id };
+    }
+  }
+  return null;
+}
+
+export function equipar(estado: GameState, itemId: string, heroiId: HeroiId): GameState {
+  const idx = estado.inventario.findIndex((x) => x.id === itemId);
+  if (idx < 0 || estado.herois[heroiId].nivel <= 0) return estado;
+  const s = clonarEstado(estado);
+  const [item] = s.inventario.splice(idx, 1);
+  item.novo = false;
+  const antigo = s.herois[heroiId].equip[item.slot];
+  s.herois[heroiId].equip[item.slot] = item;
+  if (antigo) s.inventario.splice(idx, 0, antigo);
+  return s;
+}
+
+export function desequipar(estado: GameState, heroiId: HeroiId, slot: Slot): GameState {
+  const item = estado.herois[heroiId].equip[slot];
+  if (!item || estado.inventario.length >= INVENTARIO_MAX) return estado;
+  const s = clonarEstado(estado);
+  s.herois[heroiId].equip[slot] = null;
+  s.inventario.unshift(item);
+  return s;
+}
+
+export function fragmentosDoItem(item: Item): number {
+  // devolve também metade dos fragmentos gastos em melhorias
+  let gastos = 0;
+  for (let m = 0; m < item.melhoria; m++) gastos += custoMelhoriaNivel(item.raridade, m);
+  return FRAGMENTOS_DESMONTAR[item.raridade] + Math.floor(gastos / 2);
+}
+
+export function desmontar(estado: GameState, itemId: string): GameState {
+  const idx = estado.inventario.findIndex((x) => x.id === itemId);
+  if (idx < 0) return estado;
+  const s = clonarEstado(estado);
+  const [item] = s.inventario.splice(idx, 1);
+  s.fragmentos += fragmentosDoItem(item);
+  return s;
+}
+
+export function desmontarRaridade(estado: GameState, raridade: Raridade): GameState {
+  if (!estado.inventario.some((i) => i.raridade === raridade)) return estado;
+  const s = clonarEstado(estado);
+  for (const i of s.inventario) if (i.raridade === raridade) s.fragmentos += fragmentosDoItem(i);
+  s.inventario = s.inventario.filter((i) => i.raridade !== raridade);
+  return s;
+}
+
+function custoMelhoriaNivel(raridade: Raridade, melhoriaAtual: number): number {
+  return FRAGMENTOS_DESMONTAR[raridade] * FATOR_CUSTO_MELHORIA * (melhoriaAtual + 1);
+}
+
+/** Custo em fragmentos da próxima melhoria (null se já está no máximo). */
+export function custoMelhoria(item: Item): number | null {
+  if (item.melhoria >= MELHORIA_MAX) return null;
+  return custoMelhoriaNivel(item.raridade, item.melhoria);
+}
+
+export function melhorar(estado: GameState, itemId: string): GameState {
+  const local = acharItem(estado, itemId);
+  if (!local) return estado;
+  const custo = custoMelhoria(local.item);
+  if (custo === null || estado.fragmentos < custo) return estado;
+  const s = clonarEstado(estado);
+  const alvo = acharItem(s, itemId)!.item;
+  alvo.melhoria++;
+  s.fragmentos -= custo;
+  s.estatisticas.melhoriasFeitas++;
+  return s;
+}
+
+export function marcarItensVistos(estado: GameState): GameState {
+  if (!estado.inventario.some((i) => i.novo)) return estado;
+  const s = clonarEstado(estado);
+  for (const i of s.inventario) i.novo = false;
+  return s;
+}
+
+/** Diferença de efeito se o item fosse equipado no herói (para comparar). */
+export function diferencaAoEquipar(s: GameState, item: Item, heroiId: HeroiId): number {
+  const atual = s.herois[heroiId].equip[item.slot];
+  return efeitoItem(item) - (atual ? efeitoItem(atual) : 0);
 }

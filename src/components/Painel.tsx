@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react';
+
+interface Props {
+  titulo: ReactNode;
+  aoFechar: () => void;
+  children: ReactNode;
+}
+
+/** Painel que sobe de baixo (bottom sheet). */
+export function Painel({ titulo, aoFechar, children }: Props) {
+  return (
+    <div className="painel-fundo" onClick={aoFechar}>
+      <div className="painel" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+        <div className="painel-topo">
+          <div className="painel-titulo">{titulo}</div>
+          <button className="painel-fechar" aria-label="Fechar" onClick={aoFechar}>
+            ✕
+          </button>
+        </div>
+        <div className="painel-corpo">{children}</div>
+      </div>
+    </div>
+  );
+}
