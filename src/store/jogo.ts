@@ -4,6 +4,8 @@ import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo } from '../g
 import { comprarNiveisHeroi } from '../game/herois';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE } from '../game/data/itens';
+import { OFFLINE_MIN_S_JANELA } from '../game/config';
+import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { tick } from '../game/tick';
 import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, Raridade, Slot } from '../game/types';
 import { gravarSave, lerSave } from './persistencia';
@@ -20,6 +22,9 @@ interface StoreJogo {
   estado: GameState;
   aba: Aba;
   toasts: Toast[];
+  ganhosOffline: GanhosOffline | null;
+  coletarOffline: () => void;
+  voltarDeAusencia: (segundos: number) => void;
   modoCompra: ModoCompra;
   setModoCompra: (m: ModoCompra) => void;
   comprarConstrucao: (id: ConstrucaoId) => void;
@@ -44,11 +49,27 @@ interface StoreJogo {
 let proximoToast = 1;
 
 const inicial = lerSave();
+const ganhosIniciais = inicial.novo ? null : calcularGanhosOffline(inicial.estado, tempoFora(Date.now(), inicial.estado.ultimoSave));
 
 export const useJogo = create<StoreJogo>((set, get) => ({
   estado: inicial.estado,
   aba: 'torre',
   toasts: [],
+  ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
+  coletarOffline: () => {
+    const g = get().ganhosOffline;
+    if (!g) return;
+    set((s) => ({ estado: aplicarGanhosOffline(s.estado, g), ganhosOffline: null }));
+  },
+  voltarDeAusencia: (segundos) => {
+    if (segundos < OFFLINE_MIN_S_JANELA) {
+      get().avancar(segundos);
+      return;
+    }
+    const pendente = get().ganhosOffline;
+    const estado = pendente ? aplicarGanhosOffline(get().estado, pendente) : get().estado;
+    set({ estado, ganhosOffline: calcularGanhosOffline(estado, segundos) });
+  },
   modoCompra: 1,
   setModoCompra: (modoCompra) => set({ modoCompra }),
   comprarConstrucao: (id) => set((s) => ({ estado: comprarConstrucao(s.estado, id, s.modoCompra) })),
@@ -84,9 +105,12 @@ export const useJogo = create<StoreJogo>((set, get) => ({
     processarEventos(r.eventos);
   },
   salvar: () => {
-    const estado = { ...get().estado, ultimoSave: Date.now() };
-    gravarSave(estado);
+    const agora = Date.now();
+    const estado = { ...get().estado, ultimoSave: agora };
     set({ estado });
+    // ganhos offline ainda não coletados vão para o save, para nunca se perderem
+    const pendente = get().ganhosOffline;
+    gravarSave(pendente ? { ...aplicarGanhosOffline(estado, pendente), ultimoSave: agora } : estado);
   },
   avisar: (texto, tipo = 'info') => {
     const id = proximoToast++;

@@ -34,3 +34,10 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Mochila cheia (40): o item novo é desmontado na hora e vira fragmentos (com aviso se for Incomum ou melhor).
 - Itens equipados não podem ser desmontados direto; é preciso desequipar antes. "Desmontar Comuns" nunca mexe em itens equipados.
 - Um item continua marcado como "novo" até o jogador sair da aba Mochila.
+
+## Fase 5 — Ganhos offline
+- O tempo fora é medido entre `ultimoSave` e a hora de abrir. Se o relógio do aparelho voltou (agora < ultimoSave), o ganho é zero.
+- O combate offline usa o **monstro normal** do andar atual, mesmo em andar de chefe: abates = tempo ÷ (HP/DPS + 0,25 s), e o ouro é 50% do ouro desses monstros. Os abates contam nas estatísticas (e nas missões), mas não geram itens nem sobem andar.
+- A janela "Bem-vindo de volta" só aparece com 60 s ou mais de ausência. Ausências menores, ao voltar de outra aba, são simuladas normalmente pelo `tick`.
+- A volta de outra aba é detectada pelo `visibilitychange` (relógio real) e também por um salto de 60 s ou mais entre quadros do rAF (celular que dormiu sem avisar).
+- Enquanto a janela não é fechada com "Coletar", o save já inclui esses ganhos, para eles nunca se perderem se o jogo for fechado.

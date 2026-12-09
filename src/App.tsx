@@ -1,4 +1,5 @@
 import { BarraAbas } from './components/BarraAbas';
+import { BemVindo } from './components/BemVindo';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
 import { TelaAcampamento } from './screens/TelaAcampamento';
@@ -24,6 +25,7 @@ export default function App() {
       </main>
       <BarraAbas />
       <Toasts />
+      <BemVindo />
     </div>
   );
 }
