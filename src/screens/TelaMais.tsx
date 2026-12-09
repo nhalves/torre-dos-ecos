@@ -1,7 +1,8 @@
 import { Painel } from '../components/Painel';
 import { prestigioLiberado } from '../game/prestigio';
 import { useJogo, type PainelMais } from '../store/jogo';
-import { PainelConfiguracoes } from './mais/PainelConfiguracoes';
+import { PainelConfiguracoes, SecaoInstalar } from './mais/PainelConfiguracoes';
+import { jaInstalado } from '../pwa';
 import { PainelConquistas } from './mais/PainelConquistas';
 import { PainelEstatisticas } from './mais/PainelEstatisticas';
 import { PainelMissoes } from './mais/PainelMissoes';
@@ -57,6 +58,14 @@ export function TelaMais() {
           <span className="texto-2">›</span>
         </button>
       ))}
+      {!jaInstalado() && (
+        <div className="cartao">
+          <div className="texto-2" style={{ marginBottom: 8 }}>
+            Instale para abrir em tela cheia, direto da tela inicial, mesmo sem internet.
+          </div>
+          <SecaoInstalar />
+        </div>
+      )}
       {painel && (
         <Painel titulo={TITULOS[painel]} aoFechar={fechar}>
           {painel === 'prestigio' && <PainelPrestigio />}

@@ -40,6 +40,13 @@ export function TelaTorre() {
   const aoTocar = (e: React.PointerEvent) => {
     const r = tocar();
     if (r.dano <= 0) return;
+    if (estado.configuracoes.vibracao) {
+      try {
+        navigator.vibrate?.(r.critico ? 25 : 8);
+      } catch {
+        /* sem suporte */
+      }
+    }
     setTremendo((t) => t + 1);
     if (!estado.configuracoes.numerosFlutuantes) return;
     const caixa = area.current?.getBoundingClientRect();

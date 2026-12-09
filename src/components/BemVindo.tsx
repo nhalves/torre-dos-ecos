@@ -1,11 +1,13 @@
 import { formatarTempo } from '../game/format';
 import { useJogo } from '../store/jogo';
 import { useFormato } from './useFormato';
+import { useVoltarFecha } from './voltar';
 
 export function BemVindo() {
   const fmt = useFormato();
   const g = useJogo((s) => s.ganhosOffline);
   const coletar = useJogo((s) => s.coletarOffline);
+  useVoltarFecha(g !== null, coletar);
   if (!g) return null;
   const limitado = g.segundosFora > g.limiteS;
   return (

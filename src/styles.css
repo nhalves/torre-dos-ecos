@@ -1037,3 +1037,86 @@ textarea {
   text-align: center;
   flex: none;
 }
+
+/* ---------- Configurações ---------- */
+.alternar {
+  width: 100%;
+  text-align: left;
+  min-height: 56px;
+}
+
+.chave {
+  width: 50px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--fundo-3);
+  border: 1px solid var(--borda);
+  position: relative;
+  flex: none;
+  transition: background 0.15s;
+}
+
+.chave > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--texto-2);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.chave.ligada {
+  background: var(--roxo);
+}
+
+.chave.ligada > span {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+.campo-codigo {
+  width: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  word-break: break-all;
+  resize: vertical;
+}
+
+.ajuda-instalar p + p {
+  margin-top: 8px;
+}
+
+.texto-perigo {
+  color: var(--vermelho);
+}
+
+.versao {
+  margin-top: 12px;
+  min-height: 48px;
+  color: var(--texto-2);
+  font-size: 12px;
+  width: 100%;
+}
+
+.tabela-stats {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha-stat {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 14px;
+}
+
+.linha-stat strong {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

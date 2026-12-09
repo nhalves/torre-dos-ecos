@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useVoltarFecha } from './voltar';
 
 interface Props {
   titulo: ReactNode;
@@ -8,6 +9,7 @@ interface Props {
 
 /** Painel que sobe de baixo (bottom sheet). */
 export function Painel({ titulo, aoFechar, children }: Props) {
+  useVoltarFecha(true, aoFechar);
   return (
     <div className="painel-fundo" onClick={aoFechar}>
       <div className="painel" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>

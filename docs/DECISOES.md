@@ -58,3 +58,13 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - 26 conquistas, cada uma com +1% de dano global (somadas: 10 conquistas = +10%).
 - A bolinha vermelha na aba Mais aparece quando uma conquista ou missão é concluída e some ao abrir a aba. A aba Mochila ganha bolinha quando há itens novos.
 - Conquistas e missões são conferidas no fim de cada `tick` e depois de cada ação do jogador.
+
+## Fase 8 — PWA e polimento
+- Os ícones vêm de `public/icon.svg` e `public/icon-maskable.svg`. Os PNGs (192, 512, maskable e apple-touch) são gerados por `node scripts/gerar-icones.cjs` (usa o Chromium do Playwright) e ficam no repositório, porque o Android exige PNG para instalar.
+- O service worker (Workbox, `registerType: autoUpdate`) guarda todos os arquivos do build: o jogo abre sem internet depois da primeira visita. Testado com o navegador offline.
+- Botão "Instalar o jogo" na aba Mais e nas Configurações. Ele usa o `beforeinstallprompt`; se o navegador não oferecer o evento (iPhone, ou já recusado), mostra instruções para Android, iPhone e PC. Some quando o jogo já roda instalado.
+- Botão voltar do Android: cada painel aberto entra numa pilha com `history.pushState`; o voltar fecha só o painel do topo. Fechar pelo ✕ consome a entrada do histórico, para não ficarem "voltas" sobrando. Na janela "Bem-vindo de volta", o voltar equivale a "Coletar".
+- Vibração (se o aparelho suportar e estiver ligada): curta no toque, mais longa no crítico, padrão especial ao vencer um chefe ou achar um Lendário.
+- Exportar/importar: Base64 do JSON do save (com suporte a acentos). Importar valida o código antes de substituir o progresso.
+- Apagar progresso pede duas confirmações seguidas.
+- 7 toques no texto da versão (fim das Configurações) abrem o painel dev (fase 9).

@@ -12,6 +12,9 @@ import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
 import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Slot } from '../game/types';
+import { criarEstadoInicial } from '../game/estado';
+import { importarBase64 } from '../game/save';
+import type { Configuracoes } from '../game/types';
 import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
@@ -53,6 +56,9 @@ interface StoreJogo {
   melhorar: (itemId: string) => void;
   marcarItensVistos: () => void;
   setAba: (aba: Aba) => void;
+  setConfig: (c: Partial<Configuracoes>) => void;
+  importarSave: (codigo: string) => boolean;
+  apagarProgresso: () => void;
   avancar: (dt: number) => void;
   salvar: () => void;
   avisar: (texto: string, tipo?: Toast['tipo']) => void;
@@ -140,6 +146,18 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (get().aba === 'mochila' && aba !== 'mochila') get().marcarItensVistos();
     set(aba === 'mais' ? { aba, novidadesMais: false } : { aba });
   },
+  setConfig: (c) => set((s) => ({ estado: { ...s.estado, configuracoes: { ...s.estado.configuracoes, ...c } } })),
+  importarSave: (codigo) => {
+    const r = importarBase64(codigo);
+    if (!r.ok) return false;
+    set({ estado: r.estado, ganhosOffline: null, painel: null, aba: 'torre' });
+    get().salvar();
+    return true;
+  },
+  apagarProgresso: () => {
+    set({ estado: criarEstadoInicial(), ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
+    get().salvar();
+  },
   avancar: (dt) => {
     const r = tick(get().estado, dt);
     set({ estado: r.estado });
@@ -168,6 +186,8 @@ function processarEventos(eventos: EventoJogo[]): void {
   const fmt = (n: number) => formatarNumero(n, useJogo.getState().estado.configuracoes.notacao);
   let novidade = false;
   for (const e of eventos) {
+    if (e.tipo === 'abate' && e.chefe) vibrarSeLigado([40, 40, 80]);
+    if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'conquista') {
       const c = CONQUISTA_POR_ID[e.id];
       if (c) avisar(`🏆 Conquista: ${c.nome} (+1% de dano)`, 'bom');
@@ -188,6 +208,15 @@ function processarEventos(eventos: EventoJogo[]): void {
     } else if (e.tipo === 'novoAndar' && e.andar % 10 === 0) avisar(`⚠️ Andar ${e.andar}: um chefe se aproxima!`, 'info');
   }
   if (novidade && useJogo.getState().aba !== 'mais') useJogo.setState({ novidadesMais: true });
+}
+
+function vibrarSeLigado(padrao: number | number[]): void {
+  if (!useJogo.getState().estado.configuracoes.vibracao) return;
+  try {
+    navigator.vibrate?.(padrao);
+  } catch {
+    /* sem suporte */
+  }
 }
 
 /** Atalho para ler o estado do jogo em componentes. */

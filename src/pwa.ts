@@ -1,0 +1,49 @@
+import { registerSW } from 'virtual:pwa-register';
+
+/** Evento beforeinstallprompt (não tipado no DOM padrão). */
+export interface EventoInstalar extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+let eventoInstalar: EventoInstalar | null = null;
+const ouvintes = new Set<() => void>();
+
+function avisarOuvintes() {
+  for (const o of ouvintes) o();
+}
+
+export function iniciarPwa(): void {
+  if (import.meta.env.PROD) registerSW({ immediate: true });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalar = e as EventoInstalar;
+    avisarOuvintes();
+  });
+  window.addEventListener('appinstalled', () => {
+    eventoInstalar = null;
+    avisarOuvintes();
+  });
+}
+
+export function podeInstalar(): boolean {
+  return eventoInstalar !== null;
+}
+
+export function jaInstalado(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+}
+
+export async function instalar(): Promise<boolean> {
+  if (!eventoInstalar) return false;
+  await eventoInstalar.prompt();
+  const r = await eventoInstalar.userChoice;
+  eventoInstalar = null;
+  avisarOuvintes();
+  return r.outcome === 'accepted';
+}
+
+export function ouvirInstalacao(fn: () => void): () => void {
+  ouvintes.add(fn);
+  return () => ouvintes.delete(fn);
+}
