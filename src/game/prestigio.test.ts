@@ -61,14 +61,18 @@ describe('prestígio', () => {
     expect(r.construcoes.mina).toBe(0);
     expect(r.combate.hp).toBe(10);
   });
-  it('cada Eco não gasto dá +5% de dano e ouro', () => {
+  it('cada Eco não gasto multiplica dano e ouro por 1,05, com freio depois de 100', () => {
     const s = criarEstadoInicial(0);
     s.construcoes.fogueira = 2;
     const dps = calcularDPS(s);
     const ops = calcularOuroPorSegundo(s);
     s.ecos = 4;
-    expect(calcularDPS(s)).toBeCloseTo(dps * 1.2);
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(ops * 1.2);
+    expect(calcularDPS(s)).toBeCloseTo(dps * 1.05 ** 4);
+    expect(calcularOuroPorSegundo(s)).toBeCloseTo(ops * 1.05 ** 4);
+    s.ecos = 100;
+    expect(calcularDPS(s) / dps).toBeCloseTo(1.05 ** 100, 5);
+    s.ecos = 400;
+    expect(calcularDPS(s) / dps / 1.05 ** 200).toBeCloseTo(1);
   });
   it('árvore: custo 1, 2, 4, 8 e limites', () => {
     expect([0, 1, 2, 3].map(custoNo)).toEqual([1, 2, 4, 8]);

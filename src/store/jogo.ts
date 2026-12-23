@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { comprarConstrucao } from '../game/acampamento';
-import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo } from '../game/combate';
+import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, usarHabilidade } from '../game/combate';
+import { compassoAtivo } from '../game/compasso';
 import { equiparMelhores } from '../game/equipar';
 import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
@@ -13,7 +14,7 @@ import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Slot } from '../game/types';
+import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -65,7 +66,9 @@ interface StoreJogo {
   /** Ligado sozinho quando o aparelho não dá conta dos efeitos (não vai para o save). */
   aparelhoLento: boolean;
   marcarAparelhoLento: () => void;
-  tocar: () => { dano: number; critico: boolean };
+  /** `ritmo`: como o toque caiu no anel (só vale se o anel estiver na tela). */
+  tocar: (ritmo?: Ritmo) => { dano: number; critico: boolean; ritmo: Ritmo };
+  usarHabilidade: (id: HeroiId) => void;
   alternarAutoSubir: () => void;
   desafiarChefe: () => void;
   mudarAndar: (delta: number) => void;
@@ -163,11 +166,16 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   aparelhoLento: false,
   marcarAparelhoLento: () => set({ aparelhoLento: true }),
-  tocar: () => {
-    const r = tocarInimigo(get().estado);
-    if (r.dano > 0) emitir({ tipo: 'toque', critico: r.critico });
+  tocar: (pedido = 'normal') => {
+    const ritmo = compassoAtivo(get().estado) ? pedido : 'normal';
+    const r = tocarInimigo(get().estado, Math.random, ritmo);
+    if (r.dano > 0) emitir({ tipo: 'toque', critico: r.critico, ritmo, sequencia: r.estado.combate.sequencia });
     aplicar(r.estado, r.eventos);
-    return { dano: r.dano, critico: r.critico };
+    return { dano: r.dano, critico: r.critico, ritmo };
+  },
+  usarHabilidade: (id) => {
+    const r = usarHabilidade(get().estado, id);
+    aplicar(r.estado, r.eventos);
   },
   alternarAutoSubir: () => aplicar(alternarAutoSubir(get().estado)),
   desafiarChefe: () => aplicar(desafiarChefe(get().estado)),
@@ -265,6 +273,8 @@ function processarEventos(eventos: EventoJogo[]): void {
   for (const e of eventos) {
     emitir(e);
     if (e.tipo === 'abate' && e.chefe) vibrarSeLigado([40, 40, 80]);
+    if (e.tipo === 'golpeAnunciado') vibrarSeLigado([30, 50, 30]);
+    if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'conquista') {
       const c = CONQUISTA_POR_ID[e.id];

@@ -4,6 +4,7 @@ import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { badalada, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
+import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
 
 interface Mesa {
@@ -77,9 +78,16 @@ function acompanharJogo(s: GameState): void {
   for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(s.herois[id].nivel > 0 ? 1 : 0, t, 0.8);
 }
 
+/** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
+const PASSOS_DO_ANEL = 8;
+
 function agendar(): void {
-  if (!mesa || mesa.ctx.state !== 'running') return;
   const s = useJogo.getState().estado;
+  if (!mesa || mesa.ctx.state !== 'running') {
+    // sem som o anel continua, no mesmo andamento
+    mudarPeriodo(segundosPorPasso({ regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null }) * PASSOS_DO_ANEL);
+    return;
+  }
   acompanharJogo(s);
   const { ctx, canais } = mesa;
   if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
@@ -88,6 +96,9 @@ function agendar(): void {
     proximo += segundosPorPasso(musical);
     passo++;
   }
+  const dp = segundosPorPasso(musical);
+  const faltam = (PASSOS_DO_ANEL - (passo % PASSOS_DO_ANEL)) % PASSOS_DO_ANEL;
+  sincronizar(agoraS() + proximo + faltam * dp - ctx.currentTime + (ctx.outputLatency || 0), dp * PASSOS_DO_ANEL);
 }
 
 /** Evita que dezenas de abates por segundo virem barulho. */
@@ -98,13 +109,32 @@ function podeTocar(nome: string, intervaloS: number): boolean {
   return true;
 }
 
+/** O herói toca quatro notas no próprio instrumento. */
+function apresentar(ctx: AudioContext, d: AudioNode, id: HeroiId, t: number, passoS: number): void {
+  [62, 65, 69, 74].forEach((n, i) => {
+    const q = t + i * passoS;
+    if (id === 'ravi') viola(ctx, d, n, q, 1.1);
+    else if (id === 'lucia') vidro(ctx, d, n + 12, q, 1.6);
+    else if (id === 'tome') badalada(ctx, d, q, freq(n), 0.3, 1.6);
+    else if (id === 'kira') marimba(ctx, d, n + 12, q, 1.3);
+    else if (id === 'icaro') trombeta(ctx, d, n, q, i === 3 ? 0.7 : 0.12, 1.4);
+    else tambor(ctx, d, q, 0.9);
+  });
+}
+
 function tocarEfeito(e: EventoCena): void {
   if (!mesa || mesa.ctx.state !== 'running' || useJogo.getState().estado.configuracoes.volumeEfeitos <= 0) return;
   const { ctx, efeitos: d } = mesa;
   const t = ctx.currentTime;
   switch (e.tipo) {
     case 'toque':
-      if (e.critico && podeTocar('critico', 0.05)) {
+      if (e.ritmo === 'perfeito') {
+        // cada acerto seguido sobe um degrau
+        const nota = 69 + [0, 2, 5, 7, 9, 12, 14, 17][Math.min(7, Math.max(0, e.sequencia - 1))];
+        tambor(ctx, d, t, 1, 74);
+        vidro(ctx, d, nota, t, 1.7, 0.9);
+        marimba(ctx, d, nota, t, 0.9);
+      } else if (e.critico && podeTocar('critico', 0.05)) {
         tambor(ctx, d, t, 0.8, 90);
         vidro(ctx, d, 86, t, 1.3, 0.5);
       } else if (podeTocar('toque', 0.05)) {
@@ -122,6 +152,24 @@ function tocarEfeito(e: EventoCena): void {
         vidro(ctx, d, n, t, 1, 0.5);
         vidro(ctx, d, n + 7, t + 0.07, 0.8, 0.6);
       }
+      break;
+    case 'habilidade':
+      apresentar(ctx, d, e.id, t, 0.07);
+      if (e.id === 'icaro') badalada(ctx, d, t + 0.2, 147, 0.7, 3);
+      if (e.id === 'bruna') for (let i = 0; i < 6; i++) tambor(ctx, d, t + i * 0.07, 0.4 + i * 0.12, 70);
+      break;
+    case 'golpeAnunciado':
+      trombeta(ctx, d, 41, t, 0.5, 1.5);
+      trombeta(ctx, d, 42, t + 0.02, 0.5, 1.2);
+      tambor(ctx, d, t, 0.9, 48);
+      break;
+    case 'golpeInterrompido':
+      tambor(ctx, d, t, 1.1, 60);
+      [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));
+      break;
+    case 'golpeAcertou':
+      tambor(ctx, d, t, 1.1, 38);
+      sopro(ctx, d, t, 0.35, 0.5, 700, 90, 'lowpass');
       break;
     case 'chefeEntrou':
       tambor(ctx, d, t, 1.1, 42);
@@ -152,20 +200,9 @@ function tocarEfeito(e: EventoCena): void {
         marimba(ctx, d, 81, t + 0.05, 0.8);
       }
       break;
-    case 'recrutou': {
-      // o herói se apresenta com o próprio instrumento
-      const notas = [62, 65, 69, 74];
-      notas.forEach((n, i) => {
-        const q = t + i * 0.13;
-        if (e.id === 'ravi') viola(ctx, d, n, q, 1.1);
-        else if (e.id === 'lucia') vidro(ctx, d, n + 12, q, 1.6);
-        else if (e.id === 'tome') badalada(ctx, d, q, freq(n), 0.3, 1.6);
-        else if (e.id === 'kira') marimba(ctx, d, n + 12, q, 1.3);
-        else if (e.id === 'icaro') trombeta(ctx, d, n, q, i === 3 ? 0.7 : 0.12, 1.4);
-        else tambor(ctx, d, q, 0.9);
-      });
+    case 'recrutou':
+      apresentar(ctx, d, e.id, t, 0.13);
       break;
-    }
     case 'conquista':
       if (podeTocar('conquista', 1)) [74, 78, 81].forEach((n, i) => marimba(ctx, d, n, t + i * 0.08, 0.7));
       break;

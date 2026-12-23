@@ -8,11 +8,12 @@ import type { GameState } from './types';
 const semSorte = () => 0.99;
 
 describe('monstros', () => {
-  it('HP segue 10 × 1,55^(n−1)', () => {
+  it('HP segue 10 × 1,55^(n−1) até o andar 30 e depois 1,35 por andar', () => {
     expect(hpMonstro(1)).toBe(10);
     expect(hpMonstro(2)).toBe(16);
     expect(hpMonstro(10)).toBe(Math.round(10 * 1.55 ** 9));
-    expect(hpMonstro(141)).toBe(Math.round(10 * 1.55 ** 139 * 1.145));
+    expect(hpMonstro(30)).toBe(Math.round(10 * 1.55 ** 29));
+    expect(hpMonstro(35)).toBe(Math.round(10 * 1.55 ** 29 * 1.35 ** 5));
   });
   it('chefe a cada 10 andares com HP ×10 e ouro ×5', () => {
     expect(ehAndarChefe(10)).toBe(true);

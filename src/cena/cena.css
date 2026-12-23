@@ -669,14 +669,14 @@ body:has(.painel) .app .toasts {
 /* Tela larga: painel da luta em uma faixa só */
 .app.larga .painel-luta {
   display: grid;
-  grid-template-columns: auto minmax(220px, 400px) minmax(226px, 1fr);
+  grid-template-columns: minmax(258px, auto) minmax(200px, 400px) minmax(216px, 1fr);
   align-items: center;
   gap: 14px;
 }
 
 .app.larga .luta-linha {
   flex-wrap: wrap;
-  max-width: 190px;
+  max-width: 262px;
 }
 
 .app.larga .luta-dano {
@@ -715,5 +715,360 @@ body:has(.painel) .app .toasts {
   .app.larga .toasts {
     top: auto;
     bottom: 122px;
+  }
+}
+
+/* ---------- Compasso ---------- */
+.compasso {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: #fff6dc;
+}
+
+.compasso-alvo,
+.compasso-movel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+}
+
+.compasso-alvo {
+  opacity: 0.75;
+  box-shadow: 0 0 0 1.5px rgba(6, 20, 23, 0.65), inset 0 0 0 1.5px rgba(6, 20, 23, 0.65);
+}
+
+.compasso-movel {
+  border-width: 4px;
+  opacity: 0;
+  box-shadow: 0 0 0 1px rgba(6, 20, 23, 0.55);
+  will-change: transform;
+}
+
+.compasso.urgente {
+  color: #ff9a80;
+}
+
+.compasso[data-ritmo='perfeito'] {
+  color: #ffd27a;
+}
+
+.compasso[data-ritmo='perfeito'] .compasso-alvo {
+  opacity: 1;
+  background: radial-gradient(circle, rgba(255, 210, 122, 0.5), transparent 70%);
+}
+
+.compasso[data-ritmo='cedo'] .compasso-movel {
+  visibility: hidden;
+}
+
+.compasso[data-ritmo='cedo'] .compasso-alvo {
+  opacity: 0.35;
+  border-style: dashed;
+}
+
+.compasso-sequencia {
+  position: absolute;
+  left: 104%;
+  top: -8%;
+  font: 600 30px/1 var(--titulo);
+  color: #ffd27a;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+  animation: sequencia 0.22s ease-out;
+}
+
+@keyframes sequencia {
+  from {
+    transform: scale(1.6);
+  }
+}
+
+.dano.perfeito {
+  font-size: 46px;
+  color: #ffd27a;
+}
+
+.dano.aviso-curto {
+  font-size: 19px;
+}
+
+.dano.grito {
+  font: 600 32px/1 var(--titulo);
+  white-space: nowrap;
+  animation-duration: 1.3s;
+}
+
+/* ---------- Habilidades ---------- */
+.habilidades {
+  position: absolute;
+  bottom: calc(17% + 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.habilidades.esq {
+  left: 8px;
+}
+
+.habilidades.dir {
+  right: 8px;
+}
+
+.habilidade {
+  --cor: var(--eco);
+  position: relative;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(8, 24, 27, 0.86);
+  box-shadow: 0 0 0 2px var(--borda);
+  color: var(--texto-2);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.habilidade.h-bruna { --cor: #ff9a6b; }
+.habilidade.h-ravi { --cor: #b5e36a; }
+.habilidade.h-lucia { --cor: #7fe0ff; }
+.habilidade.h-tome { --cor: #ffe9a3; }
+.habilidade.h-kira { --cor: #d59bff; }
+.habilidade.h-icaro { --cor: #ffd9a0; }
+
+.habilidade.pronta {
+  color: var(--cor);
+  box-shadow: 0 0 0 2.5px var(--cor), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.habilidade.pronta:active {
+  transform: scale(0.9);
+}
+
+.habilidade.em-uso {
+  background: var(--cor);
+  color: #0a1a1d;
+}
+
+.habilidade.urgente {
+  animation: habilidade-urgente 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes habilidade-urgente {
+  to {
+    box-shadow: 0 0 0 5px var(--cor), 0 0 18px var(--cor);
+  }
+}
+
+.habilidade-recarga {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(rgba(4, 14, 16, 0.82) var(--falta), rgba(4, 14, 16, 0.35) 0);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.habilidade.em-uso .habilidade-recarga {
+  background: none;
+  color: transparent;
+}
+
+.habilidade.nao-sabe .icone {
+  opacity: 0.45;
+  transform: translateY(-6px) scale(0.8);
+}
+
+.habilidade-nivel {
+  position: absolute;
+  bottom: 4px;
+  line-height: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.habilidade kbd {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .habilidade kbd {
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    display: block;
+    min-width: 20px;
+    border-radius: 6px;
+    background: var(--fundo-3);
+    color: var(--texto);
+    font: 800 14px/19px var(--corpo, inherit);
+  }
+}
+
+.habilidade.nao-sabe kbd {
+  display: none;
+}
+
+.app.larga .habilidades.esq {
+  left: max(10px, calc(50% - 330px));
+}
+
+.app.larga .habilidades.dir {
+  right: max(10px, calc(50% - 330px));
+}
+
+/* ---------- Golpe do chefe ---------- */
+.golpe {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 20px);
+  width: min(340px, calc(100% - 24px));
+  transform: translateX(-50%);
+  padding: 6px 10px 11px;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: rgba(74, 20, 12, 0.94);
+  text-align: center;
+  line-height: 1.2;
+  animation: golpe-chega 0.25s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.golpe strong {
+  display: block;
+  font: 600 27px/1 var(--titulo);
+}
+
+.golpe-tempo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--vermelho);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+@keyframes golpe-chega {
+  from {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.estado-chefe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 22px);
+  text-align: center;
+  font-weight: 800;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+}
+
+.estado-chefe.bom {
+  color: var(--eco);
+}
+
+.estado-chefe.ruim {
+  color: #ff9a80;
+}
+
+.app .luta:has(.golpe, .estado-chefe) ~ .toasts {
+  opacity: 0;
+}
+
+.monstro.anunciando > img {
+  animation: anunciar 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes anunciar {
+  from {
+    filter: drop-shadow(0 0 4px #ff7a5c);
+  }
+  to {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 18px #ff7a5c) brightness(1.2);
+  }
+}
+
+.monstro.atordoado > img {
+  transform: rotate(-5deg) translateY(2%);
+  filter: saturate(0.35) brightness(1.15);
+  transition: transform 0.2s;
+}
+
+.monstro.estilhacado > img {
+  filter: sepia(0.7) hue-rotate(150deg) saturate(1.7) brightness(1.15);
+}
+
+.monstro.protegido > img {
+  filter: brightness(0.6) drop-shadow(0 0 5px #f3ead7);
+}
+
+.cena.leve .monstro.anunciando > img {
+  animation: none;
+  filter: drop-shadow(0 0 8px #ff7a5c);
+}
+
+.clarao {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 55%, #fff6d8, rgba(255, 205, 120, 0.75) 35%, transparent 75%);
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .habilidade {
+    width: 48px;
+    height: 48px;
+  }
+
+  .habilidades {
+    bottom: 15%;
+    gap: 3px;
+  }
+
+  .luta-dano .texto-2 {
+    display: none;
+  }
+
+  /* entre as duas colunas de habilidades */
+  .golpe {
+    width: calc(100% - 124px);
+    font-size: 15px;
+  }
+
+  .golpe strong {
+    font-size: 23px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .habilidade {
+    width: 48px;
+    height: 48px;
+  }
+
+  .habilidades {
+    bottom: 6px;
+    gap: 3px;
+  }
+
+  /* por cima do andar, para o anel continuar à vista */
+  .golpe {
+    top: 2px;
+    padding: 3px 10px 8px;
+  }
+
+  .golpe strong {
+    font-size: 23px;
   }
 }

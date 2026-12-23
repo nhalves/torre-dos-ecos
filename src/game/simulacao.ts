@@ -1,5 +1,6 @@
 // Simulação headless de um jogador "razoável", usada para balancear o jogo (fase 9).
 import { calcularOuroPorSegundo, comprarConstrucao, ofertaConstrucao, producaoBase } from './acampamento';
+import { compassoAtivo } from './compasso';
 import { desafiarChefe, tocarInimigo } from './combate';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
@@ -14,6 +15,10 @@ import type { GameState, HeroiId } from './types';
 
 export interface OpcoesSimulacao {
   toquesPorSegundo: number;
+  /** Segundos entre um acerto no compasso e outro (sem valor = nunca acerta). */
+  compassoS?: number;
+  /** Liga as habilidades no automático. */
+  habilidades?: boolean;
   segundosMax: number;
   marcos: number[]; // andares cujo tempo queremos medir
   pararNoAndar?: number;
@@ -94,6 +99,7 @@ function equiparMelhores(s: GameState): GameState {
 export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimulacao {
   const rng = rngComSemente(op.semente ?? 42);
   let s = structuredClone(inicial);
+  s.configuracoes.habilidadesAuto = op.habilidades ?? false;
   const tempos: Record<number, number | null> = {};
   for (const m of op.marcos) tempos[m] = s.andarMax >= m ? 0 : null;
   let falhouEm = -1;
@@ -103,6 +109,7 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     const r = tick(s, 1, rng);
     s = r.estado;
     for (let i = 0; i < op.toquesPorSegundo; i++) s = tocarInimigo(s, rng).estado;
+    if (op.compassoS && t % op.compassoS === 0 && compassoAtivo(s)) s = tocarInimigo(s, rng, 'perfeito').estado;
     if (r.eventos.some((e) => e.tipo === 'chefeFalhou')) {
       falhouEm = t;
       dpsNaFalha = calcularDPS(s);

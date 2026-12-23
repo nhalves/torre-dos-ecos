@@ -124,6 +124,10 @@ function Numeros() {
         ['Chefes vencidos', fmt(e.chefesDerrotados)],
         ['Chefes que resistiram', fmt(e.chefesFalhados)],
         ['Toques', fmt(e.toques)],
+        ['Acertos no compasso', fmt(e.perfeitos)],
+        ['Maior sequência', fmt(e.melhorSequencia)],
+        ['Habilidades usadas', fmt(e.habilidadesUsadas)],
+        ['Golpes de chefe interrompidos', fmt(e.golpesInterrompidos)],
       ],
     ],
     [

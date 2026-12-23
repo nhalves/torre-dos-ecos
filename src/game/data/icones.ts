@@ -59,6 +59,11 @@ export const ICONES = {
   interroga: '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M12 18v.1"/>',
   rapido: '<path d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/>',
   brilho: '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+  tambor: '<path d="M4 9c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 9v8c0 1.7 3.6 3 8 3s8-1.3 8-3V9M4 9l5 10.5M20 9l-5 10.5M9 12l3 8 3-8M15 5l5-3"/>',
+  flecha: '<path d="M4 20L19 5M13 4h7v7M4 20v-4M4 20h4M7 17v-4M7 17h4"/>',
+  estilhaco: '<path d="M12 2l3 7-3 13-3-13zM5 8l2.5 5L6 19l-2.5-5zM19 8l1.5 6L18 19l-1.500-6z"/>',
+  alvorada: '<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 3v5M4 8l3 3M20 8l-3 3M8 21.500h8"/>',
+  auto: '<path d="M19.500 10A8 8 0 0 0 5 8M4.500 14A8 8 0 0 0 19 16M5 3.500V8h4.500M19 20.500V16h-4.500"/>',
 } as const;
 
 export type NomeIcone = keyof typeof ICONES;

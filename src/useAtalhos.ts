@@ -1,11 +1,15 @@
 import { useEffect } from 'react';
 import { ABAS } from './components/BarraAbas';
 import { IDS_HEROIS } from './game/data/herois';
+import type { HeroiId } from './game/types';
 import { useJogo } from './store/jogo';
+
+export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
 
 /** Lista mostrada em Configurações. */
 export const ATALHOS: [string, string][] = [
   ['Espaço', 'Atacar'],
+  ['Q, W, E, Z, X, C', 'Habilidades'],
   ['1 a 6', 'Subir nível do herói'],
   ['B', 'Comprar o melhor agora'],
   ['H, V, M, S', 'Heróis, Vila, Mochila, Sino'],
@@ -37,8 +41,11 @@ export function useAtalhos(): void {
       }
       const tecla = e.key.toUpperCase();
       const heroi = IDS_HEROIS[Number(tecla) - 1];
+      const habilidade = IDS_HEROIS.find((id) => TECLAS_HABILIDADE[id] === tecla);
       const aba = ABAS.find((a) => a.tecla === tecla);
-      if (heroi) {
+      if (habilidade) {
+        if (!e.repeat) jogo.usarHabilidade(habilidade);
+      } else if (heroi) {
         // só até o próximo a recrutar, como na tela
         const i = IDS_HEROIS.indexOf(heroi);
         if (i === 0 || jogo.estado.herois[IDS_HEROIS[i - 1]].nivel > 0 || jogo.estado.herois[heroi].nivel > 0) jogo.comprarHeroi(heroi);

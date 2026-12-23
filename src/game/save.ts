@@ -1,6 +1,7 @@
 import { VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
+import { hpInimigo } from './monstros';
 import type { GameState, Item } from './types';
 
 type Obj = Record<string, unknown>;
@@ -66,6 +67,8 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
 const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   // v2 (jogo 2.0): som e nível de efeitos. Os campos novos ganham o valor padrão em `mesclar`.
   1: (s) => s,
+  // v3: compasso, habilidades e golpes de chefe (só campos novos). A curva de vida mudou: ver `ajustarVida`.
+  2: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -77,6 +80,13 @@ export function migrar(dados: Obj): Obj {
     v++;
   }
   return { ...s, versaoSave: VERSAO_SAVE };
+}
+
+/** Na v3 os monstros acima do andar 30 têm menos vida: mantém a mesma proporção na luta em andamento. */
+function ajustarVida(s: GameState): void {
+  const fracao = s.combate.hpMax > 0 ? Math.min(1, s.combate.hp / s.combate.hpMax) : 1;
+  s.combate.hpMax = hpInimigo(s.andarAtual);
+  s.combate.hp = s.combate.hpMax * fracao;
 }
 
 export function serializar(estado: GameState): string {
@@ -100,6 +110,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (estado.andarAtual < 1) estado.andarAtual = 1;
     if (estado.andarMax < estado.andarAtual) estado.andarMax = estado.andarAtual;
     if (!(estado.combate.hpMax > 0)) estado.combate.hpMax = 1;
+    if (typeof dados.versaoSave !== 'number' || dados.versaoSave < 3) ajustarVida(estado);
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;

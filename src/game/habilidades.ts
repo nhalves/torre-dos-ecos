@@ -1,0 +1,96 @@
+import {
+  ATORDOADO_S,
+  AUTO_TEMPO_MONSTRO_S,
+  MULT_ATORDOADO,
+  MULT_CRITICO,
+  MULT_DEDO_LEVE,
+  MULT_ESCUDO,
+  MULT_ESTILHACO,
+  MULT_RUFAR,
+  NIVEL_HABILIDADE,
+  SEGUNDOS_ALVORADA,
+  SEGUNDOS_CORO,
+} from './config';
+import { HABILIDADES } from './data/habilidades';
+import { IDS_HEROIS } from './data/herois';
+import { calcularDPS, chanceCritico } from './herois';
+import type { EventoJogo, GameState, HeroiId } from './types';
+
+export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
+  return s.herois[id].nivel >= NIVEL_HABILIDADE;
+}
+
+export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
+  if (!habilidadeAprendida(s, id) || s.recargas[id] > 0 || s.combate.espera > 0) return false;
+  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null) return false;
+  return !(id === 'kira' && s.combate.dedoLeve > 0);
+}
+
+/** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
+export function multAlvo(s: GameState): number {
+  const c = s.combate;
+  return (c.estilhaco > 0 ? MULT_ESTILHACO : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1);
+}
+
+/** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
+export function dpsEfetivo(s: GameState): number {
+  const c = s.combate;
+  const rufar = c.rufar > 0 ? MULT_RUFAR : 1;
+  // o DPS já traz o crítico médio; aqui ele vira crítico garantido
+  const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
+  return calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira * multAlvo(s);
+}
+
+/** Corta o golpe anunciado do chefe e o deixa atordoado (rascunho mutável). */
+export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
+  if (s.combate.aviso <= 0) return;
+  s.combate.aviso = 0;
+  s.combate.atordoado = ATORDOADO_S;
+  s.estatisticas.golpesInterrompidos++;
+  eventos.push({ tipo: 'golpeInterrompido' });
+}
+
+/** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. */
+export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[]): void {
+  const c = s.combate;
+  const def = HABILIDADES[id];
+  let dano = 0;
+  s.recargas[id] = def.recargaS;
+  s.estatisticas.habilidadesUsadas++;
+  interromperGolpe(s, eventos);
+  switch (id) {
+    case 'bruna':
+      c.rufar = def.duracaoS * forca;
+      break;
+    case 'ravi':
+      c.certeira = def.duracaoS * forca;
+      break;
+    case 'lucia':
+      c.estilhaco = def.duracaoS * forca;
+      break;
+    case 'tome':
+      if (c.chefeTempoRestante !== null) c.chefeTempoRestante += SEGUNDOS_CORO * forca;
+      break;
+    case 'kira':
+      c.dedoLeve = MULT_DEDO_LEVE * forca;
+      break;
+    case 'icaro':
+      dano = calcularDPS(s, c.chefeTempoRestante !== null) * SEGUNDOS_ALVORADA * forca * multAlvo(s);
+      c.hp = Math.max(0, c.hp - dano);
+      break;
+  }
+  eventos.push({ tipo: 'habilidade', id, dano });
+}
+
+/**
+ * Escolha do modo automático. Contra chefes guarda sempre uma para interromper o golpe;
+ * em monstros comuns só gasta as de dano, e só se a luta for demorada.
+ */
+export function escolherAutomatica(s: GameState): HeroiId | null {
+  if (!s.configuracoes.habilidadesAuto) return null;
+  const prontas = IDS_HEROIS.filter((id) => podeUsarHabilidade(s, id));
+  if (prontas.length === 0) return null;
+  if (s.combate.chefeTempoRestante !== null) return s.combate.aviso > 0 || prontas.length > 1 ? prontas[0] : null;
+  if (s.combate.hpMax < calcularDPS(s) * AUTO_TEMPO_MONSTRO_S) return null;
+  return prontas.find((id) => HABILIDADES[id].duracaoS > 0) ?? null;
+}

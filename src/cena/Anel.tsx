@@ -1,0 +1,43 @@
+import { useEffect, useRef } from 'react';
+import { agoraS, anelUsado, progressoDoAnel } from '../audio/relogio';
+import { compassoAtivo } from '../game/compasso';
+import { useJogo } from '../store/jogo';
+
+/** Anel que se fecha no compasso da música. O movimento é a própria regra, então fica também no modo leve. */
+export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
+  const caixa = useRef<HTMLDivElement>(null);
+  const movel = useRef<HTMLSpanElement>(null);
+  const ativo = useJogo((s) => compassoAtivo(s.estado));
+  const aviso = useJogo((s) => s.estado.combate.aviso > 0);
+  const sequencia = useJogo((s) => s.estado.combate.sequencia);
+
+  useEffect(() => {
+    if (!ativo) return;
+    let raf = 0;
+    const quadro = () => {
+      raf = requestAnimationFrame(quadro);
+      const t = agoraS();
+      const p = progressoDoAnel(t);
+      const el = movel.current;
+      if (!el || !caixa.current) return;
+      el.style.transform = `scale(${2.5 - 1.5 * p})`;
+      el.style.opacity = String(Math.min(1, p * 1.3));
+      caixa.current.dataset.ritmo = anelUsado(t);
+    };
+    raf = requestAnimationFrame(quadro);
+    return () => cancelAnimationFrame(raf);
+  }, [ativo]);
+
+  if (!ativo) return null;
+  return (
+    <div ref={caixa} className={`compasso ${aviso ? 'urgente' : ''}`} style={{ left: x, top: y, width: tam, height: tam }} aria-hidden="true">
+      <span className="compasso-alvo" />
+      <span ref={movel} className="compasso-movel" />
+      {sequencia > 1 && (
+        <span key={sequencia} className="compasso-sequencia">
+          ×{sequencia}
+        </span>
+      )}
+    </div>
+  );
+}

@@ -6,7 +6,8 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { proximoMarco } from '../game/acampamento';
-import { MARCOS_HEROI } from '../game/config';
+import { MARCOS_HEROI, NIVEL_HABILIDADE } from '../game/config';
+import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { ICONE_SLOT, NOMES_SLOT } from '../game/data/itens';
 import { danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
@@ -105,6 +106,14 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
           Dano ×2 no nível {marco}
         </div>
       )}
+      <div className={`ficha-habilidade ${nivel >= NIVEL_HABILIDADE ? '' : 'nao-sabe'}`}>
+        <Icone nome={HABILIDADES[id].icone} tam={30} />
+        <div>
+          <strong>{HABILIDADES[id].nome}</strong>
+          <span className="texto-2">{nivel >= NIVEL_HABILIDADE ? `Volta em ${HABILIDADES[id].recargaS} s` : `Aprende no nível ${NIVEL_HABILIDADE}`}</span>
+          <p>{HABILIDADES[id].descricao}</p>
+        </div>
+      </div>
       {h.passiva && (
         <p className="ficha-passiva">
           <Icone nome="brilho" /> {h.passiva}

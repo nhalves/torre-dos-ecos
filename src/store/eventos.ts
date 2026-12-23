@@ -1,9 +1,9 @@
-import type { EventoJogo, HeroiId } from '../game/types';
+import type { EventoJogo, HeroiId, Ritmo } from '../game/types';
 
 /** Acontecimentos que a cena e o som acompanham (além dos eventos da lógica do jogo). */
 export type EventoCena =
   | EventoJogo
-  | { tipo: 'toque'; critico: boolean }
+  | { tipo: 'toque'; critico: boolean; ritmo: Ritmo; sequencia: number }
   | { tipo: 'chefeEntrou' }
   | { tipo: 'compra' }
   | { tipo: 'recrutou'; id: HeroiId }

@@ -36,15 +36,36 @@
 
 - **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
 - **Dano do herói:** `danoBase × nível × multiplicadores`.
-- **Marcos:** nos níveis 25, 50, 100, 200, 400 o dano do herói **dobra** (×2 cada marco).
+- **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
 - **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
 
 ## 5. Toque (ataque manual)
 - Tocar no monstro causa `1 + 5% do DPS do grupo` de dano.
 - Mostrar número de dano flutuando e um leve tremor no monstro.
 
+### 5.1 Compasso
+- Um anel se fecha sobre o inimigo a cada meio compasso da música. Aparece quando o inimigo aguenta 1,2 s ou mais, e sempre em chefes.
+- Tocar até 0,14 s antes ou depois do fechamento vale 6 toques e soma sequência: +5% por acerto seguido, até o dobro. Cada anel aceita uma tentativa; tocar cedo demais (até 0,45 s antes) gasta o anel e zera a sequência. Fora disso, o toque vale o normal.
+- A sequência se perde depois de 5 s sem acerto.
+
+### 5.2 Habilidades (aprendidas no nível 10 de cada herói)
+| Herói | Habilidade | Efeito | Recarga |
+|---|---|---|---|
+| Bruna | Rufar | Grupo ataca 2× mais rápido por 8 s | 60 s |
+| Ravi | Nota certeira | 5 s de golpes críticos | 60 s |
+| Lúcia | Estilhaço | Alvo recebe +50% de dano por 10 s | 45 s |
+| Tomé | Coro | +8 s no relógio do chefe | 90 s |
+| Kira | Dedo leve | Próximo monstro dá 10× o ouro | 90 s |
+| Ícaro | Alvorada | Golpe de 30 s de dano | 120 s |
+
+No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda uma para interromper o golpe.
+
+### 5.3 Golpes dos chefes
+- Aos 6 s, e depois a cada 10 s, o chefe anuncia um golpe por 3 s. Um acerto no compasso ou qualquer habilidade interrompe e atordoa o chefe por 3 s (+50% de dano).
+- Sem reação: engolir (−3 s no relógio), escudo (metade do dano por 4 s), cura (6% da vida) ou silêncio (+8 s em todas as recargas).
+
 ## 6. Andares e monstros
-- **HP do monstro no andar n:** `10 × 1,55^(n−1)` (arredondado), até o andar 140; depois `× 1,145` por andar.
+- **HP do monstro no andar n:** `10 × 1,55^(n−1)` (arredondado), até o andar 30; depois `× 1,35` por andar.
 - **Ouro por monstro:** `HP / 15` (mínimo 1).
 - **Chefe:** HP ×10, ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
 - Monstros normais não têm tempo limite.
@@ -83,7 +104,7 @@
 ## 10. Prestígio (Eco)
 - Liberado ao alcançar o **andar 30**.
 - **Ecos ganhos:** `piso( ((andarMáx − 25) / 5) ^ 1,5 )`.
-- Cada Eco não gasto: **+5% de dano e ouro** (multiplicativo com o resto).
+- Cada Eco não gasto multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
 - Reseta: ouro, andar, heróis (volta só Bruna nível 1), acampamento.
 - Mantém: Ecos, árvore de Ecos, equipamentos, fragmentos, conquistas, estatísticas.
 - **Árvore de Ecos** (gastar Ecos remove o bônus de +5% daquele Eco, então é escolha):

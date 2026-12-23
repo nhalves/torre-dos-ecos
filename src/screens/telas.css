@@ -256,6 +256,33 @@
   line-height: 1.1;
 }
 
+.ficha-habilidade {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.ficha-habilidade .icone {
+  flex: none;
+  color: var(--eco);
+}
+
+.ficha-habilidade.nao-sabe .icone {
+  color: var(--texto-2);
+}
+
+.ficha-habilidade strong {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.ficha-habilidade p {
+  margin: 0;
+}
+
 .ficha-passiva {
   color: var(--eco);
   font-weight: 700;

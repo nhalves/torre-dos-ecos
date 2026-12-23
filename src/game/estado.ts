@@ -2,7 +2,7 @@ import { HP_BASE_MONSTRO, OURO_INICIAL, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { ConstrucaoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
+import type { Combate, ConstrucaoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -26,6 +26,32 @@ export function arvoreInicial(): Record<NoEcoId, number> {
   return r;
 }
 
+export function recargasIniciais(): Record<HeroiId, number> {
+  const r = {} as Record<HeroiId, number>;
+  for (const id of IDS_HEROIS) r[id] = 0;
+  return r;
+}
+
+export function combateInicial(): Combate {
+  return {
+    hp: HP_BASE_MONSTRO,
+    hpMax: HP_BASE_MONSTRO,
+    chefeTempoRestante: null,
+    espera: 0,
+    autoSubir: true,
+    sequencia: 0,
+    sequenciaTempo: 0,
+    rufar: 0,
+    certeira: 0,
+    estilhaco: 0,
+    dedoLeve: 0,
+    golpeEm: 0,
+    aviso: 0,
+    escudo: 0,
+    atordoado: 0,
+  };
+}
+
 export function criarEstadoInicial(agora: number = Date.now()): GameState {
   return {
     ouro: OURO_INICIAL,
@@ -34,6 +60,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     andarMax: 1,
     monstrosNoAndar: 0,
     herois: heroisIniciais(),
+    recargas: recargasIniciais(),
     construcoes: construcoesIniciais(),
     inventario: [],
     fragmentos: 0,
@@ -57,6 +84,10 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       construcoesCompradas: construcoesIniciais(),
       missoesConcluidas: 0,
       melhoriasFeitas: 0,
+      perfeitos: 0,
+      melhorSequencia: 0,
+      golpesInterrompidos: 0,
+      habilidadesUsadas: 0,
       inicioRun: agora,
     },
     configuracoes: {
@@ -66,15 +97,10 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       confirmarPrestigio: true,
       volumeMusica: 0.6,
       volumeEfeitos: 0.8,
+      habilidadesAuto: false,
       efeitos: 'auto',
     },
-    combate: {
-      hp: HP_BASE_MONSTRO,
-      hpMax: HP_BASE_MONSTRO,
-      chefeTempoRestante: null,
-      espera: 0,
-      autoSubir: true,
-    },
+    combate: combateInicial(),
     proximoId: 1,
     ultimoSave: agora,
     versaoSave: VERSAO_SAVE,

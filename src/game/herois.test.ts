@@ -15,8 +15,8 @@ describe('heróis', () => {
     expect(danoHeroi(s, 'bruna')).toBe(120);
     s.herois.bruna.nivel = 25;
     expect(danoHeroi(s, 'bruna')).toBe(250);
-    s.herois.bruna.nivel = 400;
-    expect(danoHeroi(s, 'bruna')).toBe(5 * 400 * 32);
+    s.herois.bruna.nivel = 150; // 25, 50, 100, 125 e 150
+    expect(danoHeroi(s, 'bruna')).toBe(5 * 150 * 32);
   });
   it('recrutar custa o preço de recrutamento e compra só 1 nível', () => {
     const s = criarEstadoInicial(0);
@@ -51,7 +51,7 @@ describe('heróis', () => {
     s.ecos = 2;
     s.arvoreEcos.furia = 1;
     s.conquistas = ['a', 'b'];
-    expect(multDanoGlobal(s)).toBeCloseTo(1.1 * 1.25 * 1.02);
+    expect(multDanoGlobal(s)).toBeCloseTo(1.05 ** 2 * 1.25 * 1.02);
   });
   it('DPS nunca é NaN ou infinito', () => {
     const s = criarEstadoInicial(0);

@@ -106,7 +106,7 @@ export function TelaSino() {
       <p className="texto-2 sino-nota">
         {estado.ecos > 0
           ? `Seus ${fmt(estado.ecos)} Ecos guardados já dão +${formatarPercentual(bonusEcosNaoGastos(estado))} de dano e ouro. Ao gastar, esse bônus diminui.`
-          : 'Cada Eco guardado dá +5% de dano e de ouro. Gastos aqui, viram bônus permanentes.'}
+          : 'Cada Eco guardado aumenta dano e ouro em 5%, um por cima do outro. Gastos aqui, viram bônus permanentes.'}
       </p>
 
       <div className="sino-pe">

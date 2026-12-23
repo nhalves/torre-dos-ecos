@@ -3,7 +3,6 @@ import {
   ANDARES_SALTO,
   BONUS_FURIA,
   BONUS_GANANCIA,
-  BONUS_POR_ECO,
   BONUS_SORTE,
   CHANCE_DROP_NORMAL,
   OFFLINE_MAX_HORAS,
@@ -17,8 +16,9 @@ import {
 import { iniciarInimigo } from './combate';
 import { NOS_ECO } from './data/arvore';
 import { IDS_HEROIS } from './data/herois';
-import { clonarEstado, construcoesIniciais } from './estado';
+import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
 import { ehAndarChefe } from './monstros';
+import { multEcos } from './multiplicadores';
 import type { GameState, NoEcoId } from './types';
 
 export function prestigioLiberado(s: GameState): boolean {
@@ -57,7 +57,7 @@ export function podeComprarNo(s: GameState, id: NoEcoId): boolean {
   return !noNoMaximo(s, id) && s.ecos >= custoNo(s.arvoreEcos[id]);
 }
 
-/** Gastar Ecos na árvore (o Eco gasto deixa de dar +5%). */
+/** Gastar Ecos na árvore (o Eco gasto deixa de multiplicar dano e ouro). */
 export function comprarNo(estado: GameState, id: NoEcoId): GameState {
   if (!podeComprarNo(estado, id)) return estado;
   const s = clonarEstado(estado);
@@ -78,7 +78,7 @@ export function andarInicialRun(s: GameState): number {
 }
 
 export function bonusEcosNaoGastos(s: GameState): number {
-  return BONUS_POR_ECO * s.ecos;
+  return multEcos(s) - 1;
 }
 
 /**
@@ -100,7 +100,8 @@ export function prestigiar(estado: GameState, agora: number = Date.now()): GameS
   s.monstrosNoAndar = 0;
   for (const id of IDS_HEROIS) s.herois[id].nivel = id === 'bruna' ? 1 : 0; // equipamento fica
   s.construcoes = construcoesIniciais();
-  s.combate = { hp: 1, hpMax: 1, chefeTempoRestante: null, espera: 0, autoSubir: true };
+  s.recargas = recargasIniciais();
+  s.combate = combateInicial();
   iniciarInimigo(s);
   return s;
 }

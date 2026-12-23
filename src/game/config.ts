@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 2;
+export const VERSAO_SAVE = 3;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -24,7 +24,8 @@ export const FRACAO_REVELAR_CONSTRUCAO = 0.5; // "???" até ter 50% do custo
 
 // ---- Heróis (GDD §4) ----
 export const FATOR_CUSTO_HEROI = 1.07;
-export const MARCOS_HEROI = [25, 50, 100, 200, 400];
+// 25, 50 e, do 100 em diante, a cada 25 níveis
+export const MARCOS_HEROI = [25, 50, ...Array.from({ length: 400 }, (_, i) => 100 + i * 25)];
 export const MULT_MARCO_HEROI = 2;
 export const CUSTO_BASE_BRUNA = 10;
 export const CHANCE_CRITICO_BASE = 0;
@@ -39,11 +40,42 @@ export const PASSIVA_ICARO_TEMPO_CHEFE = 5;
 export const DANO_TOQUE_BASE = 1;
 export const DANO_TOQUE_FRACAO_DPS = 0.05;
 
+// ---- Compasso ----
+export const JANELA_PERFEITO_S = 0.14; // para cada lado do fechamento do anel
+export const JANELA_CEDO_S = 0.45; // tocar antes disso não conta como tentativa
+export const MULT_PERFEITO = 6; // um acerto vale 6 toques
+export const BONUS_SEQUENCIA = 0.05; // por acerto seguido
+export const SEQUENCIA_MAX = 20;
+export const TEMPO_SEQUENCIA_S = 5;
+export const COMPASSO_TEMPO_MINIMO_S = 1.2; // monstro que cai antes disso não mostra o anel
+
+// ---- Habilidades ----
+export const NIVEL_HABILIDADE = 10;
+export const FORCA_AUTOMATICA = 0.7;
+export const MULT_RUFAR = 2;
+export const MULT_ESTILHACO = 1.5;
+export const MULT_DEDO_LEVE = 10;
+export const SEGUNDOS_ALVORADA = 30;
+export const SEGUNDOS_CORO = 8;
+export const AUTO_TEMPO_MONSTRO_S = 3; // no automático, só gasta em monstro que aguenta mais que isso
+
+// ---- Golpes dos chefes ----
+export const PRIMEIRO_GOLPE_S = 6;
+export const INTERVALO_GOLPE_S = 10;
+export const AVISO_GOLPE_S = 3;
+export const ATORDOADO_S = 3;
+export const MULT_ATORDOADO = 1.5;
+export const ENGOLIR_S = 3;
+export const ESCUDO_S = 4;
+export const MULT_ESCUDO = 0.5;
+export const CURA_FRACAO = 0.06;
+export const SILENCIO_S = 8;
+
 // ---- Andares e monstros (GDD §6) ----
 export const HP_BASE_MONSTRO = 10;
 export const FATOR_HP_ANDAR = 1.55;
-export const ANDAR_TROCA_FATOR_HP = 140;
-export const FATOR_HP_ANDAR_TARDIO = 1.145;
+export const ANDAR_TROCA_FATOR_HP = 30; // daqui para cima a vida cresce mais devagar
+export const FATOR_HP_ANDAR_TARDIO = 1.35;
 export const DIVISOR_OURO_MONSTRO = 15;
 export const MONSTROS_POR_ANDAR = 10;
 export const INTERVALO_CHEFE = 10;
@@ -103,7 +135,9 @@ export const ANDAR_PRESTIGIO = 30;
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;
-export const BONUS_POR_ECO = 0.05;
+export const BONUS_POR_ECO = 0.05; // composto: 1,05 ^ Ecos guardados
+export const ECOS_INTEIROS = 100; // acima disso cada Eco soma menos, senão o jogo dispara
+export const MULT_ECOS_MAX = 1e60;
 export const BONUS_GANANCIA = 0.25;
 export const BONUS_FURIA = 0.25;
 export const HORAS_PACIENCIA = 2;

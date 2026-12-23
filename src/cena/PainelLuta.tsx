@@ -4,6 +4,7 @@ import { useFormato } from '../components/useFormato';
 import { MONSTROS_POR_ANDAR } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
+import { habilidadeAprendida } from '../game/habilidades';
 import { calcularDPS, ofertaHeroi } from '../game/herois';
 import { ehAndarChefe } from '../game/monstros';
 import { melhorCompra } from '../game/sugestao';
@@ -34,6 +35,9 @@ export function PainelLuta() {
   const alternarAuto = useJogo((s) => s.alternarAutoSubir);
   const desafiar = useJogo((s) => s.desafiarChefe);
 
+  const setConfig = useJogo((s) => s.setConfig);
+  const automatico = estado.configuracoes.habilidadesAuto;
+
   const { combate, andarAtual, monstrosNoAndar } = estado;
   const chefe = combate.chefeTempoRestante !== null;
   const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= MONSTROS_POR_ANDAR;
@@ -52,6 +56,16 @@ export function PainelLuta() {
         <div className="luta-dano">
           <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">de dano/s</span>
         </div>
+        {HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
+          <button
+            className={`ficha ${automatico ? 'ligada' : ''}`}
+            aria-pressed={automatico}
+            aria-label="Habilidades automáticas, um pouco mais fracas"
+            {...aoAcionar(() => setConfig({ habilidadesAuto: !automatico }))}
+          >
+            <Icone nome="auto" tam={18} /> Auto
+          </button>
+        )}
         <button className="ficha" aria-label={`Quantidade por compra: ${modo === 'max' ? 'máximo' : modo}`} {...aoAcionar(() => setModo(PROXIMO_MODO[String(modo)]))}>
           {modo === 'max' ? 'Máx' : `×${modo}`}
         </button>

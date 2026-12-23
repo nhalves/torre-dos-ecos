@@ -53,6 +53,10 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'prestigio1', nome: 'O Primeiro Eco', descricao: 'Toque o Grande Sino uma vez', icone: 'eco', condicao: (s) => e(s).prestigios >= 1 },
   { id: 'prestigio10', nome: 'Eco Infinito', descricao: 'Toque o Grande Sino 10 vezes', icone: 'infinito', condicao: (s) => e(s).prestigios >= 10 },
   { id: 'ecos100', nome: 'Voz da Torre', descricao: 'Ganhe 100 Ecos no total', icone: 'som', condicao: (s) => e(s).ecosTotais >= 100 },
+  { id: 'compasso50', nome: 'Bom Ouvido', descricao: 'Acerte o compasso 50 vezes', icone: 'nota', condicao: (s) => e(s).perfeitos >= 50 },
+  { id: 'sequencia20', nome: 'Metrônomo', descricao: 'Faça uma sequência de 20 acertos', icone: 'alvo', condicao: (s) => e(s).melhorSequencia >= 20 },
+  { id: 'golpes10', nome: 'Fora do Tom', descricao: 'Interrompa 10 golpes de chefe', icone: 'mudo', condicao: (s) => e(s).golpesInterrompidos >= 10 },
+  { id: 'habilidades100', nome: 'Orquestra', descricao: 'Use 100 habilidades', icone: 'tambor', condicao: (s) => e(s).habilidadesUsadas >= 100 },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

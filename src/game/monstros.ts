@@ -9,7 +9,7 @@ import {
   MULT_OURO_CHEFE,
   PASSIVA_KIRA_OURO,
 } from './config';
-import { SUFIXOS_TARDIOS, TEMAS } from './data/temas';
+import { SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
 import type { GameState } from './types';
@@ -63,11 +63,16 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
   return { nome, indice };
 }
 
+export function chefeDoAndar(andar: number): ChefeDef {
+  const { chefes } = TEMAS[temaDoAndar(andar).indice];
+  return chefes[Math.floor(andar / INTERVALO_CHEFE) % chefes.length];
+}
+
 /** Aparência do inimigo (figura + nome), determinística por andar e posição. */
 export function aparenciaInimigo(andar: number, posicao: number): { arte: string; nome: string } {
   const tema = TEMAS[temaDoAndar(andar).indice];
   if (ehAndarChefe(andar)) {
-    const c = tema.chefes[Math.floor(andar / INTERVALO_CHEFE) % tema.chefes.length];
+    const c = chefeDoAndar(andar);
     return { arte: c.arte, nome: c.nome };
   }
   const i = (andar * 7 + posicao * 3) % tema.nomes.length;

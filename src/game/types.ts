@@ -5,6 +5,10 @@ export type ConstrucaoId = 'fogueira' | 'horta' | 'mina' | 'ferraria' | 'mercado
 export type NoEcoId = 'ganancia' | 'furia' | 'paciencia' | 'heranca' | 'salto' | 'sorte';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
+/** O que o golpe anunciado de um chefe faz se ninguém interromper. */
+export type GolpeId = 'engolir' | 'escudo' | 'cura' | 'silencio';
+/** Como o toque caiu em relação ao anel do compasso. */
+export type Ritmo = 'normal' | 'perfeito' | 'cedo';
 export type Efeitos = 'auto' | 'completo' | 'leve';
 export type Notacao = 'sufixos' | 'cientifica';
 export type ModoCompra = 1 | 10 | 'max';
@@ -59,6 +63,10 @@ export interface Estatisticas {
   construcoesCompradas: Record<ConstrucaoId, number>;
   missoesConcluidas: number;
   melhoriasFeitas: number;
+  perfeitos: number; // toques no compasso
+  melhorSequencia: number;
+  golpesInterrompidos: number;
+  habilidadesUsadas: number;
   inicioRun: number; // timestamp do início da run atual
 }
 
@@ -69,6 +77,7 @@ export interface Configuracoes {
   confirmarPrestigio: boolean;
   volumeMusica: number; // 0 a 1
   volumeEfeitos: number; // 0 a 1
+  habilidadesAuto: boolean;
   efeitos: Efeitos; // quantidade de partículas e animações
 }
 
@@ -78,6 +87,19 @@ export interface Combate {
   chefeTempoRestante: number | null; // null = não é chefe
   espera: number; // tempo até o próximo monstro aparecer
   autoSubir: boolean;
+  // compasso
+  sequencia: number; // acertos seguidos
+  sequenciaTempo: number; // segundos até a sequência se perder
+  // habilidades em andamento, em segundos (0 = nada)
+  rufar: number;
+  certeira: number;
+  estilhaco: number;
+  dedoLeve: number; // multiplicador de ouro do próximo monstro (0 = nada)
+  // golpe do chefe
+  golpeEm: number; // segundos até o próximo anúncio
+  aviso: number; // segundos que restam para interromper (0 = nada anunciado)
+  escudo: number;
+  atordoado: number;
 }
 
 export interface GameState {
@@ -87,6 +109,7 @@ export interface GameState {
   andarMax: number; // maior andar alcançado nesta run
   monstrosNoAndar: number;
   herois: Record<HeroiId, HeroiEstado>;
+  recargas: Record<HeroiId, number>; // segundos até a habilidade voltar
   construcoes: Record<ConstrucaoId, number>;
   inventario: Item[];
   fragmentos: number;
@@ -105,6 +128,10 @@ export type EventoJogo =
   | { tipo: 'abate'; chefe: boolean; ouro: number }
   | { tipo: 'drop'; item: Item; desmontadoAuto: boolean }
   | { tipo: 'chefeFalhou'; andar: number }
+  | { tipo: 'habilidade'; id: HeroiId; dano: number }
+  | { tipo: 'golpeAnunciado' }
+  | { tipo: 'golpeInterrompido' }
+  | { tipo: 'golpeAcertou'; golpe: GolpeId }
   | { tipo: 'novoAndar'; andar: number }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

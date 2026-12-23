@@ -99,3 +99,11 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - O prestígio aparece para o jogador como "Tocar o Sino".
 - Avisos: no topo quando há um painel aberto ou fora da luta, para nunca cobrir botões de compra.
 - Atalhos (`src/useAtalhos.ts`): Espaço ataca, 1 a 6 sobem heróis, B compra o melhor, H/V/M/S trocam de aba, A abre o mapa, D o diário, Esc fecha.
+
+## Versão 2.0, etapa 3 — jogar com as mãos
+- O anel segue o relógio do áudio (`src/audio/relogio.ts`). Sem som, o mesmo andamento continua sozinho, então o jogo nunca depende de ouvir.
+- "Nota certeira" fala em 10 golpes no plano; como o dano do grupo é contínuo, virou 5 s de golpes críticos (um golpe a cada 0,5 s).
+- Quem prefere bater sem parar continua com o dano de antes; só não ganha sequência.
+- Números novos em `config.ts` (compasso, habilidades, golpes). O ritmo foi medido com `simular` em subidas de 1 h: o andar 30 na primeira subida continua em ~50 min; a Forja (51+) aparece perto da 5ª hora de quem joga ativo e da 6ª de quem só liga o automático (antes o grupo ainda estava no 40 a 50 na 8ª hora).
+- O bônus composto dos Ecos disparava depois de ~400 Ecos (andar 840 na 20ª subida), por isso o freio da raiz quadrada acima de 100.
+- Save versão 3: só campos novos. A luta em andamento mantém a proporção de vida na curva nova. O save anterior fica copiado em `torre-dos-ecos-save-antes-da-v3`.
