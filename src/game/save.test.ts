@@ -63,7 +63,7 @@ describe('save da versão 1 no jogo 2.0', () => {
     const r = desserializar(JSON.stringify(antigo()), 1000);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.estado).toMatchObject({ versaoSave: 5, ouro: 42_000_000, ecos: 5, conquistas: ['andar10'] });
+    expect(r.estado).toMatchObject({ versaoSave: 6, ouro: 42_000_000, ecos: 5, conquistas: ['andar10'] });
     expect(r.estado.herois.icaro.nivel).toBe(12);
     expect(r.estado.configuracoes).toMatchObject({ vibracao: false, volumeMusica: 0.6, volumeEfeitos: 0.8, efeitos: 'auto' });
   });
@@ -105,7 +105,7 @@ describe('save da versão 1 no jogo 2.0', () => {
     delete v4.estatisticas.expedicoes;
     const r = desserializar(JSON.stringify(v4), 0);
     if (!r.ok) throw new Error('não carregou');
-    expect(r.estado).toMatchObject({ versaoSave: 5, ouro: 777, expedicoes: [], lembrancas: [], ecoAnterior: { dps: 0, andar: 0, herois: [] } });
+    expect(r.estado).toMatchObject({ versaoSave: 6, ouro: 777, expedicoes: [], lembrancas: [], ecoAnterior: { dps: 0, andar: 0, herois: [] } });
     expect(r.estado.estatisticas.expedicoes).toBe(0);
   });
 });

@@ -16,7 +16,7 @@ Jogo idle/incremental de fantasia para o navegador, feito para o celular (tela v
 - **Android (Chrome):** abra o link acima, vá em **Mais → Instalar o jogo** (ou no menu ⋮ → *Instalar app* / *Adicionar à tela inicial*).
 - **iPhone (Safari):** toque em **Compartilhar** → *Adicionar à Tela de Início*.
 
-Depois da primeira abertura, o jogo funciona offline. O progresso fica salvo no próprio aparelho. Para levar o save para outro aparelho, use **Mais → Configurações → Exportar/Importar save**.
+Depois da primeira abertura, o jogo funciona offline. O progresso fica salvo no próprio aparelho. Para levar o save para outro aparelho, use **Configurações → Baixar cópia** e, no outro, **Importar save**.
 
 ## Desenvolvimento
 ```bash

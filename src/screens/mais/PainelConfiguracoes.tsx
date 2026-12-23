@@ -1,3 +1,4 @@
+import { BaixarBackup } from '../../components/Backup';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
 import { exportarBase64 } from '../../game/save';
@@ -6,7 +7,7 @@ import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } 
 import { useJogo } from '../../store/jogo';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '2.0 (etapa 5)';
+export const VERSAO_JOGO = '2.1';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -160,9 +161,10 @@ export function PainelConfiguracoes() {
       )}
 
       <h3 className="subtitulo">Save</h3>
-      <p className="texto-2">O progresso fica salvo neste navegador. Use o código para levar o save para outro aparelho.</p>
+      <p className="texto-2">O progresso fica salvo neste navegador. Guarde uma cópia de vez em quando: ela também leva o jogo para outro aparelho.</p>
+      <BaixarBackup />
       <button className="botao botao-sec botao-largo" onClick={() => setExportado(exportarBase64(estado))}>
-        <span className="com-icone"><Icone nome="enviar" /> Exportar save</span>
+        <span className="com-icone"><Icone nome="enviar" /> Copiar como código</span>
       </button>
       {exportado && (
         <>
@@ -177,9 +179,22 @@ export function PainelConfiguracoes() {
       </button>
       {mostrarImportar && (
         <>
+          <label className="botao botao-sec botao-largo campo-arquivo">
+            <span className="com-icone"><Icone nome="pergaminho" /> Escolher a cópia baixada</span>
+            <input
+              type="file"
+              accept=".txt,text/plain"
+              onChange={async (e) => {
+                const arquivo = e.target.files?.[0];
+                e.target.value = '';
+                if (arquivo) setImportando(await arquivo.text());
+              }}
+            />
+          </label>
           <textarea
             className="campo-codigo"
-            placeholder="Cole aqui o código do save"
+            aria-label="Código do save"
+            placeholder="Ou cole aqui o código do save"
             value={importando}
             onChange={(e) => setImportando(e.target.value)}
             rows={4}

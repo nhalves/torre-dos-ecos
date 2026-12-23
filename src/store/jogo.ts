@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { compassoAtivo } from '../game/compasso';
-import { recolherMemoria } from '../game/memorias';
+import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
+import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { HEROI_POR_ID } from '../game/data/herois';
@@ -11,7 +12,7 @@ import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE } from '../game/data/itens';
-import { OFFLINE_MIN_S_JANELA } from '../game/config';
+import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
@@ -20,9 +21,10 @@ import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
 import type { ConstrucaoId, DestinoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
-import { importarBase64 } from '../game/save';
+import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
+import { PODE_VIRAR_APP } from '../pwa';
 import { emitir } from './eventos';
 import { gravarSave, lerSave } from './persistencia';
 
@@ -104,6 +106,8 @@ interface StoreJogo {
   devAplicar: (fn: (e: GameState) => GameState) => void;
   setConfig: (c: Partial<Configuracoes>) => void;
   importarSave: (codigo: string) => boolean;
+  baixarBackup: () => void;
+  conviteVisto: () => void;
   apagarProgresso: () => void;
   avancar: (dt: number) => void;
   salvar: () => void;
@@ -257,6 +261,33 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
     return true;
   },
+  baixarBackup: () => {
+    const agora = Date.now();
+    if (!PODE_VIRAR_APP) {
+      // a página de teste por link não pode baixar arquivos: copia o mesmo código
+      navigator.clipboard.writeText(exportarBase64(get().estado)).then(
+        () => {
+          set((s) => ({ estado: { ...s.estado, ultimoBackup: agora } }));
+          get().avisar('Código copiado. Guarde em um lugar seguro.', 'bom');
+        },
+        () => get().avisar('Não deu para copiar aqui.', 'ruim'),
+      );
+      return;
+    }
+    set((s) => ({ estado: { ...s.estado, ultimoBackup: agora } }));
+    get().salvar();
+    const dia = new Date(agora).toLocaleDateString('sv'); // aaaa-mm-dd, no fuso do aparelho
+    const url = URL.createObjectURL(new Blob([exportarBase64(get().estado)], { type: 'text/plain' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `torre-dos-ecos-${dia}.txt`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  },
+  conviteVisto: () => {
+    set((s) => ({ estado: { ...s.estado, conviteInstalar: true } }));
+    get().salvar();
+  },
   apagarProgresso: () => {
     set({ estado: criarEstadoInicial(), ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
     get().salvar();
@@ -320,6 +351,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
+      // memória solta não interrompe a luta: vai para o Diário. Só a que completa a região abre na hora.
+      if (e.tipo === 'memoria' && !e.completou) {
+        avisar(`${MEMORIA_POR_ID[e.id].titulo}: no Diário (${achadasNaRegiao(useJogo.getState().estado, e.regiao)} de ${COLECOES[e.regiao].memorias.length})`, 'bom', { icone: 'pergaminho' });
+        novidade = true;
+        continue;
+      }
       // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
       if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
       continue;
@@ -347,8 +384,8 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. Fique mais forte e volte.`, 'ruim', { icone: 'relogio' });
     else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
-      avisar(`${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}${e.desmontadoAuto ? ' (virou fragmentos)' : ''}`, 'raro', { icone: 'estrela', grupo: 'item' });
-    } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum') {
+      avisar(`${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}`, 'raro', { icone: 'estrela', grupo: 'item' });
+    } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum' && useJogo.getState().estado.inventario.length >= INVENTARIO_MAX) {
       avisar(`Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info', { icone: 'mochila' });
     }
   }

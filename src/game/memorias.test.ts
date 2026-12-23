@@ -63,7 +63,7 @@ describe('memórias', () => {
     delete velho.combate.melodia;
     velho.versaoSave = 3;
     const r = desserializar(JSON.stringify(velho));
-    expect(r.ok && r.estado).toMatchObject({ versaoSave: 5, memorias: [], cenas: [] });
+    expect(r.ok && r.estado).toMatchObject({ versaoSave: 6, memorias: [], cenas: [] });
   });
 
   it('as cenas da Regente vêm em ordem, uma por chefe', () => {

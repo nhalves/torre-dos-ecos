@@ -20,3 +20,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Etapa 3 — Jogar com as mãos.** Toque no compasso da música, uma habilidade por herói (com modo automático), chefes com golpe anunciado que dá para interromper e ritmo refeito depois do andar 30.
 - [x] **Etapa 4 — O mundo.** 20 monstros e 8 chefes próprios, luz e clima por região, uma regra por região, 20 memórias com bônus permanente, a história da Regente em 7 conversas (chefe a partir do andar 150) e trilha própria em cada região.
 - [x] **Etapa 5 — Longo prazo.** O grupo da última subida volta como eco e luta junto até perto de onde parou; expedições de 1, 4 e 8 horas com fragmentos e 12 lembranças dos heróis.
+- [x] **2.1 — Consertos e Sino justo.** Efeito real das compras do Sino, telas de notebook e celular, mochila que não perde Épico nem Lendário, cópia do save em arquivo, convite para instalar e acessibilidade dos painéis.

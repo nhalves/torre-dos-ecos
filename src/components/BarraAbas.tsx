@@ -1,6 +1,6 @@
 import type { NomeIcone } from '../game/data/icones';
 import { NOS_ECO } from '../game/data/arvore';
-import { podeComprarNo, prestigioLiberado } from '../game/prestigio';
+import { prestigioLiberado, valeComprarNo } from '../game/prestigio';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
 import { Icone } from './Icone';
 
@@ -15,7 +15,7 @@ export const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; tecla: string }[
 export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
-  const sinoPronto = useEstado((s) => prestigioLiberado(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
+  const sinoPronto = useEstado((s) => prestigioLiberado(s) || NOS_ECO.some((n) => valeComprarNo(s, n.id)));
   const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));
   const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila', vila: alguemVoltou, sino: sinoPronto && aba !== 'sino' };
   return (

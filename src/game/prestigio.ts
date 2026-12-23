@@ -10,6 +10,7 @@ import {
   MEMORIA_BONUS_ECOS,
   OURO_HERANCA_BASE,
   OURO_INICIAL,
+  PERDA_ACEITAVEL,
   PRESTIGIO_ANDAR_DESCONTO,
   PRESTIGIO_DIVISOR,
   PRESTIGIO_EXPOENTE,
@@ -22,7 +23,7 @@ import { ehAndarChefe } from './monstros';
 import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { regiaoCompleta } from './memorias';
-import { multEcos } from './multiplicadores';
+import { multOuroGlobal } from './multiplicadores';
 import type { EventoJogo, GameState, NoEcoId } from './types';
 
 export function prestigioLiberado(s: GameState): boolean {
@@ -66,6 +67,24 @@ export function podeComprarNo(s: GameState, id: NoEcoId): boolean {
   return !noNoMaximo(s, id) && s.ecos >= custoNo(s.arvoreEcos[id]);
 }
 
+/** Por quanto a compra multiplica dano e ouro agora, já descontados os Ecos gastos (1 = não muda). */
+export function efeitoDaCompra(s: GameState, id: NoEcoId): { dano: number; ouro: number } {
+  const ecos = Math.max(0, s.ecos - custoNo(s.arvoreEcos[id]));
+  const depois: GameState = { ...s, ecos, arvoreEcos: { ...s.arvoreEcos, [id]: s.arvoreEcos[id] + 1 } };
+  return { dano: calcularDPS(depois) / Math.max(1e-300, calcularDPS(s)), ouro: multOuroGlobal(depois) / multOuroGlobal(s) };
+}
+
+/**
+ * Compra que merece destaque. Fúria e Ganância precisam render mais do que tiram (o ouro da luta
+ * depende dos dois, por isso o produto); os outros bônus podem custar só um pouco da força.
+ */
+export function valeComprarNo(s: GameState, id: NoEcoId): boolean {
+  if (!podeComprarNo(s, id)) return false;
+  const e = efeitoDaCompra(s, id);
+  if (id === 'furia' || id === 'ganancia') return e.dano * e.ouro > 1.0001;
+  return e.dano >= 1 - PERDA_ACEITAVEL;
+}
+
 /** Gastar Ecos na árvore (o Eco gasto deixa de multiplicar dano e ouro). */
 export function comprarNo(estado: GameState, id: NoEcoId): GameState {
   if (!podeComprarNo(estado, id)) return estado;
@@ -84,10 +103,6 @@ export function andarInicialRun(s: GameState): number {
   let andar = Math.max(1, ANDARES_SALTO * s.arvoreEcos.salto);
   if (ehAndarChefe(andar)) andar--; // não começa de cara num chefe
   return Math.max(1, andar);
-}
-
-export function bonusEcosNaoGastos(s: GameState): number {
-  return multEcos(s) - 1;
 }
 
 /**

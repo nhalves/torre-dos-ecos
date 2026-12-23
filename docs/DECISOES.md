@@ -125,3 +125,11 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - O Sino chama de volta quem está em viagem, com a parte dos fragmentos já juntada. Quem já tinha voltado entrega tudo, inclusive a lembrança.
 - Expedições não têm prazo para receber nem prêmio por dia seguido: quem some por uma semana não perde nada.
 - Save versão 5: só campos novos (`expedicoes`, `lembrancas`, `ecoAnterior`). Quem vem da versão 4 só vê o eco depois do próximo Sino. Cópia do anterior em `torre-dos-ecos-save-antes-da-v5`.
+
+## Versão 2.1 — consertos e Sino justo
+- Fúria e Ganância acima do nível 2 quase sempre tiravam mais do que davam, porque o Eco gasto deixa de multiplicar. A regra não mudou; a tela mostra o efeito real em dano e ouro, e o destaque (dourado e bolinha) só aparece quando compensa (`valeComprarNo`). Na simulação de 10 subidas de 1 h, quem segue o destaque chega ao andar 130; antes parava perto do 60.
+- Mochila cheia: Épico e Lendário entram no lugar da peça mais fraca, ou passam do limite de 40 se só houver peças assim. "Desmontar sozinho" é opcional e poupa o que melhora alguém do grupo.
+- Memória solta vai para o Diário com um aviso; só a que completa a região abre na hora.
+- Cópia do save em arquivo, com a data da última cópia na confirmação do Sino e nas Configurações. O convite para instalar aparece uma vez, depois do primeiro chefe. No iPhone ele avisa que o jogo instalado tem um progresso separado do Safari.
+- Entre 1100 e 1599 px de largura o painel da luta usa duas linhas; a faixa única cortava o preço em 1366 px.
+- Save versão 6: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v6`.

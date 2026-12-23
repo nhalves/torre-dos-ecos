@@ -84,11 +84,38 @@ export function gerarItem(s: GameState, andar: number, chefe: boolean, rng: Rng,
   return { id, nome, slot, raridade: r, andar: Math.max(1, Math.floor(andar)), melhoria: 0, novo: true };
 }
 
-/** Coloca o item na mochila; se estiver cheia, desmonta na hora. */
+const RARAS: Raridade[] = ['epico', 'lendario'];
+
+/** A peça é das que o jogador mandou desmontar e não melhora ninguém do grupo. */
+function descartavel(s: GameState, item: Item): boolean {
+  const ate = s.configuracoes.desmontarAuto;
+  if (ate === 'nao' || RARIDADES.indexOf(item.raridade) > RARIDADES.indexOf(ate)) return false;
+  return !IDS_HEROIS.some((id) => s.herois[id].nivel > 0 && diferencaAoEquipar(s, item, id) > 0);
+}
+
+/** Tira da mochila a peça mais fraca que não seja Épica nem Lendária. */
+function tirarMaisFraca(s: GameState): void {
+  const [pior] = s.inventario
+    .filter((i) => !RARAS.includes(i.raridade))
+    .sort((a, b) => RARIDADES.indexOf(a.raridade) - RARIDADES.indexOf(b.raridade) || efeitoItem(a) - efeitoItem(b));
+  if (!pior) return;
+  s.inventario.splice(s.inventario.indexOf(pior), 1);
+  s.fragmentos += fragmentosDoItem(pior);
+}
+
+/**
+ * Coloca o item na mochila. Com ela cheia, as peças comuns, incomuns e raras são desmontadas na hora;
+ * Épico e Lendário sempre entram, no lugar da peça mais fraca (ou além do limite, se só houver peças assim).
+ */
 export function receberItem(s: GameState, item: Item, eventos: EventoJogo[]): void {
   s.estatisticas.itensObtidos++;
   if (item.raridade === 'lendario') s.estatisticas.lendariosObtidos++;
-  if (s.inventario.length >= INVENTARIO_MAX) {
+  const cheia = s.inventario.length >= INVENTARIO_MAX;
+  if (cheia && RARAS.includes(item.raridade)) {
+    tirarMaisFraca(s);
+    s.inventario.push(item);
+    eventos.push({ tipo: 'drop', item, desmontadoAuto: false });
+  } else if (cheia || descartavel(s, item)) {
     s.fragmentos += FRAGMENTOS_DESMONTAR[item.raridade];
     eventos.push({ tipo: 'drop', item, desmontadoAuto: true });
   } else {

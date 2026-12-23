@@ -18,6 +18,8 @@ function avisarOuvintes() {
 
 export function iniciarPwa(): void {
   if (import.meta.env.PROD) registerSW({ immediate: true });
+  // pede ao navegador para não apagar o save quando faltar espaço (o Firefox perguntaria à pessoa, então fica de fora)
+  if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     eventoInstalar = e as EventoInstalar;

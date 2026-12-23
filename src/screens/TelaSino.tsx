@@ -1,22 +1,25 @@
 import { useState } from 'react';
 import { arte } from '../arte';
+import { BaixarBackup } from '../components/Backup';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO, ECO_ALCANCE } from '../game/config';
 import { NOS_ECO } from '../game/data/arvore';
 import { formatarPercentual } from '../game/format';
+import { multEcos } from '../game/multiplicadores';
 import {
   andarInicialRun,
-  bonusEcosNaoGastos,
   custoNo,
   ecosAoPrestigiar,
+  efeitoDaCompra,
   efeitoNo,
   noNoMaximo,
   ouroInicialRun,
   podeComprarNo,
   prestigioLiberado,
   proximoAndarComMaisEcos,
+  valeComprarNo,
 } from '../game/prestigio';
 import type { NoEcoId } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -31,18 +34,34 @@ const LUGARES: Record<NoEcoId, [number, number]> = {
   sorte: [84, 74],
 };
 
+const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? v.toFixed(2).replace('.', ',') : fmt(v));
+
+function Mudanca({ nome, vezes }: { nome: string; vezes: number }) {
+  const d = vezes - 1;
+  if (Math.abs(d) < 0.0005) return <span>{nome} igual</span>;
+  return (
+    <strong className={d > 0 ? 'positivo' : 'negativo'}>
+      {nome} {d > 0 ? '+' : '−'}
+      {formatarPercentual(Math.round(Math.abs(d) * 1000) / 1000)}
+    </strong>
+  );
+}
+
 export function TelaSino() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const prestigiar = useJogo((s) => s.prestigiar);
   const comprarNo = useJogo((s) => s.comprarNo);
-  const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => podeComprarNo(estado, n.id))?.id ?? 'ganancia');
+  const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => valeComprarNo(estado, n.id))?.id ?? 'ganancia');
   const [confirmando, setConfirmando] = useState(false);
   const liberado = prestigioLiberado(estado);
   const ganho = ecosAoPrestigiar(estado);
   const no = NOS_ECO.find((n) => n.id === escolhido)!;
   const nivel = estado.arvoreEcos[escolhido];
   const cheio = noNoMaximo(estado, escolhido);
+  const pode = podeComprarNo(estado, escolhido);
+  const vale = valeComprarNo(estado, escolhido);
+  const efeito = pode ? efeitoDaCompra(estado, escolhido) : null;
 
   return (
     <section className="tela tela-sino">
@@ -62,7 +81,7 @@ export function TelaSino() {
           return (
             <button
               key={n.id}
-              className={`no ${nv > 0 ? 'aceso' : ''} ${podeComprarNo(estado, n.id) ? 'cabe' : ''} ${escolhido === n.id ? 'escolhido' : ''}`}
+              className={`no ${nv > 0 ? 'aceso' : ''} ${valeComprarNo(estado, n.id) ? 'cabe' : ''} ${escolhido === n.id ? 'escolhido' : ''}`}
               style={{ left: `${x}%`, top: `${y}%` }}
               aria-pressed={escolhido === n.id}
               onClick={() => setEscolhido(n.id)}
@@ -88,9 +107,14 @@ export function TelaSino() {
                 <span className="positivo">Nível {nivel + 1}: {efeitoNo(no.id, nivel + 1, fmt)}</span>
               </>
             )}
+            {efeito && (
+              <span className="no-efeito">
+                Efeito no grupo hoje: <Mudanca nome="dano" vezes={efeito.dano} />, <Mudanca nome="ouro" vezes={efeito.ouro} />
+              </span>
+            )}
           </div>
         </div>
-        <button className="botao botao-compra" disabled={!podeComprarNo(estado, no.id)} onClick={() => comprarNo(no.id)}>
+        <button className={`botao botao-compra ${pode && !vale ? 'botao-sec' : ''}`} disabled={!pode} onClick={() => comprarNo(no.id)}>
           {cheio ? (
             'Completo'
           ) : (
@@ -105,7 +129,7 @@ export function TelaSino() {
       </div>
       <p className="texto-2 sino-nota">
         {estado.ecos > 0
-          ? `Seus ${fmt(estado.ecos)} Ecos guardados já dão +${formatarPercentual(bonusEcosNaoGastos(estado))} de dano e ouro. Ao gastar, esse bônus diminui.`
+          ? `Seus ${fmt(estado.ecos)} Ecos guardados multiplicam dano e ouro por ${vezesEcos(multEcos(estado), fmt)}. Gastar diminui isso, e o dourado marca só o que compensa.`
           : 'Cada Eco guardado aumenta dano e ouro em 5%, um por cima do outro. Gastos aqui, viram bônus permanentes.'}
       </p>
 
@@ -165,6 +189,7 @@ export function TelaSino() {
           <p className="texto-2">
             A próxima subida começa no andar {andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.
           </p>
+          <BaixarBackup />
         </Painel>
       )}
     </section>

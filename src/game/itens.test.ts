@@ -79,6 +79,29 @@ describe('equipamentos', () => {
     expect(s.fragmentos).toBe(1);
     expect(ev.at(-1)).toMatchObject({ tipo: 'drop', desmontadoAuto: true });
   });
+  it('mochila cheia: Épico e Lendário entram no lugar da peça mais fraca', () => {
+    const s = criarEstadoInicial(0);
+    s.inventario = Array.from({ length: INVENTARIO_MAX }, (_, i) => item({ id: `k${i}`, raridade: i === 7 ? 'comum' : 'raro' }));
+    receberItem(s, item({ id: 'novo', raridade: 'lendario' }), []);
+    expect(s.inventario.length).toBe(INVENTARIO_MAX);
+    expect(s.inventario.some((i) => i.id === 'novo')).toBe(true);
+    expect(s.inventario.some((i) => i.id === 'k7')).toBe(false);
+    expect(s.fragmentos).toBe(1);
+    s.inventario = s.inventario.map((i) => ({ ...i, raridade: 'epico' }));
+    receberItem(s, item({ id: 'outro', raridade: 'epico' }), []);
+    expect(s.inventario.length).toBe(INVENTARIO_MAX + 1); // só havia peças raras: passa do limite, não perde nada
+  });
+  it('desmontar sozinho só pega a raridade escolhida e o que não melhora ninguém', () => {
+    const s = criarEstadoInicial(0);
+    s.configuracoes.desmontarAuto = 'comum';
+    receberItem(s, item({ id: 'a' }), []); // Bruna está sem arma: melhora
+    expect(s.inventario.length).toBe(1);
+    s.herois.bruna.equip.arma = item({ id: 'b', raridade: 'raro' });
+    receberItem(s, item({ id: 'c' }), []);
+    expect(s.inventario.length).toBe(1);
+    receberItem(s, item({ id: 'd', raridade: 'incomum' }), []);
+    expect(s.inventario.length).toBe(2);
+  });
   it('equipar troca com o item antigo e muda o DPS', () => {
     const s = criarEstadoInicial(0);
     s.inventario = [item({ id: 'a', raridade: 'lendario', andar: 100 }), item({ id: 'b' })];

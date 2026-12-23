@@ -82,7 +82,11 @@ export interface Configuracoes {
   volumeEfeitos: number; // 0 a 1
   habilidadesAuto: boolean;
   efeitos: Efeitos; // quantidade de partículas e animações
+  desmontarAuto: DesmontarAuto;
 }
+
+/** Até que raridade as peças que não melhoram ninguém viram fragmentos sozinhas. */
+export type DesmontarAuto = 'nao' | 'comum' | 'incomum';
 
 export interface Expedicao {
   destino: DestinoId;
@@ -152,6 +156,8 @@ export interface GameState {
   combate: Combate;
   proximoId: number;
   ultimoSave: number;
+  ultimoBackup: number; // quando o save foi copiado para fora do navegador (0 = nunca)
+  conviteInstalar: boolean; // o convite para instalar já apareceu
   versaoSave: number;
 }
 

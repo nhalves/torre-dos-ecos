@@ -11,7 +11,7 @@ import { equiparMelhores } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
 import { calcularDPS } from '../game/herois';
 import { diferencaAoEquipar, efeitoItem, fragmentosDoItem, multOuroAmuletos } from '../game/itens';
-import type { Slot } from '../game/types';
+import type { DesmontarAuto, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, PainelItem } from './itemUi';
 
@@ -23,11 +23,18 @@ const FILTROS: { valor: Filtro; rotulo: string }[] = [
   { valor: 'amuleto', rotulo: 'Amuletos' },
 ];
 
+const AUTO: { valor: DesmontarAuto; rotulo: string }[] = [
+  { valor: 'nao', rotulo: 'Não' },
+  { valor: 'comum', rotulo: 'Comuns' },
+  { valor: 'incomum', rotulo: 'Até Incomuns' },
+];
+
 export function TelaMochila() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const aplicarMelhores = useJogo((s) => s.equiparMelhores);
   const desmontarRaridade = useJogo((s) => s.desmontarRaridade);
+  const setConfig = useJogo((s) => s.setConfig);
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [aberto, setAberto] = useState<string | null>(null);
   const [limpando, setLimpando] = useState(false);
@@ -91,14 +98,14 @@ export function TelaMochila() {
         <span className="texto-2">
           {inventario.length} de {INVENTARIO_MAX} espaços
         </span>
-        <button className="botao botao-sec" disabled={inventario.length === 0} onClick={() => setLimpando(true)}>
-          Desmontar vários
+        <button className="botao botao-sec" onClick={() => setLimpando(true)}>
+          Desmontar
         </button>
       </div>
 
       {aberto && <PainelItem itemId={aberto} aoFechar={() => setAberto(null)} />}
       {limpando && (
-        <Painel titulo="Desmontar vários" aoFechar={() => setLimpando(false)}>
+        <Painel titulo="Desmontar" aoFechar={() => setLimpando(false)}>
           <p className="texto-2">As peças da mochila viram fragmentos, que servem para melhorar as outras. O que os heróis usam não é afetado.</p>
           {RARIDADES.slice(0, 3).map((r) => {
             const lista = inventario.filter((i) => i.raridade === r);
@@ -116,6 +123,9 @@ export function TelaMochila() {
               </button>
             );
           })}
+          <h3 className="subtitulo">Desmontar sozinho</h3>
+          <Segmentos rotulo="Desmontar sozinho" opcoes={AUTO} valor={estado.configuracoes.desmontarAuto} aoMudar={(desmontarAuto) => setConfig({ desmontarAuto })} />
+          <p className="texto-2">Vale para as próximas peças que não melhoram ninguém do grupo. Épico e Lendário nunca são desmontados sozinhos.</p>
         </Painel>
       )}
     </section>

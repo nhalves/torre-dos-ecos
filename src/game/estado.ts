@@ -115,10 +115,13 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       volumeEfeitos: 0.8,
       habilidadesAuto: false,
       efeitos: 'auto',
+      desmontarAuto: 'nao',
     },
     combate: combateInicial(),
     proximoId: 1,
     ultimoSave: agora,
+    ultimoBackup: 0,
+    conviteInstalar: false,
     versaoSave: VERSAO_SAVE,
   };
 }

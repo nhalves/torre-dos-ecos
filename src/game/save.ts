@@ -93,6 +93,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   3: (s) => s,
   // v5: eco da subida anterior e expedições (só campos novos)
   4: (s) => s,
+  // v6: desmontar automático, data do último backup e convite para instalar (só campos novos)
+  5: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -141,6 +143,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;
     if (conf.efeitos !== 'completo' && conf.efeitos !== 'leve') conf.efeitos = 'auto';
+    if (conf.desmontarAuto !== 'comum' && conf.desmontarAuto !== 'incomum') conf.desmontarAuto = 'nao';
     conf.volumeMusica = Math.min(1, conf.volumeMusica);
     conf.volumeEfeitos = Math.min(1, conf.volumeEfeitos);
     estado.andarAtual = Math.floor(estado.andarAtual);

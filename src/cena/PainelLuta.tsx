@@ -73,8 +73,8 @@ export function PainelLuta() {
           {modo === 'max' ? 'Máx' : `×${modo}`}
         </button>
         {chefeEspera ? (
-          <button className="ficha desafio" {...aoAcionar(desafiar)}>
-            <Icone nome="coroa" tam={18} /> Desafiar chefe
+          <button className="ficha desafio" aria-label="Desafiar chefe" {...aoAcionar(desafiar)}>
+            <Icone nome="coroa" tam={18} /> Desafiar
           </button>
         ) : (
           <button className={`ficha ${combate.autoSubir ? 'ligada' : ''}`} aria-pressed={combate.autoSubir} {...aoAcionar(combate.autoSubir ? alternarAuto : desafiar)}>

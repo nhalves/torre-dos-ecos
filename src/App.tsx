@@ -4,6 +4,7 @@ import { PainelLuta } from './cena/PainelLuta';
 import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
 import { BarraAbas } from './components/BarraAbas';
 import { BemVindo } from './components/BemVindo';
+import { ConviteInstalar } from './components/ConviteInstalar';
 import { Historia } from './components/Historia';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
@@ -63,6 +64,7 @@ export default function App() {
       <BarraAbas aba={aba} semTorre={larga} />
       <Paineis />
       <Toasts />
+      <ConviteInstalar />
       <Historia />
       <BemVindo />
       <AnimacaoPrestigio />

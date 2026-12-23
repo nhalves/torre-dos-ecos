@@ -471,7 +471,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
             <span>{Math.ceil(tempo)} s</span>
           </div>
         ) : (
-          <div className="passos" aria-label={`${monstrosNoAndar} de ${MONSTROS_POR_ANDAR} monstros`}>
+          <div className="passos" role="img" aria-label={`${monstrosNoAndar} de ${MONSTROS_POR_ANDAR} monstros`}>
             {Array.from({ length: MONSTROS_POR_ANDAR }, (_, i) => (
               <span key={i} className={i < monstrosNoAndar ? 'feito' : ''} />
             ))}

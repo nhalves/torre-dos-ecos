@@ -1,5 +1,6 @@
 import { Icone } from './Icone';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
+import { useFocoPreso } from './foco';
 import { useVoltarFecha } from './voltar';
 
 interface Props {
@@ -14,11 +15,13 @@ interface Props {
 /** Painel que sobe de baixo (bottom sheet). */
 export function Painel({ titulo, aoFechar, children, rodape, classe = '' }: Props) {
   useVoltarFecha(true, aoFechar);
+  const ref = useFocoPreso<HTMLDivElement>();
+  const id = useId();
   return (
     <div className="painel-fundo" onClick={aoFechar}>
-      <div className={`painel ${classe}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div ref={ref} tabIndex={-1} className={`painel ${classe}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
         <div className="painel-topo">
-          <div className="painel-titulo">{titulo}</div>
+          <div className="painel-titulo" id={id}>{titulo}</div>
           <button className="painel-fechar" aria-label="Fechar" onClick={aoFechar}>
             <Icone nome="fechar" tam={24} />
           </button>

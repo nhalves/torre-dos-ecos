@@ -687,6 +687,24 @@ body:has(.painel) .app .toasts {
   flex: 0 0 100%;
 }
 
+/* até 1600 px uma faixa só não cabe: comandos em cima, heróis e melhor compra embaixo */
+@media (min-width: 1100px) and (max-width: 1599px) and (min-height: 561px) {
+  .app.larga .painel-luta {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+    gap: 8px 14px;
+  }
+
+  .app.larga .luta-linha {
+    grid-column: 1 / -1;
+    max-width: none;
+    flex-wrap: nowrap;
+  }
+
+  .app.larga .luta-dano {
+    flex: 1;
+  }
+}
+
 @media (max-width: 1099px), (max-height: 560px) {
   .app.larga .painel-luta {
     grid-template-columns: 1fr;
@@ -876,9 +894,16 @@ body:has(.painel) .app .toasts {
   border-radius: 50%;
   background: conic-gradient(rgba(4, 14, 16, 0.82) var(--falta), rgba(4, 14, 16, 0.35) 0);
   color: #fff;
+  padding-top: 20px;
   font-size: 18px;
   font-weight: 800;
+  line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* recarregando: ícone em cima, segundos embaixo */
+.habilidade:has(.habilidade-recarga):not(.em-uso) > .icone {
+  transform: translateY(-10px) scale(0.72);
 }
 
 .habilidade.em-uso .habilidade-recarga {
@@ -920,6 +945,11 @@ body:has(.painel) .app .toasts {
 
 .habilidade.nao-sabe kbd {
   display: none;
+}
+
+/* mais alto, para não cobrir os heróis das pontas */
+.app.larga .habilidades {
+  bottom: 27%;
 }
 
 .app.larga .habilidades.esq {
@@ -1041,7 +1071,7 @@ body:has(.painel) .app .toasts {
   }
 
   .habilidades {
-    bottom: 15%;
+    bottom: 21%;
     gap: 3px;
   }
 
@@ -1066,7 +1096,7 @@ body:has(.painel) .app .toasts {
     height: 48px;
   }
 
-  .habilidades {
+  .app.larga .habilidades {
     bottom: 6px;
     gap: 3px;
   }
@@ -1556,4 +1586,14 @@ body:has(.painel) .app .toasts {
 .retrato-viagem {
   position: absolute;
   color: var(--eco);
+}
+
+/* no celular, com o eco presente a linha dele já diz do que é o número */
+.app:not(.larga) .luta-dano:has(.luta-eco) .texto-2 {
+  display: none;
+}
+
+.painel:focus,
+.modal:focus {
+  outline: none;
 }

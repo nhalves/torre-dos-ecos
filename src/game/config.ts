@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 5;
+export const VERSAO_SAVE = 6;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -179,6 +179,7 @@ export const ECOS_INTEIROS = 100; // acima disso cada Eco soma menos, senão o j
 export const MULT_ECOS_MAX = 1e60;
 export const BONUS_GANANCIA = 0.25;
 export const BONUS_FURIA = 0.25;
+export const PERDA_ACEITAVEL = 0.1; // bônus que não dá dano nem ouro só ganha destaque se custar menos que isto do grupo
 export const HORAS_PACIENCIA = 2;
 export const OURO_HERANCA_BASE = 1000;
 export const ANDARES_SALTO = 5;
