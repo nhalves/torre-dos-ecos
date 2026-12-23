@@ -22,7 +22,7 @@ export function BemVindo() {
         </p>
         <div className="ganhos">
           <div className="linha-entre">
-            <span className="com-icone"><Icone nome="tenda" /> Acampamento</span>
+            <span className="com-icone"><Icone nome="tenda" /> Vila</span>
             <span className="ouro"><Icone nome="ouro" tam={16} /> {fmt(g.ouroAcampamento)}</span>
           </div>
           <div className="linha-entre">

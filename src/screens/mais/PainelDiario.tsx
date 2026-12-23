@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import { Icone } from '../../components/Icone';
+import { Segmentos } from '../../components/Segmentos';
+import { useFormato } from '../../components/useFormato';
+import { CONQUISTAS } from '../../game/data/conquistas';
+import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
+import { formatarTempo } from '../../game/format';
+import { descricaoMissao, progressoMissao } from '../../game/progresso';
+import { useJogo } from '../../store/jogo';
+
+type Parte = 'missoes' | 'conquistas' | 'numeros';
+
+export function PainelDiario() {
+  const [parte, setParte] = useState<Parte>('missoes');
+  return (
+    <>
+      <Segmentos
+        rotulo="Parte do diário"
+        opcoes={[
+          { valor: 'missoes', rotulo: 'Missões' },
+          { valor: 'conquistas', rotulo: 'Conquistas' },
+          { valor: 'numeros', rotulo: 'Números' },
+        ]}
+        valor={parte}
+        aoMudar={setParte}
+      />
+      {parte === 'missoes' && (
+        <>
+          <Missoes />
+          <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
+        </>
+      )}
+      {parte === 'conquistas' && <Conquistas />}
+      {parte === 'numeros' && <Numeros />}
+    </>
+  );
+}
+
+export function Missoes() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  return (
+    <div className="missoes">
+      {estado.missoes.map((m) => {
+        const p = progressoMissao(estado, m);
+        const andar = m.tipo === 'alcancarAndar';
+        return (
+          <div key={m.id} className="missao">
+            <div className="linha-entre">
+              <strong>{descricaoMissao(m, fmt)}</strong>
+              <span className="com-icone missao-premio">
+                <Icone nome={m.recompensa.tipo === 'ouro' ? 'ouro' : 'fragmento'} tam={16} classe={m.recompensa.tipo === 'ouro' ? 'ouro' : 'eco'} /> {fmt(m.recompensa.valor)}
+              </span>
+            </div>
+            <div className="barra-mini grossa">
+              <div style={{ width: `${(p / m.alvo) * 100}%` }} />
+            </div>
+            <span className="texto-2">{andar ? `Você está no andar ${estado.andarMax}` : `${fmt(p)} de ${fmt(m.alvo)}`}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Conquistas() {
+  const feitas = useJogo((s) => s.estado.conquistas);
+  const lista = [...CONQUISTAS].sort((a, b) => Number(feitas.includes(b.id)) - Number(feitas.includes(a.id)));
+  return (
+    <>
+      <p>
+        <strong className="numero-forte">
+          {feitas.length} de {CONQUISTAS.length}
+        </strong>{' '}
+        <span className="texto-2">e cada uma dá +1% de dano</span>
+      </p>
+      <div className="medalhas">
+        {lista.map((c) => {
+          const ok = feitas.includes(c.id);
+          return (
+            <div key={c.id} className={`medalha ${ok ? 'feita' : ''}`}>
+              <span className="medalha-disco">
+                <Icone nome={ok ? c.icone : 'cadeado'} tam={26} />
+              </span>
+              <strong>{c.nome}</strong>
+              <span className="texto-2">{c.descricao}</span>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Numeros() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const e = estado.estatisticas;
+  const construcoes = IDS_CONSTRUCOES.reduce((t, id) => t + e.construcoesCompradas[id], 0);
+  const grupos: [string, [string, string][]][] = [
+    [
+      'Esta subida',
+      [
+        ['Andar mais alto', fmt(estado.andarMax)],
+        ['Ouro ganho', fmt(e.ouroNaRun)],
+        ['Duração', formatarTempo((Date.now() - e.inicioRun) / 1000)],
+      ],
+    ],
+    [
+      'Desde o começo',
+      [
+        ['Andar mais alto', fmt(e.andarMaxHistorico)],
+        ['Ouro ganho', fmt(e.ouroTotal)],
+        ['Tempo jogado', formatarTempo(e.tempoJogadoS)],
+        ['Vezes que o Sino tocou', fmt(e.prestigios)],
+        ['Ecos ganhos', fmt(e.ecosTotais)],
+        ['Missões concluídas', fmt(e.missoesConcluidas)],
+      ],
+    ],
+    [
+      'Na luta',
+      [
+        ['Monstros vencidos', fmt(e.monstrosDerrotados)],
+        ['Chefes vencidos', fmt(e.chefesDerrotados)],
+        ['Chefes que resistiram', fmt(e.chefesFalhados)],
+        ['Toques', fmt(e.toques)],
+      ],
+    ],
+    [
+      'Grupo e vila',
+      [
+        ['Níveis de heróis comprados', fmt(e.niveisComprados)],
+        ['Construções compradas', fmt(construcoes)],
+        ['Peças encontradas', fmt(e.itensObtidos)],
+        ['Peças lendárias', fmt(e.lendariosObtidos)],
+        ['Melhorias feitas', fmt(e.melhoriasFeitas)],
+      ],
+    ],
+  ];
+  return (
+    <>
+      {grupos.map(([titulo, linhas]) => (
+        <section key={titulo}>
+          <h3 className="subtitulo">{titulo}</h3>
+          {linhas.map(([rotulo, valor]) => (
+            <div key={rotulo} className="linha-entre linha-stat">
+              <span>{rotulo}</span>
+              <strong>{valor}</strong>
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
+}

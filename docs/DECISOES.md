@@ -89,3 +89,13 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Efeitos: "Automático" passa para leve quando o sistema pede menos movimento ou quando o jogo fica abaixo de 36 quadros por segundo por 6 s. Vale só para a sessão.
 - Save versão 2: só ganhou opções novas. Antes da conversão, o save antigo é copiado intacto para `torre-dos-ecos-save-antes-da-v2`. Há também uma cópia reserva, no máximo a cada 5 min, usada se o save principal estragar. Um save de versão mais nova é recusado e guardado em `torre-dos-ecos-save-corrompido`.
 - `node scripts/gerar-arquivo-unico.mjs <saida.html>` gera o jogo em um HTML só, para testar por link antes de publicar.
+
+## Versão 2.0, etapa 2 — interface inteira
+- Nenhuma regra ou número do jogo mudou, e o formato do save é o mesmo (versão 2).
+- O dourado só aparece em ouro e no que dá para comprar agora. O verde marca seleção e melhoria.
+- Raridade aparece pela cor e pelo número de pontos (1 a 5), para não depender só da cor.
+- "Equipar melhores" (`src/game/equipar.ts`) monta o grupo com o que há na mochila e em uso, e mostra o ganho antes de aplicar.
+- O nome "Acampamento" virou "Vila" na interface; no código e no save continua `construcoes`/`acampamento`.
+- O prestígio aparece para o jogador como "Tocar o Sino".
+- Avisos: no topo quando há um painel aberto ou fora da luta, para nunca cobrir botões de compra.
+- Atalhos (`src/useAtalhos.ts`): Espaço ataca, 1 a 6 sobem heróis, B compra o melhor, H/V/M/S trocam de aba, A abre o mapa, D o diário, Esc fecha.

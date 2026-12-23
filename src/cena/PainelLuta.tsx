@@ -30,7 +30,7 @@ export function PainelLuta() {
   const modo = useJogo((s) => s.modoCompra);
   const setModo = useJogo((s) => s.setModoCompra);
   const comprarHeroi = useJogo((s) => s.comprarHeroi);
-  const comprarConstrucao = useJogo((s) => s.comprarConstrucao);
+  const comprarMelhor = useJogo((s) => s.comprarMelhor);
   const alternarAuto = useJogo((s) => s.alternarAutoSubir);
   const desafiar = useJogo((s) => s.desafiarChefe);
 
@@ -45,11 +45,6 @@ export function PainelLuta() {
     const nome = HEROI_POR_ID[sug.id].nome;
     acaoSug = estado.herois[sug.id].nivel === 0 ? `Recrutar ${nome}` : `${nome} +${sug.quantidade}`;
   } else if (sug) acaoSug = `${CONSTRUCAO_POR_ID[sug.id].nome} +${sug.quantidade}`;
-  const comprarSug = () => {
-    if (!sug?.podeComprar) return;
-    if (sug.tipo === 'heroi') comprarHeroi(sug.id);
-    else comprarConstrucao(sug.id);
-  };
 
   return (
     <div className="painel-luta">
@@ -103,10 +98,10 @@ export function PainelLuta() {
       </div>
 
       {sug && (
-        <button className={`melhor ${sug.podeComprar ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarSug)}>
+        <button className={`melhor ${sug.podeComprar ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarMelhor)}>
           {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
           <span className="melhor-texto">
-            <small>{sug.podeComprar ? 'Melhor compra agora' : 'Juntando para'}</small>
+            <small>{sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
             {acaoSug}
           </span>
           <span className="melhor-custo">

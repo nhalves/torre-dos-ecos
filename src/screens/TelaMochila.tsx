@@ -1,195 +1,123 @@
+import { useMemo, useState } from 'react';
+import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
-import { arte } from '../arte';
-import { useState } from 'react';
 import { Painel } from '../components/Painel';
+import { Segmentos } from '../components/Segmentos';
 import { useFormato } from '../components/useFormato';
-import { INVENTARIO_MAX } from '../game/config';
-import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
-import { ICONE_SLOT, NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { INVENTARIO_MAX, RARIDADES } from '../game/config';
+import { HEROIS } from '../game/data/herois';
+import { NOMES_RARIDADE } from '../game/data/itens';
+import { equiparMelhores } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
-import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem } from '../game/itens';
-import type { Item, Raridade, Slot } from '../game/types';
+import { calcularDPS } from '../game/herois';
+import { diferencaAoEquipar, efeitoItem, fragmentosDoItem, multOuroAmuletos } from '../game/itens';
+import type { Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { efeitoCurto, PainelItem } from './itemUi';
 
-const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
-const ORDEM: Record<Raridade, number> = { lendario: 0, epico: 1, raro: 2, incomum: 3, comum: 4 };
-
-export function descricaoEfeito(item: Item): string {
-  const p = formatarPercentual(efeitoItem(item));
-  return item.slot === 'amuleto' ? `+${p} ouro por monstro (grupo)` : `+${p} dano do herói`;
-}
-
-function CartaoItem({ item, aoTocar }: { item: Item; aoTocar: () => void }) {
-  return (
-    <button className={`item r-${item.raridade}`} onClick={aoTocar}>
-      {item.novo && <span className="item-novo">novo</span>}
-      <Icone nome={ICONE_SLOT[item.slot]} tam={28} />
-      <span className="item-nivel">
-        Nv {item.andar}
-        {item.melhoria > 0 && ` +${item.melhoria}`}
-      </span>
-    </button>
-  );
-}
+type Filtro = 'todos' | Slot;
+const FILTROS: { valor: Filtro; rotulo: string }[] = [
+  { valor: 'todos', rotulo: 'Todos' },
+  { valor: 'arma', rotulo: 'Armas' },
+  { valor: 'armadura', rotulo: 'Armaduras' },
+  { valor: 'amuleto', rotulo: 'Amuletos' },
+];
 
 export function TelaMochila() {
+  const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
+  const aplicarMelhores = useJogo((s) => s.equiparMelhores);
   const desmontarRaridade = useJogo((s) => s.desmontarRaridade);
-  const [selecionado, setSelecionado] = useState<string | null>(null);
-  const [confirmarComuns, setConfirmarComuns] = useState(false);
+  const [filtro, setFiltro] = useState<Filtro>('todos');
+  const [aberto, setAberto] = useState<string | null>(null);
+  const [limpando, setLimpando] = useState(false);
+  const { inventario, herois, conquistas, ecos } = estado;
 
-  const recrutados = HEROIS.filter((h) => estado.herois[h.id].nivel > 0 || SLOTS.some((s) => estado.herois[h.id].equip[s]));
-  const itens = [...estado.inventario].sort((a, b) => ORDEM[a.raridade] - ORDEM[b.raridade] || efeitoItem(b) - efeitoItem(a));
-  const comuns = estado.inventario.filter((i) => i.raridade === 'comum').length;
+  // só refaz a conta quando algo que muda o resultado mudou, não a cada atualização da tela
+  const ganho = useMemo(() => {
+    const novo = equiparMelhores(estado);
+    if (novo === estado) return null;
+    return { dano: calcularDPS(novo) / Math.max(1e-9, calcularDPS(estado)) - 1, ouro: multOuroAmuletos(novo) / multOuroAmuletos(estado) - 1 };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inventario.length, JSON.stringify(herois), conquistas.length, ecos]);
+
+  const usaveis = HEROIS.filter((h) => herois[h.id].nivel > 0);
+  const itens = inventario
+    .filter((i) => filtro === 'todos' || i.slot === filtro)
+    .sort((a, b) => RARIDADES.indexOf(b.raridade) - RARIDADES.indexOf(a.raridade) || efeitoItem(b) - efeitoItem(a));
 
   return (
     <section className="tela">
       <div className="linha-entre">
         <h2 className="titulo-tela">Mochila</h2>
-        <span className="nome com-icone"><Icone nome="fragmento" tam={16} /> {estado.fragmentos} fragmentos</span>
+        <span className="com-icone">
+          <Icone nome="fragmento" classe="eco" /> <strong className="numero-forte">{fmt(estado.fragmentos)}</strong> <span className="texto-2">fragmentos</span>
+        </span>
       </div>
 
-      <h3 className="subtitulo">Equipados</h3>
-      {recrutados.map((h) => (
-        <div key={h.id} className="cartao linha equipados">
-          <img className="rosto pequeno" src={arte(`rosto-${h.id}`)} alt={h.nome} />
-          <div className="slots">
-            {SLOTS.map((slot) => {
-              const it = estado.herois[h.id].equip[slot];
-              return it ? (
-                <CartaoItem key={slot} item={it} aoTocar={() => setSelecionado(it.id)} />
-              ) : (
-                <div key={slot} className="item vazio-slot" title={NOMES_SLOT[slot]}>
-                  <Icone nome={ICONE_SLOT[slot]} tam={26} />
-                  <span className="item-nivel">{NOMES_SLOT[slot]}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+      <button className="melhor-equipar" disabled={!ganho} onClick={aplicarMelhores}>
+        <Icone nome="espadas" tam={26} />
+        <span className="cresce">
+          {ganho ? 'Equipar melhores' : 'O grupo já usa o melhor que tem'}
+          {ganho && (
+            <small>
+              {[ganho.dano > 0.0005 && `+${formatarPercentual(ganho.dano)} de dano`, ganho.ouro > 0.0005 && `+${formatarPercentual(ganho.ouro)} de ouro por monstro`].filter(Boolean).join(' e ') || 'Reorganiza as peças do grupo'}
+            </small>
+          )}
+        </span>
+      </button>
 
-      <div className="linha-entre">
-        <h3 className="subtitulo">
-          Itens ({estado.inventario.length}/{INVENTARIO_MAX})
-        </h3>
-        <button className="botao botao-sec" disabled={comuns === 0} onClick={() => setConfirmarComuns(true)}>
-          Desmontar Comuns ({comuns})
-        </button>
-      </div>
+      <Segmentos rotulo="Filtrar por tipo" opcoes={FILTROS} valor={filtro} aoMudar={setFiltro} />
+
       {itens.length === 0 ? (
-        <p className="vazio">Nenhum item ainda. Monstros têm 3% de chance de deixar equipamento e chefes sempre deixam.</p>
+        <p className="vazio">{inventario.length === 0 ? 'Mochila vazia. Monstros deixam peças de vez em quando, e chefes sempre deixam uma.' : 'Nada deste tipo por enquanto.'}</p>
       ) : (
         <div className="grade-itens">
-          {itens.map((i) => (
-            <CartaoItem key={i.id} item={i} aoTocar={() => setSelecionado(i.id)} />
-          ))}
+          {itens.map((i) => {
+            const melhora = usaveis.some((h) => diferencaAoEquipar(estado, i, h.id) > 0.0005);
+            return (
+              <button key={i.id} className={`item r-${i.raridade}`} onClick={() => setAberto(i.id)} aria-label={`${i.nome}, ${NOMES_RARIDADE[i.raridade]}, ${efeitoCurto(i)}`}>
+                <FiguraItem item={i} />
+                <span className="item-valor">+{formatarPercentual(efeitoItem(i))}</span>
+                {i.melhoria > 0 && <span className="item-melhoria">+{i.melhoria}</span>}
+                {i.novo ? <span className="item-novo">novo</span> : melhora && <span className="selo-melhor"><Icone nome="subir" tam={14} rotulo="Melhora alguém do grupo" /></span>}
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {selecionado && <PainelItem itemId={selecionado} aoFechar={() => setSelecionado(null)} />}
-      {confirmarComuns && (
-        <Painel titulo="Desmontar todos os Comuns?" aoFechar={() => setConfirmarComuns(false)}>
-          <p>
-            {comuns} {comuns === 1 ? 'item Comum vira' : 'itens Comuns viram'} fragmentos. Itens equipados não são afetados.
-          </p>
-          <button
-            className="botao botao-perigo botao-largo"
-            onClick={() => {
-              desmontarRaridade('comum');
-              setConfirmarComuns(false);
-            }}
-          >
-            Desmontar
-          </button>
-        </Painel>
-      )}
-    </section>
-  );
-}
-
-function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void }) {
-  const fmt = useFormato();
-  const estado = useJogo((s) => s.estado);
-  const equipar = useJogo((s) => s.equipar);
-  const desequipar = useJogo((s) => s.desequipar);
-  const desmontar = useJogo((s) => s.desmontar);
-  const melhorar = useJogo((s) => s.melhorar);
-  const local = acharItem(estado, itemId);
-  if (!local) return null;
-  const { item, heroi } = local;
-  const custo = custoMelhoria(item);
-  const herois = HEROIS.filter((h) => estado.herois[h.id].nivel > 0);
-
-  return (
-    <Painel titulo={<span className={`t-${item.raridade}`}>{item.nome}</span>} aoFechar={aoFechar}>
-      <div className="linha">
-        <div className={`item grande r-${item.raridade}`}>
-          <Icone nome={ICONE_SLOT[item.slot]} tam={28} />
-        </div>
-        <div className="cresce">
-          <div className={`nome t-${item.raridade}`}>
-            {NOMES_RARIDADE[item.raridade]} · {NOMES_SLOT[item.slot]}
-          </div>
-          <div className="texto-2">
-            Nível {item.andar} · Melhoria +{item.melhoria}
-          </div>
-          <div className="efeito">{descricaoEfeito(item)}</div>
-          {heroi && <div className="texto-2">Equipado em {HEROI_POR_ID[heroi].nome}</div>}
-        </div>
+      <div className="linha-entre mochila-pe">
+        <span className="texto-2">
+          {inventario.length} de {INVENTARIO_MAX} espaços
+        </span>
+        <button className="botao botao-sec" disabled={inventario.length === 0} onClick={() => setLimpando(true)}>
+          Desmontar vários
+        </button>
       </div>
 
-      {!heroi && (
-        <>
-          <h3 className="subtitulo">Equipar em</h3>
-          {herois.map((h) => {
-            const dif = diferencaAoEquipar(estado, item, h.id);
-            const atual = estado.herois[h.id].equip[item.slot];
+      {aberto && <PainelItem itemId={aberto} aoFechar={() => setAberto(null)} />}
+      {limpando && (
+        <Painel titulo="Desmontar vários" aoFechar={() => setLimpando(false)}>
+          <p className="texto-2">As peças da mochila viram fragmentos, que servem para melhorar as outras. O que os heróis usam não é afetado.</p>
+          {RARIDADES.slice(0, 3).map((r) => {
+            const lista = inventario.filter((i) => i.raridade === r);
+            const total = lista.reduce((t, i) => t + fragmentosDoItem(i), 0);
             return (
-              <button
-                key={h.id}
-                className="botao botao-sec botao-largo botao-equipar"
-                onClick={() => {
-                  equipar(item.id, h.id);
-                  aoFechar();
-                }}
-              >
-                <span>
-                  {h.nome}
-                  <span className="texto-2"> {atual ? `(troca ${atual.nome})` : '(vazio)'}</span>
+              <button key={r} className="linha-item" disabled={lista.length === 0} onClick={() => desmontarRaridade(r)}>
+                <span className={`cresce t-${r}`}>
+                  <strong>
+                    {NOMES_RARIDADE[r]} ({lista.length})
+                  </strong>
                 </span>
-                <span className={dif >= 0 ? 'positivo' : 'negativo'}>
-                  {dif >= 0 ? '+' : ''}
-                  {formatarPercentual(dif)}
+                <span className="com-icone">
+                  <Icone nome="fragmento" tam={16} /> +{fmt(total)}
                 </span>
               </button>
             );
           })}
-        </>
+        </Painel>
       )}
-
-      <div className="linha acoes-item">
-        <button className="botao cresce" disabled={custo === null || estado.fragmentos < custo} onClick={() => melhorar(item.id)}>
-          <span>{custo === null ? 'Melhoria máxima' : `Melhorar para +${item.melhoria + 1}`}</span>
-          {custo !== null && <span className="preco"><Icone nome="fragmento" tam={16} /> {fmt(custo)}</span>}
-        </button>
-        {heroi ? (
-          <button className="botao botao-sec cresce" onClick={() => desequipar(heroi, item.slot)}>
-            Desequipar
-          </button>
-        ) : (
-          <button
-            className="botao botao-perigo cresce"
-            onClick={() => {
-              desmontar(item.id);
-              aoFechar();
-            }}
-          >
-            <span>Desmontar</span>
-            <span className="preco"><Icone nome="fragmento" tam={16} /> +{fragmentosDoItem(item)}</span>
-          </button>
-        )}
-      </div>
-    </Painel>
+    </section>
   );
 }

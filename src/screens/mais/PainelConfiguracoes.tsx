@@ -4,8 +4,9 @@ import { exportarBase64 } from '../../game/save';
 import type { Configuracoes, Efeitos } from '../../game/types';
 import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } from '../../pwa';
 import { useJogo } from '../../store/jogo';
+import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '2.0 (etapa 1)';
+export const VERSAO_JOGO = '2.0 (etapa 2)';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -135,6 +136,20 @@ export function PainelConfiguracoes() {
           </button>
         </div>
       </div>
+
+      {window.matchMedia('(pointer: fine)').matches && (
+        <>
+          <h3 className="subtitulo">Atalhos do teclado</h3>
+          <dl className="atalhos">
+            {ATALHOS.map(([tecla, acao]) => (
+              <div key={tecla}>
+                <dt>{tecla}</dt>
+                <dd>{acao}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
 
       {PODE_VIRAR_APP && (
         <>

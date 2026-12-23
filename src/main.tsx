@@ -9,6 +9,7 @@ import '@fontsource/alegreya-sans/latin-800.css';
 import { iniciarSom } from './audio/som';
 import './styles.css';
 import './cena/cena.css';
+import './screens/telas.css';
 
 iniciarPwa();
 iniciarSom();

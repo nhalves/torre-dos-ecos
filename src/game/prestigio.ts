@@ -1,7 +1,13 @@
 import {
   ANDAR_PRESTIGIO,
   ANDARES_SALTO,
+  BONUS_FURIA,
+  BONUS_GANANCIA,
   BONUS_POR_ECO,
+  BONUS_SORTE,
+  CHANCE_DROP_NORMAL,
+  OFFLINE_MAX_HORAS,
+  HORAS_PACIENCIA,
   OURO_HERANCA_BASE,
   OURO_INICIAL,
   PRESTIGIO_ANDAR_DESCONTO,
@@ -97,4 +103,23 @@ export function prestigiar(estado: GameState, agora: number = Date.now()): GameS
   s.combate = { hp: 1, hpMax: 1, chefeTempoRestante: null, espera: 0, autoSubir: true };
   iniciarInimigo(s);
   return s;
+}
+
+/** O que o nó dá em um certo nível, para mostrar o antes e o depois da compra. */
+export function efeitoNo(id: NoEcoId, nivel: number, fmt: (n: number) => string = String): string {
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  switch (id) {
+    case 'ganancia':
+      return `+${pct(BONUS_GANANCIA * nivel)} de ouro`;
+    case 'furia':
+      return `+${pct(BONUS_FURIA * nivel)} de dano`;
+    case 'paciencia':
+      return `até ${OFFLINE_MAX_HORAS + HORAS_PACIENCIA * nivel} h fora`;
+    case 'heranca':
+      return `começa com ${fmt(nivel > 0 ? OURO_HERANCA_BASE * 10 ** nivel : OURO_INICIAL)} de ouro`;
+    case 'salto':
+      return `começa no andar ${Math.max(1, ANDARES_SALTO * nivel)}`;
+    case 'sorte':
+      return `${pct(CHANCE_DROP_NORMAL + BONUS_SORTE * nivel)} de chance de item`;
+  }
 }

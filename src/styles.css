@@ -128,7 +128,7 @@ textarea {
 .abas {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   background: #071417;
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
@@ -233,12 +233,6 @@ textarea {
 .icone {
   flex: none;
   vertical-align: -0.2em;
-}
-
-.icone-grande {
-  width: 44px;
-  padding: 0 6px;
-  color: var(--eco);
 }
 
 .com-icone {
@@ -411,10 +405,6 @@ textarea {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.escondida {
-  opacity: 0.6;
-}
-
 .barra-mini {
   height: 5px;
   margin-top: 5px;
@@ -430,28 +420,6 @@ textarea {
 
 .botao.ligado {
   border-color: var(--eco);
-}
-
-/* ---------- Heróis ---------- */
-.heroi {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.nao-recrutado {
-  border-style: dashed;
-}
-
-.passiva {
-  font-size: 15px;
-  color: var(--eco);
-}
-
-.botao-heroi {
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 /* ---------- Painel ---------- */
@@ -529,94 +497,17 @@ textarea {
   }
 }
 
-/* ---------- Mochila ---------- */
-.grade-itens {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 8px;
-}
-
-.item {
-  position: relative;
-  aspect-ratio: 1;
-  min-height: 56px;
-  border-radius: 12px;
-  border: 2px solid #8fa09b;
-  background: var(--fundo-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-
-.item-emoji {
-  font-size: 26px;
-}
-
-.item-nivel {
-  font-size: 15px;
-  color: var(--texto-2);
-  font-weight: 700;
-}
-
-.item-novo {
-  position: absolute;
-  top: -6px;
-  right: -4px;
-  background: var(--vermelho-escuro);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-  padding: 1px 4px;
-  border-radius: 6px;
-}
-
-.item.grande {
-  width: 72px;
-  flex: none;
-}
-
-.item.grande .item-emoji {
-  font-size: 36px;
-}
-
-.vazio-slot {
-  border-style: dashed;
-  border-color: var(--borda);
-  opacity: 0.5;
-}
-
-.r-comum { border-color: #8fa09b; }
-.r-incomum { border-color: var(--verde); background: #12332a; }
-.r-raro { border-color: var(--raro); background: #12293c; }
-.r-epico { border-color: var(--epico); background: #2a2140; }
-.r-lendario { border-color: var(--lendario); background: #3a2812; box-shadow: 0 0 10px rgba(255, 155, 48, 0.35); }
+/* ---------- Raridades ---------- */
+.r-comum { --rar: #a9b8b2; }
+.r-incomum { --rar: var(--verde); }
+.r-raro { --rar: var(--raro); }
+.r-epico { --rar: var(--epico); }
+.r-lendario { --rar: var(--lendario); }
 .t-comum { color: #d5dcd6; }
 .t-incomum { color: var(--verde); }
 .t-raro { color: var(--raro); }
 .t-epico { color: var(--epico); }
 .t-lendario { color: var(--lendario); }
-
-.equipados .slots {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.efeito {
-  color: var(--dourado);
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.botao-equipar {
-  flex-direction: row;
-  justify-content: space-between;
-  text-align: left;
-  gap: 8px;
-}
 
 .positivo {
   color: var(--verde);
@@ -624,10 +515,6 @@ textarea {
 
 .negativo {
   color: var(--vermelho);
-}
-
-.acoes-item {
-  margin-top: 6px;
 }
 
 /* ---------- Modal ---------- */
@@ -692,24 +579,8 @@ textarea {
 }
 
 /* ---------- Mais ---------- */
-.entrada-menu {
-  text-align: left;
-  width: 100%;
-  min-height: 64px;
-}
-
-.entrada-menu.destaque {
-  border-color: var(--eco);
-  box-shadow: 0 0 0 1px var(--eco), 0 0 18px rgba(159, 240, 200, 0.2);
-}
-
 .centro {
   text-align: center;
-}
-
-.grande-numero {
-  font-size: 26px;
-  font-weight: 800;
 }
 
 .duas-colunas {
@@ -826,36 +697,6 @@ textarea {
   background: var(--eco);
 }
 
-.lista-conquistas {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.conquista {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--fundo);
-  border: 1px solid var(--borda);
-  opacity: 0.55;
-}
-
-.conquista.feita {
-  opacity: 1;
-  border-color: #3f6d5f;
-  background: #143230;
-}
-
-.conquista-icone {
-  color: var(--eco);
-  width: 40px;
-  text-align: center;
-  flex: none;
-}
-
 /* ---------- Configurações ---------- */
 .alternar {
   width: 100%;
@@ -921,11 +762,6 @@ textarea {
   color: var(--texto-2);
   font-size: 14px;
   width: 100%;
-}
-
-.tabela-stats {
-  display: flex;
-  flex-direction: column;
 }
 
 .linha-stat {

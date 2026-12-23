@@ -103,11 +103,13 @@
 - Usar `number` do JavaScript (até ~1e308 é suficiente para este jogo).
 
 ## 13. Telas (barra inferior com 5 abas)
-1. **Torre** — monstro, barra de HP, andar, timer do chefe, ouro/s, DPS.
-2. **Heróis** — lista dos heróis, subir nível (×1/×10/×Máx), recrutar.
-3. **Acampamento** — construções.
-4. **Mochila** — equipamentos, equipar, desmontar, melhorar.
-5. **Mais** — Prestígio, Missões, Conquistas, Estatísticas, Configurações.
+1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. O nome do andar abre o **mapa**.
+2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história e equipamento.
+3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades.
+4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar.
+5. **Sino** — bônus permanentes (Árvore dos Ecos) e o prestígio.
+
+No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 
 ## 14. Estilo visual
 - Gravura noturna iluminada pelo som: silhuetas escuras com contorno de luz, um cenário por região, tudo desenhado para o jogo (sem emojis e sem imagens de terceiros).

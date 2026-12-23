@@ -1,0 +1,131 @@
+import { createPortal } from 'react-dom';
+import { arte } from '../arte';
+import { FiguraItem } from '../components/FiguraItem';
+import { Icone } from '../components/Icone';
+import { Painel } from '../components/Painel';
+import { useFormato } from '../components/useFormato';
+import { MELHORIA_MAX } from '../game/config';
+import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
+import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { formatarPercentual } from '../game/format';
+import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem } from '../game/itens';
+import type { Item, Slot } from '../game/types';
+import { useJogo } from '../store/jogo';
+
+export const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
+
+export function efeitoCurto(item: Item): string {
+  return `+${formatarPercentual(efeitoItem(item))} ${item.slot === 'amuleto' ? 'ouro' : 'dano'}`;
+}
+
+/** Diferença ao trocar, com seta e cor. */
+export function Diferenca({ valor }: { valor: number }) {
+  if (Math.abs(valor) < 0.0005) return <span className="diferenca texto-2">igual</span>;
+  return (
+    <span className={`diferenca ${valor > 0 ? 'positivo' : 'negativo'}`}>
+      {valor > 0 ? '▲' : '▼'} {formatarPercentual(Math.abs(valor))}
+    </span>
+  );
+}
+
+export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void }) {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const equipar = useJogo((s) => s.equipar);
+  const desequipar = useJogo((s) => s.desequipar);
+  const desmontar = useJogo((s) => s.desmontar);
+  const melhorar = useJogo((s) => s.melhorar);
+  const local = acharItem(estado, itemId);
+  if (!local) return null;
+  const { item, heroi } = local;
+  const custo = custoMelhoria(item);
+  const depois = efeitoItem({ ...item, melhoria: item.melhoria + 1 });
+  const herois = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
+    .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
+    .sort((a, b) => b.dif - a.dif);
+
+  // fora do painel de origem, para abrir por cima dele
+  return createPortal(
+    <Painel
+      titulo={item.nome}
+      aoFechar={aoFechar}
+      rodape={
+        <>
+          {heroi ? (
+            <button className="botao botao-sec" onClick={() => desequipar(heroi, item.slot)}>
+              Tirar de {HEROI_POR_ID[heroi].nome}
+            </button>
+          ) : (
+            <button
+              className="botao botao-sec"
+              onClick={() => {
+                desmontar(item.id);
+                aoFechar();
+              }}
+            >
+              <span>Desmontar</span>
+              <span className="preco">
+                <Icone nome="fragmento" tam={16} /> +{fmt(fragmentosDoItem(item))}
+              </span>
+            </button>
+          )}
+          <button className="botao cresce" disabled={custo === null || estado.fragmentos < custo} onClick={() => melhorar(item.id)}>
+            <span>{custo === null ? 'Melhoria máxima' : `Melhorar para +${item.melhoria + 1}`}</span>
+            {custo !== null && (
+              <span className="preco">
+                <Icone nome="fragmento" tam={16} /> {fmt(custo)} de {fmt(estado.fragmentos)}
+              </span>
+            )}
+          </button>
+        </>
+      }
+    >
+      <div className={`item-destaque r-${item.raridade}`}>
+        <FiguraItem item={item} tam={84} />
+        <div>
+          <div className="item-raridade">
+            {NOMES_RARIDADE[item.raridade]}, {NOMES_SLOT[item.slot].toLowerCase()} de nível {item.andar}
+          </div>
+          <div className="item-efeito">{efeitoCurto(item)}</div>
+          <div className="texto-2">
+            {item.slot === 'amuleto' ? 'por monstro vencido, para o grupo' : 'para quem usar'}
+            {custo !== null && `. Com +${item.melhoria + 1}: ${formatarPercentual(depois)}`}
+          </div>
+          <div className="melhorias" aria-label={`Melhoria ${item.melhoria} de ${MELHORIA_MAX}`}>
+            {Array.from({ length: MELHORIA_MAX }, (_, i) => (
+              <i key={i} className={i < item.melhoria ? 'feito' : ''} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {!heroi && (
+        <>
+          <h3 className="subtitulo">Quem vai usar?</h3>
+          {herois.map(({ h, dif }) => {
+            const atual = estado.herois[h.id].equip[item.slot];
+            return (
+              <button
+                key={h.id}
+                className="linha-item"
+                onClick={() => {
+                  equipar(item.id, h.id);
+                  aoFechar();
+                }}
+              >
+                <img className="rosto pequeno" src={arte(`rosto-${h.id}`)} alt="" />
+                <span className="cresce">
+                  <strong>{h.nome}</strong>
+                  <br />
+                  <span className="texto-2">{atual ? `Troca ${atual.nome} (${efeitoCurto(atual)})` : 'Espaço vazio'}</span>
+                </span>
+                <Diferenca valor={dif} />
+              </button>
+            );
+          })}
+        </>
+      )}
+    </Painel>,
+    document.body,
+  );
+}

@@ -293,6 +293,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const mudarAndar = useJogo((s) => s.mudarAndar);
+  const abrirPainel = useJogo((s) => s.abrirPainel);
   const { andarAtual, andarMax, combate, monstrosNoAndar } = estado;
   const vida = combate.hpMax > 0 ? combate.hp / combate.hpMax : 0;
   const tempo = combate.chefeTempoRestante ?? 0;
@@ -303,10 +304,12 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         <button className="seta" aria-label="Andar anterior" disabled={andarAtual <= 1} onClick={() => mudarAndar(-1)}>
           <Icone nome="esquerda" tam={24} />
         </button>
-        <div className="andar-info">
-          <div className="andar-numero">Andar {andarAtual}</div>
-          <div className="andar-regiao">{temaDoAndar(andarAtual).nome}</div>
-        </div>
+        <button className="andar-info" aria-label={`Andar ${andarAtual}. Abrir o mapa da torre`} onClick={() => abrirPainel('mapa')}>
+          <span className="andar-numero">Andar {andarAtual}</span>
+          <span className="andar-regiao">
+            {temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
+          </span>
+        </button>
         <button className="seta" aria-label="Próximo andar" disabled={andarAtual >= andarMax} onClick={() => mudarAndar(1)}>
           <Icone nome="direita" tam={24} />
         </button>

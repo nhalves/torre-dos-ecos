@@ -16,7 +16,7 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 ## Versão 2.0 — a torre ganha vida
 
 - [x] **Etapa 1 — Nova luta.** Cenário, monstros próprios do Porão Úmido, Rei Sapo e os seis heróis em cena; ícones próprios no lugar de emojis; um aviso discreto por vez; "melhor compra"; primeiros sons e música que cresce com o grupo; volume e modo leve; save versão 2 com cópia do save antigo; tela larga com a luta sempre à vista. As regiões 2 a 5 usam "ecos sem forma" provisórios.
-- [ ] **Etapa 2 — Interface inteira.** Heróis, Mochila, Vila, Sino e mapa da torre redesenhados.
+- [x] **Etapa 2 — Interface inteira.** Heróis em linhas com ficha e equipamento, Mochila com filtros e "Equipar melhores", Vila desenhada que cresce, Sino com aba própria, mapa da torre, Diário (missões, conquistas, números), três colunas no computador e atalhos de teclado.
 - [ ] **Etapa 3 — Jogar com as mãos.** Toque no compasso, habilidades, chefes com padrão e ajuste de ritmo depois do andar 40.
 - [ ] **Etapa 4 — O mundo.** Arte e trilha das outras regiões, memórias e a história do Regente.
 - [ ] **Etapa 5 — Longo prazo.** Eco da subida anterior e expedições.

@@ -23,3 +23,6 @@ export function useModoLeve(): boolean {
   if (escolha === 'auto') return reduzir || lento;
   return escolha === 'leve';
 }
+
+/** Monitor grande: cabe uma terceira coluna com missões e mapa. */
+export const useTelaEnorme = () => useMidia('(min-width: 1360px) and (min-height: 620px)');

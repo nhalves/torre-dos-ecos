@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo } from '../game/combate';
+import { equiparMelhores } from '../game/equipar';
 import { comprarNiveisHeroi } from '../game/herois';
+import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE } from '../game/data/itens';
 import { OFFLINE_MIN_S_JANELA } from '../game/config';
@@ -19,9 +21,9 @@ import type { NomeIcone } from '../game/data/icones';
 import { emitir } from './eventos';
 import { gravarSave, lerSave } from './persistencia';
 
-export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
+export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelMais = 'prestigio' | 'missoes' | 'conquistas' | 'estatisticas' | 'configuracoes' | 'dev';
+export type PainelAberto = 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 export interface Toast {
   id: number;
@@ -46,9 +48,9 @@ interface StoreJogo {
   estado: GameState;
   aba: Aba;
   toasts: Toast[];
-  novidadesMais: boolean;
-  painel: PainelMais | null;
-  abrirPainel: (p: PainelMais) => void;
+  novidadesDiario: boolean;
+  painel: PainelAberto | null;
+  abrirPainel: (p: PainelAberto) => void;
   fecharPainel: () => void;
   animandoPrestigio: boolean;
   prestigiar: () => void;
@@ -67,6 +69,9 @@ interface StoreJogo {
   alternarAutoSubir: () => void;
   desafiarChefe: () => void;
   mudarAndar: (delta: number) => void;
+  irParaAndar: (andar: number) => void;
+  comprarMelhor: () => void;
+  equiparMelhores: () => void;
   equipar: (itemId: string, heroi: HeroiId) => void;
   desequipar: (heroi: HeroiId, slot: Slot) => void;
   desmontar: (itemId: string) => void;
@@ -105,9 +110,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
   estado: inicial.estado,
   aba: 'torre',
   toasts: [],
-  novidadesMais: false,
+  novidadesDiario: false,
   painel: null,
-  abrirPainel: (painel) => set({ painel }),
+  abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false } : { painel }),
   fecharPainel: () => set({ painel: null }),
   animandoPrestigio: false,
   prestigiar: () => {
@@ -167,6 +172,14 @@ export const useJogo = create<StoreJogo>((set, get) => {
   alternarAutoSubir: () => aplicar(alternarAutoSubir(get().estado)),
   desafiarChefe: () => aplicar(desafiarChefe(get().estado)),
   mudarAndar: (delta) => aplicar(mudarAndar(get().estado, delta)),
+  irParaAndar: (andar) => aplicar(mudarAndar(get().estado, andar - get().estado.andarAtual)),
+  comprarMelhor: () => {
+    const sug = melhorCompra(get().estado, get().modoCompra);
+    if (!sug?.podeComprar) return;
+    if (sug.tipo === 'heroi') get().comprarHeroi(sug.id);
+    else get().comprarConstrucao(sug.id);
+  },
+  equiparMelhores: () => aplicar(equiparMelhores(get().estado)),
   equipar: (itemId, heroi) => aplicar(equipar(get().estado, itemId, heroi)),
   desequipar: (heroi, slot) => {
     const antes = get().estado;
@@ -181,7 +194,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   setAba: (aba) => {
     // ao sair da Mochila, os itens deixam de ser "novos"
     if (get().aba === 'mochila' && aba !== 'mochila') get().marcarItensVistos();
-    set(aba === 'mais' ? { aba, novidadesMais: false } : { aba });
+    set({ aba });
   },
   velocidade: 1,
   setVelocidade: (velocidade) => set({ velocidade }),
@@ -272,7 +285,7 @@ function processarEventos(eventos: EventoJogo[]): void {
       avisar(`Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info', { icone: 'mochila' });
     }
   }
-  if (novidade && useJogo.getState().aba !== 'mais') useJogo.setState({ novidadesMais: true });
+  if (novidade && useJogo.getState().painel !== 'diario') useJogo.setState({ novidadesDiario: true });
 }
 
 function vibrarSeLigado(padrao: number | number[]): void {

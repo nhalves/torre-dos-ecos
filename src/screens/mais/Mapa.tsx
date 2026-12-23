@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from 'react';
+import { arte } from '../../arte';
+import { Icone } from '../../components/Icone';
+import { TEMAS } from '../../game/data/temas';
+import { ehAndarChefe, temaDoAndar } from '../../game/monstros';
+import { useJogo } from '../../store/jogo';
+
+/** A torre inteira, de cima para baixo. No modo `resumo` só mostra onde o grupo está. */
+export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?: () => void }) {
+  const andar = useJogo((s) => s.estado.andarAtual);
+  const max = useJogo((s) => s.estado.andarMax);
+  const recorde = useJogo((s) => Math.max(s.estado.estatisticas.andarMaxHistorico, s.estado.andarMax));
+  const ir = useJogo((s) => s.irParaAndar);
+  const aqui = useRef<HTMLDivElement>(null);
+  const atual = temaDoAndar(andar).indice;
+
+  useEffect(() => {
+    // rola só a lista do mapa, nunca a página
+    const faixa = aqui.current;
+    const lista = faixa?.closest<HTMLElement>('.painel-corpo, .coluna-mapa');
+    if (faixa && lista) lista.scrollTop += faixa.getBoundingClientRect().top - lista.getBoundingClientRect().top - lista.clientHeight / 2 + faixa.clientHeight / 2;
+  }, [atual]);
+
+  const faixas = TEMAS.map((t, i) => {
+    const de = i === 0 ? 1 : TEMAS[i - 1].ate + 1;
+    const ate = Number.isFinite(t.ate) ? t.ate : Math.max(130, Math.ceil(recorde / 10) * 10 + 10);
+    const chefes: number[] = [];
+    for (let a = Math.ceil(de / 10) * 10; a <= ate; a += 10) chefes.push(a);
+    return { t, i, de, ate, chefes: chefes.slice(-6) };
+  }).reverse();
+
+  return (
+    <div className={`mapa ${resumo ? 'resumo' : ''}`}>
+      <img className="mapa-sino" src={arte('sino')} alt="" />
+      {faixas.map(({ t, i, de, ate, chefes }) => {
+        const chegou = max >= de;
+        return (
+          <div key={t.nome} ref={i === atual ? aqui : undefined} className={`faixa ${chegou ? '' : 'escura'} ${i === atual ? 'atual' : ''}`} style={{ marginInline: `${i * 2.5}%`, backgroundImage: `url(${arte(`fundo${i}l`)})` }}>
+            <div className="faixa-nome">
+              <strong>{t.nome}</strong>
+              <span>{Number.isFinite(t.ate) ? `Andares ${de} a ${ate}` : `Do andar ${de} em diante`}</span>
+            </div>
+            {i === atual && (
+              <div className="faixa-aqui">
+                <img src={arte('rosto-bruna')} alt="" />
+                Andar {andar}
+              </div>
+            )}
+            {!resumo && (
+              <div className="faixa-chefes">
+                {chefes.map((c) => (
+                  <button
+                    key={c}
+                    className={`chefe-no ${c < max ? 'vencido' : ''} ${c === andar ? 'aqui' : ''}`}
+                    disabled={c > max}
+                    aria-label={`Chefe do andar ${c}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
+                    onClick={() => {
+                      ir(c);
+                      aoViajar?.();
+                    }}
+                  >
+                    <Icone nome={c < max ? 'ok' : c > max ? 'cadeado' : 'coroa'} tam={18} />
+                    {c}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+      {recorde > max && <p className="texto-2 centro">Recorde de todas as subidas: andar {recorde}</p>}
+    </div>
+  );
+}
+
+/** Escolha de qualquer andar já alcançado. */
+export function Viagem({ aoViajar }: { aoViajar: () => void }) {
+  const andar = useJogo((s) => s.estado.andarAtual);
+  const max = useJogo((s) => s.estado.andarMax);
+  const ir = useJogo((s) => s.irParaAndar);
+  const [alvo, setAlvo] = useState(andar);
+  if (max < 2) return <p className="texto-2">Vença os monstros deste andar para abrir o próximo.</p>;
+  return (
+    <div className="viagem">
+      <label>
+        <span>
+          Andar {alvo}
+          {ehAndarChefe(alvo) && <span className="negativo"> (chefe)</span>}
+        </span>
+        <input type="range" min={1} max={max} value={Math.min(alvo, max)} onChange={(e) => setAlvo(Number(e.target.value))} aria-label="Escolher andar" />
+      </label>
+      <button
+        className="botao botao-eco"
+        disabled={alvo === andar}
+        onClick={() => {
+          ir(alvo);
+          aoViajar();
+        }}
+      >
+        {alvo === andar ? 'Você está aqui' : 'Viajar'}
+      </button>
+    </div>
+  );
+}

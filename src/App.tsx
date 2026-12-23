@@ -1,42 +1,49 @@
-import { useEffect } from 'react';
 import { Cena } from './cena/Cena';
-import { useTelaLarga } from './cena/hooks';
+import { useTelaEnorme, useTelaLarga } from './cena/hooks';
 import { PainelLuta } from './cena/PainelLuta';
 import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
 import { BarraAbas } from './components/BarraAbas';
 import { BemVindo } from './components/BemVindo';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
-import { TelaAcampamento } from './screens/TelaAcampamento';
+import { Mapa } from './screens/mais/Mapa';
+import { Paineis } from './screens/mais/Paineis';
+import { Missoes } from './screens/mais/PainelDiario';
 import { TelaHerois } from './screens/TelaHerois';
-import { TelaMais } from './screens/TelaMais';
 import { TelaMochila } from './screens/TelaMochila';
+import { TelaSino } from './screens/TelaSino';
+import { TelaVila } from './screens/TelaVila';
 import { useJogo } from './store/jogo';
 import { useLoop } from './store/useLoop';
-
-/** Barra de espaço ataca de qualquer lugar em que a luta esteja à vista. */
-function useAtalhos() {
-  useEffect(() => {
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.code !== 'Space' || e.repeat || e.target !== document.body) return;
-      e.preventDefault();
-      document.getElementById('alvo-monstro')?.dispatchEvent(new CustomEvent('atacar'));
-    };
-    window.addEventListener('keydown', aoTeclar);
-    return () => window.removeEventListener('keydown', aoTeclar);
-  }, []);
-}
+import { useAtalhos } from './useAtalhos';
 
 export default function App() {
   useLoop();
   useAtalhos();
   const larga = useTelaLarga();
+  const enorme = useTelaEnorme();
   const abaEscolhida = useJogo((s) => s.aba);
-  // na tela larga a luta fica sempre à esquerda, então a aba Torre não existe
+  const abrirPainel = useJogo((s) => s.abrirPainel);
+  // na tela larga a luta fica sempre à vista, então a aba Torre não existe
   const aba = larga && abaEscolhida === 'torre' ? 'herois' : abaEscolhida;
   const luta = larga || aba === 'torre';
   return (
-    <div className={`app ${larga ? 'larga' : ''}`}>
+    <div className={`app ${larga ? 'larga' : ''} ${enorme ? 'enorme' : ''}`}>
+      {enorme && (
+        <aside className="coluna">
+          <h2 className="titulo-tela">Missões</h2>
+          <Missoes />
+          <div className="linha-entre">
+            <h2 className="titulo-tela">A torre</h2>
+            <button className="botao botao-sec" onClick={() => abrirPainel('mapa')}>
+              Abrir mapa
+            </button>
+          </div>
+          <div className="coluna-mapa">
+            <Mapa resumo />
+          </div>
+        </aside>
+      )}
       {luta && (
         <section className="luta" aria-label="Luta">
           <Cena />
@@ -45,14 +52,15 @@ export default function App() {
       )}
       <Topo sobreposto={!larga && aba === 'torre'} />
       {aba !== 'torre' && (
-        <main className="conteudo">
+        <main key={aba} className="conteudo">
           {aba === 'herois' && <TelaHerois />}
-          {aba === 'acampamento' && <TelaAcampamento />}
+          {aba === 'vila' && <TelaVila />}
           {aba === 'mochila' && <TelaMochila />}
-          {aba === 'mais' && <TelaMais />}
+          {aba === 'sino' && <TelaSino />}
         </main>
       )}
       <BarraAbas aba={aba} semTorre={larga} />
+      <Paineis />
       <Toasts />
       <BemVindo />
       <AnimacaoPrestigio />

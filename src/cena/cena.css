@@ -14,6 +14,11 @@
   text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, 0.7);
 }
 
+
+.topo.sobreposto .topo-botoes {
+  pointer-events: auto;
+}
+
 .topo.sobreposto .topo-rotulo {
   color: var(--texto);
 }
@@ -36,6 +41,41 @@
   grid-column: 2;
 }
 
+/* Monitor grande: missões e mapa ganham uma coluna própria */
+.app.enorme {
+  grid-template-columns: 290px minmax(0, 1fr) 430px;
+}
+
+.app.enorme .coluna {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.app.enorme .luta {
+  grid-column: 2;
+}
+
+.app.enorme .topo,
+.app.enorme .conteudo,
+.app.enorme .abas {
+  grid-column: 3;
+}
+
+.coluna {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.coluna-mapa {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
 .app.larga .abas {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -45,13 +85,23 @@
   top: 138px;
 }
 
+.app.enorme .toasts {
+  left: 302px;
+  right: 442px;
+}
+
 .app:not(.larga):has(.luta) .toasts {
   top: calc(env(safe-area-inset-top) + 204px);
 }
 
 .app:not(.larga):not(:has(.luta)) .toasts {
-  top: auto;
-  bottom: calc(var(--abas-h) + env(safe-area-inset-bottom) + 8px);
+  top: calc(env(safe-area-inset-top) + 56px);
+}
+
+/* Com um painel aberto, o aviso sobe para não cobrir os botões dele. */
+body:has(.painel) .app .toasts {
+  top: calc(env(safe-area-inset-top) + 8px) !important;
+  bottom: auto !important;
 }
 
 /* ---------- Cenário ---------- */
@@ -242,14 +292,19 @@
 
 .andar-info {
   min-width: 170px;
+  min-height: 48px;
+  padding: 0;
   text-align: center;
+  pointer-events: auto;
 }
 
 .andar-numero {
+  display: block;
   font: 600 32px/0.95 var(--titulo);
 }
 
 .andar-regiao {
+  display: block;
   font-size: 15px;
   color: var(--texto-2);
 }
@@ -579,6 +634,13 @@
 .melhor-texto,
 .melhor-custo {
   position: relative;
+  white-space: nowrap;
+}
+
+.melhor-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-height: 700px) and (orientation: portrait) {
@@ -607,7 +669,7 @@
 /* Tela larga: painel da luta em uma faixa só */
 .app.larga .painel-luta {
   display: grid;
-  grid-template-columns: auto minmax(220px, 400px) minmax(180px, 1fr);
+  grid-template-columns: auto minmax(220px, 400px) minmax(226px, 1fr);
   align-items: center;
   gap: 14px;
 }
