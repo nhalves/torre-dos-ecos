@@ -1,29 +1,129 @@
 import type { HeroiId } from '../game/types';
-import { gota, marimba, orgao, tambor, trombeta, viola, vidro } from './instrumentos';
+import { badalada, bigorna, coro, freq, gota, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
 
-/** Cada herói recrutado acrescenta um instrumento à trilha. */
+/**
+ * Cada herói recrutado acrescenta um instrumento à trilha. Cada região tem harmonia,
+ * desenho rítmico e uma cor própria no fundo, em duas partes que se alternam.
+ */
 export const PASSOS_POR_CICLO = 64; // 4 compassos de semicolcheias
 const PASSOS_COMPASSO = 16;
+
+type Notas = Record<number, number>; // passo → grau da escala (ou força, no tambor)
+type Frase = [number, number, number][]; // passo, grau, duração em passos
 
 interface Arranjo {
   bpm: number;
   tom: number; // nota MIDI da tônica
   escala: number[];
-  acordes: number[]; // grau da escala que inicia cada compasso
-  gotas: boolean;
+  acordes: [number[], number[]]; // grau que inicia cada compasso, nas partes A e B
+  tambor: Notas;
+  viola: number[]; // um grau a cada 2 passos
+  vidro: Notas; // no ciclo de 4 compassos
+  marimba: Notas; // no compasso
+  trombeta: [Frase, Frase];
+  /** Som do lugar: gotas, caixinha de música, folhas, bigorna, coro. */
+  cor: (ctx: BaseAudioContext, d: AudioNode, k: Compasso) => void;
 }
 
-const MENOR = [0, 2, 3, 5, 7, 8, 10];
+interface Compasso {
+  t: number;
+  dp: number;
+  noCiclo: number;
+  noCompasso: number;
+  parteB: boolean;
+  chefe: boolean;
+  nota: (grau: number, oitava?: number) => number;
+}
+
+const HARMONICA = [0, 2, 3, 5, 7, 8, 11];
 const DORICO = [0, 2, 3, 5, 7, 9, 10];
 const LIDIO = [0, 2, 4, 6, 7, 9, 11];
 const FRIGIO = [0, 1, 3, 5, 7, 8, 10];
 
+/** A valsa quebrada do baile: a frase tem 12 passos e por isso nunca cai igual no compasso. */
+const CAIXINHA: Notas = { 0: 7, 4: 9, 6: 11, 8: 9 };
+
 const ARRANJOS: Arranjo[] = [
-  { bpm: 78, tom: 50, escala: DORICO, acordes: [0, 5, 2, 6], gotas: true }, // Porão Úmido
-  { bpm: 72, tom: 53, escala: MENOR, acordes: [0, 3, 5, 4], gotas: false }, // Salões Esquecidos
-  { bpm: 82, tom: 48, escala: DORICO, acordes: [0, 3, 6, 2], gotas: false }, // Biblioteca Viva
-  { bpm: 88, tom: 45, escala: FRIGIO, acordes: [0, 1, 0, 6], gotas: false }, // Forja Rubra
-  { bpm: 80, tom: 53, escala: LIDIO, acordes: [0, 1, 4, 3], gotas: false }, // Céu Partido
+  {
+    // Porão Úmido: devagar, com espaço para as gotas
+    bpm: 78,
+    tom: 50,
+    escala: DORICO,
+    acordes: [[0, 5, 2, 6], [0, 3, 5, 4]],
+    tambor: { 0: 1, 6: 0.55, 8: 0.8, 14: 0.45 },
+    viola: [0, 2, 4, 7, 4, 2, 7, 4],
+    vidro: { 0: 7, 10: 9, 20: 8, 32: 11, 42: 9, 52: 7 },
+    marimba: { 2: 4, 5: 2, 7: 0, 10: 4, 13: 7, 15: 4 },
+    trombeta: [[[0, 4, 5], [6, 6, 2], [8, 7, 7], [32, 7, 3], [36, 6, 3], [40, 4, 8]], [[0, 7, 6], [8, 8, 3], [12, 9, 10], [40, 8, 4], [48, 7, 10]]],
+    cor: (ctx, d, k) => {
+      if (!k.chefe && Math.random() < 0.06) gota(ctx, d, k.t + Math.random() * k.dp);
+    },
+  },
+  {
+    // Salões Esquecidos: valsa torta de caixinha de música sobre um baile parado
+    bpm: 72,
+    tom: 53,
+    escala: HARMONICA,
+    acordes: [[0, 3, 4, 0], [5, 3, 1, 4]],
+    tambor: { 0: 0.8, 6: 0.35, 8: 0.7, 12: 0.4 },
+    viola: [0, 4, 7, 4, 2, 4, 7, 2],
+    vidro: { 0: 11, 8: 9, 16: 10, 32: 12, 40: 9, 48: 8, 56: 7 },
+    marimba: { 0: 0, 3: 4, 6: 7, 8: 2, 11: 4, 14: 7 },
+    trombeta: [[[8, 7, 8], [24, 6, 6], [40, 5, 6], [48, 4, 12]], [[0, 4, 6], [8, 7, 10], [32, 9, 6], [40, 8, 4], [48, 7, 14]]],
+    cor: (ctx, d, k) => {
+      const g = CAIXINHA[k.noCiclo % 12];
+      if (!k.chefe && g !== undefined && (k.parteB || k.noCiclo >= 32)) vidro(ctx, d, k.nota(g, 1), k.t, 0.32, 0.7);
+    },
+  },
+  {
+    // Biblioteca Viva: pizzicato curioso, folhas passando
+    bpm: 82,
+    tom: 48,
+    escala: DORICO,
+    acordes: [[0, 3, 6, 2], [5, 2, 3, 6]],
+    tambor: { 0: 0.9, 7: 0.4, 8: 0.7, 11: 0.35, 14: 0.5 },
+    viola: [0, 7, 4, 9, 2, 7, 4, 5],
+    vidro: { 4: 9, 14: 11, 28: 8, 36: 12, 46: 11, 60: 9 },
+    marimba: { 0: 7, 2: 4, 3: 5, 6: 7, 8: 9, 11: 7, 14: 4 },
+    trombeta: [[[0, 2, 3], [4, 4, 3], [8, 7, 6], [32, 9, 4], [38, 7, 8]], [[16, 7, 4], [20, 8, 4], [24, 9, 7], [48, 11, 6], [56, 9, 6]]],
+    cor: (ctx, d, k) => {
+      if (k.noCompasso % 4 === 2 && Math.random() < 0.3) sopro(ctx, d, k.t, 0.05, 0.16, 3800, 1500);
+      if (k.parteB && k.noCompasso === 4) marimba(ctx, d, k.nota(11, 1), k.t, 0.35);
+    },
+  },
+  {
+    // Forja Rubra: marcha pesada, a bigorna marca o contratempo
+    bpm: 88,
+    tom: 45,
+    escala: FRIGIO,
+    acordes: [[0, 1, 0, 6], [5, 1, 3, 4]],
+    tambor: { 0: 1.1, 3: 0.5, 6: 0.7, 8: 1, 11: 0.5, 12: 0.6 },
+    viola: [0, 0, 7, 0, 4, 0, 5, 4],
+    vidro: { 12: 8, 28: 7, 44: 11, 60: 8 },
+    marimba: { 0: 0, 2: 0, 4: 4, 6: 0, 8: 0, 10: 5, 12: 4, 14: 1 },
+    trombeta: [[[0, 0, 5], [6, 4, 2], [8, 7, 8], [32, 8, 4], [36, 7, 10]], [[0, 7, 3], [4, 7, 3], [8, 8, 7], [32, 11, 5], [38, 9, 2], [40, 8, 4], [48, 7, 12]]],
+    cor: (ctx, d, k) => {
+      if (k.noCompasso === 4 || k.noCompasso === 12) bigorna(ctx, d, k.t, k.noCompasso === 12 ? 0.65 : 0.45);
+      if (k.parteB && k.noCompasso === 15) bigorna(ctx, d, k.t, 0.3, 830);
+      if (k.noCompasso === 8) sopro(ctx, d, k.t, 0.07, k.dp * 7, 200, 900, 'lowpass'); // o fole
+    },
+  },
+  {
+    // Céu Partido: aberto e claro, com um coro que nunca respira
+    bpm: 80,
+    tom: 53,
+    escala: LIDIO,
+    acordes: [[0, 1, 4, 3], [5, 4, 1, 1]],
+    tambor: { 0: 0.8, 8: 0.6, 13: 0.3, 14: 0.4 },
+    viola: [0, 4, 8, 9, 7, 4, 8, 11],
+    vidro: { 0: 14, 6: 11, 12: 9, 24: 12, 32: 14, 38: 15, 44: 11, 56: 9 },
+    marimba: { 1: 7, 4: 9, 7: 11, 9: 8, 12: 7, 15: 4 },
+    trombeta: [[[0, 4, 6], [8, 8, 7], [32, 9, 4], [36, 8, 4], [40, 7, 12]], [[0, 7, 4], [4, 8, 4], [8, 11, 14], [32, 12, 6], [40, 11, 6], [48, 8, 14]]],
+    cor: (ctx, d, k) => {
+      if (k.noCompasso === 0) for (const g of k.parteB ? [4, 7, 9] : [2, 7]) coro(ctx, d, k.nota(g), k.t, k.dp * 18, 0.7);
+      if (k.noCiclo === 0) badalada(ctx, d, k.t, freq(k.nota(0)), 0.16, 5);
+    },
+  },
 ];
 
 export interface EstadoMusical {
@@ -38,46 +138,43 @@ export function segundosPorPasso(m: EstadoMusical): number {
   return 60 / (a.bpm * (m.chefe ? 1.28 : 1)) / 4;
 }
 
-const ARPEJO = [0, 2, 4, 7, 4, 2, 7, 4];
-const VIDRO: Record<number, number> = { 0: 7, 10: 9, 20: 8, 32: 11, 42: 9, 52: 7 };
-const MARIMBA: Record<number, number> = { 2: 4, 5: 2, 7: 0, 10: 4, 13: 7, 15: 4 };
-const TROMBETA: [number, number, number][] = [[0, 4, 5], [6, 6, 2], [8, 7, 7], [32, 7, 3], [36, 6, 3], [40, 4, 8]];
-
 /** Agenda as notas de um passo da trilha. */
 export function agendarPasso(ctx: BaseAudioContext, c: Canais, m: EstadoMusical, passo: number, t: number): void {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
   const noCiclo = passo % PASSOS_POR_CICLO;
   const noCompasso = noCiclo % PASSOS_COMPASSO;
-  const grauBase = a.acordes[Math.floor(noCiclo / PASSOS_COMPASSO)];
+  const parteB = Math.floor(passo / PASSOS_POR_CICLO) % 4 >= 2; // A A B B
+  const grauBase = a.acordes[parteB ? 1 : 0][Math.floor(noCiclo / PASSOS_COMPASSO)];
   const nota = (grau: number, oitava = 0) => {
     const g = grauBase + grau;
     return a.tom + 12 * (Math.floor(g / 7) + oitava) + a.escala[((g % 7) + 7) % 7];
   };
   const dp = segundosPorPasso(m);
 
-  // fundo: um grave longo por compasso, sempre presente
+  // fundo: um grave longo por compasso, sempre presente, e a cor do lugar
   if (noCompasso === 0) orgao(ctx, c.fundo, nota(0, -1), t, dp * 15, 0.8);
-  if (a.gotas && !m.chefe && Math.random() < 0.045) gota(ctx, c.fundo, t + Math.random() * dp);
+  a.cor(ctx, c.fundo, { t, dp, noCiclo, noCompasso, parteB, chefe: m.chefe, nota });
 
-  // Bruna, tambor
-  const forca = ({ 0: 1, 6: 0.55, 8: 0.8, 14: 0.45 } as Record<number, number>)[noCompasso];
+  // Bruna, tambor (contra o chefe ele corre, e vira no fim da frase)
+  const forca = a.tambor[noCompasso];
   if (forca) tambor(ctx, c.bruna, t, forca);
   if (m.chefe && (noCompasso === 3 || noCompasso === 11 || noCompasso === 12)) tambor(ctx, c.bruna, t, 0.6, 82);
+  if (noCiclo >= 60 && noCiclo % 2 === 0) tambor(ctx, c.bruna, t, 0.35 + (noCiclo - 60) * 0.1, 96);
 
   // Ravi, viola
-  if (noCiclo % 2 === 0) viola(ctx, c.ravi, nota(ARPEJO[(noCiclo / 2) % 8]), t, noCompasso === 0 ? 1 : 0.7);
+  if (noCiclo % 2 === 0) viola(ctx, c.ravi, nota(a.viola[(noCiclo / 2) % 8]), t, noCompasso === 0 ? 1 : 0.7);
 
   // Lúcia, harpa de vidro
-  const v = VIDRO[noCiclo];
-  if (v !== undefined) vidro(ctx, c.lucia, nota(v, 0), t);
+  const v = a.vidro[noCiclo];
+  if (v !== undefined) vidro(ctx, c.lucia, nota(v), t);
 
   // Tomé, órgão
   if (noCompasso === 0) for (const g of [0, 2, 4]) orgao(ctx, c.tome, nota(g), t, dp * 15.5, 0.8);
 
   // Kira, marimba
-  const k = MARIMBA[noCompasso];
+  const k = a.marimba[noCompasso];
   if (k !== undefined) marimba(ctx, c.kira, nota(k, 1), t, noCompasso % 5 === 0 ? 1 : 0.7);
 
   // Ícaro, trombeta
-  for (const [p, g, d] of TROMBETA) if (p === noCiclo) trombeta(ctx, c.icaro, nota(g), t, d * dp);
+  for (const [p, g, d] of a.trombeta[parteB ? 1 : 0]) if (p === noCiclo) trombeta(ctx, c.icaro, nota(g), t, d * dp);
 }

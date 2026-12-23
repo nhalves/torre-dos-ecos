@@ -137,3 +137,25 @@ export function gota(ctx: BaseAudioContext, destino: AudioNode, t: number, vol =
   const o = osc(ctx, env(ctx, destino, t, 0.09 * vol, 0.003, 0.12), 'sine', f, t, 0.2);
   o.frequency.exponentialRampToValueAtTime(f * 1.7, t + 0.08);
 }
+
+/** Bigorna: parciais desafinados, como metal batido. */
+export function bigorna(ctx: BaseAudioContext, destino: AudioNode, t: number, vol = 1, f = 620): void {
+  for (const [h, a, d] of [[1, 0.12, 0.5], [1.58, 0.1, 0.7], [2.41, 0.07, 0.4], [3.93, 0.05, 0.25]]) {
+    osc(ctx, env(ctx, destino, t, a * vol, 0.002, d), 'triangle', f * h, t, d + 0.1);
+  }
+  sopro(ctx, destino, t, 0.12 * vol, 0.03, 5200, 2600, 'highpass');
+}
+
+/** Coro distante, sem palavras. */
+export function coro(ctx: BaseAudioContext, destino: AudioNode, midi: number, t: number, dur: number, vol = 1): void {
+  const filtro = ctx.createBiquadFilter();
+  filtro.type = 'bandpass';
+  filtro.frequency.value = 780;
+  filtro.Q.value = 0.8;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.11 * vol, t + dur * 0.35);
+  g.gain.linearRampToValueAtTime(0.0001, t + dur);
+  filtro.connect(g).connect(destino);
+  for (const desafino of [0.994, 1, 1.007]) osc(ctx, filtro, 'sawtooth', freq(midi) * desafino, t, dur + 0.05);
+}

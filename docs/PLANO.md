@@ -18,5 +18,5 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Etapa 1 — Nova luta.** Cenário, monstros próprios do Porão Úmido, Rei Sapo e os seis heróis em cena; ícones próprios no lugar de emojis; um aviso discreto por vez; "melhor compra"; primeiros sons e música que cresce com o grupo; volume e modo leve; save versão 2 com cópia do save antigo; tela larga com a luta sempre à vista. As regiões 2 a 5 usam "ecos sem forma" provisórios.
 - [x] **Etapa 2 — Interface inteira.** Heróis em linhas com ficha e equipamento, Mochila com filtros e "Equipar melhores", Vila desenhada que cresce, Sino com aba própria, mapa da torre, Diário (missões, conquistas, números), três colunas no computador e atalhos de teclado.
 - [x] **Etapa 3 — Jogar com as mãos.** Toque no compasso da música, uma habilidade por herói (com modo automático), chefes com golpe anunciado que dá para interromper e ritmo refeito depois do andar 30.
-- [ ] **Etapa 4 — O mundo.** Arte e trilha das outras regiões, memórias e a história do Regente.
+- [x] **Etapa 4 — O mundo.** 20 monstros e 8 chefes próprios, luz e clima por região, uma regra por região, 20 memórias com bônus permanente, a história da Regente em 7 conversas (chefe a partir do andar 150) e trilha própria em cada região.
 - [ ] **Etapa 5 — Longo prazo.** Eco da subida anterior e expedições.

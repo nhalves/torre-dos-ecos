@@ -67,6 +67,7 @@ export interface Estatisticas {
   melhorSequencia: number;
   golpesInterrompidos: number;
   habilidadesUsadas: number;
+  melodias: number; // melodias completas no Céu Partido
   inicioRun: number; // timestamp do início da run atual
 }
 
@@ -100,6 +101,16 @@ export interface Combate {
   aviso: number; // segundos que restam para interromper (0 = nada anunciado)
   escudo: number;
   atordoado: number;
+  golpesDados: number; // quantos golpes este chefe já anunciou
+  // regras das regiões
+  copiando: HeroiId | ''; // habilidade que o inimigo está copiando (usa o mesmo aviso)
+  sumirEm: number;
+  sumido: number;
+  exposto: number;
+  calor: number;
+  melodia: number[]; // sinos a tocar, em ordem
+  melodiaFeitas: number;
+  melodiaEspera: number;
 }
 
 export interface GameState {
@@ -116,6 +127,8 @@ export interface GameState {
   arvoreEcos: Record<NoEcoId, number>;
   conquistas: string[];
   missoes: Missao[];
+  memorias: string[]; // fragmentos de história achados
+  cenas: string[]; // encontros com a Regente já vistos
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -133,5 +146,11 @@ export type EventoJogo =
   | { tipo: 'golpeInterrompido' }
   | { tipo: 'golpeAcertou'; golpe: GolpeId }
   | { tipo: 'novoAndar'; andar: number }
+  | { tipo: 'sumiu' }
+  | { tipo: 'reapareceu' }
+  | { tipo: 'nota'; sino: number; certa: boolean }
+  | { tipo: 'melodia'; dano: number }
+  | { tipo: 'memoria'; id: string; regiao: number; completou: boolean }
+  | { tipo: 'cena'; id: string }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

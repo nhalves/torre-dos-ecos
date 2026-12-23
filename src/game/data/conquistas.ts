@@ -1,6 +1,8 @@
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
+import { COLECOES } from './memorias';
 import { IDS_HEROIS } from './herois';
+import { regiaoCompleta } from '../memorias';
 import type { GameState, Slot } from '../types';
 
 export interface ConquistaDef {
@@ -57,6 +59,10 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'sequencia20', nome: 'Metrônomo', descricao: 'Faça uma sequência de 20 acertos', icone: 'alvo', condicao: (s) => e(s).melhorSequencia >= 20 },
   { id: 'golpes10', nome: 'Fora do Tom', descricao: 'Interrompa 10 golpes de chefe', icone: 'mudo', condicao: (s) => e(s).golpesInterrompidos >= 10 },
   { id: 'habilidades100', nome: 'Orquestra', descricao: 'Use 100 habilidades', icone: 'tambor', condicao: (s) => e(s).habilidadesUsadas >= 100 },
+  { id: 'memoria1', nome: 'Quem Estava Lá', descricao: 'Ache todas as memórias de uma região', icone: 'pergaminho', condicao: (s) => COLECOES.some((_, i) => regiaoCompleta(s, i)) },
+  { id: 'memoriaTodas', nome: 'A História Inteira', descricao: 'Ache todas as memórias da torre', icone: 'livro', condicao: (s) => COLECOES.every((_, i) => regiaoCompleta(s, i)) },
+  { id: 'melodias20', nome: 'De Ouvido', descricao: 'Complete 20 melodias no Céu Partido', icone: 'sino', condicao: (s) => e(s).melodias >= 20 },
+  { id: 'regente', nome: 'Cara a Cara', descricao: 'Vença a Regente', icone: 'coroa', condicao: (s) => s.cenas.includes('verdade') },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

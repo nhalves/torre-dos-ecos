@@ -10,7 +10,8 @@ import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
 import { podeUsarHabilidade } from '../game/habilidades';
 import { tempoChefe } from '../game/herois';
-import { aparenciaInimigo, chefeDoAndar, temaDoAndar } from '../game/monstros';
+import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
+import { golpeAtual, regraDoAndar } from '../game/regras';
 import type { GameState, GolpeId, HeroiId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
@@ -18,6 +19,7 @@ import { Anel } from './Anel';
 import { Habilidades } from './Habilidades';
 import { useModoLeve } from './hooks';
 import { Particulas } from './particulas';
+import { AnuncioRegiao, BrilhoMemoria, Clima, Sinos, SituacaoRegra } from './Regra';
 import { ALTURA_FIGURA, BASE_FIGURA, LARGURA_FIGURA, PAISAGEM, RETRATO, type Palco } from './posicoes';
 
 const COR_HEROI: Record<HeroiId, string> = { bruna: '#ffb35c', ravi: '#b5e36a', lucia: '#7fe0ff', tome: '#ffe9a3', kira: '#d59bff', icaro: '#fff1c4' };
@@ -32,16 +34,22 @@ function dica(s: GameState): string | null {
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão ao lado';
+  if (e.melodias < 2 && regraDoAndar(s.andarAtual) === 'melodia') return 'Toque os sinos na ordem das notas';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
 }
 
+/** Quem não pisa no chão balança no ar em vez de respirar. */
+const VOADORES = new Set(['fantasma', 'traca', 'pena', 'livro', 'morcego', 'faisca', 'vortice', 'olho', 'tempestade', 'brasa', 'regente', 'anjo'].map((n) => (n === 'regente' || n === 'anjo' ? `chefe-${n}` : `monstro-${n}`)));
+
 /** Classe do monstro conforme o que está acontecendo com ele. */
 function situacao(s: GameState): string {
   const c = s.combate;
-  if (c.aviso > 0) return 'anunciando';
+  if (c.sumido > 0) return 'sumido';
+  if (c.aviso > 0) return c.copiando ? 'anunciando copiando' : 'anunciando';
   if (c.atordoado > 0) return 'atordoado';
   if (c.escudo > 0) return 'protegido';
+  if (c.exposto > 0) return 'exposto';
   return c.estilhaco > 0 ? 'estilhacado' : '';
 }
 
@@ -103,7 +111,7 @@ export function Cena() {
     particulas.current ??= new Particulas(canvas.current!);
     particulas.current.leve = leve;
     particulas.current.redimensionar(m.w, m.h);
-    particulas.current.corPoeira = COR_ECO[tema.indice];
+    particulas.current.regiao = tema.indice;
   }, [m.w, m.h, leve, tema.indice]);
 
   useEffect(() => {
@@ -140,7 +148,7 @@ export function Cena() {
       const s = useJogo.getState().estado;
       const { palco: p, esc: e, x0, y0 } = medidas.current;
       const t = agora / 1000;
-      if (s.combate.espera <= 0) {
+      if (s.combate.espera <= 0 && s.combate.sumido <= 0) {
         for (const id of IDS_HEROIS) {
           if (s.herois[id].nivel === 0 || t < proximoGolpe[id]) continue;
           proximoGolpe[id] = t + CADENCIA_S[id] * (0.85 + Math.random() * 0.3) * (s.combate.rufar > 0 ? 0.45 : 1);
@@ -236,6 +244,17 @@ export function Cena() {
         const c = centro();
         p.explosao(c.x, c.y, '#9ff0c8', 40, 1.8);
         flutuarRef.current('Interrompido!', c.x, c.y - 10, 'grito');
+      } else if (e.tipo === 'reapareceu') {
+        const c = centro();
+        p.explosao(c.x, c.y, COR_ECO[1], 26, 1.4);
+      } else if (e.tipo === 'nota' && !e.certa) {
+        const c = centro();
+        flutuarRef.current('desafinou', c.x, c.y + 40, 'aviso-curto');
+      } else if (e.tipo === 'melodia') {
+        const c = centro();
+        p.explosao(c.x, c.y, '#a8ecff', 60, 2.2);
+        flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'perfeito grito');
+        if (!leveRef.current) sacudir(12);
       } else if (e.tipo === 'golpeAcertou') {
         const c = centro();
         flutuarRef.current(TEXTO_GOLPE[e.golpe], c.x, c.y - 70, 'grito');
@@ -261,7 +280,10 @@ export function Cena() {
 
   const atacar = (x: number, y: number, t: number) => {
     const r = useJogo.getState().tocar(tentar(t));
-    if (r.dano <= 0) return;
+    if (r.dano <= 0) {
+      if (useJogo.getState().estado.combate.sumido > 0) flutuar('sumiu', x, y - 18, 'aviso-curto');
+      return;
+    }
     const c = useJogo.getState().estado.configuracoes;
     if (c.vibracao) {
       try {
@@ -311,10 +333,11 @@ export function Cena() {
     <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''}`}>
       <div ref={palcoRef} className="palco" style={{ left: m.x0, top: m.y0, width: u(palco.largura), height: u(palco.altura) }}>
         <img key={`f${tema.indice}${palco.sufixo}`} className="camada fundo" src={arte(`fundo${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
+        <Clima regiao={tema.indice} />
         <div
           key={`${andar}-${chefe ? 'chefe' : derrotados}`}
           ref={monstroRef}
-          className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${alvoEstado}`}
+          className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${VOADORES.has(inimigo.arte) ? 'voa' : ''} ${alvoEstado}`}
           style={{
             width: u(LARGURA_FIGURA * tam),
             height: u(ALTURA_FIGURA * tam),
@@ -336,7 +359,7 @@ export function Cena() {
           </div>
         ))}
       </div>
-      <Anel x={m.x0 + u(palco.largura / 2)} y={anelY} tam={Math.min(104, Math.max(66, u(BASE_FIGURA * tam * 0.34)))} />
+      {alvoEstado !== 'sumido' && <Anel x={m.x0 + u(palco.largura / 2)} y={anelY} tam={Math.min(104, Math.max(66, u(BASE_FIGURA * tam * 0.34)))} />}
       <canvas ref={canvas} className="particulas" aria-hidden="true" />
       <button
         id="alvo-monstro"
@@ -364,6 +387,9 @@ export function Cena() {
           <span>guarda a escada do andar {andar}</span>
         </div>
       )}
+      <AnuncioRegiao regiao={tema.indice} chefe={chefe} />
+      <BrilhoMemoria topo={m.placar + 34} />
+      <Sinos />
       <Habilidades />
     </div>
   );
@@ -421,13 +447,14 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
       </div>
       {combate.aviso > 0 && (
         <div className="golpe" role="status">
-          <strong>{chefeDoAndar(andarAtual).golpeNome}</strong>
-          {EFEITO_GOLPE[chefeDoAndar(andarAtual).golpe]}
+          <strong>{golpeAtual(estado).nome}</strong>
+          {EFEITO_GOLPE[golpeAtual(estado).golpe]}
           <span className="golpe-tempo" style={{ transform: `scaleX(${combate.aviso / AVISO_GOLPE_S})` }} />
         </div>
       )}
       {combate.atordoado > 0 && <div className="estado-chefe bom">Atordoado: +50% de dano</div>}
       {combate.escudo > 0 && <div className="estado-chefe ruim">Protegido: metade do dano</div>}
+      <SituacaoRegra />
     </div>
   );
 }

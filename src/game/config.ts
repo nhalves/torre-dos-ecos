@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 3;
+export const VERSAO_SAVE = 4;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -70,6 +70,36 @@ export const ESCUDO_S = 4;
 export const MULT_ESCUDO = 0.5;
 export const CURA_FRACAO = 0.06;
 export const SILENCIO_S = 8;
+
+// ---- Regra de cada região ----
+// Salões Esquecidos: o inimigo some, e volta desprevenido
+export const PRIMEIRO_SUMICO_S = 3;
+export const INTERVALO_SUMIR_S = 4;
+export const SUMIDO_S = 1.5;
+export const EXPOSTO_S = 3;
+export const MULT_EXPOSTO = 2;
+// Forja Rubra: o calor vai de 0 a 5 e cada ponto tira dano do grupo
+export const CALOR_POR_S = 0.25;
+export const CALOR_MAX = 5;
+export const CALOR_PENALIDADE = 0.08;
+export const ALIVIO_CALOR_PERFEITO = 1;
+export const ALIVIO_CALOR_HABILIDADE = 2;
+// Céu Partido: tocar os sinos na ordem
+export const SINOS_MELODIA = 3;
+export const MELODIA_NOTAS = 4;
+export const SEGUNDOS_MELODIA = 6;
+export const MELODIA_ESPERA_S = 4;
+
+// ---- Memórias (bônus de região completa) ----
+export const MEMORIA_BONUS_DANO = 0.1; // Porão
+export const MEMORIA_BONUS_TEMPO_CHEFE = 2; // Salões
+export const MEMORIA_BONUS_RECARGA = 0.1; // Biblioteca
+export const MEMORIA_BONUS_OURO = 0.15; // Forja
+export const MEMORIA_BONUS_ECOS = 0.1; // Céu
+
+// ---- Regente ----
+export const ANDAR_REGENTE = 150;
+export const INTERVALO_REGENTE = 50;
 
 // ---- Andares e monstros (GDD §6) ----
 export const HP_BASE_MONSTRO = 10;

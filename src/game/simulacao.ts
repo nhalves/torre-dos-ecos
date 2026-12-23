@@ -1,12 +1,13 @@
 // Simulação headless de um jogador "razoável", usada para balancear o jogo (fase 9).
 import { calcularOuroPorSegundo, comprarConstrucao, ofertaConstrucao, producaoBase } from './acampamento';
 import { compassoAtivo } from './compasso';
-import { desafiarChefe, tocarInimigo } from './combate';
+import { desafiarChefe, tocarInimigo, tocarSino } from './combate';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS, comprarNiveisHeroi, ofertaHeroi } from './herois';
 import { desmontarRaridade, diferencaAoEquipar, equipar } from './itens';
+import { recolherMemoria } from './memorias';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { multOuroGlobal } from './multiplicadores';
 import { prestigiar } from './prestigio';
@@ -17,6 +18,8 @@ export interface OpcoesSimulacao {
   toquesPorSegundo: number;
   /** Segundos entre um acerto no compasso e outro (sem valor = nunca acerta). */
   compassoS?: number;
+  /** Recolhe as memórias e toca um sino certo por segundo no Céu Partido. */
+  explora?: boolean;
   /** Liga as habilidades no automático. */
   habilidades?: boolean;
   segundosMax: number;
@@ -110,6 +113,11 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     s = r.estado;
     for (let i = 0; i < op.toquesPorSegundo; i++) s = tocarInimigo(s, rng).estado;
     if (op.compassoS && t % op.compassoS === 0 && compassoAtivo(s)) s = tocarInimigo(s, rng, 'perfeito').estado;
+    if (op.explora) {
+      s = recolherMemoria(s).estado;
+      const nota = s.combate.melodia[s.combate.melodiaFeitas];
+      if (nota !== undefined) s = tocarSino(s, nota, rng).estado;
+    }
     if (r.eventos.some((e) => e.tipo === 'chefeFalhou')) {
       falhouEm = t;
       dpsNaFalha = calcularDPS(s);

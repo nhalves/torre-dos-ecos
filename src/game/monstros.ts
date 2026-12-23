@@ -1,15 +1,17 @@
 import {
+  ANDAR_REGENTE,
   ANDAR_TROCA_FATOR_HP,
   DIVISOR_OURO_MONSTRO,
   FATOR_HP_ANDAR,
   FATOR_HP_ANDAR_TARDIO,
   HP_BASE_MONSTRO,
   INTERVALO_CHEFE,
+  INTERVALO_REGENTE,
   MULT_HP_CHEFE,
   MULT_OURO_CHEFE,
   PASSIVA_KIRA_OURO,
 } from './config';
-import { SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
+import { REGENTE, SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
 import type { GameState } from './types';
@@ -64,6 +66,7 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
 }
 
 export function chefeDoAndar(andar: number): ChefeDef {
+  if (andar >= ANDAR_REGENTE && andar % INTERVALO_REGENTE === 0) return REGENTE;
   const { chefes } = TEMAS[temaDoAndar(andar).indice];
   return chefes[Math.floor(andar / INTERVALO_CHEFE) % chefes.length];
 }

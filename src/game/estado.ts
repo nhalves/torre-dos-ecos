@@ -1,4 +1,4 @@
-import { HP_BASE_MONSTRO, OURO_INICIAL, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
@@ -49,6 +49,15 @@ export function combateInicial(): Combate {
     aviso: 0,
     escudo: 0,
     atordoado: 0,
+    golpesDados: 0,
+    copiando: '',
+    sumirEm: PRIMEIRO_SUMICO_S,
+    sumido: 0,
+    exposto: 0,
+    calor: 0,
+    melodia: [],
+    melodiaFeitas: 0,
+    melodiaEspera: 0,
   };
 }
 
@@ -67,6 +76,8 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     arvoreEcos: arvoreInicial(),
     conquistas: [],
     missoes: [],
+    memorias: [],
+    cenas: [],
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,
@@ -88,6 +99,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       melhorSequencia: 0,
       golpesInterrompidos: 0,
       habilidadesUsadas: 0,
+      melodias: 0,
       inicioRun: agora,
     },
     configuracoes: {

@@ -54,7 +54,7 @@ export function PainelLuta() {
     <div className="painel-luta">
       <div className="luta-linha">
         <div className="luta-dano">
-          <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">de dano/s</span>
+          <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">dano/s</span>
         </div>
         {HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
           <button

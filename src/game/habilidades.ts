@@ -1,6 +1,7 @@
 import {
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
+  MEMORIA_BONUS_RECARGA,
   MULT_ATORDOADO,
   MULT_CRITICO,
   MULT_DEDO_LEVE,
@@ -14,6 +15,8 @@ import {
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { calcularDPS, chanceCritico } from './herois';
+import { regiaoCompleta } from './memorias';
+import { aliviarCalor, comecarCopia, multRegra } from './regras';
 import type { EventoJogo, GameState, HeroiId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
@@ -21,7 +24,7 @@ export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
 }
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
-  if (!habilidadeAprendida(s, id) || s.recargas[id] > 0 || s.combate.espera > 0) return false;
+  if (!habilidadeAprendida(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
@@ -29,7 +32,7 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
 /** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
 export function multAlvo(s: GameState): number {
   const c = s.combate;
-  return (c.estilhaco > 0 ? MULT_ESTILHACO : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1);
+  return (c.estilhaco > 0 ? MULT_ESTILHACO : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c);
 }
 
 /** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
@@ -45,6 +48,7 @@ export function dpsEfetivo(s: GameState): number {
 export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
   if (s.combate.aviso <= 0) return;
   s.combate.aviso = 0;
+  s.combate.copiando = '';
   s.combate.atordoado = ATORDOADO_S;
   s.estatisticas.golpesInterrompidos++;
   eventos.push({ tipo: 'golpeInterrompido' });
@@ -55,7 +59,8 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   const c = s.combate;
   const def = HABILIDADES[id];
   let dano = 0;
-  s.recargas[id] = def.recargaS;
+  s.recargas[id] = def.recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1);
+  aliviarCalor(c, 'habilidade');
   s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);
   switch (id) {
@@ -80,6 +85,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       break;
   }
   eventos.push({ tipo: 'habilidade', id, dano });
+  comecarCopia(s, id, eventos);
 }
 
 /**
@@ -91,6 +97,7 @@ export function escolherAutomatica(s: GameState): HeroiId | null {
   const prontas = IDS_HEROIS.filter((id) => podeUsarHabilidade(s, id));
   if (prontas.length === 0) return null;
   if (s.combate.chefeTempoRestante !== null) return s.combate.aviso > 0 || prontas.length > 1 ? prontas[0] : null;
+  if (s.combate.aviso > 0) return prontas[0]; // cópia em andamento
   if (s.combate.hpMax < calcularDPS(s) * AUTO_TEMPO_MONSTRO_S) return null;
   return prontas.find((id) => HABILIDADES[id].duracaoS > 0) ?? null;
 }

@@ -1,4 +1,5 @@
-import { BONUS_GANANCIA, BONUS_POR_ECO, ECOS_INTEIROS, MULT_ECOS_MAX } from './config';
+import { BONUS_GANANCIA, BONUS_POR_ECO, ECOS_INTEIROS, MEMORIA_BONUS_OURO, MULT_ECOS_MAX } from './config';
+import { regiaoCompleta } from './memorias';
 import type { GameState } from './types';
 
 /** Cada Eco não gasto multiplica dano e ouro por 1,05. Depois de 100, o efeito cresce com a raiz da quantidade. */
@@ -9,5 +10,5 @@ export function multEcos(s: GameState): number {
 
 /** Multiplicador global de ouro (vale para acampamento e monstros). */
 export function multOuroGlobal(s: GameState): number {
-  return multEcos(s) * (1 + BONUS_GANANCIA * s.arvoreEcos.ganancia);
+  return multEcos(s) * (1 + BONUS_GANANCIA * s.arvoreEcos.ganancia) * (regiaoCompleta(s, 3) ? 1 + MEMORIA_BONUS_OURO : 1);
 }

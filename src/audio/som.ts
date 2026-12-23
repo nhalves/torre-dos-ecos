@@ -3,7 +3,7 @@ import type { GameState, HeroiId } from '../game/types';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
-import { badalada, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
+import { badalada, coro, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
 
@@ -166,6 +166,32 @@ function tocarEfeito(e: EventoCena): void {
     case 'golpeInterrompido':
       tambor(ctx, d, t, 1.1, 60);
       [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));
+      break;
+    case 'sumiu':
+      sopro(ctx, d, t, 0.16, 0.45, 2200, 300);
+      break;
+    case 'reapareceu':
+      sopro(ctx, d, t, 0.14, 0.18, 400, 2600);
+      vidro(ctx, d, 77, t + 0.05, 1.6, 0.8);
+      break;
+    case 'nota':
+      if (e.certa) badalada(ctx, d, t, freq([65, 72, 79][e.sino]), 0.5, 2);
+      else {
+        badalada(ctx, d, t, freq([65, 72, 79][e.sino]), 0.25, 0.8);
+        badalada(ctx, d, t, freq([65, 72, 79][e.sino]) * 1.06, 0.25, 0.8);
+      }
+      break;
+    case 'melodia':
+      [65, 69, 72, 76, 77, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.06, 1.5, 1.6));
+      badalada(ctx, d, t + 0.1, 175, 0.6, 3);
+      break;
+    case 'memoria':
+      (e.completou ? [62, 66, 69, 74, 78, 81, 86] : [74, 69, 78, 81]).forEach((n, i) => vidro(ctx, d, n, t + i * 0.16, 1.4, 2.2));
+      break;
+    case 'cena':
+      badalada(ctx, d, t + 0.4, 110, 0.7, 5);
+      coro(ctx, d, 57, t + 0.5, 3.5, 1.6);
+      coro(ctx, d, 64, t + 0.7, 3.5, 1.3);
       break;
     case 'golpeAcertou':
       tambor(ctx, d, t, 1.1, 38);

@@ -21,14 +21,16 @@ import { clonarEstado } from './estado';
 import { aplicarHabilidade, dpsEfetivo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade } from './habilidades';
 import { chanceCritico, danoToque, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
-import { chefeDoAndar, ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
+import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
+import { proximaCena } from './memorias';
 import { ganharOuro } from './ouro';
+import { aliviarCalor, ateMudarRegra, golpeAtual, novaMelodia, passarRegra, prepararRegra, regraDoAndar, tocarNota } from './regras';
 import type { EventoJogo, GameState, HeroiId, Ritmo } from './types';
 
 export type Rng = () => number;
 
 /** Prepara o inimigo do andar atual com HP cheio. */
-export function iniciarInimigo(s: GameState): void {
+export function iniciarInimigo(s: GameState, rng: Rng = Math.random): void {
   const hp = hpInimigo(s.andarAtual);
   s.combate.hpMax = hp;
   s.combate.hp = hp;
@@ -37,6 +39,9 @@ export function iniciarInimigo(s: GameState): void {
   s.combate.aviso = 0;
   s.combate.escudo = 0;
   s.combate.atordoado = 0;
+  s.combate.golpesDados = 0;
+  prepararRegra(s);
+  if (regraDoAndar(s.andarAtual) === 'melodia' && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
 
 function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
@@ -59,13 +64,18 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   aoDerrotarInimigo(s, chefe, rng, eventos);
   if (chefe) {
     s.estatisticas.chefesDerrotados++;
+    const cena = proximaCena(s, s.andarAtual);
+    if (cena) {
+      s.cenas.push(cena.id);
+      eventos.push({ tipo: 'cena', id: cena.id });
+    }
     irParaAndar(s, s.andarAtual + 1, eventos);
   } else {
     s.monstrosNoAndar = Math.min(MONSTROS_POR_ANDAR, s.monstrosNoAndar + 1);
     if (s.monstrosNoAndar >= MONSTROS_POR_ANDAR && s.combate.autoSubir) irParaAndar(s, s.andarAtual + 1, eventos);
   }
   s.combate.espera = TEMPO_ENTRE_MONSTROS_S;
-  iniciarInimigo(s);
+  iniciarInimigo(s, rng);
 }
 
 function falharChefe(s: GameState, eventos: EventoJogo[]): void {
@@ -82,10 +92,12 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
 /** O golpe anunciado acontece. */
 function acertarGolpe(s: GameState, eventos: EventoJogo[]): void {
   const c = s.combate;
-  const { golpe } = chefeDoAndar(s.andarAtual);
+  const { golpe } = golpeAtual(s);
+  c.copiando = '';
   switch (golpe) {
     case 'engolir':
-      c.chefeTempoRestante = Math.max(0, (c.chefeTempoRestante ?? 0) - ENGOLIR_S);
+      if (c.chefeTempoRestante !== null) c.chefeTempoRestante = Math.max(0, c.chefeTempoRestante - ENGOLIR_S);
+      else c.escudo = ESCUDO_S; // monstro comum não tem relógio: a cópia protege
       break;
     case 'escudo':
       c.escudo = ESCUDO_S;
@@ -109,6 +121,8 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
   s.combate.sequenciaTempo = Math.max(0, s.combate.sequenciaTempo - dt);
   if (s.combate.sequenciaTempo <= 0) s.combate.sequencia = 0;
 
+  s.combate.melodiaEspera = Math.max(0, s.combate.melodiaEspera - dt);
+
   let t = dt;
   let iter = 0;
   while (t > 1e-9 && iter++ < MAX_ABATES_POR_PASSO * 2) {
@@ -129,7 +143,9 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     const dps = dpsEfetivo(s);
     let trecho = t;
     for (const d of DURACOES) if (c[d] > 0) trecho = Math.min(trecho, c[d]);
-    if (chefe) trecho = Math.min(trecho, c.chefeTempoRestante as number, c.aviso > 0 ? c.aviso : c.golpeEm);
+    trecho = Math.min(trecho, ateMudarRegra(s));
+    if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
+    if (chefe) trecho = Math.min(trecho, c.chefeTempoRestante as number, c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
     const tempoMatar = dps > 0 ? c.hp / dps : Infinity;
     const venceu = tempoMatar <= trecho;
     if (venceu) trecho = tempoMatar;
@@ -141,20 +157,21 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       continue;
     }
     c.hp = Math.max(0, c.hp - dps * trecho);
-    if (!chefe) continue;
-    c.chefeTempoRestante = gastar(c.chefeTempoRestante as number, trecho);
+    passarRegra(s, trecho, eventos);
+    if (chefe) c.chefeTempoRestante = gastar(c.chefeTempoRestante as number, trecho);
     if (c.aviso > 0) {
       c.aviso = gastar(c.aviso, trecho);
       if (c.aviso <= 0) acertarGolpe(s, eventos);
-    } else {
+    } else if (chefe) {
       c.golpeEm = gastar(c.golpeEm, trecho);
-      if (c.golpeEm <= 0) {
+      if (c.golpeEm <= 0 && c.sumido <= 0) {
         c.golpeEm = INTERVALO_GOLPE_S - AVISO_GOLPE_S;
         c.aviso = AVISO_GOLPE_S;
+        c.golpesDados++;
         eventos.push({ tipo: 'golpeAnunciado' });
       }
     }
-    if ((c.chefeTempoRestante as number) <= 0) falharChefe(s, eventos);
+    if (chefe && (c.chefeTempoRestante as number) <= 0) falharChefe(s, eventos);
   }
 }
 
@@ -174,7 +191,7 @@ export interface ResultadoToque {
 /** Toque no monstro: 1 + 5% do DPS. No compasso é sempre crítico, vale mais e soma sequência. */
 export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: Ritmo = 'normal'): ResultadoToque {
   const eventos: EventoJogo[] = [];
-  if (estado.combate.espera > 0) return { estado, dano: 0, critico: false, eventos };
+  if (estado.combate.espera > 0 || estado.combate.sumido > 0) return { estado, dano: 0, critico: false, eventos };
   const s = clonarEstado(estado);
   const c = s.combate;
   const critico = ritmo === 'perfeito' || c.certeira > 0 || rng() < chanceCritico(s);
@@ -186,6 +203,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
     s.estatisticas.perfeitos++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
     interromperGolpe(s, eventos);
+    aliviarCalor(c, 'perfeito');
   } else if (ritmo === 'cedo') {
     c.sequencia = 0;
   }
@@ -203,6 +221,22 @@ export function usarHabilidade(estado: GameState, id: HeroiId, rng: Rng = Math.r
   const s = clonarEstado(estado);
   aplicarHabilidade(s, id, 1, eventos);
   if (s.combate.hp <= 0) derrotarInimigo(s, rng, eventos);
+  return { estado: s, eventos };
+}
+
+/** Toca um dos sinos do Céu Partido. A melodia completa fere o inimigo e corta o golpe anunciado. */
+export function tocarSino(estado: GameState, sino: number, rng: Rng = Math.random): { estado: GameState; eventos: EventoJogo[] } {
+  const eventos: EventoJogo[] = [];
+  const s = clonarEstado(estado);
+  const segundos = tocarNota(s, sino, rng, eventos);
+  if (eventos.length === 0) return { estado, eventos };
+  if (segundos > 0) {
+    interromperGolpe(s, eventos);
+    const dano = dpsEfetivo(s) * segundos;
+    s.combate.hp = Math.max(0, s.combate.hp - dano);
+    eventos.push({ tipo: 'melodia', dano });
+    if (s.combate.hp <= 0) derrotarInimigo(s, rng, eventos);
+  }
   return { estado: s, eventos };
 }
 

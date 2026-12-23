@@ -71,6 +71,17 @@ No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda um
 - Monstros normais não têm tempo limite.
 - Nomes/temas por faixa: 1–10 Porão Úmido, 11–25 Salões Esquecidos, 26–50 Biblioteca Viva, 51–100 Forja Rubra, 101+ Céu Partido (sufixos genéricos depois disso).
 
+### 6.1 Regra de cada região
+- **Porão Úmido:** nenhuma.
+- **Salões Esquecidos:** o inimigo some por 1,5 s e volta recebendo o dobro de dano por 3 s.
+- **Biblioteca Viva:** o inimigo copia a última habilidade usada; em 3 s ela se volta contra o grupo, a menos que seja interrompida.
+- **Forja Rubra:** o calor sobe com a luta, até -40% de dano. Acertar o compasso e usar habilidades esfria.
+- **Céu Partido:** tocar três sinos na ordem de 4 notas vale 6 s de dano do grupo.
+
+### 6.2 Memórias e a Regente
+- 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos.
+- A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
+
 ## 7. Acampamento (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|

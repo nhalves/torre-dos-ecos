@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from 'react';
+import { arte } from '../arte';
+import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
+import { CENA_POR_ID, type Fala } from '../game/data/regente';
+import { HEROI_POR_ID } from '../game/data/herois';
+import { TEMAS } from '../game/data/temas';
+import { achadasNaRegiao, regiaoCompleta } from '../game/memorias';
+import { useJogo } from '../store/jogo';
+import { Icone } from './Icone';
+import { useVoltarFecha } from './voltar';
+
+/** Memória recolhida ou conversa com a Regente, por cima do jogo. A luta continua atrás. */
+export function Historia() {
+  const leitura = useJogo((s) => s.leitura);
+  const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio);
+  if (!leitura || !livre) return null;
+  return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.id} id={leitura.id} />;
+}
+
+function useFocoInicial() {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
+  return ref;
+}
+
+function Memoria({ id }: { id: string }) {
+  const fechar = useJogo((s) => s.fecharLeitura);
+  const estado = useJogo((s) => s.estado);
+  const foco = useFocoInicial();
+  useVoltarFecha(true, fechar);
+  const m = MEMORIA_POR_ID[id];
+  const regiao = COLECOES.findIndex((c) => c.memorias.includes(m));
+  if (regiao < 0) return null;
+  const c = COLECOES[regiao];
+  const achadas = achadasNaRegiao(estado, regiao);
+  const completa = regiaoCompleta(estado, regiao);
+  return (
+    <div className="modal-fundo" onClick={fechar}>
+      <div className="memoria-carta" role="dialog" aria-modal="true" aria-labelledby="memoria-titulo" onClick={(e) => e.stopPropagation()}>
+        <div className="memoria-imagem" style={{ backgroundImage: `url(${arte(`fundo${regiao}l`)})` }}>
+          <span>
+            {TEMAS[regiao].nome}, andar {m.andar}
+          </span>
+        </div>
+        <div className="memoria-corpo">
+          <h2 id="memoria-titulo">{m.titulo}</h2>
+          <p className="memoria-texto">{m.texto}</p>
+          <div className={`memoria-progresso ${completa ? 'completa' : ''}`}>
+            <span className="memoria-pontos" aria-hidden="true">
+              {c.memorias.map((x) => (
+                <i key={x.id} className={estado.memorias.includes(x.id) ? 'achada' : ''} />
+              ))}
+            </span>
+            <span>{completa ? `Região completa: ${c.bonus}, para sempre` : `${achadas} de ${c.memorias.length}. Completar dá ${c.bonus.charAt(0).toLowerCase() + c.bonus.slice(1)}`}</span>
+          </div>
+          <button ref={foco} className="botao botao-eco botao-largo" onClick={fechar}>
+            Guardar no diário
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Conversa({ id }: { id: string }) {
+  const fechar = useJogo((s) => s.fecharLeitura);
+  const herois = useJogo((s) => s.estado.herois);
+  // o elenco é o de quando a conversa começou
+  const [falas] = useState<Fala[]>(() => CENA_POR_ID[id].falas.filter((f) => f.quem === 'regente' || herois[f.quem].nivel > 0));
+  const [i, setI] = useState(0);
+  const foco = useFocoInicial();
+  useVoltarFecha(true, fechar);
+  const fala = falas[i];
+  const ultima = i >= falas.length - 1;
+  const avancar = () => (ultima ? fechar() : setI(i + 1));
+  const dela = fala.quem === 'regente';
+  return (
+    <div className="modal-fundo conversa" role="dialog" aria-modal="true" aria-label={CENA_POR_ID[id].titulo}>
+      <h2 className="conversa-titulo">{CENA_POR_ID[id].titulo}</h2>
+      <img className={`conversa-regente ${dela ? 'falando' : ''} ${id === 'verdade' ? 'revelada' : ''}`} src={arte('chefe-regente')} alt="" />
+      <button ref={foco} className="conversa-caixa" onClick={avancar}>
+        <span key={i} className={`fala ${dela ? 'dela' : ''}`} aria-live="polite">
+          {fala.quem !== 'regente' && <img src={arte(`rosto-${fala.quem}`)} alt="" />}
+          <span>
+            <strong>{fala.quem === 'regente' ? 'A Regente' : HEROI_POR_ID[fala.quem].nome}</strong>
+            {fala.texto}
+          </span>
+        </span>
+        <span className="conversa-seguir">
+          {ultima ? 'Voltar para a luta' : 'Continuar'} <Icone nome={ultima ? 'espadas' : 'direita'} tam={18} />
+        </span>
+      </button>
+      {!ultima && (
+        <button className="conversa-pular" onClick={fechar}>
+          Pular
+        </button>
+      )}
+    </div>
+  );
+}

@@ -107,3 +107,14 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Números novos em `config.ts` (compasso, habilidades, golpes). O ritmo foi medido com `simular` em subidas de 1 h: o andar 30 na primeira subida continua em ~50 min; a Forja (51+) aparece perto da 5ª hora de quem joga ativo e da 6ª de quem só liga o automático (antes o grupo ainda estava no 40 a 50 na 8ª hora).
 - O bônus composto dos Ecos disparava depois de ~400 Ecos (andar 840 na 20ª subida), por isso o freio da raiz quadrada acima de 100.
 - Save versão 3: só campos novos. A luta em andamento mantém a proporção de vida na curva nova. O save anterior fica copiado em `torre-dos-ecos-save-antes-da-v3`.
+
+## Versão 2.0, etapa 4 — o mundo
+- As regras das regiões (`src/game/regras.ts`) só pesam em lutas que duram alguns segundos, como o anel. Quem passa correndo por andares fáceis não é atrapalhado.
+- Salões: o inimigo fica 1,5 s fora e volta 3 s recebendo o dobro. Na média o dano não muda; ganha quem guarda a habilidade para a volta.
+- Biblioteca: a cópia usa o mesmo aviso de 3 s dos golpes de chefe. Cópia de habilidade de dano cura, de Estilhaço e Dedo leve protege, de Coro tira tempo (ou protege, em monstro comum).
+- Céu: a melodia passa de um monstro para o outro, porque lá os comuns caem rápido.
+- Memórias ficam em andares fixos (`src/game/data/memorias.ts`) e brilham até serem recolhidas; o mapa e o Diário mostram as que ficaram para trás. Bônus: dano, tempo de chefe, recarga, ouro e Ecos.
+- A Regente é o eco da primeira subida do grupo. As conversas vêm sempre em ordem, uma por chefe vencido, também para quem já tinha passado do andar. Falas de herói que não está no grupo são puladas.
+- Ritmo conferido com `simular`: primeira subida de 1 h continua no andar 30 e pouco; o andar 150 aparece perto da 16ª subida de 1 h.
+- Save versão 4: só campos novos (`memorias`, `cenas`, contadores da luta). Cópia do anterior em `torre-dos-ecos-save-antes-da-v4`.
+- Desenhos das regiões 2 a 5 em `scripts/arte-regioes.cjs`, gerados por `scripts/gerar-arte.cjs`.

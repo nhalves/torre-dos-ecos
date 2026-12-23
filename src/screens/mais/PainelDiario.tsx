@@ -7,8 +7,9 @@ import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
 import { formatarTempo } from '../../game/format';
 import { descricaoMissao, progressoMissao } from '../../game/progresso';
 import { useJogo } from '../../store/jogo';
+import { Memorias } from './Memorias';
 
-type Parte = 'missoes' | 'conquistas' | 'numeros';
+type Parte = 'missoes' | 'memorias' | 'conquistas' | 'numeros';
 
 export function PainelDiario() {
   const [parte, setParte] = useState<Parte>('missoes');
@@ -18,6 +19,7 @@ export function PainelDiario() {
         rotulo="Parte do diário"
         opcoes={[
           { valor: 'missoes', rotulo: 'Missões' },
+          { valor: 'memorias', rotulo: 'Memórias' },
           { valor: 'conquistas', rotulo: 'Conquistas' },
           { valor: 'numeros', rotulo: 'Números' },
         ]}
@@ -30,6 +32,7 @@ export function PainelDiario() {
           <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
         </>
       )}
+      {parte === 'memorias' && <Memorias />}
       {parte === 'conquistas' && <Conquistas />}
       {parte === 'numeros' && <Numeros />}
     </>
@@ -127,7 +130,8 @@ function Numeros() {
         ['Acertos no compasso', fmt(e.perfeitos)],
         ['Maior sequência', fmt(e.melhorSequencia)],
         ['Habilidades usadas', fmt(e.habilidadesUsadas)],
-        ['Golpes de chefe interrompidos', fmt(e.golpesInterrompidos)],
+        ['Golpes interrompidos', fmt(e.golpesInterrompidos)],
+        ['Melodias completas', fmt(e.melodias)],
       ],
     ],
     [

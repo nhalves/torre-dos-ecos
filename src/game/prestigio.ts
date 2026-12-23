@@ -7,6 +7,7 @@ import {
   CHANCE_DROP_NORMAL,
   OFFLINE_MAX_HORAS,
   HORAS_PACIENCIA,
+  MEMORIA_BONUS_ECOS,
   OURO_HERANCA_BASE,
   OURO_INICIAL,
   PRESTIGIO_ANDAR_DESCONTO,
@@ -18,6 +19,7 @@ import { NOS_ECO } from './data/arvore';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
 import { ehAndarChefe } from './monstros';
+import { regiaoCompleta } from './memorias';
 import { multEcos } from './multiplicadores';
 import type { GameState, NoEcoId } from './types';
 
@@ -32,15 +34,20 @@ export function ecosPorAndar(andarMax: number): number {
   return Number.isFinite(r) && r > 0 ? r : 0;
 }
 
+/** Ecos de quem tocar o Sino tendo chegado a este andar, com o bônus das memórias do Céu Partido. */
+function ecosNoAndar(s: GameState, andar: number): number {
+  return Math.floor(ecosPorAndar(andar) * (regiaoCompleta(s, 4) ? 1 + MEMORIA_BONUS_ECOS : 1));
+}
+
 export function ecosAoPrestigiar(s: GameState): number {
-  return ecosPorAndar(s.andarMax);
+  return ecosNoAndar(s, s.andarMax);
 }
 
 /** Próximo andar em que o ganho de Ecos aumenta. */
 export function proximoAndarComMaisEcos(s: GameState): number {
   const atual = ecosAoPrestigiar(s);
   let a = Math.max(ANDAR_PRESTIGIO, s.andarMax + 1);
-  while (ecosPorAndar(a) <= atual && a < s.andarMax + 10_000) a++;
+  while (ecosNoAndar(s, a) <= atual && a < s.andarMax + 10_000) a++;
   return a;
 }
 

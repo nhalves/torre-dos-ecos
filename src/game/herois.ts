@@ -6,6 +6,8 @@ import {
   DANO_TOQUE_FRACAO_DPS,
   FATOR_CUSTO_HEROI,
   MARCOS_HEROI,
+  MEMORIA_BONUS_DANO,
+  MEMORIA_BONUS_TEMPO_CHEFE,
   MULT_CRITICO,
   MULT_MARCO_HEROI,
   PASSIVA_ICARO_TEMPO_CHEFE,
@@ -19,6 +21,7 @@ import { oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
 import { multDanoEquipamento } from './itens';
+import { regiaoCompleta } from './memorias';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
@@ -70,7 +73,8 @@ export function multDanoGlobal(s: GameState): number {
   const tome = recrutado(s, 'tome') ? 1 + PASSIVA_TOME_DANO : 1;
   const furia = 1 + BONUS_FURIA * s.arvoreEcos.furia;
   const conquistas = 1 + BONUS_POR_CONQUISTA * s.conquistas.length;
-  return tome * multEcos(s) * furia * conquistas;
+  const memorias = regiaoCompleta(s, 0) ? 1 + MEMORIA_BONUS_DANO : 1;
+  return tome * multEcos(s) * furia * conquistas * memorias;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
@@ -88,5 +92,5 @@ export function danoToque(s: GameState): number {
 }
 
 export function tempoChefe(s: GameState): number {
-  return TEMPO_CHEFE_S + (recrutado(s, 'icaro') ? PASSIVA_ICARO_TEMPO_CHEFE : 0);
+  return TEMPO_CHEFE_S + (recrutado(s, 'icaro') ? PASSIVA_ICARO_TEMPO_CHEFE : 0) + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0);
 }

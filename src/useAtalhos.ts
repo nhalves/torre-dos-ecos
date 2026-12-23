@@ -6,10 +6,13 @@ import { useJogo } from './store/jogo';
 
 export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
 
+export const TECLAS_SINO = ['J', 'K', 'L'];
+
 /** Lista mostrada em Configurações. */
 export const ATALHOS: [string, string][] = [
   ['Espaço', 'Atacar'],
   ['Q, W, E, Z, X, C', 'Habilidades'],
+  ['J, K, L', 'Sinos do Céu Partido'],
   ['1 a 6', 'Subir nível do herói'],
   ['B', 'Comprar o melhor agora'],
   ['H, V, M, S', 'Heróis, Vila, Mochila, Sino'],
@@ -21,7 +24,12 @@ export const ATALHOS: [string, string][] = [
 export function useAtalhos(): void {
   useEffect(() => {
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-fundo')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape' && useJogo.getState().leitura) {
+        useJogo.getState().fecharLeitura();
+        return;
+      }
+      if (document.querySelector('.modal-fundo')) return;
       const alvo = e.target as HTMLElement;
       if (alvo.matches('textarea, input:not([type=range])')) return;
       if (e.key === 'Escape') {
@@ -43,7 +51,10 @@ export function useAtalhos(): void {
       const heroi = IDS_HEROIS[Number(tecla) - 1];
       const habilidade = IDS_HEROIS.find((id) => TECLAS_HABILIDADE[id] === tecla);
       const aba = ABAS.find((a) => a.tecla === tecla);
-      if (habilidade) {
+      const sino = TECLAS_SINO.indexOf(tecla);
+      if (sino >= 0) {
+        if (!e.repeat) jogo.tocarSino(sino);
+      } else if (habilidade) {
         if (!e.repeat) jogo.usarHabilidade(habilidade);
       } else if (heroi) {
         // só até o próximo a recrutar, como na tela

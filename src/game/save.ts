@@ -1,6 +1,7 @@
-import { VERSAO_SAVE } from './config';
+import { MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
+import { IDS_HEROIS } from './data/herois';
 import { hpInimigo } from './monstros';
 import type { GameState, Item } from './types';
 
@@ -45,7 +46,8 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   if (Array.isArray(padrao)) {
     if (!Array.isArray(fonte)) return padrao;
     if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
-    if (chave === 'conquistas') return fonte.filter((x) => typeof x === 'string');
+    if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
+    if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'missoes') {
       return fonte.filter(
         (m) => ehObjeto(m) && typeof m.id === 'string' && typeof m.tipo === 'string' &&
@@ -69,6 +71,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   1: (s) => s,
   // v3: compasso, habilidades e golpes de chefe (só campos novos). A curva de vida mudou: ver `ajustarVida`.
   2: (s) => s,
+  // v4: regras das regiões, memórias e cenas da Regente (só campos novos)
+  3: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -112,6 +116,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (!(estado.combate.hpMax > 0)) estado.combate.hpMax = 1;
     if (typeof dados.versaoSave !== 'number' || dados.versaoSave < 3) ajustarVida(estado);
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
+    if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
+    if (estado.combate.melodiaFeitas >= MELODIA_NOTAS) estado.combate.melodiaFeitas = 0;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;
     if (conf.efeitos !== 'completo' && conf.efeitos !== 'leve') conf.efeitos = 'auto';

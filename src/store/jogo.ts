@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { comprarConstrucao } from '../game/acampamento';
-import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, usarHabilidade } from '../game/combate';
+import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { compassoAtivo } from '../game/compasso';
+import { recolherMemoria } from '../game/memorias';
 import { equiparMelhores } from '../game/equipar';
 import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
@@ -25,6 +26,12 @@ import { gravarSave, lerSave } from './persistencia';
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
 export type PainelAberto = 'diario' | 'mapa' | 'configuracoes' | 'dev';
+
+/** Texto de história aberto por cima do jogo. */
+export interface Leitura {
+  tipo: 'memoria' | 'cena';
+  id: string;
+}
 
 export interface Toast {
   id: number;
@@ -53,6 +60,11 @@ interface StoreJogo {
   painel: PainelAberto | null;
   abrirPainel: (p: PainelAberto) => void;
   fecharPainel: () => void;
+  leitura: Leitura | null;
+  ler: (l: Leitura) => void;
+  fecharLeitura: () => void;
+  recolherMemoria: () => void;
+  tocarSino: (sino: number) => void;
   animandoPrestigio: boolean;
   prestigiar: () => void;
   comprarNo: (id: NoEcoId) => void;
@@ -117,6 +129,17 @@ export const useJogo = create<StoreJogo>((set, get) => {
   painel: null,
   abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false } : { painel }),
   fecharPainel: () => set({ painel: null }),
+  leitura: null,
+  ler: (leitura) => set({ leitura }),
+  fecharLeitura: () => set({ leitura: null }),
+  recolherMemoria: () => {
+    const r = recolherMemoria(get().estado);
+    aplicar(r.estado, r.eventos);
+  },
+  tocarSino: (sino) => {
+    const r = tocarSino(get().estado, sino);
+    aplicar(r.estado, r.eventos);
+  },
   animandoPrestigio: false,
   prestigiar: () => {
     const antes = get().estado;
@@ -211,7 +234,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, ganhosOffline: null, painel: null, aba: 'torre' });
+    set({ estado: r.estado, ganhosOffline: null, painel: null, leitura: null, aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -276,6 +299,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'golpeAnunciado') vibrarSeLigado([30, 50, 30]);
     if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
+    if (e.tipo === 'memoria' || e.tipo === 'cena') {
+      if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
+      // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
+      if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
+      continue;
+    }
     if (e.tipo === 'conquista') {
       const c = CONQUISTA_POR_ID[e.id];
       if (c) avisar(`${c.nome}: +1% de dano`, 'bom', { icone: 'trofeu', grupo: 'conquista' });

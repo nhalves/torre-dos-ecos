@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
 import { TEMAS } from '../../game/data/temas';
+import { COLECOES } from '../../game/data/memorias';
+import { achadasNaRegiao, memoriaPendente } from '../../game/memorias';
 import { ehAndarChefe, temaDoAndar } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
 
@@ -11,6 +13,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const max = useJogo((s) => s.estado.andarMax);
   const recorde = useJogo((s) => Math.max(s.estado.estatisticas.andarMaxHistorico, s.estado.andarMax));
   const ir = useJogo((s) => s.irParaAndar);
+  const memorias = useJogo((s) => s.estado.memorias);
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
 
@@ -34,12 +37,19 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
       <img className="mapa-sino" src={arte('sino')} alt="" />
       {faixas.map(({ t, i, de, ate, chefes }) => {
         const chegou = max >= de;
+        const pendente = !resumo && memorias ? memoriaPendente(useJogo.getState().estado, i) : null;
         return (
           <div key={t.nome} ref={i === atual ? aqui : undefined} className={`faixa ${chegou ? '' : 'escura'} ${i === atual ? 'atual' : ''}`} style={{ marginInline: `${i * 2.5}%`, backgroundImage: `url(${arte(`fundo${i}l`)})` }}>
             <div className="faixa-nome">
               <strong>{t.nome}</strong>
               <span>{Number.isFinite(t.ate) ? `Andares ${de} a ${ate}` : `Do andar ${de} em diante`}</span>
+              {!resumo && recorde >= de && t.regra && <em>{t.regra.nome}</em>}
             </div>
+            {!resumo && recorde >= de && (
+              <div className="faixa-memorias">
+                <Icone nome="pergaminho" tam={18} /> {achadasNaRegiao(useJogo.getState().estado, i)} de {COLECOES[i].memorias.length}
+              </div>
+            )}
             {i === atual && (
               <div className="faixa-aqui">
                 <img src={arte('rosto-bruna')} alt="" />
@@ -48,6 +58,19 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
             )}
             {!resumo && (
               <div className="faixa-chefes">
+                {pendente && (
+                  <button
+                    className="chefe-no memoria-no"
+                    aria-label={`Ir ao andar ${pendente.andar}, onde brilha uma memória`}
+                    onClick={() => {
+                      ir(pendente.andar);
+                      aoViajar?.();
+                    }}
+                  >
+                    <Icone nome="brilho" tam={18} />
+                    {pendente.andar}
+                  </button>
+                )}
                 {chefes.map((c) => (
                   <button
                     key={c}

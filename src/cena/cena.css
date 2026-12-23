@@ -438,7 +438,11 @@ body:has(.painel) .app .toasts {
 
 .anuncio-chefe strong {
   display: block;
-  font: 600 52px/0.95 var(--titulo);
+  max-width: 440px;
+  margin: 0 auto 4px;
+  padding: 0 62px;
+  font: 600 clamp(38px, 11.5vw, 52px) / 0.9 var(--titulo);
+  text-wrap: balance;
 }
 
 .anuncio-chefe span {
@@ -965,9 +969,14 @@ body:has(.painel) .app .toasts {
 
 .estado-chefe {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 50%;
   top: calc(100% - 22px);
+  width: max-content;
+  max-width: calc(100% - 20px);
+  transform: translateX(-50%);
+  padding: 3px 12px 4px;
+  border-radius: 14px;
+  background: rgba(6, 19, 21, 0.82);
   text-align: center;
   font-weight: 800;
   text-shadow: 0 1px 3px #000, 0 0 8px #000;
@@ -1070,5 +1079,441 @@ body:has(.painel) .app .toasts {
 
   .golpe strong {
     font-size: 23px;
+  }
+}
+
+/* ---------- Regras das regiões ---------- */
+.monstro > img {
+  transition: opacity 0.22s, filter 0.22s;
+}
+
+.monstro.voa.entrando {
+  animation: monstro-entra 0.28s ease-out, pairar 3.2s 0.28s ease-in-out infinite;
+}
+
+@keyframes pairar {
+  50% {
+    transform: translateY(-3.5%) rotate(1.2deg);
+  }
+}
+
+.monstro.sumido > img {
+  opacity: 0.07;
+  filter: brightness(2.2);
+}
+
+.monstro.exposto > img {
+  filter: brightness(1.25) drop-shadow(0 0 12px #ff9fc0);
+}
+
+.monstro.copiando > img {
+  filter: hue-rotate(70deg) brightness(1.25) drop-shadow(0 0 12px #ffe58a);
+}
+
+.estado-chefe.calor {
+  color: #ffc07a;
+}
+
+.calor-pontos {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+.calor-pontos i {
+  width: 9px;
+  height: 13px;
+  border-radius: 60% 60% 50% 50% / 80% 80% 40% 40%;
+  background: rgba(243, 234, 215, 0.25);
+}
+
+.calor-pontos .aceso {
+  background: #ff8a2e;
+  box-shadow: 0 0 6px #ff8a2e;
+}
+
+.anuncio-regiao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  padding: 34px max(74px, calc(50% - 210px)) 38px;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(4, 12, 14, 0.9) 24%, rgba(4, 12, 14, 0.9) 76%, transparent);
+  pointer-events: none;
+  animation: anuncio 5.2s ease both;
+}
+
+.anuncio-regiao strong {
+  display: block;
+  margin: 0 -60px 6px;
+  font: 600 44px/0.95 var(--titulo);
+}
+
+.anuncio-regiao span {
+  font-size: 18px;
+}
+
+/* Sinos do Céu Partido */
+.sinos {
+  position: absolute;
+  left: 50%;
+  bottom: calc(17% + 4px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.sinos-linha {
+  display: flex;
+  gap: 14px;
+}
+
+.sino-solto {
+  --cor: #ffd27a;
+  position: relative;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(35, 28, 78, 0.88);
+  box-shadow: 0 0 0 2px var(--cor);
+  color: var(--cor);
+  pointer-events: auto;
+}
+
+.n1 {
+  --cor: #a8ecff;
+}
+
+.n2 {
+  --cor: #ffb3e0;
+}
+
+.sino-solto .icone {
+  transform-origin: 50% 10%;
+}
+
+.sino-solto.proximo {
+  background: var(--cor);
+  color: #231c4e;
+}
+
+.sino-solto:active {
+  transform: scale(0.92);
+}
+
+.sinos.esperando .sino-solto {
+  opacity: 0.55;
+}
+
+.sino-solto kbd {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sino-solto kbd {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: block;
+    min-width: 20px;
+    border-radius: 6px;
+    background: var(--fundo-3);
+    color: var(--texto);
+    font: 800 14px/19px inherit;
+  }
+}
+
+.pauta {
+  position: relative;
+  width: 128px;
+  height: 34px;
+  display: flex;
+  justify-content: space-around;
+  border-radius: 8px;
+  background: repeating-linear-gradient(transparent 0 8px, rgba(255, 255, 255, 0.28) 8px 9px), rgba(35, 28, 78, 0.88);
+}
+
+.nota {
+  --cor: #ffd27a;
+  align-self: flex-end;
+  width: 13px;
+  height: 11px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+
+.nota.n1 {
+  --cor: #a8ecff;
+  margin-bottom: 11px;
+}
+
+.nota.n2 {
+  --cor: #ffb3e0;
+  margin-bottom: 20px;
+}
+
+.nota.tocada {
+  opacity: 0.25;
+}
+
+.nota.agora {
+  box-shadow: 0 0 0 3px #231c4e, 0 0 0 5px #fff;
+}
+
+.pauta-espera {
+  align-self: center;
+  width: 100px;
+  height: 5px;
+  border-radius: 3px;
+  background: #c9b6ff;
+  transform-origin: 0 50%;
+}
+
+/* Memória no andar */
+.brilho-memoria {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #0a1a1d;
+  background: radial-gradient(circle, #fffbe0 20%, #ffe58a 48%, rgba(255, 229, 138, 0) 72%);
+}
+
+.brilho-memoria .icone {
+  animation: memoria-pulsa 1.8s ease-in-out infinite;
+}
+
+.brilho-memoria.esq {
+  left: max(10px, calc(50% - 230px));
+}
+
+.brilho-memoria.dir {
+  right: max(10px, calc(50% - 230px));
+}
+
+.brilho-memoria::before,
+.brilho-memoria::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px solid #ffe58a;
+  animation: memoria-onda 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.brilho-memoria::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes memoria-pulsa {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes memoria-onda {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Luz e clima ---------- */
+.clima,
+.clima i,
+.clima b {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clima {
+  z-index: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+/* Porão: reflexo de água na parede */
+.r0 i {
+  inset: 45% -10% 18%;
+  background: repeating-radial-gradient(ellipse 60% 22% at 50% 110%, transparent 0 26px, rgba(159, 240, 200, 0.13) 32px 36px, transparent 44px 60px);
+  animation: clima-deriva 9s ease-in-out infinite alternate;
+}
+
+.r0 i + i {
+  animation-duration: 13s;
+  animation-direction: alternate-reverse;
+}
+
+/* Salões: fachos do vitral que passeiam pelo salão */
+.r1 i {
+  inset: -10% 10% 0 -20%;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 170, 120, 0.26) 44%, rgba(255, 120, 160, 0.2) 51%, transparent 57%);
+  transform-origin: 30% 0;
+  animation: clima-facho 14s ease-in-out infinite alternate;
+}
+
+.r1 i + i {
+  inset: -10% -20% 0 10%;
+  background: linear-gradient(104deg, transparent 44%, rgba(255, 220, 140, 0.24) 49%, transparent 55%);
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+/* Biblioteca: sol entre as folhas */
+.r2 i {
+  background: radial-gradient(circle at 32% 24%, rgba(255, 236, 140, 0.34), transparent 24%), radial-gradient(circle at 68% 34%, rgba(214, 240, 130, 0.26), transparent 20%), radial-gradient(circle at 50% 60%, rgba(255, 230, 120, 0.18), transparent 30%);
+  animation: clima-folhas 7s ease-in-out infinite alternate;
+}
+
+.r2 i + i {
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+
+/* Forja: a fornalha respira, e o calor da luta toma a tela */
+.r3 i {
+  background: radial-gradient(ellipse 80% 45% at 50% 92%, rgba(255, 120, 30, 0.5), transparent);
+  animation: clima-brasa 2.6s ease-in-out infinite alternate;
+}
+
+.r3 i + i {
+  animation-duration: 1.7s;
+  opacity: 0.5;
+}
+
+.r3 b {
+  background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(255, 70, 20, 0.62));
+  transition: opacity 0.8s;
+}
+
+/* Céu: névoa clara correndo entre os pedaços da torre */
+.r4 i {
+  inset: 48% -60% 14%;
+  background: radial-gradient(ellipse 22% 40% at 22% 50%, rgba(255, 255, 255, 0.4), transparent), radial-gradient(ellipse 26% 34% at 55% 62%, rgba(255, 240, 220, 0.38), transparent), radial-gradient(ellipse 20% 40% at 82% 46%, rgba(255, 255, 255, 0.34), transparent);
+  animation: clima-nuvem 34s ease-in-out infinite alternate;
+}
+
+.r4 i + i {
+  inset: 30% -60% 38%;
+  animation-duration: 52s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes clima-deriva {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%) scaleY(1.12);
+  }
+}
+
+@keyframes clima-facho {
+  from {
+    transform: rotate(-7deg);
+    opacity: 0.55;
+  }
+  to {
+    transform: rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes clima-folhas {
+  from {
+    transform: translate(-3%, -1%) rotate(-2deg);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(3%, 2%) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes clima-brasa {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes clima-nuvem {
+  from {
+    transform: translateX(-18%);
+  }
+  to {
+    transform: translateX(18%);
+  }
+}
+
+.cena.leve .clima i {
+  animation: none;
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .sinos {
+    bottom: calc(15% + 2px);
+    gap: 4px;
+  }
+
+  .sino-solto {
+    width: 54px;
+    height: 54px;
+  }
+
+  .anuncio-regiao span {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .sinos {
+    bottom: 4px;
+    gap: 3px;
+  }
+
+  .sino-solto {
+    width: 48px;
+    height: 48px;
+  }
+
+  .anuncio-regiao {
+    top: 24%;
+  }
+}
+
+/* pouca altura: ao lado das habilidades, não atrás delas */
+@media (max-height: 700px) {
+  .brilho-memoria.esq {
+    left: max(66px, calc(50% - 270px));
+  }
+
+  .brilho-memoria.dir {
+    right: max(66px, calc(50% - 270px));
+  }
+
+  .app.larga:has(.sinos) .toasts {
+    top: 58px;
+    bottom: auto;
   }
 }
