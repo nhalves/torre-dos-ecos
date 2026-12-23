@@ -1,6 +1,7 @@
 import { calcularOuroPorSegundo } from './acampamento';
 import { HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
 import { clonarEstado } from './estado';
+import { passarExpedicoes } from './expedicoes';
 import { calcularDPS } from './herois';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
@@ -62,5 +63,6 @@ export function aplicarGanhosOffline(estado: GameState, g: GanhosOffline): GameS
   const s = clonarEstado(estado);
   ganharOuro(s, g.total);
   s.estatisticas.monstrosDerrotados += g.abates;
+  passarExpedicoes(s, g.segundosFora, []); // sem o limite de horas: quem viajou não depende dele
   return s;
 }

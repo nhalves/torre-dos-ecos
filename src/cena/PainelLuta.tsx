@@ -5,6 +5,8 @@ import { MONSTROS_POR_ANDAR } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { habilidadeAprendida } from '../game/habilidades';
+import { dpsDoEco } from '../game/ecoAnterior';
+import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, ofertaHeroi } from '../game/herois';
 import { ehAndarChefe } from '../game/monstros';
 import { melhorCompra } from '../game/sugestao';
@@ -55,6 +57,7 @@ export function PainelLuta() {
       <div className="luta-linha">
         <div className="luta-dano">
           <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">dano/s</span>
+          {dpsDoEco(estado) > 0 && <span className="luta-eco">+{fmt(dpsDoEco(estado))} eco</span>}
         </div>
         {HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
           <button
@@ -96,13 +99,14 @@ export function PainelLuta() {
           return (
             <button
               key={h.id}
-              className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''}`}
+              className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${emExpedicao(estado, h.id) ? 'viajando' : ''}`}
               aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
               aria-disabled={!o.podeComprar}
               {...aoAcionar(() => o.podeComprar && comprarHeroi(h.id))}
             >
               <span className="retrato-foto">
                 <img src={arte(`rosto-${h.id}`)} alt="" draggable={false} />
+                {emExpedicao(estado, h.id) && <Icone nome="bussola" tam={26} classe="retrato-viagem" />}
                 <span className="retrato-nivel">{nivel === 0 ? '+' : nivel}</span>
               </span>
               <span className="retrato-custo">{fmt(o.custo)}</span>

@@ -6,7 +6,9 @@ import { useFormato } from '../components/useFormato';
 import { proximoMarco } from '../game/acampamento';
 import { MARCOS_HEROI } from '../game/config';
 import { HEROIS } from '../game/data/herois';
+import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
+import { formatarTempo } from '../game/format';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { FichaHeroi } from './FichaHeroi';
@@ -19,7 +21,7 @@ export function TelaHerois() {
   const [ficha, setFicha] = useState<HeroiId | null>(null);
   const mult = multDanoGlobal(estado);
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0);
-  const somaDano = HEROIS.reduce((t, h) => t + danoHeroi(estado, h.id), 0);
+  const somaDano = HEROIS.reduce((t, h) => t + (emExpedicao(estado, h.id) ? 0 : danoHeroi(estado, h.id)), 0);
 
   return (
     <section className="tela">
@@ -45,6 +47,7 @@ export function TelaHerois() {
           }
           const o = ofertaHeroi(estado, h.id, modo);
           const marco = proximoMarco(nivel, MARCOS_HEROI);
+          const viagem = estado.expedicoes.find((e) => e.heroi === h.id);
           const parte = somaDano > 0 ? danoHeroi(estado, h.id) / somaDano : 0;
           return (
             <div key={h.id} className={`heroi-linha h-${h.id} ${nivel === 0 ? 'h-novo' : ''}`}>
@@ -57,7 +60,9 @@ export function TelaHerois() {
                     {h.nome} {nivel > 0 && <small>{nivel}</small>}
                   </span>
                   <span className="heroi-dano">
-                    {nivel > 0 ? (
+                    {viagem ? (
+                      <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta))}` : 'Voltou para a Vila'}</span>
+                    ) : nivel > 0 ? (
                       <>
                         {fmt(danoHeroi(estado, h.id) * mult)}/s <em>{Math.round(parte * 100)}%</em>
                       </>

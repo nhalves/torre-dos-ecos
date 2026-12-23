@@ -3,6 +3,9 @@ import { arte } from '../arte';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { CENA_POR_ID, type Fala } from '../game/data/regente';
 import { HEROI_POR_ID } from '../game/data/herois';
+import { LEMBRANCA_POR_ID } from '../game/data/viagens';
+import { BONUS_LEMBRANCAS } from '../game/config';
+import { proximaLembranca } from '../game/expedicoes';
 import { TEMAS } from '../game/data/temas';
 import { achadasNaRegiao, regiaoCompleta } from '../game/memorias';
 import { useJogo } from '../store/jogo';
@@ -14,6 +17,7 @@ export function Historia() {
   const leitura = useJogo((s) => s.leitura);
   const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio);
   if (!leitura || !livre) return null;
+  if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
   return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.id} id={leitura.id} />;
 }
 
@@ -57,6 +61,35 @@ function Memoria({ id }: { id: string }) {
           </div>
           <button ref={foco} className="botao botao-eco botao-largo" onClick={fechar}>
             Guardar no diário
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Lembranca({ id }: { id: string }) {
+  const fechar = useJogo((s) => s.fecharLeitura);
+  const completa = useJogo((s) => !proximaLembranca(s.estado, LEMBRANCA_POR_ID[id].heroi));
+  const foco = useFocoInicial();
+  useVoltarFecha(true, fechar);
+  const l = LEMBRANCA_POR_ID[id];
+  const nome = HEROI_POR_ID[l.heroi].nome;
+  return (
+    <div className="modal-fundo" onClick={fechar}>
+      <div className="memoria-carta" role="dialog" aria-modal="true" aria-labelledby="memoria-titulo" onClick={(e) => e.stopPropagation()}>
+        <div className="memoria-imagem lembranca" style={{ backgroundImage: `url(${arte('viagem-vilas')})` }}>
+          <span>Lembrança de {nome}</span>
+          <img src={arte(`heroi-${l.heroi}`)} alt="" />
+        </div>
+        <div className="memoria-corpo">
+          <h2 id="memoria-titulo">{l.titulo}</h2>
+          <p className="memoria-texto">{l.texto}</p>
+          <div className={`memoria-progresso ${completa ? 'completa' : ''}`}>
+            {completa ? `${nome} agora causa ${BONUS_LEMBRANCAS * 100}% mais dano, para sempre` : `Falta uma lembrança para ${nome} lutar melhor`}
+          </div>
+          <button ref={foco} className="botao botao-eco botao-largo" onClick={fechar}>
+            Guardar
           </button>
         </div>
       </div>

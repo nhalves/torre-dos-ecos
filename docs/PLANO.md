@@ -19,4 +19,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Etapa 2 — Interface inteira.** Heróis em linhas com ficha e equipamento, Mochila com filtros e "Equipar melhores", Vila desenhada que cresce, Sino com aba própria, mapa da torre, Diário (missões, conquistas, números), três colunas no computador e atalhos de teclado.
 - [x] **Etapa 3 — Jogar com as mãos.** Toque no compasso da música, uma habilidade por herói (com modo automático), chefes com golpe anunciado que dá para interromper e ritmo refeito depois do andar 30.
 - [x] **Etapa 4 — O mundo.** 20 monstros e 8 chefes próprios, luz e clima por região, uma regra por região, 20 memórias com bônus permanente, a história da Regente em 7 conversas (chefe a partir do andar 150) e trilha própria em cada região.
-- [ ] **Etapa 5 — Longo prazo.** Eco da subida anterior e expedições.
+- [x] **Etapa 5 — Longo prazo.** O grupo da última subida volta como eco e luta junto até perto de onde parou; expedições de 1, 4 e 8 horas com fragmentos e 12 lembranças dos heróis.

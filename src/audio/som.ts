@@ -1,4 +1,5 @@
 import { IDS_HEROIS } from '../game/data/herois';
+import { emExpedicao } from '../game/expedicoes';
 import type { GameState, HeroiId } from '../game/types';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
@@ -75,7 +76,7 @@ function acompanharJogo(s: GameState): void {
   const c = s.configuracoes;
   musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(s.herois[id].nivel > 0 ? 1 : 0, t, 0.8);
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(s.herois[id].nivel > 0 && !emExpedicao(s, id) ? 1 : 0, t, 0.8);
 }
 
 /** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
@@ -166,6 +167,12 @@ function tocarEfeito(e: EventoCena): void {
     case 'golpeInterrompido':
       tambor(ctx, d, t, 1.1, 60);
       [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));
+      break;
+    case 'ecoPartiu':
+      [81, 78, 74, 69].forEach((n, i) => vidro(ctx, d, n, t + i * 0.18, 1.2, 1.8));
+      break;
+    case 'expedicaoVoltou':
+      apresentar(ctx, d, e.heroi, t, 0.16);
       break;
     case 'sumiu':
       sopro(ctx, d, t, 0.16, 0.45, 2200, 300);

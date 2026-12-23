@@ -118,3 +118,10 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Ritmo conferido com `simular`: primeira subida de 1 h continua no andar 30 e pouco; o andar 150 aparece perto da 16ª subida de 1 h.
 - Save versão 4: só campos novos (`memorias`, `cenas`, contadores da luta). Cópia do anterior em `torre-dos-ecos-save-antes-da-v4`.
 - Desenhos das regiões 2 a 5 em `scripts/arte-regioes.cjs`, gerados por `scripts/gerar-arte.cjs`.
+
+## Versão 2.0, etapa 5 — longo prazo
+- O eco é um dano por segundo guardado, não uma segunda equipe simulada: não usa habilidade nem toque. Assim, não cresce sem controle de uma subida para a outra.
+- A 2ª subida chega ao andar 30 em ~3 min no simulador (antes ~20 min, meta da fase 9). É de propósito: refazer o caminho deixou de ser a parte longa. O avanço em 16 subidas de 1 h ficou igual ao da etapa 4. O limite mínimo do teste de balanceamento mudou de 8 para 2 min por isso.
+- O Sino chama de volta quem está em viagem, com a parte dos fragmentos já juntada. Quem já tinha voltado entrega tudo, inclusive a lembrança.
+- Expedições não têm prazo para receber nem prêmio por dia seguido: quem some por uma semana não perde nada.
+- Save versão 5: só campos novos (`expedicoes`, `lembrancas`, `ecoAnterior`). Quem vem da versão 4 só vê o eco depois do próximo Sino. Cópia do anterior em `torre-dos-ecos-save-antes-da-v5`.

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { BotaoCompra } from '../components/BotaoCompra';
+import { Icone } from '../components/Icone';
 import { SeletorCompra } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
 import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase, proximoMarco } from '../game/acampamento';
 import { FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from '../game/data/construcoes';
+import { expedicoesLiberadas } from '../game/expedicoes';
 import { multOuroGlobal } from '../game/multiplicadores';
 import type { ConstrucaoId } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -40,6 +42,8 @@ export function TelaVila() {
   useEffect(() => {
     cena.current?.querySelector('.escolhido')?.scrollIntoView({ block: 'center' });
   }, []);
+  const abrirPainel = useJogo((s) => s.abrirPainel);
+  const voltaram = estado.expedicoes.filter((e) => e.resta <= 0).length;
   const mult = multOuroGlobal(estado);
   const total = calcularOuroPorSegundo(estado);
   const proximaOculta = CONSTRUCOES.find((c) => !construcaoRevelada(estado, c.id));
@@ -61,6 +65,15 @@ export function TelaVila() {
             <strong className="numero-forte">+{fmt(total)}</strong> por segundo
           </span>
         </div>
+        {expedicoesLiberadas(estado) && (
+          <button className={`vila-expedicoes ${voltaram > 0 ? 'voltou' : ''}`} onClick={() => abrirPainel('expedicoes')}>
+            <Icone nome="bussola" tam={24} />
+            <span>
+              Expedições
+              <small>{voltaram > 0 ? `${voltaram === 1 ? 'Alguém voltou' : `${voltaram} voltaram`}` : estado.expedicoes.length > 0 ? `${estado.expedicoes.length} em viagem` : 'Ninguém viajando'}</small>
+            </span>
+          </button>
+        )}
         <div ref={cena} className="vila-cena" style={{ backgroundImage: `url(${arte('vila')})` }}>
           {LUGARES.map(([id, x, y]) => {
             const n = estado.construcoes[id];

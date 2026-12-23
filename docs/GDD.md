@@ -126,6 +126,15 @@ No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda um
   - Salto: começa no andar 5 × nível (máx 10 níveis)
   - Sorte: +1% chance de drop por nível (máx 5)
 
+### 10.1 Eco da subida anterior
+Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
+
+### 10.2 Expedições
+- Abrem no andar 10, na Vila. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
+- Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
+- Trazem fragmentos (crescem com o recorde) e talvez uma lembrança (15%, 50% e 100%). Cada herói tem duas; com as duas causa +25% de dano, para sempre, e passa a trazer 50% mais fragmentos.
+- Quem volta espera para ser recebido, sem prazo. Chamado antes da hora, traz só a parte dos fragmentos que já juntou.
+
 ## 11. Missões e conquistas
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
 - **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados.

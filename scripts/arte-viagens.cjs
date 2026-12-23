@@ -1,0 +1,17 @@
+// Paisagens das expedições (800×360). Usado por gerar-arte.cjs.
+module.exports=({grad})=>{
+const W=800,H=360;
+const morro=(d,f)=>`<path d="${d}" fill="${f}" filter="url(#rough)"/>`;
+const pinheiro=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-120L22-76H12L34-38H18L42 0H-42L-18-38H-34L-12-76H-22Z" fill="${f}"/>`;
+const casa=(x,y,s,f,j)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0V-46L0-84L40-46V0Z" fill="${f}"/><path d="M-50-42L0-92L50-42L44-34L0-76L-44-34Z" fill="#160f1c"/><path d="M18-76V-104H30V-62Z" fill="${f}"/><rect x="-12" y="-36" width="22" height="24" fill="${j}"/><rect x="-22" y="-46" width="42" height="44" fill="${j}" opacity=".35" filter="url(#b10)"/></g>`;
+const ceu=(id,c,sx,sy,sol)=>`<defs>${grad(id,c)}</defs><rect width="${W}" height="${H}" fill="url(#${id})"/><circle cx="${sx}" cy="${sy}" r="120" fill="${sol}" opacity=".5" filter="url(#b30)"/><circle cx="${sx}" cy="${sy}" r="42" fill="${sol}"/>`;
+return {
+rio:()=>ceu('v1',[[0,'#1b4a5c'],[.5,'#6fb6b0'],[.72,'#d9f0d2'],[1,'#2b6468']],560,120,'#f7ffe6')+morro('M0 210C120 130 220 170 330 200C450 150 560 190 800 140V360H0Z','#5a9a98')+morro('M0 250C160 190 260 230 400 236C540 220 640 236 800 200V360H0Z','#2f6b6c')+
+ `<path d="M470 232C420 262 560 276 470 304C390 330 300 340 240 360H700C720 330 600 310 640 286C670 262 520 256 520 232Z" fill="#cdeedd"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M480 262H540M470 296H590M400 332H560M610 340H670"/></g>`+
+ [[60,276,1.1],[120,290,1.4],[190,268,.9],[700,262,1],[752,282,1.4]].map(([x,y,s])=>pinheiro(x,y,s,'#0f3338')).join('')+morro('M0 310C100 282 180 320 260 360H0ZM800 300C740 290 720 330 690 360H800Z','#0a2226')+`<path d="M380 316C400 330 460 330 480 316L470 334H392Z" fill="#0a2226"/><path d="M430 316V270" stroke="#0a2226" stroke-width="5"/>`,
+estrada:()=>ceu('v2',[[0,'#4a2a5a'],[.45,'#d07a6a'],[.7,'#ffd9a0'],[1,'#7a3a4a']],400,170,'#fff0c4')+morro('M0 220C160 170 260 210 400 200C560 180 660 220 800 180V360H0Z','#b8606a')+morro('M0 262C140 220 300 250 400 240C520 236 640 260 800 226V360H0Z','#6f3350')+
+ `<path d="M392 240C380 262 440 280 380 304C330 324 250 340 220 360H560C560 330 460 316 470 290C476 268 414 262 408 240Z" fill="#f0b98a"/>`+
+ [[600,300,1.25],[250,276,.8],[486,254,.45]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#2a1226"><path d="M-46 0V-120H46V0H34V-108H-34V0Z"/><path d="M-58-116L0-150L58-116Z"/><path d="M-4-110H4V-96C18-94 20-78 22-66L28-56H-28L-22-66C-20-78-18-94-4-96Z" fill="#d99a4a"/><circle cy="-52" r="5" fill="#d99a4a"/></g>`).join('')+morro('M0 316C80 296 150 330 210 360H0ZM800 312C720 300 640 330 600 360H800Z','#2a1226'),
+vilas:()=>ceu('v3',[[0,'#141a3c'],[.5,'#3a4a86'],[.78,'#8a8fc0'],[1,'#1c2148']],170,86,'#fdf6d8')+Array.from({length:34},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*83)%170}" r="${1+(i%3)*.7}" fill="#fff" opacity=".8"/>`).join('')+morro('M0 230C140 170 300 210 430 150C560 110 680 180 800 170V360H0Z','#38447c')+morro('M0 280C160 230 300 262 430 226C560 196 680 240 800 226V360H0Z','#232b58')+
+ [[250,274,.7],[330,262,.62],[430,236,.8],[520,226,.66],[610,240,.8],[700,246,.62]].map(([x,y,s])=>casa(x,y,s,'#2a2342','#ffcf7a')).join('')+morro('M0 326C200 280 420 330 560 306C660 292 740 310 800 300V360H0Z','#12162f')+[[90,330,1],[160,340,1.3],[380,336,1.1],[560,334,1.25],[720,330,1.1]].map(([x,y,s])=>casa(x,y,s,'#1d1831','#ffdc92')).join(''),
+};};

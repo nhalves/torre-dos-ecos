@@ -21,6 +21,7 @@ import { oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
 import { multDanoEquipamento } from './itens';
+import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
@@ -61,7 +62,7 @@ export function danoHeroi(s: GameState, id: HeroiId): number {
   const h = s.herois[id];
   if (h.nivel <= 0) return 0;
   const marcos = marcosAtingidos(h.nivel, MARCOS_HEROI);
-  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * multDanoEquipamento(h));
+  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * multDanoEquipamento(h) * multLembrancas(s, id));
 }
 
 export function chanceCritico(s: GameState): number {
@@ -80,7 +81,7 @@ export function multDanoGlobal(s: GameState): number {
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
 export function calcularDPS(s: GameState, contraChefe = false): number {
   let soma = 0;
-  for (const h of HEROIS) soma += danoHeroi(s, h.id);
+  for (const h of HEROIS) if (!emExpedicao(s, h.id)) soma += danoHeroi(s, h.id);
   const crit = 1 + chanceCritico(s) * (MULT_CRITICO - 1);
   const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + PASSIVA_LUCIA_CHEFE : 1;
   return finito(soma * multDanoGlobal(s) * crit * chefe);

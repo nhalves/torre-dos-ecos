@@ -3,6 +3,7 @@ import type { RARIDADES } from './config';
 export type HeroiId = 'bruna' | 'ravi' | 'lucia' | 'tome' | 'kira' | 'icaro';
 export type ConstrucaoId = 'fogueira' | 'horta' | 'mina' | 'ferraria' | 'mercado' | 'biblioteca';
 export type NoEcoId = 'ganancia' | 'furia' | 'paciencia' | 'heranca' | 'salto' | 'sorte';
+export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
 /** O que o golpe anunciado de um chefe faz se ninguém interromper. */
@@ -68,6 +69,7 @@ export interface Estatisticas {
   golpesInterrompidos: number;
   habilidadesUsadas: number;
   melodias: number; // melodias completas no Céu Partido
+  expedicoes: number; // viagens completas
   inicioRun: number; // timestamp do início da run atual
 }
 
@@ -80,6 +82,19 @@ export interface Configuracoes {
   volumeEfeitos: number; // 0 a 1
   habilidadesAuto: boolean;
   efeitos: Efeitos; // quantidade de partículas e animações
+}
+
+export interface Expedicao {
+  destino: DestinoId;
+  heroi: HeroiId;
+  resta: number; // segundos (0 = já voltou, esperando ser recebido)
+}
+
+/** Como o grupo estava quando o Sino tocou pela última vez. */
+export interface EcoAnterior {
+  dps: number;
+  andar: number;
+  herois: HeroiId[];
 }
 
 export interface Combate {
@@ -129,6 +144,9 @@ export interface GameState {
   missoes: Missao[];
   memorias: string[]; // fragmentos de história achados
   cenas: string[]; // encontros com a Regente já vistos
+  expedicoes: Expedicao[];
+  lembrancas: string[]; // o que os heróis acharam fora da torre
+  ecoAnterior: EcoAnterior;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -152,5 +170,8 @@ export type EventoJogo =
   | { tipo: 'melodia'; dano: number }
   | { tipo: 'memoria'; id: string; regiao: number; completou: boolean }
   | { tipo: 'cena'; id: string }
+  | { tipo: 'ecoPartiu' }
+  | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
+  | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

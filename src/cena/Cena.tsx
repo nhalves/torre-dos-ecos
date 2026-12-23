@@ -8,6 +8,8 @@ import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
 import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
+import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
+import { emExpedicao } from '../game/expedicoes';
 import { podeUsarHabilidade } from '../game/habilidades';
 import { tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
@@ -91,9 +93,13 @@ export function Cena() {
   const derrotados = useJogo((s) => s.estado.estatisticas.monstrosDerrotados);
   const surgindo = useJogo((s) => s.estado.combate.espera > 0);
   const chefe = useJogo((s) => s.estado.combate.chefeTempoRestante !== null);
-  const presentes = useJogo((s) => IDS_HEROIS.filter((id) => s.estado.herois[id].nivel > 0).join(' '));
+  const presentes = useJogo((s) => IDS_HEROIS.filter((id) => s.estado.herois[id].nivel > 0 && !emExpedicao(s.estado, id)).join(' '));
   const ensinar = useJogo((s) => dica(s.estado));
   const alvoEstado = useJogo((s) => situacao(s.estado));
+  // em degraus, para não redesenhar a cena a cada andar
+  const forcaEco = useJogo((s) => Math.ceil(forcaDoEco(s.estado) * 4) / 4);
+  const grupoEco = useJogo((s) => s.estado.ecoAnterior.herois.join(' '));
+  const ateEco = useJogo((s) => limiteDoEco(s.estado));
   const inimigo = aparenciaInimigo(andar, derrotados);
   const tema = temaDoAndar(andar);
   const { palco, esc } = m;
@@ -129,6 +135,7 @@ export function Cena() {
     let quadros = 0;
     let inicioJanela = antes;
     let janelasLentas = 0;
+    let proximoEco = 0;
     const proximoGolpe = {} as Record<HeroiId, number>;
     IDS_HEROIS.forEach((id, i) => (proximoGolpe[id] = antes / 1000 + 0.4 + i * 0.17));
 
@@ -150,7 +157,7 @@ export function Cena() {
       const t = agora / 1000;
       if (s.combate.espera <= 0 && s.combate.sumido <= 0) {
         for (const id of IDS_HEROIS) {
-          if (s.herois[id].nivel === 0 || t < proximoGolpe[id]) continue;
+          if (s.herois[id].nivel === 0 || emExpedicao(s, id) || t < proximoGolpe[id]) continue;
           proximoGolpe[id] = t + CADENCIA_S[id] * (0.85 + Math.random() * 0.3) * (s.combate.rufar > 0 ? 0.45 : 1);
           const critico = s.combate.certeira > 0;
           const cor = critico ? '#ffd27a' : COR_HEROI[id];
@@ -165,6 +172,18 @@ export function Cena() {
             particulas.current?.explosao(ax, ay, cor, critico ? 11 : 5, critico ? 0.9 : 0.5);
             if (!leveRef.current) sacudir(2.5);
           });
+        }
+      }
+      // o eco ataca no contratempo do grupo, com luz mais fraca
+      const forca = s.combate.espera <= 0 && s.combate.sumido <= 0 ? forcaDoEco(s) : 0;
+      if (forca > 0 && t > proximoEco) {
+        proximoEco = t + 0.32;
+        const id = s.ecoAnterior.herois[Math.floor(Math.random() * s.ecoAnterior.herois.length)];
+        if (id) {
+          caixa.current?.querySelector(`[data-eco="${id}"]`)?.animate([{ transform: 'none' }, { transform: 'translateY(-10%)', offset: 0.35 }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+          const ax = x0 + (p.largura / 2 + (Math.random() - 0.5) * 170) * e;
+          const ay = y0 + (p.baseMonstro - 200 - Math.random() * 130) * e;
+          particulas.current?.golpe(x0 + (p.herois[id] + p.tamHeroi * 0.38) * e, y0 + (p.chao - p.tamHeroi * 0.9) * e, ax, ay, '#a8ecff', () => particulas.current?.explosao(ax, ay, '#a8ecff', 3, 0.4));
         }
       }
       particulas.current?.quadro(dt);
@@ -244,6 +263,10 @@ export function Cena() {
         const c = centro();
         p.explosao(c.x, c.y, '#9ff0c8', 40, 1.8);
         flutuarRef.current('Interrompido!', c.x, c.y - 10, 'grito');
+      } else if (e.tipo === 'ecoPartiu') {
+        const { palco: q, esc: k, x0, y0 } = medidas.current;
+        for (const id of IDS_HEROIS) p.explosao(x0 + (q.herois[id] + q.tamHeroi * 0.4) * k, y0 + (q.chao - q.tamHeroi * 0.7) * k, '#a8ecff', 12, 0.9);
+        flutuarRef.current('O eco se despede', medidas.current.w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito');
       } else if (e.tipo === 'reapareceu') {
         const c = centro();
         p.explosao(c.x, c.y, COR_ECO[1], 26, 1.4);
@@ -349,6 +372,16 @@ export function Cena() {
           <img src={arte(inimigo.arte)} alt="" decoding="sync" draggable={false} />
         </div>
         <img key={`p${tema.indice}${palco.sufixo}`} className="camada frente" src={arte(`frente${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
+        {forcaEco > 0 &&
+          IDS_HEROIS.filter((id) => grupoEco.split(' ').includes(id)).map((id) => (
+            <div
+              key={`eco-${id}`}
+              className="heroi-cena heroi-eco"
+              style={{ '--forca': 0.25 + forcaEco * 0.45, width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi * 0.12), top: u(palco.chao - palco.tamHeroi * 1.22) } as React.CSSProperties}
+            >
+              <img data-eco={id} src={arte(`heroi-${id}`)} alt="" decoding="sync" draggable={false} />
+            </div>
+          ))}
         {IDS_HEROIS.filter((id) => presentes.split(' ').includes(id)).map((id) => (
           <div
             key={id}
@@ -379,7 +412,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {ensinar && <div className="ensinar">{ensinar}</div>}
+      {ensinar ? <div className="ensinar">{ensinar}</div> : forcaEco > 0 && <div className="ensinar do-eco">O eco da última subida luta até o andar {ateEco - 1}</div>}
       <Placar nome={inimigo.nome} chefe={chefe} />
       {chefe && (
         <div key={`anuncio${andar}`} className="anuncio-chefe" aria-hidden="true">

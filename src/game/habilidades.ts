@@ -14,6 +14,8 @@ import {
 } from './config';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
+import { dpsDoEco } from './ecoAnterior';
+import { emExpedicao } from './expedicoes';
 import { calcularDPS, chanceCritico } from './herois';
 import { regiaoCompleta } from './memorias';
 import { aliviarCalor, comecarCopia, multRegra } from './regras';
@@ -24,7 +26,7 @@ export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
 }
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
-  if (!habilidadeAprendida(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
+  if (!habilidadeAprendida(s, id) || emExpedicao(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
@@ -41,7 +43,7 @@ export function dpsEfetivo(s: GameState): number {
   const rufar = c.rufar > 0 ? MULT_RUFAR : 1;
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
-  return calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira * multAlvo(s);
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s);
 }
 
 /** Corta o golpe anunciado do chefe e o deixa atordoado (rascunho mutável). */
@@ -98,6 +100,6 @@ export function escolherAutomatica(s: GameState): HeroiId | null {
   if (prontas.length === 0) return null;
   if (s.combate.chefeTempoRestante !== null) return s.combate.aviso > 0 || prontas.length > 1 ? prontas[0] : null;
   if (s.combate.aviso > 0) return prontas[0]; // cópia em andamento
-  if (s.combate.hpMax < calcularDPS(s) * AUTO_TEMPO_MONSTRO_S) return null;
+  if (s.combate.hpMax < (calcularDPS(s) + dpsDoEco(s)) * AUTO_TEMPO_MONSTRO_S) return null;
   return prontas.find((id) => HABILIDADES[id].duracaoS > 0) ?? null;
 }

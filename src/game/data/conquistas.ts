@@ -1,6 +1,7 @@
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { COLECOES } from './memorias';
+import { LEMBRANCAS } from './viagens';
 import { IDS_HEROIS } from './herois';
 import { regiaoCompleta } from '../memorias';
 import type { GameState, Slot } from '../types';
@@ -63,6 +64,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'memoriaTodas', nome: 'A História Inteira', descricao: 'Ache todas as memórias da torre', icone: 'livro', condicao: (s) => COLECOES.every((_, i) => regiaoCompleta(s, i)) },
   { id: 'melodias20', nome: 'De Ouvido', descricao: 'Complete 20 melodias no Céu Partido', icone: 'sino', condicao: (s) => e(s).melodias >= 20 },
   { id: 'regente', nome: 'Cara a Cara', descricao: 'Vença a Regente', icone: 'coroa', condicao: (s) => s.cenas.includes('verdade') },
+  { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
+  { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
+  { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

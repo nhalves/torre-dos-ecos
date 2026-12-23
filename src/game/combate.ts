@@ -24,6 +24,7 @@ import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
 import { proximaCena } from './memorias';
 import { ganharOuro } from './ouro';
+import { forcaDoEco } from './ecoAnterior';
 import { aliviarCalor, ateMudarRegra, golpeAtual, novaMelodia, passarRegra, prepararRegra, regraDoAndar, tocarNota } from './regras';
 import type { EventoJogo, GameState, HeroiId, Ritmo } from './types';
 
@@ -45,8 +46,10 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random): void {
 }
 
 function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
+  const tinhaEco = forcaDoEco(s) > 0;
   s.andarAtual = Math.max(1, andar);
   s.monstrosNoAndar = 0;
+  if (tinhaEco && forcaDoEco(s) === 0) eventos.push({ tipo: 'ecoPartiu' });
   if (s.andarAtual > s.andarMax) {
     s.andarMax = s.andarAtual;
     eventos.push({ tipo: 'novoAndar', andar: s.andarAtual });

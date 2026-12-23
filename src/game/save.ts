@@ -2,8 +2,9 @@ import { MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
 import { IDS_HEROIS } from './data/herois';
+import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
-import type { GameState, Item } from './types';
+import type { Expedicao, GameState, Item } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -23,6 +24,20 @@ function itemValido(v: unknown): v is Item {
     typeof v.andar === 'number' && Number.isFinite(v.andar) && v.andar >= 1 &&
     typeof v.melhoria === 'number' && Number.isFinite(v.melhoria) && v.melhoria >= 0
   );
+}
+
+/** Uma viagem por destino e por herói, com tempo possível. */
+function expedicoesValidas(fonte: unknown[]): Expedicao[] {
+  const r: Expedicao[] = [];
+  for (const e of fonte) {
+    if (!ehObjeto(e)) continue;
+    const def = DESTINOS.find((d) => d.id === e.destino);
+    const heroi = IDS_HEROIS.find((id) => id === e.heroi);
+    if (!def || !heroi || r.some((x) => x.destino === def.id || x.heroi === heroi)) continue;
+    const total = def.horas * 3600;
+    r.push({ destino: def.id, heroi, resta: typeof e.resta === 'number' && e.resta >= 0 && e.resta <= total ? e.resta : total });
+  }
+  return r;
 }
 
 /**
@@ -46,7 +61,10 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   if (Array.isArray(padrao)) {
     if (!Array.isArray(fonte)) return padrao;
     if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
+    if (chave === 'lembrancas') return LEMBRANCAS.map((l) => l.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
+    if (chave === 'expedicoes') return expedicoesValidas(fonte);
+    if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'missoes') {
       return fonte.filter(
@@ -73,6 +91,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   2: (s) => s,
   // v4: regras das regiões, memórias e cenas da Regente (só campos novos)
   3: (s) => s,
+  // v5: eco da subida anterior e expedições (só campos novos)
+  4: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

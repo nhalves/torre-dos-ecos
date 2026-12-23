@@ -1394,3 +1394,203 @@
     font-size: 26px;
   }
 }
+
+/* ---------- Expedições ---------- */
+.painel-expedicoes {
+  height: 88dvh;
+}
+
+.vila-expedicoes {
+  position: absolute;
+  z-index: 2;
+  top: 62px;
+  right: 12px;
+  min-height: 52px;
+  padding: 5px 14px 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--raio);
+  background: rgba(8, 24, 27, 0.9);
+  color: var(--eco);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.vila-expedicoes small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.vila-expedicoes.voltou {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
+.vila-expedicoes.voltou small {
+  color: inherit;
+}
+
+.destino {
+  margin-top: 12px;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--fundo-3);
+}
+
+.destino.voltou {
+  box-shadow: 0 0 0 2px var(--eco);
+}
+
+.destino header {
+  position: relative;
+  height: 128px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background-size: cover;
+  background-position: 50% 70%;
+  box-shadow: inset 0 64px 46px -26px rgba(5, 17, 19, 0.85);
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+}
+
+.destino header strong {
+  display: block;
+  font: 600 27px/1 var(--titulo);
+}
+
+.destino header b {
+  white-space: nowrap;
+  font-size: 22px;
+}
+
+.destino-viajante {
+  position: absolute;
+  bottom: -2px;
+  width: 58px;
+  transition: left 1s linear;
+}
+
+.destino-corpo {
+  padding: 10px 12px 12px;
+}
+
+.destino-corpo.linha-entre {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.destino-corpo .barra-mini {
+  margin-top: 6px;
+}
+
+.destino-aviso {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.destino-herois {
+  display: flex;
+  gap: clamp(1px, 1.6vw - 4px, 6px);
+  margin-inline: -4px;
+  margin-bottom: 10px;
+}
+
+.destino-herois button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--borda);
+}
+
+.destino-herois img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+
+.destino-herois button:disabled img {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.destino-herois .escolhido {
+  box-shadow: 0 0 0 3px var(--eco);
+}
+
+/* ainda tem lembrança a achar */
+.destino-herois i {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffe58a;
+  border: 2px solid var(--fundo-3);
+}
+
+.destino-premio {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+}
+
+.lembrancas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px;
+}
+
+.lembranca-heroi {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.lembranca-heroi > img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.lembranca-heroi > div {
+  flex: 1;
+}
+
+.lembranca-heroi div > span.texto-2 {
+  display: block;
+}
+
+.lembranca-heroi button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-weight: 700;
+  color: var(--eco);
+}
+
+.memoria-imagem.lembranca {
+  position: relative;
+  justify-content: flex-end;
+}
+
+.memoria-imagem.lembranca img {
+  position: absolute;
+  left: 18px;
+  bottom: -4px;
+  height: 78%;
+}

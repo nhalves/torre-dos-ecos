@@ -16,7 +16,8 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
   const sinoPronto = useEstado((s) => prestigioLiberado(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
-  const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila', sino: sinoPronto && aba !== 'sino' };
+  const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));
+  const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila', vila: alguemVoltou, sino: sinoPronto && aba !== 'sino' };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.filter((a) => !(semTorre && a.id === 'torre')).map((a) => (

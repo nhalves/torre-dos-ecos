@@ -3,7 +3,7 @@ import { arte } from '../arte';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_PRESTIGIO } from '../game/config';
+import { ANDAR_PRESTIGIO, ECO_ALCANCE } from '../game/config';
 import { NOS_ECO } from '../game/data/arvore';
 import { formatarPercentual } from '../game/format';
 import {
@@ -157,9 +157,11 @@ export function TelaSino() {
             </div>
             <div>
               <h3 className="subtitulo positivo">Fica com você</h3>
-              <p>Ecos, bônus do Sino, equipamentos, fragmentos e conquistas</p>
+              <p>Ecos, bônus do Sino, equipamentos, fragmentos, memórias, lembranças e conquistas</p>
             </div>
           </div>
+          <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
+          {estado.expedicoes.length > 0 && <p>Quem está em viagem volta antes da badalada, com os fragmentos que já juntou.</p>}
           <p className="texto-2">
             A próxima subida começa no andar {andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.
           </p>

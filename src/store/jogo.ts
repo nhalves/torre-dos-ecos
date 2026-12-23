@@ -3,6 +3,9 @@ import { comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { compassoAtivo } from '../game/compasso';
 import { recolherMemoria } from '../game/memorias';
+import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
+import { DESTINO_POR_ID } from '../game/data/viagens';
+import { HEROI_POR_ID } from '../game/data/herois';
 import { equiparMelhores } from '../game/equipar';
 import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
@@ -15,7 +18,7 @@ import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import type { ConstrucaoId, DestinoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -25,11 +28,11 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena';
+  tipo: 'memoria' | 'cena' | 'lembranca';
   id: string;
 }
 
@@ -65,6 +68,8 @@ interface StoreJogo {
   fecharLeitura: () => void;
   recolherMemoria: () => void;
   tocarSino: (sino: number) => void;
+  enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
+  receberExpedicao: (destino: DestinoId) => void;
   animandoPrestigio: boolean;
   prestigiar: () => void;
   comprarNo: (id: NoEcoId) => void;
@@ -136,6 +141,19 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const r = recolherMemoria(get().estado);
     aplicar(r.estado, r.eventos);
   },
+  enviarExpedicao: (destino, heroi) => {
+    const antes = get().estado;
+    const depois = enviarExpedicao(antes, destino, heroi);
+    if (depois === antes) return;
+    emitir({ tipo: 'compra' });
+    aplicar(depois);
+    get().salvar();
+  },
+  receberExpedicao: (destino) => {
+    const r = receberExpedicao(get().estado, destino);
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+  },
   tocarSino: (sino) => {
     const r = tocarSino(get().estado, sino);
     aplicar(r.estado, r.eventos);
@@ -144,14 +162,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
   prestigiar: () => {
     const antes = get().estado;
     const ganho = ecosAoPrestigiar(antes);
-    const depois = prestigiar(antes);
+    const chegadas: EventoJogo[] = [];
+    const depois = prestigiar(antes, Date.now(), chegadas);
     if (depois === antes) return;
     set({ animandoPrestigio: true, painel: null });
     emitir({ tipo: 'sino' });
     // troca o estado no meio da animação
     setTimeout(() => {
       set({ aba: 'torre' });
-      aplicar(depois);
+      aplicar(depois, chegadas);
       get().salvar();
       get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
     }, 1300);
@@ -303,6 +322,15 @@ function processarEventos(eventos: EventoJogo[]): void {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
       // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
       if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
+      continue;
+    }
+    if (e.tipo === 'expedicaoVoltou') {
+      avisar(`${HEROI_POR_ID[e.heroi].nome} voltou de ${DESTINO_POR_ID[e.destino].nome}`, 'bom', { icone: 'bussola' });
+      continue;
+    }
+    if (e.tipo === 'expedicaoRecebida') {
+      if (e.fragmentos > 0) avisar(`${HEROI_POR_ID[e.heroi].nome} trouxe ${fmt(e.fragmentos)} fragmentos`, 'bom', { icone: 'fragmento' });
+      if (e.lembranca) useJogo.getState().ler({ tipo: 'lembranca', id: e.lembranca });
       continue;
     }
     if (e.tipo === 'conquista') {

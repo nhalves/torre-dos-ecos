@@ -1517,3 +1517,43 @@ body:has(.painel) .app .toasts {
     bottom: auto;
   }
 }
+
+/* ---------- Eco da subida anterior ---------- */
+.heroi-eco {
+  z-index: 2;
+  opacity: var(--forca);
+  animation: none;
+  transition: opacity 0.8s;
+}
+
+.heroi-eco img {
+  filter: grayscale(1) invert(0.82) brightness(1.15) sepia(1) saturate(2.6) hue-rotate(148deg);
+  mask-image: linear-gradient(#000 45%, transparent 96%);
+}
+
+.ensinar.do-eco {
+  animation: none;
+  font-weight: 700;
+  color: #c9f2ff;
+}
+
+.luta-dano {
+  line-height: 1.1;
+}
+
+.luta-eco {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #a8ecff;
+}
+
+.retrato.viajando .retrato-foto > img {
+  opacity: 0.25;
+}
+
+.retrato-viagem {
+  position: absolute;
+  color: var(--eco);
+}

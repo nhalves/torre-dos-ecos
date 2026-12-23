@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 4;
+export const VERSAO_SAVE = 5;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -96,6 +96,15 @@ export const MEMORIA_BONUS_TEMPO_CHEFE = 2; // Salões
 export const MEMORIA_BONUS_RECARGA = 0.1; // Biblioteca
 export const MEMORIA_BONUS_OURO = 0.15; // Forja
 export const MEMORIA_BONUS_ECOS = 0.1; // Céu
+
+// ---- Eco da subida anterior ----
+export const ECO_ALCANCE = 0.9; // luta junto até 90% do andar em que a última subida terminou
+export const ECO_CANSACO = 0.3; // nos últimos 30% desse caminho a força vai caindo
+
+// ---- Expedições ----
+export const EXPEDICAO_ANDAR = 10; // andar que libera
+export const EXPEDICAO_BONUS_COMPLETO = 0.5; // mais fragmentos quando não há lembrança a achar
+export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças
 
 // ---- Regente ----
 export const ANDAR_REGENTE = 150;

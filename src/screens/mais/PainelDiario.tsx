@@ -117,6 +117,7 @@ function Numeros() {
         ['Tempo jogado', formatarTempo(e.tempoJogadoS)],
         ['Vezes que o Sino tocou', fmt(e.prestigios)],
         ['Ecos ganhos', fmt(e.ecosTotais)],
+        ['Expedições completas', fmt(e.expedicoes)],
         ['Missões concluídas', fmt(e.missoesConcluidas)],
       ],
     ],
