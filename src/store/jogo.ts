@@ -15,6 +15,8 @@ import type { ConstrucaoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId,
 import { criarEstadoInicial } from '../game/estado';
 import { importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
+import type { NomeIcone } from '../game/data/icones';
+import { emitir } from './eventos';
 import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'acampamento' | 'mochila' | 'mais';
@@ -25,7 +27,20 @@ export interface Toast {
   id: number;
   texto: string;
   tipo: 'info' | 'bom' | 'raro' | 'ruim';
+  icone?: NomeIcone;
+  /** Avisos do mesmo grupo que se acumulam na fila viram um resumo só. */
+  grupo?: GrupoAviso;
+  quantos: number;
 }
+
+export type GrupoAviso = 'conquista' | 'missao' | 'item';
+
+const RESUMO: Record<GrupoAviso, (n: number) => string> = {
+  conquista: (n) => `${n} conquistas novas: +${n}% de dano`,
+  missao: (n) => `${n} missões concluídas`,
+  item: (n) => `${n} itens especiais encontrados`,
+};
+const DURACAO_AVISO_MS = 2600;
 
 interface StoreJogo {
   estado: GameState;
@@ -45,6 +60,9 @@ interface StoreJogo {
   setModoCompra: (m: ModoCompra) => void;
   comprarConstrucao: (id: ConstrucaoId) => void;
   comprarHeroi: (id: HeroiId) => void;
+  /** Ligado sozinho quando o aparelho não dá conta dos efeitos (não vai para o save). */
+  aparelhoLento: boolean;
+  marcarAparelhoLento: () => void;
   tocar: () => { dano: number; critico: boolean };
   alternarAutoSubir: () => void;
   desafiarChefe: () => void;
@@ -64,7 +82,7 @@ interface StoreJogo {
   apagarProgresso: () => void;
   avancar: (dt: number) => void;
   salvar: () => void;
-  avisar: (texto: string, tipo?: Toast['tipo']) => void;
+  avisar: (texto: string, tipo?: Toast['tipo'], extra?: { icone?: NomeIcone; grupo?: GrupoAviso }) => void;
   removerToast: (id: number) => void;
 }
 
@@ -78,8 +96,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
   const aplicar = (novo: GameState, eventosExtras: EventoJogo[] = []) => {
     if (novo === get().estado && eventosExtras.length === 0) return;
     const r = atualizarProgresso(novo);
+    const antes = get().estado;
     set({ estado: r.estado });
     processarEventos([...eventosExtras, ...r.eventos]);
+    avisarChefe(antes, r.estado);
   };
   return {
   estado: inicial.estado,
@@ -96,14 +116,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const depois = prestigiar(antes);
     if (depois === antes) return;
     set({ animandoPrestigio: true, painel: null });
+    emitir({ tipo: 'sino' });
     // troca o estado no meio da animação
     setTimeout(() => {
       set({ aba: 'torre' });
       aplicar(depois);
       get().salvar();
-      get().avisar(`🌀 Você ecoou e ganhou ${ganho} Eco${ganho === 1 ? '' : 's'}!`, 'bom');
-    }, 900);
-    setTimeout(() => set({ animandoPrestigio: false }), 2000);
+      get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+    }, 1300);
+    setTimeout(() => set({ animandoPrestigio: false }), 3000);
   },
   comprarNo: (id) => aplicar(comprarNo(get().estado, id)),
   ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
@@ -123,10 +144,23 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   modoCompra: 1,
   setModoCompra: (modoCompra) => set({ modoCompra }),
-  comprarConstrucao: (id) => aplicar(comprarConstrucao(get().estado, id, get().modoCompra)),
-  comprarHeroi: (id) => aplicar(comprarNiveisHeroi(get().estado, id, get().modoCompra)),
+  comprarConstrucao: (id) => {
+    const antes = get().estado;
+    const depois = comprarConstrucao(antes, id, get().modoCompra);
+    if (depois !== antes) emitir({ tipo: 'compra' });
+    aplicar(depois);
+  },
+  comprarHeroi: (id) => {
+    const antes = get().estado;
+    const depois = comprarNiveisHeroi(antes, id, get().modoCompra);
+    if (depois !== antes) emitir(antes.herois[id].nivel === 0 ? { tipo: 'recrutou', id } : { tipo: 'compra' });
+    aplicar(depois);
+  },
+  aparelhoLento: false,
+  marcarAparelhoLento: () => set({ aparelhoLento: true }),
   tocar: () => {
     const r = tocarInimigo(get().estado);
+    if (r.dano > 0) emitir({ tipo: 'toque', critico: r.critico });
     aplicar(r.estado, r.eventos);
     return { dano: r.dano, critico: r.critico };
   },
@@ -165,9 +199,11 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   avancar: (dt) => {
-    const r = tick(get().estado, dt * get().velocidade);
+    const antes = get().estado;
+    const r = tick(antes, dt * get().velocidade);
     set({ estado: r.estado });
     processarEventos(r.eventos);
+    avisarChefe(antes, r.estado);
   },
   salvar: () => {
     const agora = Date.now();
@@ -177,14 +213,36 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const pendente = get().ganhosOffline;
     gravarSave(pendente ? { ...aplicarGanhosOffline(estado, pendente), ultimoSave: agora } : estado);
   },
-  avisar: (texto, tipo = 'info') => {
-    const id = proximoToast++;
-    set((s) => ({ toasts: [...s.toasts.slice(-3), { id, texto, tipo }] }));
-    setTimeout(() => get().removerToast(id), 3500);
+  // Só o primeiro da fila aparece na tela; os outros esperam a vez.
+  avisar: (texto, tipo = 'info', extra = {}) => {
+    const fila = get().toasts;
+    const igual = extra.grupo ? fila.slice(1).find((t) => t.grupo === extra.grupo) : undefined;
+    if (igual && extra.grupo) {
+      const quantos = igual.quantos + 1;
+      const resumo = RESUMO[extra.grupo](quantos);
+      set({ toasts: fila.map((t) => (t === igual ? { ...t, quantos, texto: resumo } : t)) });
+      return;
+    }
+    const novo: Toast = { id: proximoToast++, texto, tipo, quantos: 1, ...extra };
+    set({ toasts: [...fila, novo].slice(0, 5) });
+    if (fila.length === 0) agendarSaida(novo.id);
   },
-  removerToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
+  removerToast: (id) => {
+    const toasts = get().toasts.filter((t) => t.id !== id);
+    const mudouOPrimeiro = toasts[0]?.id !== get().toasts[0]?.id;
+    set({ toasts });
+    if (mudouOPrimeiro && toasts[0]) agendarSaida(toasts[0].id);
+  },
   };
 });
+
+function agendarSaida(id: number): void {
+  setTimeout(() => useJogo.getState().removerToast(id), DURACAO_AVISO_MS);
+}
+
+function avisarChefe(antes: GameState, depois: GameState): void {
+  if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
+}
 
 function processarEventos(eventos: EventoJogo[]): void {
   if (eventos.length === 0) return;
@@ -192,26 +250,27 @@ function processarEventos(eventos: EventoJogo[]): void {
   const fmt = (n: number) => formatarNumero(n, useJogo.getState().estado.configuracoes.notacao);
   let novidade = false;
   for (const e of eventos) {
+    emitir(e);
     if (e.tipo === 'abate' && e.chefe) vibrarSeLigado([40, 40, 80]);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'conquista') {
       const c = CONQUISTA_POR_ID[e.id];
-      if (c) avisar(`🏆 Conquista: ${c.nome} (+1% de dano)`, 'bom');
+      if (c) avisar(`${c.nome}: +1% de dano`, 'bom', { icone: 'trofeu', grupo: 'conquista' });
       novidade = true;
       continue;
     }
     if (e.tipo === 'missao') {
       const r = e.missao.recompensa;
-      avisar(`📜 Missão concluída: ${descricaoMissao(e.missao, fmt)} → +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom');
+      avisar(`${descricaoMissao(e.missao, fmt)}: +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom', { icone: 'pergaminho', grupo: 'missao' });
       novidade = true;
       continue;
     }
-    if (e.tipo === 'chefeFalhou') avisar(`⏱️ O chefe do andar ${e.andar} venceu. Fique mais forte e desafie de novo!`, 'ruim');
+    if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. Fique mais forte e volte.`, 'ruim', { icone: 'relogio' });
     else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
-      avisar(`${e.item.raridade === 'lendario' ? '🌟' : '💜'} Item ${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}!${e.desmontadoAuto ? ' (mochila cheia: virou fragmentos)' : ''}`, 'raro');
+      avisar(`${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}${e.desmontadoAuto ? ' (virou fragmentos)' : ''}`, 'raro', { icone: 'estrela', grupo: 'item' });
     } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum') {
-      avisar(`🎒 Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info');
-    } else if (e.tipo === 'novoAndar' && e.andar % 10 === 0) avisar(`⚠️ Andar ${e.andar}: um chefe se aproxima!`, 'info');
+      avisar(`Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info', { icone: 'mochila' });
+    }
   }
   if (novidade && useJogo.getState().aba !== 'mais') useJogo.setState({ novidadesMais: true });
 }

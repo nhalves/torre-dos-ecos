@@ -1,3 +1,4 @@
+import { arte } from '../arte';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { SeletorCompra } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
@@ -18,7 +19,7 @@ export function TelaHerois() {
   return (
     <section className="tela">
       <div className="linha-entre">
-        <h2 className="titulo-tela">⚔️ Heróis</h2>
+        <h2 className="titulo-tela">Heróis</h2>
         <span className="nome">Dano/s {fmt(calcularDPS(estado))}</span>
       </div>
       <SeletorCompra />
@@ -30,7 +31,7 @@ export function TelaHerois() {
         return (
           <div key={h.id} className={`cartao heroi ${nivel === 0 ? 'nao-recrutado' : ''}`}>
             <div className="linha">
-              <div className="emoji-grande">{h.emoji}</div>
+              <img className={`rosto ${nivel === 0 ? 'apagado' : ''}`} src={arte(`rosto-${h.id}`)} alt="" />
               <div className="cresce">
                 <div className="linha-entre">
                   <span className="nome">
@@ -41,7 +42,7 @@ export function TelaHerois() {
                 <div className="texto-2">
                   {nivel > 0 ? `Dano ${fmt(danoHeroi(estado, h.id) * mult)}/s` : `Dano base ${fmt(h.danoBase)}`} · {h.funcao}
                 </div>
-                {h.passiva !== '—' && <div className="passiva">✦ {h.passiva}</div>}
+                {h.passiva !== '—' && <div className="passiva">{h.passiva}</div>}
                 {nivel > 0 && marco !== null && (
                   <>
                     <div className="texto-2">Dano ×2 no nível {marco}</div>

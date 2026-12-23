@@ -1,0 +1,657 @@
+/* ---------- Disposição ---------- */
+.luta {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo.sobreposto {
+  position: absolute;
+  inset: 0 0 auto;
+  background: none;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.topo.sobreposto .topo-rotulo {
+  color: var(--texto);
+}
+
+.app.larga {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 38vw, 440px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.app.larga .luta {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.app.larga .topo,
+.app.larga .conteudo,
+.app.larga .abas {
+  grid-column: 2;
+}
+
+.app.larga .abas {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.app.larga .toasts {
+  right: calc(clamp(300px, 38vw, 440px) + 12px);
+  top: 138px;
+}
+
+.app:not(.larga):has(.luta) .toasts {
+  top: calc(env(safe-area-inset-top) + 204px);
+}
+
+.app:not(.larga):not(:has(.luta)) .toasts {
+  top: auto;
+  bottom: calc(var(--abas-h) + env(safe-area-inset-bottom) + 8px);
+}
+
+/* ---------- Cenário ---------- */
+.cena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #061214;
+}
+
+.palco {
+  position: absolute;
+  transform-origin: 50% 100%;
+  isolation: isolate;
+}
+
+.camada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fundo {
+  z-index: 0;
+}
+
+.monstro {
+  position: absolute;
+  z-index: 1;
+}
+
+.frente {
+  z-index: 2;
+}
+
+.monstro img,
+.heroi-cena img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.monstro > img {
+  transform-origin: 50% 88%;
+}
+
+.monstro.surgindo {
+  opacity: 0;
+}
+
+.monstro.entrando {
+  animation: monstro-entra 0.28s ease-out, respirar 2.6s 0.28s ease-in-out infinite;
+}
+
+.monstro.chefe.entrando {
+  animation: chefe-entra 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), respirar 3.6s 0.9s ease-in-out infinite;
+}
+
+@keyframes monstro-entra {
+  from {
+    opacity: 0;
+    transform: translateY(5%) scale(0.92);
+  }
+}
+
+@keyframes chefe-entra {
+  from {
+    opacity: 0;
+    transform: translateY(34%) scale(0.86);
+    filter: brightness(0.2);
+  }
+}
+
+@keyframes respirar {
+  50% {
+    transform: scale(1.012, 0.982);
+  }
+}
+
+.heroi-cena {
+  position: absolute;
+  z-index: 3;
+  animation: heroi-chega 0.5s ease-out;
+}
+
+@keyframes heroi-chega {
+  from {
+    opacity: 0;
+    transform: translateY(24%);
+  }
+}
+
+.cena.leve .monstro {
+  animation: none !important;
+}
+
+.particulas,
+.numeros {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.alvo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.alvo:focus-visible {
+  outline-offset: -4px;
+}
+
+.dano {
+  position: absolute;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 0 #0a1a1d, 0 0 6px #0a1a1d;
+  transform: translate(-50%, -50%);
+  animation: dano-sobe 0.75s ease-out forwards;
+}
+
+.dano.critico {
+  font-size: 40px;
+  color: #ffd27a;
+}
+
+@keyframes dano-sobe {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  15% {
+    transform: translate(-50%, -80%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -260%) scale(0.95);
+  }
+}
+
+.ensinar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #000, 0 0 14px #000;
+  animation: chamar 1.6s ease-in-out infinite;
+}
+
+@keyframes chamar {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- Placar ---------- */
+.placar {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: calc(var(--topo-h) + env(safe-area-inset-top)) 10px 26px;
+  background: linear-gradient(rgba(4, 14, 16, 0.88), rgba(4, 14, 16, 0.55) 62%, transparent);
+  pointer-events: none;
+}
+
+.app.larga .placar {
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+
+.andar-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.andar-info {
+  min-width: 170px;
+  text-align: center;
+}
+
+.andar-numero {
+  font: 600 32px/0.95 var(--titulo);
+}
+
+.andar-regiao {
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.seta {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.seta:disabled {
+  opacity: 0.25;
+}
+
+.vida-bloco {
+  max-width: 440px;
+  margin: 2px auto 0;
+  padding: 0 6px;
+}
+
+.vida-nomes {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 800;
+  font-size: 16px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.vida-numero {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.com-chefe .vida-nome {
+  color: var(--vermelho);
+}
+
+.vida {
+  position: relative;
+  height: 10px;
+  margin-top: 2px;
+  background: #2b1512;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.com-chefe .vida {
+  height: 14px;
+}
+
+.vida-cheia,
+.vida-rastro {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+.vida-cheia {
+  background: var(--vermelho);
+  transition: transform 0.1s linear;
+}
+
+.vida-rastro {
+  background: #ffe2b8;
+  transition: transform 0.45s 0.12s ease-out;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.passos span {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(243, 234, 215, 0.22);
+}
+
+.passos .feito {
+  background: var(--eco);
+}
+
+.chefe-tempo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.chefe-tempo-barra {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(243, 234, 215, 0.2);
+  overflow: hidden;
+}
+
+.chefe-tempo-barra > div {
+  height: 100%;
+  background: var(--texto);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+.chefe-tempo.acabando {
+  color: var(--vermelho);
+}
+
+.chefe-tempo.acabando .chefe-tempo-barra > div {
+  background: var(--vermelho);
+}
+
+.anuncio-chefe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  padding: 40px 12px 44px;
+  text-align: center;
+  background: radial-gradient(closest-side, rgba(4, 12, 14, 0.94) 35%, rgba(4, 12, 14, 0.6) 65%, transparent);
+  pointer-events: none;
+  animation: anuncio 2.1s ease both;
+}
+
+.anuncio-chefe strong {
+  display: block;
+  font: 600 52px/0.95 var(--titulo);
+}
+
+.anuncio-chefe span {
+  color: var(--texto-2);
+}
+
+@keyframes anuncio {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Painel da luta ---------- */
+.painel-luta {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 10px 10px;
+  background: var(--fundo);
+}
+
+.luta-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.luta-dano {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.luta-dano strong {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.ficha {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ficha.ligada {
+  color: var(--eco);
+}
+
+.ficha.desafio {
+  background: var(--vermelho-escuro);
+  color: #fff;
+}
+
+.luta-herois {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.retrato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  min-height: 48px;
+}
+
+.retrato-foto {
+  position: relative;
+  width: 100%;
+  max-width: 58px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fundo-2);
+  box-shadow: 0 0 0 2px var(--borda);
+}
+
+.retrato-foto img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.retrato.pode .retrato-foto {
+  box-shadow: 0 0 0 2px var(--dourado);
+}
+
+.retrato:active .retrato-foto {
+  transform: scale(0.93);
+}
+
+.retrato.novo:not(.pode) img {
+  filter: grayscale(1) brightness(0.5);
+}
+
+.retrato.trancado {
+  color: var(--texto-2);
+  opacity: 0.55;
+}
+
+.retrato-nivel {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  min-width: 24px;
+  padding: 0 5px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+  border-radius: 10px;
+  background: var(--fundo-3);
+}
+
+.retrato.pode .retrato-nivel {
+  background: var(--dourado);
+  color: var(--sobre-dourado);
+}
+
+.retrato-custo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--texto-2);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.retrato.pode .retrato-custo {
+  color: var(--dourado);
+}
+
+.melhor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 4px 16px;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+  text-align: left;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.melhor.pode {
+  background: linear-gradient(#efc677, var(--dourado) 55%, #cc9a42);
+  color: var(--sobre-dourado);
+  box-shadow: inset 0 -3px 0 var(--dourado-escuro);
+}
+
+.melhor.pode:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.melhor small {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.melhor-progresso {
+  position: absolute;
+  inset: 0;
+  background: #27504f;
+  transform-origin: 0 50%;
+  transition: transform 0.2s linear;
+}
+
+.melhor-texto,
+.melhor-custo {
+  position: relative;
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .andar-regiao {
+    display: none;
+  }
+
+  .painel-luta {
+    gap: 5px;
+    padding-bottom: 6px;
+  }
+
+  .retrato-foto {
+    max-width: 46px;
+  }
+
+  .melhor {
+    min-height: 50px;
+  }
+
+  .app:not(.larga):has(.luta) .toasts {
+    top: calc(env(safe-area-inset-top) + 172px);
+  }
+}
+
+/* Tela larga: painel da luta em uma faixa só */
+.app.larga .painel-luta {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 400px) minmax(180px, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.app.larga .luta-linha {
+  flex-wrap: wrap;
+  max-width: 190px;
+}
+
+.app.larga .luta-dano {
+  flex: 0 0 100%;
+}
+
+@media (max-width: 1099px), (max-height: 560px) {
+  .app.larga .painel-luta {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .app.larga .luta-linha {
+    max-width: none;
+    flex-wrap: nowrap;
+  }
+
+  .app.larga .luta-dano {
+    flex: 1;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .app.larga .luta-herois {
+    display: none; /* os heróis estão na lista ao lado */
+  }
+
+  .app.larga .placar {
+    padding-top: 0;
+  }
+
+  .app.larga .andar-regiao {
+    display: none;
+  }
+
+  .app.larga .toasts {
+    top: auto;
+    bottom: 122px;
+  }
+}

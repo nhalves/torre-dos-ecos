@@ -1,3 +1,4 @@
+import { Icone } from '../../components/Icone';
 import { CONQUISTAS } from '../../game/data/conquistas';
 import { useJogo } from '../../store/jogo';
 
@@ -13,7 +14,7 @@ export function PainelConquistas() {
           const ok = conquistas.includes(c.id);
           return (
             <div key={c.id} className={`conquista ${ok ? 'feita' : ''}`}>
-              <span className="conquista-emoji">{ok ? c.emoji : '🔒'}</span>
+              <Icone nome={ok ? c.icone : 'cadeado'} tam={28} classe="conquista-icone" />
               <span>
                 <span className="nome">{c.nome}</span>
                 <br />

@@ -6,6 +6,9 @@ export interface EventoInstalar extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+/** A versão em um arquivo só (para testar por link) não pode ser instalada. */
+export const PODE_VIRAR_APP = import.meta.env.VITE_ARQUIVO_UNICO !== '1';
+
 let eventoInstalar: EventoInstalar | null = null;
 const ouvintes = new Set<() => void>();
 

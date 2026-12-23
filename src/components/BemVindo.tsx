@@ -1,3 +1,4 @@
+import { Icone } from './Icone';
 import { formatarTempo } from '../game/format';
 import { useJogo } from '../store/jogo';
 import { useFormato } from './useFormato';
@@ -13,7 +14,7 @@ export function BemVindo() {
   return (
     <div className="modal-fundo">
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="bemvindo-titulo">
-        <div className="modal-emoji">🌙</div>
+        <Icone nome="lua" tam={44} classe="modal-icone" />
         <h2 id="bemvindo-titulo">Bem-vindo de volta!</h2>
         <p className="texto-2">
           Você ficou fora por <strong>{formatarTempo(g.segundosFora)}</strong>.
@@ -21,16 +22,16 @@ export function BemVindo() {
         </p>
         <div className="ganhos">
           <div className="linha-entre">
-            <span>⛺ Acampamento</span>
-            <span className="ouro">🪙 {fmt(g.ouroAcampamento)}</span>
+            <span className="com-icone"><Icone nome="tenda" /> Acampamento</span>
+            <span className="ouro"><Icone nome="ouro" tam={16} /> {fmt(g.ouroAcampamento)}</span>
           </div>
           <div className="linha-entre">
-            <span>⚔️ Combate ({fmt(g.abates)} monstros)</span>
-            <span className="ouro">🪙 {fmt(g.ouroCombate)}</span>
+            <span className="com-icone"><Icone nome="espadas" /> Combate ({fmt(g.abates)} monstros)</span>
+            <span className="ouro"><Icone nome="ouro" tam={16} /> {fmt(g.ouroCombate)}</span>
           </div>
           <div className="linha-entre total">
             <span>Total</span>
-            <span className="ouro">🪙 {fmt(g.total)}</span>
+            <span className="ouro"><Icone nome="ouro" tam={16} /> {fmt(g.total)}</span>
           </div>
         </div>
         <button className="botao botao-ouro botao-largo" onClick={coletar}>

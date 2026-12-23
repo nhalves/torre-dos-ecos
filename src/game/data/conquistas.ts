@@ -1,3 +1,4 @@
+import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { IDS_HEROIS } from './herois';
 import type { GameState, Slot } from '../types';
@@ -6,7 +7,7 @@ export interface ConquistaDef {
   id: string;
   nome: string;
   descricao: string;
-  emoji: string;
+  icone: NomeIcone;
   condicao: (s: GameState) => boolean;
 }
 
@@ -27,32 +28,32 @@ function temItemMax(s: GameState): boolean {
 }
 
 export const CONQUISTAS: ConquistaDef[] = [
-  { id: 'andar10', nome: 'Primeiros Degraus', descricao: 'Alcance o andar 10', emoji: '🪜', condicao: (s) => e(s).andarMaxHistorico >= 10 },
-  { id: 'andar25', nome: 'Explorador', descricao: 'Alcance o andar 25', emoji: '🧭', condicao: (s) => e(s).andarMaxHistorico >= 25 },
-  { id: 'andar50', nome: 'Rato de Biblioteca', descricao: 'Alcance o andar 50', emoji: '📚', condicao: (s) => e(s).andarMaxHistorico >= 50 },
-  { id: 'andar100', nome: 'Coração da Forja', descricao: 'Alcance o andar 100', emoji: '🔥', condicao: (s) => e(s).andarMaxHistorico >= 100 },
-  { id: 'andar200', nome: 'Além das Nuvens', descricao: 'Alcance o andar 200', emoji: '☁️', condicao: (s) => e(s).andarMaxHistorico >= 200 },
-  { id: 'chefe1', nome: 'Matador de Reis', descricao: 'Derrote o primeiro chefe', emoji: '👑', condicao: (s) => e(s).chefesDerrotados >= 1 },
-  { id: 'chefe50', nome: 'Caçador de Chefes', descricao: 'Derrote 50 chefes', emoji: '🎯', condicao: (s) => e(s).chefesDerrotados >= 50 },
-  { id: 'monstros1k', nome: 'Exterminador', descricao: 'Derrote 1.000 monstros', emoji: '⚔️', condicao: (s) => e(s).monstrosDerrotados >= 1_000 },
-  { id: 'monstros10k', nome: 'Lenda da Torre', descricao: 'Derrote 10.000 monstros', emoji: '🗡️', condicao: (s) => e(s).monstrosDerrotados >= 10_000 },
-  { id: 'monstros100k', nome: 'Flagelo dos Monstros', descricao: 'Derrote 100.000 monstros', emoji: '💀', condicao: (s) => e(s).monstrosDerrotados >= 100_000 },
-  { id: 'toques1k', nome: 'Dedo Nervoso', descricao: 'Toque 1.000 vezes nos monstros', emoji: '👆', condicao: (s) => e(s).toques >= 1_000 },
-  { id: 'ouro1m', nome: 'Primeiro Milhão', descricao: 'Ganhe 1 milhão de ouro no total', emoji: '💰', condicao: (s) => e(s).ouroTotal >= 1e6 },
-  { id: 'ouro1b', nome: 'Bilionário', descricao: 'Ganhe 1 bilhão de ouro no total', emoji: '🏦', condicao: (s) => e(s).ouroTotal >= 1e9 },
-  { id: 'ouro1t', nome: 'Tesouro de Dragão', descricao: 'Ganhe 1 trilhão de ouro no total', emoji: '🐉', condicao: (s) => e(s).ouroTotal >= 1e12 },
-  { id: 'todosHerois', nome: 'Grupo Completo', descricao: 'Recrute todos os heróis', emoji: '🛡️', condicao: (s) => IDS_HEROIS.every((id) => s.herois[id].nivel > 0) },
-  { id: 'heroi100', nome: 'Veterano', descricao: 'Leve um herói ao nível 100', emoji: '🎖️', condicao: (s) => maiorNivelHeroi(s) >= 100 },
-  { id: 'heroi400', nome: 'Mestre de Armas', descricao: 'Leve um herói ao nível 400', emoji: '🏅', condicao: (s) => maiorNivelHeroi(s) >= 400 },
-  { id: 'construcoes100', nome: 'Vila Próspera', descricao: 'Tenha 100 construções ao mesmo tempo', emoji: '🏘️', condicao: (s) => totalConstrucoes(s) >= 100 },
-  { id: 'biblioteca', nome: 'Sábio do Acampamento', descricao: 'Construa uma Biblioteca', emoji: '📖', condicao: (s) => s.construcoes.biblioteca >= 1 },
-  { id: 'itens100', nome: 'Colecionador', descricao: 'Obtenha 100 equipamentos', emoji: '🎒', condicao: (s) => e(s).itensObtidos >= 100 },
-  { id: 'lendario1', nome: 'Brilho Lendário', descricao: 'Obtenha o primeiro item Lendário', emoji: '🌟', condicao: (s) => e(s).lendariosObtidos >= 1 },
-  { id: 'melhoria10', nome: 'Obra-Prima', descricao: 'Melhore um item até +10', emoji: '💠', condicao: temItemMax },
-  { id: 'prestigio1', nome: 'O Primeiro Eco', descricao: 'Faça o primeiro prestígio', emoji: '🌀', condicao: (s) => e(s).prestigios >= 1 },
-  { id: 'prestigio10', nome: 'Eco Infinito', descricao: 'Faça 10 prestígios', emoji: '♾️', condicao: (s) => e(s).prestigios >= 10 },
-  { id: 'ecos100', nome: 'Voz da Torre', descricao: 'Ganhe 100 Ecos no total', emoji: '🔊', condicao: (s) => e(s).ecosTotais >= 100 },
-  { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', emoji: '📜', condicao: (s) => e(s).missoesConcluidas >= 25 },
+  { id: 'andar10', nome: 'Primeiros Degraus', descricao: 'Alcance o andar 10', icone: 'escada', condicao: (s) => e(s).andarMaxHistorico >= 10 },
+  { id: 'andar25', nome: 'Explorador', descricao: 'Alcance o andar 25', icone: 'bussola', condicao: (s) => e(s).andarMaxHistorico >= 25 },
+  { id: 'andar50', nome: 'Rato de Biblioteca', descricao: 'Alcance o andar 50', icone: 'livro', condicao: (s) => e(s).andarMaxHistorico >= 50 },
+  { id: 'andar100', nome: 'Coração da Forja', descricao: 'Alcance o andar 100', icone: 'fogo', condicao: (s) => e(s).andarMaxHistorico >= 100 },
+  { id: 'andar200', nome: 'Além das Nuvens', descricao: 'Alcance o andar 200', icone: 'nuvem', condicao: (s) => e(s).andarMaxHistorico >= 200 },
+  { id: 'chefe1', nome: 'Matador de Reis', descricao: 'Derrote o primeiro chefe', icone: 'coroa', condicao: (s) => e(s).chefesDerrotados >= 1 },
+  { id: 'chefe50', nome: 'Caçador de Chefes', descricao: 'Derrote 50 chefes', icone: 'alvo', condicao: (s) => e(s).chefesDerrotados >= 50 },
+  { id: 'monstros1k', nome: 'Exterminador', descricao: 'Derrote 1.000 monstros', icone: 'espadas', condicao: (s) => e(s).monstrosDerrotados >= 1_000 },
+  { id: 'monstros10k', nome: 'Lenda da Torre', descricao: 'Derrote 10.000 monstros', icone: 'arma', condicao: (s) => e(s).monstrosDerrotados >= 10_000 },
+  { id: 'monstros100k', nome: 'Flagelo dos Monstros', descricao: 'Derrote 100.000 monstros', icone: 'caveira', condicao: (s) => e(s).monstrosDerrotados >= 100_000 },
+  { id: 'toques1k', nome: 'Dedo Nervoso', descricao: 'Toque 1.000 vezes nos monstros', icone: 'toque', condicao: (s) => e(s).toques >= 1_000 },
+  { id: 'ouro1m', nome: 'Primeiro Milhão', descricao: 'Ganhe 1 milhão de ouro no total', icone: 'ouro', condicao: (s) => e(s).ouroTotal >= 1e6 },
+  { id: 'ouro1b', nome: 'Bilionário', descricao: 'Ganhe 1 bilhão de ouro no total', icone: 'cofre', condicao: (s) => e(s).ouroTotal >= 1e9 },
+  { id: 'ouro1t', nome: 'Tesouro de Dragão', descricao: 'Ganhe 1 trilhão de ouro no total', icone: 'fogo', condicao: (s) => e(s).ouroTotal >= 1e12 },
+  { id: 'todosHerois', nome: 'Grupo Completo', descricao: 'Recrute todos os heróis', icone: 'armadura', condicao: (s) => IDS_HEROIS.every((id) => s.herois[id].nivel > 0) },
+  { id: 'heroi100', nome: 'Veterano', descricao: 'Leve um herói ao nível 100', icone: 'medalha', condicao: (s) => maiorNivelHeroi(s) >= 100 },
+  { id: 'heroi400', nome: 'Mestre de Armas', descricao: 'Leve um herói ao nível 400', icone: 'medalha', condicao: (s) => maiorNivelHeroi(s) >= 400 },
+  { id: 'construcoes100', nome: 'Vila Próspera', descricao: 'Tenha 100 construções ao mesmo tempo', icone: 'vila', condicao: (s) => totalConstrucoes(s) >= 100 },
+  { id: 'biblioteca', nome: 'Sábio do Acampamento', descricao: 'Construa uma Biblioteca', icone: 'livro', condicao: (s) => s.construcoes.biblioteca >= 1 },
+  { id: 'itens100', nome: 'Colecionador', descricao: 'Obtenha 100 equipamentos', icone: 'mochila', condicao: (s) => e(s).itensObtidos >= 100 },
+  { id: 'lendario1', nome: 'Brilho Lendário', descricao: 'Obtenha o primeiro item Lendário', icone: 'estrela', condicao: (s) => e(s).lendariosObtidos >= 1 },
+  { id: 'melhoria10', nome: 'Obra-Prima', descricao: 'Melhore um item até +10', icone: 'fragmento', condicao: temItemMax },
+  { id: 'prestigio1', nome: 'O Primeiro Eco', descricao: 'Faça o primeiro prestígio', icone: 'eco', condicao: (s) => e(s).prestigios >= 1 },
+  { id: 'prestigio10', nome: 'Eco Infinito', descricao: 'Faça 10 prestígios', icone: 'infinito', condicao: (s) => e(s).prestigios >= 10 },
+  { id: 'ecos100', nome: 'Voz da Torre', descricao: 'Ganhe 100 Ecos no total', icone: 'som', condicao: (s) => e(s).ecosTotais >= 100 },
+  { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 
 export const CONQUISTA_POR_ID = Object.fromEntries(CONQUISTAS.map((c) => [c.id, c])) as Record<string, ConquistaDef>;

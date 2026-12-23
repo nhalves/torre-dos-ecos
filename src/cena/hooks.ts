@@ -1,0 +1,25 @@
+import { useSyncExternalStore } from 'react';
+import { useJogo } from '../store/jogo';
+
+function useMidia(consulta: string): boolean {
+  return useSyncExternalStore(
+    (avisar) => {
+      const m = window.matchMedia(consulta);
+      m.addEventListener('change', avisar);
+      return () => m.removeEventListener('change', avisar);
+    },
+    () => window.matchMedia(consulta).matches,
+  );
+}
+
+/** Tela larga: a luta fica sempre à vista, com as outras telas ao lado. Igual à regra do CSS. */
+export const useTelaLarga = () => useMidia('(min-width: 900px), (orientation: landscape) and (min-width: 640px)');
+
+/** Poucos efeitos: escolha do jogador, aparelho lento ou "reduzir movimento" no sistema. */
+export function useModoLeve(): boolean {
+  const reduzir = useMidia('(prefers-reduced-motion: reduce)');
+  const escolha = useJogo((s) => s.estado.configuracoes.efeitos);
+  const lento = useJogo((s) => s.aparelhoLento);
+  if (escolha === 'auto') return reduzir || lento;
+  return escolha === 'leve';
+}

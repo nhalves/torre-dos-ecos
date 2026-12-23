@@ -8,19 +8,20 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [
     react(),
     VitePWA({
+      disable: process.env.VITE_ARQUIVO_UNICO === '1',
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Torre dos Ecos',
         short_name: 'Torre dos Ecos',
-        description: 'Jogo idle de fantasia: suba a torre, recrute heróis e ecoe para ficar mais forte.',
+        description: 'Jogo idle de fantasia: suba a torre, reúna o grupo e toque o Grande Sino.',
         lang: 'pt-BR',
         start_url: '.',
         scope: '.',
         display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#14121c',
-        theme_color: '#14121c',
+        orientation: 'any',
+        background_color: '#0a1a1d',
+        theme_color: '#0a1a1d',
         categories: ['games'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -30,11 +31,13 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
         navigateFallback: 'index.html',
       },
     }),
   ],
+  // versão em um arquivo só: imagens e fontes vão embutidas
+  build: process.env.VITE_ARQUIVO_UNICO === '1' ? { outDir: 'dist-unico', assetsInlineLimit: 100_000_000, cssCodeSplit: false } : {},
   test: {
     include: ['src/**/*.test.ts'],
   },

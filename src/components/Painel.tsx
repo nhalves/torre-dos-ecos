@@ -1,3 +1,4 @@
+import { Icone } from './Icone';
 import type { ReactNode } from 'react';
 import { useVoltarFecha } from './voltar';
 
@@ -16,7 +17,7 @@ export function Painel({ titulo, aoFechar, children }: Props) {
         <div className="painel-topo">
           <div className="painel-titulo">{titulo}</div>
           <button className="painel-fechar" aria-label="Fechar" onClick={aoFechar}>
-            ✕
+            <Icone nome="fechar" tam={24} />
           </button>
         </div>
         <div className="painel-corpo">{children}</div>

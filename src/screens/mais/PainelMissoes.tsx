@@ -1,3 +1,4 @@
+import { Icone } from '../../components/Icone';
 import { useFormato } from '../../components/useFormato';
 import { descricaoMissao, progressoMissao } from '../../game/progresso';
 import { useJogo } from '../../store/jogo';
@@ -22,7 +23,7 @@ export function PainelMissoes() {
             <div className="linha-entre texto-2">
               <span>{alvoTexto}</span>
               <span className={m.recompensa.tipo === 'ouro' ? 'ouro' : ''}>
-                Recompensa: {m.recompensa.tipo === 'ouro' ? '🪙' : '💠'} {fmt(m.recompensa.valor)}
+                Recompensa: <Icone nome={m.recompensa.tipo === 'ouro' ? 'ouro' : 'fragmento'} tam={15} /> {fmt(m.recompensa.valor)}
               </span>
             </div>
           </div>

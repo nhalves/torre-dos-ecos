@@ -2,9 +2,16 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { iniciarPwa } from './pwa';
+import '@fontsource/grenze-gotisch/latin-600.css';
+import '@fontsource/alegreya-sans/latin-500.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import '@fontsource/alegreya-sans/latin-800.css';
+import { iniciarSom } from './audio/som';
 import './styles.css';
+import './cena/cena.css';
 
 iniciarPwa();
+iniciarSom();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

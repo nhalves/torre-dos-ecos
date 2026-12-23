@@ -12,3 +12,11 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Fase 8 — PWA e polimento.** Manifest + service worker (funciona sem internet), ícones gerados em SVG, botão "Instalar" (beforeinstallprompt) com instruções de fallback, vibração opcional, botão voltar do Android fecha painéis (history.pushState), Configurações (vibração, números flutuantes, notação, confirmar prestígio), exportar/importar save em Base64, apagar progresso com dupla confirmação, tela de Estatísticas.
 - [x] **Fase 9 — Balanceamento e dev.** Painel dev escondido (7 toques na versão): ouro, andar, ecos, gerar item, simular offline, velocidade ×10/×100. Simulação headless em teste que estima tempo até andar 10/30/50 na 1ª e 2ª run; meta: andar 30 em 45–60 min na 1ª run e ~20 min na 2ª. Ajustar `config.ts` e registrar em DECISOES.md.
 - [x] **Fase 10 — Publicação.** Workflow do GitHub Actions que publica no GitHub Pages a cada push na `main` (configurar `base` do Vite com o nome do repositório). README curto em português explicando como jogar e instalar no celular.
+
+## Versão 2.0 — a torre ganha vida
+
+- [x] **Etapa 1 — Nova luta.** Cenário, monstros próprios do Porão Úmido, Rei Sapo e os seis heróis em cena; ícones próprios no lugar de emojis; um aviso discreto por vez; "melhor compra"; primeiros sons e música que cresce com o grupo; volume e modo leve; save versão 2 com cópia do save antigo; tela larga com a luta sempre à vista. As regiões 2 a 5 usam "ecos sem forma" provisórios.
+- [ ] **Etapa 2 — Interface inteira.** Heróis, Mochila, Vila, Sino e mapa da torre redesenhados.
+- [ ] **Etapa 3 — Jogar com as mãos.** Toque no compasso, habilidades, chefes com padrão e ajuste de ritmo depois do andar 40.
+- [ ] **Etapa 4 — O mundo.** Arte e trilha das outras regiões, memórias e a história do Regente.
+- [ ] **Etapa 5 — Longo prazo.** Eco da subida anterior e expedições.

@@ -1,0 +1,202 @@
+import { IDS_HEROIS } from '../game/data/herois';
+import type { GameState, HeroiId } from '../game/types';
+import { temaDoAndar } from '../game/monstros';
+import { ouvir, type EventoCena } from '../store/eventos';
+import { useJogo } from '../store/jogo';
+import { badalada, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
+import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
+
+interface Mesa {
+  ctx: AudioContext;
+  musica: GainNode;
+  efeitos: GainNode;
+  canais: Canais;
+  ganhos: Record<HeroiId, GainNode>;
+}
+
+let mesa: Mesa | null = null;
+let passo = 0;
+let proximo = 0;
+let musical: EstadoMusical = { regiao: 0, chefe: false };
+let silencioAte = 0;
+const ultimoSom: Record<string, number> = {};
+
+/** Eco de caverna, criado na hora (sem arquivo). */
+function criarEco(ctx: AudioContext): ConvolverNode {
+  const n = Math.floor(ctx.sampleRate * 2.2);
+  const b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = b.getChannelData(c);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2;
+  }
+  const conv = ctx.createConvolver();
+  conv.buffer = b;
+  return conv;
+}
+
+function montar(): Mesa {
+  const ctx = new AudioContext({ latencyHint: 'interactive' });
+  const saida = ctx.createDynamicsCompressor();
+  saida.threshold.value = -14;
+  saida.ratio.value = 5;
+  saida.connect(ctx.destination);
+  const musica = ctx.createGain();
+  const efeitos = ctx.createGain();
+  musica.connect(saida);
+  efeitos.connect(saida);
+  const eco = criarEco(ctx);
+  const envio = ctx.createGain();
+  envio.gain.value = 0.32;
+  musica.connect(envio);
+  efeitos.connect(envio);
+  envio.connect(eco).connect(saida);
+  const canais = {} as Canais;
+  const ganhos = {} as Record<HeroiId, GainNode>;
+  for (const id of IDS_HEROIS) {
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    g.connect(musica);
+    canais[id] = ganhos[id] = g;
+  }
+  const fundo = ctx.createGain();
+  fundo.gain.value = 0.9;
+  fundo.connect(musica);
+  canais.fundo = fundo;
+  return { ctx, musica, efeitos, canais, ganhos };
+}
+
+/** Cada herói novo entra na música com calma. */
+function acompanharJogo(s: GameState): void {
+  if (!mesa) return;
+  const { ctx, musica, efeitos, ganhos } = mesa;
+  const t = ctx.currentTime;
+  musical = { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null };
+  const c = s.configuracoes;
+  musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
+  efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(s.herois[id].nivel > 0 ? 1 : 0, t, 0.8);
+}
+
+function agendar(): void {
+  if (!mesa || mesa.ctx.state !== 'running') return;
+  const s = useJogo.getState().estado;
+  acompanharJogo(s);
+  const { ctx, canais } = mesa;
+  if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
+  while (proximo < ctx.currentTime + 0.25) {
+    if (s.configuracoes.volumeMusica > 0) agendarPasso(ctx, canais, musical, passo, proximo);
+    proximo += segundosPorPasso(musical);
+    passo++;
+  }
+}
+
+/** Evita que dezenas de abates por segundo virem barulho. */
+function podeTocar(nome: string, intervaloS: number): boolean {
+  const t = mesa!.ctx.currentTime;
+  if (t - (ultimoSom[nome] ?? -9) < intervaloS) return false;
+  ultimoSom[nome] = t;
+  return true;
+}
+
+function tocarEfeito(e: EventoCena): void {
+  if (!mesa || mesa.ctx.state !== 'running' || useJogo.getState().estado.configuracoes.volumeEfeitos <= 0) return;
+  const { ctx, efeitos: d } = mesa;
+  const t = ctx.currentTime;
+  switch (e.tipo) {
+    case 'toque':
+      if (e.critico && podeTocar('critico', 0.05)) {
+        tambor(ctx, d, t, 0.8, 90);
+        vidro(ctx, d, 86, t, 1.3, 0.5);
+      } else if (podeTocar('toque', 0.05)) {
+        tambor(ctx, d, t, 0.32, 120);
+        sopro(ctx, d, t, 0.12, 0.08, 2400, 700);
+      }
+      break;
+    case 'abate':
+      if (e.chefe) {
+        for (const [i, n] of [62, 66, 69, 74, 78].entries()) vidro(ctx, d, n, t + i * 0.09, 1.6, 1.8);
+        badalada(ctx, d, t, 196, 0.45, 2.5);
+      } else if (podeTocar('abate', 0.18)) {
+        // o eco se solta: duas notinhas subindo
+        const n = 74 + [0, 3, 5, 7, 10][Math.floor(Math.random() * 5)];
+        vidro(ctx, d, n, t, 1, 0.5);
+        vidro(ctx, d, n + 7, t + 0.07, 0.8, 0.6);
+      }
+      break;
+    case 'chefeEntrou':
+      tambor(ctx, d, t, 1.1, 42);
+      tambor(ctx, d, t + 0.28, 1.1, 42);
+      trombeta(ctx, d, 38, t + 0.1, 1.1, 1.8);
+      break;
+    case 'novoAndar':
+      if (podeTocar('andar', 0.4)) {
+        viola(ctx, d, 62, t, 0.6);
+        viola(ctx, d, 69, t + 0.09, 0.6);
+      }
+      break;
+    case 'chefeFalhou':
+      trombeta(ctx, d, 53, t, 0.35, 1.2);
+      trombeta(ctx, d, 50, t + 0.38, 0.35, 1.2);
+      trombeta(ctx, d, 45, t + 0.76, 0.9, 1.2);
+      break;
+    case 'drop':
+      if (e.item.raridade === 'comum' || !podeTocar('drop', 0.3)) break;
+      {
+        const n = { incomum: 2, raro: 3, epico: 4, lendario: 6 }[e.item.raridade];
+        for (let i = 0; i < n; i++) vidro(ctx, d, 69 + [0, 4, 7, 12, 16, 19][i], t + i * 0.07, 1, 1);
+      }
+      break;
+    case 'compra':
+      if (podeTocar('compra', 0.04)) {
+        marimba(ctx, d, 74, t, 0.8);
+        marimba(ctx, d, 81, t + 0.05, 0.8);
+      }
+      break;
+    case 'recrutou': {
+      // o herói se apresenta com o próprio instrumento
+      const notas = [62, 65, 69, 74];
+      notas.forEach((n, i) => {
+        const q = t + i * 0.13;
+        if (e.id === 'ravi') viola(ctx, d, n, q, 1.1);
+        else if (e.id === 'lucia') vidro(ctx, d, n + 12, q, 1.6);
+        else if (e.id === 'tome') badalada(ctx, d, q, freq(n), 0.3, 1.6);
+        else if (e.id === 'kira') marimba(ctx, d, n + 12, q, 1.3);
+        else if (e.id === 'icaro') trombeta(ctx, d, n, q, i === 3 ? 0.7 : 0.12, 1.4);
+        else tambor(ctx, d, q, 0.9);
+      });
+      break;
+    }
+    case 'conquista':
+      if (podeTocar('conquista', 1)) [74, 78, 81].forEach((n, i) => marimba(ctx, d, n, t + i * 0.08, 0.7));
+      break;
+    case 'sino':
+      silencioAte = t + 2.6;
+      acompanharJogo(useJogo.getState().estado);
+      badalada(ctx, d, t + 0.35, 82, 1.5, 8);
+      break;
+  }
+}
+
+function acordar(): void {
+  if (!mesa) {
+    try {
+      mesa = montar();
+    } catch {
+      return; // navegador sem Web Audio: o jogo segue mudo
+    }
+    proximo = mesa.ctx.currentTime + 0.1;
+  }
+  if (mesa.ctx.state !== 'running' && document.visibilityState === 'visible') void mesa.ctx.resume().catch(() => {});
+}
+
+/** Liga o som no primeiro toque (os navegadores não deixam antes disso). */
+export function iniciarSom(): void {
+  for (const ev of ['pointerdown', 'pointerup', 'keydown']) window.addEventListener(ev, acordar, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!mesa) return;
+    if (document.visibilityState === 'hidden') void mesa.ctx.suspend().catch(() => {});
+    else void mesa.ctx.resume().catch(() => {});
+  });
+  window.setInterval(agendar, 60);
+  ouvir(tocarEfeito);
+}

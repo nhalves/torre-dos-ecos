@@ -1,3 +1,4 @@
+import { Icone } from '../components/Icone';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { SeletorCompra } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
@@ -18,7 +19,7 @@ export function TelaAcampamento() {
   return (
     <section className="tela">
       <div className="linha-entre">
-        <h2 className="titulo-tela">⛺ Acampamento</h2>
+        <h2 className="titulo-tela">Acampamento</h2>
         <span className="ouro nome">+{fmt(calcularOuroPorSegundo(estado))}/s</span>
       </div>
       <SeletorCompra />
@@ -29,7 +30,7 @@ export function TelaAcampamento() {
           escondidaMostrada = true;
           return (
             <div key={c.id} className="cartao linha escondida">
-              <div className="emoji-grande">❔</div>
+              <Icone nome="interroga" tam={30} classe="icone-grande" />
               <div className="cresce">
                 <div className="nome">???</div>
                 <div className="texto-2">Junte mais ouro para descobrir.</div>
@@ -42,7 +43,7 @@ export function TelaAcampamento() {
         const marco = proximoMarco(qtd, MARCOS_CONSTRUCAO);
         return (
           <div key={c.id} className="cartao linha">
-            <div className="emoji-grande">{c.emoji}</div>
+            <Icone nome={c.icone} tam={30} classe="icone-grande" />
             <div className="cresce">
               <div className="linha-entre">
                 <span className="nome">{c.nome}</span>

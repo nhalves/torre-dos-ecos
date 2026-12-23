@@ -1,22 +1,23 @@
+import type { NomeIcone } from '../game/data/icones';
+import { Icone } from './Icone';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
 
-const ABAS: { id: Aba; rotulo: string; icone: string }[] = [
-  { id: 'torre', rotulo: 'Torre', icone: '🗼' },
-  { id: 'herois', rotulo: 'Heróis', icone: '⚔️' },
-  { id: 'acampamento', rotulo: 'Acampamento', icone: '⛺' },
-  { id: 'mochila', rotulo: 'Mochila', icone: '🎒' },
-  { id: 'mais', rotulo: 'Mais', icone: '☰' },
+const ABAS: { id: Aba; rotulo: string; icone: NomeIcone }[] = [
+  { id: 'torre', rotulo: 'Torre', icone: 'torre' },
+  { id: 'herois', rotulo: 'Heróis', icone: 'espadas' },
+  { id: 'acampamento', rotulo: 'Acampamento', icone: 'tenda' },
+  { id: 'mochila', rotulo: 'Mochila', icone: 'mochila' },
+  { id: 'mais', rotulo: 'Mais', icone: 'menu' },
 ];
 
-export function BarraAbas() {
-  const aba = useJogo((s) => s.aba);
+export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
   const novidadesMais = useJogo((s) => s.novidadesMais);
   const bolinhas: Partial<Record<Aba, boolean>> = { mochila: itensNovos && aba !== 'mochila', mais: novidadesMais };
   return (
     <nav className="abas" aria-label="Navegação">
-      {ABAS.map((a) => (
+      {ABAS.filter((a) => !(semTorre && a.id === 'torre')).map((a) => (
         <button
           key={a.id}
           className={`aba ${aba === a.id ? 'ativa' : ''}`}
@@ -24,7 +25,7 @@ export function BarraAbas() {
           onClick={() => setAba(a.id)}
           aria-current={aba === a.id ? 'page' : undefined}
         >
-          <span className="aba-icone">{a.icone}</span>
+          <Icone nome={a.icone} tam={24} />
           <span className="aba-rotulo">{a.rotulo}</span>
           {bolinhas[a.id] && <span className="bolinha" />}
         </button>

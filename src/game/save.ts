@@ -64,7 +64,8 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
 
 /** Migrações entre versões de save. Cada função leva da versão N para N+1. */
 const MIGRACOES: Record<number, (s: Obj) => Obj> = {
-  // 1: (s) => ({ ...s, novoCampo: 0 }),
+  // v2 (jogo 2.0): som e nível de efeitos. Os campos novos ganham o valor padrão em `mesclar`.
+  1: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -84,7 +85,7 @@ export function serializar(estado: GameState): string {
 
 export type ResultadoCarga =
   | { ok: true; estado: GameState }
-  | { ok: false; motivo: 'vazio' | 'corrompido' };
+  | { ok: false; motivo: 'vazio' | 'corrompido' | 'versaoNova' };
 
 /** Lê um save em texto. Nunca lança exceção. */
 export function desserializar(texto: string | null, agora: number = Date.now()): ResultadoCarga {
@@ -92,6 +93,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
   try {
     const dados: unknown = JSON.parse(texto);
     if (!ehObjeto(dados)) return { ok: false, motivo: 'corrompido' };
+    // save de uma versão mais nova do jogo: não mexer, para não perder dados
+    if (typeof dados.versaoSave === 'number' && dados.versaoSave > VERSAO_SAVE) return { ok: false, motivo: 'versaoNova' };
     const migrado = migrar(dados);
     const estado = mesclar(criarEstadoInicial(agora), migrado, '') as GameState;
     if (estado.andarAtual < 1) estado.andarAtual = 1;
@@ -99,11 +102,26 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (!(estado.combate.hpMax > 0)) estado.combate.hpMax = 1;
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
+    const conf = estado.configuracoes;
+    if (conf.efeitos !== 'completo' && conf.efeitos !== 'leve') conf.efeitos = 'auto';
+    conf.volumeMusica = Math.min(1, conf.volumeMusica);
+    conf.volumeEfeitos = Math.min(1, conf.volumeEfeitos);
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };
   } catch {
     return { ok: false, motivo: 'corrompido' };
+  }
+}
+
+/** Versão gravada em um save em texto, ou null se não der para ler. */
+export function versaoDoTexto(texto: string | null): number | null {
+  if (!texto) return null;
+  try {
+    const d: unknown = JSON.parse(texto);
+    return ehObjeto(d) ? (typeof d.versaoSave === 'number' ? d.versaoSave : 0) : null;
+  } catch {
+    return null;
   }
 }
 

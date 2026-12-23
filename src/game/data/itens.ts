@@ -1,3 +1,4 @@
+import type { NomeIcone } from './icones';
 import type { Raridade, Slot } from '../types';
 
 export const NOMES_SLOT: Record<Slot, string> = {
@@ -6,10 +7,10 @@ export const NOMES_SLOT: Record<Slot, string> = {
   amuleto: 'Amuleto',
 };
 
-export const EMOJI_SLOT: Record<Slot, string> = {
-  arma: '🗡️',
-  armadura: '🥋',
-  amuleto: '📿',
+export const ICONE_SLOT: Record<Slot, NomeIcone> = {
+  arma: 'arma',
+  armadura: 'armadura',
+  amuleto: 'amuleto',
 };
 
 export const NOMES_RARIDADE: Record<Raridade, string> = {

@@ -1,0 +1,119 @@
+import { arte } from '../arte';
+import { Icone } from '../components/Icone';
+import { useFormato } from '../components/useFormato';
+import { MONSTROS_POR_ANDAR } from '../game/config';
+import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
+import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
+import { calcularDPS, ofertaHeroi } from '../game/herois';
+import { ehAndarChefe } from '../game/monstros';
+import { melhorCompra } from '../game/sugestao';
+import type { ModoCompra } from '../game/types';
+import { useJogo } from '../store/jogo';
+
+const PROXIMO_MODO: Record<string, ModoCompra> = { '1': 10, '10': 'max', max: 1 };
+
+/** Só reage ao botão principal do mouse ou ao toque; Enter e espaço chegam pelo onClick sem ponteiro. */
+function aoAcionar(fn: () => void) {
+  return {
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.button === 0) fn();
+    },
+    onClick: (e: React.MouseEvent) => {
+      if (e.detail === 0) fn();
+    },
+  };
+}
+
+export function PainelLuta() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const modo = useJogo((s) => s.modoCompra);
+  const setModo = useJogo((s) => s.setModoCompra);
+  const comprarHeroi = useJogo((s) => s.comprarHeroi);
+  const comprarConstrucao = useJogo((s) => s.comprarConstrucao);
+  const alternarAuto = useJogo((s) => s.alternarAutoSubir);
+  const desafiar = useJogo((s) => s.desafiarChefe);
+
+  const { combate, andarAtual, monstrosNoAndar } = estado;
+  const chefe = combate.chefeTempoRestante !== null;
+  const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= MONSTROS_POR_ANDAR;
+  const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0);
+  const sug = melhorCompra(estado, modo);
+
+  let acaoSug = '';
+  if (sug?.tipo === 'heroi') {
+    const nome = HEROI_POR_ID[sug.id].nome;
+    acaoSug = estado.herois[sug.id].nivel === 0 ? `Recrutar ${nome}` : `${nome} +${sug.quantidade}`;
+  } else if (sug) acaoSug = `${CONSTRUCAO_POR_ID[sug.id].nome} +${sug.quantidade}`;
+  const comprarSug = () => {
+    if (!sug?.podeComprar) return;
+    if (sug.tipo === 'heroi') comprarHeroi(sug.id);
+    else comprarConstrucao(sug.id);
+  };
+
+  return (
+    <div className="painel-luta">
+      <div className="luta-linha">
+        <div className="luta-dano">
+          <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">de dano/s</span>
+        </div>
+        <button className="ficha" aria-label={`Quantidade por compra: ${modo === 'max' ? 'máximo' : modo}`} {...aoAcionar(() => setModo(PROXIMO_MODO[String(modo)]))}>
+          {modo === 'max' ? 'Máx' : `×${modo}`}
+        </button>
+        {chefeEspera ? (
+          <button className="ficha desafio" {...aoAcionar(desafiar)}>
+            <Icone nome="coroa" tam={18} /> Desafiar chefe
+          </button>
+        ) : (
+          <button className={`ficha ${combate.autoSubir ? 'ligada' : ''}`} aria-pressed={combate.autoSubir} {...aoAcionar(combate.autoSubir ? alternarAuto : desafiar)}>
+            <Icone nome={combate.autoSubir ? 'subir' : 'pausa'} tam={18} /> {combate.autoSubir ? 'Subindo' : 'Parado'}
+          </button>
+        )}
+      </div>
+
+      <div className="luta-herois">
+        {HEROIS.map((h) => {
+          const nivel = estado.herois[h.id].nivel;
+          if (nivel === 0 && h.id !== proximoRecruta?.id) {
+            return (
+              <div key={h.id} className="retrato trancado" aria-label="Herói ainda não encontrado">
+                <span className="retrato-foto">
+                  <Icone nome="cadeado" />
+                </span>
+              </div>
+            );
+          }
+          const o = ofertaHeroi(estado, h.id, modo);
+          return (
+            <button
+              key={h.id}
+              className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''}`}
+              aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
+              aria-disabled={!o.podeComprar}
+              {...aoAcionar(() => o.podeComprar && comprarHeroi(h.id))}
+            >
+              <span className="retrato-foto">
+                <img src={arte(`rosto-${h.id}`)} alt="" draggable={false} />
+                <span className="retrato-nivel">{nivel === 0 ? '+' : nivel}</span>
+              </span>
+              <span className="retrato-custo">{fmt(o.custo)}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {sug && (
+        <button className={`melhor ${sug.podeComprar ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarSug)}>
+          {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
+          <span className="melhor-texto">
+            <small>{sug.podeComprar ? 'Melhor compra agora' : 'Juntando para'}</small>
+            {acaoSug}
+          </span>
+          <span className="melhor-custo">
+            <Icone nome="ouro" /> {fmt(sug.custo)}
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}

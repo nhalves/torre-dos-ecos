@@ -1,9 +1,11 @@
+import { Icone } from '../components/Icone';
+import { arte } from '../arte';
 import { useState } from 'react';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { INVENTARIO_MAX } from '../game/config';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
-import { EMOJI_SLOT, NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { ICONE_SLOT, NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
 import { formatarPercentual } from '../game/format';
 import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem } from '../game/itens';
 import type { Item, Raridade, Slot } from '../game/types';
@@ -21,7 +23,7 @@ function CartaoItem({ item, aoTocar }: { item: Item; aoTocar: () => void }) {
   return (
     <button className={`item r-${item.raridade}`} onClick={aoTocar}>
       {item.novo && <span className="item-novo">novo</span>}
-      <span className="item-emoji">{EMOJI_SLOT[item.slot]}</span>
+      <Icone nome={ICONE_SLOT[item.slot]} tam={28} />
       <span className="item-nivel">
         Nv {item.andar}
         {item.melhoria > 0 && ` +${item.melhoria}`}
@@ -43,14 +45,14 @@ export function TelaMochila() {
   return (
     <section className="tela">
       <div className="linha-entre">
-        <h2 className="titulo-tela">🎒 Mochila</h2>
-        <span className="nome">💠 {estado.fragmentos} fragmentos</span>
+        <h2 className="titulo-tela">Mochila</h2>
+        <span className="nome com-icone"><Icone nome="fragmento" tam={16} /> {estado.fragmentos} fragmentos</span>
       </div>
 
       <h3 className="subtitulo">Equipados</h3>
       {recrutados.map((h) => (
         <div key={h.id} className="cartao linha equipados">
-          <div className="emoji-grande">{h.emoji}</div>
+          <img className="rosto pequeno" src={arte(`rosto-${h.id}`)} alt={h.nome} />
           <div className="slots">
             {SLOTS.map((slot) => {
               const it = estado.herois[h.id].equip[slot];
@@ -58,7 +60,7 @@ export function TelaMochila() {
                 <CartaoItem key={slot} item={it} aoTocar={() => setSelecionado(it.id)} />
               ) : (
                 <div key={slot} className="item vazio-slot" title={NOMES_SLOT[slot]}>
-                  <span className="item-emoji">{EMOJI_SLOT[slot]}</span>
+                  <Icone nome={ICONE_SLOT[slot]} tam={26} />
                   <span className="item-nivel">{NOMES_SLOT[slot]}</span>
                 </div>
               );
@@ -123,7 +125,7 @@ function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void
     <Painel titulo={<span className={`t-${item.raridade}`}>{item.nome}</span>} aoFechar={aoFechar}>
       <div className="linha">
         <div className={`item grande r-${item.raridade}`}>
-          <span className="item-emoji">{EMOJI_SLOT[item.slot]}</span>
+          <Icone nome={ICONE_SLOT[item.slot]} tam={28} />
         </div>
         <div className="cresce">
           <div className={`nome t-${item.raridade}`}>
@@ -153,11 +155,11 @@ function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void
                 }}
               >
                 <span>
-                  {h.emoji} {h.nome}
+                  {h.nome}
                   <span className="texto-2"> {atual ? `(troca ${atual.nome})` : '(vazio)'}</span>
                 </span>
                 <span className={dif >= 0 ? 'positivo' : 'negativo'}>
-                  {dif >= 0 ? '▲ +' : '▼ '}
+                  {dif >= 0 ? '+' : ''}
                   {formatarPercentual(dif)}
                 </span>
               </button>
@@ -169,7 +171,7 @@ function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void
       <div className="linha acoes-item">
         <button className="botao cresce" disabled={custo === null || estado.fragmentos < custo} onClick={() => melhorar(item.id)}>
           <span>{custo === null ? 'Melhoria máxima' : `Melhorar para +${item.melhoria + 1}`}</span>
-          {custo !== null && <span className="preco">💠 {fmt(custo)}</span>}
+          {custo !== null && <span className="preco"><Icone nome="fragmento" tam={16} /> {fmt(custo)}</span>}
         </button>
         {heroi ? (
           <button className="botao botao-sec cresce" onClick={() => desequipar(heroi, item.slot)}>
@@ -184,7 +186,7 @@ function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void
             }}
           >
             <span>Desmontar</span>
-            <span className="preco">+💠 {fragmentosDoItem(item)}</span>
+            <span className="preco"><Icone nome="fragmento" tam={16} /> +{fragmentosDoItem(item)}</span>
           </button>
         )}
       </div>

@@ -33,16 +33,16 @@ export function PainelDev() {
       <h3 className="subtitulo">Recursos</h3>
       <div className="grade-dev">
         <button className="botao botao-sec" onClick={() => aplicar((e) => devOuro(e, 10, 1_000))}>
-          🪙 Ouro ×10
+          Ouro ×10
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devOuro(e, 1, 1e6))}>
-          🪙 +1M
+          +1M
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devEcos(e, 10))}>
-          🌀 +10 Ecos
+          +10 Ecos
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devFragmentos(e, 500))}>
-          💠 +500 fragm.
+          +500 fragm.
         </button>
       </div>
 
@@ -65,10 +65,10 @@ export function PainelDev() {
       <h3 className="subtitulo">Itens</h3>
       <div className="grade-dev">
         <button className="botao botao-sec" onClick={() => aplicar((e) => devItem(e, Math.random))}>
-          🎁 Item de chefe
+          Item de chefe
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devItem(e, Math.random, 'lendario'))}>
-          🌟 Item Lendário
+          Item Lendário
         </button>
       </div>
 

@@ -1,10 +1,11 @@
+import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
 import { exportarBase64 } from '../../game/save';
-import type { Configuracoes } from '../../game/types';
-import { instalar, jaInstalado, ouvirInstalacao, podeInstalar } from '../../pwa';
+import type { Configuracoes, Efeitos } from '../../game/types';
+import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } from '../../pwa';
 import { useJogo } from '../../store/jogo';
 
-export const VERSAO_JOGO = '1.0.0';
+export const VERSAO_JOGO = '2.0 (etapa 1)';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -25,11 +26,28 @@ function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; desc
   );
 }
 
+const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
+  { valor: 'auto', rotulo: 'Automático' },
+  { valor: 'completo', rotulo: 'Completo' },
+  { valor: 'leve', rotulo: 'Leve' },
+];
+
+function Volume({ rotulo, valor, aoMudar }: { rotulo: string; valor: number; aoMudar: (v: number) => void }) {
+  return (
+    <label className="volume">
+      <Icone nome={valor > 0 ? 'som' : 'mudo'} />
+      <span className="nome">{rotulo}</span>
+      <input type="range" min={0} max={100} step={5} value={Math.round(valor * 100)} onChange={(e) => aoMudar(Number(e.target.value) / 100)} />
+      <span className="volume-valor">{Math.round(valor * 100)}</span>
+    </label>
+  );
+}
+
 export function SecaoInstalar() {
   const [, atualizar] = useState(0);
   const [ajuda, setAjuda] = useState(false);
   useEffect(() => ouvirInstalacao(() => atualizar((n) => n + 1)), []);
-  if (jaInstalado()) return <p className="texto-2">✅ O jogo já está instalado neste aparelho.</p>;
+  if (jaInstalado()) return <p className="texto-2">O jogo já está instalado neste aparelho.</p>;
   return (
     <>
       <button
@@ -39,7 +57,7 @@ export function SecaoInstalar() {
           else setAjuda(true);
         }}
       >
-        📲 Instalar o jogo
+        <span className="com-icone"><Icone nome="celular" /> Instalar o jogo</span>
       </button>
       {ajuda && (
         <div className="cartao texto-2 ajuda-instalar">
@@ -85,10 +103,27 @@ export function PainelConfiguracoes() {
 
   return (
     <>
+      <h3 className="subtitulo">Som</h3>
+      <div className="cartao volumes">
+        <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />
+        <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
+      </div>
+
       <h3 className="subtitulo">Jogo</h3>
+      <div className="cartao">
+        <div className="nome">Efeitos visuais</div>
+        <div className="texto-2">Use Leve se o jogo travar ou esquentar o aparelho.</div>
+        <div className="seletor" style={{ marginTop: 8 }}>
+          {EFEITOS.map((e) => (
+            <button key={e.valor} className={c.efeitos === e.valor ? 'ativo' : ''} aria-pressed={c.efeitos === e.valor} onClick={() => setConfig({ efeitos: e.valor })}>
+              {e.rotulo}
+            </button>
+          ))}
+        </div>
+      </div>
       <Alternar rotulo="Vibração" descricao="Vibra ao tocar, vencer chefes e achar Lendários" ligado={c.vibracao} aoMudar={() => alternar('vibracao')} />
       <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
-      <Alternar rotulo="Confirmar prestígio" descricao="Pede um segundo toque antes de ecoar" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />
+      <Alternar rotulo="Confirmar antes de tocar o Sino" descricao="Pede um segundo toque antes de recomeçar a subida" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />
       <div className="cartao">
         <div className="nome">Notação dos números</div>
         <div className="seletor" style={{ marginTop: 8 }}>
@@ -101,13 +136,17 @@ export function PainelConfiguracoes() {
         </div>
       </div>
 
-      <h3 className="subtitulo">Aplicativo</h3>
-      <SecaoInstalar />
+      {PODE_VIRAR_APP && (
+        <>
+          <h3 className="subtitulo">Aplicativo</h3>
+          <SecaoInstalar />
+        </>
+      )}
 
       <h3 className="subtitulo">Save</h3>
       <p className="texto-2">O progresso fica salvo neste navegador. Use o código para levar o save para outro aparelho.</p>
       <button className="botao botao-sec botao-largo" onClick={() => setExportado(exportarBase64(estado))}>
-        📤 Exportar save
+        <span className="com-icone"><Icone nome="enviar" /> Exportar save</span>
       </button>
       {exportado && (
         <>
@@ -118,7 +157,7 @@ export function PainelConfiguracoes() {
         </>
       )}
       <button className="botao botao-sec botao-largo" onClick={() => setMostrarImportar((v) => !v)}>
-        📥 Importar save
+        <span className="com-icone"><Icone nome="baixar" /> Importar save</span>
       </button>
       {mostrarImportar && (
         <>
@@ -146,7 +185,7 @@ export function PainelConfiguracoes() {
       <h3 className="subtitulo">Zona de perigo</h3>
       {etapaApagar === 0 && (
         <button className="botao botao-sec botao-largo texto-perigo" onClick={() => setEtapaApagar(1)}>
-          🗑️ Apagar progresso
+          <span className="com-icone"><Icone nome="lixeira" /> Apagar progresso</span>
         </button>
       )}
       {etapaApagar === 1 && (

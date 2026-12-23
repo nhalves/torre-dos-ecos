@@ -1,3 +1,4 @@
+import { Icone } from '../../components/Icone';
 import { useState } from 'react';
 import { useFormato } from '../../components/useFormato';
 import { ANDAR_PRESTIGIO } from '../../game/config';
@@ -36,7 +37,7 @@ export function PainelPrestigio() {
   return (
     <>
       <div className="cartao centro">
-        <div className="eco grande-numero">🌀 {fmt(estado.ecos)} Ecos</div>
+        <div className="eco grande-numero"><Icone nome="eco" tam={28} /> {fmt(estado.ecos)} Ecos</div>
         <div className="texto-2">Cada Eco não gasto dá +5% de dano e de ouro: agora +{formatarPercentual(bonusEcosNaoGastos(estado))}</div>
       </div>
 
@@ -44,10 +45,10 @@ export function PainelPrestigio() {
         {liberado ? (
           <>
             <div className="nome">
-              Ecoar agora: +{fmt(ganho)} Eco{ganho === 1 ? '' : 's'}
+              Tocar agora: +{fmt(ganho)} Eco{ganho === 1 ? '' : 's'}
             </div>
             <div className="texto-2">
-              Andar máximo desta run: {estado.andarMax}. Chegue ao andar {proximoAndarComMaisEcos(estado)} para ganhar mais.
+              Andar máximo desta subida: {estado.andarMax}. Chegue ao andar {proximoAndarComMaisEcos(estado)} para ganhar mais.
             </div>
           </>
         ) : (
@@ -72,10 +73,10 @@ export function PainelPrestigio() {
           </div>
         </div>
         <div className="texto-2">
-          Próxima run começa no andar {andarInicialRun(estado)} com 🪙 {fmt(ouroInicialRun(estado))}.
+          A próxima subida começa no andar {andarInicialRun(estado)} com <Icone nome="ouro" tam={15} /> {fmt(ouroInicialRun(estado))}.
         </div>
         <button className={`botao botao-largo ${confirmando ? 'botao-perigo' : ''}`} disabled={!liberado} onClick={aoPrestigiar}>
-          {confirmando ? `Confirmar: ecoar e ganhar ${fmt(ganho)} Ecos` : '🌀 Ecoar (prestígio)'}
+          {confirmando ? `Confirmar: tocar e ganhar ${fmt(ganho)} Ecos` : 'Tocar o Sino'}
         </button>
         {confirmando && (
           <button className="botao botao-sec botao-largo" onClick={() => setConfirmando(false)}>
@@ -91,7 +92,7 @@ export function PainelPrestigio() {
         const max = noNoMaximo(estado, n.id);
         return (
           <div key={n.id} className="cartao linha">
-            <div className="emoji-grande">{n.emoji}</div>
+            <Icone nome={n.icone} tam={30} classe="icone-grande" />
             <div className="cresce">
               <div className="linha-entre">
                 <span className="nome">{n.nome}</span>
@@ -108,7 +109,7 @@ export function PainelPrestigio() {
               ) : (
                 <>
                   <span>Comprar</span>
-                  <span className="preco">🌀 {fmt(custoNo(nivel))}</span>
+                  <span className="preco"><Icone nome="eco" tam={16} /> {fmt(custoNo(nivel))}</span>
                 </>
               )}
             </button>

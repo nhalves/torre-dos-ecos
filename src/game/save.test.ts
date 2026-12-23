@@ -42,3 +42,41 @@ describe('save/load', () => {
     expect(importarBase64('%%%não é base64').ok).toBe(false);
   });
 });
+
+describe('save da versão 1 no jogo 2.0', () => {
+  const antigo = () => {
+    const s = JSON.parse(serializar(criarEstadoInicial(1000)));
+    s.versaoSave = 1;
+    s.ouro = 42_000_000;
+    s.ecos = 5;
+    s.herois.icaro.nivel = 12;
+    s.conquistas = ['andar10'];
+    delete s.configuracoes.volumeMusica;
+    delete s.configuracoes.volumeEfeitos;
+    delete s.configuracoes.efeitos;
+    s.configuracoes.vibracao = false;
+    return s;
+  };
+
+  it('converte sem perder nada e preenche as opções novas', () => {
+    const r = desserializar(JSON.stringify(antigo()), 1000);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.estado).toMatchObject({ versaoSave: 2, ouro: 42_000_000, ecos: 5, conquistas: ['andar10'] });
+    expect(r.estado.herois.icaro.nivel).toBe(12);
+    expect(r.estado.configuracoes).toMatchObject({ vibracao: false, volumeMusica: 0.6, volumeEfeitos: 0.8, efeitos: 'auto' });
+  });
+
+  it('limita volumes e efeitos inválidos', () => {
+    const s = antigo();
+    s.configuracoes = { ...s.configuracoes, volumeMusica: 9, efeitos: 'xyz' };
+    const r = desserializar(JSON.stringify(s), 1000);
+    if (!r.ok) throw new Error('não carregou');
+    expect(r.estado.configuracoes.volumeMusica).toBe(1);
+    expect(r.estado.configuracoes.efeitos).toBe('auto');
+  });
+
+  it('recusa um save de versão mais nova em vez de estragá-lo', () => {
+    expect(desserializar(JSON.stringify({ ...antigo(), versaoSave: 99 }))).toEqual({ ok: false, motivo: 'versaoNova' });
+  });
+});

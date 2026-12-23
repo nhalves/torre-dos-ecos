@@ -64,6 +64,9 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       numerosFlutuantes: true,
       notacao: 'sufixos',
       confirmarPrestigio: true,
+      volumeMusica: 0.6,
+      volumeEfeitos: 0.8,
+      efeitos: 'auto',
     },
     combate: {
       hp: HP_BASE_MONSTRO,

@@ -1,3 +1,4 @@
+import { Icone } from './Icone';
 import type { ReactNode } from 'react';
 import { useFormato } from './useFormato';
 
@@ -30,7 +31,7 @@ export function BotaoCompra({ rotulo, custo, habilitado, aoComprar, classe = '' 
       }}
     >
       <span>{rotulo}</span>
-      <span className="preco">🪙 {fmt(custo)}</span>
+      <span className="preco"><Icone nome="ouro" tam={16} /> {fmt(custo)}</span>
     </button>
   );
 }

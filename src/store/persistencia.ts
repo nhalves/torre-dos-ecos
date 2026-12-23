@@ -1,40 +1,56 @@
-import { CHAVE_SAVE, CHAVE_SAVE_CORROMPIDO } from '../game/config';
+import { CHAVE_SAVE, CHAVE_SAVE_ANTIGO, CHAVE_SAVE_CORROMPIDO, CHAVE_SAVE_RESERVA, INTERVALO_RESERVA_MS, VERSAO_SAVE } from '../game/config';
 import { criarEstadoInicial } from '../game/estado';
-import { desserializar, serializar } from '../game/save';
+import { desserializar, serializar, versaoDoTexto } from '../game/save';
 import type { GameState } from '../game/types';
 
-export function lerSave(agora = Date.now()): { estado: GameState; novo: boolean } {
-  let texto: string | null = null;
+function ler(chave: string): string | null {
   try {
-    texto = localStorage.getItem(CHAVE_SAVE);
+    return localStorage.getItem(chave);
   } catch {
-    texto = null;
+    return null;
   }
-  const r = desserializar(texto, agora);
-  if (r.ok) return { estado: r.estado, novo: false };
-  if (r.motivo === 'corrompido' && texto) {
-    try {
-      localStorage.setItem(CHAVE_SAVE_CORROMPIDO, texto);
-    } catch {
-      /* sem espaço: ignora */
-    }
-  }
-  return { estado: criarEstadoInicial(agora), novo: true };
 }
 
-export function gravarSave(estado: GameState): boolean {
+function gravar(chave: string, texto: string): boolean {
   try {
-    localStorage.setItem(CHAVE_SAVE, serializar(estado));
+    localStorage.setItem(chave, texto);
     return true;
   } catch {
-    return false;
+    return false; // sem espaço ou sem permissão
   }
 }
 
-export function apagarSave(): void {
-  try {
-    localStorage.removeItem(CHAVE_SAVE);
-  } catch {
-    /* ignora */
+export interface SaveLido {
+  estado: GameState;
+  novo: boolean;
+  /** true quando o save principal estava estragado e a cópia reserva foi usada. */
+  recuperado: boolean;
+}
+
+export function lerSave(agora = Date.now()): SaveLido {
+  const texto = ler(CHAVE_SAVE);
+  const r = desserializar(texto, agora);
+  if (r.ok) {
+    const versao = versaoDoTexto(texto);
+    // guarda o save antigo intacto antes de o jogo gravar no formato novo
+    if (texto && versao !== null && versao < VERSAO_SAVE) gravar(`${CHAVE_SAVE_ANTIGO}${VERSAO_SAVE}`, texto);
+    return { estado: r.estado, novo: false, recuperado: false };
   }
+  if (texto) gravar(CHAVE_SAVE_CORROMPIDO, texto);
+  if (r.motivo === 'corrompido') {
+    const reserva = desserializar(ler(CHAVE_SAVE_RESERVA), agora);
+    if (reserva.ok) return { estado: reserva.estado, novo: false, recuperado: true };
+  }
+  return { estado: criarEstadoInicial(agora), novo: true, recuperado: false };
+}
+
+let ultimaReserva = 0;
+
+export function gravarSave(estado: GameState): boolean {
+  const agora = Date.now();
+  if (agora - ultimaReserva >= INTERVALO_RESERVA_MS) {
+    const atual = ler(CHAVE_SAVE);
+    if (atual && desserializar(atual, agora).ok && gravar(CHAVE_SAVE_RESERVA, atual)) ultimaReserva = agora;
+  }
+  return gravar(CHAVE_SAVE, serializar(estado));
 }

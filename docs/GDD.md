@@ -110,6 +110,7 @@
 5. **Mais** — Prestígio, Missões, Conquistas, Estatísticas, Configurações.
 
 ## 14. Estilo visual
-- Tema escuro, fantasia medieval, cores: fundo #14121c, roxo arcano #7c5cff, dourado #f2c14e, vermelho #e5484d.
-- Sem imagens externas: monstros e heróis com emojis grandes ou SVG simples.
+- Gravura noturna iluminada pelo som: silhuetas escuras com contorno de luz, um cenário por região, tudo desenhado para o jogo (sem emojis e sem imagens de terceiros).
+- Cores: fundo #0a1a1d, painéis #10272a e #1a3639, texto #f3ead7, eco #9ff0c8, perigo #ff7a5c. O latão #e0b25c é reservado para ouro e para o que dá para comprar agora.
+- Títulos em Grenze Gotisch, interface em Alegreya Sans (as duas embutidas no jogo).
 - Botões grandes (mínimo 48 px de altura), fonte legível, nada que dependa de hover.

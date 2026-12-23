@@ -5,6 +5,7 @@ export type ConstrucaoId = 'fogueira' | 'horta' | 'mina' | 'ferraria' | 'mercado
 export type NoEcoId = 'ganancia' | 'furia' | 'paciencia' | 'heranca' | 'salto' | 'sorte';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
+export type Efeitos = 'auto' | 'completo' | 'leve';
 export type Notacao = 'sufixos' | 'cientifica';
 export type ModoCompra = 1 | 10 | 'max';
 
@@ -66,6 +67,9 @@ export interface Configuracoes {
   numerosFlutuantes: boolean;
   notacao: Notacao;
   confirmarPrestigio: boolean;
+  volumeMusica: number; // 0 a 1
+  volumeEfeitos: number; // 0 a 1
+  efeitos: Efeitos; // quantidade de partículas e animações
 }
 
 export interface Combate {

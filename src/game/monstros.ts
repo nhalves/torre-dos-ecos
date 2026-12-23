@@ -63,13 +63,13 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
   return { nome, indice };
 }
 
-/** Aparência do inimigo (emoji + nome), determinística por andar e posição. */
-export function aparenciaInimigo(andar: number, posicao: number): { emoji: string; nome: string } {
+/** Aparência do inimigo (figura + nome), determinística por andar e posição. */
+export function aparenciaInimigo(andar: number, posicao: number): { arte: string; nome: string } {
   const tema = TEMAS[temaDoAndar(andar).indice];
   if (ehAndarChefe(andar)) {
     const c = tema.chefes[Math.floor(andar / INTERVALO_CHEFE) % tema.chefes.length];
-    return { emoji: c.emoji, nome: c.nome };
+    return { arte: c.arte, nome: c.nome };
   }
-  const i = (andar * 7 + posicao * 3) % tema.monstros.length;
-  return { emoji: tema.monstros[i], nome: tema.nomes[i] };
+  const i = (andar * 7 + posicao * 3) % tema.nomes.length;
+  return { arte: tema.arte[i % tema.arte.length], nome: tema.nomes[i] };
 }

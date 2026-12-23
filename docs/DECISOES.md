@@ -79,3 +79,13 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 ## Fase 10 — Publicação
 - O workflow `.github/workflows/pages.yml` roda testes e build a cada push na `main` e publica `dist/` no GitHub Pages. O `base` do Vite vem da variável `BASE_PATH=/<nome-do-repositório>/`; sem ela, o padrão é `/torre-dos-ecos/`.
 - O GitHub Pages precisa estar ativado no repositório com origem **"GitHub Actions"** (Settings → Pages → Build and deployment → Source).
+
+## Versão 2.0, etapa 1 — nova luta
+- O jogo continua em React. A cena é feita de imagens em camadas (`src/cena`), com transformações CSS e um único canvas para partículas. Phaser foi descartado: não há física, e as telas de menu já existem.
+- Toda a arte sai de `node scripts/gerar-arte.cjs` (SVG desenhado por código e exportado em WebP para `src/assets/arte`). Para mudar um personagem, edite o script e gere de novo; não edite os WebP.
+- O som é sintetizado com Web Audio (`src/audio`), sem arquivos. Cada herói recrutado acrescenta um instrumento. Só liga no primeiro toque, por regra dos navegadores.
+- Os sons e a cena escutam `src/store/eventos.ts`; as regras do jogo não sabem que eles existem.
+- "Melhor compra" (`src/game/sugestao.ts`) escolhe o menor tempo de retorno; dano vale 1,5× o ouro que rende, e compras abaixo de 2% do ouro contam como 2%, para não sugerir troco.
+- Efeitos: "Automático" passa para leve quando o sistema pede menos movimento ou quando o jogo fica abaixo de 36 quadros por segundo por 6 s. Vale só para a sessão.
+- Save versão 2: só ganhou opções novas. Antes da conversão, o save antigo é copiado intacto para `torre-dos-ecos-save-antes-da-v2`. Há também uma cópia reserva, no máximo a cada 5 min, usada se o save principal estragar. Um save de versão mais nova é recusado e guardado em `torre-dos-ecos-save-corrompido`.
+- `node scripts/gerar-arquivo-unico.mjs <saida.html>` gera o jogo em um HTML só, para testar por link antes de publicar.
