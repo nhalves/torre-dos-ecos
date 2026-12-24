@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 21;
+export const VERSAO_SAVE = 22;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -303,6 +303,36 @@ export const MARCHA_RELOGIO = 2;
 export const ACORDE_CURA_S = 0.015; // da vida, por segundo
 export const NOITE_DANO = 0.6;
 export const FURTO_OURO = 0.15;
+
+// ---- A pauta e os concertos ----
+export const PAUTA_COMPASSOS = 8;
+export const PAUTAS_GUARDADAS = 3;
+export const COMPASSO_S = 3; // segundos de cada compasso
+export const COMPASSO_PRESSA_CHEFE = 1.25; // contra um chefe a música corre
+export const PAUSA_DOBRA = 2; // força da frase que vem depois de uma pausa
+export const PAUSA_MARCHA = 3; // a Marcha torta gosta ainda mais dela
+export const FRASE_REPETIDA = 0.5; // força de cada frase que aparece mais de uma vez
+export const FRASE_NIVEL_MAX = 5;
+export const FRASE_POR_NIVEL = 0.25; // força a mais em cada afinação
+// dano somado ao ×1 do grupo enquanto a frase soa, com força 1
+export const FRASE_MARCHA = 7;
+export const FRASE_PASSO = 2.5; // por compasso seguido sem pausa, contando o dela
+export const FRASE_ASSOBIO = 6;
+export const FRASE_JANELA = 3;
+export const FRASE_JANELA_VOLTA = 1.2; // a cada volta da música sem mudar nada
+export const JANELA_VOLTAS_MAX = 5;
+export const FRASE_VIDRO = 3; // neste compasso e nos dois seguintes
+export const FRASE_ORACAO = 4; // por pausa na pauta
+export const FRASE_TRINCO = 8;
+export const FRASE_REUNIR = 1.6; // por herói diferente na pauta
+export const FRASE_LEVE = 2; // as frases que servem para outra coisa
+export const FRASE_TROCO_COPIA = 0.5; // do dano da frase anterior
+export const AMEM_PAUSAS = 2; // com elas o relógio para de vez
+export const FRASE_ALVORADA_RECARGA = 1.5; // velocidade a mais das recargas
+export const ANDAR_CONCERTOS = 650;
+export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
+export const ANDAR_ENTRADA_DIRETA = 600; // recorde que libera
+export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde
 
 // ---- Desafios da praça ----
 export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes

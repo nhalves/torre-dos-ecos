@@ -1,4 +1,4 @@
-import { AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
@@ -15,10 +15,12 @@ import { limiteDoOrgao } from './instrumentos';
 import { vagasDeDueto } from './duetos';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS, NOTICIAS } from './data/viagens';
+import { FRASE_POR_ID } from './data/frases';
 import { hpInimigo } from './monstros';
+import { abrirPauta } from './pauta';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Amigo, DuetoId, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import type { Amigo, Casa, DuetoId, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -109,6 +111,11 @@ function pracaValida(fonte: unknown): Praca {
   };
 }
 
+/** Oito compassos com frases que existem, ou nada. */
+function pautaValida(v: unknown): Casa[] | null {
+  return Array.isArray(v) && v.length === PAUTA_COMPASSOS && v.every((c) => c === '' || (typeof c === 'string' && c in FRASE_POR_ID)) ? (v as Casa[]) : null;
+}
+
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
@@ -147,6 +154,9 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'conhecidos') return refroesValidos(fonte);
     if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
     if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
+    if (chave === 'pautas') return (padrao as Casa[][]).map((p, i) => pautaValida(fonte[i]) ?? p);
+    if (chave === 'tocando') return pautaValida(fonte) ?? [];
+    if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'caminho') return fonte.map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
     if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
@@ -230,6 +240,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   19: (s) => s,
   // v21: a abertura e as falas do Sino. Quem já joga encontra a abertura no Diário, sem ela aparecer sozinha.
   20: (s) => ({ ...s, cenas: [...(Array.isArray(s.cenas) ? s.cenas : []), 'abertura'] }),
+  // v22: a pauta, os concertos e a entrada direta (só campos novos). Quem já tem os seis instrumentos a encontra aberta: ver `abrirPauta`.
+  21: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -302,6 +314,15 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     portas.espera = Math.min(PORTA_ESPERA_S, portas.espera);
     for (const id of IDS_HEROIS) instrumentos.niveis[id] = Math.min(INSTRUMENTO_MAX, Math.floor(instrumentos.niveis[id]));
     instrumentos.orgao = Math.min(limiteDoOrgao(estado), instrumentos.orgao);
+    const { musica } = estado;
+    for (const id of Object.keys(musica.frases) as (keyof typeof musica.frases)[]) musica.frases[id] = Math.min(FRASE_NIVEL_MAX, Math.floor(musica.frases[id]));
+    const sabida = (c: Casa) => (c !== '' && musica.frases[c] <= 0 ? '' : c);
+    musica.pautas = musica.pautas.map((p) => p.map(sabida));
+    musica.tocando = musica.tocando.map(sabida);
+    musica.ativa = Math.min(PAUTAS_GUARDADAS - 1, Math.floor(musica.ativa));
+    musica.voltas = Math.min(JANELA_VOLTAS_MAX, Math.floor(musica.voltas));
+    if (musica.posicao >= PAUTA_COMPASSOS) musica.posicao = 0;
+    abrirPauta(estado);
     const { metal } = estado;
     for (const m of METAIS) metal.compras[m.id] = Math.min(m.max ?? NIVEL_LIGA_MAX, Math.floor(metal.compras[m.id]));
     metal.recorde = Math.max(estado.andarMax, metal.recorde);

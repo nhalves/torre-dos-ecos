@@ -5,6 +5,7 @@ import {
   BONUS_SEQUENCIA,
   CAPITA_POR_ACERTO_S,
   CHEFE_DE_VERDADE_S,
+  CONCERTO_VIDA,
   CURA_FRACAO,
   ENGOLIR_S,
   ESCUDO_S,
@@ -89,6 +90,7 @@ import { aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMelodia, pas
 import { cobrirGrupo, perderCamara, pisoDaVida, responderAoGolpe, segurarVida, vencerCamara } from './camaras';
 import { ganharInstrumento, instrumento, limiteDoOrgao } from './instrumentos';
 import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, portaPreferida, prepararEncruzilhada } from './portas';
+import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
 import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
 import { pagarPorta } from './premios';
 import type { EventoJogo, GameState, HeroiId, PortaId, Ritmo } from './types';
@@ -99,10 +101,10 @@ export type Rng = () => number;
 export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: EventoJogo[] = []): void {
   prepararEncruzilhada(s, rng, eventos);
   const chefe = haChefe(s, s.andarAtual);
-  const hp = hpInimigo(s.andarAtual, chefe) * (chefe && naPorta(s, 'cofre') ? PORTA_COFRE_VIDA : 1) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1) * (!chefe && temCondicao(s, 'couro') ? SEMANA_COURO : 1);
+  const hp = hpInimigo(s.andarAtual, chefe) * (chefe && musicaToca(s) && plateiaDoAndar(s.andarAtual) ? CONCERTO_VIDA : 1) * (chefe && naPorta(s, 'cofre') ? PORTA_COFRE_VIDA : 1) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1) * (!chefe && temCondicao(s, 'couro') ? SEMANA_COURO : 1);
+  s.combate.chefeTempoRestante = chefe ? tempoChefe(s) : null;
   s.combate.hpMax = hp;
   s.combate.hp = hp;
-  s.combate.chefeTempoRestante = chefe ? tempoChefe(s) : null;
   const chance = chefe ? 0 : chanceDourado(s);
   s.combate.dourado = chance > 0 && rng() < chance;
   s.combate.golpeEm = chefe && encontraReflexo(s) ? REFLEXO_PRIMEIRO_GOLPE_S : PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
@@ -134,6 +136,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
       s.instrumentos.orgao = 0;
     }
   }
+  if (concertoAtual(s)) comecarMusica(s, eventos);
   prepararRegra(s);
   if (temRegra(s, 'melodia') && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
@@ -176,7 +179,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   const deVerdade = chefe && ehDeVerdade(s);
   const { sobra } = s.combate;
   s.combate.sobra = 0;
-  const ouro = ouroInimigo(s, s.andarAtual, chefe) * multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1);
+  const ouro = ouroInimigo(s, s.andarAtual, chefe) * multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1) * musicaAgora(s).ouro;
   if (chefe && s.combate.dedoLeve > 0 && temClasse(s, 'gatuna')) {
     eventos.push({ tipo: 'classe', id: 'gatuna' });
     aoDerrotarInimigo(s, true, rng, eventos);
@@ -212,7 +215,9 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
       s.vozes++;
       eventos.push({ tipo: 'voz', id: voz.heroi });
     }
+    ganharConcerto(s, s.andarAtual, eventos);
     ganharInstrumento(s, s.andarAtual, eventos);
+    if (abrirPauta(s)) comecarMusica(s, eventos);
     ganharReflexo(s, s.andarAtual, eventos);
     subirAndar(s, rng, eventos);
   } else {
@@ -333,6 +338,7 @@ const DURACOES = ['rufar', 'certeira', 'estilhaco', 'roda', 'escudo', 'feitico',
 /** Avança o combate automático `dt` segundos (rascunho mutável). */
 export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
   if (naEncruzilhada(s)) {
+    andarMusica(s, dt, eventos);
     s.portas.espera -= dt;
     if (s.portas.espera > 0) return;
     entrarNaPorta(s, portaPreferida(s), eventos);
@@ -340,8 +346,9 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     return;
   }
   voltarAoChefe(s, dt, rng);
+  const pressa = musicaAgora(s).recarga;
   const talabarte = s.combate.rufar > 0 && temReliquia(s, 'talabarte');
-  for (const id of IDS_HEROIS) s.recargas[id] = Math.max(0, s.recargas[id] - dt * (talabarte && id !== 'bruna' ? RELIQUIA_TALABARTE_MULT : 1));
+  for (const id of IDS_HEROIS) s.recargas[id] = Math.max(0, s.recargas[id] - dt * pressa * (talabarte && id !== 'bruna' ? RELIQUIA_TALABARTE_MULT : 1));
   for (const id of IDS_HEROIS) s.combate.deixas[id] = Math.max(0, s.combate.deixas[id] - dt);
   if (!temReliquia(s, 'no') && !naPorta(s, 'escura')) s.combate.sequenciaTempo = Math.max(0, s.combate.sequenciaTempo - dt);
   if (s.combate.sequenciaTempo <= 0) s.combate.sequencia = 0;
@@ -373,8 +380,9 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       continue;
     }
     if (c.espera > 0) {
-      const uso = Math.min(c.espera, t);
+      const uso = Math.min(c.espera, t, ateOCompasso(s));
       c.espera -= uso;
+      andarMusica(s, uso, eventos);
       t -= uso;
       continue;
     }
@@ -387,13 +395,18 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     }
     const chefe = c.chefeTempoRestante !== null;
     const parado = chefe && c.atordoado > 0 && c.areia < RELIQUIA_AMPULHETA_S && temReliquia(s, 'ampulheta');
-    const relogio = parado ? 0 : (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1) * (feiticoAtual(s) === 'marcha' ? MARCHA_RELOGIO : 1);
+    const musica = musicaAgora(s);
+    if (musica.corta && chefe && c.aviso > 0) {
+      cortarGolpe(s, eventos);
+      c.barulho = false;
+    }
+    const relogio = parado ? 0 : musica.relogio * (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1) * (feiticoAtual(s) === 'marcha' ? MARCHA_RELOGIO : 1);
     const dps = dpsEfetivo(s) - (feiticoAtual(s) === 'acorde' ? c.hpMax * ACORDE_CURA_S : 0);
     let trecho = t;
     if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s)) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
     for (const d of DURACOES) if (c[d] > 0 && (d !== 'certeira' || !chefe || !temReliquia(s, 'palheta'))) trecho = Math.min(trecho, c[d]);
     if (parado) trecho = Math.min(trecho, RELIQUIA_AMPULHETA_S - c.areia);
-    trecho = Math.min(trecho, ateMudarRegra(s));
+    trecho = Math.min(trecho, ateMudarRegra(s), ateOCompasso(s));
     if ((s.arvoreEcos.ronda > 0 || temRefrao(s, 'semPlateia')) && c.quieto < RONDA_ESPERA_S) trecho = Math.min(trecho, RONDA_ESPERA_S - c.quieto);
     if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
     if (chefe) trecho = Math.min(trecho, (c.chefeTempoRestante as number) / relogio, s.camaras.luta || parado || c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
@@ -408,6 +421,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     c.luta += trecho;
     if (parado) c.areia = RELIQUIA_AMPULHETA_S - gastar(RELIQUIA_AMPULHETA_S - c.areia, trecho);
     for (const d of DURACOES) if (d !== 'certeira' || !chefe || !temReliquia(s, 'palheta')) c[d] = gastar(c[d], trecho);
+    andarMusica(s, trecho, eventos);
     if (venceu) {
       derrotarInimigo(s, rng, eventos);
       continue;

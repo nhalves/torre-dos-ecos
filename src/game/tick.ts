@@ -4,6 +4,7 @@ import { PASSO_MAX_TICK_S } from './config';
 import { passarExpedicoes } from './expedicoes';
 import { passarMercador } from './mercador';
 import { ganharOuro } from './ouro';
+import { andarMusica } from './pauta';
 import { prepararOferta } from './refroes';
 import { passarTentativa } from './semana';
 import { atualizarProgressoRascunho } from './progresso';
@@ -17,7 +18,8 @@ function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], lutaPa
   s.estatisticas.tempoJogadoS += dt;
   ganharOuro(s, calcularOuroPorSegundo(s) * dt);
   if (s.tentativa) return passoTentativa(s, dt, rng, eventos, lutaParada);
-  if (!lutaParada) passoCombate(s, dt, rng, eventos);
+  if (lutaParada) andarMusica(s, dt, eventos);
+  else passoCombate(s, dt, rng, eventos);
   passarExpedicoes(s, dt, eventos);
   passarMercador(s, dt, rng, eventos);
 }

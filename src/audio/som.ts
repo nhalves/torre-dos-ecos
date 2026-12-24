@@ -1,8 +1,8 @@
 import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
-import type { GameState, HeroiId } from '../game/types';
-import { TEMPO_ANDAMENTO } from '../game/config';
+import type { Casa, GameState, HeroiId } from '../game/types';
+import { COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
 import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
@@ -11,6 +11,9 @@ import { badalada, bigorna, coro, freq, marimba, sopro, tambor, trombeta, vidro,
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
+import { agendarPauta, PASSOS_COMPASSO } from './pauta';
+import { PAUTA_COMPASSOS } from '../game/config';
+import { andamentoDaPauta, musicaToca, proximaPauta } from '../game/pauta';
 
 interface Mesa {
   ctx: AudioContext;
@@ -98,20 +101,90 @@ function acompanharJogo(s: GameState): void {
   const quieto = pedeSilencio(s) ? 0.2 : 1;
   musica.gain.setTargetAtTime(calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(lutando(s, id) ? 1 : 0, t, 0.8);
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || lutando(s, id) ? 1 : 0, t, ensaio ? 0.05 : 0.8);
 }
 
 /** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
 const PASSOS_DO_ANEL = 8;
 
+// ---------- A música da pauta: segue o compasso em que a luta está ----------
+
+const PASSOS_DA_VOLTA = PAUTA_COMPASSOS * PASSOS_COMPASSO;
+let passoPauta = 0;
+let ajuste = 1; // a trilha corre ou espera um pouco para andar junto com a luta
+let vistaEm = 0; // quando a posição da luta mudou pela última vez
+let ultimaPosicao = -1;
+let ensaio: { casas: readonly Casa[]; ouvindo: number } | null = null;
+const agendados: { indice: number; em: number }[] = [];
+
+/** Toca uma pauta inteira do começo, sem mexer na luta. `null` volta para a música dela. */
+export function ensaiar(casas: readonly Casa[] | null): void {
+  acordar();
+  ensaio = casas && { casas: [...casas], ouvindo: 0 };
+  agendados.length = 0;
+  passoPauta = 0;
+  if (mesa) proximo = Math.max(proximo, mesa.ctx.currentTime + 0.05);
+}
+
+/** O compasso que está soando no ensaio, ou null fora dele. */
+export function compassoDoEnsaio(): number | null {
+  if (!ensaio) return null;
+  if (!mesa) return 0;
+  while (agendados.length > 0 && agendados[0].em <= mesa.ctx.currentTime) ensaio.ouvindo = agendados.shift()!.indice;
+  return ensaio.ouvindo;
+}
+
+/** Acerta a trilha com o compasso da luta: diferença pequena se corrige no andamento, grande pula para o lugar. */
+function acertarPauta(s: GameState, agora: number): void {
+  const { posicao } = s.musica;
+  if (posicao !== ultimaPosicao) {
+    ultimaPosicao = posicao;
+    vistaEm = agora;
+  }
+  const alvo = (posicao + (Math.min(0.2, agora - vistaEm) + proximo - agora) * andamentoDaPauta(s)) * PASSOS_COMPASSO;
+  const falta = ((((alvo - passoPauta + PASSOS_DA_VOLTA / 2) % PASSOS_DA_VOLTA) + PASSOS_DA_VOLTA) % PASSOS_DA_VOLTA) - PASSOS_DA_VOLTA / 2;
+  ajuste = Math.min(1.06, Math.max(0.94, 1 + falta * 0.015));
+  if (Math.abs(falta) < 6) return;
+  passoPauta = (Math.round(alvo / PASSOS_DO_ANEL) * PASSOS_DO_ANEL) % PASSOS_DA_VOLTA;
+  ajuste = 1;
+}
+
+/** Um passo da pauta. Devolve quanto ele dura. */
+function passoDaPauta(s: GameState, m: Mesa): number {
+  if (!ensaio && passoPauta % PASSOS_DO_ANEL === 0) acertarPauta(s, m.ctx.currentTime);
+  const dp = 1 / (PASSOS_COMPASSO * (ensaio ? 1 / COMPASSO_S : andamentoDaPauta(s)) * (ensaio ? 1 : ajuste));
+  const indice = Math.floor(passoPauta / PASSOS_COMPASSO);
+  // a volta nova pode trazer outra pauta, e a trilha chega nela um instante antes da luta
+  const casas = ensaio ? ensaio.casas : indice === 0 && s.musica.posicao > PAUTA_COMPASSOS - 1 ? proximaPauta(s) : s.musica.tocando;
+  const casa = casas[indice] ?? '';
+  if (ensaio && passoPauta % PASSOS_COMPASSO === 0) agendados.push({ indice, em: proximo });
+  if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: !ensaio && s.combate.chefeTempoRestante !== null, nivel: casa === '' ? 0 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
+  passoPauta = (passoPauta + 1) % PASSOS_DA_VOLTA;
+  return dp;
+}
+
 function agendar(): void {
   const s = useJogo.getState().estado;
+  const daPauta = ensaio !== null || musicaToca(s);
   if (!mesa || mesa.ctx.state !== 'running') {
     // sem som o anel continua, no mesmo andamento
-    mudarPeriodo(segundosPorPasso(musicaDaLuta(s)) * PASSOS_DO_ANEL);
+    mudarPeriodo((daPauta ? 1 / (andamentoDaPauta(s) * PASSOS_COMPASSO) : segundosPorPasso(musicaDaLuta(s))) * PASSOS_DO_ANEL);
     return;
   }
   acompanharJogo(s);
+  if (daPauta) {
+    if (proximo < mesa.ctx.currentTime - 0.5) proximo = mesa.ctx.currentTime + 0.05;
+    let dp = 0;
+    while (proximo < mesa.ctx.currentTime + 0.25) {
+      dp = passoDaPauta(s, mesa);
+      proximo += dp;
+    }
+    if (dp === 0) return;
+    const faltam = (PASSOS_DO_ANEL - (passoPauta % PASSOS_DO_ANEL)) % PASSOS_DO_ANEL;
+    sincronizar(agoraS() + proximo + faltam * dp - mesa.ctx.currentTime + (mesa.ctx.outputLatency || 0), dp * PASSOS_DO_ANEL);
+    passo = passoPauta; // ao sair da pauta a trilha da região começa junto com o anel
+    return;
+  }
   const { ctx, canais } = mesa;
   if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
   const { andamento } = musicaDaLuta(s);

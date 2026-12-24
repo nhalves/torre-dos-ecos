@@ -6,6 +6,7 @@ import {
   BONUS_RONDA,
   CAIXA_RUFAR,
   CAPITA_RUFAR,
+  CONCERTO_VIDA,
   DEIXA_S,
   HARPA_CRITICO,
   MARE_DANO,
@@ -71,6 +72,7 @@ import { calcularDPS, chanceCritico, danoHeroi, lutando, multCritico } from './h
 import { regiaoCompleta } from './memorias';
 import { instrumento } from './instrumentos';
 import { naEncruzilhada, naPorta, portaAtual } from './portas';
+import { atende, concertoAtual, musicaAgora } from './pauta';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
@@ -103,7 +105,13 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
 /** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
 export function multAlvo(s: GameState): number {
   const c = s.combate;
-  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c) * (tempoCorre(s) ? TEMPO_CORRE_DANO : 1) * multMare(s);
+  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c) * multConcerto(s) * (tempoCorre(s) ? TEMPO_CORRE_DANO : 1) * multMare(s);
+}
+
+/** A plateia que ouve o que pediu aplaude muito mais. */
+function multConcerto(s: GameState): number {
+  const plateia = concertoAtual(s);
+  return plateia && atende(plateia, s.musica.tocando) ? CONCERTO_VIDA : 1;
 }
 
 /** Mar de Dentro: quem está na maré dele bate em dobro, e o grupo ganha conforme o peso de cada um. */
@@ -126,7 +134,7 @@ export function dpsEfetivo(s: GameState): number {
   const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) + CAIXA_RUFAR * instrumento(s, 'bruna') : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? (multCritico(s) + HARPA_CRITICO * instrumento(s, 'ravi')) / (1 + chanceCritico(s) * (multCritico(s) - 1)) : 1;
-  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s) * multPorta(s);
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s) * multPorta(s) * (1 + musicaAgora(s).dano);
 }
 
 /** A porta desta parte da torre e o golpe próprio do guardião. */

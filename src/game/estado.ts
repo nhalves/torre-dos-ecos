@@ -1,10 +1,11 @@
-import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, OURO_INICIAL, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
+import { FRASES } from './data/frases';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, NoEcoId, Portas, Praca, Refroes, Reliquias } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, Musica, NoEcoId, Portas, Praca, Refroes, Reliquias } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -73,6 +74,20 @@ export function portasIniciais(): Portas {
 
 export function instrumentosIniciais(): Instrumentos {
   return { niveis: recargasIniciais(), orgao: 0 };
+}
+
+export function musicaInicial(): Musica {
+  return {
+    frases: Object.fromEntries(FRASES.map((f) => [f.id, 0])) as Musica['frases'],
+    pautas: Array.from({ length: PAUTAS_GUARDADAS }, () => Array.from({ length: PAUTA_COMPASSOS }, () => '' as const)),
+    ativa: 0,
+    sozinha: true,
+    tocando: [],
+    posicao: 0,
+    voltas: 0,
+    concertos: [],
+    direto: false,
+  };
 }
 
 export function pracaInicial(): Praca {
@@ -163,6 +178,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     reliquias: reliquiasIniciais(),
     portas: portasIniciais(),
     instrumentos: instrumentosIniciais(),
+    musica: musicaInicial(),
     reflexos: [],
     praca: pracaInicial(),
     tentativa: null,

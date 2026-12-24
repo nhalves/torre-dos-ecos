@@ -186,6 +186,24 @@ export interface Instrumentos {
   orgao: number; // segundos que o Órgão guardou para o próximo chefe
 }
 
+export type FraseId = 'marcha' | 'passo' | 'assobio' | 'janela' | 'meianota' | 'vidrofino' | 'amem' | 'oracao' | 'troco' | 'trinco' | 'alvorada' | 'reunir';
+
+/** Um compasso da pauta: uma frase ou uma pausa. */
+export type Casa = FraseId | '';
+
+/** A música que a pessoa escreve para a luta. */
+export interface Musica {
+  frases: Record<FraseId, number>; // afinação (0 = ainda não sabe)
+  pautas: Casa[][]; // as três guardadas
+  ativa: number; // qual delas toca
+  sozinha: boolean; // o grupo escreve a própria pauta
+  tocando: Casa[]; // a desta volta: mudanças entram na próxima (vazia = a música não começou)
+  posicao: number; // em compassos, de 0 a 8
+  voltas: number; // seguidas com a mesma música
+  concertos: number[]; // andares com a plateia já conquistada alguma vez
+  direto: boolean; // a subida começa na metade do recorde
+}
+
 export interface Combate {
   hp: number;
   hpMax: number;
@@ -376,6 +394,7 @@ export interface GameState {
   reliquias: Reliquias;
   portas: Portas;
   instrumentos: Instrumentos;
+  musica: Musica;
   reflexos: HeroiId[]; // os do Avesso que já andam com o grupo, na ordem em que vieram
   praca: Praca;
   tentativa: Tentativa | null;
@@ -441,6 +460,9 @@ export type EventoJogo =
   | { tipo: 'premioDaPorta'; porta: PortaId; valor: number; dobrado: boolean }
   | { tipo: 'instrumento'; id: HeroiId; nivel: number }
   | { tipo: 'reflexo'; id: HeroiId }
+  | { tipo: 'compasso'; casa: number } // a música passou para este compasso
+  | { tipo: 'concerto'; andar: number; novas: FraseId[]; afinou: FraseId | null }
+  | { tipo: 'entradaDireta'; andar: number }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }

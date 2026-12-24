@@ -87,12 +87,14 @@ export function vidro(ctx: BaseAudioContext, destino: AudioNode, midi: number, t
   osc(ctx, env(ctx, destino, t, 0.025 * vol, 0.01, dur * 0.3), 'sine', f * 5.4, t, dur);
 }
 
-export function orgao(ctx: BaseAudioContext, destino: AudioNode, midi: number, t: number, dur: number, vol = 1): void {
+export function orgao(ctx: BaseAudioContext, destino: AudioNode, midi: number, t: number, dur: number, vol = 1, ataque = 0.35): void {
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(0.075 * vol, t + 0.35);
-  g.gain.setValueAtTime(0.075 * vol, t + Math.max(0.36, dur - 0.3));
-  g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.35);
+  g.gain.linearRampToValueAtTime(0.075 * vol, t + ataque);
+  // nota curta precisa soltar depressa, senão uma cobre a outra
+  const cauda = Math.min(0.35, ataque + 0.07);
+  g.gain.setValueAtTime(0.075 * vol, t + Math.max(ataque + 0.01, dur - 0.3));
+  g.gain.linearRampToValueAtTime(0.0001, t + Math.max(ataque + 0.02, dur) + cauda);
   g.connect(destino);
   const f = freq(midi);
   for (const [h, a] of [[1, 1], [2, 0.45], [3, 0.2], [4, 0.12]]) {

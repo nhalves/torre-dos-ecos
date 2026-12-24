@@ -11,6 +11,7 @@ import {
 } from './config';
 import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
+import { entrarDireto } from './entrada';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
 import { ehAndarChefe } from './monstros';
@@ -84,6 +85,9 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.estatisticas.prestigios++;
   s.desafio = desafio;
   voltarAoPe(s, agora);
+  const antes = s.andarAtual;
+  entrarDireto(s, eventos);
+  if (s.andarAtual !== antes) iniciarInimigo(s, rng, eventos);
   return s;
 }
 
@@ -104,6 +108,7 @@ export function voltarAoPe(s: GameState, agora: number): void {
   recomecarPortas(s);
   s.instrumentos.orgao = 0;
   recomecarReliquias(s);
+  s.musica.tocando = [];
   s.combate = combateInicial();
   iniciarInimigo(s);
 }
