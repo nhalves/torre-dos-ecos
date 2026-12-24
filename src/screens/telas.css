@@ -3327,3 +3327,259 @@
     align-self: end;
   }
 }
+
+/* ---------- Refrões ---------- */
+.painel-refroes h3 {
+  margin: 0 0 8px;
+  font: 600 24px/1.1 var(--titulo);
+}
+
+.painel-refroes .painel-corpo {
+  gap: 24px;
+}
+
+.refrao-oferta .botao {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.refrao-cartas {
+  display: grid;
+  gap: 10px;
+}
+
+.refrao-carta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px 12px 12px;
+  text-align: left;
+  border-radius: 6px 22px 22px 6px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--estilo) 24%, var(--fundo-3)), var(--fundo-3) 62%);
+  box-shadow: inset 4px 0 0 var(--estilo);
+  animation: refrao-carta 0.38s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.refrao-carta:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.refrao-carta:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+@keyframes refrao-carta {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+}
+
+.refrao-carta:disabled {
+  opacity: 1;
+}
+
+.refrao-carta:active {
+  transform: scale(0.98);
+}
+
+.refrao-selo {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--estilo);
+  color: #0a1a1d;
+}
+
+.refrao-texto > strong {
+  display: block;
+  font: 600 25px/1.05 var(--titulo);
+}
+
+.refrao-texto > span {
+  display: block;
+}
+
+.refrao-texto .refrao-rumo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--estilo);
+}
+
+.refrao-rumo i {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.refrao-rumo b {
+  width: 13px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--estilo);
+  opacity: 0.45;
+  transform: rotate(-20deg);
+}
+
+.refrao-rumo .tem,
+.refrao-rumo .viria {
+  background: var(--estilo);
+  opacity: 1;
+}
+
+.refrao-pauta {
+  padding: 8px 6px 4px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+
+.refrao-pauta svg {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+}
+
+.refrao-pauta .linha {
+  stroke: rgba(243, 234, 215, 0.22);
+}
+
+.refrao-pauta ellipse {
+  fill: var(--estilo);
+}
+
+.refrao-pauta .haste {
+  fill: none;
+  stroke: var(--estilo);
+  stroke-width: 2.5;
+}
+
+.refrao-pauta .vazia ellipse {
+  fill: var(--fundo);
+  stroke: var(--texto-2);
+  stroke-width: 2;
+}
+
+.refrao-pauta text {
+  fill: var(--texto-2);
+  font: 700 14.5px 'Alegreya Sans', sans-serif;
+  text-anchor: middle;
+}
+
+.refrao-despertares {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.refrao-despertares strong,
+.refrao-desperto strong {
+  color: var(--estilo);
+}
+
+.refrao-despertares .acordado {
+  padding: 10px 12px;
+  border-radius: var(--raio);
+  background: color-mix(in srgb, var(--estilo) 18%, var(--fundo));
+}
+
+.refrao-lista {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.refrao-lista li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.refrao-lista .icone {
+  margin-top: 1px;
+  color: var(--estilo);
+}
+
+.refrao-lista .falta {
+  color: var(--texto-2);
+}
+
+.refrao-lista .falta .icone {
+  color: inherit;
+}
+
+.refrao-lista strong {
+  display: block;
+}
+
+.refrao-sozinho {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.refrao-sozinho button {
+  --estilo: var(--eco);
+  min-height: 48px;
+  padding: 0 4px;
+  border-radius: 24px;
+  background: var(--fundo-3);
+  font-weight: 700;
+}
+
+.refrao-sozinho :first-child {
+  grid-column: 1 / -1;
+}
+
+.refrao-sozinho .e-compasso { --estilo: #ff9f86; }
+.refrao-sozinho .e-solo { --estilo: #86cbff; }
+.refrao-sozinho .e-coro { --estilo: #c8b2ff; }
+.refrao-sozinho .e-feira { --estilo: #bfe06e; }
+
+.refrao-sozinho [aria-checked='true'] {
+  background: var(--estilo);
+  color: #0a1a1d;
+}
+
+.refrao-estilo {
+  border-top: 1px solid var(--borda);
+}
+
+.refrao-estilo summary {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.refrao-estilo summary::-webkit-details-marker {
+  display: none;
+}
+
+.refrao-estilo summary .icone,
+.refrao-estilo summary strong {
+  color: var(--estilo);
+}
+
+.refrao-estilo[open] {
+  padding-bottom: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refrao-carta {
+    animation: none;
+  }
+}

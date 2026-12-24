@@ -33,6 +33,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 |---|---|
 | Nível 10 de um herói | A habilidade dele |
 | Andar 10 | Expedições, na Vila |
+| Andar 18 | Primeiro refrão |
 | Andar 20 | Primeiro dueto |
 | Andar 30 | Grande Sino |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
@@ -44,17 +45,34 @@ Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
 ## A luta
 
-<p align="center"><img src="imagens/chefe.webp" width="260" alt="Luta contra o Wyrm Rubro: anel do compasso no centro, habilidades dos lados"></p>
+<p align="center"><img src="imagens/chefe.webp" width="260" alt="Luta na Forja Rubra: anel do compasso no centro, habilidades em fila embaixo"></p>
 
 **O compasso.** Quando o inimigo aguenta mais que um instante, um anel se fecha sobre ele no tempo da música. Tocar na hora em que ele fecha vale 6 toques. Acertos seguidos montam uma sequência, que aumenta o dano até o dobro. Tocar cedo demais gasta aquele anel e zera a sequência.
 
 Bater sem parar também funciona, só não monta sequência.
 
-**As habilidades.** São os botões dos lados. Com o **Auto** ligado o grupo usa sozinho, com 70% da força, e guarda uma para interromper o chefe.
+**As habilidades.** São os botões em fila embaixo da luta, cada um em cima do seu herói. Com o celular deitado, ficam dos lados do monstro. Com o **Auto** ligado o grupo usa sozinho, com 70% da força, e guarda uma para interromper o chefe.
 
 **Os golpes dos chefes.** O chefe avisa 3 segundos antes. Acertar o anel ou usar qualquer habilidade interrompe o golpe e deixa o chefe atordoado, recebendo 50% mais dano. Sem reação, ele tira tempo do relógio, se protege, se cura ou atrasa suas habilidades.
 
 **Subindo ou Parado.** O botão mostra se o grupo avança sozinho. As setas ao lado do nome do andar voltam para andares já vencidos.
+
+## Refrões
+
+Seis vezes por subida a torre põe três cartas na mesa, e você fica com uma. Cada refrão muda uma regra: monstros dourados, golpes em dobro no anel, um eco que não vai embora. Todos valem até o próximo Sino.
+
+A luta não para enquanto você decide. O botão com a nota, à esquerda do monstro, fica verde quando há cartas esperando. Uma vez por subida dá para trocar as três.
+
+São quatro estilos com seis cartas cada um. **Três do mesmo estilo despertam um efeito maior:**
+
+| Estilo | Combina com quem | Desperta |
+|---|---|---|
+| Compasso | toca no anel | **Regência:** a cada 5 acertos seguidos, o grupo inteiro bate junto |
+| Solo | usa habilidades | **Noite de gala:** a cada 5 habilidades, um grande final |
+| Coro | deixa o grupo lutar | **Coro inteiro:** o relógio dos chefes anda pela metade |
+| Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 12 vezes mais |
+
+Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota os refrões que você já levou.
 
 ## Os heróis
 
@@ -256,6 +274,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | A | Mapa |
 | P | Câmaras de equipamento |
 | N | Mercadora |
+| R | Refrões |
 | D | Diário |
 | Esc | Fechar painel |
 

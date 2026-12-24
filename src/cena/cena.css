@@ -839,6 +839,27 @@ body:has(.painel) .app .toasts {
   right: 8px;
 }
 
+/* em fila, cada botão em cima do retrato do seu herói */
+.habilidades-faixa {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  gap: 6px;
+  padding: 9px 10px 5px;
+  background: var(--fundo);
+}
+
+.app.larga .habilidades-faixa {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.app.larga .luta {
+  background: var(--fundo);
+}
+
 .habilidade {
   --cor: var(--eco);
   position: relative;
@@ -945,11 +966,6 @@ body:has(.painel) .app .toasts {
 
 .habilidade.nao-sabe kbd {
   display: none;
-}
-
-/* mais alto, para não cobrir os heróis das pontas */
-.app.larga .habilidades {
-  bottom: 27%;
 }
 
 .app.larga .habilidades.esq {
@@ -1070,18 +1086,11 @@ body:has(.painel) .app .toasts {
     height: 48px;
   }
 
-  .habilidades {
-    bottom: 21%;
-    gap: 3px;
-  }
-
   .luta-dano .texto-2 {
     display: none;
   }
 
-  /* entre as duas colunas de habilidades */
   .golpe {
-    width: calc(100% - 124px);
     font-size: 15px;
   }
 
@@ -1096,7 +1105,7 @@ body:has(.painel) .app .toasts {
     height: 48px;
   }
 
-  .app.larga .habilidades {
+  .habilidades {
     bottom: 6px;
     gap: 3px;
   }
@@ -1188,26 +1197,30 @@ body:has(.painel) .app .toasts {
 /* Sinos do Céu Partido */
 .sinos {
   position: absolute;
-  left: 50%;
-  bottom: calc(17% + 4px);
-  transform: translateX(-50%);
+  right: 8px;
+  bottom: 19%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 8px;
   pointer-events: none;
 }
 
 .sinos-linha {
   display: flex;
-  gap: 14px;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+
+.app.larga .sinos {
+  right: max(10px, calc(50% - 300px));
 }
 
 .sino-solto {
   --cor: #ffd27a;
   position: relative;
-  width: 62px;
-  height: 62px;
+  width: 58px;
+  height: 58px;
   padding: 0;
   display: grid;
   place-items: center;
@@ -1501,14 +1514,14 @@ body:has(.painel) .app .toasts {
 }
 
 @media (max-height: 700px) and (orientation: portrait) {
-  .sinos {
-    bottom: calc(15% + 2px);
+  .sinos,
+  .sinos-linha {
     gap: 4px;
   }
 
   .sino-solto {
-    width: 54px;
-    height: 54px;
+    width: 50px;
+    height: 50px;
   }
 
   .anuncio-regiao span {
@@ -1517,9 +1530,17 @@ body:has(.painel) .app .toasts {
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
-  .sinos {
+  /* deitado, as colunas são das habilidades: os sinos ficam em fila no meio */
+  .app.larga .sinos {
+    right: 50%;
     bottom: 4px;
+    align-items: center;
+    transform: translateX(50%);
     gap: 3px;
+  }
+
+  .sinos-linha {
+    flex-direction: row;
   }
 
   .sino-solto {
@@ -1856,4 +1877,102 @@ body:has(.painel) .app .toasts {
   .painel-camara .botao {
     min-height: 48px;
   }
+}
+
+/* ---------- Luta articulada ---------- */
+.ator {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 95%;
+}
+
+.heroi-cena .ator img {
+  position: absolute;
+  inset: 0;
+}
+
+.monstro.dourado > img {
+  filter: sepia(1) saturate(3.4) hue-rotate(-8deg) brightness(1.25) drop-shadow(0 0 10px #ffd27a);
+}
+
+/* ---------- Refrões na luta ---------- */
+.e-compasso { --estilo: #ff9f86; }
+.e-solo { --estilo: #86cbff; }
+.e-coro { --estilo: #c8b2ff; }
+.e-feira { --estilo: #bfe06e; }
+
+.botao-refroes {
+  position: absolute;
+  left: 8px;
+  bottom: 20%;
+  min-width: 54px;
+  min-height: 54px;
+  padding: 5px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(8, 24, 27, 0.86);
+  box-shadow: 0 0 0 2px var(--borda);
+  color: var(--eco);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.05;
+}
+
+.botao-refroes.chamando {
+  max-width: 84px;
+  background: var(--eco);
+  box-shadow: 0 0 0 3px rgba(6, 20, 23, 0.7), 0 0 22px rgba(159, 240, 200, 0.65);
+  color: #0a1a1d;
+  animation: refrao-chama 1.1s ease-in-out infinite;
+}
+
+@keyframes refrao-chama {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.app.larga .botao-refroes {
+  left: max(10px, calc(50% - 300px));
+}
+
+.cena.leve .botao-refroes.chamando {
+  animation: none;
+}
+
+.dano.refrao {
+  font-size: 36px;
+  max-width: calc(100% - 24px);
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  /* entre a coluna de habilidades e o monstro; chamando, fica só o ícone */
+  .app.larga .botao-refroes {
+    left: 70px;
+    bottom: auto;
+    top: 102px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .botao-refroes.chamando span {
+    display: none;
+  }
+}
+
+/* com os heróis à esquerda e a melhor compra à direita, a fila acompanha os retratos */
+@media (min-width: 1100px) and (max-width: 1599px) and (min-height: 561px) {
+  .app.larga .habilidades-faixa {
+    max-width: none;
+    padding-right: 274px;
+  }
+}
+
+/* o brilho do cajado chega à borda do quadro: some antes, para não aparecer um canto reto quando ele se ergue */
+[data-ator='lucia'] .arma {
+  mask-image: linear-gradient(to left, transparent 1%, #000 13%), linear-gradient(transparent 1%, #000 13%);
+  mask-composite: intersect;
 }

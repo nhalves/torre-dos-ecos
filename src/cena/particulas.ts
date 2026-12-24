@@ -1,5 +1,17 @@
 /** Partículas de luz em canvas: golpes, ecos soltos, moedas e poeira no ar. */
-type Tipo = 'clima' | 'luz' | 'moeda' | 'golpe';
+type Tipo = 'clima' | 'luz' | 'moeda' | 'golpe' | 'caco';
+
+/** Riscos do impacto: duram um instante e não se movem. */
+interface Traco {
+  tipo: 'corte' | 'risco' | 'onda';
+  x: number;
+  y: number;
+  ang: number;
+  tam: number;
+  cor: string;
+  vida: number;
+  total: number;
+}
 
 interface P {
   tipo: Tipo;
@@ -15,6 +27,7 @@ interface P {
   aoChegar?: () => void;
   forma?: Forma;
   fase?: number;
+  desenho?: 'flecha' | 'caco' | 'luz';
 }
 
 type Forma = 'luz' | 'folha' | 'papel' | 'gota' | 'caco';
@@ -54,6 +67,8 @@ const entre = ([a, b]: [number, number]) => a + Math.random() * (b - a);
 
 export class Particulas {
   private lista: P[] = [];
+  private tracos: Traco[] = [];
+  private parado = 0;
   private brilhos = new Map<string, HTMLCanvasElement>();
   private ctx: CanvasRenderingContext2D | null;
   private w = 0;
@@ -104,17 +119,69 @@ export class Particulas {
     this.lista.push(p);
   }
 
+  /** Segura tudo por um instante: o peso do golpe. */
+  congelar(ms: number): void {
+    if (!this.leve) this.parado = Math.max(this.parado, ms / 1000);
+  }
+
+  private tracar(t: Omit<Traco, 'total'>): void {
+    if (this.tracos.length < (this.leve ? 3 : 26)) this.tracos.push({ ...t, total: t.vida });
+  }
+
+  /** Meia-lua da lâmina. */
+  corte(x: number, y: number, ang: number, tam: number, cor: string): void {
+    this.tracar({ tipo: 'corte', x, y, ang, tam, cor, vida: 0.2 });
+  }
+
+  risco(x: number, y: number, ang: number, tam: number, cor: string): void {
+    this.tracar({ tipo: 'risco', x, y, ang, tam, cor, vida: 0.24 });
+  }
+
+  onda(x: number, y: number, raio: number, cor: string, vida: number): void {
+    this.tracar({ tipo: 'onda', x, y, ang: 0, tam: raio, cor, vida });
+  }
+
+  /** Três riscos paralelos. */
+  garras(x: number, y: number, tam: number, cor: string): void {
+    for (let i = -1; i < 2; i++) this.tracar({ tipo: 'risco', x: x + i * tam * 0.3, y, ang: 1.9, tam, cor, vida: 0.26 });
+  }
+
+  /** Faíscas que saem para o lado do golpe. */
+  faiscas(x: number, y: number, cor: string, n: number, lado: number): void {
+    for (let i = 0; i < (this.leve ? 1 : n); i++) {
+      const vida = 0.25 + Math.random() * 0.25;
+      this.por({ tipo: 'luz', x, y, vx: lado * (90 + Math.random() * 230), vy: -160 + Math.random() * 230, vida, total: vida, tam: 3 + Math.random() * 4, cor });
+    }
+  }
+
+  /** Pedaços do monstro, que caem. */
+  cacos(x: number, y: number, cor: string, n: number): void {
+    for (let i = 0; i < (this.leve ? 0 : n); i++) {
+      const vida = 0.6 + Math.random() * 0.5;
+      this.por({ tipo: 'caco', x: x + (Math.random() - 0.5) * 80, y: y + (Math.random() - 0.5) * 80, vx: (Math.random() - 0.5) * 420, vy: -120 - Math.random() * 300, vida, total: vida, tam: 5 + Math.random() * 8, cor, fase: Math.random() * 6 });
+    }
+  }
+
+  disparo(x: number, y: number, ax: number, ay: number, cor: string, desenho: 'flecha' | 'caco' | 'luz', aoChegar: () => void): void {
+    const dur = desenho === 'flecha' ? 0.15 : 0.22;
+    this.por({ tipo: 'golpe', desenho, x, y, vx: (ax - x) / dur, vy: (ay - y) / dur, vida: dur, total: dur, tam: 9, cor, aoChegar });
+  }
+
   golpe(x: number, y: number, ax: number, ay: number, cor: string, aoChegar: () => void): void {
     const dur = 0.24;
     this.por({ tipo: 'golpe', x, y, vx: (ax - x) / dur, vy: (ay - y) / dur, vida: dur, total: dur, tam: 9, cor, aoChegar });
   }
 
   explosao(x: number, y: number, cor: string, n: number, forca = 1): void {
-    for (let i = 0; i < (this.leve ? Math.ceil(n / 5) : n); i++) {
+    // com muita luz já na tela, a nova sai menor: o monstro nunca some atrás do clarão
+    const folga = Math.max(n >= 40 ? 0.55 : 0.15, 1 - this.lista.length / 55);
+    const quantas = this.leve ? Math.ceil(n / 5) : Math.ceil(n * folga);
+    for (let i = 0; i < quantas; i++) {
       const a = Math.random() * Math.PI * 2;
-      const v = (40 + Math.random() * 150) * forca;
-      const vida = 0.5 + Math.random() * 0.6;
-      this.por({ tipo: 'luz', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, vida, total: vida, tam: 4 + Math.random() * 8, cor });
+      const v = (60 + Math.random() * 170) * forca;
+      const vida = 0.3 + Math.random() * 0.45;
+      const r = (8 + Math.random() * 22) * forca;
+      this.por({ tipo: 'luz', x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, vida, total: vida, tam: 3 + Math.random() * 6, cor });
     }
   }
 
@@ -174,6 +241,10 @@ export class Particulas {
   quadro(dt: number): void {
     const g = this.ctx;
     if (!g) return;
+    if (this.parado > 0) {
+      this.parado -= dt;
+      return;
+    }
     g.clearRect(0, 0, this.w, this.h);
     if (!this.leve) this.soprarClima();
     g.globalCompositeOperation = 'lighter';
@@ -196,6 +267,13 @@ export class Particulas {
         p.vy += (p.alvo.y - p.y) * k * dt * 60;
         p.vx *= 0.9;
         p.vy *= 0.9;
+      } else if (p.tipo === 'caco') {
+        p.vy += 900 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        this.desenharCaco(g, p, f);
+        vivas.push(p);
+        continue;
       } else if (p.tipo === 'luz') {
         p.vx *= 0.97;
         p.vy = p.vy * 0.97 - 60 * dt;
@@ -206,6 +284,7 @@ export class Particulas {
       g.globalAlpha = Math.min(1, f * 1.8);
       const b = this.brilho(p.cor);
       g.drawImage(b, p.x - t, p.y - t, t * 2, t * 2);
+      if (p.desenho === 'flecha' || p.desenho === 'caco') this.desenharDisparo(g, p);
       if (p.tipo === 'golpe' && !this.leve) {
         for (let i = 1; i < 4; i++) {
           g.globalAlpha = 0.5 / i;
@@ -214,7 +293,84 @@ export class Particulas {
       }
       vivas.push(p);
     }
+    this.desenharTracos(g, dt);
     g.globalAlpha = 1;
     this.lista = vivas;
+  }
+
+  private desenharCaco(g: CanvasRenderingContext2D, p: P, f: number): void {
+    g.save();
+    g.globalAlpha = Math.min(1, f * 2);
+    g.fillStyle = p.cor;
+    g.translate(p.x, p.y);
+    g.rotate((p.fase ?? 0) + f * 9);
+    g.beginPath();
+    g.moveTo(-p.tam, -p.tam * 0.3);
+    g.lineTo(p.tam * 0.7, -p.tam * 0.6);
+    g.lineTo(p.tam * 0.2, p.tam * 0.8);
+    g.fill();
+    g.restore();
+  }
+
+  private desenharDisparo(g: CanvasRenderingContext2D, p: P): void {
+    const a = Math.atan2(p.vy, p.vx);
+    const n = p.desenho === 'flecha' ? 34 : 20;
+    g.save();
+    g.translate(p.x, p.y);
+    g.rotate(a);
+    g.globalAlpha = 1;
+    g.fillStyle = '#fffbe8';
+    g.beginPath();
+    g.moveTo(8, 0);
+    g.lineTo(p.desenho === 'flecha' ? -4 : -8, p.desenho === 'flecha' ? -5 : -7);
+    g.lineTo(-n, 0);
+    g.lineTo(p.desenho === 'flecha' ? -4 : -8, p.desenho === 'flecha' ? 5 : 7);
+    g.fill();
+    g.restore();
+  }
+
+  private desenharTracos(g: CanvasRenderingContext2D, dt: number): void {
+    this.tracos = this.tracos.filter((t) => (t.vida -= dt) > 0);
+    for (const t of this.tracos) {
+      const f = t.vida / t.total;
+      const k = 1 - f;
+      g.save();
+      g.translate(t.x, t.y);
+      g.rotate(t.ang);
+      g.globalAlpha = Math.min(1, f * 1.6);
+      if (t.tipo === 'onda') {
+        g.strokeStyle = t.cor;
+        // as ondas pequenas são finas: grossas, passavam pelo anel do compasso
+        const pequena = t.tam < 70;
+        if (pequena) g.globalAlpha *= 0.6;
+        g.lineWidth = pequena ? 1 + 3 * f : 2 + 9 * f;
+        g.beginPath();
+        g.arc(0, 0, t.tam * (0.25 + 0.75 * (1 - f * f)), 0, Math.PI * 2);
+        g.stroke();
+      } else if (t.tipo === 'risco') {
+        const c = t.tam * (0.3 + 0.7 * k);
+        g.fillStyle = t.cor;
+        g.beginPath();
+        g.moveTo(-c * 0.5 * f, 0);
+        g.lineTo(c * 0.1, -4.5 * f);
+        g.lineTo(c * 0.6, 0);
+        g.lineTo(c * 0.1, 4.5 * f);
+        g.fill();
+      } else {
+        // a lâmina varre o arco e afina
+        const de = -1.25 + k * 0.5;
+        const ate = -1.25 + 2.5 * Math.min(1, k * 2.4 + 0.25);
+        const passo = (cor: string, largura: number) => {
+          g.fillStyle = cor;
+          g.beginPath();
+          g.arc(0, 0, t.tam, de, ate);
+          g.arc(t.tam * 0.28 * largura, 0, t.tam * (1 - 0.16 * largura), ate, de, true);
+          g.fill();
+        };
+        passo(t.cor, 1.5 * f + 0.3);
+        passo('#ffffff', 0.7 * f);
+      }
+      g.restore();
+    }
   }
 }

@@ -154,8 +154,13 @@ function tocarEfeito(e: EventoCena): void {
       break;
     case 'abate':
       if (e.chefe) {
-        for (const [i, n] of [62, 66, 69, 74, 78].entries()) vidro(ctx, d, n, t + i * 0.09, 1.6, 1.8);
-        badalada(ctx, d, t, 196, 0.45, 2.5);
+        for (const [i, n] of [62, 66, 69, 74, 78].entries()) vidro(ctx, d, n, t + 0.56 + i * 0.09, 1.6, 1.8);
+        // o estrondo cai quando o chefe racha na tela
+        tambor(ctx, d, t, 1, 60);
+        for (let i = 0; i < 5; i++) tambor(ctx, d, t + 0.1 + i * 0.08, 0.3 + i * 0.1, 80);
+        tambor(ctx, d, t + 0.53, 1.3, 42);
+        sopro(ctx, d, t + 0.53, 0.5, 0.35, 1800, 120);
+        badalada(ctx, d, t + 0.53, 196, 0.5, 2.5);
       } else if (podeTocar('abate', 0.18)) {
         // o eco se solta: duas notinhas subindo
         const n = 74 + [0, 3, 5, 7, 10][Math.floor(Math.random() * 5)];
@@ -177,6 +182,31 @@ function tocarEfeito(e: EventoCena): void {
       badalada(ctx, d, t + 0.8, 220, 0.5, 2.5);
       break;
     }
+    case 'refraoChegou':
+      [69, 74, 78].forEach((n, i) => marimba(ctx, d, n, t + i * 0.11, 0.9));
+      break;
+    case 'refrao':
+      [62, 69, 74].forEach((n) => vidro(ctx, d, n, t, 1.1, 1.4));
+      tambor(ctx, d, t, 0.6, 74);
+      break;
+    case 'despertou':
+      [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.15 + i * 0.07, 1.4, 2));
+      badalada(ctx, d, t + 0.15, 294, 0.6, 3);
+      break;
+    case 'golpeDeRefrao':
+      if (!podeTocar('refrao', 0.2)) break;
+      tambor(ctx, d, t + 0.27, 1.1, 48);
+      sopro(ctx, d, t + 0.27, 0.25, 0.22, 1600, 200);
+      vidro(ctx, d, 69, t + 0.27, 1.2, 1);
+      break;
+    case 'improviso':
+      apresentar(ctx, d, e.par[0], t + 0.05, 0.06);
+      apresentar(ctx, d, e.par[1], t + 0.2, 0.06);
+      tambor(ctx, d, t + 0.29, 1, 56);
+      break;
+    case 'moedaNoAnel':
+      if (podeTocar('moeda', 0.1)) vidro(ctx, d, 93, t, 0.7, 0.3);
+      break;
     case 'golpeAnunciado':
       trombeta(ctx, d, 41, t, 0.5, 1.5);
       trombeta(ctx, d, 42, t + 0.02, 0.5, 1.2);

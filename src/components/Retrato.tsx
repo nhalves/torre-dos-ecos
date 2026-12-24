@@ -9,7 +9,7 @@ interface Props extends ImgHTMLAttributes<HTMLImageElement> {
   classe?: ClasseId | '';
 }
 
-export const nomeDaArte = (tipo: 'heroi' | 'rosto', heroi: HeroiId, classe: ClasseId | '') => `${tipo}-${heroi}${classe && `-${classe}`}`;
+export const nomeDaArte = (tipo: 'heroi' | 'rosto' | 'corpo' | 'arma', heroi: HeroiId, classe: ClasseId | '') => `${tipo}-${heroi}${classe && `-${classe}`}`;
 
 function Imagem({ tipo, heroi, classe, ...resto }: Props & { tipo: 'heroi' | 'rosto' }) {
   const atual = useJogo((s) => s.estado.classes.caminho[heroi]);

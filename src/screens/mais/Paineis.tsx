@@ -3,13 +3,14 @@ import { useJogo, type PainelAberto } from '../../store/jogo';
 import { Camaras, EntradaCamaras } from '../Camaras';
 import { Mercador } from '../Mercador';
 import { Desafios } from '../Desafios';
+import { Refroes } from '../Refroes';
 import { Expedicoes } from './Expedicoes';
 import { Mapa, Viagem } from './Mapa';
 import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<PainelAberto, string> = { camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<PainelAberto, string> = { camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {
@@ -26,6 +27,7 @@ export function Paineis() {
       {painel === 'camaras' && <Camaras />}
       {painel === 'mercador' && <Mercador />}
       {painel === 'desafios' && <Desafios />}
+      {painel === 'refroes' && <Refroes />}
       {painel === 'expedicoes' && <Expedicoes />}
       {painel === 'diario' && <PainelDiario />}
       {painel === 'mapa' && <Mapa aoViajar={fechar} />}

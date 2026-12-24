@@ -15,6 +15,9 @@ function useMidia(consulta: string): boolean {
 /** Tela larga: a luta fica sempre à vista, com as outras telas ao lado. Igual à regra do CSS. */
 export const useTelaLarga = () => useMidia('(min-width: 900px), (orientation: landscape) and (min-width: 640px)');
 
+/** Celular deitado: as habilidades ficam dos lados do monstro, porque embaixo não sobra altura. */
+export const usePaisagemBaixa = () => useMidia('(max-height: 560px) and (orientation: landscape)');
+
 /** Poucos efeitos: escolha do jogador, aparelho lento ou "reduzir movimento" no sistema. */
 export function useModoLeve(): boolean {
   const reduzir = useMidia('(prefers-reduced-motion: reduce)');

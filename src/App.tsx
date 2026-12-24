@@ -1,5 +1,6 @@
 import { Cena } from './cena/Cena';
-import { useTelaEnorme, useTelaLarga } from './cena/hooks';
+import { Habilidades } from './cena/Habilidades';
+import { usePaisagemBaixa, useTelaEnorme, useTelaLarga } from './cena/hooks';
 import { PainelCamara } from './cena/Camara';
 import { PainelLuta } from './cena/PainelLuta';
 import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
@@ -26,6 +27,7 @@ export default function App() {
   useAtalhos();
   const larga = useTelaLarga();
   const enorme = useTelaEnorme();
+  const baixa = usePaisagemBaixa();
   const abaEscolhida = useJogo((s) => s.aba);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   // na tela larga a luta fica sempre à vista, então a aba Torre não existe
@@ -54,6 +56,7 @@ export default function App() {
       {luta && (
         <section className="luta" aria-label="Luta">
           <Cena />
+          {!baixa && <Habilidades />}
           {naCamara ? <PainelCamara /> : <PainelLuta />}
         </section>
       )}

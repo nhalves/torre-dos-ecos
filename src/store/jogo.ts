@@ -4,6 +4,8 @@ import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, 
 import { agoraS, desvioDoAnel } from '../audio/relogio';
 import { promover, trocarCaminho } from '../game/classes';
 import { compassoAtivo, julgarToque } from '../game/compasso';
+import { escolherRefrao, escolherSozinho, trocarOferta } from '../game/refroes';
+import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
@@ -30,7 +32,7 @@ import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, RefraoId, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -41,7 +43,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'refroes' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -89,6 +91,10 @@ interface StoreJogo {
   tocarSino: (sino: number) => void;
   enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
   receberExpedicao: (destino: DestinoId) => void;
+  escolherRefrao: (id: RefraoId) => void;
+  trocarOferta: () => void;
+  /** Estilo que o grupo escolhe sozinho; vazio devolve a escolha à pessoa. */
+  escolherSozinho: (estilo: EstiloId | '') => void;
   portaEscolhida: Slot | null;
   escolherPorta: (porta: Slot) => void;
   resultadoCamara: ResultadoDeCamara | null;
@@ -155,6 +161,7 @@ interface StoreJogo {
 }
 
 let proximoToast = 1;
+let avisouMochila = 0;
 
 const inicial = lerSave();
 const ganhosIniciais = inicial.novo ? null : calcularGanhosOffline(inicial.estado, tempoFora(Date.now(), inicial.estado.ultimoSave));
@@ -209,6 +216,20 @@ export const useJogo = create<StoreJogo>((set, get) => {
   tocarSino: (sino) => {
     const r = tocarSino(get().estado, sino);
     aplicar(r.estado, r.eventos);
+  },
+  escolherRefrao: (id) => {
+    const r = escolherRefrao(get().estado, id);
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+  },
+  trocarOferta: () => {
+    aplicar(trocarOferta(get().estado));
+    get().salvar();
+  },
+  escolherSozinho: (estilo) => {
+    const r = escolherSozinho(get().estado, estilo);
+    aplicar(r.estado, r.eventos);
+    get().salvar();
   },
   portaEscolhida: null,
   escolherPorta: (portaEscolhida) => set({ portaEscolhida }),
@@ -503,6 +524,22 @@ function processarEventos(eventos: EventoJogo[]): void {
       vibrarSeLigado([25, 40, 90]);
       if (e.afinou) avisar(`${DUETO_POR_ID[e.id].nome} ficou mais afinado: efeito mais forte`, 'bom', { icone: 'nota' });
     }
+    if (e.tipo === 'refraoChegou') {
+      vibrarSeLigado([30, 40, 60]);
+      if (!e.sozinho && useJogo.getState().painel !== 'refroes') avisar('Três refrões na mesa: escolha um', 'raro', { icone: 'nota' });
+      continue;
+    }
+    if (e.tipo === 'refrao') {
+      // com a tela dos refrões aberta, a pessoa acabou de ver a carta
+      if (useJogo.getState().painel !== 'refroes') avisar(`Refrão novo: ${REFRAO_POR_ID[e.id].nome}`, 'bom', { icone: REFRAO_POR_ID[e.id].icone });
+      continue;
+    }
+    if (e.tipo === 'despertou') {
+      vibrarSeLigado([40, 40, 40, 40, 140]);
+      avisar(`${ESTILO_POR_ID[e.id].desperto} despertou`, 'raro', { icone: ESTILO_POR_ID[e.id].icone });
+      continue;
+    }
+    if (e.tipo === 'golpeDeRefrao' && e.id in ESTILO_POR_ID) vibrarSeLigado([25, 40, 70]);
     if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
@@ -573,8 +610,13 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. Fique mais forte e volte.`, 'ruim', { icone: 'relogio' });
     else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
-      avisar(`${NOMES_RARIDADE[e.item.raridade]}: ${e.item.nome}`, 'raro', { icone: 'estrela', grupo: 'item' });
+      // o aviso do prêmio espera o chefe terminar de cair
+      const { item } = e;
+      window.setTimeout(() => avisar(`${NOMES_RARIDADE[item.raridade]}: ${item.nome}`, 'raro', { icone: 'estrela', grupo: 'item' }), useJogo.getState().estado.combate.espera * 1000);
     } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum' && useJogo.getState().estado.inventario.length >= INVENTARIO_MAX) {
+      // com a mochila cheia isto acontece a toda hora: um aviso por minuto basta
+      if (Date.now() - avisouMochila < 60_000) continue;
+      avisouMochila = Date.now();
       avisar(`Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info', { icone: 'mochila' });
     }
   }

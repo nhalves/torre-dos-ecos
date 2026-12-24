@@ -32,3 +32,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **2.6 — Câmaras de equipamento.** Três portas com guardião próprio, níveis, chaves e peça garantida; nível já vencido entrega a peça na hora.
 - [x] **2.7 — Mercadora.** Quitéria visita a Vila a cada 4 a 8 horas com três ofertas: uma peça à vista, a troca de três Épicas e uma chave das câmaras.
 - [x] **2.8 — Classes.** Cada herói é promovido uma vez e segue um de dois caminhos, um para quem toca e outro para quem deixa o grupo lutar, com roupa própria.
+- [x] **3.0 — Refrões e luta com impacto.** Seis escolhas por subida, entre 24 cartas de quatro estilos, mudam as regras até o próximo Sino. Na luta, os heróis avançam com a arma na mão, o monstro sente cada golpe e as habilidades saíram de cima da cena.

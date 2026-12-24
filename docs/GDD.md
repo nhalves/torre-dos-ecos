@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 2.8. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -88,7 +88,7 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 - **Ouro por monstro:** `HP / 15` (mínimo 1).
 - **Chefe:** HP ×10, ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
 - Monstros normais não têm tempo limite.
-- Andar de chefe tem só o chefe. Entre um inimigo e outro há 0,25 s de pausa.
+- Andar de chefe tem só o chefe. Entre um inimigo e outro há 0,25 s de pausa, e 1,6 s depois de um chefe que resistiu 3 s ou mais, para o golpe final aparecer.
 
 | Região | Andares | Monstros | Chefes (golpe) |
 |---|---|---|---|
@@ -126,6 +126,23 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 | Mãos vazias | Equipamentos não valem | 210, 240, 270 | equipamentos 10% mais fortes |
 | Longe de casa | A vila não constrói | 230, 260, 290 | +10% de ouro |
 | Primeira vez | Ecos não multiplicam nada | 80, 150, 220 | +5% de Ecos |
+
+### 6.5 Refrões
+- Seis escolhas por subida, cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
+- **Quando chegam:** na primeira vez, nos andares 18, 30, 35, 40, 45 e 50. Nas subidas seguintes, a 10%, 20%, 35%, 50%, 65% e 80% do recorde (contado como 40 no mínimo).
+- Trocar as três cartas: uma vez por subida. Estilo já começado sai mais.
+- Três do mesmo estilo despertam o efeito maior dele.
+- Escolha automática: a pessoa marca um estilo, e uma carta dele vem sempre que ainda houver.
+- Sem eco da subida anterior, o Eco fiel não sai. No desafio do silêncio, não saem as cartas de habilidade.
+
+| Estilo | Para quem | Com três, desperta |
+|---|---|---|
+| Compasso | toca no anel | Regência: a cada 5 acertos seguidos, 15 s de dano de uma vez |
+| Solo | usa habilidades | Noite de gala: a cada 5 habilidades, 15 s de dano de uma vez |
+| Coro | deixa o grupo lutar | Coro inteiro: o relógio dos chefes corre pela metade |
+| Feira | quer ouro | Dia de festa: 60% dos monstros aparecem dourados e pagam 12 vezes mais |
+
+As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](../src/game/data/refroes.ts).
 
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
@@ -217,7 +234,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 - Usar `number` do JavaScript (até ~1e308 é suficiente para este jogo).
 
 ## 13. Telas (barra inferior com 5 abas)
-1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. O nome do andar abre o **mapa**.
+1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições e a mercadora.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar.

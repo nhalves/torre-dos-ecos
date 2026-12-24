@@ -2,6 +2,13 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.0 · Refrões e luta com impacto
+- Seis vezes por subida a torre oferece três refrões, e você fica com um. Cada um muda uma regra até o próximo Sino. São 24, em quatro estilos.
+- Três refrões do mesmo estilo despertam um efeito maior, como o grupo inteiro bater junto ou o relógio do chefe andar pela metade.
+- Dá para deixar o grupo escolher sozinho, pelo estilo que você preferir.
+- Os heróis agora vão até o monstro e batem com a arma na mão, cada um do seu jeito. O monstro recua, revida, tomba ou se parte em dois, e o chefe tem um golpe final.
+- As habilidades ficam em fila embaixo da luta, cada uma em cima do seu herói. O monstro não some mais atrás dos botões.
+
 ## 2.8 · Classes dos heróis
 - Cada herói pode ser promovido uma vez, para sempre, e segue um de dois caminhos: um para quem toca, outro para quem deixa o grupo lutar.
 - São doze classes, cada uma com roupa própria em todas as telas.

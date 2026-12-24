@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ABAS } from './components/BarraAbas';
 import { IDS_HEROIS } from './game/data/herois';
 import type { HeroiId } from './game/types';
+import { refroesConhecidos } from './game/refroes';
 import { useJogo } from './store/jogo';
 
 export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
@@ -19,6 +20,7 @@ export const ATALHOS: [string, string][] = [
   ['A', 'Abrir o mapa'],
   ['P', 'Abrir as câmaras'],
   ['N', 'Negociar com a mercadora'],
+  ['R', 'Abrir os refrões'],
   ['D', 'Abrir o diário'],
   ['Esc', 'Fechar painel'],
 ];
@@ -68,7 +70,9 @@ export function useAtalhos(): void {
       else if (tecla === 'P') {
         if (!jogo.estado.camaras.luta) jogo.abrirPainel('camaras');
       } else if (tecla === 'N') jogo.abrirMercador();
-      else if (tecla === 'D') jogo.abrirPainel('diario');
+      else if (tecla === 'R') {
+        if (refroesConhecidos(jogo.estado)) jogo.abrirPainel('refroes');
+      } else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);
     return () => window.removeEventListener('keydown', aoTeclar);

@@ -156,8 +156,17 @@ return `<defs>${grad('vc',[[0,'#0c2c33'],[.25,'#2f6c6b'],[.4,'#a9cfb0'],[.46,'#f
 <g filter="url(#rough)"><path d="M300 420L316-20H464L480 420Z" fill="url(#vt)"/><path d="M288 250H492V276H288ZM296 96H484V118H296Z" fill="#0c262b"/></g><path d="M460-20L475 420" stroke="#ffe9b0" stroke-width="7" stroke-opacity=".45" fill="none" filter="url(#b4)"/>${[[352,190],[428,190],[390,50],[352,330],[428,330]].map(([x,y])=>`<path d="M${x-11} ${y+22}V${y-4}A11 11 0 0 1 ${x+11} ${y-4}V${y+22}Z" fill="#9ff0c8"/><circle cx="${x}" cy="${y}" r="26" fill="#9ff0c8" opacity=".4" filter="url(#b10)"/>`).join('')}
 ${morro(384,40,'#1f4f4c','#cfeecb',.35)}${a}${fog(W,560,'#d9f3d6',.3)}<path d="M362 420V376A28 28 0 0 1 418 376V420Z" fill="#ffd58a"/><circle cx="390" cy="390" r="60" fill="#ffd58a" opacity=".5" filter="url(#b10)"/>${morro(436,26,'#19413f','#cfeecb',.4)}
 <path d="M376 430C360 500 440 530 410 600C380 670 330 700 380 770C410 810 400 860 390 900H520C520 840 480 800 470 760C450 700 500 660 490 600C480 530 420 500 408 430Z" fill="#c9b98a" opacity=".32" filter="url(#rough)"/>${morro(636,18,'#143633','#cfeecb',.22).replace('fill="#143633"','fill="#143633" opacity=".72"')}${morro(800,14,'#102b2a','#cfeecb',.2).replace('fill="#102b2a"','fill="#102b2a" opacity=".7"')}${b}${pontos(34,440,H,'#ffe9b0')}${grain(W,H)}`}];
+// ---------- heróis articulados para a luta: o corpo e a arma em imagens separadas, no mesmo quadro de 300×300 ----------
+// começo do desenho da arma em cada figura; o que vem dali em diante é arma (até o segundo trecho, se houver)
+const ARMA={bruna:['M34-6L62'],ravi:['M-34-10C-62','M12-76L26'],lucia:['M40 0L38'],tome:['M-40 0V'],kira:['M-22-30L'],icaro:['M-66-74C'],capita:['M38-10L64'],sentinela:['M52 2V'],solista:['M-36-6C-74'],batedor:['M-48-104C'],vidreira:['M44 2L42'],arcanista:['M48 2V','g transform="translate(-50'],mestre:['M28-66C'],capelao:['M-52 2V'],gatuna:['M-20-34L'],negociante:['M48 2V'],arauto:['M22-78C'],estandarte:['M46 4V','M-28 0C']};
+const onde=(d,m)=>{const i=d.indexOf(m[0]=='g'?`<${m}`:`<path d="${m}`);if(i<0)throw Error('arma não achada: '+m);return i};
+const parte=(f,k,arma)=>c=>{const d=f(c),[a,b]=ARMA[k],i=onde(d,a),j=b?onde(d,b):d.length;return arma?d.slice(i,j):d.slice(0,i)+d.slice(j)};
+const PE={icaro:168,bruna:126,ravi:166};
+for(const a of [false,true]){const n=a?'arma':'corpo';
+for(const k in HC)S[n+'-'+k]=[300,300,.88,()=>contorno(parte(hero[k],k,a),HC[k],PE[k]||146,286,1.95,'#eaffdf')];
+for(const k in DE)for(const c of DE[k])S[n+'-'+k+'-'+c]=[300,300,.88,()=>contorno(parte(CLASSES[c][2],c,a),HC[k],CLASSES[c][0],288,1.8,'#eaffdf')];}
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
-for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^heroi/.test(k)?.8:/^vila-/.test(k)?.85:1;
+for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma)/.test(k)?.8:/^vila-/.test(k)?.85:1;
 const url=await p.evaluate(async([svg,w,h,q])=>{const im=new Image();im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/webp',q)},[svg,Math.round(w*esc),Math.round(h*esc),q]);
 fs.writeFileSync(path.join(dir,k+'.webp'),Buffer.from(url.split(',')[1],'base64'));}
 await b.close()})();

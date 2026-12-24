@@ -109,7 +109,7 @@ export function TelaSino() {
           <div className="duas-colunas">
             <div>
               <h3 className="subtitulo">Volta ao começo</h3>
-              <p>Ouro, andar, níveis dos heróis e a vila</p>
+              <p>{estado.refroes.meus.length > 0 ? 'Ouro, andar, níveis dos heróis, a vila e os refrões' : 'Ouro, andar, níveis dos heróis e a vila'}</p>
             </div>
             <div>
               <h3 className="subtitulo positivo">Fica com você</h3>

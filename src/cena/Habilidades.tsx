@@ -3,7 +3,7 @@ import { DEIXA_S, NIVEL_HABILIDADE } from '../game/config';
 import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { marcaAtual } from '../game/camaras';
-import { duetoDoHeroi } from '../game/duetos';
+import { deixaPara } from '../game/duetos';
 import { lutando } from '../game/herois';
 import { descricaoDaHabilidade, habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
 import type { GameState, HeroiId } from '../game/types';
@@ -15,21 +15,21 @@ function emUso(s: GameState, id: HeroiId): boolean {
   return (id === 'bruna' && c.rufar > 0) || (id === 'ravi' && c.certeira > 0) || (id === 'lucia' && c.estilhaco > 0) || (id === 'kira' && c.dedoLeve > 0);
 }
 
-/** Um botão por herói recrutado, três de cada lado do monstro. */
-export function Habilidades() {
+/** Um botão por herói que está na luta: em fila, cada um em cima do retrato dele, ou em duas colunas dentro da cena. */
+export function Habilidades({ colunas = false }: { colunas?: boolean }) {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
   const calados = estado.desafio === 'silencio';
   const urgente = estado.combate.aviso > 0 || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
   const botao = (id: HeroiId) => {
-    if (!lutando(estado, id)) return null;
+    if (!lutando(estado, id)) return colunas ? null : <span key={id} />;
     const def = HABILIDADES[id];
     const sabe = habilidadeAprendida(estado, id);
     const falta = estado.recargas[id];
     const pronta = podeUsarHabilidade(estado, id);
-    const dueto = duetoDoHeroi(estado, id);
-    const deixa = dueto && pronta ? estado.combate.deixas[dueto.parceiro] : 0;
-    const situacao = deixa > 0 ? `pronta para completar ${dueto!.dueto.nome}` : !sabe ? `aprende no nível ${NIVEL_HABILIDADE}` : falta > 0 ? `volta em ${Math.ceil(falta)} segundos` : def.soChefe ? 'só contra chefes' : 'pronta';
+    const par = pronta ? deixaPara(estado, id) : null;
+    const deixa = par?.resta ?? 0;
+    const situacao = par ? `pronta para ${par.dueto ? `completar ${par.dueto.nome}` : `improvisar com ${HEROI_POR_ID[par.de].nome}`}` : !sabe ? `aprende no nível ${NIVEL_HABILIDADE}` : falta > 0 ? `volta em ${Math.ceil(falta)} segundos` : def.soChefe ? 'só contra chefes' : 'pronta';
     return (
       <button
         key={id}
@@ -55,7 +55,8 @@ export function Habilidades() {
       </button>
     );
   };
-  if (calados) return null;
+  if (calados || !IDS_HEROIS.some((id) => lutando(estado, id))) return null;
+  if (!colunas) return <div className="habilidades-faixa">{IDS_HEROIS.map(botao)}</div>;
   return (
     <>
       <div className="habilidades esq">{IDS_HEROIS.slice(0, 3).map(botao)}</div>

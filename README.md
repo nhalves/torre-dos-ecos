@@ -15,7 +15,7 @@ Grátis, sem cadastro, sem anúncios. Funciona no celular e no computador, até 
 
 </div>
 
-![Tela do computador: o grupo enfrenta o Wyrm Rubro no andar 90, com missões e mapa à esquerda e a lista de heróis à direita](docs/imagens/computador.webp)
+![Tela do computador: o grupo luta na Forja Rubra, no andar 92, com missões e mapa à esquerda e a lista de heróis à direita](docs/imagens/computador.webp)
 
 ## A história
 
@@ -25,7 +25,7 @@ Bruna sobe primeiro. Lá em cima, alguém já sabe o nome dela.
 
 ## Como é jogar
 
-<p align="center"><img width="300" src="docs/imagens/luta.webp" alt="Animação de uma luta: Lúcia e Ravi usam suas habilidades, tocam o dueto Chuva de vidro e derrubam o Wyrm Rubro"></p>
+<p align="center"><img width="300" src="docs/imagens/luta.webp" alt="Animação de uma luta: os heróis avançam e batem, e os monstros tombam um atrás do outro"></p>
 
 **O grupo luta sozinho.** Cada monstro vencido dá ouro, e o ouro compra níveis, heróis novos e construções na vila.
 
@@ -50,6 +50,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | O quê | Como é |
 |---|---|
 | **5 regiões** | Do Porão Úmido ao Céu Partido, cada uma com cenário, trilha, monstros e uma regra própria de luta |
+| **24 refrões** | Seis vezes por subida você escolhe uma carta entre três, e ela muda uma regra até o próximo recomeço |
 | **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
 | **25 monstros e 10 chefes** | Os chefes anunciam o golpe, e dá para interromper |
@@ -60,7 +61,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 
 <table>
 <tr>
-<td><img src="docs/imagens/biblioteca.webp" alt="Luta na Biblioteca Viva contra o Pergaminho Vivo"></td>
+<td><img src="docs/imagens/biblioteca.webp" alt="Luta na Biblioteca Viva contra a Traça Devoradora"></td>
 <td><img src="docs/imagens/ceu.webp" alt="Luta no Céu Partido, com os três sinos para tocar"></td>
 <td><img src="docs/imagens/camara.webp" alt="Câmara das armas: O Amolador mostra a sequência de golpes"></td>
 </tr>

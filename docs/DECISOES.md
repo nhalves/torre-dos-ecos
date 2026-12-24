@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -202,3 +202,18 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - Rufar, Nota certeira e Estilhaço agora somam tempo se já estiverem valendo. Antes das classes isso nunca acontecia, porque a recarga é maior que a duração.
 - Atordoar nunca encurta um atordoamento maior que já está valendo.
 - Save versão 13, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v13`.
+
+## Versão 3.0 — Refrões e luta com impacto
+- A simulação de 24 h da 2.8 mostrou que o andar nunca trava, mas a novidade acaba: a última região chega na hora 5 e o final na 11. Os refrões fazem cada subida ser jogada de um jeito diferente, desde a primeira hora.
+- A oferta espera sem parar a luta, e a escolha automática existe para quem joga em segundo plano: em um idle, uma janela que trava o progresso é castigo.
+- Os andares das escolhas seguem o recorde, para as seis caberem em qualquer subida. Só a primeira vez tem andares fixos, começando no 18, entre o primeiro chefe e o primeiro dueto.
+- **Força medida:** no andar de chefe mais alto que o grupo vence, cada estilo completo soma de 12 a 15 andares jogando ativo. Sem tocar, Compasso não soma nada, de propósito, e os outros somam de 7 a 18. O Solo saiu 20 a 25 andares à frente na primeira conta e foi reduzido.
+- Subidas de 8 h chegam ao andar 220 (Compasso e Coro) e 240 (Solo e Feira), contra cerca de 230 sem refrões.
+- **Primeira subida:** com 16 sementes, o andar 30 chega em 27,5 min sem refrões e 26,9 com eles. O teste antigo pedia 30 min no mínimo e só passava porque suas três sementes eram lentas. Agora ele usa cinco e aceita a partir de 25 min.
+- **Segunda subida:** o andar 30 chega em 2,5 min, contra 2,7 na 2.8, com o eco abrindo caminho. O mínimo do teste caiu de 2 para 1 min, porque Dois degraus corta os monstros pela metade e algumas subidas chegam em 1,1.
+- **Luta:** corpo e arma são imagens separadas, geradas do mesmo desenho, só para a cena. O resto do jogo continua com a figura inteira.
+- O golpe que se vê não é o que dá dano: as regras seguem contando dano por segundo, e a coreografia (`src/cena/coreografia.ts`) só lê os eventos.
+- Com muita luz na tela, as explosões novas encolhem: na filmagem quadro a quadro, a soma delas apagava o monstro.
+- No modo leve e em "reduzir movimento" ficam só um passo curto e o disparo.
+- O aviso de mochila cheia aparece no máximo uma vez por minuto, porque cobria a luta o tempo todo em andares fáceis.
+- Save versão 14, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v14`.

@@ -13,6 +13,7 @@ import { proximaMeta } from '../game/desafios';
 import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
+import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
 import { esperandoResposta } from '../game/duetos';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
@@ -22,20 +23,21 @@ import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { monstrosPorAndar } from '../game/refroes';
 import { golpeAtual, regraAtual } from '../game/regras';
-import type { GameState, GolpeId, HeroiId } from '../game/types';
+import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { Folego } from '../screens/Camaras';
 import { Anel } from './Anel';
+import { BotaoRefroes } from './BotaoRefroes';
+import { COR_ESTILO, COR_HEROI, Coreografia, figuraDaLuta } from './coreografia';
 import { Sequencia } from './Camara';
 import { Habilidades } from './Habilidades';
-import { useModoLeve } from './hooks';
+import { usePaisagemBaixa, useModoLeve } from './hooks';
 import { Particulas } from './particulas';
 import { AnuncioRegiao, BrilhoMemoria, Clima, Sinos, SituacaoRegra } from './Regra';
 import { ALTURA_FIGURA, BASE_FIGURA, LARGURA_FIGURA, PAISAGEM, RETRATO, type Palco } from './posicoes';
-import { Figura } from '../components/Retrato';
+import { Figura, nomeDaArte } from '../components/Retrato';
 
-const COR_HEROI: Record<HeroiId, string> = { bruna: '#ffb35c', ravi: '#b5e36a', lucia: '#7fe0ff', tome: '#ffe9a3', kira: '#d59bff', icaro: '#fff1c4' };
 const CADENCIA_S: Record<HeroiId, number> = { bruna: 1.1, ravi: 0.85, lucia: 1.5, tome: 1.9, kira: 0.65, icaro: 1.35 };
 const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff'];
 
@@ -55,7 +57,7 @@ function dica(s: GameState): string | null {
   }
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
-  if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão ao lado';
+  if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && regraAtual(s) === 'melodia') return 'Toque os sinos na ordem das notas';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
@@ -105,12 +107,25 @@ export function Cena() {
   const medidas = useRef(m);
   medidas.current = m;
 
+  /** Até quando uma morte conta como de golpe forte e parte o monstro em dois. */
+  const golpeForte = useRef(-1000);
   const centroAnel = useRef(0);
 
   const leve = useModoLeve();
   const leveRef = useRef(leve);
   leveRef.current = leve;
+  const coreo = useRef<Coreografia>(null!);
+  coreo.current ??= new Coreografia({
+    caixa: () => caixa.current,
+    palco: () => palcoRef.current,
+    monstro: () => monstroRef.current,
+    particulas: () => particulas.current,
+    medidas: () => medidas.current,
+    leve: () => leveRef.current,
+  });
 
+  const baixa = usePaisagemBaixa();
+  const dourado = useJogo((s) => s.estado.combate.dourado);
   const andar = useJogo((s) => s.estado.andarAtual);
   const derrotados = useJogo((s) => s.estado.estatisticas.monstrosDerrotados);
   const surgindo = useJogo((s) => s.estado.combate.espera > 0);
@@ -161,6 +176,7 @@ export function Cena() {
     let inicioJanela = antes;
     let janelasLentas = 0;
     let proximoEco = 0;
+    let proximoBote = antes / 1000 + 2.5;
     const proximoGolpe = {} as Record<HeroiId, number>;
     IDS_HEROIS.forEach((id, i) => (proximoGolpe[id] = antes / 1000 + 0.4 + i * 0.17));
 
@@ -180,24 +196,18 @@ export function Cena() {
       const s = useJogo.getState().estado;
       const { palco: p, esc: e, x0, y0 } = medidas.current;
       const t = agora / 1000;
-      if (s.combate.espera <= 0 && s.combate.sumido <= 0) {
+      // entre um monstro e outro o braço não para; depois de um chefe, sim: é a hora da comemoração
+      if (s.combate.espera < 0.6 && s.combate.sumido <= 0) {
         for (const id of IDS_HEROIS) {
           if (!lutando(s, id) || t < proximoGolpe[id]) continue;
           proximoGolpe[id] = t + CADENCIA_S[id] * (0.85 + Math.random() * 0.3) * (s.combate.rufar > 0 ? 0.45 : 1);
-          const critico = s.combate.certeira > 0;
-          const cor = critico ? '#ffd27a' : COR_HEROI[id];
-          const x = p.herois[id];
-          const lado = Math.sign(p.largura / 2 - x);
-          caixa.current
-            ?.querySelector(`[data-heroi="${id}"]`)
-            ?.animate([{ transform: 'none' }, { transform: `translate(${lado * 5}%, -9%) rotate(${lado * 5}deg)`, offset: 0.35 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
-          const ax = x0 + (p.largura / 2 + (Math.random() - 0.5) * 150) * e;
-          const ay = y0 + (p.baseMonstro - 200 - Math.random() * 130) * e;
-          particulas.current?.golpe(x0 + x * e, y0 + (p.chao - p.tamHeroi * 0.65) * e, ax, ay, cor, () => {
-            particulas.current?.explosao(ax, ay, cor, critico ? 11 : 5, critico ? 0.9 : 0.5);
-            if (!leveRef.current) sacudir(2.5);
-          });
+          coreo.current.atacar(id, s.classes.caminho[id], { maximo: CADENCIA_S[id] * (s.combate.rufar > 0 ? 400 : 900), ...(s.combate.certeira > 0 && { forca: 1.35, cor: '#ffd27a' }) });
         }
+      }
+      if (t > proximoBote && s.combate.espera <= 0 && s.combate.sumido <= 0 && s.combate.aviso <= 0 && s.combate.atordoado <= 0 && !s.camaras.luta) {
+        proximoBote = t + 3 + Math.random() * 2.6;
+        const grupo = IDS_HEROIS.filter((id) => lutando(s, id));
+        coreo.current.monstroAtaca(grupo.length > 0 ? [grupo[Math.floor(Math.random() * grupo.length)]] : []);
       }
       // o eco ataca no contratempo do grupo, com luz mais fraca
       const forca = s.combate.espera <= 0 && s.combate.sumido <= 0 ? forcaDoEco(s) : 0;
@@ -217,24 +227,27 @@ export function Cena() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
+  const clarear = (atraso: number, forca: number) => {
+    if (leveRef.current) return;
+    window.setTimeout(() => {
+      const luz = document.createElement('div');
+      luz.className = 'clarao';
+      caixa.current?.append(luz);
+      luz.animate([{ opacity: 0 }, { opacity: forca, offset: 0.12 }, { opacity: 0 }], { duration: 480, easing: 'ease-out' }).onfinish = () => luz.remove();
+    }, atraso);
+  };
+
   /** O guardião avança sobre o grupo e volta. */
   const investir = () => {
     if (leveRef.current) return;
     monstroRef.current?.animate([{ transform: 'none' }, { transform: 'translateY(9%) scale(1.09)', offset: 0.3 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
   };
 
-  const sacudir = (px: number) => {
-    monstroRef.current?.firstElementChild?.animate(
-      [{ transform: 'none' }, { transform: `translate(${-px}px, ${px / 2}px) scale(.985)` }, { transform: `translate(${px}px, 0)` }, { transform: 'none' }],
-      { duration: 150 },
-    );
-  };
-
   useEffect(() => {
-    const centro = () => {
-      const { palco: p, esc: e, x0, y0 } = medidas.current;
-      return { x: x0 + (p.largura / 2) * e, y: y0 + (p.baseMonstro - 220) * e };
-    };
+    const c3 = coreo.current;
+    const centro = () => c3.centro();
+    const classes = () => useJogo.getState().estado.classes.caminho;
+    const grupo = () => IDS_HEROIS.filter((id) => lutando(useJogo.getState().estado, id));
     const alvoOuro = () => {
       const c = caixa.current!.getBoundingClientRect();
       const o = document.getElementById('contador-ouro')?.getBoundingClientRect();
@@ -245,26 +258,20 @@ export function Cena() {
       if (!p) return;
       if (e.tipo === 'abate') {
         const c = centro();
-        // o vulto que se desfaz é uma cópia: o monstro seguinte já pode entrar
-        const el = monstroRef.current;
-        if (el && !leveRef.current) {
-          const vulto = el.cloneNode(true) as HTMLElement;
-          vulto.classList.remove('surgindo', 'entrando');
-          vulto.classList.add('vulto');
-          el.parentElement!.insertBefore(vulto, el);
-          vulto.animate(
-            [
-              { opacity: 1, filter: 'brightness(1)', transform: 'none' },
-              { opacity: 0.9, filter: 'brightness(3)', transform: 'scale(1.04)', offset: 0.25 },
-              { opacity: 0, filter: 'brightness(4)', transform: 'translateY(-9%) scale(1.12)' },
-            ],
-            { duration: e.chefe ? 1100 : 380, easing: 'ease-out' },
-          ).onfinish = () => vulto.remove();
+        const cor = COR_ECO[temaDoAndar(useJogo.getState().estado.andarAtual).indice];
+        const dourado = monstroRef.current?.classList.contains('dourado');
+        if (!e.chefe) c3.cair(dourado ? '#ffd27a' : cor, performance.now() - golpeForte.current < 260);
+        else if (useJogo.getState().estado.combate.espera > 1) {
+          c3.finalDeChefe(cor, grupo());
+          clarear(500, 0.5);
+        } else {
+          c3.cair(cor, true);
+          p.explosao(c.x, c.y, cor, 40, 2);
         }
-        p.explosao(c.x, c.y, COR_ECO[temaDoAndar(useJogo.getState().estado.andarAtual).indice], e.chefe ? 60 : 16, e.chefe ? 2 : 1);
-        p.moedas(c.x, c.y + 20, alvoOuro(), e.chefe ? 16 : 3);
+        p.moedas(c.x, c.y + 20, alvoOuro(), e.chefe ? 16 : dourado ? 12 : 3);
       } else if (e.tipo === 'novoAndar' && !leveRef.current) {
         palcoRef.current?.animate([{ transform: 'translateY(7%)', filter: 'brightness(.35)' }, { transform: 'none', filter: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        c3.correr(grupo());
       } else if (e.tipo === 'chefeFalhou') {
         caixa.current?.animate([{ filter: 'none' }, { filter: 'saturate(.25) brightness(.45)' }, { filter: 'none' }], { duration: 900 });
       } else if (e.tipo === 'habilidade') {
@@ -272,10 +279,9 @@ export function Cena() {
         const x = x0 + q.herois[e.id] * k;
         const y = y0 + (q.chao - q.tamHeroi) * k;
         const c = centro();
-        p.explosao(x, y + q.tamHeroi * 0.5 * k, COR_HEROI[e.id], 30, 1.3);
-        caixa.current
-          ?.querySelector(`[data-heroi="${e.id}"]`)
-          ?.animate([{ transform: 'none' }, { transform: 'translateY(-26%) scale(1.14)', offset: 0.35, filter: 'brightness(1.8)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+        p.explosao(x, y + q.tamHeroi * 0.5 * k, COR_HEROI[e.id], 24, 1.3);
+        golpeForte.current = performance.now() + 300;
+        c3.habilidade(e.id, classes()[e.id]);
         // perto da borda o nome não pode sair da tela
         flutuarRef.current(HABILIDADES[e.id].nome, Math.min(medidas.current.w - 138, Math.max(138, x)), y - 8, 'grito');
         if (e.id === 'lucia') p.explosao(c.x, c.y, COR_HEROI.lucia, 40, 1.6);
@@ -284,12 +290,7 @@ export function Cena() {
           alvorada.current = { dano: e.dano, em: performance.now() };
           flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'perfeito grito');
           p.explosao(c.x, c.y, '#fff1c4', 50, 2.2);
-          if (!leveRef.current) {
-            const luz = document.createElement('div');
-            luz.className = 'clarao';
-            caixa.current?.append(luz);
-            luz.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.15 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => luz.remove();
-          }
+          clarear(0, 0.8);
         }
       } else if (e.tipo === 'classe') {
         const { palco: q, esc: k, x0, y0, w } = medidas.current;
@@ -307,11 +308,8 @@ export function Cena() {
         for (const id of par) {
           const x = x0 + q.herois[id] * k;
           p.explosao(x, y, COR_HEROI[id], 26, 1.4);
-          for (let i = 0; i < 5; i++) p.golpe(x, y, c.x + (i - 2) * 16, c.y + (i % 2) * 22, COR_HEROI[id], () => p.explosao(c.x, c.y, COR_HEROI[id], 9, 1.5));
-          caixa.current
-            ?.querySelector(`[data-heroi="${id}"]`)
-            ?.animate([{ transform: 'none' }, { transform: 'translateY(-34%) scale(1.22)', offset: 0.4, filter: 'brightness(2)' }, { transform: 'none' }], { duration: 760, easing: 'ease-out' });
         }
+        c3.duplaAtaca([...par], classes(), 2.2);
         // em tela baixa, sem subir por cima do placar
         const alto = Math.max(placar + 62, c.y - 74);
         // o dueto fala sozinho: sai o que a habilidade que o completou acabou de escrever, e os danos se somam
@@ -319,10 +317,12 @@ export function Cena() {
         const junto = performance.now() - alvorada.current.em < 100 ? alvorada.current.dano : 0;
         flutuarRef.current(nome, w / 2, alto, 'grito nome-dueto');
         if (e.dano + junto > 0) flutuarRef.current(fmtRef.current(e.dano + junto), c.x, Math.max(c.y, alto + 56), 'perfeito grito');
-        if (!leveRef.current) sacudir(13);
       } else if (e.tipo === 'golpeInterrompido') {
         const c = centro();
         p.explosao(c.x, c.y, '#9ff0c8', 40, 1.8);
+        p.onda(c.x, c.y, 120, '#9ff0c8', 0.35);
+        c3.levar(16);
+        c3.impacto(1.2);
         flutuarRef.current('Interrompido!', c.x, c.y - 10, 'grito');
       } else if (e.tipo === 'defesa') {
         const { palco: q, esc: k, y0, w } = medidas.current;
@@ -333,7 +333,7 @@ export function Cena() {
         flutuarRef.current('Defendeu', w / 2, y0 + (q.chao - q.tamHeroi * 0.3) * k, 'defesa');
       } else if (e.tipo === 'golpeCamara') {
         const { palco: q, esc: k, x0, y0, w } = medidas.current;
-        investir();
+        c3.monstroAtaca(grupo(), true);
         for (const id of IDS_HEROIS) p.explosao(x0 + q.herois[id] * k, y0 + (q.chao - q.tamHeroi * 0.5) * k, '#ff7a5c', 7, 1);
         flutuarRef.current('-1 de fôlego', w / 2, y0 + (q.chao - q.tamHeroi * 1.25) * k, 'grito ferida');
         if (!leveRef.current) caixa.current?.animate([{ transform: 'none', filter: 'none' }, { transform: 'translate(-9px, 5px)', filter: 'saturate(.4) brightness(.7)' }, { transform: 'translate(7px, -4px)' }, { transform: 'none', filter: 'none' }], { duration: 300 });
@@ -355,11 +355,39 @@ export function Cena() {
         const c = centro();
         p.explosao(c.x, c.y, '#a8ecff', 60, 2.2);
         flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'perfeito grito');
-        if (!leveRef.current) sacudir(12);
+        c3.levar(14);
+        c3.impacto(1.2);
+        p.onda(c.x, c.y, 150, '#a8ecff', 0.45);
       } else if (e.tipo === 'golpeAcertou') {
         const c = centro();
         flutuarRef.current(TEXTO_GOLPE[e.golpe], c.x, c.y - 70, 'grito');
-        if (!leveRef.current) caixa.current?.animate([{ transform: 'none' }, { transform: 'translate(-7px, 4px)' }, { transform: 'translate(6px, -3px)' }, { transform: 'none' }], { duration: 260 });
+        c3.monstroAtaca(grupo(), true);
+      } else if (e.tipo === 'golpeDeRefrao') {
+        const c = centro();
+        const estilo = ESTILO_POR_ID[e.id as EstiloId];
+        const cor = COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
+        // o grupo inteiro só para os grandes; os outros são um baque com o nome da carta
+        if (estilo || e.id === 'unissono') c3.todosAtacam(grupo(), classes(), cor);
+        else {
+          c3.levar(12);
+          c3.impacto(0.7);
+          p.onda(c.x, c.y, 120, cor, 0.4);
+          p.explosao(c.x, c.y, cor, 22, 1.5);
+        }
+        golpeForte.current = performance.now() + 300;
+        flutuarRef.current(estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
+        if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, estilo ? 'perfeito grito' : 'critico');
+      } else if (e.tipo === 'improviso') {
+        const c = centro();
+        c3.duplaAtaca([...e.par], classes(), 1.6);
+        flutuarRef.current('Improviso', medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', COR_ESTILO.solo);
+        flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, 'critico');
+      } else if (e.tipo === 'despertou') {
+        const c = centro();
+        const { palco: q, esc: k, y0, w } = medidas.current;
+        for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, COR_ESTILO[e.id], 16, 1.3);
+        p.onda(w / 2, y0 + (q.chao - q.tamHeroi * 0.4) * k, w * 0.6, COR_ESTILO[e.id], 0.8);
+        flutuarRef.current(`${ESTILO_POR_ID[e.id].desperto} despertou`, w / 2, c.y, 'grito refrao', COR_ESTILO[e.id]);
       } else if (e.tipo === 'recrutou') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         p.explosao(x0 + q.herois[e.id] * k, y0 + (q.chao - q.tamHeroi / 2) * k, COR_HEROI[e.id], 34, 1.2);
@@ -368,11 +396,12 @@ export function Cena() {
   }, []);
 
   /** Texto que sobe e some, em pixels da cena. */
-  const flutuar = (texto: string, x: number, y: number, classe = '') => {
+  const flutuar = (texto: string, x: number, y: number, classe = '', cor = '') => {
     if (!numeros.current) return;
     const n = document.createElement('span');
     n.className = `dano ${classe}`;
     n.textContent = texto;
+    n.style.color = cor;
     n.style.left = `${x}px`;
     n.style.top = `${y}px`;
     numeros.current.append(n);
@@ -399,11 +428,16 @@ export function Cena() {
       const { palco: p, esc: e, x0 } = medidas.current;
       particulas.current?.explosao(x0 + (p.largura / 2) * e, centroAnel.current, '#ffd27a', 26, 1.7);
     }
-    sacudir(r.critico ? 11 : 6);
-    particulas.current?.explosao(x, y, r.critico ? '#ffd27a' : '#fff6dc', r.critico ? 20 : 8, r.critico ? 1.3 : 0.8);
+    coreo.current.levar(r.critico ? 12 : 6);
+    if (r.critico) {
+      golpeForte.current = performance.now();
+      coreo.current.impacto(r.ritmo === 'perfeito' ? 0.7 : 0.45);
+      particulas.current?.corte(x, y, Math.random() * 6.3, 54, '#ffd27a');
+    }
+    particulas.current?.explosao(x, y, r.critico ? '#ffd27a' : '#fff6dc', r.critico ? 12 : 6, r.critico ? 1.3 : 0.8);
     if (!c.numerosFlutuantes || !numeros.current || numeros.current.childElementCount > 14) return;
     if (r.ritmo === 'cedo') flutuar('cedo', x, y - 44, 'aviso-curto');
-    flutuar(fmtRef.current(r.dano) + (r.critico ? '!' : ''), x + (Math.random() - 0.5) * 30, y - 18, r.ritmo === 'perfeito' ? 'perfeito' : r.critico ? 'critico' : '');
+    flutuar(fmtRef.current(r.dano) + (r.critico ? '!' : ''), x + (Math.random() - 0.5) * 120, y - 18 + (Math.random() - 0.5) * 46, r.ritmo === 'perfeito' ? 'perfeito' : r.critico ? 'critico' : '');
   };
   const fmt = useFormato();
   const fmtRef = useRef(fmt);
@@ -441,7 +475,7 @@ export function Cena() {
         <div
           key={porta ? `${porta}${nivelCamara}` : `${andar}-${chefe ? 'chefe' : derrotados}`}
           ref={monstroRef}
-          className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${VOADORES.has(inimigo.arte) ? 'voa' : ''} ${alvoEstado}`}
+          className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${dourado ? 'dourado' : ''} ${VOADORES.has(inimigo.arte) ? 'voa' : ''} ${alvoEstado}`}
           style={{
             width: u(LARGURA_FIGURA * tam),
             height: u(ALTURA_FIGURA * tam),
@@ -469,7 +503,7 @@ export function Cena() {
             className="heroi-cena"
             style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi / 2), top: u(palco.chao - palco.tamHeroi * 0.953) }}
           >
-            <Figura data-heroi={id} heroi={id} decoding="sync" draggable={false} />
+            <Ator heroi={id} />
           </div>
         ))}
       </div>
@@ -494,7 +528,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {ensinar ? <div className="ensinar">{ensinar}</div> : forcaEco > 0 && <div className="ensinar do-eco">O eco da última subida luta até o andar {ateEco - 1}</div>}
+      {ensinar ? <div className="ensinar">{ensinar}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
       <Placar nome={inimigo.nome} chefe={chefe} />
       {chefe && (
         <div key={`anuncio${porta ?? andar}${nivelCamara}`} className="anuncio-chefe" aria-hidden="true">
@@ -505,7 +539,20 @@ export function Cena() {
       <AnuncioRegiao regiao={tema.indice} chefe={chefe} />
       {!porta && <BrilhoMemoria topo={m.placar + 34} />}
       <Sinos />
-      <Habilidades />
+      {!porta && <BotaoRefroes />}
+      {baixa && <Habilidades colunas />}
+    </div>
+  );
+}
+
+/** O herói da luta: corpo e arma separados, para a arma girar na mão. */
+function Ator({ heroi }: { heroi: HeroiId }) {
+  const classe = useJogo((s) => s.estado.classes.caminho[heroi]);
+  const [x, y] = figuraDaLuta(heroi, classe).mao;
+  return (
+    <div className="ator" data-ator={heroi}>
+      <img src={arte(nomeDaArte('corpo', heroi, classe))} alt="" decoding="sync" draggable={false} />
+      <img className="arma" src={arte(nomeDaArte('arma', heroi, classe))} alt="" decoding="sync" draggable={false} style={{ transformOrigin: `${x}% ${y}%` }} />
     </div>
   );
 }
