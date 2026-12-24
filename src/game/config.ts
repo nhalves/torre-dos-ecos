@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 26;
+export const VERSAO_SAVE = 27;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -270,6 +270,21 @@ export const PORTA_ESCURA_ACERTO = 3;
 export const PORTA_ESPELHO_DANO = 0.75;
 export const PORTA_ESPELHO_S = 2;
 export const PORTA_TAMBOR_RECARGA = 0.5;
+// chefes do teatro
+export const ANDAR_TEATRO = 510;
+export const PERGUNTAS_POR_ANDAR = [{ de: ANDAR_TEATRO, quantas: 2 }, { de: 800, quantas: 3 }, { de: 1100, quantas: 4 }];
+export const PERGUNTA_VIDA = 3; // o chefe aguenta mais, para a luta ter meio entre uma pergunta e outra
+export const TROPECO_VIDA = 0.7; // o que ele perde dessa vida a cada derrota no mesmo andar
+export const PERGUNTA_ENTRADA_S = 1.8; // o nome dele aparece antes da primeira pergunta
+export const PERGUNTA_PRAZO_S = 9; // depois disto o grupo responde sozinho, e a resposta não conta como de cor
+export const PERGUNTA_PRAZO_MINIMO_S = 3;
+export const TROPECO_ALIVIO_S = 2; // menos espera a cada derrota no mesmo andar
+export const PERGUNTA_FOLGA_S = 0.7; // quem já estava tocando não é punido
+export const PERGUNTA_ERRO_S = 2; // do relógio
+export const REPLICA_ACERTOS = 3;
+export const REPLICA_TOQUE = 0.2; // toque fora do anel também responde, bem mais devagar
+export const PSIU_S = 3;
+export const EMBALO_MONSTROS = 0.5;
 export const PORTA_TAMBOR_RELOGIO_S = 1;
 export const PORTA_SONO_MULT = 1.8;
 export const PORTA_POCO_TEMPO = 10;

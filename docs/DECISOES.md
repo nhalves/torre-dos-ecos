@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -349,3 +349,16 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Refundir entre os andares 300 e 600 ficou mais rápido de recuperar.** A entrada direta usa o recorde de sempre: em uma partida simulada que refundiu perto do 416, a volta ao recorde levou cerca de 1h30, contra umas 4 h com as regras da 5.1. Acima do 600 já era assim.
 - **Peças até +30 pelo mesmo custo por nível.** Uma peça Lendária do zero ao +30 pede 186 mil fragmentos. O teto antigo deixava milhões parados; o novo quase não muda o ritmo.
 - Save versão 26: campo `alemDoRecordeS`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v26`.
+
+## Versão 5.3 — O pessoal do teatro
+- **Depois do andar 500 nenhum chefe ameaçava o grupo, e mais vida não resolvia.** Dez vezes mais vida quase não muda o ritmo, porque o dano cresce muito mais rápido. Por isso a vida para em partes e o que passa a contar é a resposta de quem joga.
+- **Três perguntas com o que o jogo já ensina:** o anel, o silêncio dos reflexos e as habilidades. Nenhum controle novo.
+- **Só chefe nunca vencido pergunta.** Refazer 500 andares respondendo a cada dez seria castigo por tocar o Sino.
+- **Sem resposta, o grupo responde sozinho em 9 s.** O prêmio por responder é tempo, não passagem. Em 12 h simuladas a partir do andar 480, o jogo ativo chega ao 1256 a 1259 e o jogo sem toques ao 1255, perto do que era antes (1232 a 1270).
+- **O tempo por chefe novo subiu** de 6 ou 7 s para uns 28 s com toques e 41 s sem.
+- **Cada derrota no mesmo andar encurta a espera e tira vida extra**, até o chefe ficar como um comum. Na primeira medição alguém podia perder oito vezes no mesmo lugar.
+- **O embalo corta monstros, não dá dano.** Dano a mais não se nota nessa altura; andar mais depressa, sim.
+- **As regras de região param enquanto o chefe pergunta**, para não pedirem duas coisas ao mesmo tempo.
+- **A peça nova herda as melhorias.** Com peças até +30, uma Lendária recém-achada perdia para a Épica melhorada.
+- Fora das câmaras, dos desafios e da torre da semana.
+- Save versão 27: campo `combate.teatro` e estatística `decor`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v27`.

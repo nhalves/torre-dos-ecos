@@ -22,6 +22,7 @@ import { multOuroGlobal } from './multiplicadores';
 import { trechoDoAndar } from './portas';
 import { plateiaDoAndar } from './pauta';
 import { reflexoDoAndar } from './reflexos';
+import { figuraDoAndar } from './teatro';
 import { bonusVila } from './vila';
 import type { GameState } from './types';
 
@@ -86,6 +87,8 @@ export function chefeDoAndar(andar: number, comReflexos = false, comMusica = fal
   const reflexo = comReflexos ? reflexoDoAndar(andar) : null;
   if (reflexo) return reflexo.chefe;
   if (andar >= ANDAR_REGENTE && andar % INTERVALO_REGENTE === 0) return REGENTE;
+  const doTeatro = figuraDoAndar(andar);
+  if (doTeatro) return doTeatro.chefe;
   const { chefes } = TEMAS[temaDoAndar(andar).indice];
   return chefes[Math.floor(andar / INTERVALO_CHEFE) % chefes.length];
 }

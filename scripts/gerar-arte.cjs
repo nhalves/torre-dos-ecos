@@ -203,6 +203,8 @@ S['porta-torre']=[1400,1100,.84,()=>require('./arte-porta-torre.cjs')({grad,rad,
 S['sino-festa']=[...S['sino-inteiro'].slice(0,3),()=>S['sino-inteiro'][3]().replace('<path d="M470 768L452 706L478 664L450 610L472 566" stroke="#ffe9a8" stroke-width="5" fill="none" opacity=".85"/>','')];
 // ---------- as plateias dos concertos ----------
 {const B=require('./arte-plateias.cjs')({gd});for(const k in B)S['chefe-plateia-'+k]=[720,620,.86,()=>`<g transform="translate(360 556) scale(.9)">${B[k]()}</g>`];}
+// ---------- o pessoal do teatro ----------
+{const B=require('./arte-teatro.cjs')({gd,luz,sim});for(const k in B)S['chefe-teatro-'+k]=[720,620,.86,()=>`<g transform="translate(360 562) scale(${({replica:.8,lanterninha:.82}[k]||.98)})">${B[k]()}</g>`];}
 // ---------- a estrada: as cidades, quem ouve lá e a gente que ajuda ----------
 for(const arq of ['./arte-cidades.cjs','./arte-cidades-2.cjs']){const B=require(arq)({gd,grad,rr,fog,grain});
 for(const k in B.lugares)S['cidade-'+k]=[1200,900,.82,B.lugares[k]];

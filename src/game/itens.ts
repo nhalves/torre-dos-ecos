@@ -185,9 +185,7 @@ export function desequipar(estado: GameState, heroiId: HeroiId, slot: Slot): Gam
 
 export function fragmentosDoItem(s: GameState, item: Item): number {
   // devolve também metade dos fragmentos gastos em melhorias (essa parte sem bônus, senão daria lucro melhorar e desmontar)
-  let gastos = 0;
-  for (let m = 0; m < item.melhoria; m++) gastos += custoMelhoriaNivel(item.raridade, m);
-  return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * multFragmentos(s)) + Math.floor(gastos / 2);
+  return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * multFragmentos(s)) + Math.floor(investido(item) / 2);
 }
 
 export function desmontar(estado: GameState, itemId: string): GameState {
@@ -228,6 +226,21 @@ export function melhoriaPossivel(s: GameState, item: Item): { ate: number; custo
     ate++;
   }
   return { ate, custo };
+}
+
+/** Fragmentos já gastos em melhorias nesta peça. */
+const investido = (item: Item): number => {
+  let gastos = 0;
+  for (let m = 0; m < item.melhoria; m++) gastos += custoMelhoriaNivel(item.raridade, m);
+  return gastos;
+};
+
+/** As melhorias de `de` passam para `para`: até onde os mesmos fragmentos levam, e quanto sobra. Nada se perde. */
+export function herdarMelhorias(de: Item, para: Item): { melhoria: number; sobra: number } {
+  let melhoria = 0;
+  let sobra = investido(de) + investido(para);
+  while (melhoria < MELHORIA_MAX && custoMelhoriaNivel(para.raridade, melhoria) <= sobra) sobra -= custoMelhoriaNivel(para.raridade, melhoria++);
+  return { melhoria, sobra };
 }
 
 /** Melhora a peça uma vez ou, com `tudo`, até onde os fragmentos derem. */

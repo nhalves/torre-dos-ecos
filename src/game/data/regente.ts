@@ -2,7 +2,7 @@ import type { HeroiId } from '../types';
 
 export interface Fala {
   /** Fala de herói só aparece se ele estiver no grupo. */
-  quem: 'regente' | 'silencio' | 'reflexo' | HeroiId;
+  quem: 'regente' | 'silencio' | 'reflexo' | 'replica' | 'lanterninha' | 'ponto' | HeroiId;
   texto: string;
 }
 

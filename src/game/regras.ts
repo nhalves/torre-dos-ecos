@@ -25,6 +25,7 @@ import { chefeDoAndar, temaDoAndar } from './monstros';
 import { musicaToca } from './pauta';
 import { reflexosSoltos } from './reflexos';
 import { naEncruzilhada, naPorta } from './portas';
+import { perguntasDaLuta } from './teatro';
 import type { Combate, EventoJogo, GameState, GolpeId, HeroiId } from './types';
 
 /** Nenhuma no Porão, uma em cada região e duas no Avesso. */
@@ -37,9 +38,9 @@ export function regrasDoAndar(andar: number): readonly RegraId[] {
   return PARES_DO_AVESSO[par % PARES_DO_AVESSO.length];
 }
 
-/** As que valem na luta de agora: nenhuma dentro de uma câmara, no Poço das vozes ou diante de uma encruzilhada. */
+/** As que valem na luta de agora: nenhuma dentro de uma câmara, no Poço das vozes, com um chefe do teatro que pergunta ou diante de uma encruzilhada. */
 export function regrasDeAgora(s: GameState): readonly RegraId[] {
-  return s.camaras.luta || naPorta(s, 'poco') || naEncruzilhada(s) ? [] : regrasDoAndar(s.andarAtual);
+  return s.camaras.luta || naPorta(s, 'poco') || naEncruzilhada(s) || perguntasDaLuta(s).length > 0 ? [] : regrasDoAndar(s.andarAtual);
 }
 
 export function temRegra(s: GameState, regra: RegraId): boolean {

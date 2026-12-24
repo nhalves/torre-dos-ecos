@@ -80,6 +80,7 @@ import { temReliquia } from './reliquias';
 import { temReflexo } from './reflexos';
 import { bonusVila } from './vila';
 import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
+import { perguntaAgora } from './teatro';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
@@ -312,7 +313,7 @@ function responderDueto(s: GameState, id: HeroiId, forca: number, eventos: Event
  * em monstros comuns só gasta as de dano, e só se a luta for demorada.
  */
 export function escolherAutomatica(s: GameState): HeroiId | null {
-  if (!s.configuracoes.habilidadesAuto || pedeSilencio(s)) return null;
+  if (!s.configuracoes.habilidadesAuto || pedeSilencio(s) || perguntaAgora(s) !== '') return null;
   const { chefeTempoRestante: relogio } = s.combate;
   // com o Bocal, a Alvorada espera o fim do relógio
   const prontas = IDS_HEROIS.filter((id) => podeUsarHabilidade(s, id) && !(id === 'icaro' && relogio !== null && relogio > RELIQUIA_BOCAL_S && temReliquia(s, 'bocal')));

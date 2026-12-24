@@ -28,6 +28,7 @@ import { refroesDaTentativa } from './semana';
 import { naPorta } from './portas';
 import { sorteioDe } from './sorteio';
 import { andarDoSapato, chanceDoVagalume } from './reliquias';
+import { multEmbalo } from './teatro';
 import type { EstiloId, EventoJogo, GameState, RefraoId } from './types';
 
 type Rng = () => number;
@@ -166,7 +167,7 @@ export function recomecarRefroes(s: GameState): void {
 
 // ---------- O que mudam na conta ----------
 
-export const monstrosPorAndar = (s: GameState): number => (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : temCostume(s, 'falatorio') ? PREMIO_FALATORIO_MONSTROS : MONSTROS_POR_ANDAR);
+export const monstrosPorAndar = (s: GameState): number => Math.ceil(multEmbalo(s) * (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : temCostume(s, 'falatorio') ? PREMIO_FALATORIO_MONSTROS : MONSTROS_POR_ANDAR));
 
 export function chanceDourado(s: GameState): number {
   return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + (temCondicao(s, 'feira') ? SEMANA_DOURADO : 0) + chanceDoVagalume(s);

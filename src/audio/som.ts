@@ -420,6 +420,25 @@ function tocarEfeito(e: EventoCena): void {
       trombeta(ctx, d, 42, t + 0.02, 0.5, 1.2);
       tambor(ctx, d, t, 0.9, 48);
       break;
+    case 'pergunta':
+      if (e.id === 'psiu') {
+        sopro(ctx, d, t, 0.34, 1.1, 5200, 2600);
+        break;
+      }
+      // sobe no fim, como quem pergunta
+      [64, 67, 74].forEach((n, i) => viola(ctx, d, n, t + i * 0.11, 0.9));
+      break;
+    case 'resposta':
+      if (e.sozinho) viola(ctx, d, 62, t, 0.5);
+      else [74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + i * 0.05, 1.3, 0.7));
+      break;
+    case 'respostaErrada':
+      trombeta(ctx, d, 44, t, 0.3, 1.1);
+      tambor(ctx, d, t, 1, 44);
+      break;
+    case 'deCor':
+      [67, 71, 74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + 0.3 + i * 0.07, 1.3, 1.1));
+      break;
     case 'golpeInterrompido':
       tambor(ctx, d, t, 1.1, 60);
       [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));

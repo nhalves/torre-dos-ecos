@@ -8,6 +8,7 @@ import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { SINO_FALAS } from '../../game/data/sinos';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../../game/data/minuto';
+import { CENAS_DO_TEATRO } from '../../game/data/teatro';
 import { CENAS_DA_ESTRADA } from '../../game/data/cenas-estrada';
 import { REFLEXOS } from '../../game/data/reflexos';
 import { pautaAberta } from '../../game/pauta';
@@ -31,6 +32,7 @@ export function Memorias() {
   const dosConcertos = CENAS_DOS_CONCERTOS.filter((c) => estado.cenas.includes(c.id));
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const naEstrada = CENAS_DA_ESTRADA.filter((c) => estado.cenas.includes(c.id));
+  const noTeatro = CENAS_DO_TEATRO.filter((c) => estado.cenas.includes(c.id));
   const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
   const guardado = minutoGuardado(estado);
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
@@ -205,6 +207,29 @@ export function Memorias() {
               </li>
             )}
             {dosConcertos.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
+                  <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {noTeatro.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('chefe-teatro-ponto')})` }}>
+            <div>
+              <strong>O pessoal do teatro</strong>
+              <span>{noTeatro.length < CENAS_DO_TEATRO.length ? `Continua em um chefe novo, do andar ${CENAS_DO_TEATRO[noTeatro.length].andar} em diante` : 'A peça estreou'}</span>
+            </div>
+            <b>
+              {noTeatro.length}/{CENAS_DO_TEATRO.length}
+            </b>
+          </header>
+          <ul>
+            {noTeatro.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
                   <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}

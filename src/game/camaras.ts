@@ -25,6 +25,7 @@ import { rufarDaSentinela } from './habilidades';
 import { gerarItem, receberItem, sortearNaTabela } from './itens';
 import { hpMonstro } from './monstros';
 import { procurarReliquia } from './reliquias';
+import { pisoDoTeatro } from './teatro';
 import { multFragmentos } from './vila';
 import type { EventoJogo, GameState, LutaCamara, MarcaCamara, Slot } from './types';
 
@@ -115,15 +116,16 @@ export function marcaAtual(l: LutaCamara | null): MarcaCamara | null {
   return l && l.posicao >= 0 ? (l.sequencia[l.posicao] ?? null) : null;
 }
 
-/** Vida que o guardião não perde enquanto a sequência atual não acabar (0 = pode cair). */
+/** Vida que o inimigo não perde enquanto a sequência ou a pergunta atual não acabar (0 = pode cair). */
 export function pisoDaVida(s: GameState): number {
   const l = s.camaras.luta;
-  return l ? (s.combate.hpMax * (l.partes - 1)) / CAMARA_PARTES : 0;
+  return l ? (s.combate.hpMax * (l.partes - 1)) / CAMARA_PARTES : pisoDoTeatro(s);
 }
 
 /** Segura a vida no pedaço atual (rascunho mutável). */
 export function segurarVida(s: GameState): void {
-  if (s.camaras.luta) s.combate.hp = Math.max(s.combate.hp, pisoDaVida(s));
+  const piso = pisoDaVida(s);
+  if (piso > 0) s.combate.hp = Math.max(s.combate.hp, piso);
 }
 
 /** O guardião começa a mostrar os próximos golpes. */

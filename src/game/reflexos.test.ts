@@ -9,6 +9,7 @@ import { CENAS, VOZES } from './data/regente';
 import { criarEstadoInicial } from './estado';
 import { escolherAutomatica } from './habilidades';
 import { instrumentoDoAndar } from './instrumentos';
+import { CENAS_DO_TEATRO } from './data/teatro';
 import { CENA_POR_ID, proximaCena } from './memorias';
 import { chefeDoAndar, ehAndarChefe, hpInimigo } from './monstros';
 import { limiteOfflineS } from './offline';
@@ -178,7 +179,8 @@ describe('o minuto de silêncio', () => {
       expect(CENA_POR_ID[c.id]).toBe(c);
       s.cenas.push(c.id);
     }
-    expect(proximaCena(s, 999)).toBeNull();
+    // daqui em diante é a vez do pessoal do teatro
+    expect(proximaCena(s, 999)?.id).toBe(CENAS_DO_TEATRO[0].id);
   });
 
   it('pede as conversas e os seis reflexos, e aparece no Diário', () => {

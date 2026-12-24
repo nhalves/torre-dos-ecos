@@ -1,6 +1,6 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
 import { temCostume } from './costumes';
-import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
@@ -107,6 +107,7 @@ const TODAS: Abertura[] = [
   { andar: ANDAR_REGENTE, icone: 'eco', nome: 'A Regente', texto: 'Alguém espera lá em cima.', onde: '' },
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
+  { andar: ANDAR_TEATRO, icone: 'eco', nome: 'O pessoal do teatro', texto: 'Chefes que param a luta e esperam uma resposta.', onde: '' },
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
   ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: 'Uma plateia com um pedido, e duas frases para ensinar.', onde: '' })),
   ...FRASES_DAS_DUPLAS.map((f, i) => ({ andar: ANDAR_CONCERTOS + (PLATEIAS.length + i) * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${plateiasJuntas(i).nome}`, texto: `Dois pedidos na mesma noite, e uma frase nova: ${FRASE_POR_ID[f].nome}.`, onde: '' })),

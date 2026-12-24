@@ -10,6 +10,7 @@ import { iniciarConvites } from './praca/mandar';
 import { iniciarSom } from './audio/som';
 import './styles.css';
 import './cena/cena.css';
+import './cena/teatro.css';
 import './screens/telas.css';
 import './screens/reliquias.css';
 import './screens/praca.css';

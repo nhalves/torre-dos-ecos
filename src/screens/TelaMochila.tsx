@@ -71,7 +71,7 @@ export function TelaMochila() {
           {ganho ? 'Equipar melhores' : 'O grupo já usa o melhor que tem'}
           {ganho && (
             <small>
-              {[ganho.dano > 0.0005 && `+${formatarPercentual(ganho.dano)} de dano`, ganho.ouro > 0.0005 && `+${formatarPercentual(ganho.ouro)} de ouro por monstro`].filter(Boolean).join(' e ') || 'Reorganiza as peças do grupo'}
+              {[ganho.dano > 0.0005 && `+${formatarPercentual(ganho.dano)} de dano`, ganho.ouro > 0.0005 && `+${formatarPercentual(ganho.ouro)} de ouro por monstro`].filter(Boolean).join(' e ') || 'Reorganiza as peças do grupo'}. As melhorias vão junto.
             </small>
           )}
         </span>

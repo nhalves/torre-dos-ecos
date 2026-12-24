@@ -20,6 +20,7 @@ function emUso(s: GameState, id: HeroiId): boolean {
 export function Habilidades({ colunas = false }: { colunas?: boolean }) {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
+  const chamado = estado.combate.teatro.heroi;
   const calados = semHabilidades(estado);
   const urgente = (estado.combate.aviso > 0 && !pedeSilencio(estado)) || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
   const botao = (id: HeroiId) => {
@@ -34,7 +35,7 @@ export function Habilidades({ colunas = false }: { colunas?: boolean }) {
     return (
       <button
         key={id}
-        className={`habilidade h-${id} ${pronta ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''}`}
+        className={`habilidade h-${id} ${pronta ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''} ${chamado === id ? 'chamada' : ''} ${chamado !== '' && chamado !== id ? 'de-fora' : ''}`}
         aria-label={`${def.nome}, de ${HEROI_POR_ID[id].nome}: ${descricaoDaHabilidade(estado, id)}. ${situacao}`}
         aria-disabled={!pronta}
         onPointerDown={(e) => {

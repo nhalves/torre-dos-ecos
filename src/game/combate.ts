@@ -92,6 +92,7 @@ import { ganharInstrumento, instrumento, limiteDoOrgao } from './instrumentos';
 import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, portaPreferida, prepararEncruzilhada } from './portas';
 import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
 import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
+import { aplaudirElenco, ateResponder, habilidadeNaPergunta, passarPergunta, pedePsiu, perguntaAgora, perguntar, prepararTeatro, tocarNaPergunta, tropecar, vidaDoTeatro } from './teatro';
 import { pagarPorta } from './premios';
 import type { EventoJogo, GameState, HeroiId, PortaId, Ritmo } from './types';
 
@@ -101,8 +102,8 @@ export type Rng = () => number;
 export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: EventoJogo[] = []): void {
   prepararEncruzilhada(s, rng, eventos);
   const chefe = haChefe(s, s.andarAtual);
-  const hp = hpInimigo(s.andarAtual, chefe) * (chefe && musicaToca(s) && plateiaDoAndar(s.andarAtual) ? CONCERTO_VIDA : 1) * (chefe && naPorta(s, 'cofre') ? PORTA_COFRE_VIDA : 1) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1) * (!chefe && temCondicao(s, 'couro') ? SEMANA_COURO : 1);
   s.combate.chefeTempoRestante = chefe ? tempoChefe(s) : null;
+  const hp = hpInimigo(s.andarAtual, chefe) * vidaDoTeatro(s) * (chefe && musicaToca(s) && plateiaDoAndar(s.andarAtual) ? CONCERTO_VIDA : 1) * (chefe && naPorta(s, 'cofre') ? PORTA_COFRE_VIDA : 1) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1) * (!chefe && temCondicao(s, 'couro') ? SEMANA_COURO : 1);
   s.combate.hpMax = hp;
   s.combate.hp = hp;
   const chance = chefe ? 0 : chanceDourado(s);
@@ -119,6 +120,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   s.combate.atordoado = 0;
   s.combate.golpesDados = 0;
   s.combate.barulho = false;
+  prepararTeatro(s);
   if (chefe) {
     rufarDaSentinela(s, eventos);
     if (temRefrao(s, 'abertura')) s.recargas = recargasIniciais();
@@ -217,6 +219,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
     }
     ganharConcerto(s, s.andarAtual, eventos);
     ganharInstrumento(s, s.andarAtual, eventos);
+    aplaudirElenco(s, eventos);
     if (abrirPauta(s)) comecarMusica(s, eventos);
     ganharReflexo(s, s.andarAtual, eventos);
     subirAndar(s, rng, eventos);
@@ -259,6 +262,7 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
   if (s.camaras.luta) return perderCamara(s, 'tempo', eventos);
   const andar = s.andarAtual;
   s.estatisticas.chefesFalhados++;
+  tropecar(s);
   // o que faltou de vida diz quanto mais forte o grupo precisa voltar
   const feito = Math.max(VOLTA_PISO, 1 - s.combate.hp / s.combate.hpMax);
   s.combate.voltaDano = (calcularDPS(s) / feito) * VOLTA_FOLGA;
@@ -387,6 +391,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       t -= uso;
       continue;
     }
+    perguntar(s, rng, eventos);
     const auto = escolherAutomatica(s);
     if (auto) {
       aplicarHabilidade(s, auto, forcaAutomatica(s), eventos);
@@ -407,11 +412,13 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s)) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
     for (const d of DURACOES) if (c[d] > 0 && (d !== 'certeira' || !chefe || !temReliquia(s, 'palheta'))) trecho = Math.min(trecho, c[d]);
     if (parado) trecho = Math.min(trecho, RELIQUIA_AMPULHETA_S - c.areia);
-    trecho = Math.min(trecho, ateMudarRegra(s), ateOCompasso(s));
+    trecho = Math.min(trecho, ateMudarRegra(s), ateOCompasso(s), ateResponder(s));
     if ((s.arvoreEcos.ronda > 0 || temRefrao(s, 'semPlateia')) && c.quieto < RONDA_ESPERA_S) trecho = Math.min(trecho, RONDA_ESPERA_S - c.quieto);
     if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
-    if (chefe) trecho = Math.min(trecho, (c.chefeTempoRestante as number) / relogio, s.camaras.luta || parado || c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
+    if (chefe) trecho = Math.min(trecho, (c.chefeTempoRestante as number) / relogio, s.camaras.luta || parado || perguntaAgora(s) !== '' || c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
     const piso = pisoDaVida(s);
+    // para exatamente onde a próxima pergunta começa
+    if (!s.camaras.luta && piso > 0 && dps > 0 && c.hp > piso * (1 + 1e-9)) trecho = Math.min(trecho, (c.hp - piso) / dps);
     const tempoMatar = dps > 0 && piso <= 0 ? c.hp / dps : Infinity;
     const venceu = tempoMatar <= trecho;
     if (venceu) trecho = tempoMatar;
@@ -429,6 +436,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     }
     c.hp = Math.min(c.hpMax, Math.max(piso, c.hp - dps * trecho));
     passarRegra(s, trecho, eventos);
+    passarPergunta(s, trecho, eventos);
     if (chefe) c.chefeTempoRestante = gastar(c.chefeTempoRestante as number, trecho * relogio);
     if (c.aviso > 0) {
       c.aviso = gastar(c.aviso, trecho);
@@ -438,7 +446,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
         else acertarGolpe(s, eventos);
         c.barulho = false;
       }
-    } else if (chefe && !s.camaras.luta && !parado) {
+    } else if (chefe && !s.camaras.luta && !parado && perguntaAgora(s) === '') {
       c.golpeEm = gastar(c.golpeEm, trecho);
       if (c.golpeEm <= 0 && c.sumido <= 0) {
         c.golpeEm = (INTERVALO_GOLPE_S - AVISO_GOLPE_S) * pressaDosGolpes(s);
@@ -477,7 +485,7 @@ function acenderVela(s: GameState, eventos: EventoJogo[]): boolean {
 /** Caixa de música: de tempos em tempos toca a habilidade de alguém, sem gastar a recarga (rascunho mutável). */
 function tocarCaixa(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
   s.reliquias.musica -= dt;
-  if (s.reliquias.musica > 0 || s.desafio === 'silencio' || pedeSilencio(s)) return;
+  if (s.reliquias.musica > 0 || s.desafio === 'silencio' || pedeSilencio(s) || pedePsiu(s)) return;
   const chefe = s.combate.chefeTempoRestante !== null;
   const podem = IDS_HEROIS.filter((id) => habilidadeAprendida(s, id) && lutando(s, id) && !(id === 'kira' && s.combate.dedoLeve > 0) && (chefe || !HABILIDADES[id].soChefe));
   if (podem.length === 0) return;
@@ -497,7 +505,7 @@ function repetirReflexos(s: GameState, dt: number, rng: Rng, eventos: EventoJogo
     const c = s.combate;
     if (c.reflexos[id] <= 0) continue;
     c.reflexos[id] = Math.max(0.001, c.reflexos[id] - dt);
-    if (c.reflexos[id] > 0.001 || c.espera > 0 || c.sumido > 0 || pedeSilencio(s)) continue;
+    if (c.reflexos[id] > 0.001 || c.espera > 0 || c.sumido > 0 || pedeSilencio(s) || pedePsiu(s)) continue;
     // o Coro só vale contra chefes, e o Dedo leve espera o anterior pagar
     if (!lutando(s, id) || naEncruzilhada(s) || (id === 'tome' && c.chefeTempoRestante === null) || (id === 'kira' && c.dedoLeve > 0)) continue;
     c.reflexos[id] = 0;
@@ -537,6 +545,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   c.quieto = 0;
   if (pedeSilencio(s)) fazerBarulho(s);
   if (ritmo === 'perfeito' && !responderAoGolpe(s, eventos)) return { estado: s, dano: 0, critico: false, ritmo, eventos };
+  if (!tocarNaPergunta(s, ritmo, eventos)) return { estado: s, dano: 0, critico: false, ritmo, eventos };
   const critico = ritmo === 'perfeito' || c.certeira > 0 || rng() < chanceCritico(s);
   let mult = critico ? multCritico(s) : 1;
   if (ritmo === 'perfeito') {
@@ -600,6 +609,7 @@ export function usarHabilidade(estado: GameState, id: HeroiId, rng: Rng = Math.r
   const eventos: EventoJogo[] = [];
   if (!podeUsarHabilidade(estado, id)) return { estado, eventos };
   const s = clonarEstado(estado);
+  if (!habilidadeNaPergunta(s, id, eventos)) return { estado: s, eventos };
   aplicarHabilidade(s, id, temRefrao(s, 'semEnsaio') ? REFRAO_ENSAIO_MANUAL : 1, eventos, noCompasso);
   cobrirGrupo(s);
   segurarVida(s);

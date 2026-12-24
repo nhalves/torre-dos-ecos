@@ -2,6 +2,16 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 5.3 · O pessoal do teatro
+- **Os chefes depois do andar 500 voltaram a pedir a sua atenção.** Antes o grupo os derrubava em segundos. Agora três figuras de uma peça que nunca começou param a luta e esperam uma resposta. Dona Réplica quer que você acerte o anel três vezes. O Lanterninha pede três segundos de silêncio. O Ponto chama um herói, e a habilidade dele volta na hora.
+- São duas perguntas por chefe, três a partir do andar 800 e quatro a partir do 1100, já misturadas.
+- **De cor:** quem responde tudo sem errar enfrenta metade dos monstros até o próximo chefe.
+- Quem deixa o jogo rodando não trava: sem resposta, o grupo se vira sozinho, só que mais devagar. Cada derrota no mesmo andar deixa o chefe mais fácil.
+- Só chefe que você nunca venceu pergunta. Refazer o caminho depois do Sino continua rápido.
+- **As melhorias passam para a peça nova.** Quando você equipa uma peça melhor, os fragmentos gastos na antiga vão junto, e o que sobrar volta para você.
+- Conserto: o aviso "Há peça melhor na Mochila" podia ficar aceso para sempre quando dois heróis usavam peças iguais.
+- Doze conversas novas, dos andares 510 a 1160, e três conquistas.
+
 ## 5.2 · A hora do Sino
 - **O jogo avisa a boa hora de tocar o Sino.** Uns 10 minutos depois de você passar do recorde, o Sino acende na barra e entra na lista do Diário. Na primeira subida ele acende no andar 30. A tela do Sino também diz quando ainda é cedo.
 - A **entrada direta** agora abre com recorde acima do andar 300, sem esperar os seis instrumentos. Antes era só depois do 600.

@@ -4,6 +4,7 @@ import { marcaAtual } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { naPorta } from '../game/portas';
 import { feiticoAtual, pedeSilencio } from '../game/regras';
+import { pedePsiu, perguntaAgora } from '../game/teatro';
 import { Icone } from '../components/Icone';
 import { useJogo } from '../store/jogo';
 
@@ -13,7 +14,8 @@ export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
   const movel = useRef<HTMLSpanElement>(null);
   const ativo = useJogo((s) => compassoAtivo(s.estado));
   const aviso = useJogo((s) => s.estado.combate.aviso > 0);
-  const quieto = useJogo((s) => pedeSilencio(s.estado));
+  const quieto = useJogo((s) => pedeSilencio(s.estado) || pedePsiu(s.estado));
+  const replica = useJogo((s) => perguntaAgora(s.estado) === 'replica');
   const marca = useJogo((s) => marcaAtual(s.estado.camaras.luta));
   const escuro = useJogo((s) => naPorta(s.estado, 'escura') || feiticoAtual(s.estado) === 'noite');
   const sequencia = useJogo((s) => s.estado.combate.sequencia);
@@ -37,7 +39,7 @@ export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
 
   if (!ativo) return null;
   return (
-    <div ref={caixa} className={`compasso ${quieto ? 'quieto' : aviso ? 'urgente' : ''} ${marca ? `m-${marca}` : ''}`} style={{ left: x, top: y, width: tam, height: tam }} aria-hidden="true">
+    <div ref={caixa} className={`compasso ${quieto ? 'quieto' : aviso ? 'urgente' : ''} ${marca ? `m-${marca}` : ''} ${replica ? 'm-replica' : ''}`} style={{ left: x, top: y, width: tam, height: tam }} aria-hidden="true">
       <span className="compasso-alvo" />
       {quieto && <Icone nome="lua" tam={Math.round(tam * 0.5)} />}
       <span ref={movel} className="compasso-movel" />

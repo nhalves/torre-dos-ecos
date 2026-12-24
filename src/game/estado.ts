@@ -146,6 +146,7 @@ export function combateInicial(): Combate {
     velaAcesa: false,
     areia: 0,
     sobra: 0,
+    teatro: { pergunta: '', heroi: '', feito: 0, tempo: 0, folga: 0, errou: false, respondidas: 0, limpas: 0, tropecos: 0, tropecoAndar: 0, embaloAte: 0 },
   };
 }
 
@@ -209,6 +210,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       missoesConcluidas: 0,
       melhoriasFeitas: 0,
       perfeitos: 0,
+      decor: 0,
       melhorSequencia: 0,
       golpesInterrompidos: 0,
       habilidadesUsadas: 0,

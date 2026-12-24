@@ -1,4 +1,5 @@
 import { FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
+import { TEATRO_POR_PERGUNTA } from './data/teatro';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial, estradaInicial } from './estado';
@@ -279,6 +280,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   24: (s) => s,
   // v26: tempo de luta depois do recorde, para o aviso da boa hora do Sino (só campo novo)
   25: (s) => s,
+  // v27: as perguntas dos chefes do teatro (só campos novos)
+  26: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -324,6 +327,9 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (typeof dados.versaoSave !== 'number' || dados.versaoSave < 3) ajustarVida(estado);
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
     if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
+    const t = estado.combate.teatro;
+    // pergunta que não existe ou sem o herói chamado: a luta pergunta de novo
+    if (!(t.pergunta in TEATRO_POR_PERGUNTA) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi))) t.pergunta = t.heroi = '';
     if (estado.combate.melodiaFeitas >= MELODIA_NOTAS) estado.combate.melodiaFeitas = 0;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;

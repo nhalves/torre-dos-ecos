@@ -849,6 +849,8 @@ function processarEventos(eventos: EventoJogo[]): void {
       continue;
     }
     if (e.tipo === 'golpeDeRefrao' && e.id in ESTILO_POR_ID) vibrarSeLigado([25, 40, 70]);
+    if (e.tipo === 'pergunta') vibrarSeLigado(e.id === 'psiu' ? 20 : [30, 50, 30]);
+    if (e.tipo === 'respostaErrada') vibrarSeLigado(120);
     if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'cena' && plateiaDoAndar(CENA_POR_ID[e.id].andar)) {

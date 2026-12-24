@@ -47,6 +47,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 301 | Encruzilhadas, e a entrada direta na hora de tocar o Sino |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
+| Andar 510 em diante | O pessoal do teatro |
 | Os seis instrumentos | A sua música |
 | Andares 650 a 900, a cada 50 | Concertos |
 | Andar 900, depois do concerto da cidade | A estrada e Falatório |
@@ -167,6 +168,20 @@ O instrumento muda a habilidade do herói e fica com ele para sempre, em qualque
 
 Esses chefes têm golpes próprios. Interrompa como os outros: acerte o anel ou use uma habilidade enquanto o aviso está na tela.
 
+### O pessoal do teatro
+
+Do andar 510 em diante, chefes que você nunca venceu param a luta e fazem uma pergunta. A vida deles não desce enquanto ninguém responde.
+
+| Chefe | O que ele quer |
+|---|---|
+| Dona Réplica | Que você acerte o anel três vezes |
+| O Lanterninha | Três segundos sem tocar em nada |
+| O Ponto | A habilidade do herói que ele chamar, que volta na hora |
+
+São duas perguntas por chefe, três do andar 800 em diante e quatro do 1100. Errar custa 2 segundos do relógio. Se você não responder, o grupo se vira sozinho, mais devagar. Quem acerta tudo sem ajuda leva a luta **de cor** e enfrenta metade dos monstros até o próximo chefe.
+
+<p align="center"><img src="imagens/teatro.webp" width="260" alt="O Ponto sai do buraco do palco e chama um herói; a habilidade dele brilha"></p>
+
 ### Os reflexos
 
 Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes do Avesso: Bruna no 320, Ravi no 340, Lúcia no 360, Tomé no 380, Ícaro no 420 e Kira no 440.
@@ -250,7 +265,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 

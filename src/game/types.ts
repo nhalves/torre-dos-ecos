@@ -88,6 +88,7 @@ export interface Estatisticas {
   missoesConcluidas: number;
   melhoriasFeitas: number;
   perfeitos: number; // toques no compasso
+  decor: number; // chefes do teatro vencidos sem errar nenhuma resposta
   melhorSequencia: number;
   golpesInterrompidos: number;
   habilidadesUsadas: number;
@@ -249,6 +250,23 @@ export interface Musica {
   daCidade: Casa[]; // a música que a praça adotou no concerto da cidade (vazia = ainda não)
 }
 
+/** O que um chefe do teatro pergunta: acertar o anel, ficar quieto ou usar a habilidade de quem ele chama. */
+export type PerguntaId = 'replica' | 'psiu' | 'deixa';
+
+export interface Teatro {
+  pergunta: PerguntaId | ''; // a que está no ar
+  heroi: HeroiId | ''; // quem O Ponto chamou
+  feito: number; // acertos ou segundos de silêncio
+  tempo: number; // segundos desde que ela começou
+  folga: number; // segundos em que um erro ainda não conta
+  errou: boolean;
+  respondidas: number;
+  limpas: number; // respondidas pelo jogador, sem erro
+  tropecos: number; // derrotas seguidas no mesmo andar
+  tropecoAndar: number;
+  embaloAte: number; // último andar com metade dos monstros
+}
+
 export interface Combate {
   hp: number;
   hpMax: number;
@@ -299,6 +317,7 @@ export interface Combate {
   velaAcesa: boolean; // o relógio já zerou uma vez
   areia: number; // segundos que o relógio do chefe já ficou parado (Ampulheta)
   sobra: number; // dano que passou da vida do último inimigo
+  teatro: Teatro;
 }
 
 /** golpe = defenda no anel; pausa = nada acontece; finta = golpe falso, não toque. */
@@ -514,6 +533,10 @@ export type EventoJogo =
   | { tipo: 'concerto'; andar: number; novas: FraseId[]; afinou: FraseId[] }
   | { tipo: 'entradaDireta'; andar: number; bis: number }
   | { tipo: 'boaHoraDoSino' }
+  | { tipo: 'pergunta'; id: PerguntaId }
+  | { tipo: 'resposta'; sozinho: boolean; limpa: boolean }
+  | { tipo: 'respostaErrada' }
+  | { tipo: 'deCor' }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }

@@ -37,6 +37,15 @@ describe('equipar melhores', () => {
     expect(ids(r)).toEqual(ids(s));
   });
 
+  it('não fica trocando peças iguais entre heróis', () => {
+    const s = criarEstadoInicial(0);
+    s.herois.bruna.nivel = 10;
+    s.herois.ravi.nivel = 500;
+    s.herois.bruna.equip.arma = item('a', 'arma', 'raro');
+    s.herois.ravi.equip.arma = item('b', 'arma', 'raro');
+    expect(equiparMelhores(s)).toBe(s);
+  });
+
   it('não muda nada quando já está no melhor arranjo', () => {
     const s = criarEstadoInicial(0);
     s.inventario = [item('a', 'arma', 'raro'), item('b', 'arma', 'comum')];

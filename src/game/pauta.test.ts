@@ -3,6 +3,7 @@ import { altura, MELODIAS } from '../audio/pauta';
 import { passoCombate, desafiarChefe, iniciarInimigo } from './combate';
 import { COMPASSO_S, CONCERTO_VIDA, FRASE_MARCHA, PAUTA_COMPASSOS, VERSAO_SAVE } from './config';
 import { afazeres } from './agora';
+import { CENAS_DO_TEATRO } from './data/teatro';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
 import { FRASES } from './data/frases';
 import { CENAS } from './data/regente';
@@ -439,7 +440,7 @@ describe('adaptar', () => {
 describe('a história e os recados', () => {
   it('as conversas dos concertos esperam os seis instrumentos e as do Avesso', () => {
     const s = comPauta(650);
-    s.cenas = [...CENAS.map((c) => c.id), 'final'];
+    s.cenas = [...CENAS.map((c) => c.id), 'final', ...CENAS_DO_TEATRO.map((c) => c.id)];
     s.vozes = 6;
     expect(proximaCena(s, 650)?.id).toBe(CENAS_DO_AVESSO[0].id);
     s.cenas.push(...CENAS_DO_AVESSO.map((c) => c.id));

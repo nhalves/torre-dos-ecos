@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 5.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 5.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -205,6 +205,14 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Reflexo vencido:** permanente. 5 s depois de cada habilidade do herói, repete com 40% da força. A repetição não começa dueto, não conta como solo, não é copiada e não gasta relógio.
 - **O minuto:** com as seis conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
 
+### 6.9.1 O pessoal do teatro
+- **Quando:** chefes a partir do andar 510, menos os múltiplos de 50, e só os que nunca foram vencidos. Fora de câmaras, desafios e torre da semana. Regras em [`teatro.ts`](../src/game/teatro.ts), textos em [`data/teatro.ts`](../src/game/data/teatro.ts).
+- **Quem:** em rodízio, Dona Réplica (acertar o anel 3 vezes), O Lanterninha (3 s sem tocar em nada) e O Ponto (usar a habilidade do herói chamado, que recarrega na hora).
+- **Quantas perguntas:** 2, todas da figura; 3 a partir do andar 800 e 4 a partir do 1100, misturadas. A vida do chefe é 3 vezes a de um comum e para em cada marca até a resposta.
+- **Erro:** custa 2 s do relógio. **Sem resposta:** o grupo responde sozinho em 9 s. Cada derrota no mesmo andar tira 2 s dessa espera (mínimo 3 s) e 0,7 da vida extra.
+- **De cor:** todas respondidas sem erro e sem ajuda. Metade dos monstros até o próximo chefe.
+- **Conversas:** doze, em ordem, entre os andares 510 e 1160, só ao vencer um chefe novo.
+
 ### 6.10 A pauta e os concertos
 - **Abre** com os seis instrumentos recuperados (andar 600). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
 - **Pauta:** 8 compassos de 3 s, 25% mais rápidos contra chefes. Cada um tem uma frase ou uma pausa. São 3 pautas guardadas, ou a que o grupo escreve sozinho, que é o padrão. Uma mudança vale a partir da volta seguinte.
@@ -300,7 +308,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
 - Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
-- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +30. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias.
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +30. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
 - **Equipamento NÃO reseta no prestígio.**
 
 ### 8.1 Câmaras de equipamento
@@ -437,7 +445,7 @@ Com recorde acima de 300, a confirmação do Sino oferece começar na metade do 
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 74 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 77 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
