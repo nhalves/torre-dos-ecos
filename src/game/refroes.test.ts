@@ -96,7 +96,7 @@ describe('refrões: quando chegam', () => {
 
   it('o Sino leva os refrões e guarda o que a pessoa já conheceu e a escolha automática', () => {
     const s = escolherSozinho(comRefroes(), 'coro', meio).estado;
-    s.estatisticas.andarMaxHistorico = 60;
+    s.estatisticas.andarMaxHistorico = s.metal.recorde = 60;
     const d = prestigiar(s, 0);
     expect(d.refroes).toMatchObject({ meus: [], oferta: [], estreia: false, recorde: 60, sozinho: 'coro', conhecidos: s.refroes.conhecidos });
   });

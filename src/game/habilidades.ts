@@ -5,6 +5,8 @@ import {
   BONUS_RONDA,
   CAPITA_RUFAR,
   DEIXA_S,
+  MARE_DANO,
+  MARE_HABILIDADE,
   MEMORIA_BONUS_RECARGA,
   MESTRE_ATORDOA_S,
   MULT_ATORDOADO,
@@ -29,6 +31,7 @@ import {
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
   SENTINELA_RUFAR_S,
+  TEMPO_CORRE_DANO,
   VIDREIRA_ESTILHACO,
 } from './config';
 import { classeDe, temClasse } from './classes';
@@ -38,12 +41,12 @@ import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { afinacao, deixaPara, duetoDoHeroi, esperandoResposta, tocarDueto } from './duetos';
 import { dpsDoEco } from './ecoAnterior';
-import { calcularDPS, chanceCritico, lutando } from './herois';
+import { calcularDPS, chanceCritico, danoHeroi, lutando } from './herois';
 import { regiaoCompleta } from './memorias';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
 import { bonusVila } from './vila';
-import { aliviarCalor, comecarCopia, multRegra } from './regras';
+import { aliviarCalor, comecarCopia, multRegra, naMare, temRegra, tempoCorre } from './regras';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
@@ -67,7 +70,21 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
 /** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
 export function multAlvo(s: GameState): number {
   const c = s.combate;
-  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c);
+  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c) * (tempoCorre(s) ? TEMPO_CORRE_DANO : 1) * multMare(s);
+}
+
+/** Mar de Dentro: quem está na maré dele bate em dobro, e o grupo ganha conforme o peso de cada um. */
+function multMare(s: GameState): number {
+  if (!temRegra(s, 'mare')) return 1;
+  let tudo = 0;
+  let naVez = 0;
+  for (const id of IDS_HEROIS) {
+    if (!lutando(s, id)) continue;
+    const dano = danoHeroi(s, id);
+    tudo += dano;
+    if (naMare(s, id)) naVez += dano;
+  }
+  return tudo > 0 ? 1 + ((MARE_DANO - 1) * naVez) / tudo : 1;
 }
 
 /** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
@@ -129,6 +146,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   const def = HABILIDADES[id];
   let dano = 0;
   if (temRefrao(s, 'ecoNoPalco')) forca *= 1 + REFRAO_ECO_FORCA;
+  if (naMare(s, id)) forca *= MARE_HABILIDADE;
   s.recargas[id] = recargaDaHabilidade(s, id);
   if (temRefrao(s, 'passaVez')) adiantarHabilidades(s, REFRAO_PASSA_VEZ_S, id);
   aliviarCalor(c, 'habilidade');

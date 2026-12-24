@@ -43,6 +43,21 @@ export const AUSENCIAS: AusenciaDef[] = [
   { id: 'ceu-ravi', quem: 'ravi', regiao: 4, texto: 'Ravi soltou uma flecha para baixo e ficou contando. Desistiu no quatrocentos.' },
   { id: 'ceu-kira', quem: 'kira', regiao: 4, texto: 'Disseram a Kira que não dava para pular daquela pedra para a outra. Dava.' },
   { id: 'ceu-tome', quem: 'tome', regiao: 4, texto: 'Lá de cima Tomé reconheceu o telhado da capela. Acenou, por via das dúvidas.' },
+  // Relojoaria Parada
+  { id: 'relojoaria-bruna', quem: 'bruna', regiao: 5, texto: 'Bruna acertou o passo com um relógio parado. Marchou duas horas sem sair do lugar.' },
+  { id: 'relojoaria-tome', quem: 'tome', regiao: 5, texto: 'Tomé perguntou as horas a um cuco. Está até agora tentando encerrar a conversa.' },
+  { id: 'relojoaria-kira', quem: 'kira', regiao: 5, texto: 'Kira guardou cinco minutos no bolso. Diz que é para uma emergência.' },
+  { id: 'relojoaria-icaro', quem: 'icaro', regiao: 5, texto: 'Ícaro deu corda em si mesmo, por via das dúvidas. Não parou quieto desde então.' },
+  // Mar de Dentro
+  { id: 'mar-ravi', quem: 'ravi', regiao: 6, texto: 'Ravi pescou uma bota, um suspiro e meia conversa. Devolveu a conversa, que era particular.' },
+  { id: 'mar-lucia', quem: 'lucia', regiao: 6, texto: 'Lúcia cantou debaixo da água. As bolhas subiram e estouraram na ordem certa.' },
+  { id: 'mar-icaro', quem: 'icaro', regiao: 6, texto: 'O escudo de Ícaro boia. Ele ofereceu carona a todos e cobrou só de Kira.' },
+  { id: 'mar-tome', quem: 'tome', regiao: 6, texto: 'Tomé pôs uma concha no ouvido e ouviu alguém pondo uma concha no ouvido.' },
+  // O Avesso
+  { id: 'avesso-kira', quem: 'kira', regiao: 7, texto: 'Kira achou a porta dos fundos da torre. Do outro lado era a porta da frente.' },
+  { id: 'avesso-lucia', quem: 'lucia', regiao: 7, texto: 'Lúcia cantou de trás para a frente e o eco respondeu do jeito certo.' },
+  { id: 'avesso-bruna', quem: 'bruna', regiao: 7, texto: 'Bruna descobriu que aqui o pé esquerdo é o direito. Está reaprendendo a marchar.' },
+  { id: 'avesso-ravi', quem: 'ravi', regiao: 7, texto: 'O Silêncio sentou perto de Ravi para ouvir a viola. Foi o melhor público que ele já teve.' },
   // Dois a dois
   { id: 'par-avancar', quem: 'bruna', com: 'icaro', texto: 'Bruna e Ícaro disputaram quem ficava mais tempo de pé. Empataram sentados.' },
   { id: 'par-roda', quem: 'ravi', com: 'bruna', texto: 'Ravi desafinou a viola só para irritar Bruna. Ela errou o tempo só para responder. Ficou bom.' },

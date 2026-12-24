@@ -3,6 +3,7 @@ import {
   AFINACAO_VEZES,
   ANDARES_DUETO,
   BONUS_AFINACAO,
+  MEMORIA_BONUS_DUETO,
   MONSTROS_OFERENDA,
   MULT_ATORDOADO,
   MULT_OFERENDA,
@@ -17,13 +18,14 @@ import {
 import { DUETO_POR_ID, DUETOS, type DuetoDef } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { regiaoCompleta } from './memorias';
 import { temRefrao } from './refroes';
 import type { DuetoId, GameState, HeroiId } from './types';
 
 /** Quantos duetos podem estar escolhidos ao mesmo tempo. */
 export function vagasDeDueto(s: GameState): number {
   const recorde = Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
-  return ANDARES_DUETO.filter((a) => recorde >= a).length;
+  return ANDARES_DUETO.filter((a) => recorde >= a).length + s.metal.compras.dueto;
 }
 
 /** O outro herói de um dueto escolhido, ou null se ele não toca com ninguém. */
@@ -63,7 +65,7 @@ export function proximaAfinacao(s: GameState, id: DuetoId): number | null {
 }
 
 export function forcaDoDueto(s: GameState, id: DuetoId): number {
-  return 1 + BONUS_AFINACAO * afinacao(s, id);
+  return 1 + BONUS_AFINACAO * afinacao(s, id) + (regiaoCompleta(s, 6) ? MEMORIA_BONUS_DUETO : 0);
 }
 
 /** Alguém deixou a deixa, e este herói pode completar o dueto agora. */

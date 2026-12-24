@@ -32,7 +32,9 @@ describe('monstros', () => {
     expect(temaDoAndar(50).nome).toBe('Biblioteca Viva');
     expect(temaDoAndar(100).nome).toBe('Forja Rubra');
     expect(temaDoAndar(150).nome).toBe('Céu Partido');
-    expect(temaDoAndar(250).nome).toContain('Céu Partido ');
+    expect([151, 201, 301].map((a) => temaDoAndar(a).nome)).toEqual(['Relojoaria Parada', 'Mar de Dentro', 'O Avesso']);
+    expect(temaDoAndar(400).nome).toBe('O Avesso');
+    expect(temaDoAndar(401).nome).toBe('O Avesso, 2ª volta');
     expect(aparenciaInimigo(10, 0).nome).toBe('Rei Sapo');
   });
 });

@@ -20,6 +20,7 @@ export function devAndar(estado: GameState, delta: number): GameState {
   s.andarAtual = Math.max(1, s.andarAtual + delta);
   s.andarMax = Math.max(s.andarMax, s.andarAtual);
   s.estatisticas.andarMaxHistorico = Math.max(s.estatisticas.andarMaxHistorico, s.andarAtual);
+  s.metal.recorde = Math.max(s.metal.recorde, s.andarAtual);
   s.monstrosNoAndar = 0;
   s.combate.espera = 0;
   iniciarInimigo(s);

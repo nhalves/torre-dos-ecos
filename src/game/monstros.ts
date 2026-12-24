@@ -13,7 +13,7 @@ import {
   PASSIVA_KIRA_OURO,
 } from './config';
 import { temClasse } from './classes';
-import { REGENTE, SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
+import { REGENTE, TEMAS, type ChefeDef } from './data/temas';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
 import { bonusVila } from './vila';
@@ -60,12 +60,9 @@ export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(an
 export function temaDoAndar(andar: number): { nome: string; indice: number } {
   const indice = TEMAS.findIndex((t) => andar <= t.ate);
   const tema = TEMAS[indice];
-  let nome = tema.nome;
-  if (indice === TEMAS.length - 1 && andar > 200) {
-    const ciclo = Math.floor((andar - 201) / 100);
-    nome = `${tema.nome} ${SUFIXOS_TARDIOS[ciclo % SUFIXOS_TARDIOS.length]}${ciclo >= SUFIXOS_TARDIOS.length ? ` ${Math.floor(ciclo / SUFIXOS_TARDIOS.length) + 1}` : ''}`;
-  }
-  return { nome, indice };
+  // o Avesso não acaba: a cada cem andares ele começa de novo
+  const volta = indice === TEMAS.length - 1 ? Math.floor((andar - TEMAS[indice - 1].ate - 1) / 100) + 1 : 1;
+  return { nome: volta > 1 ? `${tema.nome}, ${volta}ª volta` : tema.nome, indice };
 }
 
 export function chefeDoAndar(andar: number): ChefeDef {

@@ -4,7 +4,7 @@ import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId, Refroes } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Refroes } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -59,6 +59,10 @@ export function refroesIniciais(): Refroes {
   return { meus: [], oferta: [], trocou: false, recorde: 1, estreia: true, sozinho: '', andares: 0, solos: 0, unissono: REFRAO_UNISSONO_A_CADA_S, conhecidos: [], despertos: [] };
 }
 
+export function metalInicial(): Metal {
+  return { bronze: 0, total: 0, refundicoes: 0, recorde: 1, compras: { refrao: 0, dueto: 0, solos: 0, liga: 0 } };
+}
+
 export function combateInicial(): Combate {
   return {
     hp: HP_BASE_MONSTRO,
@@ -90,6 +94,8 @@ export function combateInicial(): Combate {
     melodia: [],
     melodiaFeitas: 0,
     melodiaEspera: 0,
+    tempo: 0,
+    mare: 0,
   };
 }
 
@@ -124,6 +130,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     mercador: { volta: 0, visitas: 0, visita: null },
     classes: classesIniciais(),
     refroes: refroesIniciais(),
+    metal: metalInicial(),
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,

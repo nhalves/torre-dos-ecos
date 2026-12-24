@@ -98,6 +98,27 @@ describe('save da versão 1 no jogo 2.0', () => {
     expect(desserializar(JSON.stringify({ ...antigo(), versaoSave: 99 }))).toEqual({ ok: false, motivo: 'versaoNova' });
   });
 
+  it('na v15 o recorde de sempre vale para a primeira fundição, e valores estranhos são cortados', () => {
+    const v14 = JSON.parse(serializar(criarEstadoInicial(0)));
+    v14.versaoSave = 14;
+    v14.andarAtual = v14.andarMax = 40;
+    v14.estatisticas.andarMaxHistorico = 312;
+    v14.ecos = 55;
+    delete v14.metal;
+    delete v14.combate.tempo;
+    delete v14.combate.mare;
+    const r = desserializar(JSON.stringify(v14), 0);
+    if (!r.ok) throw new Error('não carregou');
+    expect(r.estado.metal).toEqual({ bronze: 0, total: 0, refundicoes: 0, recorde: 312, compras: { refrao: 0, dueto: 0, solos: 0, liga: 0 } });
+    expect(r.estado).toMatchObject({ ecos: 55, andarMax: 40, combate: { tempo: 0, mare: 0 } });
+    const v15 = JSON.parse(serializar(r.estado));
+    v15.metal.compras = { refrao: 9, dueto: 9, solos: -1, liga: 2.5 };
+    v15.duetos = ['roda', 'oferenda', 'missa'];
+    const q = desserializar(JSON.stringify(v15), 0);
+    if (!q.ok) throw new Error('não carregou');
+    expect(q.estado.metal.compras).toEqual({ refrao: 1, dueto: 1, solos: 0, liga: 2 });
+  });
+
   it('save da versão 4 ganha expedições e eco vazios', () => {
     const v4 = JSON.parse(serializar(criarEstadoInicial(0)));
     v4.versaoSave = 4;

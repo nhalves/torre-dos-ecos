@@ -52,7 +52,7 @@ describe('partitura do Sino', () => {
     s.arvoreEcos.sorte = 5;
     expect(podeComprarNo(s, 'ronda')).toBe(true);
     s = comprarNo(s, 'ronda');
-    expect(travaDoNo(s, 'caravana')).toEqual({ tipo: 'outroSolo', id: 'ronda' });
+    expect(travaDoNo(s, 'caravana')).toEqual({ tipo: 'outroSolo', ids: ['ronda'] });
     expect(comprarNo(s, 'caravana')).toBe(s);
   });
 

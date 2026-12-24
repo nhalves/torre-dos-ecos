@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 14;
+export const VERSAO_SAVE = 15;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -98,6 +98,7 @@ export const RECARGA_PORTA = 0.5;
 // ---- Refrões ----
 export const REFROES_POR_SUBIDA = 6;
 export const ANDARES_REFRAO_ESTREIA = [18, 30, 35, 40, 45, 50]; // na primeira subida da vida
+export const FRACAO_SETIMO_REFRAO = 0.7;
 export const FRACOES_REFRAO = [0.1, 0.2, 0.35, 0.5, 0.65, 0.8]; // do recorde com que a subida começou
 export const RECORDE_MINIMO_REFRAO = 40; // recorde baixo não faz os refrões chegarem todos juntos
 export const REFROES_PARA_DESPERTAR = 3;
@@ -169,6 +170,17 @@ export const SINOS_MELODIA = 3;
 export const MELODIA_NOTAS = 4;
 export const SEGUNDOS_MELODIA = 6;
 export const MELODIA_ESPERA_S = 4;
+// Relojoaria Parada: o tempo corre e se arrasta, e o anel vai junto
+export const TEMPO_FASE_S = 9;
+export const TEMPO_CORRE_DANO = 1.5;
+export const TEMPO_ARRASTA_RELOGIO = 0.5; // velocidade do relógio dos chefes
+export const TEMPO_ANDAMENTO = { corre: 1.3, arrasta: 0.72 }; // da música e do anel
+// Mar de Dentro: a maré decide quem bate mais
+export const MARE_FASE_S = 10;
+export const MARE_DANO = 2;
+export const MARE_HABILIDADE = 1.5;
+// O Avesso: a cada tantos andares, outro par de regras
+export const ANDARES_POR_PAR = 10;
 
 // ---- Memórias (bônus de região completa) ----
 export const MEMORIA_BONUS_DANO = 0.1; // Porão
@@ -176,6 +188,9 @@ export const MEMORIA_BONUS_TEMPO_CHEFE = 2; // Salões
 export const MEMORIA_BONUS_RECARGA = 0.1; // Biblioteca
 export const MEMORIA_BONUS_OURO = 0.15; // Forja
 export const MEMORIA_BONUS_ECOS = 0.1; // Céu
+export const MEMORIA_BONUS_ACERTO = 0.25; // Relojoaria: golpes no anel
+export const MEMORIA_BONUS_DUETO = 0.25; // Mar
+export const MEMORIA_BONUS_BRONZE = 2; // Avesso: a mais em cada refundição
 
 // ---- Eco da subida anterior ----
 export const ECO_ALCANCE = 0.9; // luta junto até 90% do andar em que a última subida terminou
@@ -319,6 +334,13 @@ export const SEGUNDOS_NOTA_CHEIA = 8;
 export const RONDA_ESPERA_S = 15;
 export const BONUS_RONDA = 0.5;
 export const BONUS_CARAVANA = 0.15; // por herói em viagem
+
+// ---- Refundir o Sino ----
+export const ANDAR_REFUNDIR = 250; // nesta volta, e só depois do final da história
+export const BRONZE_ANDAR_DESCONTO = 200;
+export const BRONZE_DIVISOR = 10; // 1 Bronze a cada 10 andares acima do desconto
+export const BONUS_ECOS_BRONZE = 0.05; // Ecos a mais por Bronze já ganho, gasto ou não
+export const BONUS_LIGA = 0.2; // dano por nível
 
 // ---- Conquistas (GDD §11) ----
 export const BONUS_POR_CONQUISTA = 0.01;

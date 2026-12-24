@@ -3,6 +3,7 @@ import {
   BATEDOR_CRITICO,
   BONUS_CARAVANA,
   BONUS_FURIA,
+  BONUS_LIGA,
   BONUS_POR_CONQUISTA,
   BONUS_POR_VOZ,
   CAPELAO_DANO,
@@ -97,7 +98,8 @@ export function multDanoGlobal(s: GameState): number {
   const caravana = s.arvoreEcos.caravana > 0 ? 1 + BONUS_CARAVANA * s.expedicoes.filter((e) => e.resta > 0).length : 1;
   const vozes = 1 + BONUS_POR_VOZ * s.vozes;
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
-  return tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
+  return liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */

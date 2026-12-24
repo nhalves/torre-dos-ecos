@@ -9,10 +9,10 @@ export interface ChefeDef {
 }
 
 /** Regra própria da região (a lógica está em regras.ts). */
-export type RegraId = 'sumir' | 'copiar' | 'calor' | 'melodia';
+export type RegraId = 'sumir' | 'copiar' | 'calor' | 'melodia' | 'tempo' | 'mare';
 
 export interface RegraDef {
-  id: RegraId;
+  id: RegraId | 'pares';
   nome: string;
   texto: string;
 }
@@ -68,7 +68,7 @@ export const TEMAS: Tema[] = [
     ],
   },
   {
-    ate: Infinity,
+    ate: 150,
     nome: 'Céu Partido',
     regra: { id: 'melodia', nome: 'Sinos soltos', texto: 'Toque os três sinos na ordem mostrada. A melodia completa vira um golpe forte.' },
     arte: ['monstro-faisca', 'monstro-vortice', 'monstro-grifo', 'monstro-olho', 'monstro-tempestade'],
@@ -78,7 +78,60 @@ export const TEMAS: Tema[] = [
       { arte: 'chefe-vazio', nome: 'Eco do Vazio', golpe: 'engolir', golpeNome: 'Apagar o instante' },
     ],
   },
+  {
+    ate: 200,
+    nome: 'Relojoaria Parada',
+    regra: { id: 'tempo', nome: 'O tempo tropeça', texto: 'O anel corre e se arrasta. Quando corre, o grupo bate 50% mais. Quando se arrasta, o relógio do chefe anda pela metade.' },
+    arte: ['monstro-cuco', 'monstro-corda', 'monstro-pendulo', 'monstro-engrenagem', 'monstro-ampulheta'],
+    nomes: ['Cuco Atrasado', 'Sapo de Corda', 'Pêndulo Torto', 'Roda Dentada', 'Ampulheta Rachada'],
+    chefes: [
+      { arte: 'chefe-relojoeiro', nome: 'Relojoeiro Parado', golpe: 'engolir', golpeNome: 'Adiantar os ponteiros' },
+      { arte: 'chefe-carrilhao', nome: 'Carrilhão Cego', golpe: 'silencio', golpeNome: 'Bater a hora errada' },
+    ],
+  },
+  {
+    ate: 300,
+    nome: 'Mar de Dentro',
+    regra: { id: 'mare', nome: 'A maré escolhe', texto: 'Na maré cheia, Ravi, Lúcia e Ícaro batem em dobro. Na vazante é a vez de Bruna, Tomé e Kira. As habilidades deles também crescem.' },
+    arte: ['monstro-agua', 'monstro-caranguejo', 'monstro-lanterna', 'monstro-concha', 'monstro-arraia'],
+    nomes: ['Água-viva Surda', 'Caranguejo de Âncora', 'Peixe-lanterna', 'Concha que Escuta', 'Arraia de Vidro'],
+    chefes: [
+      { arte: 'chefe-farol', nome: 'Faroleiro Afogado', golpe: 'escudo', golpeNome: 'Fechar a neblina' },
+      { arte: 'chefe-baleia', nome: 'Baleia sem Canto', golpe: 'cura', golpeNome: 'Engolir a maré' },
+    ],
+  },
+  {
+    ate: Infinity,
+    nome: 'O Avesso',
+    regra: { id: 'pares', nome: 'Tudo em dobro', texto: 'Aqui valem duas regras de uma vez, e o par muda a cada dez andares.' },
+    arte: ['monstro-mascara', 'monstro-sombra', 'monstro-novelo', 'monstro-espelho', 'monstro-mudo'],
+    nomes: ['Cara de Costura', 'Sombra sem Dono', 'Novelo Aflito', 'Espelho Torto', 'Eco Mudo'],
+    chefes: [
+      { arte: 'chefe-costureira', nome: 'Costureira do Avesso', golpe: 'escudo', golpeNome: 'Dobrar o pano' },
+      { arte: 'chefe-silencio', nome: 'O Silêncio', golpe: 'silencio', golpeNome: 'Não dizer nada' },
+    ],
+  },
 ];
+
+/** Os pares de regras do Avesso, um a cada dez andares. */
+export const PARES_DO_AVESSO: [RegraId, RegraId][] = [
+  ['sumir', 'calor'],
+  ['mare', 'melodia'],
+  ['copiar', 'tempo'],
+  ['calor', 'mare'],
+  ['tempo', 'melodia'],
+  ['copiar', 'sumir'],
+];
+
+/** Uma linha por regra, para quem está no Avesso. */
+export const REGRA_CURTA: Record<RegraId, string> = {
+  sumir: 'Somem e voltam',
+  copiar: 'Copiam você',
+  calor: 'O calor sobe',
+  melodia: 'Sinos soltos',
+  tempo: 'O tempo tropeça',
+  mare: 'A maré escolhe',
+};
 
 /** Chefe do andar 150 e de cada 50 depois dele. Conhece os golpes de todos os outros. */
 export const REGENTE: ChefeDef = {
@@ -93,8 +146,6 @@ export const REGENTE: ChefeDef = {
     { golpe: 'cura', golpeNome: 'Do começo, por favor' },
   ],
 };
-
-export const SUFIXOS_TARDIOS = ['Antigo', 'Ancestral', 'Primordial', 'Eterno', 'Infinito'];
 
 export const EFEITO_GOLPE: Record<GolpeId, string> = {
   engolir: 'Tira 3 s do seu relógio',

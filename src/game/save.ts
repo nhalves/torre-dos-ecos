@@ -1,4 +1,4 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
@@ -8,6 +8,8 @@ import { DESAFIOS, IDS_DESAFIOS } from './data/desafios';
 import { VOZES } from './data/regente';
 import { DUETO_POR_ID, DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
+import { METAIS } from './data/metal';
+import { vagasDeDueto } from './duetos';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
@@ -22,6 +24,7 @@ function ehObjeto(v: unknown): v is Obj {
 
 /** Teto de segurança para notas sem limite: 2^60 Ecos é inalcançável jogando. */
 const NIVEL_NOTA_MAX = 60;
+const NIVEL_LIGA_MAX = 1000;
 
 const SLOTS = ['arma', 'armadura', 'amuleto'];
 
@@ -51,12 +54,12 @@ function expedicoesValidas(fonte: unknown[]): Expedicao[] {
   return r;
 }
 
-/** No máximo dois, sem herói repetido. */
+/** No máximo três, sem herói repetido (as vagas de verdade são conferidas no fim da leitura). */
 function duetosValidos(fonte: unknown[]): DuetoId[] {
   const r: DuetoId[] = [];
   for (const d of DUETOS) {
     const ocupado = r.some((x) => DUETO_POR_ID[x].par.some((h) => d.par.includes(h)));
-    if (fonte.includes(d.id) && !ocupado && r.length < ANDARES_DUETO.length) r.push(d.id);
+    if (fonte.includes(d.id) && !ocupado && r.length < ANDARES_DUETO.length + 1) r.push(d.id);
   }
   return r;
 }
@@ -98,7 +101,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
     if (chave === 'duetos') return duetosValidos(fonte);
-    if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA);
+    if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1);
     if (chave === 'oferta') return refroesValidos(fonte).slice(0, 3);
     if (chave === 'conhecidos') return refroesValidos(fonte);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
@@ -160,6 +163,11 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   13: (s) => {
     const e = ehObjeto(s.estatisticas) ? s.estatisticas : {};
     return { ...s, refroes: { recorde: Number(e.andarMaxHistorico) || 1, estreia: !Number(e.prestigios) } };
+  },
+  // v15: Relojoaria, Mar e Avesso, e o Bronze do Sino refundido. O recorde de sempre vale para a primeira fundição.
+  14: (s) => {
+    const e = ehObjeto(s.estatisticas) ? s.estatisticas : {};
+    return { ...s, metal: { recorde: Number(e.andarMaxHistorico) || 1 } };
   },
 };
 
@@ -226,6 +234,12 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     const ref = estado.refroes;
     if (!ESTILOS.some((x) => x.id === ref.sozinho)) ref.sozinho = '';
     ref.oferta = ref.oferta.filter((id) => !ref.meus.includes(id));
+    const { metal } = estado;
+    for (const m of METAIS) metal.compras[m.id] = Math.min(m.max ?? NIVEL_LIGA_MAX, Math.floor(metal.compras[m.id]));
+    metal.recorde = Math.max(estado.andarMax, metal.recorde);
+    estado.duetos = estado.duetos.slice(0, vagasDeDueto(estado));
+    if (estado.combate.tempo >= 2 * TEMPO_FASE_S) estado.combate.tempo = 0;
+    if (estado.combate.mare >= 2 * MARE_FASE_S) estado.combate.mare = 0;
     estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
     estado.mercador.visitas = Math.floor(estado.mercador.visitas);
     estado.andarAtual = Math.floor(estado.andarAtual);

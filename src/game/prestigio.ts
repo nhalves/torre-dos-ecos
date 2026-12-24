@@ -16,6 +16,7 @@ import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } f
 import { ehAndarChefe } from './monstros';
 import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
+import { multEcosDoBronze } from './metal';
 import { recomecarRefroes } from './refroes';
 import { regiaoCompleta } from './memorias';
 import { finalVisto, proximaMeta } from './desafios';
@@ -34,7 +35,7 @@ export function ecosPorAndar(andarMax: number): number {
 
 /** Ecos de quem tocar o Sino tendo chegado a este andar, com o bônus das memórias do Céu Partido. */
 function ecosNoAndar(s: GameState, andar: number): number {
-  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira));
+  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {
@@ -76,6 +77,13 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.ecos += ganho;
   s.estatisticas.ecosTotais += ganho;
   s.estatisticas.prestigios++;
+  s.desafio = desafio;
+  voltarAoPe(s, agora);
+  return s;
+}
+
+/** O pé da escada: o que toda subida nova zera (rascunho mutável). */
+export function voltarAoPe(s: GameState, agora: number): void {
   s.estatisticas.ouroNaRun = 0;
   s.estatisticas.inicioRun = agora;
   s.ouro = ouroInicialRun(s);
@@ -87,9 +95,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.recargas = recargasIniciais();
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
-  s.desafio = desafio;
   recomecarRefroes(s);
   s.combate = combateInicial();
   iniciarInimigo(s);
-  return s;
 }

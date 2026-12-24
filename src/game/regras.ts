@@ -2,12 +2,14 @@
 import {
   ALIVIO_CALOR_HABILIDADE,
   ALIVIO_CALOR_PERFEITO,
+  ANDARES_POR_PAR,
   AVISO_GOLPE_S,
   CALOR_MAX,
   CALOR_PENALIDADE,
   CALOR_POR_S,
   EXPOSTO_S,
   INTERVALO_SUMIR_S,
+  MARE_FASE_S,
   MELODIA_ESPERA_S,
   MELODIA_NOTAS,
   MULT_EXPOSTO,
@@ -15,19 +17,49 @@ import {
   SEGUNDOS_MELODIA,
   SINOS_MELODIA,
   SUMIDO_S,
+  TEMPO_FASE_S,
 } from './config';
 import { HABILIDADES } from './data/habilidades';
-import { TEMAS, type RegraId } from './data/temas';
+import { PARES_DO_AVESSO, TEMAS, type RegraId } from './data/temas';
 import { chefeDoAndar, temaDoAndar } from './monstros';
 import type { Combate, EventoJogo, GameState, GolpeId, HeroiId } from './types';
 
-export function regraDoAndar(andar: number): RegraId | null {
-  return TEMAS[temaDoAndar(andar).indice].regra?.id ?? null;
+/** Nenhuma no Porão, uma em cada região e duas no Avesso. */
+export function regrasDoAndar(andar: number): readonly RegraId[] {
+  const { indice } = temaDoAndar(andar);
+  const id = TEMAS[indice].regra?.id;
+  if (!id) return [];
+  if (id !== 'pares') return [id];
+  const par = Math.floor((andar - TEMAS[indice - 1].ate - 1) / ANDARES_POR_PAR);
+  return PARES_DO_AVESSO[par % PARES_DO_AVESSO.length];
 }
 
-/** A regra que vale na luta de agora: dentro de uma câmara, nenhuma. */
-export function regraAtual(s: GameState): RegraId | null {
-  return s.camaras.luta ? null : regraDoAndar(s.andarAtual);
+/** Se a regra vale na luta de agora. Dentro de uma câmara, nenhuma vale. */
+export function temRegra(s: GameState, regra: RegraId): boolean {
+  return !s.camaras.luta && regrasDoAndar(s.andarAtual).includes(regra);
+}
+
+// ---------- O tempo e a maré: ciclos de duas fases que não param entre um monstro e outro ----------
+
+export const tempoCorre = (s: GameState): boolean => temRegra(s, 'tempo') && s.combate.tempo < TEMPO_FASE_S;
+export const tempoArrasta = (s: GameState): boolean => temRegra(s, 'tempo') && s.combate.tempo >= TEMPO_FASE_S;
+export const mareCheia = (s: GameState): boolean => s.combate.mare < MARE_FASE_S;
+
+const DA_MARE_CHEIA: readonly HeroiId[] = ['ravi', 'lucia', 'icaro'];
+
+/** A maré de agora está do lado deste herói. */
+export function naMare(s: GameState, id: HeroiId): boolean {
+  return temRegra(s, 'mare') && DA_MARE_CHEIA.includes(id) === mareCheia(s);
+}
+
+const ateVirar = (v: number, fase: number) => (v < fase ? fase - v : 2 * fase - v);
+
+/** Anda no ciclo e avisa se a fase virou. */
+function andarCiclo(v: number, fase: number, dt: number): { v: number; virou: boolean } {
+  const n = v + dt;
+  if (v < fase && n >= fase - 1e-9) return { v: fase, virou: true };
+  if (n >= 2 * fase - 1e-9) return { v: 0, virou: true };
+  return { v: n, virou: false };
 }
 
 /** Zera o que pertence à luta anterior. A melodia continua de um monstro para o outro. */
@@ -52,24 +84,39 @@ export function nivelCalor(c: Combate): number {
 
 /** Segundos até a regra mudar o dano: a simulação para exatamente ali. */
 export function ateMudarRegra(s: GameState): number {
+  if (s.camaras.luta) return Infinity;
   const c = s.combate;
-  const regra = regraAtual(s);
-  if (regra === 'sumir') {
-    if (c.sumido > 0) return c.sumido;
-    if (c.exposto > 0) return c.exposto;
-    return c.aviso > 0 ? Infinity : c.sumirEm;
+  let t = Infinity;
+  for (const regra of regrasDoAndar(s.andarAtual)) {
+    if (regra === 'sumir') t = Math.min(t, c.sumido > 0 ? c.sumido : c.exposto > 0 ? c.exposto : c.aviso > 0 ? Infinity : c.sumirEm);
+    else if (regra === 'calor' && nivelCalor(c) < CALOR_MAX) t = Math.min(t, Math.max(1e-6, (nivelCalor(c) + 1 - c.calor) / CALOR_POR_S));
+    else if (regra === 'tempo') t = Math.min(t, ateVirar(c.tempo, TEMPO_FASE_S));
+    else if (regra === 'mare') t = Math.min(t, ateVirar(c.mare, MARE_FASE_S));
   }
-  if (regra === 'calor' && nivelCalor(c) < CALOR_MAX) return Math.max(1e-6, (nivelCalor(c) + 1 - c.calor) / CALOR_POR_S);
-  return Infinity;
+  return t;
 }
 
-/** Passa o tempo da regra. Quem chama garante que `dt` não atravessa uma mudança. */
+/** Passa o tempo das regras. Quem chama garante que `dt` não atravessa uma mudança. */
 export function passarRegra(s: GameState, dt: number, eventos: EventoJogo[]): void {
+  if (s.camaras.luta) return;
   const c = s.combate;
+  for (const regra of regrasDoAndar(s.andarAtual)) {
+    if (regra === 'calor') c.calor = Math.min(CALOR_MAX, c.calor + dt * CALOR_POR_S);
+    else if (regra === 'sumir') passarSumico(c, dt, eventos);
+    else if (regra === 'tempo') {
+      const r = andarCiclo(c.tempo, TEMPO_FASE_S, dt);
+      c.tempo = r.v;
+      if (r.virou) eventos.push({ tipo: 'tempoMudou', corre: r.v < TEMPO_FASE_S });
+    } else if (regra === 'mare') {
+      const r = andarCiclo(c.mare, MARE_FASE_S, dt);
+      c.mare = r.v;
+      if (r.virou) eventos.push({ tipo: 'mareMudou', cheia: r.v < MARE_FASE_S });
+    }
+  }
+}
+
+function passarSumico(c: Combate, dt: number, eventos: EventoJogo[]): void {
   const resta = (v: number) => (v - dt > 1e-9 ? v - dt : 0);
-  const regra = regraAtual(s);
-  if (regra === 'calor') c.calor = Math.min(CALOR_MAX, c.calor + dt * CALOR_POR_S);
-  if (regra !== 'sumir') return;
   if (c.sumido > 0) {
     c.sumido = resta(c.sumido);
     if (c.sumido > 0) return;
@@ -95,7 +142,7 @@ export function aliviarCalor(c: Combate, causa: 'perfeito' | 'habilidade'): void
 /** Biblioteca: o inimigo começa a copiar a habilidade que acabou de ver. */
 export function comecarCopia(s: GameState, id: HeroiId, eventos: EventoJogo[]): void {
   const c = s.combate;
-  if (regraAtual(s) !== 'copiar' || c.hp <= 0 || c.aviso > 0 || c.atordoado > 0) return;
+  if (!temRegra(s, 'copiar') || c.hp <= 0 || c.aviso > 0 || c.atordoado > 0) return;
   c.copiando = id;
   c.aviso = AVISO_GOLPE_S;
   eventos.push({ tipo: 'golpeAnunciado' });
@@ -123,7 +170,7 @@ export function novaMelodia(rng: () => number): number[] {
  */
 export function tocarNota(s: GameState, sino: number, rng: () => number, eventos: EventoJogo[]): number {
   const c = s.combate;
-  if (regraAtual(s) !== 'melodia' || c.melodiaEspera > 0 || c.melodia.length !== MELODIA_NOTAS) return 0;
+  if (!temRegra(s, 'melodia') || c.melodiaEspera > 0 || c.melodia.length !== MELODIA_NOTAS) return 0;
   if (c.melodia[c.melodiaFeitas] !== sino) {
     // errar já conta como primeira nota, se servir
     c.melodiaFeitas = c.melodia[0] === sino ? 1 : 0;

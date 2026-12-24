@@ -9,6 +9,7 @@ import {
   ESCUDO_S,
   INTERVALO_GOLPE_S,
   MAX_ABATES_POR_PASSO,
+  MEMORIA_BONUS_ACERTO,
   MULT_CRITICO,
   MULT_OFERENDA,
   NOTA_CHEIA_A_CADA,
@@ -32,6 +33,7 @@ import {
   SOLISTA_ACERTO,
   SOLISTA_POR_ACERTO_S,
   TEMPO_APOS_CHEFE_S,
+  TEMPO_ARRASTA_RELOGIO,
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
 } from './config';
@@ -44,12 +46,12 @@ import { chanceCritico, danoToque, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
 import { forcaAutomatica, multAcerto, sequenciaMax } from './partitura';
-import { proximaCena, vozDevolvida } from './memorias';
+import { proximaCena, regiaoCompleta, vozDevolvida } from './memorias';
 import { conferirDesafio } from './desafios';
 import { chanceDourado, despertou, monstrosPorAndar, multOuroRefroes, temRefrao } from './refroes';
 import { ganharOuro } from './ouro';
 import { forcaDoEco } from './ecoAnterior';
-import { aliviarCalor, ateMudarRegra, golpeAtual, novaMelodia, passarRegra, prepararRegra, regraAtual, tocarNota } from './regras';
+import { aliviarCalor, ateMudarRegra, golpeAtual, novaMelodia, passarRegra, prepararRegra, tempoArrasta, temRegra, tocarNota } from './regras';
 import { cobrirGrupo, perderCamara, pisoDaVida, responderAoGolpe, segurarVida, vencerCamara } from './camaras';
 import type { EventoJogo, GameState, HeroiId, Ritmo } from './types';
 
@@ -74,7 +76,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
     if (temRefrao(s, 'abertura')) s.recargas = recargasIniciais();
   }
   prepararRegra(s);
-  if (regraAtual(s) === 'melodia' && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
+  if (temRegra(s, 'melodia') && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
 
 function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
@@ -87,6 +89,7 @@ function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
     eventos.push({ tipo: 'novoAndar', andar: s.andarAtual });
     conferirDesafio(s, eventos);
   }
+  s.metal.recorde = Math.max(s.metal.recorde, s.andarAtual);
   const recorde = s.estatisticas.andarMaxHistorico;
   if (s.andarAtual > recorde) s.estatisticas.andarMaxHistorico = s.andarAtual;
   if (recorde < ANDAR_CAMARAS && s.andarAtual >= ANDAR_CAMARAS) eventos.push({ tipo: 'camarasAbertas' });
@@ -219,7 +222,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       continue;
     }
     const chefe = c.chefeTempoRestante !== null;
-    const relogio = despertou(s, 'coro') ? REFRAO_RELOGIO : 1;
+    const relogio = (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1);
     const dps = dpsEfetivo(s);
     let trecho = t;
     if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s)) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
@@ -285,7 +288,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   const critico = ritmo === 'perfeito' || c.certeira > 0 || rng() < chanceCritico(s);
   let mult = critico ? MULT_CRITICO : 1;
   if (ritmo === 'perfeito') {
-    mult = multAcerto(s) * (1 + BONUS_SEQUENCIA * Math.min(c.sequencia, sequenciaMax(s)));
+    mult = multAcerto(s) * (regiaoCompleta(s, 5) ? 1 + MEMORIA_BONUS_ACERTO : 1) * (1 + BONUS_SEQUENCIA * Math.min(c.sequencia, sequenciaMax(s)));
     if (temRefrao(s, 'doisTempos')) mult *= REFRAO_DOBRO_BATIDAS;
     c.sequencia += temRefrao(s, 'doisTempos') ? 2 : 1;
     c.sequenciaTempo = TEMPO_SEQUENCIA_S * (temRefrao(s, 'bis') ? 3 : 1);

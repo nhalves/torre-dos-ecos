@@ -2,6 +2,8 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
 import type { GameState, HeroiId } from '../game/types';
+import { TEMPO_ANDAMENTO } from '../game/config';
+import { tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
@@ -73,7 +75,8 @@ function montar(): Mesa {
 function musicaDaLuta(s: GameState): EstadoMusical {
   const { luta } = s.camaras;
   if (luta) return { regiao: CAMARA_POR_PORTA[luta.porta].regiao, chefe: true };
-  return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null };
+  const andamento = tempoCorre(s) ? TEMPO_ANDAMENTO.corre : tempoArrasta(s) ? TEMPO_ANDAMENTO.arrasta : 1;
+  return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null, andamento };
 }
 
 /** Cada herói novo entra na música com calma. */
@@ -81,7 +84,8 @@ function acompanharJogo(s: GameState): void {
   if (!mesa) return;
   const { ctx, musica, efeitos, ganhos } = mesa;
   const t = ctx.currentTime;
-  musical = musicaDaLuta(s);
+  // o andamento só vira quando o anel fecha, para ele nunca dar um salto
+  musical = { ...musicaDaLuta(s), andamento: musical.andamento };
   const c = s.configuracoes;
   musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
@@ -101,7 +105,9 @@ function agendar(): void {
   acompanharJogo(s);
   const { ctx, canais } = mesa;
   if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
+  const { andamento } = musicaDaLuta(s);
   while (proximo < ctx.currentTime + 0.25) {
+    if (passo % PASSOS_DO_ANEL === 0) musical.andamento = andamento;
     if (s.configuracoes.volumeMusica > 0) agendarPasso(ctx, canais, musical, passo, proximo);
     proximo += segundosPorPasso(musical);
     passo++;
@@ -182,6 +188,19 @@ function tocarEfeito(e: EventoCena): void {
       badalada(ctx, d, t + 0.8, 220, 0.5, 2.5);
       break;
     }
+    case 'tempoMudou':
+      // corda dada depressa, ou a corda acabando
+      [0, 1, 2, 3].forEach((i) => bigorna(ctx, d, t + (e.corre ? 0.2 - i * i * 0.015 : i * i * 0.05), 0.22, 1900 + (e.corre ? i : -i) * 160));
+      break;
+    case 'mareMudou':
+      sopro(ctx, d, t, 0.3, 0.9, e.cheia ? 200 : 1100, e.cheia ? 1100 : 200, 'lowpass');
+      vidro(ctx, d, e.cheia ? 81 : 69, t + 0.15, 0.7, 1.2);
+      break;
+    case 'refundiu':
+      sopro(ctx, d, t, 0.5, 1.6, 200, 1400, 'lowpass');
+      [0.9, 1.25, 1.6].forEach((q, i) => bigorna(ctx, d, t + q, 0.9, 620 + i * 90));
+      badalada(ctx, d, t + 2.1, 147, 1, 6);
+      break;
     case 'refraoChegou':
       [69, 74, 78].forEach((n, i) => marimba(ctx, d, n, t + i * 0.11, 0.9));
       break;

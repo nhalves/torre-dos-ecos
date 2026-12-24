@@ -167,6 +167,8 @@ export interface Combate {
   melodia: number[]; // sinos a tocar, em ordem
   melodiaFeitas: number;
   melodiaEspera: number;
+  tempo: number; // segundos no ciclo em que o tempo corre e se arrasta
+  mare: number; // segundos no ciclo da maré
 }
 
 /** golpe = defenda no anel; pausa = nada acontece; finta = golpe falso, não toque. */
@@ -221,6 +223,18 @@ export interface Mercador {
   visita: VisitaMercador | null;
 }
 
+/** O que o Bronze compra. */
+export type MetalId = 'refrao' | 'dueto' | 'solos' | 'liga';
+
+/** Segundo recomeço: o Sino derretido e fundido de novo. */
+export interface Metal {
+  bronze: number; // na mão
+  total: number; // já ganho, gasto ou não: aumenta os Ecos
+  refundicoes: number;
+  recorde: number; // andar mais alto desde a última fundição
+  compras: Record<MetalId, number>;
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -251,6 +265,7 @@ export interface GameState {
   mercador: Mercador;
   classes: Classes;
   refroes: Refroes;
+  metal: Metal;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -273,6 +288,8 @@ export type EventoJogo =
   | { tipo: 'novoAndar'; andar: number }
   | { tipo: 'sumiu' }
   | { tipo: 'reapareceu' }
+  | { tipo: 'tempoMudou'; corre: boolean }
+  | { tipo: 'mareMudou'; cheia: boolean }
   | { tipo: 'nota'; sino: number; certa: boolean }
   | { tipo: 'melodia'; dano: number }
   | { tipo: 'notaCheia'; dano: number }
@@ -291,6 +308,7 @@ export type EventoJogo =
   | { tipo: 'camaraPerdida'; porta: Slot; nivel: number; motivo: 'folego' | 'tempo'; restava: number }
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
   | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null; chave: boolean }
+  | { tipo: 'refundiu'; bronze: number }
   | { tipo: 'classe'; id: ClasseId }
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }

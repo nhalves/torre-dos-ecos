@@ -65,6 +65,36 @@ export const COLECOES: ColecaoDef[] = [
       { id: 'ceu4', andar: 146, titulo: 'A coroa', texto: 'Ela fez a coroa com lascas do Sino e a batuta com o que sobrou do badalo. Não tem rosto porque seis rostos não cabem em um. Rege cada subida esperando a que termine de outro jeito.' },
     ],
   },
+  {
+    bonus: 'Golpes no anel 25% mais fortes',
+    icone: 'alvo',
+    memorias: [
+      { id: 'relojoaria1', andar: 156, titulo: 'Nove e doze', texto: 'Todos os relógios daqui marcam nove e doze, a hora em que o Sino rachou. O Relojoeiro continua dando corda, um por um, por educação.' },
+      { id: 'relojoaria2', andar: 167, titulo: 'A encomenda', texto: 'A cidade pediu um relógio que nunca passasse da meia-noite, para a festa não acabar. O Relojoeiro avisou que dava para fazer. Avisou também que ninguém ia gostar.' },
+      { id: 'relojoaria3', andar: 179, titulo: 'O tempo de Ícaro', texto: 'Numa gaveta com o nome de Ícaro estava guardado o instante que ele esperou antes de tocar a retirada. Cabia na palma da mão. Ele achava que tinha sido muito maior.' },
+      { id: 'relojoaria4', andar: 193, titulo: 'Tique sem taque', texto: 'Cada relógio perdeu o taque e ficou só com o tique. A água que pinga do teto cai no intervalo certinho. O som desceu daqui para algum lugar com muita água.' },
+    ],
+  },
+  {
+    bonus: 'Duetos 25% mais fortes',
+    icone: 'alvorada',
+    memorias: [
+      { id: 'mar1', andar: 212, titulo: 'De onde vem a água', texto: 'Quando a cidade ficou muda, tudo que as pessoas iam dizer e não disseram precisou ir para algum lugar. Escorreu para cá. É por isso que o mar tem gosto de choro e, às vezes, de piada.' },
+      { id: 'mar2', andar: 236, titulo: 'O farol', texto: 'O Faroleiro acendia a luz para quem enxergava e tocava a buzina para quem não enxergava. Quando a buzina calou, ele desceu na água para avisar os barcos de perto.' },
+      { id: 'mar3', andar: 261, titulo: 'A nota mais grave', texto: 'A Baleia cantava tão grave que a cidade sentia no chão e achava que era fome. Hoje todo mundo janta na hora certa e continua com a impressão de que falta alguma coisa.' },
+      { id: 'mar4', andar: 288, titulo: 'Garrafa com recado', texto: 'Dentro da garrafa havia um "boa noite" que Bruna não chegou a dar ao último soldado da fila. Ela tirou a rolha devagar, para não derramar.' },
+    ],
+  },
+  {
+    bonus: '+2 de Bronze ao refundir o Sino',
+    icone: 'sino',
+    memorias: [
+      { id: 'avesso1', andar: 312, titulo: 'A costura', texto: 'Vista do avesso, a torre é um pano. Os andares estão presos uns nos outros por uma linha só, e a linha é de bronze.' },
+      { id: 'avesso2', andar: 334, titulo: 'Os outros seis', texto: 'Do lado de cá, seis pessoas descem a escada na mesma hora em que vocês sobem. Kira jura que uma delas acenou primeiro.' },
+      { id: 'avesso3', andar: 362, titulo: 'Um minuto', texto: 'O Silêncio não veio roubar nada. Na noite da festa alguém pediu um minuto dele, e ele veio, porque é educado. Ninguém avisou quando o minuto acabou.' },
+      { id: 'avesso4', andar: 391, titulo: 'A receita do bronze', texto: 'Riscado na parede, com a letra do Mestre da Forja: "Sino rachado não se cola. Derrete, junta de novo e escuta. Ele volta sabendo uma nota a mais."' },
+    ],
+  },
 ];
 
 export const MEMORIAS: MemoriaDef[] = COLECOES.flatMap((c) => c.memorias);

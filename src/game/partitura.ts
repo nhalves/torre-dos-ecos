@@ -58,19 +58,22 @@ export function niveisDoCaminho(s: GameState, caminho: CaminhoId): number {
   return NOS_ECO.filter((n) => n.caminho === caminho && !n.solo).reduce((t, n) => t + s.arvoreEcos[n.id], 0);
 }
 
-/** O solo que está soando, se houver. */
-export function soloAtivo(s: GameState): NoEcoId | null {
-  return NOS_ECO.find((n) => n.solo && s.arvoreEcos[n.id] > 0)?.id ?? null;
+/** Os solos que estão soando. */
+export function solosAtivos(s: GameState): NoEcoId[] {
+  return NOS_ECO.filter((n) => n.solo && s.arvoreEcos[n.id] > 0).map((n) => n.id);
 }
 
+/** Um solo por vez, ou dois com o Sino refundido. */
+export const maxSolos = (s: GameState): number => 1 + s.metal.compras.solos;
+
 /** O que impede de comprar, além de faltar Eco. */
-export type Trava = { tipo: 'niveis'; faltam: number } | { tipo: 'outroSolo'; id: NoEcoId };
+export type Trava = { tipo: 'niveis'; faltam: number } | { tipo: 'outroSolo'; ids: NoEcoId[] };
 
 export function travaDoNo(s: GameState, id: NoEcoId): Trava | null {
   const def = NO_POR_ID[id];
   if (!def.solo || s.arvoreEcos[id] > 0) return null;
-  const outro = soloAtivo(s);
-  if (outro) return { tipo: 'outroSolo', id: outro };
+  const soando = solosAtivos(s);
+  if (soando.length >= maxSolos(s)) return { tipo: 'outroSolo', ids: soando };
   const faltam = NIVEIS_PARA_SOLO - niveisDoCaminho(s, def.caminho);
   return faltam > 0 ? { tipo: 'niveis', faltam } : null;
 }

@@ -1,6 +1,7 @@
 // Refrões: cartas que mudam as regras de uma subida e somem no próximo Sino.
 import {
   ANDARES_REFRAO_ESTREIA,
+  FRACAO_SETIMO_REFRAO,
   FRACOES_REFRAO,
   MONSTROS_POR_ANDAR,
   PESO_ESTILO_COMECADO,
@@ -36,7 +37,8 @@ export const despertou = (s: GameState, estilo: EstiloId): boolean => quantosDoE
 export function andaresDosRefroes(s: GameState): number[] {
   if (s.refroes.estreia) return ANDARES_REFRAO_ESTREIA;
   const base = Math.max(RECORDE_MINIMO_REFRAO, s.refroes.recorde);
-  return FRACOES_REFRAO.map((f) => Math.max(2, Math.round(base * f)));
+  const fracoes = s.metal.compras.refrao > 0 ? [...FRACOES_REFRAO, FRACAO_SETIMO_REFRAO].sort((a, b) => a - b) : FRACOES_REFRAO;
+  return fracoes.map((f) => Math.max(2, Math.round(base * f)));
 }
 
 /** Escolhas que os andares já alcançados liberaram e ainda não foram feitas, contando a que está na mesa. */
@@ -86,7 +88,7 @@ export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): Re
 /** Põe as três cartas na mesa quando um andar libera uma escolha (rascunho mutável). */
 export function prepararOferta(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   const { refroes } = s;
-  for (let i = 0; i < 6 && escolhasPendentes(s) > 0; i++) {
+  for (let i = 0; i < 7 && escolhasPendentes(s) > 0; i++) {
     if (refroes.oferta.length === 0) {
       refroes.oferta = sortearOferta(s, rng);
       if (refroes.oferta.length === 0) return;
@@ -146,7 +148,7 @@ export function escolherSozinho(estado: GameState, estilo: EstiloId | '', rng: R
 /** O Sino leva os refrões da subida; o que a pessoa já conheceu fica (rascunho mutável). */
 export function recomecarRefroes(s: GameState): void {
   const { sozinho, conhecidos, despertos } = s.refroes;
-  s.refroes = { ...refroesIniciais(), recorde: s.estatisticas.andarMaxHistorico, estreia: false, sozinho, conhecidos, despertos };
+  s.refroes = { ...refroesIniciais(), recorde: s.metal.recorde, estreia: false, sozinho, conhecidos, despertos };
 }
 
 // ---------- O que mudam na conta ----------
