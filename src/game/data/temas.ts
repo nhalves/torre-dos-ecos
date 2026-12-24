@@ -1,5 +1,6 @@
 import { FEITICO_S } from '../config';
 import type { GolpeId } from '../types';
+import { VIZINHANCA } from './manha';
 
 export interface ChefeDef {
   arte: string;
@@ -10,7 +11,7 @@ export interface ChefeDef {
 }
 
 /** Regra própria da região (a lógica está em regras.ts). */
-export type RegraId = 'sumir' | 'copiar' | 'calor' | 'melodia' | 'tempo' | 'mare';
+export type RegraId = 'sumir' | 'copiar' | 'calor' | 'melodia' | 'tempo' | 'mare' | 'sono';
 
 export interface RegraDef {
   id: RegraId | 'pares';
@@ -102,7 +103,7 @@ export const TEMAS: Tema[] = [
     ],
   },
   {
-    ate: Infinity,
+    ate: 1300,
     nome: 'O Avesso',
     regra: { id: 'pares', nome: 'Tudo em dobro', texto: 'Aqui valem duas regras de uma vez, e o par muda a cada dez andares.' },
     arte: ['monstro-mascara', 'monstro-sombra', 'monstro-novelo', 'monstro-espelho', 'monstro-mudo'],
@@ -111,6 +112,14 @@ export const TEMAS: Tema[] = [
       { arte: 'chefe-costureira', nome: 'Costureira do Avesso', golpe: 'escudo', golpeNome: 'Dobrar o pano' },
       { arte: 'chefe-silencio', nome: 'O Silêncio', golpe: 'silencio', golpeNome: 'Não dizer nada' },
     ],
+  },
+  {
+    ate: Infinity,
+    nome: 'O Dia Seguinte',
+    regra: { id: 'sono', nome: 'Dormem em pé', texto: 'Enquanto o inimigo cochila, o grupo bate em dobro. Tocar fora do anel acorda ele por uns segundos.' },
+    arte: ['monstro-despertador', 'monstro-gato', 'monstro-vassoura', 'monstro-pantufa', 'monstro-travesseiro'],
+    nomes: ['Despertador sem Dó', 'Gato de Telhado', 'Vassoura Cantora', 'Pantufa Fugida', 'Travesseiro Brigão'],
+    chefes: VIZINHANCA.map((v) => v.chefe),
   },
 ];
 
@@ -132,6 +141,7 @@ export const REGRA_CURTA: Record<RegraId, string> = {
   melodia: 'Sinos soltos',
   tempo: 'O tempo tropeça',
   mare: 'A maré escolhe',
+  sono: 'Dormem em pé',
 };
 
 /** Chefe do andar 150 e de cada 50 depois dele. Conhece os golpes de todos os outros. */

@@ -1,6 +1,7 @@
 // O pessoal do teatro: a peça ia começar quando a cidade ficou muda, e eles continuam esperando a hora de entrar.
 import type { PerguntaId } from '../types';
 import type { CenaDef } from './regente';
+import { VIZINHANCA } from './manha';
 import type { ChefeDef } from './temas';
 
 export interface FiguraDoTeatro {
@@ -18,7 +19,7 @@ export const TEATRO: FiguraDoTeatro[] = [
   { pergunta: 'deixa', chefe: { arte: 'chefe-teatro-ponto', nome: 'O Ponto', golpe: 'silencio', golpeNome: 'Soprar a fala errada' }, titulo: 'É a deixa', oQueFaz: 'Chama um herói. Use a habilidade dele, que volta na hora.' },
 ];
 
-export const TEATRO_POR_PERGUNTA = Object.fromEntries(TEATRO.map((t) => [t.pergunta, t])) as Record<PerguntaId, FiguraDoTeatro>;
+export const TEATRO_POR_PERGUNTA = Object.fromEntries([...TEATRO, ...VIZINHANCA.filter((v) => v.pergunta === 'canto')].map((t) => [t.pergunta, t])) as Record<PerguntaId, FiguraDoTeatro>;
 
 /** Conversas entre os marcos, só ao vencer um chefe novo. Nunca trocar um id: eles vão no save. */
 export const CENAS_DO_TEATRO: CenaDef[] = [

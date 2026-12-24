@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icone } from '../components/Icone';
 import { Rosto } from '../components/Retrato';
-import { CALOR_MAX, CALOR_PENALIDADE, MARE_FASE_S, MELODIA_ESPERA_S, TEMPO_FASE_S } from '../game/config';
+import { ACORDADO_S, CALOR_MAX, CALOR_PENALIDADE, HORA_DA_MANHA, MARE_FASE_S, MELODIA_ESPERA_S, SONO_MULT, TEMPO_FASE_S } from '../game/config';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { REGRA_CURTA, TEMAS, type RegraId } from '../game/data/temas';
 import { memoriaAqui } from '../game/memorias';
 import { naEncruzilhada, naPorta } from '../game/portas';
-import { mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
+import { cochilando, mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
+import { janelasAbertas } from '../game/manha';
+import { horaDaManha } from '../game/monstros';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_SINO } from '../useAtalhos';
@@ -46,7 +48,7 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
   );
 }
 
-const NOMES_SINO = ['Sino grave', 'Sino médio', 'Sino agudo'];
+export const NOMES_SINO = ['Sino grave', 'Sino médio', 'Sino agudo'];
 
 /** Os três sinos soltos do Céu Partido e a melodia pedida. */
 export function Sinos() {
@@ -111,6 +113,16 @@ export function SituacaoRegra() {
     c.exposto > 0 && <Etiqueta key="sumir" tom="bom">Desprevenido: dano em dobro</Etiqueta>,
     temRegra(estado, 'tempo') && <Tempo key="tempo" corre={tempoCorre(estado)} passou={(c.tempo % TEMPO_FASE_S) / TEMPO_FASE_S} chefe={c.chefeTempoRestante !== null} />,
     temRegra(estado, 'mare') && <SituacaoMare key="mare" passou={(c.mare % MARE_FASE_S) / MARE_FASE_S} />,
+    temRegra(estado, 'sono') &&
+      (cochilando(estado) ? (
+        <Etiqueta key="sono" tom="bom">
+          <Icone nome="ampulheta" tam={18} /> Cochilando: dano ×{SONO_MULT}
+        </Etiqueta>
+      ) : (
+        <Etiqueta key="sono" tom="ruim" passou={1 - c.acordado / ACORDADO_S}>
+          Acordou! Toque só no anel
+        </Etiqueta>
+      )),
     nivelCalor(c) > 0 && <Calor key="calor" nivel={nivelCalor(c)} />,
   ].filter(Boolean);
   if (etiquetas.length === 0) return null;
@@ -183,7 +195,34 @@ export function Clima({ regiao }: { regiao: number }) {
       <i />
       <i />
       {calor > 0 && <b className="fornalha" style={{ opacity: calor / CALOR_MAX }} />}
+      {regiao === 8 && <Rua />}
       {tempo && <b className={`ponteiro ${tempo}`} />}
     </div>
+  );
+}
+
+/** A ordem em que as janelas abrem, alternando os dois prédios. */
+const ORDEM_JANELAS = [4, 15, 1, 12, 8, 11, 7, 18, 0, 13, 3, 16, 6, 19, 9, 10, 2, 17, 5, 14];
+
+/** O Dia Seguinte: a cada hora o céu clareia, e cada chefe vencido abre uma janela da rua. */
+function Rua() {
+  const abertas = useJogo((s) => janelasAbertas(s.estado.estatisticas.andarMaxHistorico));
+  const hora = useJogo((s) => horaDaManha(s.estado.andarAtual));
+  // quando a rua inteira acordou, a próxima começa
+  const total = ORDEM_JANELAS.length;
+  const nesta = abertas === 0 ? 0 : ((abertas - 1) % total) + 1;
+  const janela = (n: number) => {
+    const vez = ORDEM_JANELAS.indexOf(n);
+    return <u key={n} className={`janela ${vez < nesta ? 'aberta' : ''} ${vez === nesta - 1 ? 'nova' : ''}`} />;
+  };
+  return (
+    <>
+      <b className="claridade" style={{ opacity: Math.min(1, (hora - HORA_DA_MANHA) / 5) }} />
+      {['esq', 'dir'].map((lado, l) => (
+        <span key={lado} className={`predio ${lado}`}>
+          {Array.from({ length: total / 2 }, (_, i) => janela(l * 10 + i))}
+        </span>
+      ))}
+    </>
   );
 }

@@ -79,7 +79,7 @@ import { despertou, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
 import { temReflexo } from './reflexos';
 import { bonusVila } from './vila';
-import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
+import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, multSono, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
 import { perguntaAgora } from './teatro';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
 
@@ -107,7 +107,7 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
 /** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
 export function multAlvo(s: GameState): number {
   const c = s.combate;
-  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c) * multConcerto(s) * (tempoCorre(s) ? TEMPO_CORRE_DANO : 1) * multMare(s);
+  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c) * multSono(s) * multConcerto(s) * (tempoCorre(s) ? TEMPO_CORRE_DANO : 1) * multMare(s);
 }
 
 /** A plateia que ouve o que pediu aplaude muito mais. */

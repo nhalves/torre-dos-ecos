@@ -211,6 +211,15 @@ for(const k in B.lugares)S['cidade-'+k]=[1200,900,.82,B.lugares[k]];
 for(const k in B.plateias)S['chefe-cidade-'+k]=[720,620,.86,()=>`<g transform="translate(360 562) scale(.86)">${B.plateias[k]()}</g>`];
 for(const k in B.cenas||{})S[k]=[1200,900,.82,B.cenas[k]];
 for(const k in B.moradores)S['morador-'+k]=[260,260,.88,()=>`<g transform="translate(130 128)">${B.moradores[k]()}</g>`];}
+// ---------- O Dia Seguinte ----------
+{const M=require('./arte-manha.cjs')({gd,luz,sim,grad,fog,shafts,dust,grain,rr}),i=MOLD.length;MOLD.push(M.moldura);
+const cena=(W,H,x,y,k)=>`<rect width="${W}" height="${H}" fill="${M.moldura[2]}"/><g transform="translate(${W/2-600*k+x} ${y}) scale(${k})">${M.cenario()}</g>`+grain(W,H);
+S['fundo'+i+'r']=[...P,.8,()=>cena(...P,0,92,1.95)];
+S['fundo'+i+'l']=[...L,.8,()=>cena(...L,0,-40,1.75)];
+S['frente'+i+'r']=[...P,.82,()=>moldura(...P,{y:120,aw:690,pw:170},i)+chao(...P,1170,i)];
+S['frente'+i+'l']=[...L,.82,()=>moldura(...L,{y:-60,aw:1360,pw:200},i)+chao(...L,800,i)];
+for(const k in M.monstros)S['monstro-'+k]=[720,620,.84,()=>`<g transform="translate(360 550)">${M.monstros[k]()}</g>`];
+for(const k in M.chefes)S['chefe-manha-'+k]=[720,620,.86,()=>`<g transform="translate(360 560) scale(.86)">${M.chefes[k]()}</g>`];}
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
 for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma|leva|porta-(?!arma))/.test(k)?.8:/^vila-/.test(k)?.85:1;
 const url=await p.evaluate(async([svg,w,h,q])=>{const im=new Image();im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/webp',q)},[svg,Math.round(w*esc),Math.round(h*esc),q]);

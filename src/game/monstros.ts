@@ -1,9 +1,11 @@
 import {
+  ANDAR_MANHA,
   ANDAR_REGENTE,
   ANDAR_TROCA_FATOR_HP,
   DIVISOR_OURO_MONSTRO,
   FATOR_HP_ANDAR,
   FATOR_HP_ANDAR_TARDIO,
+  HORA_DA_MANHA,
   HP_BASE_MONSTRO,
   INTERVALO_CHEFE,
   INTERVALO_REGENTE,
@@ -70,11 +72,15 @@ export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(an
   return r > 0 ? Math.min(OURO_MAXIMO, r) : 0;
 }
 
+/** No Dia Seguinte cada cem andares valem uma hora. */
+export const horaDaManha = (andar: number): number => HORA_DA_MANHA + Math.floor((andar - ANDAR_MANHA - 1) / 100);
+
 export function temaDoAndar(andar: number): { nome: string; indice: number } {
   const indice = TEMAS.findIndex((t) => andar <= t.ate);
   const tema = TEMAS[indice];
-  // o Avesso não acaba: a cada cem andares ele começa de novo
-  const volta = indice === TEMAS.length - 1 ? Math.floor((andar - TEMAS[indice - 1].ate - 1) / 100) + 1 : 1;
+  if (andar > ANDAR_MANHA) return { nome: `${tema.nome}, ${horaDaManha(andar) % 24} h`, indice };
+  // a cada cem andares o Avesso começa de novo
+  const volta = tema.regra?.id === 'pares' ? Math.floor((andar - TEMAS[indice - 1].ate - 1) / 100) + 1 : 1;
   return { nome: volta > 1 ? `${tema.nome}, ${volta}ª volta` : tema.nome, indice };
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { CENAS_DA_ESTRADA } from '../game/data/cenas-estrada';
+import { CENAS_DA_MANHA } from '../game/data/manha';
 import { CENAS_DO_TEATRO } from '../game/data/teatro';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../game/data/minuto';
 import { VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
@@ -138,8 +139,8 @@ export function Vozes({ ate }: { ate: number }) {
   );
 }
 
-const DE_FORA = { regente: 'A Regente', silencio: 'O Silêncio', replica: 'Dona Réplica', lanterninha: 'O Lanterninha', ponto: 'O Ponto' };
-const ARTE_DE_FORA: Partial<Record<Fala['quem'], string>> = { silencio: 'chefe-silencio', replica: 'chefe-teatro-replica', lanterninha: 'chefe-teatro-lanterninha', ponto: 'chefe-teatro-ponto' };
+const DE_FORA = { regente: 'A Regente', silencio: 'O Silêncio', replica: 'Dona Réplica', lanterninha: 'O Lanterninha', ponto: 'O Ponto', galo: 'Galo Atrasado', chaleira: 'Dona Chaleira', vizinha: 'Vizinha do Corredor', carteiro: 'Carteiro Adiantado' };
+const ARTE_DE_FORA: Partial<Record<Fala['quem'], string>> = { silencio: 'chefe-silencio', replica: 'chefe-teatro-replica', lanterninha: 'chefe-teatro-lanterninha', ponto: 'chefe-teatro-ponto', galo: 'chefe-manha-galo', chaleira: 'chefe-manha-chaleira', vizinha: 'chefe-manha-vizinha', carteiro: 'chefe-manha-carteiro' };
 
 function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }) {
   const heroi = id as HeroiId;
@@ -164,7 +165,7 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
   };
   // quem não é do grupo aparece grande: o último que falou, ou o primeiro que vai falar
   const deFora = falas.slice(0, i + 1).findLast((f) => !ehHeroi(f.quem)) ?? falas.find((f) => !ehHeroi(f.quem));
-  const figura = tipo === 'reflexo' ? REFLEXO_POR_HEROI[heroi].chefe.arte : deFora && ARTE_DE_FORA[deFora.quem] ? ARTE_DE_FORA[deFora.quem]! : [...CENAS_DA_ESTRADA, ...CENAS_DO_TEATRO].some((c) => c.id === id) ? 'regente-sem-coroa' : 'chefe-regente';
+  const figura = tipo === 'reflexo' ? REFLEXO_POR_HEROI[heroi].chefe.arte : deFora && ARTE_DE_FORA[deFora.quem] ? ARTE_DE_FORA[deFora.quem]! : [...CENAS_DA_ESTRADA, ...CENAS_DO_TEATRO, ...CENAS_DA_MANHA].some((c) => c.id === id) ? 'regente-sem-coroa' : 'chefe-regente';
   const revelada = tipo !== 'cena' || id === 'verdade' || def.falas.some((f) => ARTE_DE_FORA[f.quem]) || (tipo === 'cena' && [...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS].some((c) => c.id === id));
   return (
     <div className={`modal-fundo conversa ${figura.includes('regente') ? '' : 'do-avesso'}`} role="dialog" aria-modal="true" aria-label={def.titulo}>

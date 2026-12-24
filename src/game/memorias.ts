@@ -4,6 +4,7 @@ import { CENAS, VOZES, type CenaDef, type VozDef } from './data/regente';
 import { pautaAberta } from './pauta';
 import { CENAS_DA_ESTRADA } from './data/cenas-estrada';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
+import { CENAS_DA_MANHA } from './data/manha';
 import { CENAS_DO_TEATRO } from './data/teatro';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
@@ -41,7 +42,7 @@ export function recolherMemoria(estado: GameState): { estado: GameState; eventos
 }
 
 /** Todas as conversas, na ordem em que acontecem. */
-export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS, ...CENAS_DA_ESTRADA, ...CENAS_DO_TEATRO].map((c) => [c.id, c])) as Record<string, CenaDef>;
+export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS, ...CENAS_DA_ESTRADA, ...CENAS_DO_TEATRO, ...CENAS_DA_MANHA].map((c) => [c.id, c])) as Record<string, CenaDef>;
 
 /** Próxima conversa liberada por vencer o chefe deste andar. As do Avesso esperam o final da Regente, e as dos concertos, os seis instrumentos. */
 export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null {
@@ -50,8 +51,9 @@ export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null 
   const c = CENAS.find(falta) ?? (finalVisto(s) ? (CENAS_DO_AVESSO.find(falta) ?? (pautaAberta(s) ? CENAS_DOS_CONCERTOS.find(falta) : undefined)) : undefined);
   if (c && c.andar <= andarDoChefe) return c;
   // as do teatro ocupam os vazios, uma por chefe que nunca tinha caído
-  const teatro = finalVisto(s) && andarDoChefe >= s.estatisticas.andarMaxHistorico ? CENAS_DO_TEATRO.find(falta) : undefined;
-  return teatro && teatro.andar <= andarDoChefe ? teatro : null;
+  if (!finalVisto(s) || andarDoChefe < s.estatisticas.andarMaxHistorico) return null;
+  // no Dia Seguinte, quem mora lá fala primeiro
+  return [CENAS_DA_MANHA, CENAS_DO_TEATRO].map((l) => l.find(falta)).find((x) => x && x.andar <= andarDoChefe) ?? null;
 }
 
 /** Voz que a Regente devolve por ser vencida neste andar. Cada andar dela vale uma vez por subida. */

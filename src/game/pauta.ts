@@ -1,6 +1,6 @@
 // A música que a pessoa escreve: quando ela toca, o que cada compasso faz na luta e como o grupo escreve sozinho.
 import {
-  ENTRADA_ATRAS_DO_RECORDE, PREMIO_CONTRAMAO_ANDARES, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS,
+  ENTRADA_ATRAS_DO_RECORDE, MEMORIA_BONUS_ENTRADA, PREMIO_CONTRAMAO_ANDARES, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS,
   BIS_DEPOIS_DA_PRACA, FRASE_BOLSO, FRASE_BUMBO, FRASE_CORRENTE, FRASE_DEGRAU, FRASE_FUNDOS, FRASE_MODA, FRASE_NAVE, FRASE_PROCISSAO, FRASE_REPETIDA_TINIDO, FRASE_RETRETA, FRASE_RODA, FRASE_RUFO, FRASE_TINIDO, PASSO_MAX,
   AMEM_PAUSAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, ANDAR_REGENTE, COMPASSO_PRESSA_CHEFE, COMPASSO_S, FRACAO_ENTRADA_DIRETA, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA,
   FRASE_NIVEL_MAX, FRASE_ORACAO, FRASE_PASSO, FRASE_POR_NIVEL, FRASE_REPETIDA, FRASE_REUNIR, FRASE_TRINCO, FRASE_TROCO_COPIA, FRASE_VIDRO, INTERVALO_REGENTE, JANELA_VOLTAS_MAX, PAUSA_DOBRA, PAUSA_MARCHA,
@@ -13,6 +13,7 @@ import { PLATEIAS, plateiasJuntas, type PlateiaDef } from './data/plateias';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
 import { emExpedicao } from './expedicoes';
+import { regiaoCompleta } from './memorias';
 import type { Casa, EventoJogo, FraseId, GameState, HeroiId } from './types';
 
 export type Pauta = readonly Casa[];
@@ -397,7 +398,7 @@ export function escolherPauta(estado: GameState, qual: number | 'grupo'): GameSt
 export function andarDaEntrada(s: GameState): number | null {
   const recorde = s.estatisticas.andarMaxHistorico;
   if (s.tentativa || recorde <= ANDAR_ENTRADA_DIRETA) return null;
-  const atras = ENTRADA_ATRAS_DO_RECORDE - (temCostume(s, 'contramao') ? PREMIO_CONTRAMAO_ANDARES : 0);
+  const atras = ENTRADA_ATRAS_DO_RECORDE - (temCostume(s, 'contramao') ? PREMIO_CONTRAMAO_ANDARES : 0) - (regiaoCompleta(s, 8) ? MEMORIA_BONUS_ENTRADA : 0);
   const perto = Math.max(Math.floor(recorde * FRACAO_ENTRADA_DIRETA), recorde - atras);
   // quem ainda tem voz para buscar não passa por cima dos andares da Regente
   const andar = finalVisto(s) ? perto : Math.min(perto, ANDAR_REGENTE - 1);

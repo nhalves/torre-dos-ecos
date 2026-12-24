@@ -51,7 +51,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 
 | O quê | Como é |
 |---|---|
-| **8 regiões** | Do Porão Úmido ao Avesso, passando por uma relojoaria parada e um mar dentro da torre, cada uma com cenário, trilha, monstros e uma regra própria de luta |
+| **9 regiões** | Do Porão Úmido à primeira manhã da torre, passando por uma relojoaria parada e um mar lá dentro, cada uma com cenário, trilha, monstros e uma regra própria de luta |
 | **24 refrões** | Seis vezes por subida você escolhe uma carta entre três, e ela muda uma regra até o próximo recomeço |
 | **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
@@ -69,7 +69,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
 | **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
 | **Fundição** | Depois do final, derreta o Sino inteiro e troque os Ecos por melhorias que nenhum recomeço apaga |
-| **História com final** | 32 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
+| **História com final** | 36 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
 
 <table>
 <tr>

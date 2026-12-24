@@ -1,5 +1,6 @@
 // A regra própria de cada região. Funções puras sobre o rascunho mutável do combate.
 import {
+  ACORDADO_S,
   ALIVIO_CALOR_HABILIDADE,
   ALIVIO_CALOR_PERFEITO,
   ANDARES_POR_PAR,
@@ -15,6 +16,7 @@ import {
   MULT_EXPOSTO,
   PRIMEIRO_SUMICO_S,
   SEGUNDOS_MELODIA,
+  SONO_MULT,
   SINOS_MELODIA,
   SUMIDO_S,
   TEMPO_FASE_S,
@@ -77,7 +79,20 @@ export function prepararRegra(s: GameState): void {
   c.exposto = 0;
   c.sumirEm = PRIMEIRO_SUMICO_S;
   c.calor = 0;
+  c.acordado = 0;
   c.copiando = '';
+}
+
+/** Dia Seguinte: quem está na frente dorme em pé até alguém tocar fora do anel. */
+export const cochilando = (s: GameState): boolean => temRegra(s, 'sono') && s.combate.acordado <= 0;
+
+export const multSono = (s: GameState): number => (cochilando(s) ? SONO_MULT : 1);
+
+/** Um toque que não caiu no anel (rascunho mutável). */
+export function acordar(s: GameState, eventos: EventoJogo[]): void {
+  if (!temRegra(s, 'sono')) return;
+  if (s.combate.acordado <= 0) eventos.push({ tipo: 'acordou' });
+  s.combate.acordado = ACORDADO_S;
 }
 
 /** Quanto a regra da região muda o dano recebido pelo inimigo. */
@@ -98,6 +113,7 @@ export function ateMudarRegra(s: GameState): number {
     if (regra === 'sumir') t = Math.min(t, c.sumido > 0 ? c.sumido : c.exposto > 0 ? c.exposto : c.aviso > 0 ? Infinity : c.sumirEm);
     else if (regra === 'calor' && nivelCalor(c) < CALOR_MAX) t = Math.min(t, Math.max(1e-6, (nivelCalor(c) + 1 - c.calor) / CALOR_POR_S));
     else if (regra === 'tempo') t = Math.min(t, ateVirar(c.tempo, TEMPO_FASE_S));
+    else if (regra === 'sono' && c.acordado > 0) t = Math.min(t, c.acordado);
     else if (regra === 'mare') t = Math.min(t, ateVirar(c.mare, MARE_FASE_S));
   }
   return t;
@@ -108,6 +124,7 @@ export function passarRegra(s: GameState, dt: number, eventos: EventoJogo[]): vo
   const c = s.combate;
   for (const regra of regrasDeAgora(s)) {
     if (regra === 'calor') c.calor = Math.min(CALOR_MAX, c.calor + dt * CALOR_POR_S);
+    else if (regra === 'sono') c.acordado = c.acordado - dt > 1e-9 ? c.acordado - dt : 0;
     else if (regra === 'sumir') passarSumico(c, dt, eventos);
     else if (regra === 'tempo') {
       const r = andarCiclo(c.tempo, TEMPO_FASE_S, dt);

@@ -136,6 +136,7 @@ export function combateInicial(): Combate {
     sumido: 0,
     exposto: 0,
     calor: 0,
+    acordado: 0,
     melodia: [],
     melodiaFeitas: 0,
     melodiaEspera: 0,
@@ -146,7 +147,7 @@ export function combateInicial(): Combate {
     velaAcesa: false,
     areia: 0,
     sobra: 0,
-    teatro: { pergunta: '', heroi: '', feito: 0, tempo: 0, folga: 0, errou: false, respondidas: 0, limpas: 0, tropecos: 0, tropecoAndar: 0, embaloAte: 0 },
+    teatro: { pergunta: '', heroi: '', canto: [], feito: 0, tempo: 0, folga: 0, errou: false, respondidas: 0, limpas: 0, tropecos: 0, tropecoAndar: 0, embaloAte: 0 },
   };
 }
 

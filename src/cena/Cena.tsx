@@ -3,7 +3,7 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
+import { ANDAR_MANHA, JANELA_DANO, AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
@@ -25,7 +25,7 @@ import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
-import { feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
+import { cochilando, feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId } from '../game/types';
 import { ouvir } from '../store/eventos';
@@ -36,7 +36,8 @@ import { compassoDaVez, concertoAtual, musicaToca } from '../game/pauta';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { Folego } from '../screens/Camaras';
 import { TEATRO_POR_PERGUNTA } from '../game/data/teatro';
-import { habilidadeChamada, metaDaPergunta, noEmbalo, pedePsiu, perguntaAgora, perguntasDaLuta, prazoDaPergunta } from '../game/teatro';
+import { TECLAS_SINO } from '../useAtalhos';
+import { elencoDoAndar, habilidadeChamada, notaCantada, metaDaPergunta, noEmbalo, pedePsiu, perguntaAgora, perguntasDaLuta, prazoDaPergunta } from '../game/teatro';
 import type { PlateiaDef } from '../game/data/plateias';
 import { Anel } from './Anel';
 import { BotaoRefroes } from './BotaoRefroes';
@@ -46,12 +47,12 @@ import { Encruzilhada } from './Encruzilhada';
 import { Habilidades } from './Habilidades';
 import { usePaisagemBaixa, useModoLeve } from './hooks';
 import { Particulas } from './particulas';
-import { AnuncioRegiao, BrilhoMemoria, Clima, Mare, Sinos, SituacaoRegra } from './Regra';
+import { AnuncioRegiao, BrilhoMemoria, Clima, Mare, NOMES_SINO, Sinos, SituacaoRegra } from './Regra';
 import { ALTURA_FIGURA, BASE_FIGURA, LARGURA_FIGURA, PAISAGEM, RETRATO, type Palco } from './posicoes';
 import { Figura, nomeDaArte, Rosto } from '../components/Retrato';
 
 const CADENCIA_S: Record<HeroiId, number> = { bruna: 1.1, ravi: 0.85, lucia: 1.5, tome: 1.9, kira: 0.65, icaro: 1.35 };
-const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff', '#9fe8d4', '#8fd8ff', '#ffb0b8'];
+const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff', '#9fe8d4', '#8fd8ff', '#ffb0b8', '#ffd9a0'];
 
 const TEXTO_GOLPE: Record<GolpeId, string> = { engolir: '-3 s', escudo: 'Protegido', cura: 'Recuperou vida', silencio: 'Habilidades +8 s', marcha: 'Relógio em dobro', cortar: 'Tudo cortado', vidro: 'Só o anel fere', acorde: 'Recuperando vida', noite: 'Escureceu', furto: 'Levou ouro' };
 const TEXTO_NO_CONCERTO: Partial<Record<GolpeId, string>> = { escudo: 'De braços cruzados', cura: 'O aplauso esfriou' };
@@ -71,6 +72,7 @@ function dica(s: GameState): string | null {
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (perguntaAgora(s) !== '') return e.decor === 0 ? 'Sem resposta, o grupo se vira sozinho, mais devagar' : null;
   if (pedeSilencio(s)) return s.reflexos.length < 2 ? 'Tire a mão da tela: ele só falha no silêncio' : null;
+  if (s.andarMax < ANDAR_MANHA + 12 && temRegra(s, 'sono')) return 'Ele cochila: toque só quando o anel fechar';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
@@ -93,6 +95,7 @@ function situacao(s: GameState): string {
   if (c.atordoado > 0) return 'atordoado';
   if (c.escudo > 0) return 'protegido';
   if (c.exposto > 0) return 'exposto';
+  if (cochilando(s)) return c.estilhaco > 0 ? 'cochilando estilhacado' : 'cochilando';
   return c.estilhaco > 0 ? 'estilhacado' : '';
 }
 
@@ -415,6 +418,12 @@ export function Cena() {
         const c = centro();
         c3.monstroAtaca(grupo(), true);
         flutuarRef.current(`-${PERGUNTA_ERRO_S} s`, medidas.current.w / 2, Math.max(medidas.current.placar + 70, c.y - 50), 'grito ferida');
+      } else if (e.tipo === 'acordou') {
+        const c = centro();
+        p.onda(c.x, c.y, 90, '#fff1c4', 0.3);
+      } else if (e.tipo === 'janela') {
+        const { palco: q, esc: k, y0, w } = medidas.current;
+        window.setTimeout(() => flutuarRef.current(`Janela aberta: ×${String(JANELA_DANO).replace('.', ',')}`, w / 2, y0 + (q.chao - q.tamHeroi * 1.7) * k, 'grito refrao', '#ffd9a0'), 900);
       } else if (e.tipo === 'deCor') {
         const { palco: q, esc: k, y0, w } = medidas.current;
         for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, '#ffe9a3', 14, 1.3);
@@ -734,18 +743,46 @@ function PedidoNaLuta({ plateia }: { plateia: PlateiaDef }) {
 /** O que o chefe do teatro está esperando, quanto já foi e quanto falta para o grupo responder sozinho. */
 function Pergunta() {
   const estado = useJogo((s) => s.estado);
+  const tocarSino = useJogo((s) => s.tocarSino);
   const { pergunta, heroi, feito, tempo } = estado.combate.teatro;
   if (pergunta === '') return null;
-  const meta = metaDaPergunta(pergunta);
+  const canto = estado.combate.teatro.canto;
+  const meta = metaDaPergunta(pergunta, canto.length);
+  const figura = elencoDoAndar(estado.andarAtual).find((f) => f.pergunta === pergunta) ?? TEATRO_POR_PERGUNTA[pergunta];
+  const soando = notaCantada(estado);
+  const deManha = estado.andarAtual > ANDAR_MANHA;
   return (
     <div className={`golpe pergunta q-${pergunta}`} role="status">
       {heroi && <Rosto heroi={heroi} />}
       <span className="pergunta-texto">
-        <strong>{pergunta === 'deixa' && heroi ? `É a deixa de ${HEROI_POR_ID[heroi].nome}` : TEATRO_POR_PERGUNTA[pergunta].titulo}</strong>
+        <strong>{pergunta === 'deixa' && heroi ? `${deManha ? 'Carta para' : 'É a deixa de'} ${HEROI_POR_ID[heroi].nome}` : figura.titulo}</strong>
         {pergunta === 'replica' && `Acerte o anel ${REPLICA_ACERTOS} vezes`}
         {pergunta === 'psiu' && `Silêncio por ${PSIU_S} segundos`}
+        {pergunta === 'canto' && (soando >= 0 ? 'Escute e decore' : 'Sua vez, na mesma ordem')}
         {pergunta === 'deixa' && `Use ${habilidadeChamada(estado)}`}
       </span>
+      {pergunta === 'canto' && (
+        <span className={`canto ${soando >= 0 ? 'cantando' : ''}`}>
+          {NOMES_SINO.map((nome, i) => (
+            <button
+              key={nome}
+              className={`n${i} ${soando >= 0 && canto[soando] === i ? `soa v${soando % 2}` : ''}`}
+              aria-label={nome}
+              disabled={soando >= 0}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                if (e.button === 0) tocarSino(i);
+              }}
+              onClick={(e) => {
+                if (e.detail === 0) tocarSino(i);
+              }}
+            >
+              <Icone nome="sino" tam={30 - i * 4} />
+              <kbd>{TECLAS_SINO[i]}</kbd>
+            </button>
+          ))}
+        </span>
+      )}
       {pergunta !== 'deixa' && (
         <span className="pergunta-feito" aria-hidden="true">
           {Array.from({ length: meta }, (_, i) => (

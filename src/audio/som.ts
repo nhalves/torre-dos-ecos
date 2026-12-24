@@ -432,6 +432,15 @@ function tocarEfeito(e: EventoCena): void {
       if (e.sozinho) viola(ctx, d, 62, t, 0.5);
       else [74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + i * 0.05, 1.3, 0.7));
       break;
+    case 'notaDoCanto':
+      badalada(ctx, d, t, freq([65, 72, 79][e.sino]), 0.3, 1.2);
+      break;
+    case 'acordou':
+      sopro(ctx, d, t, 0.12, 0.18, 900, 2200);
+      break;
+    case 'janela':
+      [67, 71, 76].forEach((n, i) => vidro(ctx, d, n, t + 0.9 + i * 0.08, 1.4, 0.7));
+      break;
     case 'respostaErrada':
       trombeta(ctx, d, 44, t, 0.3, 1.1);
       tambor(ctx, d, t, 1, 44);

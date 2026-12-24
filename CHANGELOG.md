@@ -2,6 +2,14 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.0 · O Dia Seguinte
+- **Uma região nova depois do andar 1300.** Lá em cima a noite da festa ainda não acabou, e a torre vai ver a primeira manhã dela. O céu clareia a cada cem andares, e o nome mostra a hora.
+- **Os monstros cochilam.** Dormindo, eles levam o dobro de dano. Acertar o anel não acorda ninguém, mas um toque fora dele acorda o monstro por 4 segundos.
+- **Quatro chefes novos:** Galo Atrasado, Dona Chaleira, Vizinha do Corredor e Carteiro Adiantado. O Galo traz uma pergunta nova: ele canta algumas notas, e você repete nos três sinos.
+- **Janelas abertas:** cada chefe novo de lá acende uma janela da rua e aumenta o dano do grupo em 35%, para sempre.
+- Dez conversas, quatro memórias, três conquistas e uma trilha nova. Com as quatro memórias, a entrada direta começa 50 andares mais perto do recorde.
+- **Conserto importante:** um grupo que atordoava sem parar podia ficar preso em um chefe do andar 510 para cima, porque ele não chegava a fazer a pergunta e o relógio acabava. Agora ele pergunta mesmo atordoado.
+
 ## 5.4 · Quem espera também sobe
 - **Quem demora a tocar o Sino não fica mais para trás.** Passada a boa hora, os Ecos da subida rendem cada vez mais: ×2 uns 20 minutos depois, até ×5 em 1 hora e 20.
 - A tela do Sino mostra quanto a espera já rende, e o jogo avisa quando chega ao limite.

@@ -57,6 +57,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 1200 | Três Passos |
 | Andar 1250 | Vira-Folha |
 | Andar 1300 | Outra Margem, o fim da estrada |
+| Andar 1301 | O Dia Seguinte |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -136,7 +137,8 @@ O dueto afina com o uso, até ficar 60% mais forte.
 | Céu Partido | 101 a 150 | Três sinos soltos | Tocar os sinos na ordem mostrada para dar um golpe forte |
 | Relojoaria Parada | 151 a 200 | O tempo corre e se arrasta | Gastar as habilidades quando corre: o grupo bate 50% mais. Quando se arrasta, o relógio do chefe anda pela metade |
 | Mar de Dentro | 201 a 300 | A maré vira a cada 10 segundos | Usar a habilidade de quem está na vez: Ravi, Lúcia e Ícaro na cheia; Bruna, Tomé e Kira na vazante |
-| O Avesso | 301 em diante | Duas regras de uma vez | Ler o par novo a cada dez andares |
+| O Avesso | 301 a 1300 | Duas regras de uma vez | Ler o par novo a cada dez andares |
+| O Dia Seguinte | 1301 em diante | O inimigo cochila e leva o dobro de dano | Tocar só quando o anel fecha. Um toque fora dele acorda o inimigo por 4 segundos |
 
 Em cada região há quatro **memórias** brilhando em andares fixos. Toque para recolher. Completar uma região dá um bônus permanente, e o mapa mostra as que ficaram para trás.
 
@@ -181,6 +183,23 @@ Do andar 510 em diante, chefes que você nunca venceu param a luta e fazem uma p
 São duas perguntas por chefe, três do andar 800 em diante e quatro do 1100. Errar custa 2 segundos do relógio. Se você não responder, o grupo se vira sozinho, mais devagar. Quem acerta tudo sem ajuda leva a luta **de cor** e enfrenta metade dos monstros até o próximo chefe.
 
 <p align="center"><img src="imagens/teatro.webp" width="260" alt="O Ponto sai do buraco do palco e chama um herói; a habilidade dele brilha"></p>
+
+### O Dia Seguinte
+
+Depois do andar 1300 quem pergunta é a vizinhança, com quatro perguntas por chefe.
+
+| Chefe | O que ele quer |
+|---|---|
+| Galo Atrasado | Que você repita o canto nos três sinos, na mesma ordem. São 3 notas, 4 do andar 1500 em diante e 5 do 1800 |
+| Dona Chaleira | Que você acerte o anel três vezes |
+| Vizinha do Corredor | Três segundos sem tocar em nada |
+| Carteiro Adiantado | A habilidade do herói que recebeu a carta |
+
+Quem erra o canto ouve de novo. O relógio da luta para enquanto o Galo canta.
+
+Cada chefe novo vencido abre uma **janela** na rua: dano ×1,35 para sempre. O mapa mostra quantas já abriram.
+
+<p align="center"><img src="imagens/manha.webp" width="260" alt="O Galo Atrasado canta e três sinos esperam a resposta, entre dois prédios com janelas"></p>
 
 ### Os reflexos
 
@@ -469,7 +488,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 |---|---|
 | Espaço | Atacar |
 | Q, W, E, Z, X, C | Habilidades |
-| J, K, L | Sinos do Céu Partido e do Avesso |
+| J, K, L | Sinos do Céu Partido, do Avesso e do Galo Atrasado |
 | 1 a 6 | Subir nível do herói |
 | B | Melhor compra |
 | H, V, M, S | Heróis, Vila, Mochila, Sino |

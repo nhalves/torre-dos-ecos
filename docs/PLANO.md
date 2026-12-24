@@ -47,3 +47,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **5.2 — A hora do Sino.** O jogo avisa quando vale recomeçar, a entrada direta abre no recorde 300 e as peças melhoram até +30.
 - [x] **5.3 — O pessoal do teatro.** Chefes depois do andar 500 que param a luta e fazem perguntas, 12 conversas e melhorias que passam para a peça nova.
 - [x] **5.4 — Quem espera também sobe.** Depois da boa hora, os Ecos da subida rendem até 5 vezes mais, para quem não toca o Sino toda hora.
+- [x] **6.0 — O Dia Seguinte.** Região nova depois do andar 1300, com monstros que cochilam, quatro chefes, uma pergunta de memória com os sinos, janelas que abrem para sempre e dez conversas.

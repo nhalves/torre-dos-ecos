@@ -250,13 +250,14 @@ export interface Musica {
   daCidade: Casa[]; // a música que a praça adotou no concerto da cidade (vazia = ainda não)
 }
 
-/** O que um chefe do teatro pergunta: acertar o anel, ficar quieto ou usar a habilidade de quem ele chama. */
-export type PerguntaId = 'replica' | 'psiu' | 'deixa';
+/** O que um chefe do teatro pergunta: acertar o anel, ficar quieto , usar a habilidade de quem ele chama ou repetir umas notas. */
+export type PerguntaId = 'replica' | 'psiu' | 'deixa' | 'canto';
 
 export interface Teatro {
   pergunta: PerguntaId | ''; // a que está no ar
   heroi: HeroiId | ''; // quem O Ponto chamou
-  feito: number; // acertos ou segundos de silêncio
+  canto: number[]; // sinos que o Galo cantou, em ordem
+  feito: number; // acertos, notas ou segundos de silêncio
   tempo: number; // segundos desde que ela começou
   folga: number; // segundos em que um erro ainda não conta
   errou: boolean;
@@ -306,6 +307,7 @@ export interface Combate {
   sumido: number;
   exposto: number;
   calor: number;
+  acordado: number; // segundos até quem levou o susto cochilar de novo (0 = cochilando)
   melodia: number[]; // sinos a tocar, em ordem
   melodiaFeitas: number;
   melodiaEspera: number;
@@ -536,6 +538,9 @@ export type EventoJogo =
   | { tipo: 'pergunta'; id: PerguntaId }
   | { tipo: 'resposta'; sozinho: boolean; limpa: boolean }
   | { tipo: 'respostaErrada' }
+  | { tipo: 'notaDoCanto'; sino: number }
+  | { tipo: 'acordou' }
+  | { tipo: 'janela'; total: number }
   | { tipo: 'deCor' }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }

@@ -1,0 +1,262 @@
+/* O Dia Seguinte: o céu que clareia de hora em hora, a rua que acorda e o canto do Galo. */
+/* os prédios são sólidos, então aqui o clima não soma luz */
+.clima.r8 {
+  mix-blend-mode: normal;
+}
+
+.r8 > i {
+  background: radial-gradient(ellipse 60% 30% at 50% 62%, rgba(255, 240, 190, 0.4), transparent);
+  animation: clima-brasa 6s ease-in-out infinite alternate;
+}
+
+.r8 > i + i {
+  display: none;
+}
+
+.claridade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(126, 190, 232, 0.8), rgba(255, 236, 200, 0.55) 62%, transparent 84%);
+  transition: opacity 3s;
+}
+
+.predio {
+  --parede: #75587c;
+  position: absolute;
+  bottom: 14%;
+  width: 25%;
+  height: 58%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 7% 14%;
+  padding: 9% 3.6% 0 5.5%;
+  background: linear-gradient(90deg, rgba(43, 27, 58, 0.35), transparent 60%), var(--parede);
+}
+
+.predio.esq {
+  left: 0;
+  clip-path: polygon(0 0, 88% 5%, 88% 8%, 100% 8%, 100% 11%, 94% 11%, 94% 100%, 0 100%);
+}
+
+.predio.dir {
+  --parede: #8a5d6e;
+  right: 0;
+  padding: 9% 5.5% 0 3.6%;
+  transform: none;
+  clip-path: polygon(100% 0, 12% 5%, 12% 8%, 0 8%, 0 11%, 6% 11%, 6% 100%, 100% 100%);
+}
+
+.janela {
+  position: relative;
+  max-height: 78%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #4a3a5e 47%, #372a49 47% 53%, #4a3a5e 53%);
+  box-shadow: inset 0 0 0 2px #372a49, 0 3px 0 rgba(43, 27, 58, 0.45);
+}
+
+.janela.aberta {
+  background: linear-gradient(#fff0b8, #ffc879);
+  box-shadow: inset 0 0 0 2px #fff6dc, 0 3px 0 #fff6dc, 0 0 14px rgba(255, 214, 130, 0.75);
+}
+
+/* as folhas abertas para fora */
+.janela.aberta::before,
+.janela.aberta::after {
+  content: '';
+  position: absolute;
+  inset: 0 100% 0 -34%;
+  background: #4f8f8a;
+  transform: skewY(14deg);
+}
+
+.janela.aberta::after {
+  inset: 0 -34% 0 100%;
+  transform: skewY(-14deg);
+}
+
+.janela.nova {
+  animation: janela-abre 0.7s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes janela-abre {
+  from {
+    transform: scaleX(0.2);
+    filter: brightness(2);
+  }
+}
+
+/* quem cochila respira devagar e solta um Z */
+.monstro.cochilando > img {
+  animation: cochilar 2.6s ease-in-out infinite alternate;
+}
+
+.monstro.cochilando::after {
+  content: 'z Z';
+  position: absolute;
+  right: -4%;
+  top: 24%;
+  z-index: 2;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  text-shadow: 0 2px 0 #3b2a50, 0 0 8px #3b2a50;
+  pointer-events: none;
+  animation: zzz 2.6s ease-out infinite;
+}
+
+@keyframes cochilar {
+  from {
+    transform: rotate(-2deg) scale(1, 0.985);
+  }
+  to {
+    transform: rotate(2.5deg) scale(1.01, 1.015);
+  }
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, 14px) scale(0.6);
+  }
+  35%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -22px) scale(1.1);
+  }
+}
+
+/* ---------- o canto do Galo ---------- */
+.golpe.pergunta.q-canto {
+  background: #ffe7bd;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.q-canto .pergunta-texto {
+  flex-basis: 50%;
+}
+
+/* os sinos ficam numa linha só deles, embaixo do texto */
+.canto {
+  order: 1;
+  flex: 1 0 100%;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.canto button {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8f2340;
+  color: #ffe7bd;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.08s;
+}
+
+.canto button.n1 {
+  background: #1f5a6a;
+}
+
+.canto button.n2 {
+  background: #6a4a10;
+}
+
+.canto button:active {
+  transform: scale(0.9);
+}
+
+.canto button:disabled {
+  opacity: 0.38;
+}
+
+/* vem depois do :disabled para vencer dele: a nota que soa é a única acesa */
+
+.canto button.soa:disabled {
+  opacity: 1;
+  filter: brightness(1.35);
+  box-shadow: 0 0 0 6px #fff, 0 0 22px 6px #ffb84a;
+  transition: none;
+}
+
+/* nota repetida: a segunda também precisa piscar, por isso duas animações iguais */
+.canto button.v0 {
+  animation: canto-soa-a 0.58s ease-out;
+}
+
+.canto button.v1 {
+  animation: canto-soa-b 0.58s ease-out;
+}
+
+@keyframes canto-soa-a {
+  0% { transform: scale(0.85); }
+  30% { transform: scale(1.18); }
+  85% { transform: scale(1.05); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 #fff; }
+}
+
+@keyframes canto-soa-b {
+  0% { transform: scale(0.85); }
+  30% { transform: scale(1.18); }
+  85% { transform: scale(1.05); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 #fff; }
+}
+
+.canto kbd {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .canto kbd {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    display: block;
+    min-width: 20px;
+    border-radius: 6px;
+    background: #2b1a14;
+    color: #fff3d8;
+    font: 800 14px/19px inherit;
+  }
+}
+
+/* tela deitada: tudo cabe em uma linha */
+@media (max-height: 560px) and (orientation: landscape) {
+  .golpe.pergunta.q-canto {
+    flex-wrap: nowrap;
+  }
+
+  .q-canto .pergunta-feito {
+    display: none;
+  }
+
+  .canto {
+    order: 0;
+    flex: none;
+    gap: 12px;
+  }
+
+  .canto button {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monstro.cochilando > img,
+  .monstro.cochilando::after,
+  .janela.nova,
+  .canto button.soa {
+    animation: none;
+  }
+}

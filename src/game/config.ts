@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 27;
+export const VERSAO_SAVE = 28;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -271,6 +271,15 @@ export const PORTA_ESPELHO_DANO = 0.75;
 export const PORTA_ESPELHO_S = 2;
 export const PORTA_TAMBOR_RECARGA = 0.5;
 // chefes do teatro
+// O Dia Seguinte, acima do 1300
+export const ANDAR_MANHA = 1300; // o último antes dela
+export const HORA_DA_MANHA = 5; // a torre amanhece às cinco, e cada cem andares valem uma hora
+export const SONO_MULT = 2; // dano do grupo em quem está cochilando
+export const ACORDADO_S = 4; // quanto dura o susto de um toque fora do anel
+export const JANELA_DANO = 1.35; // cada chefe novo de lá abre uma janela, e cada janela vale mais ou menos um andar
+export const CANTO_NOTAS = [{ de: 0, notas: 3 }, { de: 1500, notas: 4 }, { de: 1800, notas: 5 }]; // tamanho do canto do Galo
+export const CANTO_NOTA_S = 0.6; // quanto cada nota fica à mostra
+export const MEMORIA_BONUS_ENTRADA = 50; // Dia Seguinte: a entrada direta começa mais perto do recorde
 export const ANDAR_TEATRO = 510;
 export const PERGUNTAS_POR_ANDAR = [{ de: ANDAR_TEATRO, quantas: 2 }, { de: 800, quantas: 3 }, { de: 1100, quantas: 4 }];
 export const PERGUNTA_VIDA = 3; // o chefe aguenta mais, para a luta ter meio entre uma pergunta e outra

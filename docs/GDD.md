@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 5.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -101,9 +101,10 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 
 | Relojoaria Parada | 151–200 | Cuco Atrasado, Soldado de Corda, Pêndulo Torto, Roda Dentada, Ampulheta Rachada | Relojoeiro Parado (engolir), Carrilhão Cego (silêncio) |
 | Mar de Dentro | 201–300 | Água-viva Surda, Caranguejo de Âncora, Peixe-lanterna, Concha que Escuta, Arraia de Vidro | Faroleiro Afogado (escudo), Baleia sem Canto (cura) |
-| O Avesso | 301 em diante | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
+| O Avesso | 301–1300 | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
+| O Dia Seguinte | 1301 em diante | Despertador sem Dó, Gato de Telhado, Vassoura Cantora, Pantufa Fugida, Travesseiro Brigão | Galo Atrasado (silêncio), Dona Chaleira (cura), Vizinha do Corredor (escudo), Carteiro Adiantado (engolir) |
 
-A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...).
+A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares.
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -114,9 +115,10 @@ A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o no
 - **Relojoaria Parada:** o tempo alterna a cada 9 s. Quando corre, a música acelera e o grupo causa +50% de dano. Quando se arrasta, o relógio do chefe anda pela metade.
 - **Mar de Dentro:** a maré vira a cada 10 s. Na cheia, Ravi, Lúcia e Ícaro causam o dobro; na vazante, Bruna, Tomé e Kira. A habilidade usada por quem está na vez é 50% mais forte.
 - **O Avesso:** duas das regras acima ao mesmo tempo. O par muda a cada 10 andares, em uma volta de seis pares.
+- **O Dia Seguinte:** o inimigo cochila e recebe o dobro de dano do grupo. Um toque fora do anel acorda ele por 4 s; acerto no anel e habilidade não acordam. A regra para enquanto o chefe pergunta.
 
 ### 6.2 Memórias e a Regente
-- 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos, golpes no anel 25% mais fortes, duetos 25% mais fortes e +2 de Bronze ao refundir.
+- 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos, golpes no anel 25% mais fortes, duetos 25% mais fortes, +2 de Bronze ao refundir e entrada direta 50 andares mais perto do recorde.
 - A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
 
 ### 6.2.1 Abertura e falas do Sino
@@ -206,12 +208,19 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **O minuto:** com as seis conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
 
 ### 6.9.1 O pessoal do teatro
-- **Quando:** chefes a partir do andar 510, menos os múltiplos de 50, e só os que nunca foram vencidos. Fora de câmaras, desafios e torre da semana. Regras em [`teatro.ts`](../src/game/teatro.ts), textos em [`data/teatro.ts`](../src/game/data/teatro.ts).
+- **Quando:** chefes do andar 510 ao 1300, menos os múltiplos de 50, e só os que nunca foram vencidos. Fora de câmaras, desafios e torre da semana. Regras em [`teatro.ts`](../src/game/teatro.ts), textos em [`data/teatro.ts`](../src/game/data/teatro.ts).
 - **Quem:** em rodízio, Dona Réplica (acertar o anel 3 vezes), O Lanterninha (3 s sem tocar em nada) e O Ponto (usar a habilidade do herói chamado, que recarrega na hora).
 - **Quantas perguntas:** 2, todas da figura; 3 a partir do andar 800 e 4 a partir do 1100, misturadas. A vida do chefe é 3 vezes a de um comum e para em cada marca até a resposta.
 - **Erro:** custa 2 s do relógio. **Sem resposta:** o grupo responde sozinho em 9 s. Cada derrota no mesmo andar tira 2 s dessa espera (mínimo 3 s) e 0,7 da vida extra.
 - **De cor:** todas respondidas sem erro e sem ajuda. Metade dos monstros até o próximo chefe.
 - **Conversas:** doze, em ordem, entre os andares 510 e 1160, só ao vencer um chefe novo.
+
+### 6.9.2 A vizinhança do Dia Seguinte
+- **Quando:** chefes acima do andar 1300, com as mesmas condições e contas do pessoal do teatro e sempre 4 perguntas misturadas. Textos em [`data/manha.ts`](../src/game/data/manha.ts).
+- **Quem:** em rodízio, Galo Atrasado (canto), Dona Chaleira (anel), Vizinha do Corredor (silêncio) e Carteiro Adiantado (herói chamado).
+- **Canto:** 3 notas, 4 a partir do andar 1500 e 5 a partir do 1800, 0,6 s cada. A pessoa repete nos três sinos. Durante o canto o relógio do chefe para e tocar não conta. Errar custa 2 s e ele canta de novo. O prazo é o comum mais o tempo do canto.
+- **Janelas:** cada chefe acima do 1300 vencido pela primeira vez multiplica o dano por 1,35, para sempre. A conta sai do recorde, sem campo no save. Não vale em desafios nem na torre da semana. Regras em [`manha.ts`](../src/game/manha.ts).
+- **Conversas:** dez, em ordem, entre os andares 1310 e 1660, antes das do teatro que ainda faltarem.
 
 ### 6.10 A pauta e os concertos
 - **Abre** com os seis instrumentos recuperados (andar 600). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
@@ -446,7 +455,7 @@ Com recorde acima de 300, a confirmação do Sino oferece começar na metade do 
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 77 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 80 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).

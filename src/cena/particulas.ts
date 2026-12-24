@@ -73,6 +73,10 @@ const CLIMAS: Clima[][] = [
     { forma: 'linha', cores: ['#d8465a', '#ff8f98'], n: 9, vy: [-26, -8], vx: [-10, 10], tam: [8, 18] },
     { forma: 'luz', cores: ['#ffffff', '#f0d8f0'], n: 14, vy: [-9, 3], vx: [-6, 6], tam: [2, 5] },
   ],
+  [
+    { forma: 'luz', cores: ['#fff3d0', '#ffd9a0'], n: 20, vy: [-8, 4], vx: [4, 18], tam: [2, 6] },
+    { forma: 'papel', cores: ['#ffffff', '#ffe9d6'], n: 4, vy: [10, 26], vx: [12, 34], tam: [4, 8] },
+  ],
 ];
 
 const entre = ([a, b]: [number, number]) => a + Math.random() * (b - a);

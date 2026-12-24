@@ -62,6 +62,16 @@ describe('as perguntas', () => {
     expect(regrasDeAgora(s)).toEqual([]);
   });
 
+  it('atordoar o chefe sem parar não impede a pergunta', () => {
+    let s = diante(510);
+    for (let i = 0; i < 100 && perguntaAgora(s) === ''; i++) {
+      s.combate.atordoado = 4;
+      s = tick(s, 0.1, meio).estado;
+    }
+    expect(perguntaAgora(s)).toBe('replica');
+    expect(s.combate.atordoado).toBe(0);
+  });
+
   it('três acertos no anel respondem; tudo certo dá o embalo até o próximo chefe', () => {
     let s = diante(510);
     const antes = monstrosPorAndar(s);

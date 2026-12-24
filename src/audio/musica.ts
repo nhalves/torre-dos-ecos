@@ -180,6 +180,24 @@ const ARRANJOS: Arranjo[] = [
       if (k.noCiclo === 32 && k.parteB) badalada(ctx, d, k.t, freq(k.nota(1)), 0.14, 4);
     },
   },
+  {
+    // O Dia Seguinte: valsa de quem ainda está de pijama, com passarinho e uma chaleira ao longe
+    bpm: 76,
+    tom: 55,
+    escala: MIXOLIDIO,
+    acordes: [[0, 3, 0, 4], [5, 3, 1, 4]],
+    tambor: { 0: 0.6, 6: 0.25, 10: 0.35 },
+    viola: [0, 4, 7, 4, 9, 7, 4, 2],
+    vidro: { 0: 11, 6: 9, 10: 7, 22: 9, 32: 14, 38: 12, 42: 11, 54: 9 },
+    marimba: { 2: 4, 4: 7, 8: 9, 10: 7, 14: 4 },
+    trombeta: [[[0, 4, 6], [8, 7, 8], [32, 9, 4], [36, 8, 2], [40, 7, 12]], [[0, 11, 6], [8, 9, 6], [16, 8, 12], [36, 7, 4], [42, 5, 4], [48, 4, 14]]],
+    cor: (ctx, d, k) => {
+      // o passarinho responde a si mesmo, nunca na mesma hora
+      if (!k.chefe && k.noCompasso === 6 && Math.random() < 0.4) [0, 0.09, 0.2].forEach((q, i) => sopro(ctx, d, k.t + q, 0.05, 0.07, 3000 + i * 260, 3500 - i * 180));
+      if (k.parteB && k.noCiclo === 48) sopro(ctx, d, k.t, 0.05, k.dp * 14, 1500, 2700); // a água ferve
+      if (k.noCiclo === 0) badalada(ctx, d, k.t, freq(k.nota(4)), 0.08, 4);
+    },
+  },
 ];
 
 export interface EstadoMusical {

@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro) · [5.4](#versão-54--quem-espera-também-sobe)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro) · [5.4](#versão-54--quem-espera-também-sobe) · [6.0](#versão-60--o-dia-seguinte)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -370,3 +370,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Depois do andar 500 a diferença ainda existe:** em 10 h a partir do 480, 710 tocando a cada hora contra 1201 na boa hora.
 - **A primeira subida fica de fora**, para não mudar o começo do jogo.
 - Sem campo novo no save: a conta usa `alemDoRecordeS`, da 5.2.
+
+## Versão 6.0 — O Dia Seguinte
+- **Depois do 1300 não havia nada novo.** A estrada terminava ali, e o Avesso repetia os mesmos doze lugares para sempre.
+- **O assunto é a manhã.** A história inteira se passa em uma noite. O que faltava contar era o dia depois dela.
+- **A regra premia a mão leve.** As outras regiões pedem mais toques; esta pede só os certos. Quem não toca recebe o dobro de dano sem fazer nada, e quem acerta o anel também.
+- **Uma pergunta nova só, o canto.** Usa os três sinos que o Céu Partido já ensina. As outras três são as do teatro com outra roupa.
+- **O relógio para durante o canto**, porque ninguém pode responder enquanto escuta.
+- **Janelas de ×1,35, porque um andar pede perto de 35% a mais de dano.** Cada chefe vencido empurra o grupo um andar, o bastante para se notar sem disparar.
+- **Sem relíquia nova e fora da torre da semana**, para não mudar os sorteios que todo mundo recebe igual.
+- **Defeito achado na simulação, presente desde a 5.3:** chefe atordoado não perguntava. Com um dueto que atordoa e recargas curtas, ele ficava calado até o relógio acabar, em toda tentativa. Um grupo parou horas nos andares 1280 e 1440. Agora a pergunta encerra o atordoamento.
+- **Medida, 7 h a partir do recorde 1256 na boa hora do Sino:** do 1300 ao 1700 em umas 2 h 30, e perto do 1900 no fim, com toques; sem toques, um pouco acima do 1850. Uns 27 s por chefe novo com toques e 55 s sem. Uma partida de cada.
+- Save versão 28: campos `combate.acordado` e `combate.teatro.canto`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v28`.

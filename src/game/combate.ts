@@ -1,4 +1,5 @@
 import {
+  ANDAR_MANHA,
   ACORDE_CURA_S,
   ANDAR_CAMARAS,
   AVISO_GOLPE_S,
@@ -86,13 +87,14 @@ import { chanceDourado, despertou, monstrosPorAndar, multOuroRefroes, temRefrao 
 import { ganharOuro } from './ouro';
 import { reliquiaDoChefe, temReliquia } from './reliquias';
 import { forcaDoEco } from './ecoAnterior';
-import { aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMelodia, passarRegra, pedeSilencio, prepararRegra, tempoArrasta, temRegra, tocarNota } from './regras';
+import { acordar, aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMelodia, passarRegra, pedeSilencio, prepararRegra, tempoArrasta, temRegra, tocarNota } from './regras';
 import { cobrirGrupo, perderCamara, pisoDaVida, responderAoGolpe, segurarVida, vencerCamara } from './camaras';
 import { ganharInstrumento, instrumento, limiteDoOrgao } from './instrumentos';
 import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, portaPreferida, prepararEncruzilhada } from './portas';
 import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
 import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
-import { aplaudirElenco, ateResponder, habilidadeNaPergunta, passarPergunta, pedePsiu, perguntaAgora, perguntar, prepararTeatro, tocarNaPergunta, tropecar, vidaDoTeatro } from './teatro';
+import { janelasAbertas } from './manha';
+import { aplaudirElenco, ateResponder, cantando, cantarDeVolta, habilidadeNaPergunta, passarPergunta, pedePsiu, perguntaAgora, perguntar, prepararTeatro, tocarNaPergunta, tropecar, vidaDoTeatro } from './teatro';
 import { pagarPorta } from './premios';
 import type { EventoJogo, GameState, HeroiId, PortaId, Ritmo } from './types';
 
@@ -203,6 +205,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
       // chefe vencido pela primeira vez na vida
       s.camaras.chaves++;
       eventos.push({ tipo: 'chave' });
+      if (s.andarAtual > ANDAR_MANHA) eventos.push({ tipo: 'janela', total: janelasAbertas(s.andarAtual + 1) });
     }
     if (s.reliquias.feridaAndar === s.andarAtual) s.reliquias.feridaAndar = s.reliquias.ferida = 0;
     if (temReliquia(s, 'palheta')) s.combate.certeira = 0;
@@ -406,7 +409,8 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       cortarGolpe(s, eventos);
       c.barulho = false;
     }
-    const relogio = parado ? 0 : musica.relogio * (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1) * (feiticoAtual(s) === 'marcha' ? MARCHA_RELOGIO : 1);
+    // enquanto o Galo canta ninguém pode responder, então o relógio também escuta
+    const relogio = parado || cantando(s) ? 0 : musica.relogio * (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1) * (feiticoAtual(s) === 'marcha' ? MARCHA_RELOGIO : 1);
     const dps = dpsEfetivo(s) - (feiticoAtual(s) === 'acorde' ? c.hpMax * ACORDE_CURA_S : 0);
     let trecho = t;
     if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s)) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
@@ -567,6 +571,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   } else if (ritmo === 'cedo') {
     c.sequencia = temRefrao(s, 'bis') ? Math.floor(c.sequencia / 2) : 0;
   }
+  if (ritmo !== 'perfeito') acordar(s, eventos);
   const antes = estado.combate.sequencia;
   /** A sequência passou por um múltiplo de `n` (com Dois tempos ela anda de dois em dois). */
   const completou = (n: number) => ritmo === 'perfeito' && Math.floor(c.sequencia / n) > Math.floor(antes / n);
@@ -621,6 +626,7 @@ export function usarHabilidade(estado: GameState, id: HeroiId, rng: Rng = Math.r
 export function tocarSino(estado: GameState, sino: number, rng: Rng = Math.random): { estado: GameState; eventos: EventoJogo[] } {
   const eventos: EventoJogo[] = [];
   const s = clonarEstado(estado);
+  if (cantarDeVolta(s, sino, eventos)) return { estado: s, eventos };
   const segundos = tocarNota(s, sino, rng, eventos);
   if (eventos.length === 0) return { estado, eventos };
   if (segundos > 0) {

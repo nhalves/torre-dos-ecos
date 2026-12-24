@@ -3,7 +3,8 @@ import { CIDADES } from './cidades';
 import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
-import { INSTRUMENTO_MAX, NOITES_POR_CIDADE } from '../config';
+import { janelasAbertas } from '../manha';
+import { ANDAR_MANHA, INSTRUMENTO_MAX, NOITES_POR_CIDADE } from '../config';
 import { FRASES } from './frases';
 import { PORTAS } from './portas';
 import { COLECOES } from './memorias';
@@ -109,6 +110,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'teatro1', nome: 'Na Ponta da Língua', descricao: 'Vença um chefe do teatro sem errar nenhuma resposta', icone: 'nota', condicao: (s) => e(s).decor >= 1 },
   { id: 'teatro25', nome: 'Papel Principal', descricao: 'Vença 25 chefes do teatro sem errar', icone: 'medalha', condicao: (s) => e(s).decor >= 25 },
   { id: 'teatroPano', nome: 'Cai o Pano', descricao: 'Acompanhe o pessoal do teatro até a estreia', icone: 'trofeu', condicao: (s) => s.cenas.includes('teatro-pano') },
+  { id: 'manha1', nome: 'Bom Dia', descricao: 'Chegue ao Dia Seguinte, acima do andar 1300', icone: 'alvorada', condicao: (s) => e(s).andarMaxHistorico > ANDAR_MANHA },
+  { id: 'manha10', nome: 'Rua Acordada', descricao: 'Abra dez janelas no Dia Seguinte', icone: 'medalha', condicao: (s) => janelasAbertas(e(s).andarMaxHistorico) >= 10 },
+  { id: 'manhaHoje', nome: 'Um Dia Comum', descricao: 'Acompanhe a manhã até o café', icone: 'trofeu', condicao: (s) => s.cenas.includes('manha-hoje') },
   { id: 'estrada1', nome: 'Pé de Fora', descricao: 'Vença uma noite em outra cidade', icone: 'estrada', condicao: (s) => noitesVencidas(s) >= 1 },
   { id: 'costumes3', nome: 'Costume da Casa', descricao: 'Traga o costume de três cidades', icone: 'presente', condicao: (s) => CIDADES.filter((c) => temCostume(s, c.id)).length >= 3 },
   { id: 'noites9', nome: 'Mais Uma, Mais Uma', descricao: 'Vença as três noites de três cidades', icone: 'trofeu', condicao: (s) => noitesVencidas(s) >= 9 },

@@ -193,6 +193,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'reflexos') return IDS_HEROIS.filter((id) => fonte.includes(id));
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
+    if (chave === 'canto') return fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'missoes') {
       return fonte.filter(
@@ -282,6 +283,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   25: (s) => s,
   // v27: as perguntas dos chefes do teatro (só campos novos)
   26: (s) => s,
+  // v28: a região depois do 1300 (só campos novos)
+  27: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -329,7 +332,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
     const t = estado.combate.teatro;
     // pergunta que não existe ou sem o herói chamado: a luta pergunta de novo
-    if (!(t.pergunta in TEATRO_POR_PERGUNTA) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi))) t.pergunta = t.heroi = '';
+    if (!(t.pergunta in TEATRO_POR_PERGUNTA) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi)) || (t.pergunta === 'canto' && t.canto.length === 0)) t.pergunta = t.heroi = '';
     if (estado.combate.melodiaFeitas >= MELODIA_NOTAS) estado.combate.melodiaFeitas = 0;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;

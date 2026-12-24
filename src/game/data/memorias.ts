@@ -95,6 +95,16 @@ export const COLECOES: ColecaoDef[] = [
       { id: 'avesso4', andar: 391, titulo: 'A receita do bronze', texto: 'Riscado na parede, com a letra do Mestre da Forja: "Sino rachado não se cola. Derrete, junta de novo e escuta. Ele volta sabendo uma nota a mais."' },
     ],
   },
+  {
+    bonus: 'A entrada direta começa 50 andares mais perto do recorde',
+    icone: 'escada',
+    memorias: [
+      { id: 'manha1', andar: 1312, titulo: 'Volto já', texto: 'O papel está preso na porta da padaria. O forno continua quente. Lá dentro é a mesma fornada desde a festa, sempre a dois minutos de ficar pronta.' },
+      { id: 'manha2', andar: 1336, titulo: 'O varal', texto: 'Roupa de festa secando na corda. Alguém lavou a mancha de vinho antes de deitar, porque achou que ia usar de novo na semana seguinte.' },
+      { id: 'manha3', andar: 1362, titulo: 'A lista na parede', texto: '"Amanhã: comprar linha, devolver a escada, pedir desculpa para a minha irmã." Kira leu duas vezes, passou o dedo no último item e não disse nada.' },
+      { id: 'manha4', andar: 1391, titulo: 'A primeira luz', texto: 'O sol chegou aqui em cima antes de chegar na praça. Bateu primeiro no bronze do Sino, e o Sino fez um som baixinho, como quem se espreguiça.' },
+    ],
+  },
 ];
 
 export const MEMORIAS: MemoriaDef[] = COLECOES.flatMap((c) => c.memorias);

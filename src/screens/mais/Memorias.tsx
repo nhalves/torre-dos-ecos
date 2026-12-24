@@ -8,6 +8,7 @@ import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { SINO_FALAS } from '../../game/data/sinos';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../../game/data/minuto';
+import { CENAS_DA_MANHA } from '../../game/data/manha';
 import { CENAS_DO_TEATRO } from '../../game/data/teatro';
 import { CENAS_DA_ESTRADA } from '../../game/data/cenas-estrada';
 import { REFLEXOS } from '../../game/data/reflexos';
@@ -33,6 +34,7 @@ export function Memorias() {
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const naEstrada = CENAS_DA_ESTRADA.filter((c) => estado.cenas.includes(c.id));
   const noTeatro = CENAS_DO_TEATRO.filter((c) => estado.cenas.includes(c.id));
+  const naManha = CENAS_DA_MANHA.filter((c) => estado.cenas.includes(c.id));
   const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
   const guardado = minutoGuardado(estado);
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
@@ -207,6 +209,29 @@ export function Memorias() {
               </li>
             )}
             {dosConcertos.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
+                  <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {naManha.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('fundo8l')})` }}>
+            <div>
+              <strong>A primeira manhã</strong>
+              <span>{naManha.length < CENAS_DA_MANHA.length ? `Continua em um chefe novo, do andar ${CENAS_DA_MANHA[naManha.length].andar} em diante` : 'O dia começou'}</span>
+            </div>
+            <b>
+              {naManha.length}/{CENAS_DA_MANHA.length}
+            </b>
+          </header>
+          <ul>
+            {naManha.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
                   <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}

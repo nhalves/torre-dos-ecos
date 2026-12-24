@@ -6,7 +6,9 @@ import { Icone } from '../../components/Icone';
 import { TEMAS } from '../../game/data/temas';
 import { COLECOES } from '../../game/data/memorias';
 import { achadasNaRegiao, memoriaPendente } from '../../game/memorias';
-import { ANDAR_PORTAS } from '../../game/config';
+import { useFormato } from '../../components/useFormato';
+import { janelasAbertas } from '../../game/manha';
+import { ANDAR_PORTAS, JANELA_DANO } from '../../game/config';
 import { instrumentoDoAndar, proximoInstrumento } from '../../game/instrumentos';
 import { pautaAberta, plateiaDoAndar, proximoConcerto } from '../../game/pauta';
 import { proximoReflexo, reflexoDoAndar, reflexosSoltos } from '../../game/reflexos';
@@ -25,6 +27,8 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const comMusica = useJogo((s) => pautaAberta(s.estado));
   const concerto = comMusica ? proximoConcerto(useJogo.getState().estado) : null;
   const reflexo = proximoReflexo(useJogo.getState().estado);
+  const janelas = janelasAbertas(recorde);
+  const fmt = useFormato();
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
 
@@ -37,7 +41,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
 
   const faixas = TEMAS.map((t, i) => {
     const de = i === 0 ? 1 : TEMAS[i - 1].ate + 1;
-    const ate = Number.isFinite(t.ate) ? t.ate : Math.max(360, Math.ceil(recorde / 10) * 10 + 10);
+    const ate = Number.isFinite(t.ate) ? t.ate : Math.max(de + 59, Math.ceil(recorde / 10) * 10 + 10);
     const chefes: number[] = [];
     for (let a = Math.ceil(de / 10) * 10; a <= ate; a += 10) chefes.push(a);
     // seis chefes em volta de onde o grupo chegou
@@ -58,17 +62,22 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
               <strong>{t.nome}</strong>
               <span>{Number.isFinite(t.ate) ? `Andares ${de} a ${ate}` : `Do andar ${de} em diante`}</span>
               {!resumo && recorde >= de && t.regra && <em>{t.regra.nome}</em>}
-              {!resumo && !Number.isFinite(t.ate) && recorde >= ANDAR_PORTAS && proximo && (
+              {!resumo && proximo && proximo.andar >= de && proximo.andar <= t.ate && recorde >= ANDAR_PORTAS && (
                 <span className="faixa-instrumento">
                   <img src={arte(`instrumento-${proximo.def.heroi}`)} alt="" /> {proximo.def.nome}, andar {proximo.andar}
                 </span>
               )}
-              {!resumo && !Number.isFinite(t.ate) && recorde >= ANDAR_PORTAS && reflexo && (
+              {!resumo && reflexo && reflexo.andar >= de && reflexo.andar <= t.ate && recorde >= ANDAR_PORTAS && (
                 <span className="faixa-instrumento">
                   <img src={arte(reflexo.chefe.arte)} alt="" /> {reflexo.chefe.nome}, andar {reflexo.andar}
                 </span>
               )}
-              {!resumo && !Number.isFinite(t.ate) && concerto && (
+              {!resumo && janelas > 0 && !Number.isFinite(t.ate) && (
+                <span className="faixa-instrumento">
+                  <Icone nome="alvorada" tam={22} /> {janelas === 1 ? '1 janela aberta' : `${janelas} janelas abertas`}: dano ×{fmt(JANELA_DANO ** janelas)}
+                </span>
+              )}
+              {!resumo && concerto && concerto.andar >= de && concerto.andar <= t.ate && (
                 <span className="faixa-instrumento">
                   <img src={arte(concerto.plateia.chefe.arte)} alt="" /> Concerto: {concerto.plateia.nome}, andar {concerto.andar}
                 </span>
