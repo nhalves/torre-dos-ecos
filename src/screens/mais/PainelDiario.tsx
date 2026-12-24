@@ -118,6 +118,7 @@ function Numeros() {
         ['Vezes que o Sino tocou', fmt(e.prestigios)],
         ['Ecos ganhos', fmt(e.ecosTotais)],
         ['Expedições completas', fmt(e.expedicoes)],
+        ['Câmaras vencidas', fmt(e.camaras)],
         ['Missões concluídas', fmt(e.missoesConcluidas)],
       ],
     ],

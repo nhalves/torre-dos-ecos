@@ -17,6 +17,7 @@ export const ATALHOS: [string, string][] = [
   ['B', 'Comprar o melhor agora'],
   ['H, V, M, S', 'Heróis, Vila, Mochila, Sino'],
   ['A', 'Abrir o mapa'],
+  ['P', 'Abrir as câmaras'],
   ['D', 'Abrir o diário'],
   ['Esc', 'Fechar painel'],
 ];
@@ -63,7 +64,9 @@ export function useAtalhos(): void {
       } else if (aba) jogo.setAba(aba.id);
       else if (tecla === 'B') jogo.comprarMelhor();
       else if (tecla === 'A') jogo.abrirPainel('mapa');
-      else if (tecla === 'D') jogo.abrirPainel('diario');
+      else if (tecla === 'P') {
+        if (!jogo.estado.camaras.luta) jogo.abrirPainel('camaras');
+      } else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);
     return () => window.removeEventListener('keydown', aoTeclar);

@@ -76,6 +76,7 @@ export interface Estatisticas {
   habilidadesUsadas: number;
   melodias: number; // melodias completas no Céu Partido
   expedicoes: number; // viagens completas
+  camaras: number; // câmaras vencidas
   inicioRun: number; // timestamp do início da run atual
 }
 
@@ -143,6 +144,33 @@ export interface Combate {
   melodiaEspera: number;
 }
 
+/** golpe = defenda no anel; pausa = nada acontece; finta = golpe falso, não toque. */
+export type MarcaCamara = 'golpe' | 'pausa' | 'finta';
+
+/** Luta em andamento em uma câmara. Nunca vai para o save: fechar o jogo no meio só devolve o grupo à torre. */
+export interface LutaCamara {
+  porta: Slot;
+  nivel: number;
+  partes: number; // pedaços de vida que o guardião ainda tem
+  folego: number; // golpes que o grupo ainda aguenta
+  guarda: boolean; // uma habilidade cobre o próximo golpe
+  sequencia: MarcaCamara[]; // vazia = o guardião está respirando
+  respostas: boolean[]; // como terminou cada batida já passada (true = sem dano)
+  posicao: number; // batida que está para fechar (negativa = ainda anunciando)
+  respiro: number; // batidas até a próxima sequência
+  respondida: boolean; // a batida atual já foi defendida (ou enganou)
+  limpa: boolean; // nenhum golpe entrou nesta sequência
+  torre: Combate; // a luta da torre, parada
+  recargas: Record<HeroiId, number>;
+}
+
+export interface Camaras {
+  chaves: number;
+  niveis: Record<Slot, number>; // maior nível vencido em cada porta
+  semLendario: number; // vitórias seguidas sem Lendário
+  luta: LutaCamara | null;
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -169,6 +197,7 @@ export interface GameState {
   historias: string[]; // o que o grupo já contou nas voltas
   lembrancas: string[]; // o que os heróis acharam fora da torre
   ecoAnterior: EcoAnterior;
+  camaras: Camaras;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -199,7 +228,15 @@ export type EventoJogo =
   | { tipo: 'voz'; id: HeroiId }
   | { tipo: 'desafio'; id: DesafioId; meta: number }
   | { tipo: 'ecoPartiu' }
+  | { tipo: 'chave' }
+  | { tipo: 'camarasAbertas' }
+  | { tipo: 'sequenciaAnunciada' }
+  | { tipo: 'defesa' }
+  | { tipo: 'sequenciaDefendida' }
+  | { tipo: 'golpeCamara'; folego: number }
+  | { tipo: 'camaraVencida'; porta: Slot; nivel: number; item: Item; fragmentos: number; novoNivel: boolean; lutou: boolean }
+  | { tipo: 'camaraPerdida'; porta: Slot; nivel: number; motivo: 'folego' | 'tempo'; restava: number }
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
-  | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null }
+  | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null; chave: boolean }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

@@ -74,7 +74,10 @@ export function chanceDrop(s: GameState, chefe: boolean): number {
 }
 
 export function sortearRaridade(chefe: boolean, rng: Rng): Raridade {
-  const tabela = chefe ? CHANCES_RARIDADE_CHEFE : CHANCES_RARIDADE_NORMAL;
+  return sortearNaTabela(chefe ? CHANCES_RARIDADE_CHEFE : CHANCES_RARIDADE_NORMAL, rng);
+}
+
+export function sortearNaTabela(tabela: Record<Raridade, number>, rng: Rng): Raridade {
   const total = RARIDADES.reduce((t, r) => t + tabela[r], 0);
   let x = rng() * total;
   for (const r of RARIDADES) {
@@ -84,9 +87,9 @@ export function sortearRaridade(chefe: boolean, rng: Rng): Raridade {
   return 'comum';
 }
 
-export function gerarItem(s: GameState, andar: number, chefe: boolean, rng: Rng, raridade?: Raridade): Item {
+export function gerarItem(s: GameState, andar: number, chefe: boolean, rng: Rng, raridade?: Raridade, tipo?: Slot): Item {
   const r = raridade ?? sortearRaridade(chefe, rng);
-  const slot = escolher(SLOTS, rng);
+  const slot = tipo ?? escolher(SLOTS, rng);
   const nome = `${escolher(BASES_ITEM[slot], rng)} ${escolher(SUFIXOS_ITEM[r], rng)}`;
   const id = `i${s.proximoId++}`;
   return { id, nome, slot, raridade: r, andar: Math.max(1, Math.floor(andar)), melhoria: 0, novo: true };
@@ -113,17 +116,17 @@ function tirarMaisFraca(s: GameState): void {
 
 /**
  * Coloca o item na mochila. Com ela cheia, as peças comuns, incomuns e raras são desmontadas na hora;
- * Épico e Lendário sempre entram, no lugar da peça mais fraca (ou além do limite, se só houver peças assim).
+ * Épico e Lendário (e as peças com `guardar`) sempre entram, no lugar da peça mais fraca (ou além do limite, se só houver peças assim).
  */
-export function receberItem(s: GameState, item: Item, eventos: EventoJogo[]): void {
+export function receberItem(s: GameState, item: Item, eventos: EventoJogo[], guardar = false): void {
   s.estatisticas.itensObtidos++;
   if (item.raridade === 'lendario') s.estatisticas.lendariosObtidos++;
   const cheia = s.inventario.length >= INVENTARIO_MAX;
-  if (cheia && RARAS.includes(item.raridade)) {
+  if (cheia && (guardar || RARAS.includes(item.raridade))) {
     tirarMaisFraca(s);
     s.inventario.push(item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: false });
-  } else if (cheia || descartavel(s, item)) {
+  } else if (cheia || (!guardar && descartavel(s, item))) {
     s.fragmentos += fragmentosDoItem(s, item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: true });
   } else {

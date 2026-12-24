@@ -2,6 +2,7 @@ import { Icone } from '../components/Icone';
 import { DEIXA_S, NIVEL_HABILIDADE } from '../game/config';
 import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
+import { marcaAtual } from '../game/camaras';
 import { duetoDoHeroi } from '../game/duetos';
 import { lutando } from '../game/herois';
 import { habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
@@ -19,7 +20,7 @@ export function Habilidades() {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
   const calados = estado.desafio === 'silencio';
-  const urgente = estado.combate.aviso > 0;
+  const urgente = estado.combate.aviso > 0 || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
   const botao = (id: HeroiId) => {
     if (!lutando(estado, id)) return null;
     const def = HABILIDADES[id];

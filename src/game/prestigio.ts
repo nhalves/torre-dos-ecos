@@ -9,6 +9,7 @@ import {
   PRESTIGIO_DIVISOR,
   PRESTIGIO_EXPOENTE,
 } from './config';
+import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
@@ -67,7 +68,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   if (!prestigioLiberado(estado)) return estado;
   if (desafio !== '' && (!finalVisto(estado) || proximaMeta(estado, desafio) === null)) return estado;
   const ganho = ecosAoPrestigiar(estado);
-  const s = clonarEstado(estado);
+  const s = clonarEstado(sairDaCamara(estado));
   for (const e of [...s.expedicoes]) receberNoRascunho(s, e.destino, rng, eventos);
   // um desafio deixa o grupo mais fraco: só vira eco se foi mais longe que o eco guardado
   if (s.desafio === '' || s.andarMax > s.ecoAnterior.andar) s.ecoAnterior = { dps: calcularDPS(s), andar: s.andarMax, herois: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0) };

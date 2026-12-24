@@ -116,6 +116,8 @@ S.sino=[620,620,.88,()=>`<defs>${grad('bl',[[0,'#5b3514'],[.28,'#ffe6a6'],[.42,'
 S['sino-inteiro']=[620,620,.88,()=>`<defs>${grad('bl',[[0,'#5b3514'],[.28,'#ffe6a6'],[.42,'#d09a45'],[.75,'#7a4a1b'],[1,'#3a210e']],'x1="0" y1="0" x2="1" y2="0"')}</defs><g transform="translate(-80 -270)"><path d="M360 300H420V362C520 380 540 480 552 610C560 690 590 730 622 768H158C190 730 220 690 228 610C240 480 260 380 360 362Z" fill="url(#bl)"/><path d="M158 768H622C610 806 170 806 158 768Z" fill="#2c190b"/><path d="M243 520C330 538 450 538 537 520M236 560C330 578 450 578 544 560M206 700C320 724 460 724 574 700" stroke="#4a2a10" stroke-width="6" fill="none" opacity=".8"/><circle cx="390" cy="806" r="34" fill="#4a2a10"/><circle cx="380" cy="796" r="10" fill="#e9b765"/><path d="M470 768L452 706L478 664L450 610L472 566" stroke="#ffe9a8" stroke-width="5" fill="none" opacity=".85"/></g>`];
 // ---------- a praça do final (desenho em arte-final.cjs) ----------
 S.praca=[1400,1100,.84,()=>require('./arte-final.cjs')({grad,rad,rr,fog,grain})];
+// ---------- câmaras de equipamento (desenhos em arte-camaras.cjs) ----------
+Object.assign(S,require('./arte-camaras.cjs')({gd,luz,olho,sim,grad,rad,rr,fog,dust,grain}));
 // ---------- vila: fundo e as seis construções em três tamanhos (origem no meio da base) ----------
 const NOITE='#0f2529',PAU='#1d3a3c',FIO='#cfeecb',QUENTE='#ffc46b';
 const jan=(x,y,w,h,r=0)=>`<rect x="${x-w/2-8}" y="${y-h/2-8}" width="${w+16}" height="${h+16}" rx="${r+8}" fill="${QUENTE}" opacity=".5" filter="url(#b10)"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}" fill="#ffe2a0"/><path d="M${x} ${y-h/2}V${y+h/2}M${x-w/2} ${y}H${x+w/2}" stroke="#7a4a1b" stroke-width="2.5"/>`;

@@ -40,6 +40,13 @@ export function progressoDoAnel(t: number): number {
   return d - Math.floor(d);
 }
 
+/** Quantas vezes o anel já fechou até o instante `t` (só a mudança do número importa). */
+export function numeroDoAnel(t: number): number {
+  return Math.floor((t - ancora) / periodo);
+}
+
+export const periodoDoAnel = () => periodo;
+
 /** Cada anel aceita uma tentativa: quem bate sem parar não acerta por sorte. */
 export function tentar(t: number, janela?: number): Ritmo {
   if (Math.abs(t - ultimaTentativa) < periodo / 2) return 'normal';

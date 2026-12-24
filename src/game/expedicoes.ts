@@ -1,5 +1,5 @@
 // Heróis que saem da torre por algumas horas e voltam com fragmentos e lembranças.
-import { BONUS_LEMBRANCAS, EXPEDICAO_ANDAR, EXPEDICAO_BONUS_COMPLETO } from './config';
+import { ANDAR_CAMARAS, BONUS_LEMBRANCAS, EXPEDICAO_ANDAR, EXPEDICAO_BONUS_COMPLETO } from './config';
 import { DESTINO_POR_ID, LEMBRANCAS, type LembrancaDef } from './data/viagens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
@@ -60,6 +60,11 @@ export function fragmentosDaViagem(s: GameState, destino: DestinoId, id: HeroiId
   return Math.max(1, Math.round((5 + recorde / 3) * DESTINO_POR_ID[destino].fragmentos * extra * multFragmentos(s)));
 }
 
+/** A viagem mais longa também acha uma chave das câmaras, depois que elas abrem. */
+export function trazChave(s: GameState, destino: DestinoId): boolean {
+  return destino === 'vilas' && Math.max(s.andarMax, s.estatisticas.andarMaxHistorico) >= ANDAR_CAMARAS;
+}
+
 /**
  * Recebe quem voltou. Quem é chamado antes da hora traz só a parte dos fragmentos
  * que já juntou, sem lembrança (rascunho mutável).
@@ -73,6 +78,8 @@ export function receberNoRascunho(s: GameState, destino: DestinoId, rng: Rng, ev
   s.expedicoes = s.expedicoes.filter((x) => x !== e);
   s.fragmentos += fragmentos;
   let lembranca: string | null = null;
+  const chave = trazChave(s, destino) && e.resta <= 0;
+  if (chave) s.camaras.chaves++;
   if (e.resta <= 0) {
     s.estatisticas.expedicoes++;
     const l = proximaLembranca(s, e.heroi);
@@ -81,7 +88,7 @@ export function receberNoRascunho(s: GameState, destino: DestinoId, rng: Rng, ev
       lembranca = l.id;
     }
   }
-  eventos.push({ tipo: 'expedicaoRecebida', heroi: e.heroi, destino, fragmentos, lembranca });
+  eventos.push({ tipo: 'expedicaoRecebida', heroi: e.heroi, destino, fragmentos, lembranca, chave });
 }
 
 export function receberExpedicao(estado: GameState, destino: DestinoId, rng: Rng = Math.random): { estado: GameState; eventos: EventoJogo[] } {

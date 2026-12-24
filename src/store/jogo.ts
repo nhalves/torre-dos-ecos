@@ -19,6 +19,7 @@ import { NOMES_RARIDADE } from '../game/data/itens';
 import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, refazerPartitura } from '../game/partitura';
+import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
@@ -35,7 +36,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -62,6 +63,8 @@ const RESUMO: Record<GrupoAviso, (n: number) => string> = {
 };
 const DURACAO_AVISO_MS = 2600;
 
+export type ResultadoDeCamara = Extract<EventoJogo, { tipo: 'camaraVencida' | 'camaraPerdida' }>;
+
 interface StoreJogo {
   estado: GameState;
   aba: Aba;
@@ -81,6 +84,15 @@ interface StoreJogo {
   tocarSino: (sino: number) => void;
   enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
   receberExpedicao: (destino: DestinoId) => void;
+  portaEscolhida: Slot | null;
+  escolherPorta: (porta: Slot) => void;
+  resultadoCamara: ResultadoDeCamara | null;
+  fecharResultado: () => void;
+  entrarNaCamara: (porta: Slot, nivel: number) => void;
+  sairDaCamara: () => void;
+  repetirCamara: (porta: Slot, nivel: number) => void;
+  /** O anel fechou: o guardião bate, se for a vez dele. */
+  baterCamara: () => void;
   animandoPrestigio: boolean;
   prestigiar: (desafio?: DesafioId) => void;
   desistirDoDesafio: () => void;
@@ -122,7 +134,7 @@ interface StoreJogo {
   baixarBackup: () => void;
   conviteVisto: () => void;
   apagarProgresso: () => void;
-  avancar: (dt: number) => void;
+  avancar: (dt: number, lutaParada?: boolean) => void;
   salvar: () => void;
   avisar: (texto: string, tipo?: Toast['tipo'], extra?: { icone?: NomeIcone; grupo?: GrupoAviso }) => void;
   removerToast: (id: number) => void;
@@ -149,7 +161,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   toasts: [],
   novidadesDiario: false,
   painel: null,
-  abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false } : { painel }),
+  abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false, resultadoCamara: null } : { painel, resultadoCamara: null }),
   fecharPainel: () => set({ painel: null }),
   // quem fechou o jogo no meio do final volta para ele
   leitura: finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
@@ -182,6 +194,29 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   tocarSino: (sino) => {
     const r = tocarSino(get().estado, sino);
+    aplicar(r.estado, r.eventos);
+  },
+  portaEscolhida: null,
+  escolherPorta: (portaEscolhida) => set({ portaEscolhida }),
+  resultadoCamara: null,
+  fecharResultado: () => set({ resultadoCamara: null }),
+  entrarNaCamara: (porta, nivel) => {
+    const antes = get().estado;
+    const depois = entrarNaCamara(antes, porta, nivel);
+    if (depois === antes) return;
+    set({ painel: null, resultadoCamara: null, portaEscolhida: porta, aba: 'torre' });
+    aplicar(depois);
+    emitir({ tipo: 'chefeEntrou' });
+  },
+  sairDaCamara: () => aplicar(sairDaCamara(get().estado)),
+  repetirCamara: (porta, nivel) => {
+    const r = repetirCamara(get().estado, porta, nivel);
+    set({ painel: null });
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+  },
+  baterCamara: () => {
+    const r = baterCompasso(get().estado);
     aplicar(r.estado, r.eventos);
   },
   animandoPrestigio: false,
@@ -236,7 +271,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   voltarDeAusencia: (segundos) => {
     if (segundos < OFFLINE_MIN_S_JANELA) {
-      get().avancar(segundos);
+      get().avancar(segundos, true);
       return;
     }
     const pendente = get().ganhosOffline;
@@ -314,7 +349,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, ganhosOffline: null, painel: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    set({ estado: r.estado, ganhosOffline: null, painel: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -349,9 +384,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
     set({ estado: criarEstadoInicial(), ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
     get().salvar();
   },
-  avancar: (dt) => {
+  avancar: (dt, saiu = false) => {
     const antes = get().estado;
-    const r = tick(antes, dt * get().velocidade);
+    const naCamara = antes.camaras.luta !== null;
+    const r = tick(antes, dt * (naCamara ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
     set({ estado: r.estado });
     processarEventos(r.eventos);
     avisarChefe(antes, r.estado);
@@ -388,6 +424,11 @@ export const useJogo = create<StoreJogo>((set, get) => {
 });
 
 if (ganhosIniciais && ganhosIniciais.segundosFora < VOLTA_COM_JANELA_S) useJogo.getState().voltarDeAusencia(ganhosIniciais.segundosFora);
+
+/** A câmara espera quando algo cobre a luta. */
+export function camaraParada(): boolean {
+  return useJogo.getState().leitura !== null || document.querySelector('.painel-fundo, .modal-fundo') !== null;
+}
 
 function agendarSaida(id: number): void {
   setTimeout(() => useJogo.getState().removerToast(id), DURACAO_AVISO_MS);
@@ -436,12 +477,29 @@ function processarEventos(eventos: EventoJogo[]): void {
       avisar(`${d.nome}, andar ${e.meta}: ${d.premio(useJogo.getState().estado.desafiosFeitos[e.id])}, para sempre`, 'raro', { icone: 'trofeu' });
       continue;
     }
+    if (e.tipo === 'chave') {
+      const s = useJogo.getState().estado;
+      if (camarasAbertas(s)) avisar(`Chave das câmaras. Você tem ${s.camaras.chaves}`, 'bom', { icone: 'chave' });
+      continue;
+    }
+    if (e.tipo === 'camarasAbertas') {
+      vibrarSeLigado([40, 60, 140]);
+      avisar('Três câmaras se abriram na torre: veja no mapa', 'raro', { icone: 'chave' });
+      continue;
+    }
+    if (e.tipo === 'golpeCamara') vibrarSeLigado(120);
+    if (e.tipo === 'camaraVencida' || e.tipo === 'camaraPerdida') {
+      vibrarSeLigado(e.tipo === 'camaraVencida' ? [40, 40, 40, 40, 160] : 200);
+      useJogo.setState({ resultadoCamara: e, painel: null });
+      useJogo.getState().salvar();
+      continue;
+    }
     if (e.tipo === 'expedicaoVoltou') {
       avisar(`${HEROI_POR_ID[e.heroi].nome} voltou de ${DESTINO_POR_ID[e.destino].nome}`, 'bom', { icone: 'bussola' });
       continue;
     }
     if (e.tipo === 'expedicaoRecebida') {
-      if (e.fragmentos > 0) avisar(`${HEROI_POR_ID[e.heroi].nome} trouxe ${fmt(e.fragmentos)} fragmentos`, 'bom', { icone: 'fragmento' });
+      if (e.fragmentos > 0) avisar(`${HEROI_POR_ID[e.heroi].nome} trouxe ${fmt(e.fragmentos)} fragmentos${e.chave ? ' e uma chave das câmaras' : ''}`, 'bom', { icone: 'fragmento' });
       if (e.lembranca) useJogo.getState().lerDepois({ tipo: 'lembranca', id: e.lembranca });
       continue;
     }

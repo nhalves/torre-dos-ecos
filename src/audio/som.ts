@@ -5,8 +5,9 @@ import type { GameState, HeroiId } from '../game/types';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
-import { badalada, coro, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
+import { badalada, bigorna, coro, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
+import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
 
 interface Mesa {
@@ -68,12 +69,19 @@ function montar(): Mesa {
   return { ctx, musica, efeitos, canais, ganhos };
 }
 
+/** Cada câmara toca a música de uma região, no andamento de chefe. */
+function musicaDaLuta(s: GameState): EstadoMusical {
+  const { luta } = s.camaras;
+  if (luta) return { regiao: CAMARA_POR_PORTA[luta.porta].regiao, chefe: true };
+  return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null };
+}
+
 /** Cada herói novo entra na música com calma. */
 function acompanharJogo(s: GameState): void {
   if (!mesa) return;
   const { ctx, musica, efeitos, ganhos } = mesa;
   const t = ctx.currentTime;
-  musical = { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null };
+  musical = musicaDaLuta(s);
   const c = s.configuracoes;
   musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
@@ -87,7 +95,7 @@ function agendar(): void {
   const s = useJogo.getState().estado;
   if (!mesa || mesa.ctx.state !== 'running') {
     // sem som o anel continua, no mesmo andamento
-    mudarPeriodo(segundosPorPasso({ regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null }) * PASSOS_DO_ANEL);
+    mudarPeriodo(segundosPorPasso(musicaDaLuta(s)) * PASSOS_DO_ANEL);
     return;
   }
   acompanharJogo(s);
@@ -177,6 +185,34 @@ function tocarEfeito(e: EventoCena): void {
     case 'golpeInterrompido':
       tambor(ctx, d, t, 1.1, 60);
       [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));
+      break;
+    case 'sequenciaAnunciada':
+      trombeta(ctx, d, 45, t, 0.3, 1);
+      trombeta(ctx, d, 52, t + 0.16, 0.4, 1);
+      break;
+    case 'defesa':
+      bigorna(ctx, d, t, 0.9, 1240);
+      vidro(ctx, d, 81, t, 1, 0.4);
+      break;
+    case 'golpeCamara':
+      tambor(ctx, d, t, 1.2, 36);
+      sopro(ctx, d, t, 0.4, 0.4, 900, 90, 'lowpass');
+      break;
+    case 'sequenciaDefendida':
+      [69, 74, 78, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.05, 1.5, 1));
+      tambor(ctx, d, t, 1, 60);
+      break;
+    case 'camaraVencida':
+      [62, 66, 69, 74, 78, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.1, 1.5, 2));
+      if (e.lutou) apresentar(ctx, d, 'icaro', t + 0.1, 0.12);
+      badalada(ctx, d, t + 0.5, e.item.raridade === 'lendario' ? 294 : 196, 0.6, 3);
+      break;
+    case 'camaraPerdida':
+      [53, 50, 45].forEach((n, i) => trombeta(ctx, d, n, t + i * 0.38, i === 2 ? 0.9 : 0.35, 1.2));
+      break;
+    case 'camarasAbertas':
+    case 'chave':
+      if (podeTocar('chave', 1)) [81, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.09, 1.3, 1));
       break;
     case 'ecoPartiu':
       [81, 78, 74, 69].forEach((n, i) => vidro(ctx, d, n, t + i * 0.18, 1.2, 1.8));

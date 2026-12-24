@@ -1,6 +1,6 @@
 import { useFormato } from '../../components/useFormato';
 import { calcularOuroPorSegundo } from '../../game/acampamento';
-import { devAndar, devEcos, devFragmentos, devItem, devOuro } from '../../game/dev';
+import { devAndar, devChaves, devEcos, devFragmentos, devItem, devOuro } from '../../game/dev';
 import { calcularDPS } from '../../game/herois';
 import { hpInimigo } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
@@ -43,6 +43,9 @@ export function PainelDev() {
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devFragmentos(e, 500))}>
           +500 fragm.
+        </button>
+        <button className="botao botao-sec" onClick={() => aplicar((e) => devChaves(e, 5))}>
+          +5 chaves
         </button>
       </div>
 

@@ -2550,3 +2550,246 @@
     padding-block: 8px 12px;
   }
 }
+
+/* ---------- Câmaras de equipamento ---------- */
+.painel-camaras {
+  height: 92dvh;
+  max-height: 92dvh;
+}
+
+.camaras-topo {
+  gap: 10px;
+  font-weight: 700;
+}
+
+.chaveiro strong {
+  font-size: 21px;
+}
+
+.camaras-topo .t-lendario {
+  text-align: right;
+}
+
+.portas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.porta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  line-height: 1.2;
+  color: var(--texto-2);
+}
+
+.porta img {
+  width: 100%;
+  max-width: 128px;
+  transform-origin: 50% 100%;
+  transform: scale(0.88);
+  filter: brightness(0.62) saturate(0.7);
+  transition: transform 0.18s ease-out, filter 0.18s;
+}
+
+.porta strong {
+  margin-top: 4px;
+  font: 600 21px/1.1 var(--titulo);
+}
+
+.porta small {
+  font-size: 14px;
+}
+
+.porta.escolhida {
+  color: var(--texto);
+}
+
+.porta.escolhida img {
+  transform: none;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--eco) 45%, transparent));
+}
+
+.portas.trancadas img {
+  filter: grayscale(0.8) brightness(0.4);
+}
+
+.guardiao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guardiao-capa {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 132px;
+  margin: 0 -16px;
+  padding: 0 14px 0 0;
+  overflow: hidden;
+  background-size: cover;
+  background-position: 50% 44%;
+}
+
+.guardiao-capa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(8, 10, 16, 0.86) 62%);
+}
+
+.guardiao-capa img {
+  position: relative;
+  z-index: 1;
+  width: 172px;
+  flex: none;
+  margin: 0 -6px -14px -4px;
+}
+
+.guardiao-capa > div {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  line-height: 1.2;
+}
+
+.guardiao-capa strong {
+  display: block;
+  font: 600 29px/1 var(--titulo);
+  margin-bottom: 4px;
+}
+
+.legenda-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texto-2);
+}
+
+.legenda-marcas li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legenda-marcas .marca {
+  --m: 16px;
+}
+
+.premio-camara {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.premio-camara dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.premio-camara dd {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.aviso-camara {
+  color: var(--texto);
+}
+
+.entrada-camaras {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 12px 0 8px;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+  text-align: left;
+}
+
+.entrada-camaras:disabled {
+  color: var(--texto-2);
+}
+
+.entrada-camaras:disabled img {
+  filter: grayscale(0.8) brightness(0.5);
+}
+
+.entrada-portas {
+  flex: none;
+  align-self: flex-end;
+  display: flex;
+  height: 50px;
+}
+
+.entrada-portas img {
+  height: 58px;
+  margin-right: -7px;
+}
+
+.entrada-camaras strong,
+.entrada-camaras small {
+  display: block;
+  line-height: 1.2;
+}
+
+.entrada-camaras .cresce {
+  padding-left: 8px;
+}
+
+.entrada-camaras small {
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.rodape-mapa {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.peca-ganha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 -16px;
+  padding: 18px 16px 14px;
+  text-align: center;
+  background: radial-gradient(56% 62% at 50% 38%, color-mix(in srgb, var(--rar) 46%, var(--fundo-2)), var(--fundo-2));
+}
+
+.peca-ganha .figura-item {
+  margin-bottom: 8px;
+  animation: peca-chega 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.peca-ganha > strong {
+  font: 600 31px/1.05 var(--titulo);
+}
+
+@keyframes peca-chega {
+  from {
+    transform: translateY(26px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peca-ganha .figura-item {
+    animation: none;
+  }
+}

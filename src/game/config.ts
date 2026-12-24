@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 10;
+export const VERSAO_SAVE = 11;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -192,6 +192,24 @@ export const MELHORIA_MAX = 10;
 export const FATOR_CUSTO_MELHORIA = 2; // custo = fragmentosRaridade × 2 × (melhoria+1)
 export const FRACAO_ARMADURA = 0.5;
 export const FRACAO_AMULETO = 0.5;
+
+// ---- Câmaras de equipamento ----
+export const ANDAR_CAMARAS = 50; // recorde que abre as portas; também é a força do nível 1
+export const ANDARES_CAMARA_POR_NIVEL = 10;
+export const VANTAGEM_PECA_CAMARA = 10; // a peça vale mais andares que o guardião
+export const CHAVES_INICIAIS = 5; // teto para quem já tinha passado dos chefes
+export const MULT_HP_CAMARA = 20; // sobre a vida de um monstro comum do andar equivalente
+export const CAMARA_TEMPO_EXTRA_S = 60; // somado ao relógio dos chefes
+export const CAMARA_PARTES = 5; // a vida cai uma parte por sequência, no máximo: ninguém pula a luta por ser forte
+export const CAMARA_FOLEGO = 6; // golpes que o grupo aguenta; uma sequência defendida inteira devolve um
+export const RESPIRO_CAMARA = 3; // batidas livres entre uma sequência e outra
+export const ANUNCIO_SEQUENCIA = 2; // batidas para ler a sequência antes do primeiro golpe
+export const ATORDOADO_CAMARA_S = 5; // depois de uma sequência toda defendida
+export const JANELA_DEFESA_S = 0.2; // defender é um pouco mais fácil que acertar o compasso
+export const ENTRADA_CAMARA_S = 0.3;
+export const CAMARA_GARANTIA = 5; // a quinta vitória sem Lendário entrega um
+export const CAMARA_FRAGMENTOS = 4;
+export const CHANCES_RARIDADE_CAMARA: Record<(typeof RARIDADES)[number], number> = { comum: 0, incomum: 0, raro: 50, epico: 35, lendario: 15 };
 
 // ---- Offline (GDD §9) ----
 export const OFFLINE_MAX_HORAS = 8;

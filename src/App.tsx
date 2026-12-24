@@ -1,5 +1,6 @@
 import { Cena } from './cena/Cena';
 import { useTelaEnorme, useTelaLarga } from './cena/hooks';
+import { PainelCamara } from './cena/Camara';
 import { PainelLuta } from './cena/PainelLuta';
 import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
 import { BarraAbas } from './components/BarraAbas';
@@ -11,6 +12,7 @@ import { Toasts } from './components/Toasts';
 import { Mapa } from './screens/mais/Mapa';
 import { Paineis } from './screens/mais/Paineis';
 import { Missoes } from './screens/mais/PainelDiario';
+import { EntradaCamaras, ResultadoCamara } from './screens/Camaras';
 import { TelaHerois } from './screens/TelaHerois';
 import { TelaMochila } from './screens/TelaMochila';
 import { TelaSino } from './screens/TelaSino';
@@ -27,7 +29,9 @@ export default function App() {
   const abaEscolhida = useJogo((s) => s.aba);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   // na tela larga a luta fica sempre à vista, então a aba Torre não existe
-  const aba = larga && abaEscolhida === 'torre' ? 'herois' : abaEscolhida;
+  const naCamara = useJogo((s) => s.estado.camaras.luta !== null);
+  // no celular a câmara ocupa a tela toda
+  const aba = larga ? (abaEscolhida === 'torre' ? 'herois' : abaEscolhida) : naCamara ? 'torre' : abaEscolhida;
   const luta = larga || aba === 'torre';
   return (
     <div className={`app ${larga ? 'larga' : ''} ${enorme ? 'enorme' : ''}`}>
@@ -41,6 +45,7 @@ export default function App() {
               Abrir mapa
             </button>
           </div>
+          <EntradaCamaras />
           <div className="coluna-mapa">
             <Mapa resumo />
           </div>
@@ -49,7 +54,7 @@ export default function App() {
       {luta && (
         <section className="luta" aria-label="Luta">
           <Cena />
-          <PainelLuta />
+          {naCamara ? <PainelCamara /> : <PainelLuta />}
         </section>
       )}
       <Topo sobreposto={!larga && aba === 'torre'} />
@@ -61,8 +66,9 @@ export default function App() {
           {aba === 'sino' && <TelaSino />}
         </main>
       )}
-      <BarraAbas aba={aba} semTorre={larga} />
+      {(larga || !naCamara) && <BarraAbas aba={aba} semTorre={larga} />}
       <Paineis />
+      <ResultadoCamara />
       <Toasts />
       <ConviteInstalar />
       <Historia />

@@ -25,6 +25,11 @@ export function regraDoAndar(andar: number): RegraId | null {
   return TEMAS[temaDoAndar(andar).indice].regra?.id ?? null;
 }
 
+/** A regra que vale na luta de agora: dentro de uma câmara, nenhuma. */
+export function regraAtual(s: GameState): RegraId | null {
+  return s.camaras.luta ? null : regraDoAndar(s.andarAtual);
+}
+
 /** Zera o que pertence à luta anterior. A melodia continua de um monstro para o outro. */
 export function prepararRegra(s: GameState): void {
   const c = s.combate;
@@ -48,7 +53,7 @@ export function nivelCalor(c: Combate): number {
 /** Segundos até a regra mudar o dano: a simulação para exatamente ali. */
 export function ateMudarRegra(s: GameState): number {
   const c = s.combate;
-  const regra = regraDoAndar(s.andarAtual);
+  const regra = regraAtual(s);
   if (regra === 'sumir') {
     if (c.sumido > 0) return c.sumido;
     if (c.exposto > 0) return c.exposto;
@@ -62,7 +67,7 @@ export function ateMudarRegra(s: GameState): number {
 export function passarRegra(s: GameState, dt: number, eventos: EventoJogo[]): void {
   const c = s.combate;
   const resta = (v: number) => (v - dt > 1e-9 ? v - dt : 0);
-  const regra = regraDoAndar(s.andarAtual);
+  const regra = regraAtual(s);
   if (regra === 'calor') c.calor = Math.min(CALOR_MAX, c.calor + dt * CALOR_POR_S);
   if (regra !== 'sumir') return;
   if (c.sumido > 0) {
@@ -90,7 +95,7 @@ export function aliviarCalor(c: Combate, causa: 'perfeito' | 'habilidade'): void
 /** Biblioteca: o inimigo começa a copiar a habilidade que acabou de ver. */
 export function comecarCopia(s: GameState, id: HeroiId, eventos: EventoJogo[]): void {
   const c = s.combate;
-  if (regraDoAndar(s.andarAtual) !== 'copiar' || c.hp <= 0 || c.aviso > 0 || c.atordoado > 0) return;
+  if (regraAtual(s) !== 'copiar' || c.hp <= 0 || c.aviso > 0 || c.atordoado > 0) return;
   c.copiando = id;
   c.aviso = AVISO_GOLPE_S;
   eventos.push({ tipo: 'golpeAnunciado' });
@@ -118,7 +123,7 @@ export function novaMelodia(rng: () => number): number[] {
  */
 export function tocarNota(s: GameState, sino: number, rng: () => number, eventos: EventoJogo[]): number {
   const c = s.combate;
-  if (regraDoAndar(s.andarAtual) !== 'melodia' || c.melodiaEspera > 0 || c.melodia.length !== MELODIA_NOTAS) return 0;
+  if (regraAtual(s) !== 'melodia' || c.melodiaEspera > 0 || c.melodia.length !== MELODIA_NOTAS) return 0;
   if (c.melodia[c.melodiaFeitas] !== sino) {
     // errar já conta como primeira nota, se servir
     c.melodiaFeitas = c.melodia[0] === sino ? 1 : 0;

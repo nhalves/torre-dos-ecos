@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { agoraS, anelUsado, progressoDoAnel } from '../audio/relogio';
+import { marcaAtual } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { useJogo } from '../store/jogo';
 
@@ -9,6 +10,7 @@ export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
   const movel = useRef<HTMLSpanElement>(null);
   const ativo = useJogo((s) => compassoAtivo(s.estado));
   const aviso = useJogo((s) => s.estado.combate.aviso > 0);
+  const marca = useJogo((s) => marcaAtual(s.estado.camaras.luta));
   const sequencia = useJogo((s) => s.estado.combate.sequencia);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
 
   if (!ativo) return null;
   return (
-    <div ref={caixa} className={`compasso ${aviso ? 'urgente' : ''}`} style={{ left: x, top: y, width: tam, height: tam }} aria-hidden="true">
+    <div ref={caixa} className={`compasso ${aviso ? 'urgente' : ''} ${marca ? `m-${marca}` : ''}`} style={{ left: x, top: y, width: tam, height: tam }} aria-hidden="true">
       <span className="compasso-alvo" />
       <span ref={movel} className="compasso-movel" />
       {sequencia > 1 && (

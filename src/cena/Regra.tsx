@@ -3,7 +3,7 @@ import { Icone } from '../components/Icone';
 import { CALOR_MAX, CALOR_PENALIDADE, MELODIA_ESPERA_S } from '../game/config';
 import { TEMAS } from '../game/data/temas';
 import { memoriaAqui } from '../game/memorias';
-import { nivelCalor, regraDoAndar } from '../game/regras';
+import { nivelCalor, regraAtual } from '../game/regras';
 import { useJogo } from '../store/jogo';
 import { TECLAS_SINO } from '../useAtalhos';
 
@@ -32,7 +32,7 @@ const NOMES_SINO = ['Sino grave', 'Sino médio', 'Sino agudo'];
 
 /** Os três sinos soltos do Céu Partido e a melodia pedida. */
 export function Sinos() {
-  const ativo = useJogo((s) => regraDoAndar(s.estado.andarAtual) === 'melodia');
+  const ativo = useJogo((s) => regraAtual(s.estado) === 'melodia');
   const { melodia, melodiaFeitas, melodiaEspera } = useJogo((s) => s.estado.combate);
   const tocar = useJogo((s) => s.tocarSino);
   if (!ativo) return null;
@@ -105,7 +105,7 @@ export function SituacaoRegra() {
 
 /** Luz e névoa próprias da região, entre o fundo e o monstro. */
 export function Clima({ regiao }: { regiao: number }) {
-  const calor = useJogo((s) => (regraDoAndar(s.estado.andarAtual) === 'calor' ? nivelCalor(s.estado.combate) : 0));
+  const calor = useJogo((s) => (regraAtual(s.estado) === 'calor' ? nivelCalor(s.estado.combate) : 0));
   return (
     <div className={`clima r${regiao}`} aria-hidden="true">
       <i />

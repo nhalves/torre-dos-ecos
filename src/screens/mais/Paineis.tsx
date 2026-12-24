@@ -1,5 +1,6 @@
 import { Painel } from '../../components/Painel';
 import { useJogo, type PainelAberto } from '../../store/jogo';
+import { Camaras, EntradaCamaras } from '../Camaras';
 import { Desafios } from '../Desafios';
 import { Expedicoes } from './Expedicoes';
 import { Mapa, Viagem } from './Mapa';
@@ -7,7 +8,7 @@ import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<PainelAberto, string> = { desafios: 'Desafios da praça', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<PainelAberto, string> = { camaras: 'Câmaras de equipamento', desafios: 'Desafios da praça', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {
@@ -15,7 +16,13 @@ export function Paineis() {
   const fechar = useJogo((s) => s.fecharPainel);
   if (!painel) return null;
   return (
-    <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} classe={`painel-${painel}`} rodape={painel === 'mapa' ? <Viagem aoViajar={fechar} /> : undefined}>
+    <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} classe={`painel-${painel}`} rodape={painel === 'mapa' ? (
+        <div className="rodape-mapa">
+          <EntradaCamaras />
+          <Viagem aoViajar={fechar} />
+        </div>
+      ) : undefined}>
+      {painel === 'camaras' && <Camaras />}
       {painel === 'desafios' && <Desafios />}
       {painel === 'expedicoes' && <Expedicoes />}
       {painel === 'diario' && <PainelDiario />}

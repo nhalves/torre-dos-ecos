@@ -1,4 +1,5 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, INTERVALO_REGENTE, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
 import { AUSENCIAS } from './data/ausencias';
@@ -128,6 +129,11 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   },
   // v10: histórias da volta (só campos novos)
   9: (s) => s,
+  // v11: câmaras de equipamento. Os chefes que a pessoa já venceu valem chaves, até o teto.
+  10: (s) => {
+    const recorde = ehObjeto(s.estatisticas) ? Number(s.estatisticas.andarMaxHistorico) || 1 : 1;
+    return { ...s, camaras: { chaves: chavesIniciais(recorde, CHAVES_INICIAIS) } };
+  },
 };
 
 export function migrar(dados: Obj): Obj {
@@ -148,8 +154,9 @@ function ajustarVida(s: GameState): void {
   s.combate.hp = s.combate.hpMax * fracao;
 }
 
+/** Uma luta de câmara em andamento não vai para o save: a torre volta como estava e a chave continua. */
 export function serializar(estado: GameState): string {
-  return JSON.stringify(estado);
+  return JSON.stringify(sairDaCamara(estado));
 }
 
 export type ResultadoCarga =
@@ -183,6 +190,11 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     estado.vozes = Math.min(VOZES.length, Math.floor(estado.vozes));
     if (!(IDS_DESAFIOS as string[]).includes(estado.desafio)) estado.desafio = '';
     for (const d of DESAFIOS) estado.desafiosFeitos[d.id] = Math.min(d.metas.length, Math.floor(estado.desafiosFeitos[d.id]));
+    const cam = estado.camaras;
+    cam.luta = null;
+    cam.chaves = Math.floor(cam.chaves);
+    cam.semLendario = Math.floor(cam.semLendario);
+    for (const p of ['arma', 'armadura', 'amuleto'] as const) cam.niveis[p] = Math.floor(cam.niveis[p]);
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };

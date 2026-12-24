@@ -5,7 +5,7 @@ import { useFormato } from '../../components/useFormato';
 import { BONUS_LEMBRANCAS } from '../../game/config';
 import { HEROIS, HEROI_POR_ID } from '../../game/data/herois';
 import { DESTINOS, LEMBRANCAS, type DestinoDef } from '../../game/data/viagens';
-import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaLembranca } from '../../game/expedicoes';
+import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaLembranca, trazChave } from '../../game/expedicoes';
 import { formatarTempo } from '../../game/format';
 import { velocidadeViagem } from '../../game/vila';
 import type { HeroiId } from '../../game/types';
@@ -122,6 +122,11 @@ function Destino({ d }: { d: DestinoDef }) {
               <span className="com-icone">
                 <Icone nome="fragmento" tam={17} classe="eco" /> {fmt(fragmentosDaViagem(estado, d.id, heroi ?? 'bruna'))}
               </span>
+              {trazChave(estado, d.id) && (
+                <span className="com-icone">
+                  <Icone nome="chave" tam={17} classe="eco" /> 1 chave
+                </span>
+              )}
               {(heroi === null || proximaLembranca(estado, heroi)) && (
                 <span className="com-icone">
                   <Icone nome="presente" tam={17} classe="eco" /> {d.chanceLembranca * 100}% lembrança

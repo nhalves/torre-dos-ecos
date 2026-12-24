@@ -3,9 +3,11 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { AVISO_GOLPE_S, MONSTROS_POR_ANDAR, SEGUNDOS_CORO } from '../game/config';
+import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, MONSTROS_POR_ANDAR, SEGUNDOS_CORO } from '../game/config';
+import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
+import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
 import { proximaMeta } from '../game/desafios';
 import { DUETO_POR_ID } from '../game/data/duetos';
@@ -17,11 +19,13 @@ import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
-import { golpeAtual, regraDoAndar } from '../game/regras';
+import { golpeAtual, regraAtual } from '../game/regras';
 import type { GameState, GolpeId, HeroiId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
+import { Folego } from '../screens/Camaras';
 import { Anel } from './Anel';
+import { Sequencia } from './Camara';
 import { Habilidades } from './Habilidades';
 import { useModoLeve } from './hooks';
 import { Particulas } from './particulas';
@@ -37,11 +41,20 @@ const TEXTO_GOLPE: Record<GolpeId, string> = { engolir: '-3 s', escudo: 'Protegi
 /** Uma dica por vez, só enquanto a pessoa ainda não fez aquilo. */
 function dica(s: GameState): string | null {
   const e = s.estatisticas;
+  const { luta } = s.camaras;
+  if (luta) {
+    const marca = marcaAtual(luta);
+    if (e.camaras >= 3) return null;
+    if (marca === 'finta') return 'Golpe falso: não toque';
+    if (marca === 'golpe') return luta.respondida ? null : 'Defenda: toque quando o anel fechar';
+    if (luta.sequencia.length > 0) return 'Ele vai atacar: olhe as marcas';
+    return 'Ele descansa: ataque no anel';
+  }
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão ao lado';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
-  if (e.melodias < 2 && regraDoAndar(s.andarAtual) === 'melodia') return 'Toque os sinos na ordem das notas';
+  if (e.melodias < 2 && regraAtual(s) === 'melodia') return 'Toque os sinos na ordem das notas';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
 }
@@ -106,7 +119,10 @@ export function Cena() {
   const forcaEco = useJogo((s) => Math.ceil(forcaDoEco(s.estado) * 4) / 4);
   const grupoEco = useJogo((s) => s.estado.ecoAnterior.herois.join(' '));
   const ateEco = useJogo((s) => limiteDoEco(s.estado));
-  const inimigo = aparenciaInimigo(andar, derrotados);
+  const porta = useJogo((s) => s.estado.camaras.luta?.porta ?? null);
+  const nivelCamara = useJogo((s) => s.estado.camaras.luta?.nivel ?? 0);
+  const camara = porta ? CAMARA_POR_PORTA[porta] : null;
+  const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados);
   const tema = temaDoAndar(andar);
   const { palco, esc } = m;
 
@@ -123,8 +139,8 @@ export function Cena() {
     particulas.current ??= new Particulas(canvas.current!);
     particulas.current.leve = leve;
     particulas.current.redimensionar(m.w, m.h);
-    particulas.current.regiao = tema.indice;
-  }, [m.w, m.h, leve, tema.indice]);
+    particulas.current.regiao = camara?.regiao ?? tema.indice;
+  }, [m.w, m.h, leve, tema.indice, camara]);
 
   useEffect(() => {
     // esta região e a seguinte, que começa logo depois do chefe
@@ -197,6 +213,12 @@ export function Cena() {
     raf = requestAnimationFrame(quadro);
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  /** O guardião avança sobre o grupo e volta. */
+  const investir = () => {
+    if (leveRef.current) return;
+    monstroRef.current?.animate([{ transform: 'none' }, { transform: 'translateY(9%) scale(1.09)', offset: 0.3 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
+  };
 
   const sacudir = (px: number) => {
     monstroRef.current?.firstElementChild?.animate(
@@ -291,6 +313,22 @@ export function Cena() {
         const c = centro();
         p.explosao(c.x, c.y, '#9ff0c8', 40, 1.8);
         flutuarRef.current('Interrompido!', c.x, c.y - 10, 'grito');
+      } else if (e.tipo === 'defesa') {
+        const { palco: q, esc: k, y0, w } = medidas.current;
+        const c = centro();
+        investir();
+        p.explosao(c.x, y0 + (q.chao - q.tamHeroi * 1.05) * k, '#9ff0c8', 26, 1.5);
+        flutuarRef.current('Defendeu', w / 2, y0 + (q.chao - q.tamHeroi * 1.25) * k, 'defesa');
+      } else if (e.tipo === 'golpeCamara') {
+        const { palco: q, esc: k, x0, y0, w } = medidas.current;
+        investir();
+        for (const id of IDS_HEROIS) p.explosao(x0 + q.herois[id] * k, y0 + (q.chao - q.tamHeroi * 0.5) * k, '#ff7a5c', 7, 1);
+        flutuarRef.current('-1 de fôlego', w / 2, y0 + (q.chao - q.tamHeroi * 1.25) * k, 'grito ferida');
+        if (!leveRef.current) caixa.current?.animate([{ transform: 'none', filter: 'none' }, { transform: 'translate(-9px, 5px)', filter: 'saturate(.4) brightness(.7)' }, { transform: 'translate(7px, -4px)' }, { transform: 'none', filter: 'none' }], { duration: 300 });
+      } else if (e.tipo === 'sequenciaDefendida') {
+        const c = centro();
+        p.explosao(c.x, c.y, '#fff1c4', 50, 2);
+        flutuarRef.current(useJogo.getState().estado.camaras.luta?.porta === 'armadura' ? 'A couraça abriu!' : 'Guarda aberta!', c.x, c.y - 84, 'grito');
       } else if (e.tipo === 'ecoPartiu') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         for (const id of IDS_HEROIS) p.explosao(x0 + (q.herois[id] + q.tamHeroi * 0.4) * k, y0 + (q.chao - q.tamHeroi * 0.7) * k, '#a8ecff', 12, 0.9);
@@ -330,7 +368,9 @@ export function Cena() {
   };
 
   const atacar = (x: number, y: number, t: number) => {
-    const r = useJogo.getState().tocar(tentar(t, janelaDoCompasso(useJogo.getState().estado)));
+    const s = useJogo.getState().estado;
+    const janela = janelaDoCompasso(s);
+    const r = useJogo.getState().tocar(tentar(t, marcaAtual(s.camaras.luta) === 'golpe' ? Math.max(JANELA_DEFESA_S, janela) : janela));
     if (r.dano <= 0) {
       if (useJogo.getState().estado.combate.sumido > 0) flutuar('sumiu', x, y - 18, 'aviso-curto');
       return;
@@ -379,14 +419,15 @@ export function Cena() {
 
   const anelY = m.y0 + u(base - BASE_FIGURA * tam * 0.42);
   centroAnel.current = anelY;
+  const tamAnel = Math.min(104, Math.max(66, u(BASE_FIGURA * tam * 0.34)));
 
   return (
-    <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''}`}>
+    <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''} ${porta ? `na-camara c-${porta}` : ''}`}>
       <div ref={palcoRef} className="palco" style={{ left: m.x0, top: m.y0, width: u(palco.largura), height: u(palco.altura) }}>
-        <img key={`f${tema.indice}${palco.sufixo}`} className="camada fundo" src={arte(`fundo${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
-        <Clima regiao={tema.indice} />
+        <img key={`f${porta ?? tema.indice}${palco.sufixo}`} className="camada fundo" src={arte(porta ? `camara-${porta}-${palco.sufixo}` : `fundo${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
+        {!porta && <Clima regiao={tema.indice} />}
         <div
-          key={`${andar}-${chefe ? 'chefe' : derrotados}`}
+          key={porta ? `${porta}${nivelCamara}` : `${andar}-${chefe ? 'chefe' : derrotados}`}
           ref={monstroRef}
           className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${VOADORES.has(inimigo.arte) ? 'voa' : ''} ${alvoEstado}`}
           style={{
@@ -399,7 +440,7 @@ export function Cena() {
         >
           <img src={arte(inimigo.arte)} alt="" decoding="sync" draggable={false} />
         </div>
-        <img key={`p${tema.indice}${palco.sufixo}`} className="camada frente" src={arte(`frente${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
+        {!porta && <img key={`p${tema.indice}${palco.sufixo}`} className="camada frente" src={arte(`frente${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />}
         {forcaEco > 0 &&
           IDS_HEROIS.filter((id) => grupoEco.split(' ').includes(id)).map((id) => (
             <div
@@ -420,7 +461,8 @@ export function Cena() {
           </div>
         ))}
       </div>
-      {alvoEstado !== 'sumido' && <Anel x={m.x0 + u(palco.largura / 2)} y={anelY} tam={Math.min(104, Math.max(66, u(BASE_FIGURA * tam * 0.34)))} />}
+      {alvoEstado !== 'sumido' && <Anel x={m.x0 + u(palco.largura / 2)} y={anelY} tam={tamAnel} />}
+      {porta && <Sequencia x={m.x0 + u(palco.largura / 2)} y={anelY + tamAnel / 2 + 30} />}
       <canvas ref={canvas} className="particulas" aria-hidden="true" />
       <button
         id="alvo-monstro"
@@ -443,13 +485,13 @@ export function Cena() {
       {ensinar ? <div className="ensinar">{ensinar}</div> : forcaEco > 0 && <div className="ensinar do-eco">O eco da última subida luta até o andar {ateEco - 1}</div>}
       <Placar nome={inimigo.nome} chefe={chefe} />
       {chefe && (
-        <div key={`anuncio${andar}`} className="anuncio-chefe" aria-hidden="true">
+        <div key={`anuncio${porta ?? andar}${nivelCamara}`} className="anuncio-chefe" aria-hidden="true">
           <strong>{inimigo.nome}</strong>
-          <span>guarda a escada do andar {andar}</span>
+          <span>{camara ? `${camara.nome}, nível ${nivelCamara}` : `guarda a escada do andar ${andar}`}</span>
         </div>
       )}
       <AnuncioRegiao regiao={tema.indice} chefe={chefe} />
-      <BrilhoMemoria topo={m.placar + 34} />
+      {!porta && <BrilhoMemoria topo={m.placar + 34} />}
       <Sinos />
       <Habilidades />
     </div>
@@ -465,17 +507,32 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const { andarAtual, andarMax, combate, monstrosNoAndar } = estado;
   const vida = combate.hpMax > 0 ? combate.hp / combate.hpMax : 0;
   const tempo = combate.chefeTempoRestante ?? 0;
-  const total = tempoChefe(estado);
+  const { luta } = estado.camaras;
+  const total = luta ? tempoCamara(estado) : tempoChefe(estado);
+  const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
   return (
     <div className="placar">
+      {luta ? (
+        <div className="andar-linha">
+          <div className="andar-info">
+            <span className="andar-numero">{CAMARA_POR_PORTA[luta.porta].nome}</span>
+            <span className="andar-regiao">Nível {luta.nivel}</span>
+          </div>
+        </div>
+      ) : (
       <div className="andar-linha">
         <button className="seta" aria-label="Andar anterior" disabled={andarAtual <= 1} onClick={() => mudarAndar(-1)}>
           <Icone nome="esquerda" tam={24} />
         </button>
-        <button className="andar-info" aria-label={`Andar ${andarAtual}. Abrir o mapa da torre`} onClick={() => abrirPainel('mapa')}>
+        <button className="andar-info" aria-label={`Andar ${andarAtual}. Abrir o mapa da torre${chaves > 0 ? `. Chaves das câmaras: ${chaves}` : ''}`} onClick={() => abrirPainel('mapa')}>
           <span className="andar-numero">Andar {andarAtual}</span>
           <span className="andar-regiao">
             {temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
+            {chaves > 0 && (
+              <span className="andar-chaves">
+                <Icone nome="chave" tam={15} /> {chaves}
+              </span>
+            )}
           </span>
           {estado.desafio !== '' && (
             <span className="andar-desafio">
@@ -488,6 +545,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
           <Icone nome="direita" tam={24} />
         </button>
       </div>
+      )}
       <div className="vida-bloco">
         <div className="vida-nomes">
           <span className="vida-nome">{nome}</span>
@@ -496,6 +554,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         <div className="vida" role="progressbar" aria-label="Vida do inimigo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(vida * 100)}>
           <div className="vida-rastro" style={{ transform: `scaleX(${vida})` }} />
           <div className="vida-cheia" style={{ transform: `scaleX(${vida})` }} />
+          {luta && Array.from({ length: CAMARA_PARTES - 1 }, (_, i) => <i key={i} className="vida-corte" style={{ left: `${((i + 1) / CAMARA_PARTES) * 100}%` }} />)}
         </div>
         {chefe ? (
           <div className={`chefe-tempo ${tempo < 8 ? 'acabando' : ''}`}>
@@ -519,8 +578,9 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
           <span className="golpe-tempo" style={{ transform: `scaleX(${combate.aviso / AVISO_GOLPE_S})` }} />
         </div>
       )}
-      {combate.atordoado > 0 && <div className="estado-chefe bom">Atordoado: +50% de dano</div>}
-      {combate.escudo > 0 && <div className="estado-chefe ruim">Protegido: metade do dano</div>}
+      {luta && <Folego folego={luta.folego} />}
+      {combate.atordoado > 0 && <div className="estado-chefe bom">{luta ? 'Guarda aberta' : 'Atordoado'}: +50% de dano</div>}
+      {combate.escudo > 0 && <div className="estado-chefe ruim">{luta ? 'Couraça fechada' : 'Protegido'}: metade do dano</div>}
       <SituacaoRegra />
     </div>
   );

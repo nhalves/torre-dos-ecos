@@ -1655,3 +1655,195 @@ body:has(.painel) .app .toasts {
 .andar-info:has(.andar-desafio) .andar-regiao {
   display: none;
 }
+
+/* ---------- Câmaras de equipamento ---------- */
+.marca {
+  --m: 22px;
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: var(--m);
+  height: var(--m);
+}
+
+.marca::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* golpe: ponta cheia */
+.marca.golpe::before {
+  background: #ff8f70;
+  clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%);
+}
+
+/* golpe falso: contorno riscado */
+.marca.finta::before {
+  border: 3px solid #d9c6ff;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent calc(50% - 1.5px), #d9c6ff 0, #d9c6ff calc(50% + 1.5px), transparent 0);
+}
+
+.marca.pausa::before {
+  inset: 36%;
+  border-radius: 50%;
+  background: var(--texto-2);
+}
+
+.sequencia-golpes {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-radius: 24px;
+  background: rgba(4, 12, 16, 0.86);
+  pointer-events: none;
+  animation: aparecer 0.18s ease-out;
+}
+
+.sequencia-golpes .marca {
+  transition: transform 0.12s ease-out, opacity 0.12s;
+}
+
+.sequencia-golpes .marca.agora {
+  transform: scale(1.55);
+}
+
+.sequencia-golpes .marca.boa {
+  opacity: 0.45;
+}
+
+.sequencia-golpes .marca.golpe.boa {
+  opacity: 1;
+}
+
+.sequencia-golpes .marca.golpe.boa::before {
+  background: var(--eco);
+}
+
+.sequencia-golpes .marca.ruim::before {
+  background: #7c2a1c;
+  border-color: #7c2a1c;
+}
+
+.compasso.m-golpe {
+  color: #ff9a80;
+}
+
+.compasso.m-golpe .compasso-movel {
+  border-width: 6px;
+}
+
+.compasso.m-finta {
+  color: #d9c6ff;
+}
+
+.compasso.m-finta .compasso-alvo,
+.compasso.m-finta .compasso-movel {
+  border-style: dashed;
+}
+
+.dano.defesa {
+  font: 600 24px/1 var(--titulo);
+  color: var(--eco);
+}
+
+.dano.ferida {
+  color: #ff9a80;
+}
+
+.vida-corte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #0b1518;
+}
+
+.folego {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: var(--eco);
+}
+
+.folego .icone {
+  fill: currentColor;
+}
+
+.folego .perdido {
+  color: rgba(243, 234, 215, 0.3);
+}
+
+.folego .perdido .icone {
+  fill: none;
+}
+
+.andar-chaves {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  color: var(--eco);
+  font-weight: 800;
+}
+
+.painel-luta.painel-camara,
+.app.larga .painel-luta.painel-camara {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.painel-camara p {
+  margin: 0;
+}
+
+.painel-camara .legenda-marcas {
+  margin: 6px 0;
+}
+
+.painel-camara .botao {
+  flex: none;
+  min-height: 56px;
+}
+
+.painel-camara .botao small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.guarda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-2);
+}
+
+.guarda.pronta {
+  color: var(--eco);
+  font-weight: 700;
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .painel-camara .legenda-marcas,
+  .painel-camara .cresce > p:first-child {
+    display: none;
+  }
+
+  .app.larga .painel-luta.painel-camara {
+    padding: 4px 12px;
+  }
+
+  .painel-camara .botao {
+    min-height: 48px;
+  }
+}
