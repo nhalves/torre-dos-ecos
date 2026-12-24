@@ -1,0 +1,142 @@
+import { useState } from 'react';
+import { arte } from '../arte';
+import { FiguraItem } from '../components/FiguraItem';
+import { Icone } from '../components/Icone';
+import { useFormato } from '../components/useFormato';
+import { CHANCE_LENDARIA_TROCA, EPICAS_NA_TROCA } from '../game/config';
+import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { falaDaVisita, NOME_MERCADORA } from '../game/data/mercadora';
+import { HEROIS } from '../game/data/herois';
+import { formatarTempo } from '../game/format';
+import { diferencaAoEquipar } from '../game/itens';
+import { epicasParaTroca, precoDaChave, precoDaPeca } from '../game/mercador';
+import type { Slot } from '../game/types';
+import { useJogo } from '../store/jogo';
+import { Diferenca, efeitoCurto, QuemEquipa, SLOTS } from './itemUi';
+
+/** A banca da mercadora: três negócios por visita, sem pressa. */
+export function Mercador() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const comprar = useJogo((s) => s.comprarDoMercador);
+  const comprada = useJogo((s) => s.pecaComprada);
+  const [slot, setSlot] = useState<Slot>('arma');
+  const { visita, visitas, volta } = estado.mercador;
+  if (!visita) return null;
+  const { peca } = visita;
+  const preco = precoDaPeca(estado, peca);
+  const chave = precoDaChave(estado);
+  const epicas = epicasParaTroca(estado);
+  const ganho = Math.max(...HEROIS.filter((h) => estado.herois[h.id].nivel > 0).map((h) => diferencaAoEquipar(estado, peca, h.id)));
+  const acabou = visita.pecaVendida && visita.trocaFeita && visita.chaveVendida;
+  return (
+    <>
+      <div className="banca-cena" style={{ backgroundImage: `url(${arte('viagem-estrada')})` }}>
+        <img src={arte('mercadora')} alt="" />
+        <p>
+          <strong>{NOME_MERCADORA}</strong>
+          {acabou ? 'Bom negócio. Levo as três coisas mais leves do mundo: a carroça vazia.' : falaDaVisita(visitas)}
+        </p>
+      </div>
+      <p className="texto-2 banca-volta">Cada oferta vale uma vez. Ela troca a banca em {formatarTempo(Math.max(60, volta))}.</p>
+
+      {comprada && (
+        <section className={`oferta comprada r-${comprada.raridade}`} aria-live="polite">
+          <div className="oferta-peca">
+            <FiguraItem item={comprada} tam={56} />
+            <div>
+              <strong>{comprada.nome}</strong>
+              <span className="item-raridade">
+                {NOMES_RARIDADE[comprada.raridade]}, {efeitoCurto(comprada)}
+              </span>
+            </div>
+          </div>
+          <QuemEquipa item={comprada} />
+        </section>
+      )}
+
+      {!visita.pecaVendida && (
+        <section className={`oferta r-${peca.raridade}`}>
+          <div className="oferta-peca">
+            <FiguraItem item={peca} tam={56} />
+            <div>
+              <strong>{peca.nome}</strong>
+              <span className="item-raridade">
+                {NOMES_RARIDADE[peca.raridade]}, {NOMES_SLOT[peca.slot].toLowerCase()} de nível {peca.andar}
+              </span>
+              <span className="oferta-efeito">
+                {efeitoCurto(peca)} {ganho > 0 ? <Diferenca valor={ganho} /> : <small className="texto-2">o grupo já usa melhores</small>}
+              </span>
+            </div>
+          </div>
+          <button className="botao botao-eco botao-largo" disabled={estado.fragmentos < preco} onClick={() => comprar('peca')}>
+            <span>Comprar</span>
+            <span className="preco">
+              <Icone nome="fragmento" tam={17} /> {fmt(preco)} de {fmt(estado.fragmentos)}
+            </span>
+          </button>
+        </section>
+      )}
+
+      {!visita.trocaFeita && (
+        <section className="oferta">
+          <div>
+            <strong className="oferta-titulo">Troque {EPICAS_NA_TROCA} Épicas por uma peça</strong>
+            <span className="texto-2">Você escolhe o tipo. Sai Épica, com {CHANCE_LENDARIA_TROCA * 100}% de chance de Lendária.</span>
+          </div>
+          <div className="troca">
+            {Array.from({ length: EPICAS_NA_TROCA }, (_, i) =>
+              epicas[i] ? (
+                <span key={epicas[i].id} className="troca-peca">
+                  <FiguraItem item={epicas[i]} tam={34} />
+                  <small>{efeitoCurto(epicas[i])}</small>
+                </span>
+              ) : (
+                <span key={i} className="troca-peca vazia">
+                  <Icone nome="mochila" tam={24} />
+                  <small>falta</small>
+                </span>
+              ),
+            )}
+          </div>
+          {epicas.length < EPICAS_NA_TROCA ? (
+            <p className="texto-2">Valem as Épicas da mochila que ainda não foram melhoradas.</p>
+          ) : (
+            <>
+              <div className="troca-tipos" role="group" aria-label="Tipo da peça nova">
+                {SLOTS.map((t) => (
+                  <button key={t} className={slot === t ? 'escolhido' : ''} aria-pressed={slot === t} onClick={() => setSlot(t)}>
+                    <Icone nome={t} tam={20} /> {NOMES_SLOT[t]}
+                  </button>
+                ))}
+              </div>
+              <button className="botao botao-eco botao-largo" onClick={() => comprar(slot)}>
+                Trocar as três
+              </button>
+            </>
+          )}
+        </section>
+      )}
+
+      {!visita.chaveVendida && (
+        <section className="oferta">
+          <div className="oferta-peca">
+            <span className="oferta-chave">
+              <Icone nome="chave" tam={40} />
+            </span>
+            <div>
+              <strong>Chave das câmaras</strong>
+              <span className="texto-2">Você tem {estado.camaras.chaves}. Custa uns 10 minutos do seu ouro.</span>
+            </div>
+          </div>
+          <button className="botao botao-ouro botao-largo" disabled={estado.ouro < chave} onClick={() => comprar('chave')}>
+            <span>Comprar</span>
+            <span className="preco">
+              <Icone nome="ouro" tam={17} /> {fmt(chave)} de {fmt(estado.ouro)}
+            </span>
+          </button>
+        </section>
+      )}
+    </>
+  );
+}

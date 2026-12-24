@@ -7,12 +7,10 @@ import { useFormato } from '../components/useFormato';
 import { ANDAR_CAMARAS, CAMARA_FOLEGO } from '../game/config';
 import { andarDaCamara, andarDaPeca, camarasAbertas, fragmentosDaCamara, nivelMaximo, nivelSugerido, podeEntrar, vitoriasAteGarantia } from '../game/camaras';
 import { CAMARA_POR_PORTA, CAMARAS } from '../game/data/camaras';
-import { HEROIS } from '../game/data/herois';
 import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
-import { acharItem, diferencaAoEquipar } from '../game/itens';
 import type { GameState, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
-import { Diferenca, efeitoCurto } from './itemUi';
+import { efeitoCurto, QuemEquipa } from './itemUi';
 
 const NOMES_PORTA: Record<Slot, string> = { arma: 'Armas', armadura: 'Armaduras', amuleto: 'Amuletos' };
 
@@ -193,15 +191,9 @@ type Resultado = NonNullable<ReturnType<typeof useJogo.getState>['resultadoCamar
 function Vitoria({ r, aoFechar }: { r: Extract<Resultado, { tipo: 'camaraVencida' }>; aoFechar: () => void }) {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
-  const equipar = useJogo((s) => s.equipar);
   const entrar = useJogo((s) => s.entrarNaCamara);
   const repetir = useJogo((s) => s.repetirCamara);
   const abrir = useJogo((s) => s.abrirPainel);
-  const local = acharItem(estado, r.item.id);
-  const melhor = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
-    .map((h) => ({ h, dif: diferencaAoEquipar(estado, r.item, h.id) }))
-    .sort((a, b) => b.dif - a.dif)[0];
-  const usando = local?.heroi ?? null;
   const proximo = estado.camaras.niveis[r.porta] + 1;
   return (
     <Painel
@@ -244,19 +236,7 @@ function Vitoria({ r, aoFechar }: { r: Extract<Resultado, { tipo: 'camaraVencida
           <Icone nome="fragmento" tam={20} classe="eco" /> +{fmt(r.fragmentos)} fragmentos
         </span>
       </div>
-      {usando ? (
-        <p className="com-icone eco">
-          <Icone nome="ok" tam={20} /> {HEROIS.find((h) => h.id === usando)!.nome} já está usando
-        </p>
-      ) : !local ? null : melhor && melhor.dif > 0.0005 ? (
-        <button className="linha-item" onClick={() => equipar(r.item.id, melhor.h.id)}>
-          <img className="rosto pequeno" src={arte(`rosto-${melhor.h.id}`)} alt="" />
-          <strong className="cresce">Equipar em {melhor.h.nome}</strong>
-          <Diferenca valor={melhor.dif} />
-        </button>
-      ) : (
-        <p className="texto-2">Foi para a mochila. O grupo já usa peças melhores: esta pode virar fragmentos.</p>
-      )}
+      <QuemEquipa item={r.item} />
     </Painel>
   );
 }

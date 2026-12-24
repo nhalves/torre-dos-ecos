@@ -2,6 +2,7 @@ import { calcularOuroPorSegundo } from './acampamento';
 import { passoCombate, type Rng } from './combate';
 import { PASSO_MAX_TICK_S } from './config';
 import { passarExpedicoes } from './expedicoes';
+import { passarMercador } from './mercador';
 import { ganharOuro } from './ouro';
 import { atualizarProgressoRascunho } from './progresso';
 import { clonarEstado } from './estado';
@@ -15,6 +16,7 @@ function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], lutaPa
   ganharOuro(s, calcularOuroPorSegundo(s) * dt);
   if (!lutaParada) passoCombate(s, dt, rng, eventos);
   passarExpedicoes(s, dt, eventos);
+  passarMercador(s, dt, rng, eventos);
 }
 
 /** Avança o jogo `dtSegundos`, em passos de no máximo 1 s. Função pura. Com `lutaParada`, só a vila e as viagens andam. */

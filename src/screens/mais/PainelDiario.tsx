@@ -119,6 +119,7 @@ function Numeros() {
         ['Ecos ganhos', fmt(e.ecosTotais)],
         ['Expedições completas', fmt(e.expedicoes)],
         ['Câmaras vencidas', fmt(e.camaras)],
+        ['Negócios com a mercadora', fmt(e.comprasMercador)],
         ['Missões concluídas', fmt(e.missoesConcluidas)],
       ],
     ],

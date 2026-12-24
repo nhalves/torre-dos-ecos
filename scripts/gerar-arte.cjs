@@ -118,6 +118,8 @@ S['sino-inteiro']=[620,620,.88,()=>`<defs>${grad('bl',[[0,'#5b3514'],[.28,'#ffe6
 S.praca=[1400,1100,.84,()=>require('./arte-final.cjs')({grad,rad,rr,fog,grain})];
 // ---------- câmaras de equipamento (desenhos em arte-camaras.cjs) ----------
 Object.assign(S,require('./arte-camaras.cjs')({gd,luz,olho,sim,grad,rad,rr,fog,dust,grain}));
+// ---------- a mercadora da vila (desenho em arte-mercadora.cjs) ----------
+S.mercadora=[660,560,.88,()=>`<g transform="translate(316 530) scale(.96)">${require('./arte-mercadora.cjs')({grad,luz})()}</g>`];
 // ---------- vila: fundo e as seis construções em três tamanhos (origem no meio da base) ----------
 const NOITE='#0f2529',PAU='#1d3a3c',FIO='#cfeecb',QUENTE='#ffc46b';
 const jan=(x,y,w,h,r=0)=>`<rect x="${x-w/2-8}" y="${y-h/2-8}" width="${w+16}" height="${h+16}" rx="${r+8}" fill="${QUENTE}" opacity=".5" filter="url(#b10)"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}" fill="#ffe2a0"/><path d="M${x} ${y-h/2}V${y+h/2}M${x-w/2} ${y}H${x+w/2}" stroke="#7a4a1b" stroke-width="2.5"/>`;

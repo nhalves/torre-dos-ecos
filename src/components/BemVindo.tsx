@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { arte } from '../arte';
 import { AUSENCIA_POR_ID, type AusenciaDef } from '../game/data/ausencias';
+import { NOME_MERCADORA } from '../game/data/mercadora';
 import { NO_POR_ID } from '../game/data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { emExpedicao } from '../game/expedicoes';
 import { formatarTempo } from '../game/format';
 import { temaDoAndar } from '../game/monstros';
-import { chegaramNaVolta, type GanhosOffline } from '../game/offline';
+import { chegaramNaVolta, mercadorNaVolta, type GanhosOffline } from '../game/offline';
 import { noNoMaximo } from '../game/partitura';
 import { useJogo } from '../store/jogo';
 import { useFocoPreso } from './foco';
@@ -50,6 +51,7 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
   // a foto da volta: a luta continua atrás, mas a janela não muda
   const [estado] = useState(() => useJogo.getState().estado);
   const chegaram = useMemo(() => chegaramNaVolta(estado, g), [estado, g]);
+  const mercadora = mercadorNaVolta(estado, g);
   const naTorre = IDS_HEROIS.filter((id) => estado.herois[id].nivel > 0 && !emExpedicao(estado, id));
   const metade = Math.ceil(naTorre.length / 2);
   const ouro = useContagem(g.total);
@@ -91,7 +93,7 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
             )}
           </div>
 
-          {chegaram.length > 0 && (
+          {(chegaram.length > 0 || mercadora) && (
             <div className="volta-chegadas">
               {chegaram.map((e) => (
                 <div key={e.destino}>
@@ -102,6 +104,15 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
                   </span>
                 </div>
               ))}
+              {mercadora && (
+                <div>
+                  <i className="rosto-mercadora" style={{ backgroundImage: `url(${arte('mercadora')})` }} />
+                  <span>
+                    <strong>{NOME_MERCADORA} chegou</strong>
+                    <small>A mercadora está na Vila</small>
+                  </span>
+                </div>
+              )}
             </div>
           )}
 

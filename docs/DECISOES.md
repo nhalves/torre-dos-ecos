@@ -178,3 +178,12 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - A peça da câmara entra mesmo com a mochila cheia.
 - Durante um desafio da praça as portas ficam fechadas, para a regra do desafio continuar valendo.
 - Save versão 11. Cópia do anterior em `torre-dos-ecos-save-antes-da-v11`.
+
+## Versão 2.7 — Mercadora
+- Quitéria aparece no recorde 70, depois das câmaras (50) e da segunda vaga de dueto (60), para chegar uma novidade por vez.
+- Ela fica na Vila até a visita seguinte. Não há oferta que some em minutos nem prêmio por entrar todo dia. O tempo passa com o jogo fechado; de uma ausência longa só vale a última visita.
+- A peça à vista é Épica (70%) ou Lendária (30%), do andar recorde. O preço cresce com o andar (Lendária a partir de 3.000 fragmentos, Épica a partir de 800) e nunca fica abaixo de 1,5 vez o que ela devolve desmontada: comprar para desmontar sempre dá prejuízo.
+- A troca leva as três Épicas mais fracas da mochila. As melhoradas e as equipadas não entram, para ninguém perder investimento sem perceber.
+- A chave custa 10 minutos do ouro do momento, calculados no andar mais alto da subida: descer de andar não barateia.
+- Simulação de 12 h, duas sementes, com e sem ela: andar 248 e 249 contra 250 e 248. Em 12 h de jogo aberto são só duas ou três visitas.
+- A visita continua depois do Sino. Save versão 12, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v12`.

@@ -73,6 +73,7 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },
   { id: 'camara1', nome: 'Chave Certa', descricao: 'Vença o guardião de uma câmara', icone: 'chave', condicao: (s) => e(s).camaras >= 1 },
+  { id: 'mercador5', nome: 'Freguesia', descricao: 'Feche 5 negócios com a mercadora', icone: 'presente', condicao: (s) => e(s).comprasMercador >= 5 },
   { id: 'camaras5', nome: 'Dono do Chaveiro', descricao: 'Vença o nível 5 das três câmaras', icone: 'cofre', condicao: (s) => SLOTS.every((p) => s.camaras.niveis[p] >= 5) },
   { id: 'historias15', nome: 'Boa Companhia', descricao: 'Ouça 15 histórias do grupo ao voltar', icone: 'fogo', condicao: (s) => s.historias.length >= 15 },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },

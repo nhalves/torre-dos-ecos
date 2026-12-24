@@ -7,6 +7,7 @@ import { useFormato } from '../components/useFormato';
 import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase, proximoMarco } from '../game/acampamento';
 import { BONUS_VILA, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from '../game/data/construcoes';
+import { NOME_MERCADORA } from '../game/data/mercadora';
 import { expedicoesLiberadas } from '../game/expedicoes';
 import { multOuroGlobal } from '../game/multiplicadores';
 import { nivelVila, textoUtilidade } from '../game/vila';
@@ -43,6 +44,7 @@ export function TelaVila() {
   useEffect(() => {
     cena.current?.querySelector('.escolhido')?.scrollIntoView({ block: 'center' });
   }, []);
+  const abrirMercador = useJogo((s) => s.abrirMercador);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const voltaram = estado.expedicoes.filter((e) => e.resta <= 0).length;
   const mult = multOuroGlobal(estado);
@@ -76,6 +78,15 @@ export function TelaVila() {
             </span>
           </button>
         )}
+        {estado.mercador.visita && (
+          <button className="vila-expedicoes vila-banca" onClick={abrirMercador}>
+            <Icone nome="presente" tam={24} />
+            <span>
+              {NOME_MERCADORA}
+              <small>Mercadora na vila</small>
+            </span>
+          </button>
+        )}
         <div ref={cena} className="vila-cena" style={{ backgroundImage: `url(${arte('vila')})` }}>
           {LUGARES.map(([id, x, y]) => {
             const n = estado.construcoes[id];
@@ -96,6 +107,12 @@ export function TelaVila() {
               </button>
             );
           })}
+          {estado.mercador.visita && (
+            <button className={`vila-mercadora ${estado.mercador.visita.vista ? '' : 'nova'}`} onClick={abrirMercador}>
+              <img src={arte('mercadora')} alt="" draggable={false} />
+              <span>{NOME_MERCADORA}</span>
+            </button>
+          )}
         </div>
       </div>
 

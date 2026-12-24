@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 11;
+export const VERSAO_SAVE = 12;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -211,6 +211,16 @@ export const CAMARA_GARANTIA = 5; // a quinta vitória sem Lendário entrega um
 export const CAMARA_FRAGMENTOS = 4;
 export const CHANCES_RARIDADE_CAMARA: Record<(typeof RARIDADES)[number], number> = { comum: 0, incomum: 0, raro: 50, epico: 35, lendario: 15 };
 
+// ---- Mercadora ----
+export const ANDAR_MERCADOR = 70; // recorde que a traz pela primeira vez
+export const MERCADOR_VOLTA_MIN_H = 4;
+export const MERCADOR_VOLTA_MAX_H = 8;
+export const CHANCE_LENDARIA_MERCADOR = 0.3; // da peça à vista; o resto é Épica
+export const PRECO_PECA_MERCADOR = { epico: { minimo: 800, porAndar: 8 }, lendario: { minimo: 3000, porAndar: 30 } }; // em fragmentos
+export const MARGEM_PECA_MERCADOR = 1.5; // piso do preço sobre o que a peça devolve desmontada
+export const EPICAS_NA_TROCA = 3;
+export const CHANCE_LENDARIA_TROCA = 0.25;
+export const SEGUNDOS_PRECO_CHAVE = 600; // do ouro que o grupo ganha no momento
 // ---- Offline (GDD §9) ----
 export const OFFLINE_MAX_HORAS = 8;
 export const OFFLINE_FRACAO_COMBATE = 0.5;

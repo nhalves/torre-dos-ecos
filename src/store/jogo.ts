@@ -20,12 +20,14 @@ import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../gam
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
+import { comprarChave, comprarPeca, trocarEpicas, verMercador } from '../game/mercador';
+import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import type { ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -36,7 +38,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -93,6 +95,10 @@ interface StoreJogo {
   repetirCamara: (porta: Slot, nivel: number) => void;
   /** O anel fechou: o guardião bate, se for a vez dele. */
   baterCamara: () => void;
+  /** Peça que acabou de sair da banca, para mostrar e equipar. */
+  pecaComprada: Item | null;
+  abrirMercador: () => void;
+  comprarDoMercador: (oferta: 'peca' | 'chave' | Slot) => void;
   animandoPrestigio: boolean;
   prestigiar: (desafio?: DesafioId) => void;
   desistirDoDesafio: () => void;
@@ -218,6 +224,22 @@ export const useJogo = create<StoreJogo>((set, get) => {
   baterCamara: () => {
     const r = baterCompasso(get().estado);
     aplicar(r.estado, r.eventos);
+  },
+  pecaComprada: null,
+  abrirMercador: () => {
+    if (!get().estado.mercador.visita) return;
+    set({ pecaComprada: null });
+    get().abrirPainel('mercador');
+    aplicar(verMercador(get().estado));
+  },
+  comprarDoMercador: (oferta) => {
+    const e = get().estado;
+    const r = oferta === 'peca' ? comprarPeca(e) : oferta === 'chave' ? comprarChave(e) : trocarEpicas(e, oferta);
+    if (r.estado === e) return;
+    if (r.item) set({ pecaComprada: r.item });
+    // a peça aparece na própria banca: o aviso por cima seria repetido
+    aplicar(r.estado, r.eventos.filter((x) => x.tipo !== 'drop'));
+    get().salvar();
   },
   animandoPrestigio: false,
   desistirDoDesafio: () => {
@@ -480,6 +502,10 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'chave') {
       const s = useJogo.getState().estado;
       if (camarasAbertas(s)) avisar(`Chave das câmaras. Você tem ${s.camaras.chaves}`, 'bom', { icone: 'chave' });
+      continue;
+    }
+    if (e.tipo === 'mercadorChegou') {
+      avisar(`${NOME_MERCADORA}, a mercadora, está na Vila`, 'bom', { icone: 'presente' });
       continue;
     }
     if (e.tipo === 'camarasAbertas') {

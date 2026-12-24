@@ -2859,3 +2859,190 @@
     width: 128px;
   }
 }
+
+/* ---------- mercadora ---------- */
+.vila-mercadora {
+  position: absolute;
+  z-index: 2;
+  right: 1%;
+  top: 74.5%;
+  width: 31%;
+  padding: 0;
+  text-align: center;
+}
+
+.vila-mercadora img {
+  display: block;
+  width: 100%;
+}
+
+.vila-mercadora span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  padding: 1px 12px;
+  border-radius: 12px;
+  background: rgba(6, 20, 23, 0.92);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.vila-mercadora.nova span {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
+.banca-cena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 168px;
+  margin: 0 -16px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: 50% 62%;
+}
+
+.banca-cena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(24, 9, 24, 0.9) 62%);
+}
+
+.banca-cena img {
+  position: relative;
+  width: 194px;
+  flex: none;
+  margin: 0 8px -4px -4px;
+}
+
+.banca-cena p {
+  position: relative;
+  align-self: center;
+  margin: 0;
+  padding: 12px 14px 12px 0;
+  line-height: 1.35;
+}
+
+.banca-cena strong {
+  display: block;
+  font: 600 27px/1.15 var(--titulo);
+}
+
+.banca-volta {
+  margin: 0;
+}
+
+.oferta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.oferta.comprada {
+  box-shadow: 0 0 0 2px var(--eco);
+}
+
+.oferta-peca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.oferta-peca strong,
+.oferta-peca div > span {
+  display: block;
+}
+
+.oferta-peca strong,
+.oferta-titulo {
+  display: block;
+  font: 600 22px/1.15 var(--titulo);
+}
+
+.oferta-efeito {
+  font-weight: 700;
+}
+
+.oferta-chave {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  color: var(--eco);
+}
+
+.troca,
+.troca-tipos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.troca-peca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 10px;
+  background: var(--fundo-2);
+}
+
+.troca-peca small {
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.troca-peca.vazia {
+  justify-content: center;
+  color: var(--texto-2);
+  background: none;
+  outline: 2px dashed var(--borda);
+  outline-offset: -2px;
+}
+
+.troca-tipos button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 4px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--borda);
+  font-weight: 700;
+}
+
+.troca-tipos .escolhido {
+  box-shadow: inset 0 0 0 2px var(--eco);
+  color: var(--eco);
+}
+
+.volta-chegadas .rosto-mercadora {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--eco);
+  background: #6f3350 no-repeat 17% 17% / 330%;
+}
+
+/* em tela baixa a carroça fica fora da vista: o atalho aparece ao lado das expedições */
+.vila-banca {
+  display: none;
+}
+
+@media (max-height: 620px) {
+  .vila-banca {
+    display: flex;
+    right: auto;
+    left: 12px;
+  }
+}

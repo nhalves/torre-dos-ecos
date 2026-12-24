@@ -77,6 +77,7 @@ export interface Estatisticas {
   melodias: number; // melodias completas no Céu Partido
   expedicoes: number; // viagens completas
   camaras: number; // câmaras vencidas
+  comprasMercador: number; // negócios fechados com a mercadora
   inicioRun: number; // timestamp do início da run atual
 }
 
@@ -171,6 +172,21 @@ export interface Camaras {
   luta: LutaCamara | null;
 }
 
+/** O que a mercadora tem na banca. Cada oferta vale uma vez por visita. */
+export interface VisitaMercador {
+  peca: Item;
+  pecaVendida: boolean;
+  trocaFeita: boolean;
+  chaveVendida: boolean;
+  vista: boolean; // a pessoa já abriu a banca
+}
+
+export interface Mercador {
+  volta: number; // segundos até a próxima visita
+  visitas: number;
+  visita: VisitaMercador | null;
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -198,6 +214,7 @@ export interface GameState {
   lembrancas: string[]; // o que os heróis acharam fora da torre
   ecoAnterior: EcoAnterior;
   camaras: Camaras;
+  mercador: Mercador;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -238,5 +255,7 @@ export type EventoJogo =
   | { tipo: 'camaraPerdida'; porta: Slot; nivel: number; motivo: 'folego' | 'tempo'; restava: number }
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
   | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null; chave: boolean }
+  | { tipo: 'mercadorChegou' }
+  | { tipo: 'mercadorVendeu' }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

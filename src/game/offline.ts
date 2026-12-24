@@ -4,6 +4,7 @@ import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFL
 import { clonarEstado } from './estado';
 import { passarExpedicoes } from './expedicoes';
 import { calcularDPS } from './herois';
+import { mercadorConhecido, passarMercador } from './mercador';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
 import { bonusVila } from './vila';
@@ -64,16 +65,22 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: (
   };
 }
 
-export function aplicarGanhosOffline(estado: GameState, g: GanhosOffline): GameState {
+export function aplicarGanhosOffline(estado: GameState, g: GanhosOffline, rng: () => number = Math.random): GameState {
   const s = clonarEstado(estado);
   ganharOuro(s, g.total);
   s.estatisticas.monstrosDerrotados += g.abates;
   for (const id of g.historias) if (!s.historias.includes(id)) s.historias.push(id);
   passarExpedicoes(s, g.segundosFora, []); // sem o limite de horas: quem viajou não depende dele
+  passarMercador(s, g.segundosFora, rng, []);
   return s;
 }
 
 /** Quem termina a viagem durante a ausência (ou já tinha terminado antes dela). */
 export function chegaramNaVolta(s: GameState, g: GanhosOffline): Expedicao[] {
   return aplicarGanhosOffline(s, g).expedicoes.filter((e) => e.resta <= 0);
+}
+
+/** A mercadora chega durante a ausência. */
+export function mercadorNaVolta(s: GameState, g: GanhosOffline): boolean {
+  return mercadorConhecido(s) && s.mercador.volta <= g.segundosFora;
 }

@@ -1,4 +1,4 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
@@ -10,7 +10,7 @@ import { IDS_HEROIS } from './data/herois';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
-import type { DuetoId, Expedicao, GameState, Item } from './types';
+import type { DuetoId, Expedicao, GameState, Item, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -59,6 +59,12 @@ function duetosValidos(fonte: unknown[]): DuetoId[] {
   return r;
 }
 
+/** Uma visita da mercadora só vale com a peça inteira. */
+function visitaValida(v: unknown): VisitaMercador | null {
+  if (!ehObjeto(v) || !itemValido(v.peca)) return null;
+  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, vista: v.vista === true };
+}
+
 /**
  * Copia de `fonte` apenas os campos que existem no `padrao` com o mesmo tipo.
  * Números inválidos (NaN, Infinity, negativos) ficam com o valor padrão.
@@ -70,6 +76,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'chefeTempoRestante') {
       return typeof fonte === 'number' && Number.isFinite(fonte) && fonte >= 0 ? fonte : null;
     }
+    if (chave === 'visita') return visitaValida(fonte);
     return itemValido(fonte) ? { ...fonte, novo: Boolean(fonte.novo) } : null;
   }
   if (typeof padrao === 'number') {
@@ -134,6 +141,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
     const recorde = ehObjeto(s.estatisticas) ? Number(s.estatisticas.andarMaxHistorico) || 1 : 1;
     return { ...s, camaras: { chaves: chavesIniciais(recorde, CHAVES_INICIAIS) } };
   },
+  // v12: mercadora (só campos novos; quem já passou do andar dela recebe a primeira visita logo)
+  11: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -195,6 +204,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     cam.chaves = Math.floor(cam.chaves);
     cam.semLendario = Math.floor(cam.semLendario);
     for (const p of ['arma', 'armadura', 'amuleto'] as const) cam.niveis[p] = Math.floor(cam.niveis[p]);
+    estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
+    estado.mercador.visitas = Math.floor(estado.mercador.visitas);
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };

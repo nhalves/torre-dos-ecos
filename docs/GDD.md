@@ -145,6 +145,9 @@ O guardião mostra uma sequência de 3 a 5 marcas. Tocar quando o anel fecha def
 
 Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário garante um.
 
+### 8.2 Mercadora
+Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras por cerca de 10 minutos de ouro.
+
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
 - Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.

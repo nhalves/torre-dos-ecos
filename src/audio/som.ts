@@ -210,6 +210,13 @@ function tocarEfeito(e: EventoCena): void {
     case 'camaraPerdida':
       [53, 50, 45].forEach((n, i) => trombeta(ctx, d, n, t + i * 0.38, i === 2 ? 0.9 : 0.35, 1.2));
       break;
+    case 'mercadorChegou':
+      [0, 0.22, 0.44].forEach((q, i) => badalada(ctx, d, t + q, [587, 740, 659][i], 0.22, 0.9));
+      break;
+    case 'mercadorVendeu':
+      if (podeTocar('mercadorVendeu', 0.2)) [74, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + i * 0.07, 1.4, 0.8));
+      badalada(ctx, d, t + 0.1, 587, 0.25, 1);
+      break;
     case 'camarasAbertas':
     case 'chave':
       if (podeTocar('chave', 1)) [81, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.09, 1.3, 1));

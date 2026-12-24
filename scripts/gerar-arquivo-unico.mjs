@@ -13,7 +13,7 @@ const js = juntar('.js').replaceAll('</script', '<\\/script');
 const html = readFileSync('dist-unico/index.html', 'utf8')
   .replace(/\s*<link[^>]*rel="(icon|apple-touch-icon|manifest|stylesheet)"[^>]*>/g, '')
   .replace(/\s*<script[^>]*src=[^>]*><\/script>/g, '')
-  .replace('</title>', '</title>\n    <meta name=\"claude:search\" content=\"Torre dos Ecos, jogo idle (incremental) em português: um grupo de heróis sobe uma torre, luta sozinho contra monstros e chefes, e a pessoa toca para ajudar, compra níveis e recomeça mais forte. Cenário subterrâneo verde e escuro com um Rei Sapo gigante. Versão de teste, com câmaras de equipamento guardadas por três guardiões.\">')
+  .replace('</title>', '</title>\n    <meta name=\"claude:search\" content=\"Torre dos Ecos, jogo idle (incremental) em português: um grupo de heróis sobe uma torre, luta sozinho contra monstros e chefes, e a pessoa toca para ajudar, compra níveis e recomeça mais forte. Cenário subterrâneo verde e escuro com um Rei Sapo gigante. Versão de teste, com câmaras de equipamento guardadas por três guardiões e uma mercadora que visita a vila.\">')
   .replace('</head>', () => `<style>${juntar('.css')}</style></head>`)
   .replace('</body>', () => `<script type="module">${js}</script></body>`);
 writeFileSync(saida, html);

@@ -107,6 +107,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     lembrancas: [],
     ecoAnterior: { dps: 0, andar: 0, herois: [] },
     camaras: { chaves: 0, niveis: { arma: 0, armadura: 0, amuleto: 0 }, semLendario: 0, luta: null },
+    mercador: { volta: 0, visitas: 0, visita: null },
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,
@@ -131,6 +132,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       melodias: 0,
       expedicoes: 0,
       camaras: 0,
+      comprasMercador: 0,
       inicioRun: agora,
     },
     configuracoes: {

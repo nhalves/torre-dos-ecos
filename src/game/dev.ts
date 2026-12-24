@@ -3,6 +3,7 @@ import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
 import { clonarEstado } from './estado';
 import { gerarItem, receberItem, type Rng } from './itens';
+import { chegarMercador } from './mercador';
 import type { GameState, Raridade } from './types';
 
 export function devOuro(estado: GameState, fator: number, minimo: number): GameState {
@@ -37,6 +38,12 @@ export function devFragmentos(estado: GameState, n: number): GameState {
 export function devChaves(estado: GameState, n: number): GameState {
   const s = clonarEstado(estado);
   s.camaras.chaves += n;
+  return s;
+}
+
+export function devMercador(estado: GameState, rng: Rng): GameState {
+  const s = clonarEstado(estado);
+  chegarMercador(s, rng, []);
   return s;
 }
 

@@ -26,3 +26,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **2.4 — O final da Regente.** Seis vozes devolvidas, cena final e seis desafios da praça com prêmios permanentes.
 - [x] **2.5 — A volta ao jogo.** Histórias do grupo durante a ausência e viajantes recebidos num toque só.
 - [x] **2.6 — Câmaras de equipamento.** Três portas com guardião próprio, níveis, chaves e peça garantida; nível já vencido entrega a peça na hora.
+- [x] **2.7 — Mercadora.** Quitéria visita a Vila a cada 4 a 8 horas com três ofertas: uma peça à vista, a troca de três Épicas e uma chave das câmaras.

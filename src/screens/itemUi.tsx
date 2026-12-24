@@ -28,6 +28,32 @@ export function Diferenca({ valor }: { valor: number }) {
   );
 }
 
+/** Depois de ganhar ou comprar uma peça: quem mais aproveita, num toque só. */
+export function QuemEquipa({ item }: { item: Item }) {
+  const estado = useJogo((s) => s.estado);
+  const equipar = useJogo((s) => s.equipar);
+  const local = acharItem(estado, item.id);
+  const melhor = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
+    .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
+    .sort((a, b) => b.dif - a.dif)[0];
+  if (!local) return null;
+  if (local.heroi) {
+    return (
+      <p className="com-icone eco">
+        <Icone nome="ok" tam={20} /> {HEROI_POR_ID[local.heroi].nome} já está usando
+      </p>
+    );
+  }
+  if (!melhor || melhor.dif <= 0.0005) return <p className="texto-2">Foi para a mochila. O grupo já usa peças melhores: esta pode virar fragmentos.</p>;
+  return (
+    <button className="linha-item" onClick={() => equipar(item.id, melhor.h.id)}>
+      <img className="rosto pequeno" src={arte(`rosto-${melhor.h.id}`)} alt="" />
+      <strong className="cresce">Equipar em {melhor.h.nome}</strong>
+      <Diferenca valor={melhor.dif} />
+    </button>
+  );
+}
+
 export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () => void }) {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
