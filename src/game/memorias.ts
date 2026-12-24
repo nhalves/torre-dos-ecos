@@ -1,7 +1,8 @@
 import { COLECOES, MEMORIA_POR_ID, MEMORIAS, type MemoriaDef } from './data/memorias';
 import { ANDAR_INSTRUMENTOS, ANDAR_REGENTE, INTERVALO_REGENTE } from './config';
 import { CENAS, VOZES, type CenaDef, type VozDef } from './data/regente';
-import { CENAS_DO_AVESSO } from './data/minuto';
+import { pautaAberta } from './pauta';
+import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
@@ -37,13 +38,14 @@ export function recolherMemoria(estado: GameState): { estado: GameState; eventos
   return { estado: s, eventos: [{ tipo: 'memoria', id: m.id, regiao, completou: regiaoCompleta(s, regiao) }] };
 }
 
-/** Todas as conversas, dos dois atos. */
-export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO].map((c) => [c.id, c])) as Record<string, CenaDef>;
+/** Todas as conversas, na ordem em que acontecem. */
+export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS].map((c) => [c.id, c])) as Record<string, CenaDef>;
 
-/** Próxima conversa liberada por vencer o chefe deste andar. As do Avesso esperam o final da Regente. */
+/** Próxima conversa liberada por vencer o chefe deste andar. As do Avesso esperam o final da Regente, e as dos concertos, os seis instrumentos. */
 export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null {
   if (s.tentativa) return null;
-  const c = CENAS.find((x) => !s.cenas.includes(x.id)) ?? (finalVisto(s) ? CENAS_DO_AVESSO.find((x) => !s.cenas.includes(x.id)) : undefined);
+  const falta = (x: CenaDef) => !s.cenas.includes(x.id);
+  const c = CENAS.find(falta) ?? (finalVisto(s) ? (CENAS_DO_AVESSO.find(falta) ?? (pautaAberta(s) ? CENAS_DOS_CONCERTOS.find(falta) : undefined)) : undefined);
   return c && c.andar <= andarDoChefe ? c : null;
 }
 

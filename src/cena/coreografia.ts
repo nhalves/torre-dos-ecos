@@ -411,6 +411,24 @@ export class Coreografia {
     );
   }
 
+  /** A plateia fica de pé: ela pula, chovem flores e o grupo agradece. */
+  ovacao(ids: HeroiId[]): void {
+    const c = this.centro();
+    const p = this.r.particulas();
+    const FLORES = ['#ffb3c7', '#ffe9a3', '#bfe0ff', '#fff6dc'];
+    if (this.r.leve()) {
+      p?.explosao(c.x, c.y, FLORES[1], 40, 2);
+      return;
+    }
+    const v = this.copia();
+    if (v)
+      v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-7%) scale(1.03,1.06)', offset: 0.14 }, { transform: 'none', offset: 0.28 }, { transform: 'translateY(-6%) scale(1.03,1.05)', offset: 0.42 }, { transform: 'none', offset: 0.56 }, { transform: 'translateY(-5%)', opacity: 1, offset: 0.72 }, { transform: 'none', opacity: 0 }], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => v.remove();
+    for (let i = 0; i < 9; i++) espera(i * 120, () => this.r.particulas()?.explosao(c.x + sorteio(240), c.y - 40 + sorteio(110), FLORES[i % FLORES.length], 14, 1.5));
+    p?.onda(c.x, c.y, 210, '#fff6dc', 0.7);
+    // os seis se curvam juntos
+    ids.forEach((id) => espera(420, () => this.ator(id)?.animate([{ transform: 'none' }, { transform: 'rotate(16deg) scaleY(.93)', offset: 0.35 }, { transform: 'rotate(16deg) scaleY(.93)', offset: 0.65 }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' })));
+  }
+
   /** O grupo corre para o andar seguinte. */
   correr(ids: HeroiId[]): void {
     if (this.r.leve()) return;

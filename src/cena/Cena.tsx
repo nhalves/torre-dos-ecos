@@ -14,7 +14,7 @@ import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
-import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
+import { EFEITO_GOLPE, EFEITO_NO_CONCERTO, TEMAS } from '../game/data/temas';
 import { esperandoResposta } from '../game/duetos';
 import { amigoJunto } from '../game/amigos';
 import { torreDaSemana } from '../game/semana';
@@ -32,7 +32,10 @@ import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { PORTA_POR_ID, TIPO_POR_ID } from '../game/data/portas';
 import { fimDoTrecho, inicioDoTrecho, naEncruzilhada, portaAtual, trechoDoAndar } from '../game/portas';
+import { atende, compassoDaVez, concertoAtual, musicaToca } from '../game/pauta';
+import { FRASE_POR_ID } from '../game/data/frases';
 import { Folego } from '../screens/Camaras';
+import type { PlateiaDef } from '../game/data/plateias';
 import { Anel } from './Anel';
 import { BotaoRefroes } from './BotaoRefroes';
 import { COR_ESTILO, COR_HEROI, COR_RELIQUIA, Coreografia, figuraDaLuta } from './coreografia';
@@ -49,6 +52,7 @@ const CADENCIA_S: Record<HeroiId, number> = { bruna: 1.1, ravi: 0.85, lucia: 1.5
 const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff', '#9fe8d4', '#8fd8ff', '#ffb0b8'];
 
 const TEXTO_GOLPE: Record<GolpeId, string> = { engolir: '-3 s', escudo: 'Protegido', cura: 'Recuperou vida', silencio: 'Habilidades +8 s', marcha: 'Relógio em dobro', cortar: 'Tudo cortado', vidro: 'Só o anel fere', acorde: 'Recuperando vida', noite: 'Escureceu', furto: 'Levou ouro' };
+const TEXTO_NO_CONCERTO: Partial<Record<GolpeId, string>> = { escudo: 'De braços cruzados', cura: 'O aplauso esfriou' };
 
 /** Uma dica por vez, só enquanto a pessoa ainda não fez aquilo. */
 function dica(s: GameState): string | null {
@@ -125,6 +129,8 @@ export function Cena() {
   const leve = useModoLeve();
   const leveRef = useRef(leve);
   leveRef.current = leve;
+  /** A plateia ainda conta enquanto o aplauso final dura. */
+  const plateiaRef = useRef(false);
   const coreo = useRef<Coreografia>(null!);
   coreo.current ??= new Coreografia({
     caixa: () => caixa.current,
@@ -159,7 +165,16 @@ export function Cena() {
   const sala = useJogo((s) => portaAtual(s.estado));
   const feitico = useJogo((s) => feiticoAtual(s.estado));
   const camara = porta ? CAMARA_POR_PORTA[porta] : null;
-  const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados, chefe, comReflexos);
+  const comMusica = useJogo((s) => musicaToca(s.estado));
+  const plateia = useJogo((s) => concertoAtual(s.estado));
+  plateiaRef.current = plateia !== null;
+  /** De quem é a frase que está soando. */
+  const solista = useJogo((s) => {
+    const { musica } = s.estado;
+    const casa = musicaToca(s.estado) ? (musica.tocando[compassoDaVez(s.estado)] ?? '') : '';
+    return casa === '' ? null : FRASE_POR_ID[casa].heroi;
+  });
+  const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados, chefe, comReflexos, comMusica);
   const tema = temaDoAndar(andar);
   const { palco, esc } = m;
 
@@ -223,7 +238,7 @@ export function Cena() {
           coreo.current.atacar(id, s.classes.caminho[id], { maximo: CADENCIA_S[id] * (s.combate.rufar > 0 ? 400 : 900), ...(s.combate.certeira > 0 && { forca: 1.35, cor: '#ffd27a' }) });
         }
       }
-      if (t > proximoBote && s.combate.espera <= 0 && s.combate.sumido <= 0 && s.combate.aviso <= 0 && s.combate.atordoado <= 0 && !s.camaras.luta) {
+      if (t > proximoBote && s.combate.espera <= 0 && s.combate.sumido <= 0 && s.combate.aviso <= 0 && s.combate.atordoado <= 0 && !s.camaras.luta && !concertoAtual(s)) {
         proximoBote = t + 3 + Math.random() * 2.6;
         const grupo = IDS_HEROIS.filter((id) => lutando(s, id));
         coreo.current.monstroAtaca(grupo.length > 0 ? [grupo[Math.floor(Math.random() * grupo.length)]] : []);
@@ -281,7 +296,8 @@ export function Cena() {
         const dourado = monstroRef.current?.classList.contains('dourado');
         if (!e.chefe) c3.cair(dourado ? '#ffd27a' : cor, performance.now() - golpeForte.current < 260);
         else if (useJogo.getState().estado.combate.espera > 1) {
-          c3.finalDeChefe(cor, grupo());
+          if (plateiaRef.current) c3.ovacao(grupo());
+          else c3.finalDeChefe(cor, grupo());
           clarear(500, 0.5);
         } else {
           c3.cair(cor, true);
@@ -405,8 +421,9 @@ export function Cena() {
         p.onda(c.x, c.y, 150, '#a8ecff', 0.45);
       } else if (e.tipo === 'golpeAcertou') {
         const c = centro();
-        flutuarRef.current(TEXTO_GOLPE[e.golpe], c.x, c.y - 70, 'grito');
-        c3.monstroAtaca(grupo(), true);
+        const { current: ouvindo } = plateiaRef;
+        flutuarRef.current((ouvindo && TEXTO_NO_CONCERTO[e.golpe]) || TEXTO_GOLPE[e.golpe], c.x, c.y - 70, 'grito');
+        if (!ouvindo) c3.monstroAtaca(grupo(), true);
       } else if (e.tipo === 'golpeDeRefrao') {
         const c = centro();
         const estilo = ESTILO_POR_ID[e.id as EstiloId];
@@ -477,6 +494,20 @@ export function Cena() {
         for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, COR_ESTILO[e.id], 16, 1.3);
         p.onda(w / 2, y0 + (q.chao - q.tamHeroi * 0.4) * k, w * 0.6, COR_ESTILO[e.id], 0.8);
         flutuarRef.current(`${ESTILO_POR_ID[e.id].desperto} despertou`, w / 2, c.y, 'grito refrao', COR_ESTILO[e.id]);
+      } else if (e.tipo === 'compasso') {
+        const { tocando } = useJogo.getState().estado.musica;
+        const casa = tocando[e.casa];
+        if (!casa || leveRef.current) return;
+        const { heroi } = FRASE_POR_ID[casa];
+        const h = c3.heroi(heroi);
+        const depoisDePausa = tocando[(e.casa + tocando.length - 1) % tocando.length] === '';
+        p.onda(h.x, h.y - 10, depoisDePausa ? 58 : 36, COR_HEROI[heroi], 0.5);
+        if (depoisDePausa) p.explosao(h.x, h.y - 20, COR_HEROI[heroi], 14, 1.1);
+      } else if (e.tipo === 'concerto') {
+        flutuarRef.current(e.novas.length > 0 ? 'De pé!' : 'Bis!', medidas.current.w / 2, centro().y - 60, 'grito refrao', '#ffe9a3');
+      } else if (e.tipo === 'entradaDireta') {
+        clarear(0, 0.6);
+        c3.correr(grupo());
       } else if (e.tipo === 'recrutou') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         p.explosao(x0 + q.herois[e.id] * k, y0 + (q.chao - q.tamHeroi / 2) * k, COR_HEROI[e.id], 34, 1.2);
@@ -557,7 +588,7 @@ export function Cena() {
   const tamAnel = Math.min(104, Math.max(66, u(BASE_FIGURA * tam * 0.34)));
 
   return (
-    <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''} ${porta ? `na-camara c-${porta}` : ''} ${encruzilhada ? 'na-encruzilhada' : ''} ${sala ? `sala-${sala}` : ''} ${feitico ? `feitico-${feitico}` : ''}`}>
+    <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''} ${porta ? `na-camara c-${porta}` : ''} ${encruzilhada ? 'na-encruzilhada' : ''} ${plateia ? 'no-concerto' : ''} ${sala ? `sala-${sala}` : ''} ${feitico ? `feitico-${feitico}` : ''}`}>
       <div ref={palcoRef} className="palco" style={{ left: m.x0, top: m.y0, width: u(palco.largura), height: u(palco.altura) }}>
         <img key={`f${porta ?? tema.indice}${palco.sufixo}`} className="camada fundo" src={arte(porta ? `camara-${porta}-${palco.sufixo}` : `fundo${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
         {!porta && <Clima regiao={tema.indice} />}
@@ -595,7 +626,7 @@ export function Cena() {
         {IDS_HEROIS.filter((id) => presentes.split(' ').includes(id)).map((id) => (
           <div
             key={id}
-            className={`heroi-cena ${daMare.includes(id) ? 'na-mare' : ''}`}
+            className={`heroi-cena ${daMare.includes(id) ? 'na-mare' : ''} ${solista === id ? 'solista' : ''}`}
             style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi / 2), top: u(palco.chao - palco.tamHeroi * 0.953) }}
           >
             {reflexos.includes(id) && <Figura className="reflexo-chao" data-reflexo={id} heroi={id} decoding="sync" draggable={false} />}
@@ -611,7 +642,7 @@ export function Cena() {
         id="alvo-monstro"
         ref={alvo}
         className="alvo"
-        aria-label={`Atacar ${inimigo.nome}`}
+        aria-label={plateia ? `Tocar para: ${inimigo.nome}` : `Atacar ${inimigo.nome}`}
         onPointerDown={(e) => {
           if (e.button !== 0) return;
           const r = e.currentTarget.getBoundingClientRect();
@@ -631,9 +662,10 @@ export function Cena() {
       {chefe && !encruzilhada && (
         <div key={`anuncio${porta ?? andar}${nivelCamara}`} className="anuncio-chefe" aria-hidden="true">
           <strong>{inimigo.nome}</strong>
-          <span>{camara ? `${camara.nome}, nível ${nivelCamara}` : `guarda a escada do andar ${andar}`}</span>
+          <span>{camara ? `${camara.nome}, nível ${nivelCamara}` : plateia ? plateia.fala : `guarda a escada do andar ${andar}`}</span>
         </div>
       )}
+      {plateia && <PedidoNaLuta plateia={plateia} />}
       <AnuncioRegiao regiao={tema.indice} chefe={chefe} />
       {!porta && <BrilhoMemoria topo={m.placar + 34} />}
       <Sinos />
@@ -657,6 +689,25 @@ function Ator({ heroi }: { heroi: HeroiId }) {
   );
 }
 
+/** O que a pauta escolhida ainda não atende, com o conserto ao alcance do dedo. */
+function PedidoNaLuta({ plateia }: { plateia: PlateiaDef }) {
+  const musica = useJogo((s) => s.estado.musica);
+  const adaptar = useJogo((s) => s.adaptarPauta);
+  const faltam = musica.sozinha ? [] : plateia.pedidos.filter((p) => !p.cumpre(musica.pautas[musica.ativa]));
+  if (faltam.length === 0) return null;
+  return (
+    <div className="pedido-luta">
+      <span>
+        <small>A plateia pede</small>
+        {faltam.map((p) => p.texto).join('. ')}
+      </span>
+      <button className="ficha" onClick={adaptar}>
+        Adaptar
+      </button>
+    </div>
+  );
+}
+
 /** Andar, nome e vida do inimigo, por cima do cenário. */
 function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const fmt = useFormato();
@@ -672,6 +723,9 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const parado = naEncruzilhada(estado);
   const feitico = feiticoAtual(estado);
   const { luta } = estado.camaras;
+  const plateia = concertoAtual(estado);
+  const aplauso = Math.round((1 - vida) * 100);
+  const agrada = plateia !== null && atende(plateia, estado.musica.tocando);
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
   return (
@@ -691,7 +745,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         <button className="andar-info" aria-label={`${parado ? 'Encruzilhada. ' : ''}Andar ${andarAtual}. Abrir o mapa da torre${chaves > 0 ? `. Chaves das câmaras: ${chaves}` : ''}`} onClick={() => abrirPainel('mapa')}>
           <span className="andar-numero">{parado ? 'Encruzilhada' : `Andar ${andarAtual}`}</span>
           <span className="andar-regiao">
-            {parado ? `Andares ${inicioDoTrecho(trechoDoAndar(andarAtual))} a ${fimDoTrecho(trechoDoAndar(andarAtual))}` : temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
+            {parado ? `Andares ${inicioDoTrecho(trechoDoAndar(andarAtual))} a ${fimDoTrecho(trechoDoAndar(andarAtual))}` : plateia ? 'Concerto' : temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
             {chaves > 0 && (
               <span className="andar-chaves">
                 <Icone nome="chave" tam={15} /> {chaves}
@@ -723,12 +777,12 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
       )}
       <div className="vida-bloco">
         <div className="vida-nomes">
-          <span className="vida-nome">{nome}</span>
-          <span className="vida-numero">{fmt(Math.ceil(combate.hp))}</span>
+          <span className={`vida-nome ${agrada ? 'agrada' : ''}`}>{plateia ? `${nome}: ${agrada ? 'pedido atendido' : 'falta o pedido'}` : nome}</span>
+          <span className="vida-numero">{plateia ? `Aplauso ${aplauso}%` : fmt(Math.ceil(combate.hp))}</span>
         </div>
-        <div className="vida" role="progressbar" aria-label="Vida do inimigo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(vida * 100)}>
-          <div className="vida-rastro" style={{ transform: `scaleX(${vida})` }} />
-          <div className="vida-cheia" style={{ transform: `scaleX(${vida})` }} />
+        <div className="vida" role="progressbar" aria-label={plateia ? 'Aplauso' : 'Vida do inimigo'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={plateia ? aplauso : Math.round(vida * 100)}>
+          {!plateia && <div className="vida-rastro" style={{ transform: `scaleX(${vida})` }} />}
+          <div className="vida-cheia" style={{ transform: `scaleX(${plateia ? 1 - vida : vida})` }} />
           {luta && Array.from({ length: CAMARA_PARTES - 1 }, (_, i) => <i key={i} className="vida-corte" style={{ left: `${((i + 1) / CAMARA_PARTES) * 100}%` }} />)}
         </div>
         {chefe ? (
@@ -749,13 +803,13 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
       {combate.aviso > 0 && (
         <div className={`golpe ${golpeAtual(estado).quieto ? 'pede-silencio' : ''}`} role="status">
           <strong>{golpeAtual(estado).quieto ? 'Não toque em nada' : golpeAtual(estado).nome}</strong>
-          {golpeAtual(estado).quieto ? 'Qualquer barulho faz o golpe sair' : EFEITO_GOLPE[golpeAtual(estado).golpe]}
+          {golpeAtual(estado).quieto ? 'Qualquer barulho faz o golpe sair' : (plateia && EFEITO_NO_CONCERTO[golpeAtual(estado).golpe]) || EFEITO_GOLPE[golpeAtual(estado).golpe]}
           <span className="golpe-tempo" style={{ transform: `scaleX(${combate.aviso / AVISO_GOLPE_S})` }} />
         </div>
       )}
       {luta && <Folego folego={luta.folego} />}
-      {combate.atordoado > 0 && <div className="estado-chefe bom">{luta ? 'Guarda aberta' : 'Atordoado'}: +50% de dano</div>}
-      {combate.escudo > 0 && <div className="estado-chefe ruim">{luta ? 'Couraça fechada' : 'Protegido'}: metade do dano</div>}
+      {combate.atordoado > 0 && <div className="estado-chefe bom">{luta ? 'Guarda aberta' : plateia ? 'Encantados' : 'Atordoado'}: +50% de {plateia ? 'aplauso' : 'dano'}</div>}
+      {combate.escudo > 0 && <div className="estado-chefe ruim">{luta ? 'Couraça fechada' : plateia ? 'De braços cruzados' : 'Protegido'}: metade do {plateia ? 'aplauso' : 'dano'}</div>}
       {feitico && combate.atordoado <= 0 && <div className="estado-chefe ruim">{TEXTO_GOLPE[feitico]}</div>}
       {!feitico && <SituacaoRegra />}
     </div>

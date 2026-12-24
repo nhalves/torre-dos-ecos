@@ -9,6 +9,7 @@ import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvo
 import { DESAFIO_POR_ID } from '../game/data/desafios';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
+import { andarDaEntrada } from '../game/pauta';
 import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
@@ -31,6 +32,9 @@ export function TelaSino() {
   const prestigiar = useJogo((s) => s.prestigiar);
   const [confirmando, setConfirmando] = useState(false);
   const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => podeComprarNo(estado, n.id))?.id ?? 'furia');
+  const entrada = andarDaEntrada(estado);
+  const direto = estado.musica.direto && entrada !== null && entrada > andarInicialRun(estado) ? entrada : null;
+  const preferir = useJogo((s) => s.preferirEntrada);
   const liberado = prestigioLiberado(estado);
   const ganho = ecosAoPrestigiar(estado);
   const temEcos = ecosAcumulados(estado) > 0;
@@ -133,9 +137,18 @@ export function TelaSino() {
           ) : (
             <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas já cumpridas ficam com você.</p>
           )}
+          {entrada !== null && entrada > andarInicialRun(estado) && (
+            <label className="porta-direto">
+              <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />
+              <span>
+                <strong>Entrar direto pelo andar {entrada}</strong>
+                <small>Metade do seu recorde. O ouro e os refrões dos andares pulados vêm junto.</small>
+              </span>
+            </label>
+          )}
           {estado.expedicoes.length > 0 && <p>Quem está em viagem volta antes da badalada, com os fragmentos que já juntou.</p>}
           <p className="texto-2">
-            A próxima subida começa no andar {andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.
+            A próxima subida começa no andar {direto ?? andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro{direto !== null && ', mais o do trecho pulado'}. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.
           </p>
           <BaixarBackup />
         </Painel>

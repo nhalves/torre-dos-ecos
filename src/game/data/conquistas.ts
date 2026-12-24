@@ -2,6 +2,7 @@ import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { INSTRUMENTO_MAX } from '../config';
+import { FRASES } from './frases';
 import { PORTAS } from './portas';
 import { COLECOES } from './memorias';
 import { ESTILOS, REFROES } from './refroes';
@@ -99,6 +100,8 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'reflexo1', nome: 'Muito Prazer', descricao: 'Encontre o reflexo de um herói no Avesso', icone: 'eco', condicao: (s) => s.reflexos.length >= 1 },
   { id: 'reflexosTodos', nome: 'Doze na Escada', descricao: 'Reúna os seis reflexos', icone: 'trofeu', condicao: (s) => s.reflexos.length >= IDS_HEROIS.length },
   { id: 'minuto', nome: 'Boa Noite', descricao: 'Guarde o minuto com O Silêncio', icone: 'lua', condicao: (s) => s.cenas.includes('minuto') },
+  { id: 'concerto1', nome: 'De Pé', descricao: 'Agrade uma plateia', icone: 'nota', condicao: (s) => s.musica.concertos.length >= 1 },
+  { id: 'frasesTodas', nome: 'Repertório Próprio', descricao: 'Aprenda as 12 frases da pauta', icone: 'livro', condicao: (s) => FRASES.every((f) => s.musica.frases[f.id] > 0) },
   { id: 'missoes25', nome: 'Pode Deixar', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

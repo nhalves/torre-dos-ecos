@@ -7,8 +7,9 @@ import { AUSENCIAS } from '../../game/data/ausencias';
 import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { SINO_FALAS } from '../../game/data/sinos';
-import { CENAS_DO_AVESSO } from '../../game/data/minuto';
+import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../../game/data/minuto';
 import { REFLEXOS } from '../../game/data/reflexos';
+import { pautaAberta } from '../../game/pauta';
 import { minutoGuardado, minutoLiberado } from '../../game/reflexos';
 import { TEMAS } from '../../game/data/temas';
 import { achadasNaRegiao, regiaoCompleta } from '../../game/memorias';
@@ -25,6 +26,9 @@ export function Memorias() {
   const ditas = SINO_FALAS.filter((f) => estado.falasDoSino.includes(f.id));
   const vozes = VOZES.slice(0, estado.vozes);
   const final = estado.cenas.includes('final');
+  const comMusica = pautaAberta(estado);
+  const dosConcertos = CENAS_DOS_CONCERTOS.filter((c) => estado.cenas.includes(c.id));
+  const abrirPainel = useJogo((s) => s.abrirPainel);
   const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
   const guardado = minutoGuardado(estado);
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
@@ -169,6 +173,35 @@ export function Memorias() {
                 </button>
               </li>
             )}
+          </ul>
+        </section>
+      )}
+      {comMusica && (
+        <section className="colecao">
+          <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('praca-festa')})` }}>
+            <div>
+              <strong>Os concertos</strong>
+              <span>{dosConcertos.length < CENAS_DOS_CONCERTOS.length ? `A conversa segue no chefe do andar ${CENAS_DOS_CONCERTOS[dosConcertos.length].andar}` : 'As três plateias já ouviram vocês'}</span>
+            </div>
+            <b>
+              {dosConcertos.length}/{CENAS_DOS_CONCERTOS.length}
+            </b>
+          </header>
+          <ul>
+            <li>
+              <button onClick={() => abrirPainel('pauta')}>
+                <Icone nome="nota" tam={22} classe="ouro" /> Abrir sua música
+                <Icone nome="direita" tam={18} />
+              </button>
+            </li>
+            {dosConcertos.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
+                  <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
           </ul>
         </section>
       )}

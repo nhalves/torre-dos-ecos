@@ -8,6 +8,7 @@ import { COLECOES } from '../../game/data/memorias';
 import { achadasNaRegiao, memoriaPendente } from '../../game/memorias';
 import { ANDAR_PORTAS } from '../../game/config';
 import { instrumentoDoAndar, proximoInstrumento } from '../../game/instrumentos';
+import { pautaAberta, plateiaDoAndar, proximoConcerto } from '../../game/pauta';
 import { proximoReflexo, reflexoDoAndar, reflexosSoltos } from '../../game/reflexos';
 import { haChefe, temaDoAndar } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
@@ -21,6 +22,8 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const memorias = useJogo((s) => s.estado.memorias);
   const amigos = useJogo((s) => s.estado.praca.amigos);
   const proximo = proximoInstrumento(useJogo.getState().estado);
+  const comMusica = useJogo((s) => pautaAberta(s.estado));
+  const concerto = comMusica ? proximoConcerto(useJogo.getState().estado) : null;
   const reflexo = proximoReflexo(useJogo.getState().estado);
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
@@ -65,6 +68,11 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
                   <img src={arte(reflexo.chefe.arte)} alt="" /> {reflexo.chefe.nome}, andar {reflexo.andar}
                 </span>
               )}
+              {!resumo && !Number.isFinite(t.ate) && concerto && (
+                <span className="faixa-instrumento">
+                  <img src={arte(concerto.plateia.chefe.arte)} alt="" /> Concerto: {concerto.plateia.nome}, andar {concerto.andar}
+                </span>
+              )}
             </div>
             {!resumo && recorde >= de && (
               <div className="faixa-memorias">
@@ -106,13 +114,13 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
                     key={c}
                     className={`chefe-no ${c < max ? 'vencido' : ''} ${c === andar ? 'aqui' : ''}`}
                     disabled={c > max}
-                    aria-label={`Chefe do andar ${c}${instrumentoDoAndar(c) ? `, que guarda ${instrumentoDoAndar(c)!.oNome}` : ''}${reflexosSoltos(useJogo.getState().estado) && reflexoDoAndar(c) ? `, ${reflexoDoAndar(c)!.chefe.nome}` : ''}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
+                    aria-label={`Chefe do andar ${c}${instrumentoDoAndar(c) ? `, que guarda ${instrumentoDoAndar(c)!.oNome}` : ''}${comMusica && plateiaDoAndar(c) ? `, concerto para: ${plateiaDoAndar(c)!.nome}` : ''}${reflexosSoltos(useJogo.getState().estado) && reflexoDoAndar(c) ? `, ${reflexoDoAndar(c)!.chefe.nome}` : ''}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
                     onClick={() => {
                       ir(c);
                       aoViajar?.();
                     }}
                   >
-                    {instrumentoDoAndar(c) && c >= max ? <img src={arte(`instrumento-${instrumentoDoAndar(c)!.heroi}`)} alt="" /> : <Icone nome={c < max ? 'ok' : c > max ? 'cadeado' : 'coroa'} tam={18} />}
+                    {instrumentoDoAndar(c) && c >= max ? <img src={arte(`instrumento-${instrumentoDoAndar(c)!.heroi}`)} alt="" /> : <Icone nome={comMusica && plateiaDoAndar(c) && c >= max ? 'nota' : c < max ? 'ok' : c > max ? 'cadeado' : 'coroa'} tam={18} />}
                     {c}
                   </button>
                 ))}

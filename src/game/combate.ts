@@ -346,6 +346,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     return;
   }
   voltarAoChefe(s, dt, rng);
+  andarMusica(s, 0, eventos); // a primeira nota sai junto com a luta
   const pressa = musicaAgora(s).recarga;
   const talabarte = s.combate.rufar > 0 && temReliquia(s, 'talabarte');
   for (const id of IDS_HEROIS) s.recargas[id] = Math.max(0, s.recargas[id] - dt * pressa * (talabarte && id !== 'bruna' ? RELIQUIA_TALABARTE_MULT : 1));

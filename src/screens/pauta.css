@@ -1,0 +1,459 @@
+/* Sua música: a pauta em pergaminho, as frases e os concertos. */
+.painel-pauta .seletor button {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0 6px;
+}
+
+.painel-pauta .seletor button:first-child {
+  flex-grow: 1.7;
+}
+
+.painel-pauta .seletor .do-grupo {
+  flex-grow: 3;
+}
+
+/* ---------- quem vem ouvir ---------- */
+.concerto-ajuste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.proximo-concerto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.proximo-concerto > img {
+  flex: none;
+  width: 76px;
+  height: 60px;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 10px;
+  background: #16224a;
+}
+
+.proximo-concerto .cresce {
+  flex: 1 1 0;
+}
+
+.proximo-concerto h3 {
+  margin: 0;
+  font: 600 22px/1.05 var(--titulo);
+}
+
+.proximo-concerto h3 small {
+  margin-left: 4px;
+  font: 500 16px/1 'Alegreya Sans', sans-serif;
+  color: var(--texto-2);
+}
+
+.proximo-concerto .texto-2 {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.pedidos {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pedidos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.25;
+}
+
+.pedidos li .icone,
+.pedidos li svg {
+  flex: none;
+  color: var(--vermelho);
+}
+
+.pedidos .ok svg {
+  color: var(--eco);
+}
+
+/* ---------- o pergaminho ---------- */
+.pergaminho {
+  --tinta: #5b4327;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 0;
+  padding: 10px 10px 8px;
+  border-radius: 6px 9px 5px 10px;
+  background: radial-gradient(120% 90% at 50% 40%, #f3e6c4, #e6d3a4);
+  color: #2a1c0c;
+}
+
+.casa-pauta {
+  position: relative;
+  height: 106px;
+  padding: 0;
+  /* as cinco linhas da pauta */
+  background: repeating-linear-gradient(var(--tinta) 0 1px, transparent 1px 12px) 0 13px / 100% 49px no-repeat;
+  border-right: 1.5px solid var(--tinta);
+  border-radius: 0;
+  color: inherit;
+}
+
+.casa-pauta:nth-child(4n + 1) {
+  border-left: 4px solid var(--tinta);
+}
+
+.casa-pauta:nth-child(4n) {
+  border-right-width: 4px;
+}
+
+.casa-pauta .nota {
+  position: absolute;
+  left: 50%;
+  top: calc(33px - var(--altura) * 6px);
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: #14282b;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor) 72%, #3a2410);
+  transition: top 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.casa-pauta .nota img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.casa-pauta.pausa .nota {
+  background: transparent;
+  box-shadow: none;
+  border: 3px dashed #8d6f45;
+}
+
+.compasso-nome {
+  position: absolute;
+  inset: 77px 2px auto;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.casa-pauta.pausa .compasso-nome {
+  color: #6f5631;
+}
+
+.casa-pauta.escolhido::before {
+  content: '';
+  position: absolute;
+  inset: -3px 1px 0;
+  border-radius: 9px;
+  background: rgba(20, 112, 92, 0.2);
+  box-shadow: inset 0 0 0 3px #14705c;
+}
+
+.casa-pauta.tocando .nota {
+  box-shadow: 0 0 0 3px #fff8e4, 0 0 0 6px #14705c;
+  animation: nota-bate 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes nota-bate {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* ---------- a frase escolhida ---------- */
+.pauta-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.frase-detalhe {
+  min-height: 100px;
+}
+
+.frase-detalhe h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 2px;
+  font: 600 26px/1.1 var(--titulo);
+}
+
+.frase-detalhe small {
+  font: 500 16px/1 'Alegreya Sans', sans-serif;
+  color: var(--texto-2);
+}
+
+.frase-dano {
+  margin-left: auto;
+  font: 800 17px/1 'Alegreya Sans', sans-serif;
+  color: var(--eco);
+  white-space: nowrap;
+}
+
+.frase-ajustes {
+  display: grid;
+  font-weight: 700;
+}
+
+.pauta-aviso {
+  padding: 8px 12px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.frases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.frase {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 72px;
+  padding: 5px 8px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+  text-align: left;
+}
+
+.frase > span {
+  min-width: 0;
+}
+
+.frase img,
+.frase > i {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cor, var(--borda));
+}
+
+.frase > i {
+  border: 3px dashed var(--texto-2);
+  box-shadow: none;
+}
+
+.frase strong,
+.frase small {
+  display: block;
+  line-height: 1.12;
+}
+
+.frase small {
+  margin-top: 2px;
+  color: var(--texto-2);
+  font-size: 15px;
+}
+
+.frase .afinacao {
+  gap: 3px;
+}
+
+.frase .afinacao i {
+  width: 8px;
+  height: 10px;
+}
+
+.frase.atual {
+  box-shadow: inset 0 0 0 2px var(--eco);
+}
+
+.frase:disabled {
+  opacity: 0.72;
+}
+
+.frase.falta {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--borda);
+  color: var(--texto-2);
+}
+
+.frase.falta img {
+  filter: grayscale(1) brightness(0.45);
+}
+
+.painel-pauta .painel-rodape {
+  align-items: center;
+  border-top: 1px solid var(--borda);
+}
+
+.pauta-media {
+  flex: none;
+  width: 118px;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--texto-2);
+}
+
+.pauta-media strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.painel-pauta .painel-rodape .botao {
+  flex-direction: row;
+  gap: 8px;
+}
+
+@media (min-height: 760px) {
+  /* a pauta fica à vista enquanto a pessoa procura a frase */
+  .painel-pauta .pergaminho {
+    position: sticky;
+    top: -4px;
+    z-index: 2;
+    box-shadow: 0 10px 14px 4px var(--fundo-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .frase {
+    padding: 5px 6px;
+    gap: 7px;
+  }
+
+  .frase img,
+  .frase > i {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* tela larga e baixa: a pauta de um lado, as frases do outro */
+@media (orientation: landscape) and (max-height: 760px) and (min-width: 640px) {
+  .painel.painel-pauta {
+    max-width: 860px;
+  }
+
+  .painel-pauta .painel-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 10px 16px;
+  }
+
+  .painel-pauta .pauta-lado {
+    grid-area: 1 / 2 / 4 / 3;
+  }
+
+  .painel-pauta .pergaminho {
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 761px) {
+  .painel.painel-pauta {
+    max-width: 500px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casa-pauta .nota {
+    transition: none;
+  }
+
+  .casa-pauta.tocando .nota {
+    animation: none;
+  }
+}
+
+/* ---------- a plateia de pé ---------- */
+.achado-carta.concerto-carta {
+  background: linear-gradient(#1d2f63, #0c1430 66%);
+  box-shadow: 0 0 0 3px #4a62a8, 0 0 70px rgba(150, 180, 255, 0.35);
+}
+
+.concerto-plateia {
+  height: clamp(90px, 25dvh, 190px);
+  animation: achado-sobe 0.9s 0.1s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.concerto-frases {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.concerto-frases > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--raio);
+  background: rgba(8, 14, 36, 0.6);
+}
+
+.concerto-frases img {
+  flex: none;
+  width: 66px;
+  height: 66px;
+}
+
+.concerto-frases strong {
+  font-size: 19px;
+  color: var(--cor);
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .achado-carta.concerto-carta {
+    max-width: 620px;
+  }
+
+  .concerto-plateia {
+    display: none;
+  }
+
+  .concerto-frases {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concerto-plateia {
+    animation: none;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .painel.painel-pauta {
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .painel-pauta .painel-topo {
+    padding-top: 2px;
+  }
+
+  .painel-pauta .proximo-concerto {
+    order: 1;
+  }
+
+  .painel-pauta .painel-rodape {
+    padding-block: 6px;
+  }
+
+  .painel-pauta .casa-pauta {
+    height: 100px;
+  }
+}

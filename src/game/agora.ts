@@ -1,10 +1,11 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
-import { ANDAR_CAMARAS, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from './data/herois';
 import { INSTRUMENTOS } from './data/instrumentos';
+import { PLATEIAS } from './data/plateias';
 import { REFLEXOS } from './data/reflexos';
 import type { NomeIcone } from './data/icones';
 import { NOME_MERCADORA } from './data/mercadora';
@@ -13,6 +14,7 @@ import { podeEscolherDueto } from './duetos';
 import { andarDoInstrumento } from './instrumentos';
 import { equiparMelhores } from './equipar';
 import { temMetalParaComprar } from './metal';
+import { atende, pautaAberta, proximoConcerto } from './pauta';
 import { podeComprarNo } from './partitura';
 import { ecosAoPrestigiar, prestigioLiberado } from './prestigio';
 import { escolhasPendentes } from './refroes';
@@ -21,7 +23,7 @@ import { podeRefundir } from './refundir';
 import { nomeDaTorre, semanaAtual, semanaDe, semanaLiberada, torreDaSemana } from './semana';
 import type { GameState } from './types';
 
-export type AfazerId = 'minuto' | 'refrao' | 'viagem' | 'mercadora' | 'promocao' | 'dueto' | 'pecas' | 'reliquia' | 'partitura' | 'metal' | 'chaves' | 'sino' | 'fornalha' | 'semana';
+export type AfazerId = 'minuto' | 'refrao' | 'viagem' | 'mercadora' | 'promocao' | 'dueto' | 'pecas' | 'reliquia' | 'partitura' | 'metal' | 'chaves' | 'sino' | 'fornalha' | 'semana' | 'concerto';
 
 export interface Afazer {
   id: AfazerId;
@@ -54,6 +56,11 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   if (NOS_ECO.some((n) => podeComprarNo(s, n.id))) por('partitura', 'eco', 'Gaste seus Ecos', 'Uma nota da partitura já cabe. Eco gasto continua valendo.');
   if (temMetalParaComprar(s)) por('metal', 'bronze', 'Gaste seu Bronze', 'Há uma melhoria da fundição ao alcance.');
   if (camarasAbertas(s) && s.camaras.chaves >= CHAVES_JUNTAS) por('chaves', 'chave', `Use suas ${s.camaras.chaves} chaves`, 'Cada vitória na câmara garante uma peça.');
+
+  if (pautaAberta(s) && !s.musica.sozinha) {
+    const { andar, plateia } = proximoConcerto(s);
+    if (andar - s.andarAtual <= INTERVALO_REGENTE / 2 && !atende(plateia, s.musica.pautas[s.musica.ativa])) por('concerto', 'nota', `Prepare a música do andar ${andar}`, `${plateia.nome}: sua pauta ainda não atende o pedido.`);
+  }
 
   if (podeRefundir(s)) por('fornalha', 'bronze', 'Refundir o Sino', 'A fornalha está acesa.', false);
   else if (prestigioLiberado(s) && s.combate.voltaDano > 0) {
@@ -92,6 +99,8 @@ const TODAS: Abertura[] = [
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
+  ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: 'Uma plateia com um pedido, e duas frases para ensinar.', onde: '' })),
+  { andar: ANDAR_ENTRADA_DIRETA + 1, icone: 'escada', nome: 'Entrada direta', texto: 'A subida pode começar na metade do recorde.', onde: 'na hora de tocar o Sino' },
   ...REFLEXOS.map((r) => ({ andar: r.andar, icone: 'eco' as const, nome: r.chefe.nome, texto: 'Alguém do outro lado, com o mesmo rosto.', onde: '', depoisDoFinal: true })),
 ];
 

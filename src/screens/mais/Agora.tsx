@@ -28,6 +28,7 @@ function ir(id: AfazerId): void {
   else if (id === 'pecas') jogo.setAba('mochila');
   else if (id === 'reliquia') jogo.olharReliquia(null);
   else if (id === 'chaves') jogo.abrirPainel('camaras');
+  else if (id === 'concerto') jogo.abrirPainel('pauta');
   else if (id === 'semana') jogo.abrirPraca('semana');
   else jogo.setAba('sino');
 }

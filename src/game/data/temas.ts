@@ -168,3 +168,10 @@ export const EFEITO_GOLPE: Record<GolpeId, string> = {
   noite: `O grupo bate mais fraco e o anel some por ${FEITICO_S.noite} s`,
   furto: 'Leva uma parte do seu ouro',
 };
+
+/** Os mesmos golpes, quando quem está na frente é uma plateia. */
+export const EFEITO_NO_CONCERTO: Partial<Record<GolpeId, string>> = {
+  escudo: 'O aplauso cresce pela metade por 4 s',
+  cura: 'Uma parte do aplauso se perde',
+  engolir: 'O concerto perde 3 s',
+};

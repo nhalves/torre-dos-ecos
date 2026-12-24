@@ -13,6 +13,8 @@ import { esperarDeNovo, preferirPorta } from '../game/portas';
 import { REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { guardarMinuto, minutoLiberado } from '../game/reflexos';
 import { ICONE_PREMIO } from '../game/premios';
+import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
+import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { levarReliquia, verReliquia } from '../game/reliquias';
@@ -46,7 +48,7 @@ import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
+import type { Casa, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -57,11 +59,11 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto';
   id: string;
 }
 
@@ -134,6 +136,14 @@ interface StoreJogo {
   guardarMinuto: () => void;
   atravessar: (id: PortaId) => void;
   preferirPorta: (tipo: TipoPorta | '', direto: boolean) => void;
+  /** Escreve um compasso (ou a pauta toda) em uma das pautas guardadas. */
+  escreverPauta: (qual: number, casas: Casa[]) => void;
+  escolherPauta: (qual: number | 'grupo') => void;
+  /** Muda a pauta que toca para o pedido do próximo concerto. A de antes fica guardada para desfazer. */
+  adaptarPauta: () => void;
+  pautaAntes: { qual: number; casas: Casa[] } | null;
+  desfazerPauta: () => void;
+  preferirEntrada: (direto: boolean) => void;
   recolherMemoria: () => void;
   tocarSino: (sino: number) => void;
   enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
@@ -345,6 +355,35 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   preferirPorta: (tipo, direto) => {
     aplicar(preferirPorta(get().estado, tipo, direto));
+    get().salvar();
+  },
+  escreverPauta: (qual, casas) => {
+    set({ pautaAntes: null });
+    aplicar(escreverPauta(get().estado, qual, casas));
+    get().salvar();
+  },
+  escolherPauta: (qual) => {
+    set({ pautaAntes: null });
+    aplicar(escolherPauta(get().estado, qual));
+    get().salvar();
+  },
+  adaptarPauta: () => {
+    const { estado } = get();
+    const { ativa, pautas } = estado.musica;
+    const plateia = concertoAtual(estado) ?? proximoConcerto(estado).plateia;
+    const casas = pautas[ativa];
+    set({ pautaAntes: { qual: ativa, casas } });
+    aplicar(escreverPauta(estado, ativa, adaptarPauta(estado, casas, plateia)));
+    get().salvar();
+    if (get().painel !== 'pauta') get().avisar('Pauta adaptada: vale a partir da próxima volta', 'bom', { icone: 'nota' });
+  },
+  pautaAntes: null,
+  desfazerPauta: () => {
+    const { pautaAntes } = get();
+    if (pautaAntes) get().escreverPauta(pautaAntes.qual, pautaAntes.casas);
+  },
+  preferirEntrada: (direto) => {
+    aplicar(preferirEntrada(get().estado, direto));
     get().salvar();
   },
   recolherMemoria: () => {
@@ -633,7 +672,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, guardado: null, fimDeTentativa: null, reliquiaAberta: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    set({ estado: r.estado, guardado: null, fimDeTentativa: null, reliquiaAberta: null, pautaAntes: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -770,6 +809,11 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'golpeDeRefrao' && e.id in ESTILO_POR_ID) vibrarSeLigado([25, 40, 70]);
     if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
+    if (e.tipo === 'cena' && plateiaDoAndar(CENA_POR_ID[e.id].andar)) {
+      // primeiro o aplauso, depois a conversa
+      window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'cena', id: e.id }), useJogo.getState().estado.combate.espera * 1000 + 100);
+      continue;
+    }
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
       // memória solta não interrompe a luta: vai para o Diário. Só a que completa a região abre na hora.
@@ -808,6 +852,18 @@ function processarEventos(eventos: EventoJogo[]): void {
       if (e.nivel === 1) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'instrumento', id: e.id }), useJogo.getState().estado.combate.espera * 1000 + 100);
       else avisar(`${nome}: afinação ${e.nivel}`, 'raro', { icone: 'nota' });
       useJogo.getState().salvar();
+      continue;
+    }
+    if (e.tipo === 'concerto') {
+      vibrarSeLigado([40, 40, 40, 40, 40, 40, 160]);
+      const plateia = plateiaDoAndar(e.andar);
+      if (e.novas.length > 0 && plateia) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'concerto', id: plateia.id }), useJogo.getState().estado.combate.espera * 1000 + 150);
+      else if (e.afinou) avisar(`Bis! ${FRASE_POR_ID[e.afinou].nome}: afinação ${useJogo.getState().estado.musica.frases[e.afinou]}`, 'raro', { icone: 'nota' });
+      useJogo.getState().salvar();
+      continue;
+    }
+    if (e.tipo === 'entradaDireta') {
+      avisar(`O grupo entrou direto pelo andar ${e.andar}`, 'bom', { icone: 'escada' });
       continue;
     }
     if (e.tipo === 'reflexo') {

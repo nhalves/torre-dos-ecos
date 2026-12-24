@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { altura, MELODIAS } from '../audio/pauta';
 import { passoCombate, desafiarChefe, iniciarInimigo } from './combate';
 import { COMPASSO_S, CONCERTO_VIDA, FRASE_MARCHA, PAUTA_COMPASSOS, VERSAO_SAVE } from './config';
+import { afazeres } from './agora';
+import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
 import { FRASES } from './data/frases';
+import { CENAS } from './data/regente';
 import { IDS_HEROIS } from './data/herois';
 import { PLATEIAS } from './data/plateias';
 import { entrarDireto, ouroDoTrecho } from './entrada';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo } from './habilidades';
+import { CENA_POR_ID, proximaCena } from './memorias';
 import { chefeDoAndar, hpInimigo } from './monstros';
 import { abrirPauta, adaptarPauta, andarDaEntrada, andarMusica, atende, compassoDaVez, concertoAtual, efeitoDoCompasso, escolherPauta, escreverPauta, musicaAgora, pautaAberta, pautaDoGrupo, plateiaDoAndar, valorDaPauta, type Pauta } from './pauta';
 import { prestigiar } from './prestigio';
@@ -320,3 +324,52 @@ describe('o save da pauta', () => {
   });
 });
 
+
+describe('adaptar', () => {
+  it('muda só o que o pedido exige', () => {
+    const s = comPauta();
+    const mudou = (de: Casa[], i: number) => adaptarPauta(s, de, PLATEIAS[i]).filter((c, j) => c !== de[j]).length;
+    expect(mudou(p('marcha amem marcha alvorada passo assobio troco meianota'), 0)).toBe(2);
+    expect(mudou(p('marcha amem marcha alvorada passo assobio troco meianota'), 1)).toBe(1);
+    expect(mudou(p('meianota troco assobio alvorada marcha amem meianota troco'), 2)).toBeLessThanOrEqual(2);
+  });
+  it('sempre agrada, de qualquer pauta e com qualquer repertório', () => {
+    for (const todas of [true, false]) {
+      const s = comPauta(615, todas);
+      const casas: Casa[] = ['', ...FRASES.filter((f) => s.musica.frases[f.id] > 0).map((f) => f.id)];
+      for (let n = 0; n < 60; n++) {
+        const de = Array.from({ length: 8 }, (_, i) => casas[(n * 7 + i * (n % 5) + i * i) % casas.length]);
+        for (const pl of PLATEIAS) if (todas || pl.id !== 'criancas') expect(atende(pl, adaptarPauta(s, de, pl))).toBe(true);
+      }
+    }
+  });
+});
+
+describe('a história e os recados', () => {
+  it('as conversas dos concertos esperam os seis instrumentos e as do Avesso', () => {
+    const s = comPauta(650);
+    s.cenas = [...CENAS.map((c) => c.id), 'final'];
+    s.vozes = 6;
+    expect(proximaCena(s, 650)?.id).toBe(CENAS_DO_AVESSO[0].id);
+    s.cenas.push(...CENAS_DO_AVESSO.map((c) => c.id));
+    s.instrumentos.niveis.kira = 0;
+    expect(proximaCena(s, 650)).toBeNull();
+    s.instrumentos.niveis.kira = 1;
+    expect(proximaCena(s, 600)).toBeNull();
+    for (const c of CENAS_DOS_CONCERTOS) {
+      expect(proximaCena(s, 750)?.id).toBe(c.id);
+      expect(CENA_POR_ID[c.id]).toBe(c);
+      s.cenas.push(c.id);
+    }
+    expect(proximaCena(s, 999)).toBeNull();
+  });
+  it('o Diário lembra do pedido só quando o concerto está perto e a pauta é da pessoa', () => {
+    const avisa = (x: GameState) => afazeres(x, 0).some((a) => a.id === 'concerto');
+    const ruim = p('marcha marcha marcha marcha marcha marcha marcha marcha');
+    expect(avisa(comPauta(640))).toBe(false);
+    const s = escreverPauta(comPauta(640), 0, ruim);
+    expect(avisa(s)).toBe(true);
+    expect(avisa(escreverPauta(comPauta(605), 0, ruim))).toBe(false);
+    expect(avisa(escreverPauta(s, 0, adaptarPauta(s, ruim, PLATEIAS[0])))).toBe(false);
+  });
+});

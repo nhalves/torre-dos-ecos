@@ -2505,3 +2505,240 @@ body:has(.painel) .app .toasts {
 .passos:has(:nth-child(17)) {
   grid-template-columns: repeat(auto-fit, minmax(6px, 1fr));
 }
+
+/* ---------- A música da luta ---------- */
+.faixa-pauta {
+  flex: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 520px;
+  height: 50px;
+  margin: 0 auto;
+  padding: 2px 10px 0;
+}
+
+/* três linhas de pauta atrás das notas */
+.faixa-pauta::before {
+  content: '';
+  position: absolute;
+  inset: 16px 14px 13px;
+  background: repeating-linear-gradient(var(--borda) 0 1px, transparent 1px 10px);
+}
+
+.app.larga .faixa-pauta {
+  background: var(--fundo);
+}
+
+.faixa-casa {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.faixa-casa i {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fundo-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cor) 60%, var(--fundo));
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.faixa-casa img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.faixa-casa.pausa i {
+  width: 24px;
+  height: 24px;
+  background: var(--fundo);
+  box-shadow: none;
+  border: 2px dashed var(--texto-2);
+  opacity: 0.7;
+}
+
+.faixa-casa.vez i {
+  transform: scale(1.22);
+  opacity: 1;
+}
+
+.faixa-casa.vez:not(.pausa) i {
+  box-shadow: 0 0 0 2.5px var(--cor), 0 0 14px var(--cor);
+}
+
+.faixa-casa.vez img {
+  opacity: 1;
+}
+
+.faixa-casa.pausa.vez i {
+  border-color: var(--texto);
+}
+
+/* quanto do compasso já passou */
+.faixa-casa.vez::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  width: 38px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cor, var(--texto));
+  transform-origin: 0 50%;
+  animation: compasso-passa var(--dura) linear both;
+}
+
+@keyframes compasso-passa {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.faixa-casa b {
+  position: absolute;
+  right: -12px;
+  bottom: -6px;
+  padding: 0 5px 1px;
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.faixa-casa:last-child b {
+  right: 0;
+}
+
+.heroi-cena.solista .ator {
+  filter: brightness(1.18) drop-shadow(0 0 7px #fff1c4);
+}
+
+.cena.leve .heroi-cena.solista .ator {
+  filter: brightness(1.18);
+}
+
+@media (max-height: 700px) and (orientation: portrait), (max-height: 560px) and (orientation: landscape) {
+  .faixa-pauta {
+    height: 48px;
+    padding-top: 0;
+  }
+}
+
+/* ---------- Concerto: a barra é de aplauso ---------- */
+.no-concerto .vida-cheia {
+  background: var(--eco);
+}
+
+.no-concerto .vida {
+  background: #14282b;
+}
+
+.com-chefe.no-concerto .vida-nome.agrada {
+  color: var(--texto);
+}
+
+.no-concerto .vida-numero {
+  color: var(--eco);
+}
+
+.pedido-luta {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: min(420px, calc(100% - 16px));
+  padding: 5px 5px 5px 12px;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: rgba(6, 19, 21, 0.92);
+  box-shadow: 0 0 0 2px var(--borda);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.pedido-luta small {
+  display: block;
+  color: var(--texto-2);
+  font-weight: 500;
+}
+
+.pedido-luta .ficha {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
+.cena:has(.pedido-luta) .ensinar {
+  display: none;
+}
+
+/* celular baixo: a faixa da música ocupa o lugar dos preços embaixo dos retratos */
+@media (max-height: 700px) and (orientation: portrait) {
+  .luta:has(.faixa-pauta) .retrato-custo {
+    display: none;
+  }
+
+  .luta:has(.faixa-pauta) .habilidade {
+    width: 48px;
+    height: 48px;
+  }
+
+  .luta:has(.faixa-pauta) .habilidades-faixa {
+    padding: 4px 10px 3px;
+  }
+
+  .no-concerto .estado-chefe {
+    font-size: 15px;
+  }
+}
+
+/* celular deitado: a música divide a linha com a melhor compra, para a luta não perder altura */
+@media (max-height: 560px) and (orientation: landscape) {
+  .luta {
+    position: relative;
+  }
+
+  .app.larga .faixa-pauta {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    width: 250px;
+    padding: 0 6px;
+  }
+
+  .faixa-casa i {
+    width: 25px;
+    height: 25px;
+  }
+
+  .faixa-casa.pausa i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .faixa-casa.vez::after {
+    width: 28px;
+  }
+
+  .faixa-casa b {
+    right: -9px;
+    font-size: 13px;
+  }
+
+  .luta:has(.faixa-pauta) .melhor {
+    margin-right: 258px;
+  }
+}

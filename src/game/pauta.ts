@@ -163,21 +163,18 @@ export function pautaDoGrupo(s: GameState, plateia: PlateiaDef | null): Casa[] {
   return montar(uma);
 }
 
-/** Muda o mínimo da pauta para a plateia gostar: a melhor entre as que ficam mais perto da original. */
+/** Muda a pauta um compasso por vez, sempre o que mais aproxima do pedido e menos custa em dano. */
 export function adaptarPauta(s: GameState, p: Pauta, plateia: PlateiaDef): Casa[] {
-  if (atende(plateia, p)) return [...p];
   const opcoes: Casa[] = ['', ...frasesConhecidas(s)];
-  let candidatas: Casa[][] = [[...p]];
-  for (let passo = 0; passo < 3; passo++) {
-    const novas: Casa[][] = [];
-    for (const c of candidatas)
-      for (let i = 0; i < c.length; i++) for (const o of opcoes) if (c[i] !== o) novas.push(c.map((x, j) => (j === i ? o : x)));
-    const servem = novas.filter((c) => atende(plateia, c));
-    const nota = (c: Casa[]) => valorDaPauta(c, s.musica.frases) + plateia.pedidos.filter((x) => x.cumpre(c)).length * 1000;
-    if (servem.length > 0) return servem.reduce((m, c) => (nota(c) > nota(m) ? c : m));
-    candidatas = novas.sort((a, b) => nota(b) - nota(a)).slice(0, 30);
+  const falta = (c: Pauta) => plateia.pedidos.reduce((t, x) => t + x.falta(c), 0);
+  let atual: Casa[] = [...p];
+  for (let passo = 0; passo < p.length && falta(atual) > 0; passo++) {
+    const nota = (c: Casa[]) => valorDaPauta(c, s.musica.frases) - falta(c) * 1000;
+    const trocas = atual.flatMap((x, i) => opcoes.filter((o) => o !== x).map((o) => atual.map((y, j) => (j === i ? o : y))));
+    atual = trocas.reduce((m, c) => (nota(c) > nota(m) ? c : m));
   }
-  return pautaDoGrupo(s, plateia);
+  // com poucas frases conhecidas pode não haver conserto pequeno
+  return falta(atual) === 0 ? atual : pautaDoGrupo(s, plateia);
 }
 
 // ---------- A música andando ----------

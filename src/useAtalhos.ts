@@ -3,6 +3,7 @@ import { ABAS } from './components/BarraAbas';
 import { IDS_HEROIS } from './game/data/herois';
 import type { HeroiId } from './game/types';
 import { naEncruzilhada, portasAbertas } from './game/portas';
+import { pautaAberta } from './game/pauta';
 import { refroesConhecidos } from './game/refroes';
 import { reliquiasAbertas } from './game/reliquias';
 import { pracaAberta } from './screens/Praca';
@@ -24,6 +25,7 @@ export const ATALHOS: [string, string][] = [
   ['P', 'Abrir as câmaras'],
   ['N', 'Negociar com a mercadora'],
   ['R', 'Abrir os refrões'],
+  ['T', 'Abrir sua música'],
   ['O', 'Abrir as encruzilhadas'],
   ['Setas ← e →', 'Escolher a porta da encruzilhada'],
   ['G', 'Abrir a estante de relíquias'],
@@ -83,6 +85,8 @@ export function useAtalhos(): void {
       } else if (tecla === 'N') jogo.abrirMercador();
       else if (tecla === 'R') {
         if (refroesConhecidos(jogo.estado)) jogo.abrirPainel('refroes');
+      } else if (tecla === 'T') {
+        if (pautaAberta(jogo.estado)) jogo.abrirPainel('pauta');
       } else if (tecla === 'G') {
         if (reliquiasAbertas(jogo.estado)) jogo.olharReliquia(null);
       } else if (tecla === 'F') {

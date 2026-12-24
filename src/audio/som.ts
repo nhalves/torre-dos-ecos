@@ -240,6 +240,14 @@ function tocarEfeito(e: EventoCena): void {
         sopro(ctx, d, t, 0.12, 0.08, 2400, 700);
       }
       break;
+    case 'concerto':
+      // palmas: começam espalhadas, enchem a sala e vão rareando
+      for (let i = 0; i < 90; i++) {
+        const q = Math.random();
+        sopro(ctx, d, t + 0.1 + q * 2.6, 0.1 + 0.2 * Math.sin(q * Math.PI), 0.035, 1500 + Math.random() * 1500, 900);
+      }
+      [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.4 + i * 0.09, 1.2, 1.8));
+      break;
     case 'abate':
       if (e.chefe) {
         for (const [i, n] of [62, 66, 69, 74, 78].entries()) vidro(ctx, d, n, t + 0.56 + i * 0.09, 1.6, 1.8);

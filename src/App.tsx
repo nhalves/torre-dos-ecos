@@ -1,4 +1,5 @@
 import { Cena } from './cena/Cena';
+import { FaixaPauta } from './cena/FaixaPauta';
 import { Habilidades } from './cena/Habilidades';
 import { usePaisagemBaixa, useTelaEnorme, useTelaLarga } from './cena/hooks';
 import { PainelCamara } from './cena/Camara';
@@ -63,6 +64,7 @@ export default function App() {
       {luta && (
         <section className="luta" aria-label="Luta">
           <Cena />
+          <FaixaPauta />
           {!baixa && <Habilidades />}
           {naCamara ? <PainelCamara /> : <PainelLuta />}
         </section>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
-import { CENAS_DO_AVESSO } from '../game/data/minuto';
+import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../game/data/minuto';
 import { VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
 import type { HeroiId, ReliquiaId } from '../game/types';
 import { HEROI_POR_ID } from '../game/data/herois';
@@ -14,6 +14,7 @@ import { useJogo } from '../store/jogo';
 import { ReliquiaAchada } from '../screens/Reliquias';
 import { Final } from './Final';
 import { Icone } from './Icone';
+import { ConcertoGanho } from '../screens/Pauta';
 import { InstrumentoGanho } from './Instrumento';
 import { Minuto } from './Minuto';
 import { efeitoDoReflexo, REFLEXO_POR_HEROI } from '../game/data/reflexos';
@@ -32,6 +33,7 @@ export function Historia() {
   if (leitura.tipo === 'final') return <Final />;
   if (leitura.tipo === 'minuto') return <Minuto />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
+  if (leitura.tipo === 'concerto') return <ConcertoGanho key={leitura.id} id={leitura.id} />;
   if (leitura.tipo === 'instrumento') return <InstrumentoGanho key={leitura.id} id={leitura.id as HeroiId} />;
   return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} tipo={leitura.tipo} />;
 }
@@ -156,7 +158,7 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
   // quem não é do grupo aparece grande: o último que falou, ou o primeiro que vai falar
   const deFora = falas.slice(0, i + 1).findLast((f) => !ehHeroi(f.quem)) ?? falas.find((f) => !ehHeroi(f.quem));
   const figura = tipo === 'reflexo' ? REFLEXO_POR_HEROI[heroi].chefe.arte : deFora?.quem === 'silencio' ? 'chefe-silencio' : 'chefe-regente';
-  const revelada = tipo !== 'cena' || id === 'verdade' || def.falas.some((f) => f.quem === 'silencio') || (tipo === 'cena' && CENAS_DO_AVESSO.some((c) => c.id === id));
+  const revelada = tipo !== 'cena' || id === 'verdade' || def.falas.some((f) => f.quem === 'silencio') || (tipo === 'cena' && [...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS].some((c) => c.id === id));
   return (
     <div className={`modal-fundo conversa ${figura === 'chefe-regente' ? '' : 'do-avesso'}`} role="dialog" aria-modal="true" aria-label={def.titulo}>
       <h2 className="conversa-titulo">{def.titulo}</h2>

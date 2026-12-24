@@ -76,6 +76,57 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
   },
 ];
 
+/** Depois que os seis instrumentos voltam: por que escrever música nova, e o que cada plateia deixou. */
+export const CENAS_DOS_CONCERTOS: CenaDef[] = [
+  {
+    id: 'concertos',
+    andar: 610,
+    titulo: 'Uma que eu não conheça',
+    falas: [
+      { quem: 'regente', texto: 'Posso pedir uma coisa? Passei anos ouvindo as mesmas músicas.' },
+      { quem: 'kira', texto: 'Eram as nossas.' },
+      { quem: 'regente', texto: 'Eram lindas. Mas eu queria uma que eu não soubesse como acaba.' },
+      { quem: 'lucia', texto: 'A gente nunca escreveu nada junto.' },
+      { quem: 'silencio', texto: 'Eu escuto. Se ficar ruim, eu aviso. Se ficar bom, vocês vão perceber.' },
+    ],
+  },
+  {
+    id: 'madrugada',
+    andar: 650,
+    titulo: 'Dormiram no meio',
+    falas: [
+      { quem: 'bruna', texto: 'Metade da plateia dormiu antes do fim. Foi ruim assim?' },
+      { quem: 'silencio', texto: 'Dormir no meio é o maior elogio que aquela rua sabe fazer.' },
+      { quem: 'ravi', texto: 'Teve uma hora em que ninguém tocou nada. Achei que alguém tinha errado.' },
+      { quem: 'silencio', texto: 'Ali era a minha parte. Ninguém nunca tinha me dado uma.' },
+    ],
+  },
+  {
+    id: 'criancas',
+    andar: 700,
+    titulo: 'Agora outra',
+    falas: [
+      { quem: 'icaro', texto: 'Repeti um toque e fui vaiado. Por um menino de seis anos.' },
+      { quem: 'silencio', texto: 'Criança ainda não aprendeu a fingir que gostou. Aproveitem, depois passa.' },
+      { quem: 'kira', texto: 'Uma delas me ensinou um jeito novo de abrir trinco.' },
+      { quem: 'regente', texto: 'Ensinou a você?' },
+      { quem: 'kira', texto: 'Eu também fiquei preocupada.' },
+    ],
+  },
+  {
+    id: 'sineiros',
+    andar: 750,
+    titulo: 'Do maior para o menor',
+    falas: [
+      { quem: 'tome', texto: 'Os sineiros subiram a pé até aqui. Carregando os sinos.' },
+      { quem: 'regente', texto: 'Eram eles que puxavam a corda antes de vocês. Achei que não viesse mais ninguém.' },
+      { quem: 'lucia', texto: 'Um deles chorou no fim. Disse que era do frio.' },
+      { quem: 'silencio', texto: 'Não estava frio.' },
+      { quem: 'regente', texto: 'Escrevam outra, então. Ainda tem gente acordada na rua de baixo.' },
+    ],
+  },
+];
+
 /** O que aparece enquanto o minuto passa, no segundo em que entra. */
 export const LINHAS_DO_MINUTO: { em: number; texto: string }[] = [
   { em: 0, texto: 'Não toque em nada por um minuto.' },
