@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 5.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 5.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -300,7 +300,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
 - Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
-- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +10. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias.
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +30. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias.
 - **Equipamento NÃO reseta no prestígio.**
 
 ### 8.1 Câmaras de equipamento
@@ -405,11 +405,13 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 
 - O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
+- **Boa hora:** o jogo recomenda o toque 10 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora é o próprio andar 30. O aviso aparece uma vez por subida, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
+
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
 ### 10.1.1 Entrada direta
-Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Vem desligada e não vale em desafios.
+Com recorde acima de 300, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
 
 ### 10.2 Expedições
 - Abrem no andar 26, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
@@ -433,7 +435,7 @@ Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece
 | Liga forte | 2, e +1 a cada nível | +20% de dano por nível, sem limite |
 
 ## 11. Missões e conquistas
-- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
+- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
 - **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 74 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 

@@ -217,16 +217,31 @@ export function custoMelhoria(item: Item): number | null {
   return custoMelhoriaNivel(item.raridade, item.melhoria);
 }
 
-export function melhorar(estado: GameState, itemId: string): GameState {
+/** Até onde os fragmentos levam esta peça agora, e quanto isso custa. */
+export function melhoriaPossivel(s: GameState, item: Item): { ate: number; custo: number } {
+  let ate = item.melhoria;
+  let custo = 0;
+  while (ate < MELHORIA_MAX) {
+    const proximo = custo + custoMelhoriaNivel(item.raridade, ate);
+    if (proximo > s.fragmentos) break;
+    custo = proximo;
+    ate++;
+  }
+  return { ate, custo };
+}
+
+/** Melhora a peça uma vez ou, com `tudo`, até onde os fragmentos derem. */
+export function melhorar(estado: GameState, itemId: string, tudo = false): GameState {
   const local = acharItem(estado, itemId);
   if (!local) return estado;
-  const custo = custoMelhoria(local.item);
-  if (custo === null || estado.fragmentos < custo) return estado;
+  const possivel = melhoriaPossivel(estado, local.item);
+  if (possivel.ate === local.item.melhoria) return estado;
+  const { ate, custo } = tudo ? possivel : { ate: local.item.melhoria + 1, custo: custoMelhoriaNivel(local.item.raridade, local.item.melhoria) };
   const s = clonarEstado(estado);
   const alvo = acharItem(s, itemId)!.item;
-  alvo.melhoria++;
+  s.estatisticas.melhoriasFeitas += ate - alvo.melhoria;
+  alvo.melhoria = ate;
   s.fragmentos -= custo;
-  s.estatisticas.melhoriasFeitas++;
   return s;
 }
 

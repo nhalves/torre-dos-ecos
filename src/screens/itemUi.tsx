@@ -3,11 +3,11 @@ import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
-import { MELHORIA_MAX } from '../game/config';
+import { MELHORIA_MAX, MELHORIAS_POR_FAIXA } from '../game/config';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
 import { formatarPercentual } from '../game/format';
-import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem } from '../game/itens';
+import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
 import type { Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
@@ -65,6 +65,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
   if (!local) return null;
   const { item, heroi } = local;
   const custo = custoMelhoria(item);
+  const possivel = melhoriaPossivel(estado, item);
   const depois = efeitoItem({ ...item, melhoria: item.melhoria + 1 });
   const herois = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
     .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
@@ -117,13 +118,24 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
             {item.slot === 'amuleto' ? 'por monstro vencido, para o grupo' : 'para quem usar'}
             {custo !== null && `. Com +${item.melhoria + 1}: ${formatarPercentual(depois)}`}
           </div>
-          <div className="melhorias" aria-label={`Melhoria ${item.melhoria} de ${MELHORIA_MAX}`}>
+          <div className="melhorias" role="img" style={{ gridTemplateColumns: `repeat(${MELHORIAS_POR_FAIXA}, 13px)` }} aria-label={`Melhoria ${item.melhoria} de ${MELHORIA_MAX}`}>
             {Array.from({ length: MELHORIA_MAX }, (_, i) => (
               <i key={i} className={i < item.melhoria ? 'feito' : ''} />
             ))}
           </div>
         </div>
       </div>
+
+      {possivel.ate > item.melhoria + 1 && (
+        <button className="botao botao-sec melhorar-tudo" onClick={() => melhorar(item.id, true)}>
+          <span>
+            Melhorar até +{possivel.ate}, chegando a {formatarPercentual(efeitoItem({ ...item, melhoria: possivel.ate }))}
+          </span>
+          <span className="preco">
+            <Icone nome="fragmento" tam={16} /> {fmt(possivel.custo)}
+          </span>
+        </button>
+      )}
 
       {!heroi && (
         <>

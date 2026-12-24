@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 25;
+export const VERSAO_SAVE = 26;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -346,7 +346,7 @@ export const FRASE_REPETIDA_TINIDO = 0.7; // com o Tinido na pauta, repetir cust
 export const ANDAR_CONCERTOS = 650;
 export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
-export const ANDAR_ENTRADA_DIRETA = 600; // recorde que libera
+export const ANDAR_ENTRADA_DIRETA = 300; // recorde que libera
 export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde, ou
 export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for mais alto
 export const OURO_MAXIMO = 1e300;
@@ -456,7 +456,8 @@ export const FRAGMENTOS_DESMONTAR: Record<(typeof RARIDADES)[number], number> = 
 };
 export const DIVISOR_ANDAR_ITEM = 100; // bônus × (1 + andar/100)
 export const BONUS_POR_MELHORIA = 0.1;
-export const MELHORIA_MAX = 10;
+export const MELHORIA_MAX = 30;
+export const MELHORIAS_POR_FAIXA = 10; // a ficha da peça desenha uma fileira para cada tanto
 export const FATOR_CUSTO_MELHORIA = 2; // custo = fragmentosRaridade × 2 × (melhoria+1)
 export const FRACAO_ARMADURA = 0.5;
 export const FRACAO_AMULETO = 0.5;
@@ -497,6 +498,7 @@ export const VOLTA_COM_JANELA_S = 10 * 60; // antes disso, o ouro entra sozinho 
 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;
+export const SINO_BOA_HORA_S = 600; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;

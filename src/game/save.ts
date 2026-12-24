@@ -277,6 +277,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   23: (s) => s,
   // v25: a resposta de Outra Margem, a cidade que vai no código e a noite dos amigos (só campos novos)
   24: (s) => s,
+  // v26: tempo de luta depois do recorde, para o aviso da boa hora do Sino (só campo novo)
+  25: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

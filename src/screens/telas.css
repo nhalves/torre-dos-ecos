@@ -487,7 +487,7 @@
 }
 
 .melhorias {
-  display: flex;
+  display: grid;
   gap: 3px;
   margin-top: 8px;
 }
@@ -497,6 +497,10 @@
   height: 5px;
   border-radius: 2px;
   background: rgba(243, 234, 215, 0.18);
+}
+
+.melhorar-tudo {
+  width: 100%;
 }
 
 .melhorias .feito {
@@ -846,6 +850,29 @@
 
 .sino-pe .melhor {
   width: 100%;
+}
+
+.sino-hora {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-2);
+}
+
+.sino-hora .icone {
+  flex: none;
+}
+
+.sino-hora.boa {
+  color: var(--eco);
+}
+
+/* em tela baixa a partitura precisa do espaço: o botão e a confirmação já dizem a hora */
+@media (max-height: 700px) {
+  .sino-pe .sino-hora {
+    display: none;
+  }
 }
 
 /* ---------- Mapa ---------- */

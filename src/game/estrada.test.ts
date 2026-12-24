@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { passoCombate } from './combate';
+import { VOZES } from './data/regente';
 import { COMPASSO_CIDADE_S, MONSTROS_POR_ANDAR, OURO_MAXIMO, PAUTA_COMPASSOS, PREMIO_NOITE, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS, RUAS_POR_NOITE, VERSAO_SAVE } from './config';
 import { multEstrada, noitesVencidas, temCostume } from './costumes';
 import { CIDADE_POR_ID, CIDADES } from './data/cidades';
@@ -181,6 +182,7 @@ describe('o que volta para a torre', () => {
   });
   it('Contramão aproxima a entrada direta', () => {
     const s = naEstrada(1155);
+    s.vozes = VOZES.length;
     const antes = andarDaEntrada(s)!;
     s.estrada.noites.contramao = 1;
     expect(andarDaEntrada(s)).toBe(antes + 100);

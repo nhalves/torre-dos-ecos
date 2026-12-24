@@ -340,6 +340,20 @@ textarea {
   color: var(--fundo);
 }
 
+/* Passou do recorde há tempo bastante: o Sino chama */
+.aba.boa-hora {
+  color: var(--eco);
+}
+
+.aba.boa-hora .bolinha {
+  background: var(--eco);
+}
+
+.aba.boa-hora .icone {
+  transform-origin: 50% 10%;
+  animation: badalar 1.8s ease-in-out 1;
+}
+
 /* ---------- Avisos ---------- */
 .toasts {
   position: absolute;
@@ -821,6 +835,7 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .sino,
+  .aba.boa-hora .icone,
   .anel {
     animation: none;
   }

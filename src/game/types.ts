@@ -438,6 +438,7 @@ export interface GameState {
   mercador: Mercador;
   classes: Classes;
   refroes: Refroes;
+  alemDoRecordeS: number; // tempo de luta desde que esta subida passou do recorde
   metal: Metal;
   reliquias: Reliquias;
   portas: Portas;
@@ -512,6 +513,7 @@ export type EventoJogo =
   | { tipo: 'compasso'; casa: number } // a música passou para este compasso
   | { tipo: 'concerto'; andar: number; novas: FraseId[]; afinou: FraseId[] }
   | { tipo: 'entradaDireta'; andar: number; bis: number }
+  | { tipo: 'boaHoraDoSino' }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }

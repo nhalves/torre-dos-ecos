@@ -6,7 +6,7 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { podeEscolherDueto } from '../game/duetos';
 import { podeComprarNo } from '../game/partitura';
 import { temMetalParaComprar } from '../game/metal';
-import { prestigioLiberado } from '../game/prestigio';
+import { boaHoraDoSino } from '../game/horaDoSino';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
 import { Icone } from './Icone';
 
@@ -25,20 +25,22 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
   const reliquiaNova = useEstado((s) => s.reliquias.novas.length > 0);
-  const sinoPronto = useEstado((s) => prestigioLiberado(s) || temMetalParaComprar(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
+  const sinoPronto = useEstado((s) => temMetalParaComprar(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
+  const boaHora = useEstado(boaHoraDoSino);
   const faltaDueto = useEstado(podeEscolherDueto);
   const alguemPromove = useEstado((s) => IDS_HEROIS.some((id) => podePromover(s, id)));
   const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));
   const mercadoraNova = useEstado((s) => s.mercador.visita !== null && !s.mercador.visita.vista);
-  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: sinoPronto && aba !== 'sino' };
+  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: (sinoPronto || boaHora) && aba !== 'sino' };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.filter((a) => !(semTorre && a.id === 'torre') && !(naSemana && a.id !== 'torre' && a.id !== 'herois')).map((a) => (
         <button
           key={a.id}
-          className={`aba ${aba === a.id ? 'ativa' : ''}`}
+          className={`aba ${aba === a.id ? 'ativa' : ''} ${a.id === 'sino' && boaHora ? 'boa-hora' : ''}`}
           onPointerDown={() => setAba(a.id)}
           onClick={() => setAba(a.id)}
+          aria-label={a.id === 'sino' && boaHora ? 'Sino, boa hora para tocar' : undefined}
           aria-current={aba === a.id ? 'page' : undefined}
         >
           <Icone nome={a.icone} tam={24} />

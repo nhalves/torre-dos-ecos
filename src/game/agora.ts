@@ -17,6 +17,8 @@ import { finalVisto } from './desafios';
 import { podeEscolherDueto } from './duetos';
 import { andarDoInstrumento } from './instrumentos';
 import { equiparMelhores } from './equipar';
+import { formatarNumero } from './format';
+import { boaHoraDoSino } from './horaDoSino';
 import { temMetalParaComprar } from './metal';
 import { atende, pautaAberta, proximoConcerto } from './pauta';
 import { podeComprarNo } from './partitura';
@@ -70,10 +72,10 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   if (cidade) por('estrada', 'estrada', `Toque em ${cidade.nome}`, `A cidade mandou carta. ${cidade.jeito} Uma noite leva uns seis minutos.`);
 
   if (podeRefundir(s)) por('fornalha', 'bronze', 'Refundir o Sino', 'A fornalha está acesa.', false);
-  else if (prestigioLiberado(s) && s.combate.voltaDano > 0) {
-    const ecos = ecosAoPrestigiar(s);
-    por('sino', 'sino', 'Tocar o Sino', `O grupo parou no chefe do andar ${s.andarAtual + 1}. Recomeçar agora rende ${ecos} ${ecos === 1 ? 'Eco' : 'Ecos'}.`, false);
-  }
+  const ecos = ecosAoPrestigiar(s);
+  const rende = `${ecos === 1 ? 'rende 1 Eco' : `rende ${formatarNumero(ecos, s.configuracoes.notacao)} Ecos`}`;
+  if (boaHoraDoSino(s)) por('sino', 'sino', 'Boa hora para tocar o Sino', `Recomeçar agora ${rende} e leva o grupo mais longe do que esperar.`);
+  else if (!podeRefundir(s) && prestigioLiberado(s) && s.combate.voltaDano > 0) por('sino', 'sino', 'Tocar o Sino', `O grupo parou no chefe do andar ${s.andarAtual + 1}. Recomeçar agora ${rende}.`, false);
   const semana = semanaDe(agora);
   if (semanaLiberada(s) && semanaAtual(s, semana).tentativas === 0) por('semana', 'bandeira', 'Torre da semana', `${nomeDaTorre(torreDaSemana(semana))}, com um grupo emprestado.`, false);
   return r;
@@ -108,7 +110,7 @@ const TODAS: Abertura[] = [
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
   ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: 'Uma plateia com um pedido, e duas frases para ensinar.', onde: '' })),
   ...FRASES_DAS_DUPLAS.map((f, i) => ({ andar: ANDAR_CONCERTOS + (PLATEIAS.length + i) * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${plateiasJuntas(i).nome}`, texto: `Dois pedidos na mesma noite, e uma frase nova: ${FRASE_POR_ID[f].nome}.`, onde: '' })),
-  { andar: ANDAR_ENTRADA_DIRETA + 1, icone: 'escada', nome: 'Entrada direta', texto: 'A subida pode começar perto do recorde.', onde: 'na hora de tocar o Sino' },
+  { andar: ANDAR_ENTRADA_DIRETA + 1, icone: 'escada', nome: 'Entrada direta', texto: 'A subida pode pular o começo, com o ouro do caminho.', onde: 'na hora de tocar o Sino' },
   ...CIDADES.map((c, i) => ({ andar: andarDaCidade(c.id) + (i === 0 ? 1 : 0), icone: 'estrada' as const, nome: `A estrada: ${c.nome}`, texto: `${c.jeito} Três heróis tocam lá com uma música feita para a cidade.`, onde: '' })),
   ...REFLEXOS.map((r) => ({ andar: r.andar, icone: 'eco' as const, nome: r.chefe.nome, texto: 'Alguém do outro lado, com o mesmo rosto.', onde: '', depoisDoFinal: true })),
 ];

@@ -13,6 +13,7 @@ import { criarEstadoInicial } from './estado';
 import { dpsEfetivo } from './habilidades';
 import { CENA_POR_ID, proximaCena } from './memorias';
 import { chefeDoAndar, hpInimigo } from './monstros';
+import { VOZES } from './data/regente';
 import { abrirPauta, adaptarPauta, andarDaEntrada, andarMusica, atende, compassoDaVez, concertoAtual, efeitoDoCompasso, escolherPauta, escreverPauta, musicaAgora, pautaAberta, pautaDoGrupo, plateiaDoAndar, valorDaPauta, type Pauta } from './pauta';
 import { prestigiar } from './prestigio';
 import { desserializar, serializar } from './save';
@@ -349,14 +350,23 @@ describe('as melodias', () => {
 });
 
 describe('entrada direta', () => {
-  it('abre com recorde acima de 600 e leva para perto dele, nunca em um chefe', () => {
-    expect(andarDaEntrada(comPauta(600))).toBeNull();
-    expect(andarDaEntrada(comPauta(660))).toBe(410 - 1);
-    expect(andarDaEntrada(comPauta(655))).toBe(405);
-    expect(andarDaEntrada(comPauta(1303))).toBe(1053);
+  const comVozes = (andar: number): GameState => ({ ...comPauta(andar), vozes: VOZES.length });
+  it('abre com recorde acima de 300 e leva para perto dele, nunca em um chefe', () => {
+    expect(andarDaEntrada(comVozes(300))).toBeNull();
+    expect(andarDaEntrada(comVozes(420))).toBe(210 - 1);
+    expect(andarDaEntrada(comVozes(660))).toBe(410 - 1);
+    expect(andarDaEntrada(comVozes(655))).toBe(405);
+    expect(andarDaEntrada(comVozes(1303))).toBe(1053);
+  });
+  it('não espera os instrumentos, e não pula a Regente de quem ainda busca as vozes', () => {
+    const s = comVozes(420);
+    s.instrumentos.niveis.kira = 0;
+    expect(andarDaEntrada(s)).toBe(209);
+    s.vozes = 5;
+    expect(andarDaEntrada(s)).toBe(149);
   });
   it('a subida começa lá com ouro, refrões e o prêmio de Ecos de sempre', () => {
-    const s = comPauta(655);
+    const s = comVozes(655);
     const normal = prestigiar(s, 0, [], meio);
     s.musica.direto = true;
     const eventos: EventoJogo[] = [];
@@ -370,7 +380,7 @@ describe('entrada direta', () => {
     expect(tick(direto, 0.1, meio).estado.refroes.oferta.length).toBe(3);
   });
   it('não vale em desafio', () => {
-    const s = comPauta(655);
+    const s = comVozes(655);
     s.musica.direto = true;
     s.desafio = 'tres';
     const antes = s.andarAtual;

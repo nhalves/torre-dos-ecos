@@ -44,3 +44,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **4.1 — A praça sabe de cor.** Mais 12 frases, concertos do 800 ao 900, plateias em dupla com dois pedidos dali em diante, o final na praça e a música no código de amigo.
 - [x] **5.0 — A estrada.** Três cidades que escutam a música cada uma de um jeito, noites de cinco ruas com palmas e moradores, força e costumes para a torre, e a subida destravada depois do andar 1300.
 - [x] **5.1 — Outra Margem.** As três últimas cidades, com pauta de duas folhas e ruas que respondem, o final em que o grupo escuta, a música que volta para a Vila e a noite contra a música de um amigo.
+- [x] **5.2 — A hora do Sino.** O jogo avisa quando vale recomeçar, a entrada direta abre no recorde 300 e as peças melhoram até +30.

@@ -44,11 +44,10 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 80 | Praça: torre da semana, amigos e cartão |
 | Andar 100 | Promoção dos heróis |
 | Andar 250, depois do final | Refundir o Sino |
-| Andar 301 | Encruzilhadas |
+| Andar 301 | Encruzilhadas, e a entrada direta na hora de tocar o Sino |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 | Os seis instrumentos | A sua música |
-| Andar 601 | Entrada direta, na hora de tocar o Sino |
 | Andares 650 a 900, a cada 50 | Concertos |
 | Andar 900, depois do concerto da cidade | A estrada e Falatório |
 | Andar 950 em diante | Concertos com duas plateias |
@@ -251,7 +250,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +10.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 
@@ -376,9 +375,11 @@ Os Ecos compram notas na **Partitura**, em quatro caminhos:
 
 Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez, até você forjar o segundo com Bronze. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
 
+**Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Ficar horas na mesma subida rende bem menos do que recomeçar.
+
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
-**Entrar direto.** Com os seis instrumentos e recorde acima do andar 600, a tela que confirma o toque do Sino deixa começar mais perto do recorde: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto.
+**Entrar direto.** Com recorde acima do andar 300, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
 
 ## Classes
 
@@ -475,7 +476,7 @@ Na engrenagem ficam o volume da música e dos efeitos, o nível dos efeitos visu
 ## Perguntas comuns
 
 **Travei em um chefe. E agora?**
-Suba os heróis, equipe os melhores itens e guarde uma habilidade para interromper o golpe dele. Se já passou do andar 30 e o avanço ficou lento, é hora de tocar o Sino.
+Suba os heróis, equipe os melhores itens e guarde uma habilidade para interromper o golpe dele. Se já passou do andar 30 e o avanço ficou lento, toque o Sino: ele acende quando é boa hora.
 
 **Dá para jogar sem som?**
 Dá. O anel segue no mesmo andamento com a música desligada.

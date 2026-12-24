@@ -226,7 +226,7 @@ interface StoreJogo {
   desequipar: (heroi: HeroiId, slot: Slot) => void;
   desmontar: (itemId: string) => void;
   desmontarRaridade: (r: Raridade) => void;
-  melhorar: (itemId: string) => void;
+  melhorar: (itemId: string, tudo?: boolean) => void;
   marcarItensVistos: () => void;
   setAba: (aba: Aba) => void;
   velocidade: number;
@@ -692,7 +692,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   desmontar: (itemId) => aplicar(desmontar(get().estado, itemId)),
   desmontarRaridade: (r) => aplicar(desmontarRaridade(get().estado, r)),
-  melhorar: (itemId) => aplicar(melhorar(get().estado, itemId)),
+  melhorar: (itemId, tudo) => aplicar(melhorar(get().estado, itemId, tudo)),
   marcarItensVistos: () => aplicar(marcarItensVistos(get().estado)),
   setAba: (aba) => {
     if (get().guardado && aba !== 'torre' && aba !== 'herois') return;
@@ -909,6 +909,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'entradaDireta') {
       avisar(`O grupo entrou direto pelo andar ${e.andar}${e.bis > 0 ? `. Os bis do caminho afinaram ${e.bis} ${e.bis === 1 ? 'frase' : 'frases'}` : ''}`, 'bom', { icone: 'escada' });
+      continue;
+    }
+    if (e.tipo === 'boaHoraDoSino') {
+      // na primeira vez, quem conta é a novidade do Grande Sino
+      const s = useJogo.getState().estado;
+      if (s.estatisticas.prestigios > 0) avisar(`Boa hora para tocar o Sino: +${fmt(ecosAoPrestigiar(s))} Ecos`, 'bom', { icone: 'sino' });
       continue;
     }
     if (e.tipo === 'reflexo') {

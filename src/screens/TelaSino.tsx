@@ -10,6 +10,7 @@ import { DESAFIO_POR_ID } from '../game/data/desafios';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
+import { horaDoSino, type HoraDoSino } from '../game/horaDoSino';
 import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
@@ -37,6 +38,7 @@ export function TelaSino() {
   const preferir = useJogo((s) => s.preferirEntrada);
   const liberado = prestigioLiberado(estado);
   const ganho = ecosAoPrestigiar(estado);
+  const hora = horaDoSino(estado);
   const temEcos = ecosAcumulados(estado) > 0;
 
   return (
@@ -82,10 +84,11 @@ export function TelaSino() {
 
       <div className="sino-pe">
         {temEcos && <FichaNota id={escolhido} />}
+        {hora && <LinhaDaHora hora={hora} />}
         {liberado ? (
           <button className="melhor pode" onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
-              <small>Recomeçar mais forte</small>
+              <small>{hora?.fase === 'boa' ? 'Boa hora para recomeçar' : 'Recomeçar mais forte'}</small>
               Tocar o Sino
             </span>
             <span className="melhor-custo">
@@ -121,6 +124,7 @@ export function TelaSino() {
             </>
           }
         >
+          {hora ? <LinhaDaHora hora={hora} /> : <p>Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.</p>}
           <p>A badalada faz a torre esquecer esta subida. Vocês voltam ao pé da escada, e o som volta como Ecos.</p>
           <div className="duas-colunas">
             <div>
@@ -142,18 +146,33 @@ export function TelaSino() {
               <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />
               <span>
                 <strong>Entrar direto pelo andar {entrada}</strong>
-                <small>Perto do seu recorde. O ouro, os refrões e os bis dos andares pulados vêm junto.</small>
+                <small>Pula o começo da subida. O ouro{estado.musica.concertos.length > 0 ? ', os refrões e os bis' : ' e os refrões'} dos andares pulados vêm junto.</small>
               </span>
             </label>
           )}
           {estado.expedicoes.length > 0 && <p>Quem está em viagem volta antes da badalada, com os fragmentos que já juntou.</p>}
           <p className="texto-2">
-            A próxima subida começa no andar {direto ?? andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro{direto !== null && ', mais o do trecho pulado'}. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.
+            A próxima subida começa no andar {direto ?? andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro{direto !== null && ', mais o do trecho pulado'}.
           </p>
           <BaixarBackup />
         </Painel>
       )}
     </section>
+  );
+}
+
+/** Diz se já vale recomeçar. Sem isto, esperar por mais Ecos parece sempre a melhor escolha. */
+function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
+  const boa = hora.fase === 'boa';
+  return (
+    <p className={`sino-hora ${boa ? 'boa' : ''}`}>
+      <Icone nome={boa ? 'sino' : 'escada'} tam={20} />
+      <span>
+        {boa && 'Boa hora: recomeçar agora leva mais longe do que esperar.'}
+        {hora.fase === 'quase' && `Vocês passaram do recorde. Subam mais uns ${Math.ceil(hora.faltaS / 60)} min antes de tocar.`}
+        {hora.fase === 'cedo' && `Ainda é cedo: passe antes do andar ${hora.recorde}, o recorde.`}
+      </span>
+    </p>
   );
 }
 

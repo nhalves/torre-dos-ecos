@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 5.2 · A hora do Sino
+- **O jogo avisa a boa hora de tocar o Sino.** Uns 10 minutos depois de você passar do recorde, o Sino acende na barra e entra na lista do Diário. Na primeira subida ele acende no andar 30. A tela do Sino também diz quando ainda é cedo.
+- A **entrada direta** agora abre com recorde acima do andar 300, sem esperar os seis instrumentos. Antes era só depois do 600.
+- As peças melhoram até **+30**, e um botão novo gasta de uma vez os fragmentos que você tem.
+- A bolinha da aba Sino não fica mais acesa o tempo todo depois do andar 30: agora ela quer dizer alguma coisa.
+
 ## 5.1 · Outra Margem
 - Mais três cidades na estrada. Três Passos (1200) dança: só o 1º, o 4º e o 7º compasso soam fortes. Vira-Folha (1250) pede duas folhas de música e vira a página a cada volta. Em Outra Margem (1300) você escreve quatro compassos e cada rua responde com outros quatro.
 - Três costumes novos para a torre: compassos mais fortes na sua pauta, troca automática de pauta no concerto e pausas que também dão dano.

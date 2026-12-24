@@ -2,6 +2,7 @@ import { calcularOuroPorSegundo } from './acampamento';
 import { passoCombate, type Rng } from './combate';
 import { PASSO_MAX_TICK_S } from './config';
 import { passarExpedicoes } from './expedicoes';
+import { boaHoraDoSino, passarHoraDoSino } from './horaDoSino';
 import { passarMercador } from './mercador';
 import { ganharOuro } from './ouro';
 import { andarMusica } from './pauta';
@@ -19,7 +20,11 @@ function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], lutaPa
   ganharOuro(s, calcularOuroPorSegundo(s) * dt);
   if (s.tentativa) return passoTentativa(s, dt, rng, eventos, lutaParada);
   if (lutaParada) andarMusica(s, dt, eventos);
-  else passoCombate(s, dt, rng, eventos);
+  else {
+    const eraBoa = boaHoraDoSino(s);
+    passoCombate(s, dt, rng, eventos);
+    passarHoraDoSino(s, dt, eraBoa, eventos);
+  }
   passarExpedicoes(s, dt, eventos);
   passarMercador(s, dt, rng, eventos);
 }

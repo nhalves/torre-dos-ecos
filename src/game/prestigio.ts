@@ -105,6 +105,7 @@ export function voltarAoPe(s: GameState, agora: number): void {
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   recomecarRefroes(s);
+  s.alemDoRecordeS = 0;
   recomecarPortas(s);
   s.instrumentos.orgao = 0;
   recomecarReliquias(s);
