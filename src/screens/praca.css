@@ -569,3 +569,10 @@
     animation: none;
   }
 }
+
+.semana-proxima {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-2);
+}

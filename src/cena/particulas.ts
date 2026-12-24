@@ -378,7 +378,7 @@ export class Particulas {
         if (pequena) g.globalAlpha *= 0.6;
         g.lineWidth = pequena ? 1 + 3 * f : 2 + 9 * f;
         g.beginPath();
-        g.arc(0, 0, t.tam * (0.25 + 0.75 * (1 - f * f)), 0, Math.PI * 2);
+        g.arc(0, 0, Math.max(0, t.tam * (0.25 + 0.75 * (1 - f * f))), 0, Math.PI * 2);
         g.stroke();
       } else if (t.tipo === 'risco') {
         const c = t.tam * (0.3 + 0.7 * k);

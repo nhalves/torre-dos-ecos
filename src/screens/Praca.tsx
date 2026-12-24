@@ -9,7 +9,7 @@ import { Tira } from '../components/Tira';
 import { Segmentos } from '../components/Segmentos';
 import { useFormato } from '../components/useFormato';
 import { codigoDoGrupo, placarDaSemana, type ResultadoDeAmigo } from '../game/amigos';
-import { AMIGO_BONUS, AMIGOS_MAX, COMPASSO_S, NOME_MAX, PAUTA_COMPASSOS, SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_TENTATIVA_S } from '../game/config';
+import { ANDAR_MANHA, AMIGO_BONUS, AMIGOS_MAX, COMPASSO_S, NOME_MAX, PAUTA_COMPASSOS, SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_TENTATIVA_S } from '../game/config';
 import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import type { NomeIcone } from '../game/data/icones';
@@ -116,12 +116,18 @@ function Semana() {
       </p>
       <ul className="semana-regras">
         {regra && <Regra icone="torre" nome={regra.nome} texto={regra.texto} />}
+        {t.andar > ANDAR_MANHA && (
+          <Regra icone="sino" nome="Quem mora lá pergunta" texto="Cada chefe para no meio da luta com uma pergunta. Acerte de primeira e enfrente metade dos monstros até o próximo." />
+        )}
         {condicoesDaSemana(t).map((c) => (
           <Regra key={c.id} icone={c.icone} nome={c.nome} texto={c.texto} classe={c.tipo} />
         ))}
       </ul>
       <Metas t={t} melhor={jogada.melhor} pagas={jogada.metas} />
       <PlacarSemana semana={semana} />
+      <p className="semana-proxima">
+        <Icone nome="bandeira" tam={20} classe="eco" /> Na segunda-feira: {nomeDaTorre(torreDaSemana(semana + 1))}
+      </p>
       <details className="semana-grupo-lista">
         <summary>O que a praça empresta</summary>
         <ul>

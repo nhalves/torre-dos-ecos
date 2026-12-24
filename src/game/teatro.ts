@@ -56,7 +56,10 @@ export function perguntasDoAndar(andar: number): PerguntaId[] {
 
 /** Só chefe que nunca caiu pergunta: refazer o caminho continua rápido. */
 export function perguntasDaLuta(s: GameState): PerguntaId[] {
-  if (s.combate.chefeTempoRestante === null || s.camaras.luta || s.tentativa || s.desafio !== '' || s.andarAtual < s.estatisticas.andarMaxHistorico) return [];
+  if (s.combate.chefeTempoRestante === null || s.camaras.luta) return [];
+  // na torre da semana só a vizinhança do Dia Seguinte pergunta, uma vez por chefe
+  if (s.tentativa) return s.andarAtual > ANDAR_MANHA ? perguntasDoAndar(s.andarAtual).slice(0, 1) : [];
+  if (s.desafio !== '' || s.andarAtual < s.estatisticas.andarMaxHistorico) return [];
   return perguntasDoAndar(s.andarAtual);
 }
 
@@ -87,7 +90,7 @@ export function prazoDaPergunta(s: GameState): number {
 }
 
 /** Quantas vezes a vida de um chefe comum. Volta a ser a de um comum depois de algumas derrotas: ninguém fica preso. */
-export const vidaDoTeatro = (s: GameState): number => (perguntasDaLuta(s).length > 0 ? Math.max(1, PERGUNTA_VIDA - derrotasAqui(s) * TROPECO_VIDA) : 1);
+export const vidaDoTeatro = (s: GameState): number => (!s.tentativa && perguntasDaLuta(s).length > 0 ? Math.max(1, PERGUNTA_VIDA - derrotasAqui(s) * TROPECO_VIDA) : 1);
 
 export const metaDaPergunta = (p: PerguntaId, notas = 1): number => (p === 'canto' ? notas : p === 'replica' ? REPLICA_ACERTOS : p === 'psiu' ? PSIU_S : 1);
 

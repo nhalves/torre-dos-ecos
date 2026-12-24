@@ -7,6 +7,7 @@ import {
   SEMANA_METAS,
   SEMANA_METAS_APERTO,
   SEMANA_METAS_BIBLIOTECA,
+  SEMANA_NOVE_REGIOES,
   SEMANA_REFROES,
   SEMANA_SEGUNDOS_POR_MONSTRO,
   SEMANA_TENTATIVA_S,
@@ -25,7 +26,7 @@ import { criarEstadoInicial, clonarEstado } from './estado';
 import { fragmentosDaViagem } from './expedicoes';
 import { calcularDPS, custoNivelHeroi } from './herois';
 import { gerarItem, receberItem } from './itens';
-import { hpMonstro, ouroBaseInimigo, temaDoAndar } from './monstros';
+import { hpMonstro, ouroBaseInimigo } from './monstros';
 import { embaralhar, sorteioDe, umDe } from './sorteio';
 import type { ClasseId, CondicaoId, DuetoId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId, SemanaJogada } from './types';
 
@@ -65,19 +66,30 @@ const DE_QUEM: Partial<Record<ReliquiaId, HeroiId>> = { caco: 'lucia', palheta: 
 
 const prontas = new Map<number, TorreDaSemana>();
 
+/**
+ * Cada bloco de semanas passa uma vez por cada região; as duas primeiras são curtas demais.
+ * O bloco antigo tinha seis e fica como era: o histórico e os códigos dos amigos dependem dele.
+ */
+function regiaoDaSemana(semana: number): number {
+  const nova = semana >= SEMANA_NOVE_REGIOES;
+  const lista = nova ? [2, 3, 4, 5, 6, 7, 8] : [2, 3, 4, 5, 6, 7];
+  const n = nova ? semana - SEMANA_NOVE_REGIOES : semana;
+  const bloco = Math.floor(n / lista.length);
+  const ordem = (b: number) => embaralhar(lista, sorteioDe(`regioes-${nova ? 'novas-' : ''}${b}`));
+  const regioes = ordem(bloco);
+  // o Dia Seguinte estreia na primeira semana dele
+  if (nova && bloco === 0) regioes.sort((a, b) => Number(b === 8) - Number(a === 8));
+  // a virada de bloco não repete a região da semana passada
+  if (bloco > 0 && ordem(bloco - 1)[lista.length - 1] === regioes[0]) [regioes[0], regioes[1]] = [regioes[1], regioes[0]];
+  return regioes[n % lista.length];
+}
+
 /** As regras de uma semana. Depende só do número dela. */
 export function torreDaSemana(semana: number): TorreDaSemana {
   const pronta = prontas.get(semana);
   if (pronta) return pronta;
   const rng = sorteioDe(`torre-da-semana-${semana}`);
-  // cada bloco de seis semanas passa por seis regiões; as duas primeiras são curtas demais
-  const REGIOES = [2, 3, 4, 5, 6, 7];
-  const bloco = Math.floor(semana / REGIOES.length);
-  const ordem = (b: number) => embaralhar(REGIOES, sorteioDe(`regioes-${b}`));
-  const regioes = ordem(bloco);
-  // a virada de bloco não repete a região da semana passada
-  if (bloco > 0 && ordem(bloco - 1)[REGIOES.length - 1] === regioes[0]) [regioes[0], regioes[1]] = [regioes[1], regioes[0]];
-  const regiao = regioes[semana % REGIOES.length];
+  const regiao = regiaoDaSemana(semana);
   const aperto = umDe(CONDICOES.filter((c) => c.tipo === 'aperto'), rng).id;
   const ajuda = umDe(CONDICOES.filter((c) => c.tipo === 'ajuda'), rng).id;
   const chamados = aperto === 'trio' ? embaralhar(IDS_HEROIS, rng).slice(0, 3) : IDS_HEROIS;
@@ -102,7 +114,7 @@ export function torreDaSemana(semana: number): TorreDaSemana {
   return torre;
 }
 
-export const nomeDaTorre = (t: TorreDaSemana): string => temaDoAndar(t.andar).nome;
+export const nomeDaTorre = (t: TorreDaSemana): string => TEMAS[t.regiao].nome;
 
 /** O melhor resultado desta semana, ou um em branco. */
 export function semanaAtual(s: GameState, semana: number): SemanaJogada {

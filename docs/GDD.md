@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -219,7 +219,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Quando:** chefes acima do andar 1300, com as mesmas condições e contas do pessoal do teatro e sempre 4 perguntas misturadas. Textos em [`data/manha.ts`](../src/game/data/manha.ts).
 - **Quem:** em rodízio, Galo Atrasado (canto), Dona Chaleira (anel), Vizinha do Corredor (silêncio) e Carteiro Adiantado (herói chamado).
 - **Canto:** 3 notas, 4 a partir do andar 1500 e 5 a partir do 1800, 0,6 s cada. A pessoa repete nos três sinos. Durante o canto o relógio do chefe para e tocar não conta. Errar custa 2 s e ele canta de novo. O prazo é o comum mais o tempo do canto.
-- **Janelas:** cada chefe acima do 1300 vencido pela primeira vez multiplica o dano por 1,35, para sempre. A conta sai do recorde, sem campo no save. Não vale em desafios nem na torre da semana. Regras em [`manha.ts`](../src/game/manha.ts).
+- **Janelas:** cada chefe acima do 1300 vencido pela primeira vez multiplica o dano por 1,35, para sempre. A conta sai do recorde, sem campo no save. Não vale na torre da semana. Regras em [`manha.ts`](../src/game/manha.ts).
 - **Conversas:** dez, em ordem, entre os andares 1310 e 1660, antes das do teatro que ainda faltarem.
 
 ### 6.10 A pauta e os concertos
@@ -379,7 +379,8 @@ São 24, abertas a partir do recorde 40. O grupo leva três por vez e troca de g
 Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a parte dos amigos.
 
 **Torre da semana.** Vira na segunda-feira, à meia-noite de Brasília. O número da semana sorteia tudo, então dois aparelhos na mesma semana recebem a mesma torre:
-- Região, da Biblioteca Viva ao Avesso. Nunca a mesma por duas semanas seguidas.
+- Região, da Biblioteca Viva ao Dia Seguinte, que entra a partir da semana de 28/12/2026. Cada bloco de sete semanas passa uma vez por todas, e nunca a mesma por duas seguidas. As semanas anteriores mantêm o sorteio antigo, de seis.
+- No Dia Seguinte, cada chefe faz uma pergunta, a da figura dele. Responder de primeira dá o embalo de sempre: metade dos monstros até o próximo chefe. A vida é a de um chefe comum.
 - Os heróis emprestados, cada um com uma classe, três relíquias, até dois duetos e as cartas de refrão.
 - Um aperto: chefes com metade do tempo, chefes 1,5 vez mais rápidos, monstros com o dobro da vida, só três heróis ou habilidades 50% mais lentas.
 - Uma ajuda: 20% de monstros dourados, habilidades duas vezes mais rápidas, acertos no anel duas vezes mais fortes, 6 monstros por andar ou dois refrões do mesmo estilo já no começo.

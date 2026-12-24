@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_REFROES, SEMANA_TENTATIVA_S } from './config';
+import { iniciarInimigo } from './combate';
+import { ANDAR_MANHA, SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_NOVE_REGIOES, SEMANA_REFROES, SEMANA_TENTATIVA_S } from './config';
 import { criarEstadoInicial } from './estado';
 import { prepararOferta } from './refroes';
 import { serializar, desserializar } from './save';
 import { criarTentativa, fragmentosDaSemana, guardarTentativa, inicioDaSemana, semanaAtual, semanaDe, semanaLiberada, torreDaSemana } from './semana';
+import { perguntasDaLuta, vidaDoTeatro } from './teatro';
 import { tick } from './tick';
 import type { EventoJogo, GameState } from './types';
 
@@ -37,7 +39,7 @@ describe('a semana', () => {
   });
 
   it('sorteia torres válidas e não repete a região dentro de seis semanas', () => {
-    for (let bloco = 490; bloco < 500; bloco++) {
+    for (let bloco = 485; bloco < 495; bloco++) {
       const torres = Array.from({ length: 6 }, (_, i) => torreDaSemana(bloco * 6 + i));
       expect(new Set(torres.map((t) => t.regiao)).size).toBe(6);
       for (const t of torres) {
@@ -127,5 +129,35 @@ describe('uma tentativa', () => {
   it('nunca entra no save', () => {
     const r = desserializar(serializar(criarTentativa(principal(), 2970, 0)));
     expect(JSON.stringify(r)).not.toContain('"resta"');
+  });
+});
+
+describe('o Dia Seguinte entra na semana', () => {
+  it('as semanas de antes continuam com a mesma região', () => {
+    // anotadas na versão 6.0: o histórico e os códigos dos amigos contam com elas
+    expect(Array.from({ length: 13 }, (_, i) => torreDaSemana(2960 + i).regiao)).toEqual([3, 4, 2, 5, 3, 7, 2, 5, 6, 4, 3, 6, 2]);
+  });
+
+  it('estreia na primeira semana e depois cada bloco de sete passa por tudo', () => {
+    expect(torreDaSemana(SEMANA_NOVE_REGIOES).regiao).toBe(8);
+    expect(torreDaSemana(SEMANA_NOVE_REGIOES).andar).toBe(ANDAR_MANHA + 1);
+    for (let b = 0; b < 12; b++) {
+      const regioes = Array.from({ length: 7 }, (_, i) => torreDaSemana(SEMANA_NOVE_REGIOES + b * 7 + i).regiao);
+      expect([...regioes].sort()).toEqual([2, 3, 4, 5, 6, 7, 8]);
+    }
+  });
+
+  it('os chefes de lá fazem uma pergunta, e os outros da semana nenhuma', () => {
+    const noChefe = (semana: number) => {
+      const s = criarTentativa(principal(), semana, 0);
+      s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = Math.ceil(s.andarMax / 10) * 10;
+      iniciarInimigo(s, meio);
+      return s;
+    };
+    const la = noChefe(SEMANA_NOVE_REGIOES);
+    expect(perguntasDaLuta(la)).toEqual(['canto']);
+    // a vida é a de um chefe comum da semana
+    expect(vidaDoTeatro(la)).toBe(1);
+    expect(perguntasDaLuta(noChefe(SEMANA_NOVE_REGIOES + 1))).toEqual([]);
   });
 });

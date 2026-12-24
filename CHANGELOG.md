@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.1 · A manhã na praça
+- **A torre da semana passa pelo Dia Seguinte.** Quem ainda está longe do andar 1300 já pode conhecer a região com o grupo emprestado. Ela estreia na segunda-feira, 28 de dezembro.
+- Nessa semana cada chefe faz uma pergunta. Quem acerta de primeira enfrenta metade dos monstros até o próximo.
+- A praça mostra a região da próxima segunda-feira.
+- A semana que já está valendo não muda, e o seu histórico também não.
+
 ## 6.0 · O Dia Seguinte
 - **Uma região nova depois do andar 1300.** Lá em cima a noite da festa ainda não acabou, e a torre vai ver a primeira manhã dela. O céu clareia a cada cem andares, e o nome mostra a hora.
 - **Os monstros cochilam.** Dormindo, eles levam o dobro de dano. Acertar o anel não acorda ninguém, mas um toque fora dele acorda o monstro por 4 segundos.

@@ -561,6 +561,7 @@ export const BONUS_LIGA = 0.2; // dano por nível
 
 // ---- Praça: torre da semana ----
 export const SEMANA_ANDAR = 80; // recorde que abre a praça
+export const SEMANA_NOVE_REGIOES = 2973; // 28/12/2026: daqui em diante a semana passa também pelo Dia Seguinte
 export const SEMANA_TENTATIVA_S = 600;
 export const SEMANA_SEGUNDOS_POR_MONSTRO = 0.6; // com que folga o grupo emprestado começa
 export const SEMANA_CUSTO_EM_MONSTROS = 12; // níveis emprestados: até o próximo custar o ouro de tantos monstros

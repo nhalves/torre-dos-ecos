@@ -375,6 +375,8 @@ Uma subida de 10 minutos com um grupo emprestado, igual para todo mundo. Quem co
 - As três metas dão fragmentos, chaves das câmaras e uma peça Lendária, uma vez por semana.
 - O relógio para enquanto você escolhe um refrão ou deixa o jogo de lado.
 - O seu grupo continua juntando ouro enquanto isso.
+- A região pode ser o Dia Seguinte, mesmo que você ainda não tenha chegado lá. Nela, cada chefe faz uma pergunta.
+- A praça mostra a região da próxima segunda-feira.
 
 ### Eco de um amigo
 
