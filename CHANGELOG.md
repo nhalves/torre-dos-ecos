@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 5.0 · A estrada
+- As cidades de fora ouviram a sua música e mandaram cartas. A partir do recorde 900, a Vila tem a entrada da **estrada**. Você escolhe três heróis, escreve uma música para a cidade e toca a noite na rua, enquanto os outros seguem na torre.
+- Três cidades, e cada uma escuta de um jeito. Em Falatório (900) a pausa atrapalha. Em Vidraça (1000) os instrumentos graves tocam baixinho. Contramão (1100) lê a pauta do fim para o começo.
+- Cada noite tem cinco ruas. A rua dorme se o aplauso não chegar a tempo, e dá para tentar de novo sem perder nada. Bater palma quando o anel fecha aumenta o aplauso. Entre uma rua e outra, um de três moradores oferece ajuda. São dez.
+- Cada cidade tem três noites. Toda noite vencida deixa o grupo 4 vezes mais forte na torre, e a primeira de cada cidade ensina um costume que muda uma regra da torre.
+- A torre voltou a andar: a subida travava perto do andar 1300, por causa de um limite antigo na força dos Ecos.
+- A entrada direta agora começa até 250 andares antes do recorde, em vez de sempre na metade, e afina as frases dos concertos pulados.
+- Quatro conversas novas e três conquistas. No computador, a tecla I abre a estrada e o Espaço bate palma.
+
 ## 4.1 · A praça sabe de cor
 - Três plateias novas. No andar 800 sobe a companhia de Bruna, no 850 os vizinhos de baixo e no 900 a cidade inteira. Cada uma tem um pedido e ensina duas frases.
 - Mais 12 frases, agora são 24, quatro por herói. Quase todas dependem do lugar: o Bumbo quer abrir a música, a Nave quer silêncio dos dois lados, a Porta dos fundos leva a pausa adiante.

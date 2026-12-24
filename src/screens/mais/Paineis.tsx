@@ -4,6 +4,7 @@ import { Camaras, EntradaCamaras } from '../Camaras';
 import { Mercador } from '../Mercador';
 import { Desafios } from '../Desafios';
 import { Encruzilhadas, EntradaEncruzilhadas } from '../Encruzilhadas';
+import { Estrada } from '../Estrada';
 import { Fundicao } from '../Fundicao';
 import { Pauta, RodapePauta } from '../Pauta';
 import { Praca, RodapePraca } from '../Praca';
@@ -15,7 +16,7 @@ import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias'>, string> = { praca: 'Praça', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', encruzilhadas: 'Encruzilhadas', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', pauta: 'Sua música', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias' | 'estrada'>, string> = { praca: 'Praça', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', encruzilhadas: 'Encruzilhadas', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', pauta: 'Sua música', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {
@@ -24,6 +25,7 @@ export function Paineis() {
   const naSemana = useJogo((s) => s.abaPraca === 'semana');
   if (!painel) return null;
   if (painel === 'metal') return <Fundicao aoFechar={fechar} />;
+  if (painel === 'estrada') return <Estrada aoFechar={fechar} />;
   if (painel === 'reliquias') return <Reliquias aoFechar={fechar} />;
   return (
     <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} classe={`painel-${painel}`} rodape={painel === 'mapa' ? (

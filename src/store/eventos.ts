@@ -8,7 +8,9 @@ export type EventoCena =
   | { tipo: 'compra' }
   | { tipo: 'recrutou'; id: HeroiId }
   | { tipo: 'promoveu'; id: HeroiId }
-  | { tipo: 'sino' };
+  | { tipo: 'sino' }
+  | { tipo: 'palma'; como: 'perfeita' | 'boa' | 'fora' }
+  | { tipo: 'rua'; como: 'comeca' | 'venceu' | 'perdeu' | 'noite' };
 
 const ouvintes = new Set<(e: EventoCena) => void>();
 

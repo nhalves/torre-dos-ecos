@@ -2,7 +2,7 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
 import type { Casa, GameState, HeroiId } from '../game/types';
-import { COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
+import { COMPASSO_CIDADE_S, COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
 import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
@@ -13,6 +13,7 @@ import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
 import { agendarPauta, PASSOS_COMPASSO } from './pauta';
 import { PAUTA_COMPASSOS } from '../game/config';
+import { useNoite } from '../store/noite';
 import { andamentoDaPauta, musicaToca, proximaPauta } from '../game/pauta';
 
 interface Mesa {
@@ -98,10 +99,11 @@ function acompanharJogo(s: GameState): void {
   musical = { ...musicaDaLuta(s), andamento: musical.andamento };
   const c = s.configuracoes;
   // um golpe que pede silêncio abaixa a música: dá para ouvir que é hora de parar
-  const quieto = pedeSilencio(s) ? 0.2 : 1;
+  const { noite } = useNoite.getState();
+  const quieto = !noite && pedeSilencio(s) ? 0.2 : 1;
   musica.gain.setTargetAtTime(calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || lutando(s, id) ? 1 : 0, t, ensaio ? 0.05 : 0.8);
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || (noite ? noite.trio.includes(id) : lutando(s, id)) ? 1 : 0, t, ensaio || noite ? 0.05 : 0.8);
 }
 
 /** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
@@ -114,6 +116,17 @@ let passoPauta = 0;
 let ajuste = 1; // a trilha corre ou espera um pouco para andar junto com a luta
 let vistaEm = 0; // quando a posição da luta mudou pela última vez
 let ultimaPosicao = -1;
+/** Quem dá a música agora: o ensaio, a noite em outra cidade ou a pauta da luta. */
+function fonte(s: GameState): { posicao: number; andamento: number; casas: readonly Casa[]; parada: boolean } | null {
+  const { noite, parada } = useNoite.getState();
+  if (ensaio) return { posicao: 0, andamento: 1 / COMPASSO_S, casas: ensaio.casas, parada: false };
+  // entre uma rua e outra sobra só o pulso, bem baixo
+  if (noite) return { posicao: noite.posicao, andamento: 1 / COMPASSO_CIDADE_S, casas: noite.fase === 'toca' && !parada ? noite.tocando : [], parada: noite.fase !== 'toca' || parada };
+  if (!musicaToca(s)) return null;
+  // a volta nova pode trazer outra pauta, e a trilha chega nela um instante antes da luta
+  return { posicao: s.musica.posicao, andamento: andamentoDaPauta(s), casas: Math.floor(passoPauta / PASSOS_COMPASSO) === 0 && s.musica.posicao > PAUTA_COMPASSOS - 1 ? proximaPauta(s) : s.musica.tocando, parada: false };
+}
+
 let ensaio: { casas: readonly Casa[]; ouvindo: number } | null = null;
 const agendados: { indice: number; em: number }[] = [];
 
@@ -139,13 +152,12 @@ export function compassoDoEnsaio(): number | null {
 }
 
 /** Acerta a trilha com o compasso da luta: diferença pequena se corrige no andamento, grande pula para o lugar. */
-function acertarPauta(s: GameState, agora: number): void {
-  const { posicao } = s.musica;
+function acertarPauta(posicao: number, andamento: number, agora: number): void {
   if (posicao !== ultimaPosicao) {
     ultimaPosicao = posicao;
     vistaEm = agora;
   }
-  const alvo = (posicao + (Math.min(0.2, agora - vistaEm) + proximo - agora) * andamentoDaPauta(s)) * PASSOS_COMPASSO;
+  const alvo = (posicao + (Math.min(0.2, agora - vistaEm) + proximo - agora) * andamento) * PASSOS_COMPASSO;
   const falta = ((((alvo - passoPauta + PASSOS_DA_VOLTA / 2) % PASSOS_DA_VOLTA) + PASSOS_DA_VOLTA) % PASSOS_DA_VOLTA) - PASSOS_DA_VOLTA / 2;
   ajuste = Math.min(1.06, Math.max(0.94, 1 + falta * 0.015));
   if (Math.abs(falta) < 6) return;
@@ -154,25 +166,24 @@ function acertarPauta(s: GameState, agora: number): void {
 }
 
 /** Um passo da pauta. Devolve quanto ele dura. */
-function passoDaPauta(s: GameState, m: Mesa): number {
-  if (!ensaio && passoPauta % PASSOS_DO_ANEL === 0) acertarPauta(s, m.ctx.currentTime);
-  const dp = 1 / (PASSOS_COMPASSO * (ensaio ? 1 / COMPASSO_S : andamentoDaPauta(s)) * (ensaio ? 1 : ajuste));
+function passoDaPauta(s: GameState, f: NonNullable<ReturnType<typeof fonte>>, m: Mesa): number {
+  const naCidade = !ensaio && useNoite.getState().noite !== null;
+  if (!ensaio && !f.parada && passoPauta % PASSOS_DO_ANEL === 0) acertarPauta(f.posicao, f.andamento, m.ctx.currentTime);
+  const dp = 1 / (PASSOS_COMPASSO * f.andamento * (ensaio || f.parada ? 1 : ajuste));
   const indice = Math.floor(passoPauta / PASSOS_COMPASSO);
-  // a volta nova pode trazer outra pauta, e a trilha chega nela um instante antes da luta
-  const casas = ensaio ? ensaio.casas : indice === 0 && s.musica.posicao > PAUTA_COMPASSOS - 1 ? proximaPauta(s) : s.musica.tocando;
-  const casa = casas[indice] ?? '';
+  const casa = f.casas[indice] ?? '';
   if (ensaio && passoPauta % PASSOS_COMPASSO === 0) agendados.push({ indice, em: proximo });
-  if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: !ensaio && s.combate.chefeTempoRestante !== null, nivel: casa === '' ? 0 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
+  if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: naCidade || (!ensaio && s.combate.chefeTempoRestante !== null), nivel: casa === '' ? 0 : naCidade ? 1 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
   passoPauta = (passoPauta + 1) % PASSOS_DA_VOLTA;
   return dp;
 }
 
 function agendar(): void {
   const s = useJogo.getState().estado;
-  const daPauta = ensaio !== null || musicaToca(s);
+  const daPauta = fonte(s);
   if (!mesa || mesa.ctx.state !== 'running') {
     // sem som o anel continua, no mesmo andamento
-    mudarPeriodo((daPauta ? 1 / (andamentoDaPauta(s) * PASSOS_COMPASSO) : segundosPorPasso(musicaDaLuta(s))) * PASSOS_DO_ANEL);
+    mudarPeriodo((daPauta ? 1 / (daPauta.andamento * PASSOS_COMPASSO) : segundosPorPasso(musicaDaLuta(s))) * PASSOS_DO_ANEL);
     return;
   }
   acompanharJogo(s);
@@ -180,7 +191,7 @@ function agendar(): void {
     if (proximo < mesa.ctx.currentTime - 0.5) proximo = mesa.ctx.currentTime + 0.05;
     let dp = 0;
     while (proximo < mesa.ctx.currentTime + 0.25) {
-      dp = passoDaPauta(s, mesa);
+      dp = passoDaPauta(s, fonte(s) ?? daPauta, mesa);
       proximo += dp;
     }
     if (dp === 0) return;
@@ -224,8 +235,17 @@ function apresentar(ctx: AudioContext, d: AudioNode, id: HeroiId, t: number, pas
   });
 }
 
+function aplaudir(ctx: AudioContext, d: AudioNode, t: number, quantas: number, segundos: number): void {
+  for (let i = 0; i < quantas; i++) {
+    const q = Math.random();
+    sopro(ctx, d, t + 0.1 + q * segundos, 0.1 + 0.2 * Math.sin(q * Math.PI), 0.035, 1500 + Math.random() * 1500, 900);
+  }
+}
+
 function tocarEfeito(e: EventoCena): void {
   if (!mesa || mesa.ctx.state !== 'running' || useJogo.getState().estado.configuracoes.volumeEfeitos <= 0) return;
+  // em outra cidade não se ouve a torre
+  if (useNoite.getState().noite && e.tipo !== 'palma' && e.tipo !== 'rua') return;
   const { ctx, efeitos: d } = mesa;
   const t = ctx.currentTime;
   switch (e.tipo) {
@@ -244,12 +264,25 @@ function tocarEfeito(e: EventoCena): void {
         sopro(ctx, d, t, 0.12, 0.08, 2400, 700);
       }
       break;
+    case 'palma':
+      if (e.como === 'fora') {
+        tambor(ctx, d, t, 0.2, 130);
+        break;
+      }
+      for (let i = 0; i < (e.como === 'perfeita' ? 9 : 5); i++) sopro(ctx, d, t + Math.random() * 0.05, 0.34, 0.04, 1500 + Math.random() * 1300, 900);
+      if (e.como === 'perfeita') vidro(ctx, d, 81, t, 0.9, 0.6);
+      break;
+    case 'rua':
+      if (e.como === 'comeca') [62, 69].forEach((n, i) => marimba(ctx, d, n, t + i * 0.12, 0.8));
+      else if (e.como === 'perdeu') [62, 58, 55].forEach((n, i) => viola(ctx, d, n, t + i * 0.22, 0.9));
+      else {
+        aplaudir(ctx, d, t, e.como === 'noite' ? 150 : 60, e.como === 'noite' ? 4 : 1.8);
+        (e.como === 'noite' ? [62, 66, 69, 74, 78, 81] : [66, 69, 74]).forEach((n, i) => vidro(ctx, d, n, t + 0.1 + i * 0.09, 1.2, 1.8));
+      }
+      break;
     case 'concerto':
       // palmas: começam espalhadas, enchem a sala e vão rareando
-      for (let i = 0; i < 90; i++) {
-        const q = Math.random();
-        sopro(ctx, d, t + 0.1 + q * 2.6, 0.1 + 0.2 * Math.sin(q * Math.PI), 0.035, 1500 + Math.random() * 1500, 900);
-      }
+      aplaudir(ctx, d, t, 90, 2.6);
       [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.4 + i * 0.09, 1.2, 1.8));
       break;
     case 'abate':

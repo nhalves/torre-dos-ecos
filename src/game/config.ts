@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 23;
+export const VERSAO_SAVE = 24;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -28,7 +28,7 @@ export const FRACAO_REVELAR_CONSTRUCAO = 0.5; // "???" até ter 50% do custo
 // ---- Heróis (GDD §4) ----
 export const FATOR_CUSTO_HEROI = 1.07;
 // 25, 50 e, do 100 em diante, a cada 25 níveis
-export const MARCOS_HEROI = [25, 50, ...Array.from({ length: 400 }, (_, i) => 100 + i * 25)];
+export const MARCOS_HEROI = [25, 50, ...Array.from({ length: 420 }, (_, i) => 100 + i * 25)];
 export const MULT_MARCO_HEROI = 2;
 export const CUSTO_BASE_BRUNA = 10;
 export const CHANCE_CRITICO_BASE = 0;
@@ -347,7 +347,45 @@ export const ANDAR_CONCERTOS = 650;
 export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
 export const ANDAR_ENTRADA_DIRETA = 600; // recorde que libera
-export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde
+export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde, ou
+export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for mais alto
+export const OURO_MAXIMO = 1e300;
+
+// ---- A estrada ----
+export const ANDARES_ESTRADA = [900, 1000, 1100, 1200, 1250, 1300]; // recorde que abre cada parada
+export const NOITES_POR_CIDADE = 3;
+export const TRIO = 3;
+export const RUAS_POR_NOITE = 5; // a última é a praça
+export const COMPASSO_CIDADE_S = 2.4;
+export const RUA_COMPASSOS = 48; // seis voltas até a rua dormir
+export const PRACA_COMPASSOS = 56; // na praça, sete
+/** Força média por compasso que cada noite pede, em relação à da cidade. */
+export const NOITE_PEDE = [0.46, 0.84, 1.08];
+/** Cada rua pede um pouco mais que a anterior. */
+export const RUA_PEDE = [0.85, 1, 1.2, 1.4, 1.65];
+export const RUA_FAVORITO = 1.5; // força das frases do herói preferido da rua
+export const CIDADE_CLASSE = 0.1; // por herói promovido no trio
+export const CIDADE_RELIQUIA = 0.03; // por relíquia na mochila
+export const PALMA_BOA = 0.15;
+export const PALMA_PERFEITA = 0.25;
+export const PALMA_JANELA_S = 0.16; // para mais ou para menos da virada do compasso
+export const PALMA_JANELA_PERFEITA_S = 0.07;
+export const OFERTA_MORADORES = 3;
+export const GRUPO_MUDANCAS = 2; // quantos compassos o grupo ajusta sozinho para a cidade
+export const FALATORIO_PAUSA = 0.5;
+export const VIDRACA_GRAVES = 0.4;
+export const CONTRAMAO_COMECO = 0.5;
+export const CONTRAMAO_FIM = 1.5;
+export const MORADOR_PADEIRA = 2;
+export const MORADOR_CARTEIRO = 0.12;
+export const MORADOR_VIZINHA = 2;
+export const MORADOR_RELOJOEIRO = 8;
+export const MORADOR_ALTURA = 0.4;
+export const MORADOR_CORO = 0.05;
+export const MORADOR_CACHORRO = 2;
+export const PREMIO_NOITE = 4; // força do grupo na torre, por noite vencida
+export const PREMIO_FALATORIO_MONSTROS = 8;
+export const PREMIO_CONTRAMAO_ANDARES = 100;
 
 // ---- Desafios da praça ----
 export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes
@@ -456,7 +494,7 @@ export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;
 export const BONUS_POR_ECO = 0.05; // composto: 1,05 ^ Ecos ganhos, gastos ou não
 export const ECOS_INTEIROS = 100; // acima disso cada Eco soma menos, senão o jogo dispara
-export const MULT_ECOS_MAX = 1e60;
+export const MULT_ECOS_MAX = 1e200; // só para o número existir: com 1e60 a subida travava perto do andar 1300
 export const BONUS_GANANCIA = 0.25;
 export const BONUS_FURIA = 0.25;
 export const HORAS_PACIENCIA = 4;

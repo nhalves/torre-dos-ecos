@@ -37,7 +37,7 @@ flowchart LR
 | `src/game/data/` | Conteúdo: heróis, classes, monstros, textos da história, conquistas |
 | `src/store/` | Store do Zustand, loop, gravação do save e eventos |
 | `src/cena/` | A luta: cenário, anel, habilidades, regras das regiões, câmaras e partículas |
-| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, praça, mapa, Diário |
+| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, praça, mapa, Diário, estrada e a noite na cidade |
 | `src/praca/` | O que sai da praça: mensagem com o código, link de amigo, datas da semana e desenho do cartão |
 | `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
 | `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
@@ -61,6 +61,12 @@ O anel do compasso segue `src/audio/relogio.ts`. A trilha acerta esse relógio e
 Uma tentativa é um `GameState` inteiro e separado, criado por `criarTentativa`. Enquanto ela dura, a store troca `estado` por ele e deixa o jogo de verdade em `guardado`. Assim nenhuma regra precisa saber de onde vieram os heróis, e nada da tentativa vaza para o progresso: `guardarTentativa` leva só o melhor andar e os prêmios das metas.
 
 O que é sorteado na semana sai de `sorteioDe(texto)`, com semente no número da semana. Mudar a ordem de listas usadas nesse sorteio (condições, relíquias, refrões, classes) muda as semanas. Item novo entra no fim da lista.
+
+## A estrada
+
+`src/game/estrada.ts` tem as regras da noite, puras, e `src/game/costumes.ts` o que ela muda na torre. A noite em andamento vive só em `src/store/noite.ts`, com relógio próprio, chamado pelo `useLoop` e antes de cada palma. No save entram as noites vencidas, o último trio e a música de cada cidade.
+
+Para uma cidade nova: acrescente em `data/cidades.ts` (ordem de leitura, regra, ruas e medida), o recorde em `ANDARES_ESTRADA`, a cena em `data/cenas-estrada.ts` e a arte em `scripts/arte-cidades.cjs`.
 
 ## Save
 

@@ -42,3 +42,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **3.7 — A noite em que o Sino rachou.** Abertura em três quadros, 31 falas da Regente no Sino, o mundo depois do final, nomes próprios e novidades do começo mais espaçadas.
 - [x] **4.0 — Uma que ela não conheça.** A pessoa escreve a música da luta: pauta de oito compassos, 12 frases, três concertos com plateia e pedido, e entrada direta na metade do recorde.
 - [x] **4.1 — A praça sabe de cor.** Mais 12 frases, concertos do 800 ao 900, plateias em dupla com dois pedidos dali em diante, o final na praça e a música no código de amigo.
+- [x] **5.0 — A estrada.** Três cidades que escutam a música cada uma de um jeito, noites de cinco ruas com palmas e moradores, força e costumes para a torre, e a subida destravada depois do andar 1300.

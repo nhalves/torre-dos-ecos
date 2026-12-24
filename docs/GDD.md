@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 4.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 5.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -253,6 +253,25 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Vencer de novo afina um ponto da frase mais desafinada da pauta. **Adaptar** muda o mínimo da pauta para atender o pedido, e dá para desfazer.
 - **Conversas:** sete, em ordem, a partir dos andares 610, 650, 700, 750, 800, 850 e 900, depois das do Avesso.
 
+### 6.11 A estrada
+- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100. Três outras aparecem fechadas no mapa.
+- A pessoa escolhe **três heróis** e escreve oito compassos só com as frases deles. Os três não lutam na torre até a noite acabar; ela continua por trás.
+- **O que viaja:** as frases, todas no nível 1. Nível, ouro, equipamento e afinação ficam. Cada herói promovido dá +10% de aplauso, e cada relíquia em uso, +3%.
+- **Como cada cidade escuta:**
+
+| Cidade | Regra | Costume (primeira noite vencida) |
+|---|---|---|
+| Falatório | A frase depois de uma pausa vale metade, em vez do dobro | 8 monstros por andar |
+| Vidraça | Tomé, Bruna e Ícaro a 40% | Interromper golpe pula para o compasso mais forte da pauta |
+| Contramão | Lida ao contrário; primeira metade a 50%, segunda a 150% | Entrada direta 100 andares mais perto |
+
+- **Noite:** cinco ruas de 48 compassos (a praça, 56), a 2,4 s cada. A barra enche com o aplauso de cada compasso. As ruas pedem 0,85, 1, 1,2, 1,4 e 1,65 vezes a medida da cidade, e as três noites, 0,46, 0,84 e 1,08. As quatro primeiras ruas preferem um herói (+50% nas frases dele).
+- **Palma:** até 0,16 s da virada do compasso, +15% no compasso que começa; até 0,07 s, +25%. Uma por compasso.
+- **Moradores:** depois de cada rua, três de dez oferecem ajuda, e uma fica até o fim da noite.
+- **Perder** não tira nada: a mesma rua recomeça com as mesmas ajudas. Sair da cidade recomeça a noite.
+- **Prêmio:** cada noite nova multiplica a força do grupo por 4, para sempre. Vencer de novo não paga outra vez.
+- **Conversas:** a carta e uma por cidade, na primeira noite vencida.
+
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|
@@ -385,7 +404,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
 ### 10.1.1 Entrada direta
-Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece começar na metade do recorde (um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele e as afinações dos instrumentos. Vem desligada e não vale em desafios.
+Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Vem desligada e não vale em desafios.
 
 ### 10.2 Expedições
 - Abrem no andar 26, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
@@ -411,16 +430,16 @@ Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 68 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 71 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
-- Usar `number` do JavaScript (até ~1e308 é suficiente para este jogo).
+- Usar `number` do JavaScript (vai até ~1e308). O ouro para em 1e300, para nunca virar infinito.
 
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
-3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça**.
+3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça** e a **estrada**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 

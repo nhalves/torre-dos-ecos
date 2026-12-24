@@ -18,11 +18,13 @@ import { Paineis } from './screens/mais/Paineis';
 import { Missoes } from './screens/mais/PainelDiario';
 import { EntradaCamaras, ResultadoCamara } from './screens/Camaras';
 import { EntradaPraca, FimDaSemana } from './screens/Praca';
+import { NoiteNaCidade } from './screens/Noite';
 import { TelaHerois } from './screens/TelaHerois';
 import { TelaMochila } from './screens/TelaMochila';
 import { TelaSino } from './screens/TelaSino';
 import { TelaVila } from './screens/TelaVila';
 import { useJogo } from './store/jogo';
+import { useNoite } from './store/noite';
 import { useLoop } from './store/useLoop';
 import { useAtalhos } from './useAtalhos';
 
@@ -36,6 +38,8 @@ export default function App() {
   const abrirPainel = useJogo((s) => s.abrirPainel);
   // na tela larga a luta fica sempre à vista, então a aba Torre não existe
   const naCamara = useJogo((s) => s.estado.camaras.luta !== null);
+  // a torre segue por trás, sem interromper quem está tocando em outra cidade
+  const tocando = useNoite((s) => s.noite !== null);
   const naSemana = useJogo((s) => s.guardado !== null);
   // no celular a câmara ocupa a tela toda
   const aba = larga ? (abaEscolhida === 'torre' ? 'herois' : abaEscolhida) : naCamara ? 'torre' : abaEscolhida;
@@ -82,10 +86,16 @@ export default function App() {
       <Paineis />
       <ResultadoCamara />
       <FimDaSemana />
-      <Toasts />
-      <ConviteInstalar />
-      <Historia />
-      <BemVindo />
+      {tocando ? (
+        <NoiteNaCidade />
+      ) : (
+        <>
+          <Toasts />
+          <ConviteInstalar />
+          <Historia />
+          <BemVindo />
+        </>
+      )}
       <AnimacaoPrestigio />
       <AnimacaoFundicao />
     </div>

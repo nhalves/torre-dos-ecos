@@ -142,7 +142,7 @@ export function TelaSino() {
               <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />
               <span>
                 <strong>Entrar direto pelo andar {entrada}</strong>
-                <small>Metade do seu recorde. O ouro e os refrões dos andares pulados vêm junto.</small>
+                <small>Perto do seu recorde. O ouro, os refrões e os bis dos andares pulados vêm junto.</small>
               </span>
             </label>
           )}

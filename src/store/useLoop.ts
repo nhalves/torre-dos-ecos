@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { INTERVALO_SAVE_MS, INTERVALO_UI_MS, OFFLINE_MIN_S_JANELA } from '../game/config';
 import { useJogo } from './jogo';
+import { passarNoite, useNoite } from './noite';
 
 /** Loop principal: requestAnimationFrame com delta real, UI no máx. ~10x/s. */
 export function useLoop(): void {
@@ -21,6 +22,7 @@ export function useLoop(): void {
         acumulado += delta;
         if (acumulado >= INTERVALO_UI_MS) {
           useJogo.getState().avancar(acumulado / 1000);
+          passarNoite();
           acumulado = 0;
         }
       }
@@ -33,6 +35,7 @@ export function useLoop(): void {
     const aoMudarVisibilidade = () => {
       if (document.visibilityState === 'hidden') {
         horaOculto = Date.now();
+        useNoite.getState().pausar(true); // a rua espera a pessoa voltar
         salvar();
       } else if (horaOculto !== null) {
         const segundos = Math.max(0, (Date.now() - horaOculto) / 1000);

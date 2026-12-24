@@ -7,7 +7,9 @@ import { pautaAberta } from './game/pauta';
 import { refroesConhecidos } from './game/refroes';
 import { reliquiasAbertas } from './game/reliquias';
 import { pracaAberta } from './screens/Praca';
+import { estradaAberta } from './game/estrada';
 import { useJogo } from './store/jogo';
+import { useNoite } from './store/noite';
 
 export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
 
@@ -30,6 +32,8 @@ export const ATALHOS: [string, string][] = [
   ['Setas ← e →', 'Escolher a porta da encruzilhada'],
   ['G', 'Abrir a estante de relíquias'],
   ['F', 'Ir à praça'],
+  ['I', 'Abrir a estrada'],
+  ['Espaço, na cidade', 'Bater palma'],
   ['D', 'Abrir o diário'],
   ['Esc', 'Fechar painel'],
 ];
@@ -42,6 +46,7 @@ export function useAtalhos(): void {
         useJogo.getState().fecharLeitura();
         return;
       }
+      if (useNoite.getState().noite) return;
       if (useJogo.getState().leitura || document.querySelector('.modal-fundo')) return;
       const alvo = e.target as HTMLElement;
       if (alvo.matches('textarea, input:not([type=range])')) return;
@@ -91,6 +96,8 @@ export function useAtalhos(): void {
         if (reliquiasAbertas(jogo.estado)) jogo.olharReliquia(null);
       } else if (tecla === 'F') {
         if (pracaAberta(jogo.estado)) jogo.abrirPraca();
+      } else if (tecla === 'I') {
+        if (estradaAberta(jogo.estado)) jogo.abrirPainel('estrada');
       } else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);

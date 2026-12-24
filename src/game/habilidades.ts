@@ -72,7 +72,8 @@ import { calcularDPS, chanceCritico, danoHeroi, lutando, multCritico } from './h
 import { regiaoCompleta } from './memorias';
 import { instrumento } from './instrumentos';
 import { naEncruzilhada, naPorta, portaAtual } from './portas';
-import { atende, concertoAtual, musicaAgora } from './pauta';
+import { temCostume } from './costumes';
+import { atende, concertoAtual, musicaAgora, saltarParaOForte } from './pauta';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
@@ -213,6 +214,7 @@ export function cortarGolpe(s: GameState, eventos: EventoJogo[], porque?: 'quiet
   if (temReliquia(s, 'apito') && s.combate.chefeTempoRestante !== null) s.combate.provocado++;
   s.estatisticas.golpesInterrompidos++;
   eventos.push({ tipo: 'golpeInterrompido', ...(porque && { porque }) });
+  if (!porque && temCostume(s, 'vidraca')) saltarParaOForte(s, eventos);
   if (temReliquia(s, 'fivela')) golpeDoGrupo(s, RELIQUIA_FIVELA_S, 'fivela', eventos);
 }
 

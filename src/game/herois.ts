@@ -35,6 +35,7 @@ import {
 } from './config';
 import { multAmigo } from './amigos';
 import { marcosAtingidos } from './acampamento';
+import { multEstrada } from './costumes';
 import { temClasse } from './classes';
 import { temCondicao } from './condicoes';
 import { oferta, type Oferta } from './custos';
@@ -58,9 +59,9 @@ export function recrutado(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel > 0;
 }
 
-/** Quem viaja não luta, a não ser com a Caravana. */
+/** Quem viaja não luta, a não ser com a Caravana. Quem está tocando em outra cidade, nunca. */
 export function lutando(s: GameState, id: HeroiId): boolean {
-  return recrutado(s, id) && (s.arvoreEcos.caravana > 0 || !emExpedicao(s, id));
+  return recrutado(s, id) && !s.estrada.fora.includes(id) && (s.arvoreEcos.caravana > 0 || !emExpedicao(s, id));
 }
 
 /** Custo do próximo nível: custoBase × 1,07^nível. */
@@ -114,7 +115,7 @@ export function multDanoGlobal(s: GameState): number {
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
   const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
   const mala = temReliquia(s, 'mala') ? 1 + RELIQUIA_MALA_DANO * s.expedicoes.filter((e) => e.resta > 0).length : 1;
-  return (s.tentativa?.forca ?? 1) * multAmigo(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  return (s.tentativa?.forca ?? 1) * multAmigo(s) * multEstrada(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */

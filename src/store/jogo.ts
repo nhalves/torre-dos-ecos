@@ -14,6 +14,8 @@ import { REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { guardarMinuto, minutoLiberado } from '../game/reflexos';
 import { ICONE_PREMIO } from '../game/premios';
 import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, pautaAberta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
+import { cidadeAberta, prepararCidade } from '../game/estrada';
+import { CIDADES } from '../game/data/cidades';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
@@ -48,7 +50,7 @@ import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { Casa, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
+import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -59,7 +61,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'estrada' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -131,9 +133,15 @@ interface StoreJogo {
   /** Abre agora, ou assim que a leitura aberta fechar. */
   lerDepois: (l: Leitura) => void;
   fecharLeitura: () => void;
-  /** Entra por uma das duas portas da encruzilhada. */
+  /** Mostra uma conversa e a guarda no Diário. */
+  verCena: (id: string) => void;
+  /** Lembra o trio e a pauta de uma cidade. */
+  prepararCidade: (cidade: CidadeId, trio: HeroiId[], casas: Casa[]) => void;
+  /** O que uma noite na estrada deixou. */
+  guardarViagem: (estado: GameState) => void;
   /** O minuto inteiro passou. */
   guardarMinuto: () => void;
+  /** Entra por uma das duas portas da encruzilhada. */
   atravessar: (id: PortaId) => void;
   preferirPorta: (tipo: TipoPorta | '', direto: boolean) => void;
   /** Escreve um compasso (ou a pauta toda) em uma das pautas guardadas. */
@@ -340,6 +348,19 @@ export const useJogo = create<StoreJogo>((set, get) => {
     set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'final'] } }));
     get().salvar();
     if (podeRefundir(get().estado)) avisarFornalha();
+  },
+  verCena: (id) => {
+    set((s) => (s.estado.cenas.includes(id) ? {} : { estado: { ...s.estado, cenas: [...s.estado.cenas, id] } }));
+    get().lerDepois({ tipo: 'cena', id });
+    get().salvar();
+  },
+  prepararCidade: (cidade, trio, casas) => {
+    set((s) => ({ estado: prepararCidade(s.estado, cidade, trio, casas) }));
+    get().salvar();
+  },
+  guardarViagem: (estado) => {
+    aplicar(estado);
+    get().salvar();
   },
   guardarMinuto: () => {
     const antes = get().estado;
@@ -774,6 +795,8 @@ function avisarFornalha(): void {
 function avisarViradas(antes: GameState, depois: GameState): void {
   if (minutoLiberado(depois) && !minutoLiberado(antes)) useJogo.getState().avisar('O Silêncio espera por vocês: veja em Agora, no Diário', 'raro', { icone: 'lua' });
   if (pautaAberta(depois) && !pautaAberta(antes) && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar('Os seis instrumentos voltaram: escreva a música da luta', 'raro', { icone: 'nota' });
+  const carta = CIDADES.find((c) => cidadeAberta(depois, c.id) && !cidadeAberta(antes, c.id));
+  if (carta && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar(`Chegou uma carta de ${carta.nome}: veja A estrada, na Vila`, 'raro', { icone: 'estrada' });
   for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
@@ -867,7 +890,7 @@ function processarEventos(eventos: EventoJogo[]): void {
       continue;
     }
     if (e.tipo === 'entradaDireta') {
-      avisar(`O grupo entrou direto pelo andar ${e.andar}`, 'bom', { icone: 'escada' });
+      avisar(`O grupo entrou direto pelo andar ${e.andar}${e.bis > 0 ? `. Os bis do caminho afinaram ${e.bis} ${e.bis === 1 ? 'frase' : 'frases'}` : ''}`, 'bom', { icone: 'escada' });
       continue;
     }
     if (e.tipo === 'reflexo') {
@@ -968,8 +991,9 @@ function processarEventos(eventos: EventoJogo[]): void {
 }
 
 function vibrarSeLigado(padrao: number | number[]): void {
-  // durante o minuto de silêncio, nem isso
-  if (!useJogo.getState().estado.configuracoes.vibracao || useJogo.getState().leitura?.tipo === 'minuto') return;
+  // durante o minuto de silêncio, nem isso; e a torre não treme na mão de quem está em outra cidade
+  const { estado, leitura } = useJogo.getState();
+  if (!estado.configuracoes.vibracao || estado.estrada.fora.length > 0 || leitura?.tipo === 'minuto') return;
   try {
     navigator.vibrate?.(padrao);
   } catch {

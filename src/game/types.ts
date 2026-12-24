@@ -192,6 +192,38 @@ export type FraseId = 'marcha' | 'passo' | 'assobio' | 'janela' | 'meianota' | '
 /** Um compasso da pauta: uma frase ou uma pausa. */
 export type Casa = FraseId | '';
 
+export type CidadeId = 'falatorio' | 'vidraca' | 'contramao';
+export type MoradorId = 'padeira' | 'carteiro' | 'vizinha' | 'relojoeiro' | 'menino' | 'moca' | 'coro' | 'sapateiro' | 'vendedora' | 'cachorro';
+
+/** O que fica das viagens pela estrada. */
+export interface Estrada {
+  noites: Record<CidadeId, number>; // noites vencidas em cada cidade, de 0 a 3
+  musicas: Record<CidadeId, Casa[]>; // a última música tocada lá
+  trios: Record<CidadeId, HeroiId[]>;
+  fora: HeroiId[]; // quem está tocando em outra cidade agora: não vai para o save
+}
+
+/** Uma noite em andamento. Não vai para o save. */
+export interface Noite {
+  cidade: CidadeId;
+  qual: number; // 0, 1 ou 2
+  trio: HeroiId[];
+  escrita: Casa[]; // como a pessoa escreveu
+  tocando: Casa[]; // como a cidade lê, nesta volta
+  fase: 'toca' | 'oferta' | 'ganhou' | 'perdeu';
+  rua: number;
+  aplauso: number; // em compassos de força 1
+  resta: number; // compassos até a rua dormir
+  posicao: number;
+  voltas: number;
+  ajudas: MoradorId[];
+  oferta: MoradorId[];
+  palma: number; // o que a palma deu neste compasso (0 = ninguém bateu)
+  palmaVem: number; // a do próximo, de quem bateu um pouco antes da virada
+  palmas: number;
+  compassos: number; // quantos já tocou nesta rua
+}
+
 /** A música que a pessoa escreve para a luta. */
 export interface Musica {
   frases: Record<FraseId, number>; // afinação (0 = ainda não sabe)
@@ -202,7 +234,7 @@ export interface Musica {
   posicao: number; // em compassos, de 0 a 8
   voltas: number; // seguidas com a mesma música
   concertos: number[]; // andares com a plateia já conquistada alguma vez
-  direto: boolean; // a subida começa na metade do recorde
+  direto: boolean; // a subida começa perto do recorde
   daCidade: Casa[]; // a música que a praça adotou no concerto da cidade (vazia = ainda não)
 }
 
@@ -398,6 +430,7 @@ export interface GameState {
   portas: Portas;
   instrumentos: Instrumentos;
   musica: Musica;
+  estrada: Estrada;
   reflexos: HeroiId[]; // os do Avesso que já andam com o grupo, na ordem em que vieram
   praca: Praca;
   tentativa: Tentativa | null;
@@ -465,7 +498,7 @@ export type EventoJogo =
   | { tipo: 'reflexo'; id: HeroiId }
   | { tipo: 'compasso'; casa: number } // a música passou para este compasso
   | { tipo: 'concerto'; andar: number; novas: FraseId[]; afinou: FraseId[] }
-  | { tipo: 'entradaDireta'; andar: number }
+  | { tipo: 'entradaDireta'; andar: number; bis: number }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }

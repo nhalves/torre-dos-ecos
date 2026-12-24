@@ -8,6 +8,7 @@ import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { SINO_FALAS } from '../../game/data/sinos';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../../game/data/minuto';
+import { CENAS_DA_ESTRADA } from '../../game/data/cenas-estrada';
 import { REFLEXOS } from '../../game/data/reflexos';
 import { pautaAberta } from '../../game/pauta';
 import { minutoGuardado, minutoLiberado } from '../../game/reflexos';
@@ -29,6 +30,7 @@ export function Memorias() {
   const comMusica = pautaAberta(estado);
   const dosConcertos = CENAS_DOS_CONCERTOS.filter((c) => estado.cenas.includes(c.id));
   const abrirPainel = useJogo((s) => s.abrirPainel);
+  const naEstrada = CENAS_DA_ESTRADA.filter((c) => estado.cenas.includes(c.id));
   const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
   const guardado = minutoGuardado(estado);
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
@@ -203,6 +205,35 @@ export function Memorias() {
               </li>
             )}
             {dosConcertos.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
+                  <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {naEstrada.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('cidade-falatorio')})` }}>
+            <div>
+              <strong>Na estrada</strong>
+              <span>{naEstrada.length < CENAS_DA_ESTRADA.length ? 'A primeira noite vencida em cada cidade traz uma conversa' : 'Três cidades já sabem quem vocês são'}</span>
+            </div>
+            <b>
+              {naEstrada.length}/{CENAS_DA_ESTRADA.length}
+            </b>
+          </header>
+          <ul>
+            <li>
+              <button onClick={() => abrirPainel('estrada')}>
+                <Icone nome="estrada" tam={22} classe="ouro" /> Abrir a estrada
+                <Icone nome="direita" tam={18} />
+              </button>
+            </li>
+            {naEstrada.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
                   <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}

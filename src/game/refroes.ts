@@ -4,6 +4,7 @@ import {
   FRACAO_SETIMO_REFRAO,
   FRACOES_REFRAO,
   MONSTROS_POR_ANDAR,
+  PREMIO_FALATORIO_MONSTROS,
   PESO_ESTILO_COMECADO,
   RECORDE_MINIMO_REFRAO,
   REFRAO_CAIXINHA_OURO,
@@ -19,6 +20,7 @@ import {
   SEMANA_DOURADO,
   SEMANA_MONSTROS,
 } from './config';
+import { temCostume } from './costumes';
 import { temCondicao } from './condicoes';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { clonarEstado, refroesIniciais } from './estado';
@@ -164,7 +166,7 @@ export function recomecarRefroes(s: GameState): void {
 
 // ---------- O que mudam na conta ----------
 
-export const monstrosPorAndar = (s: GameState): number => (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : MONSTROS_POR_ANDAR);
+export const monstrosPorAndar = (s: GameState): number => (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : temCostume(s, 'falatorio') ? PREMIO_FALATORIO_MONSTROS : MONSTROS_POR_ANDAR);
 
 export function chanceDourado(s: GameState): number {
   return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + (temCondicao(s, 'feira') ? SEMANA_DOURADO : 0) + chanceDoVagalume(s);

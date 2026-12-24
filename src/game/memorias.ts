@@ -2,6 +2,7 @@ import { COLECOES, MEMORIA_POR_ID, MEMORIAS, type MemoriaDef } from './data/memo
 import { ANDAR_INSTRUMENTOS, ANDAR_REGENTE, INTERVALO_REGENTE } from './config';
 import { CENAS, VOZES, type CenaDef, type VozDef } from './data/regente';
 import { pautaAberta } from './pauta';
+import { CENAS_DA_ESTRADA } from './data/cenas-estrada';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
@@ -39,7 +40,7 @@ export function recolherMemoria(estado: GameState): { estado: GameState; eventos
 }
 
 /** Todas as conversas, na ordem em que acontecem. */
-export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS].map((c) => [c.id, c])) as Record<string, CenaDef>;
+export const CENA_POR_ID = Object.fromEntries([...CENAS, ...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS, ...CENAS_DA_ESTRADA].map((c) => [c.id, c])) as Record<string, CenaDef>;
 
 /** Próxima conversa liberada por vencer o chefe deste andar. As do Avesso esperam o final da Regente, e as dos concertos, os seis instrumentos. */
 export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null {

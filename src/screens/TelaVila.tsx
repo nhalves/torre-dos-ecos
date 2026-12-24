@@ -14,7 +14,9 @@ import { multOuroGlobal } from '../game/multiplicadores';
 import { musicaToca } from '../game/pauta';
 import { nivelVila, textoUtilidade } from '../game/vila';
 import type { ConstrucaoId } from '../game/types';
+import { useNoite } from '../store/noite';
 import { useJogo } from '../store/jogo';
+import { EntradaEstrada } from './Estrada';
 import { EntradaPraca } from './Praca';
 
 /** Onde cada construção pisa no desenho da vila (medidas de scripts/gerar-arte.cjs), de trás para a frente. */
@@ -34,7 +36,8 @@ const FIGURA = { w: 320 * 0.86, h: 330 * 0.86, base: 292 * 0.86 };
 function useMusicaDaCidade(): boolean {
   const chave = useJogo((s) => chaveDaPauta(s.estado.musica.daCidade));
   const livre = useJogo((s) => musicaToca(s.estado) && s.estado.combate.chefeTempoRestante === null && s.painel === null && s.leitura === null);
-  const toca = livre && chave !== '';
+  const viajando = useNoite((s) => s.noite !== null);
+  const toca = livre && !viajando && chave !== '';
   useEffect(() => {
     if (!toca) return;
     ensaiar(pautaDaChave(chave));
@@ -89,6 +92,7 @@ export function TelaVila() {
         </div>
         <div className="vila-atalhos">
           <EntradaPraca classe="vila-expedicoes vila-praca" />
+          <EntradaEstrada />
           {expedicoesLiberadas(estado) && (
             <button className={`vila-expedicoes ${voltaram > 0 ? 'voltou' : ''}`} onClick={() => abrirPainel('expedicoes')}>
               <Icone nome="bussola" tam={24} />

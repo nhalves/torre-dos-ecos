@@ -107,3 +107,4 @@ module.exports = (x) => {
   ];
   return { ...uma, ...Object.fromEntries(DUPLAS.map(([a, b]) => [`${a}-${b}`, () => poe(168, -10, .64, soUma(b, 2)) + poe(-168, 6, .64, soUma(a, 1))])) };
 };
+module.exports.pecas = { poe, olhos, cabeca, manto, touca, vela, sino };

@@ -50,7 +50,10 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Os seis instrumentos | A sua música |
 | Andar 601 | Entrada direta, na hora de tocar o Sino |
 | Andares 650 a 900, a cada 50 | Concertos |
+| Andar 900, depois do concerto da cidade | A estrada e Falatório |
 | Andar 950 em diante | Concertos com duas plateias |
+| Andar 1000 | Vidraça |
+| Andar 1100 | Contramão |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -208,6 +211,26 @@ A cada 50 andares, do 650 em diante, quem espera é uma plateia. A barra é de *
 - No 900 é a cidade inteira. Quando ela aplaude, a praça toca a sua música do começo ao fim. Depois ela toca na Vila, e cada bis afina duas frases.
 - O código que você manda para um amigo, na Praça, leva a sua música. Quem recebe pode ouvir.
 
+### A estrada
+
+Quando a praça já sabe a sua música e o recorde passa do 900, as cidades de fora mandam cartas. A entrada fica na Vila. Três heróis viajam, e os outros continuam lutando na torre.
+
+| Cidade | Recorde | Como ela escuta | Costume que o grupo traz |
+|---|---|---|---|
+| Falatório | 900 | A frase depois de uma pausa perde metade da força. Encha os oito compassos | Cada andar da torre passa a ter 8 monstros em vez de 10 |
+| Vidraça | 1000 | Tomé, Bruna e Ícaro soam com 40% da força. Leve quem toca agudo | Interromper um golpe de chefe pula a música para o compasso mais forte |
+| Contramão | 1100 | Lê do fim para o começo, e a segunda metade vale três vezes a primeira. O melhor vai nos quatro primeiros compassos | A entrada direta começa 100 andares mais perto do recorde |
+
+<p align="center"><img src="imagens/estrada.webp" width="260" alt="O mapa da estrada com as três cidades"> <img src="imagens/noite.webp" width="260" alt="Uma noite em Vidraça: o trio toca, a plateia de vidro ouve e o botão de palma espera embaixo"></p>
+
+**Antes de ir.** Escolha o trio e a música. As cinco ruas aparecem com quanto a sua música rende em cada uma, e cada troca de frase mostra quanto a música inteira ganha ou perde. O rosto na rua é do herói preferido dela, que rende 50% mais ali. Nível, equipamento e afinação ficam em casa. Cada herói promovido dá +10% de aplauso, e cada relíquia que o grupo leva, +3%.
+
+**Na rua.** Encha a barra de aplauso antes de a rua dormir. Bata palma quando o anel fechar para aumentar o compasso que começa. Toque em um compasso para trocar a frase no meio da noite; a mudança entra na volta seguinte.
+
+**Entre as ruas** três moradores oferecem ajuda, e você fica com um até o fim da noite. Se uma rua dormir, tente de novo com as mesmas ajudas.
+
+**Três noites por cidade**, cada uma mais exigente. Toda noite vencida multiplica por 4 a força do grupo na torre, para sempre. As outras três cidades do mapa ainda não mandaram carta.
+
 ## Equipamentos
 
 <p align="center"><img src="imagens/mochila.webp" width="260" alt="Mochila com peças Lendárias, Épicas e Raras e o botão Equipar melhores"></p>
@@ -345,7 +368,7 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
-**Entrar direto.** Com os seis instrumentos e recorde acima do andar 600, a tela que confirma o toque do Sino deixa começar na metade do recorde. O ouro e os refrões do trecho pulado vêm junto.
+**Entrar direto.** Com os seis instrumentos e recorde acima do andar 600, a tela que confirma o toque do Sino deixa começar mais perto do recorde: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto.
 
 ## Classes
 
@@ -430,6 +453,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | R | Refrões |
 | G | Relíquias |
 | T | Sua música |
+| I | A estrada. Durante a noite, Espaço bate palma |
 | O | Encruzilhadas |
 | Setas ← e → | Escolher a porta da encruzilhada |
 | F | Praça |

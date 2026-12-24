@@ -349,10 +349,11 @@ describe('as melodias', () => {
 });
 
 describe('entrada direta', () => {
-  it('abre com recorde acima de 600 e leva à metade dele, nunca em um chefe', () => {
+  it('abre com recorde acima de 600 e leva para perto dele, nunca em um chefe', () => {
     expect(andarDaEntrada(comPauta(600))).toBeNull();
-    expect(andarDaEntrada(comPauta(660))).toBe(330 - 1);
-    expect(andarDaEntrada(comPauta(655))).toBe(327);
+    expect(andarDaEntrada(comPauta(660))).toBe(410 - 1);
+    expect(andarDaEntrada(comPauta(655))).toBe(405);
+    expect(andarDaEntrada(comPauta(1303))).toBe(1053);
   });
   it('a subida começa lá com ouro, refrões e o prêmio de Ecos de sempre', () => {
     const s = comPauta(655);
@@ -361,11 +362,11 @@ describe('entrada direta', () => {
     const eventos: EventoJogo[] = [];
     const direto = prestigiar(s, 0, eventos, meio);
     expect(normal.andarAtual).toBeLessThan(50);
-    expect(direto.andarAtual).toBe(327);
-    expect(direto.andarMax).toBe(327);
+    expect(direto.andarAtual).toBe(405);
+    expect(direto.andarMax).toBe(405);
     expect(direto.ecos).toBe(normal.ecos);
-    expect(direto.ouro).toBeGreaterThan(ouroDoTrecho(normal, 327) * 0.99);
-    expect(eventos).toContainEqual({ tipo: 'entradaDireta', andar: 327 });
+    expect(direto.ouro).toBeGreaterThan(ouroDoTrecho(normal, 405) * 0.99);
+    expect(eventos).toContainEqual(expect.objectContaining({ tipo: 'entradaDireta', andar: 405 }));
     expect(tick(direto, 0.1, meio).estado.refroes.oferta.length).toBe(3);
   });
   it('não vale em desafio', () => {

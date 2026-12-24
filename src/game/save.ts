@@ -1,9 +1,10 @@
-import { FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
-import { criarEstadoInicial } from './estado';
+import { criarEstadoInicial, estradaInicial } from './estado';
 import { RARIDADES } from './config';
 import { AUSENCIAS } from './data/ausencias';
+import { CIDADES } from './data/cidades';
 import { caminhosDe } from './data/classes';
 import { DESAFIOS, IDS_DESAFIOS } from './data/desafios';
 import { VOZES } from './data/regente';
@@ -20,7 +21,7 @@ import { hpInimigo } from './monstros';
 import { abrirPauta } from './pauta';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Amigo, Casa, DuetoId, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import type { Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -122,6 +123,21 @@ function visitaValida(v: unknown): VisitaMercador | null {
   return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...v.reserva, novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true };
 }
 
+/** Noites, músicas e trios de cada cidade. Quem estava na estrada volta para a torre. */
+function estradaValida(v: unknown): Estrada {
+  const r = estradaInicial();
+  if (!ehObjeto(v)) return r;
+  const de = (campo: string, id: CidadeId) => (ehObjeto(v[campo]) ? (v[campo] as Obj)[id] : undefined);
+  for (const { id } of CIDADES) {
+    const n = de('noites', id);
+    const trio = de('trios', id);
+    if (typeof n === 'number' && Number.isInteger(n) && n > 0) r.noites[id] = Math.min(NOITES_POR_CIDADE, n);
+    r.musicas[id] = pautaValida(de('musicas', id)) ?? [];
+    if (Array.isArray(trio)) r.trios[id] = IDS_HEROIS.filter((h) => trio.includes(h)).slice(0, TRIO);
+  }
+  return r;
+}
+
 /**
  * Copia de `fonte` apenas os campos que existem no `padrao` com o mesmo tipo.
  * Números inválidos (NaN, Infinity, negativos) ficam com o valor padrão.
@@ -173,6 +189,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     }
     return fonte;
   }
+  if (chave === 'estrada') return estradaValida(fonte);
   if (chave === 'praca') return pracaValida(fonte);
   if (chave === 'azar') return ehObjeto(fonte) ? Object.fromEntries(LUGARES.map((l) => [l.id, fonte[l.id]]).filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n > 0)) : {};
   if (ehObjeto(padrao)) {
@@ -244,6 +261,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   21: (s) => s,
   // v23: mais 12 frases, a música da cidade e a pauta dos amigos (só campos novos)
   22: (s) => s,
+  // v24: a estrada e as cidades (só campos novos)
+  23: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

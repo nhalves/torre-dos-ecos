@@ -1,3 +1,5 @@
+import { noitesVencidas, temCostume } from '../costumes';
+import { CIDADES } from './cidades';
 import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
@@ -104,6 +106,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'frasesTodas', nome: 'Repertório Próprio', descricao: 'Aprenda 12 frases da pauta', icone: 'livro', condicao: (s) => FRASES.filter((f) => s.musica.frases[f.id] > 0).length >= 12 },
   { id: 'musicaDaCidade', nome: 'Na Boca do Povo', descricao: 'Toque para a cidade inteira', icone: 'medalha', condicao: (s) => s.musica.daCidade.length > 0 },
   { id: 'frases24', nome: 'Cancioneiro', descricao: 'Aprenda as 24 frases da pauta', icone: 'trofeu', condicao: (s) => FRASES.every((f) => s.musica.frases[f.id] > 0) },
+  { id: 'estrada1', nome: 'Pé de Fora', descricao: 'Vença uma noite em outra cidade', icone: 'estrada', condicao: (s) => noitesVencidas(s) >= 1 },
+  { id: 'costumes3', nome: 'Costume da Casa', descricao: 'Traga o costume de três cidades', icone: 'presente', condicao: (s) => CIDADES.every((c) => temCostume(s, c.id)) },
+  { id: 'noites9', nome: 'Mais Uma, Mais Uma', descricao: 'Vença as três noites de três cidades', icone: 'trofeu', condicao: (s) => noitesVencidas(s) >= 9 },
   { id: 'missoes25', nome: 'Pode Deixar', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 
