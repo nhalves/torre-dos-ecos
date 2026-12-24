@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 12;
+export const VERSAO_SAVE = 13;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -38,6 +38,24 @@ export const PASSIVA_LUCIA_CHEFE = 0.25;
 export const PASSIVA_TOME_DANO = 0.15;
 export const PASSIVA_KIRA_OURO = 0.2;
 export const PASSIVA_ICARO_TEMPO_CHEFE = 5;
+
+// Classes dos heróis
+export const ANDAR_PROMOCAO = 100; // recorde
+export const FRAGMENTOS_PROMOCAO = 2500;
+export const ANDAR_MOSTRAR_CLASSES = 50; // recorde que revela os dois caminhos na ficha
+export const CAPITA_POR_ACERTO_S = 1; // no Rufar
+export const CAPITA_RUFAR = 3; // no lugar do ×2
+export const SENTINELA_RUFAR_S = 16;
+export const SOLISTA_POR_ACERTO_S = 1; // na Nota certeira
+export const SOLISTA_ACERTO = 2; // dano dos acertos enquanto ela dura
+export const BATEDOR_CRITICO = 0.2;
+export const VIDREIRA_ESTILHACO = 2; // no lugar do ×1,5
+export const ARCANISTA_CHEFE = 0.6;
+export const MESTRE_ATORDOA_S = 12;
+export const CAPELAO_DANO = 0.45;
+export const NEGOCIANTE_OURO = 0.5;
+export const ARAUTO_MULT = 3;
+export const ESTANDARTE_TEMPO_CHEFE = 15;
 
 // ---- Toque (GDD §5) ----
 export const DANO_TOQUE_BASE = 1;

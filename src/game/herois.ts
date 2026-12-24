@@ -1,11 +1,15 @@
 import {
+  ARCANISTA_CHEFE,
+  BATEDOR_CRITICO,
   BONUS_CARAVANA,
   BONUS_FURIA,
   BONUS_POR_CONQUISTA,
   BONUS_POR_VOZ,
+  CAPELAO_DANO,
   CHANCE_CRITICO_BASE,
   DANO_TOQUE_BASE,
   DANO_TOQUE_FRACAO_DPS,
+  ESTANDARTE_TEMPO_CHEFE,
   FATOR_CUSTO_HEROI,
   MARCOS_HEROI,
   MEMORIA_BONUS_DANO,
@@ -22,6 +26,7 @@ import {
   TEMPO_DESAFIO_PRESSA,
 } from './config';
 import { marcosAtingidos } from './acampamento';
+import { temClasse } from './classes';
 import { oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
@@ -78,12 +83,12 @@ export function danoHeroi(s: GameState, id: HeroiId): number {
 }
 
 export function chanceCritico(s: GameState): number {
-  return Math.min(1, CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? PASSIVA_RAVI_CRITICO : 0));
+  return Math.min(1, CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? (temClasse(s, 'batedor') ? BATEDOR_CRITICO : PASSIVA_RAVI_CRITICO) : 0));
 }
 
 /** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias, Caravana, vozes e desafios. */
 export function multDanoGlobal(s: GameState): number {
-  const tome = recrutado(s, 'tome') ? 1 + PASSIVA_TOME_DANO : 1;
+  const tome = recrutado(s, 'tome') ? 1 + (temClasse(s, 'capelao') ? CAPELAO_DANO : PASSIVA_TOME_DANO) : 1;
   const furia = 1 + BONUS_FURIA * s.arvoreEcos.furia;
   const conquistas = 1 + BONUS_POR_CONQUISTA * s.conquistas.length;
   const memorias = regiaoCompleta(s, 0) ? 1 + MEMORIA_BONUS_DANO : 1;
@@ -98,7 +103,7 @@ export function calcularDPS(s: GameState, contraChefe = false): number {
   let soma = 0;
   for (const h of HEROIS) if (lutando(s, h.id)) soma += danoHeroi(s, h.id);
   const crit = 1 + chanceCritico(s) * (MULT_CRITICO - 1);
-  const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + PASSIVA_LUCIA_CHEFE : 1;
+  const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + (temClasse(s, 'arcanista') ? ARCANISTA_CHEFE : PASSIVA_LUCIA_CHEFE) : 1;
   return finito(soma * multDanoGlobal(s) * crit * chefe);
 }
 
@@ -108,6 +113,7 @@ export function danoToque(s: GameState): number {
 }
 
 export function tempoChefe(s: GameState): number {
-  const total = TEMPO_CHEFE_S + (recrutado(s, 'icaro') ? PASSIVA_ICARO_TEMPO_CHEFE : 0) + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa;
+  const icaro = recrutado(s, 'icaro') ? (temClasse(s, 'estandarte') ? ESTANDARTE_TEMPO_CHEFE : PASSIVA_ICARO_TEMPO_CHEFE) : 0;
+  const total = TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa;
   return s.desafio === 'pressa' ? total * TEMPO_DESAFIO_PRESSA : total;
 }

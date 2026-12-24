@@ -21,6 +21,7 @@ import { CAMARA_POR_PORTA } from './data/camaras';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, recargasIniciais } from './estado';
 import { tempoChefe } from './herois';
+import { rufarDaSentinela } from './habilidades';
 import { gerarItem, receberItem, sortearNaTabela } from './itens';
 import { hpMonstro } from './monstros';
 import { multFragmentos } from './vila';
@@ -199,7 +200,7 @@ export function baterCompasso(estado: GameState, rng: Rng = Math.random): { esta
     if (l.limpa) {
       s.combate.escudo = 0;
       l.folego = Math.min(CAMARA_FOLEGO, l.folego + 1);
-      s.combate.atordoado = ATORDOADO_CAMARA_S;
+      s.combate.atordoado = Math.max(s.combate.atordoado, ATORDOADO_CAMARA_S);
       eventos.push({ tipo: 'sequenciaDefendida' });
     }
     if (l.partes > 1 && s.combate.hp <= pisoDaVida(s) * (1 + 1e-9)) l.partes--;
@@ -233,6 +234,7 @@ export function entrarNaCamara(estado: GameState, porta: Slot, nivel: number): G
   const hp = hpGuardiao(porta, nivel);
   s.combate = { ...combateInicial(), hp, hpMax: hp, chefeTempoRestante: tempoCamara(s), espera: ENTRADA_CAMARA_S, escudo: porta === 'armadura' ? COURACA_FECHADA : 0 };
   s.recargas = recargasIniciais(); // todos entram descansados
+  rufarDaSentinela(s, []);
   return s;
 }
 

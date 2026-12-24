@@ -2,6 +2,7 @@ import {
   ANDAR_CAMARAS,
   AVISO_GOLPE_S,
   BONUS_SEQUENCIA,
+  CAPITA_POR_ACERTO_S,
   CURA_FRACAO,
   ENGOLIR_S,
   ESCUDO_S,
@@ -15,12 +16,16 @@ import {
   RONDA_ESPERA_S,
   SEGUNDOS_NOTA_CHEIA,
   SILENCIO_S,
+  SOLISTA_ACERTO,
+  SOLISTA_POR_ACERTO_S,
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
 } from './config';
+import { temClasse } from './classes';
+import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
-import { aplicarHabilidade, dpsEfetivo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade } from './habilidades';
+import { aplicarHabilidade, dpsEfetivo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade, rufarDaSentinela } from './habilidades';
 import { chanceCritico, danoToque, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
@@ -36,7 +41,7 @@ import type { EventoJogo, GameState, HeroiId, Ritmo } from './types';
 export type Rng = () => number;
 
 /** Prepara o inimigo do andar atual com HP cheio. */
-export function iniciarInimigo(s: GameState, rng: Rng = Math.random): void {
+export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: EventoJogo[] = []): void {
   const hp = hpInimigo(s.andarAtual);
   s.combate.hpMax = hp;
   s.combate.hp = hp;
@@ -46,6 +51,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random): void {
   s.combate.escudo = 0;
   s.combate.atordoado = 0;
   s.combate.golpesDados = 0;
+  if (s.combate.chefeTempoRestante !== null) rufarDaSentinela(s, eventos);
   prepararRegra(s);
   if (regraAtual(s) === 'melodia' && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
@@ -69,6 +75,10 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   if (s.camaras.luta) return vencerCamara(s, rng, eventos);
   const chefe = s.combate.chefeTempoRestante !== null;
   const ouro = ouroInimigo(s, s.andarAtual, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1);
+  if (chefe && s.combate.dedoLeve > 0 && temClasse(s, 'gatuna')) {
+    eventos.push({ tipo: 'classe', id: 'gatuna' });
+    aoDerrotarInimigo(s, true, rng, eventos);
+  }
   s.combate.dedoLeve = 0;
   if (s.combate.oferenda > 0) s.combate.oferenda--;
   ganharOuro(s, ouro);
@@ -98,7 +108,8 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
     if (s.monstrosNoAndar >= MONSTROS_POR_ANDAR && s.combate.autoSubir) irParaAndar(s, s.andarAtual + 1, eventos);
   }
   s.combate.espera = TEMPO_ENTRE_MONSTROS_S;
-  iniciarInimigo(s, rng);
+  if (s.combate.estilhaco > 0 && temClasse(s, 'vidreira')) s.combate.estilhaco = Math.max(s.combate.estilhaco, HABILIDADES.lucia.duracaoS);
+  iniciarInimigo(s, rng, eventos);
 }
 
 function falharChefe(s: GameState, eventos: EventoJogo[]): void {
@@ -232,6 +243,11 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
     mult = multAcerto(s) * (1 + BONUS_SEQUENCIA * Math.min(c.sequencia, sequenciaMax(s)));
     c.sequencia++;
     c.sequenciaTempo = TEMPO_SEQUENCIA_S;
+    if (c.rufar > 0 && temClasse(s, 'capita')) c.rufar += CAPITA_POR_ACERTO_S;
+    if (c.certeira > 0 && temClasse(s, 'solista')) {
+      c.certeira += SOLISTA_POR_ACERTO_S;
+      mult *= SOLISTA_ACERTO;
+    }
     s.estatisticas.perfeitos++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
     interromperGolpe(s, eventos);
@@ -253,11 +269,11 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
 }
 
 /** Usa a habilidade de um herói pela mão do jogador (força total). */
-export function usarHabilidade(estado: GameState, id: HeroiId, rng: Rng = Math.random): { estado: GameState; eventos: EventoJogo[] } {
+export function usarHabilidade(estado: GameState, id: HeroiId, rng: Rng = Math.random, noCompasso = false): { estado: GameState; eventos: EventoJogo[] } {
   const eventos: EventoJogo[] = [];
   if (!podeUsarHabilidade(estado, id)) return { estado, eventos };
   const s = clonarEstado(estado);
-  aplicarHabilidade(s, id, 1, eventos);
+  aplicarHabilidade(s, id, 1, eventos, noCompasso);
   cobrirGrupo(s);
   segurarVida(s);
   if (s.combate.hp <= 0) derrotarInimigo(s, rng, eventos);

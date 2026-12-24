@@ -72,6 +72,8 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },
+  { id: 'classe1', nome: 'Farda Nova', descricao: 'Promova um herói', icone: 'medalha', condicao: (s) => IDS_HEROIS.some((id) => s.classes.caminho[id] !== '') },
+  { id: 'classesTodas', nome: 'Formatura', descricao: 'Promova os seis heróis', icone: 'trofeu', condicao: (s) => IDS_HEROIS.every((id) => s.classes.caminho[id] !== '') },
   { id: 'camara1', nome: 'Chave Certa', descricao: 'Vença o guardião de uma câmara', icone: 'chave', condicao: (s) => e(s).camaras >= 1 },
   { id: 'mercador5', nome: 'Freguesia', descricao: 'Feche 5 negócios com a mercadora', icone: 'presente', condicao: (s) => e(s).comprasMercador >= 5 },
   { id: 'camaras5', nome: 'Dono do Chaveiro', descricao: 'Vença o nível 5 das três câmaras', icone: 'cofre', condicao: (s) => SLOTS.every((p) => s.camaras.niveis[p] >= 5) },

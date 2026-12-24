@@ -1,9 +1,12 @@
 import {
+  ARAUTO_MULT,
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
   BONUS_RONDA,
+  CAPITA_RUFAR,
   DEIXA_S,
   MEMORIA_BONUS_RECARGA,
+  MESTRE_ATORDOA_S,
   MULT_ATORDOADO,
   MULT_CRITICO,
   MULT_DEDO_LEVE,
@@ -15,7 +18,10 @@ import {
   NIVEL_HABILIDADE,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
+  SENTINELA_RUFAR_S,
+  VIDREIRA_ESTILHACO,
 } from './config';
+import { temClasse } from './classes';
 import { DUETO_POR_ID } from './data/duetos';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
@@ -43,13 +49,13 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
 /** Quanto o alvo está vulnerável: vale para o grupo e para os toques. */
 export function multAlvo(s: GameState): number {
   const c = s.combate;
-  return (c.estilhaco > 0 ? MULT_ESTILHACO : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c);
+  return (c.estilhaco > 0 ? (temClasse(s, 'vidreira') ? VIDREIRA_ESTILHACO : MULT_ESTILHACO) : 1) * (c.atordoado > 0 ? MULT_ATORDOADO : 1) * (c.escudo > 0 ? MULT_ESCUDO : 1) * multRegra(c);
 }
 
 /** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
 export function dpsEfetivo(s: GameState): number {
   const c = s.combate;
-  const rufar = (c.rufar > 0 ? MULT_RUFAR : 1) * (c.roda > 0 ? MULT_RODA : 1);
+  const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
   return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1);
@@ -60,7 +66,7 @@ export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
   if (s.combate.aviso <= 0) return;
   s.combate.aviso = 0;
   s.combate.copiando = '';
-  s.combate.atordoado = ATORDOADO_S;
+  s.combate.atordoado = Math.max(s.combate.atordoado, ATORDOADO_S);
   s.estatisticas.golpesInterrompidos++;
   eventos.push({ tipo: 'golpeInterrompido' });
 }
@@ -70,8 +76,8 @@ export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
   return (HABILIDADES[id].recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio);
 }
 
-/** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. */
-export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[]): void {
+/** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. */
+export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[], noCompasso = false): void {
   const c = s.combate;
   const def = HABILIDADES[id];
   let dano = 0;
@@ -81,28 +87,41 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   interromperGolpe(s, eventos);
   switch (id) {
     case 'bruna':
-      c.rufar = def.duracaoS * forca;
+      c.rufar += def.duracaoS * forca; // soma ao da Sentinela
       break;
     case 'ravi':
-      c.certeira = def.duracaoS * forca;
+      c.certeira += def.duracaoS * forca;
       break;
     case 'lucia':
-      c.estilhaco = def.duracaoS * forca;
+      c.estilhaco += def.duracaoS * forca; // soma ao que veio do inimigo anterior
       break;
     case 'tome':
-      if (c.chefeTempoRestante !== null) c.chefeTempoRestante += SEGUNDOS_CORO * forca;
+      if (c.chefeTempoRestante === null) break;
+      c.chefeTempoRestante += SEGUNDOS_CORO * forca;
+      if (temClasse(s, 'mestre')) c.atordoado = Math.max(c.atordoado, MESTRE_ATORDOA_S * forca);
       break;
     case 'kira':
       c.dedoLeve = MULT_DEDO_LEVE * forca;
       break;
     case 'icaro':
       dano = calcularDPS(s, c.chefeTempoRestante !== null) * SEGUNDOS_ALVORADA * forca * multAlvo(s);
+      if (noCompasso && temClasse(s, 'arauto')) {
+        dano *= ARAUTO_MULT;
+        eventos.push({ tipo: 'classe', id: 'arauto' });
+      }
       c.hp = Math.max(0, c.hp - dano);
       break;
   }
   eventos.push({ tipo: 'habilidade', id, dano });
   responderDueto(s, id, forca, eventos);
   comecarCopia(s, id, eventos);
+}
+
+/** Sentinela: o Rufar entra junto com o chefe, sem gastar a recarga (rascunho mutável). */
+export function rufarDaSentinela(s: GameState, eventos: EventoJogo[]): void {
+  if (!temClasse(s, 'sentinela') || !habilidadeAprendida(s, 'bruna') || !lutando(s, 'bruna') || s.desafio === 'silencio') return;
+  s.combate.rufar = Math.max(s.combate.rufar, SENTINELA_RUFAR_S);
+  eventos.push({ tipo: 'classe', id: 'sentinela' });
 }
 
 /** Se o parceiro acabou de tocar, sai o dueto; se não, a habilidade fica como deixa para ele. */

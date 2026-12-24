@@ -4,7 +4,7 @@ import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -43,6 +43,15 @@ export function duetosTocadosIniciais(): Record<DuetoId, number> {
 export function desafiosIniciais(): Record<DesafioId, number> {
   const r = {} as Record<DesafioId, number>;
   for (const id of IDS_DESAFIOS) r[id] = 0;
+  return r;
+}
+
+export function classesIniciais(): Classes {
+  const r: Classes = { caminho: {} as Classes['caminho'], trocou: {} as Classes['trocou'] };
+  for (const id of IDS_HEROIS) {
+    r.caminho[id] = '';
+    r.trocou[id] = false;
+  }
   return r;
 }
 
@@ -108,6 +117,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     ecoAnterior: { dps: 0, andar: 0, herois: [] },
     camaras: { chaves: 0, niveis: { arma: 0, armadura: 0, amuleto: 0 }, semLendario: 0, luta: null },
     mercador: { volta: 0, visitas: 0, visita: null },
+    classes: classesIniciais(),
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,

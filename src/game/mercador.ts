@@ -13,6 +13,7 @@ import {
   SEGUNDOS_PRECO_CHAVE,
   TEMPO_ENTRE_MONSTROS_S,
 } from './config';
+import { temClasse } from './classes';
 import { clonarEstado } from './estado';
 import { calcularDPS } from './herois';
 import { efeitoItem, fragmentosDoItem, gerarItem, receberItem, type Rng } from './itens';
@@ -28,9 +29,10 @@ export function mercadorConhecido(s: GameState): boolean {
 /** Monta a banca de uma visita nova (rascunho mutável). */
 export function chegarMercador(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   const m = s.mercador;
-  const peca = gerarItem(s, recorde(s), false, rng, rng() < CHANCE_LENDARIA_MERCADOR ? 'lendario' : 'epico');
+  const sortear = () => gerarItem(s, recorde(s), false, rng, rng() < CHANCE_LENDARIA_MERCADOR ? 'lendario' : 'epico');
+  const peca = sortear();
   m.visitas++;
-  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, vista: false };
+  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, reserva: sortear(), reservaVendida: false, vista: false };
   m.volta = (MERCADOR_VOLTA_MIN_H + rng() * (MERCADOR_VOLTA_MAX_H - MERCADOR_VOLTA_MIN_H)) * 3600;
   eventos.push({ tipo: 'mercadorChegou' });
 }
@@ -73,16 +75,22 @@ export interface Venda {
   item: Item | null; // o que entrou na mochila
 }
 
-export function comprarPeca(estado: GameState): Venda {
+/** A peça a mais que ela guarda para a sócia. Só aparece com a Kira Negociante. */
+export function pecaReservada(s: GameState): Item | null {
+  const v = s.mercador.visita;
+  return v && !v.reservaVendida && temClasse(s, 'negociante') ? v.reserva : null;
+}
+
+export function comprarPeca(estado: GameState, reservada = false): Venda {
   const v = estado.mercador.visita;
-  if (!v || v.pecaVendida || estado.fragmentos < precoDaPeca(estado, v.peca)) return { estado, eventos: [], item: null };
+  const peca = reservada ? pecaReservada(estado) : v && !v.pecaVendida ? v.peca : null;
+  if (!peca || estado.fragmentos < precoDaPeca(estado, peca)) return { estado, eventos: [], item: null };
   const s = clonarEstado(estado);
-  const visita = s.mercador.visita!;
   const eventos: EventoJogo[] = [{ tipo: 'mercadorVendeu' }];
-  s.fragmentos -= precoDaPeca(estado, v.peca);
-  visita.pecaVendida = true;
+  s.fragmentos -= precoDaPeca(estado, peca);
+  s.mercador.visita![reservada ? 'reservaVendida' : 'pecaVendida'] = true;
   s.estatisticas.comprasMercador++;
-  const item = { ...visita.peca, novo: true };
+  const item = { ...peca, novo: true };
   receberItem(s, item, eventos, true);
   return { estado: s, eventos, item };
 }

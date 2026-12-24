@@ -3,6 +3,7 @@ import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
 import { AUSENCIAS } from './data/ausencias';
+import { caminhosDe } from './data/classes';
 import { DESAFIOS, IDS_DESAFIOS } from './data/desafios';
 import { VOZES } from './data/regente';
 import { DUETO_POR_ID, DUETOS } from './data/duetos';
@@ -62,7 +63,7 @@ function duetosValidos(fonte: unknown[]): DuetoId[] {
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
-  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, vista: v.vista === true };
+  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...v.reserva, novo: true } : null, reservaVendida: v.reservaVendida === true, vista: v.vista === true };
 }
 
 /**
@@ -143,6 +144,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   },
   // v12: mercadora (só campos novos; quem já passou do andar dela recebe a primeira visita logo)
   11: (s) => s,
+  // v13: classes dos heróis e a peça reservada da mercadora (só campos novos)
+  12: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -204,6 +207,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     cam.chaves = Math.floor(cam.chaves);
     cam.semLendario = Math.floor(cam.semLendario);
     for (const p of ['arma', 'armadura', 'amuleto'] as const) cam.niveis[p] = Math.floor(cam.niveis[p]);
+    for (const id of IDS_HEROIS) if (!caminhosDe(id).some((c) => c.id === estado.classes.caminho[id])) estado.classes.caminho[id] = '';
     estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
     estado.mercador.visitas = Math.floor(estado.mercador.visitas);
     estado.andarAtual = Math.floor(estado.andarAtual);

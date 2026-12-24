@@ -178,7 +178,17 @@ export interface VisitaMercador {
   pecaVendida: boolean;
   trocaFeita: boolean;
   chaveVendida: boolean;
+  reserva: Item | null; // a peça a mais, só para a sócia (Kira Negociante)
+  reservaVendida: boolean;
   vista: boolean; // a pessoa já abriu a banca
+}
+
+/** Os dois caminhos de cada herói. */
+export type ClasseId = 'capita' | 'sentinela' | 'solista' | 'batedor' | 'vidreira' | 'arcanista' | 'mestre' | 'capelao' | 'gatuna' | 'negociante' | 'arauto' | 'estandarte';
+
+export interface Classes {
+  caminho: Record<HeroiId, ClasseId | ''>; // '' = ainda não promovido
+  trocou: Record<HeroiId, boolean>; // já trocou de caminho nesta subida
 }
 
 export interface Mercador {
@@ -215,6 +225,7 @@ export interface GameState {
   ecoAnterior: EcoAnterior;
   camaras: Camaras;
   mercador: Mercador;
+  classes: Classes;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -255,6 +266,7 @@ export type EventoJogo =
   | { tipo: 'camaraPerdida'; porta: Slot; nivel: number; motivo: 'folego' | 'tempo'; restava: number }
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
   | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null; chave: boolean }
+  | { tipo: 'classe'; id: ClasseId }
   | { tipo: 'mercadorChegou' }
   | { tipo: 'mercadorVendeu' }
   | { tipo: 'conquista'; id: string }

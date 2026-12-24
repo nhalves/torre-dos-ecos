@@ -9,8 +9,10 @@ import {
   INTERVALO_REGENTE,
   MULT_HP_CHEFE,
   MULT_OURO_CHEFE,
+  NEGOCIANTE_OURO,
   PASSIVA_KIRA_OURO,
 } from './config';
+import { temClasse } from './classes';
 import { REGENTE, SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
@@ -46,7 +48,7 @@ export function ouroBaseInimigo(andar: number, chefe = ehAndarChefe(andar)): num
 
 /** Multiplicador de ouro por monstro: global × Kira × amuletos × Mercado. */
 export function multOuroMonstro(s: GameState): number {
-  const kira = s.herois.kira.nivel > 0 ? 1 + PASSIVA_KIRA_OURO : 1;
+  const kira = s.herois.kira.nivel > 0 ? 1 + (temClasse(s, 'negociante') ? NEGOCIANTE_OURO : PASSIVA_KIRA_OURO) : 1;
   return multOuroGlobal(s) * kira * multOuroAmuletos(s) * (1 + bonusVila(s, 'mercado'));
 }
 

@@ -85,6 +85,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.construcoes = construcoesIniciais();
   s.recargas = recargasIniciais();
   s.partituraRefeita = false;
+  for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   s.desafio = desafio;
   s.combate = combateInicial();
   iniciarInimigo(s);
