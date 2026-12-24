@@ -20,7 +20,11 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
   const [mostrar, setMostrar] = useState('');
   useEffect(() => {
     // no Poço das vozes as regras não valem, e na encruzilhada quem fala são as portas
-    if (calado || anterior.current === lugar) return;
+    if (calado) {
+      setMostrar('');
+      return;
+    }
+    if (anterior.current === lugar) return;
     anterior.current = lugar;
     setMostrar(lugar);
     const t = window.setTimeout(() => setMostrar(''), 5200);

@@ -2231,6 +2231,7 @@ body:has(.painel) .app .toasts {
 .na-encruzilhada .vida-bloco,
 .na-encruzilhada .alvo,
 .na-encruzilhada .estados,
+.na-encruzilhada .numeros,
 .na-encruzilhada .botao-refroes {
   visibility: hidden;
 }
