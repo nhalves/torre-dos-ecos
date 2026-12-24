@@ -1,6 +1,7 @@
 import {
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
+  BONUS_RONDA,
   MEMORIA_BONUS_RECARGA,
   MULT_ATORDOADO,
   MULT_CRITICO,
@@ -15,9 +16,10 @@ import {
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { dpsDoEco } from './ecoAnterior';
-import { emExpedicao } from './expedicoes';
-import { calcularDPS, chanceCritico } from './herois';
+import { calcularDPS, chanceCritico, lutando } from './herois';
 import { regiaoCompleta } from './memorias';
+import { rondando } from './partitura';
+import { bonusVila } from './vila';
 import { aliviarCalor, comecarCopia, multRegra } from './regras';
 import type { EventoJogo, GameState, HeroiId } from './types';
 
@@ -26,7 +28,7 @@ export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
 }
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
-  if (!habilidadeAprendida(s, id) || emExpedicao(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
+  if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
@@ -43,7 +45,7 @@ export function dpsEfetivo(s: GameState): number {
   const rufar = c.rufar > 0 ? MULT_RUFAR : 1;
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
-  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s);
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1);
 }
 
 /** Corta o golpe anunciado do chefe e o deixa atordoado (rascunho mutável). */
@@ -56,12 +58,17 @@ export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
   eventos.push({ tipo: 'golpeInterrompido' });
 }
 
+/** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
+export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
+  return (HABILIDADES[id].recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca'));
+}
+
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. */
 export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[]): void {
   const c = s.combate;
   const def = HABILIDADES[id];
   let dano = 0;
-  s.recargas[id] = def.recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1);
+  s.recargas[id] = recargaDaHabilidade(s, id);
   aliviarCalor(c, 'habilidade');
   s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);

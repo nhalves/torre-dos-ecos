@@ -14,6 +14,7 @@ import {
 import { REGENTE, SUFIXOS_TARDIOS, TEMAS, type ChefeDef } from './data/temas';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
+import { bonusVila } from './vila';
 import type { GameState } from './types';
 
 const HP_MAXIMO = 1e300;
@@ -43,10 +44,10 @@ export function ouroBaseInimigo(andar: number, chefe = ehAndarChefe(andar)): num
   return base * (chefe ? MULT_OURO_CHEFE : 1);
 }
 
-/** Multiplicador de ouro por monstro: global × Kira × amuletos. */
+/** Multiplicador de ouro por monstro: global × Kira × amuletos × Mercado. */
 export function multOuroMonstro(s: GameState): number {
   const kira = s.herois.kira.nivel > 0 ? 1 + PASSIVA_KIRA_OURO : 1;
-  return multOuroGlobal(s) * kira * multOuroAmuletos(s);
+  return multOuroGlobal(s) * kira * multOuroAmuletos(s) * (1 + bonusVila(s, 'mercado'));
 }
 
 export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(andar)): number {

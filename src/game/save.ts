@@ -2,6 +2,7 @@ import { MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
 import { IDS_HEROIS } from './data/herois';
+import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
 import type { Expedicao, GameState, Item } from './types';
@@ -11,6 +12,9 @@ type Obj = Record<string, unknown>;
 function ehObjeto(v: unknown): v is Obj {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
+
+/** Teto de segurança para notas sem limite: 2^60 Ecos é inalcançável jogando. */
+const NIVEL_NOTA_MAX = 60;
 
 const SLOTS = ['arma', 'armadura', 'amuleto'];
 
@@ -95,6 +99,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   4: (s) => s,
   // v6: desmontar automático, data do último backup e convite para instalar (só campos novos)
   5: (s) => s,
+  // v7: Partitura do Sino (as seis notas antigas mantêm id, nível e custo; as novas começam em 0)
+  6: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -146,6 +152,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (conf.desmontarAuto !== 'comum' && conf.desmontarAuto !== 'incomum') conf.desmontarAuto = 'nao';
     conf.volumeMusica = Math.min(1, conf.volumeMusica);
     conf.volumeEfeitos = Math.min(1, conf.volumeEfeitos);
+    for (const n of NOS_ECO) estado.arvoreEcos[n.id] = Math.min(n.max ?? NIVEL_NOTA_MAX, Math.floor(estado.arvoreEcos[n.id]));
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };

@@ -41,9 +41,9 @@ export function progressoDoAnel(t: number): number {
 }
 
 /** Cada anel aceita uma tentativa: quem bate sem parar não acerta por sorte. */
-export function tentar(t: number): Ritmo {
+export function tentar(t: number, janela?: number): Ritmo {
   if (Math.abs(t - ultimaTentativa) < periodo / 2) return 'normal';
-  const r = julgarToque(desvioDoAnel(t));
+  const r = julgarToque(desvioDoAnel(t), janela);
   if (r !== 'normal') {
     ultimaTentativa = t;
     ultimoRitmo = r;

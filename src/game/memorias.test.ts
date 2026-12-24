@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { VERSAO_SAVE } from './config';
 import { usarHabilidade } from './combate';
 import { COLECOES, MEMORIAS } from './data/memorias';
 import { CENAS } from './data/regente';
@@ -63,7 +64,7 @@ describe('memórias', () => {
     delete velho.combate.melodia;
     velho.versaoSave = 3;
     const r = desserializar(JSON.stringify(velho));
-    expect(r.ok && r.estado).toMatchObject({ versaoSave: 6, memorias: [], cenas: [] });
+    expect(r.ok && r.estado).toMatchObject({ versaoSave: VERSAO_SAVE, memorias: [], cenas: [] });
   });
 
   it('as cenas da Regente vêm em ordem, uma por chefe', () => {

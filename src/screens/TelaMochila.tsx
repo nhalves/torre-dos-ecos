@@ -109,7 +109,7 @@ export function TelaMochila() {
           <p className="texto-2">As peças da mochila viram fragmentos, que servem para melhorar as outras. O que os heróis usam não é afetado.</p>
           {RARIDADES.slice(0, 3).map((r) => {
             const lista = inventario.filter((i) => i.raridade === r);
-            const total = lista.reduce((t, i) => t + fragmentosDoItem(i), 0);
+            const total = lista.reduce((t, i) => t + fragmentosDoItem(estado, i), 0);
             return (
               <button key={r} className="linha-item" disabled={lista.length === 0} onClick={() => desmontarRaridade(r)}>
                 <span className={`cresce t-${r}`}>

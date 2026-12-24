@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { comprarConstrucao } from '../game/acampamento';
+import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { compassoAtivo } from '../game/compasso';
 import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
@@ -14,7 +14,8 @@ import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, m
 import { NOMES_RARIDADE } from '../game/data/itens';
 import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
-import { comprarNo, ecosAoPrestigiar, prestigiar } from '../game/prestigio';
+import { comprarNo, refazerPartitura } from '../game/partitura';
+import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
@@ -75,6 +76,7 @@ interface StoreJogo {
   animandoPrestigio: boolean;
   prestigiar: () => void;
   comprarNo: (id: NoEcoId) => void;
+  refazerPartitura: () => void;
   ganhosOffline: GanhosOffline | null;
   coletarOffline: () => void;
   voltarDeAusencia: (segundos: number) => void;
@@ -180,7 +182,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
     }, 1300);
     setTimeout(() => set({ animandoPrestigio: false }), 3000);
   },
-  comprarNo: (id) => aplicar(comprarNo(get().estado, id)),
+  comprarNo: (id) => {
+    const antes = get().estado;
+    const depois = comprarNo(antes, id);
+    if (depois !== antes) emitir({ tipo: 'compra' });
+    aplicar(depois);
+  },
+  refazerPartitura: () => aplicar(refazerPartitura(get().estado)),
   ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
   coletarOffline: () => {
     const g = get().ganhosOffline;
@@ -231,7 +239,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const sug = melhorCompra(get().estado, get().modoCompra);
     if (!sug?.podeComprar) return;
     if (sug.tipo === 'heroi') get().comprarHeroi(sug.id);
-    else get().comprarConstrucao(sug.id);
+    else if (sug.ateMarco) {
+      emitir({ tipo: 'compra' });
+      aplicar(comprarAteMarco(get().estado, sug.id));
+    } else get().comprarConstrucao(sug.id);
   },
   equiparMelhores: () => aplicar(equiparMelhores(get().estado)),
   equipar: (itemId, heroi) => aplicar(equipar(get().estado, itemId, heroi)),

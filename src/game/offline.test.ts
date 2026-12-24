@@ -5,11 +5,11 @@ import { hpMonstro, ouroInimigo } from './monstros';
 import { aplicarGanhosOffline, calcularGanhosOffline, limiteOfflineS, tempoFora } from './offline';
 
 describe('ganhos offline', () => {
-  it('limite de 8 h, +2 h por Paciência', () => {
+  it('limite de 8 h, +4 h por Paciência', () => {
     const s = criarEstadoInicial(0);
     expect(limiteOfflineS(s)).toBe(8 * 3600);
     s.arvoreEcos.paciencia = 4;
-    expect(limiteOfflineS(s)).toBe(16 * 3600);
+    expect(limiteOfflineS(s)).toBe(24 * 3600);
   });
   it('relógio voltando não dá ganho', () => {
     expect(tempoFora(1000, 5000)).toBe(0);

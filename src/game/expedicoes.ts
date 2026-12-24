@@ -3,6 +3,7 @@ import { BONUS_LEMBRANCAS, EXPEDICAO_ANDAR, EXPEDICAO_BONUS_COMPLETO } from './c
 import { DESTINO_POR_ID, LEMBRANCAS, type LembrancaDef } from './data/viagens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { multFragmentos, velocidadeViagem } from './vila';
 import type { DestinoId, EventoJogo, Expedicao, GameState, HeroiId } from './types';
 
 type Rng = () => number;
@@ -35,9 +36,10 @@ export function enviarExpedicao(estado: GameState, destino: DestinoId, heroi: He
 /** Passa o tempo das viagens, com o jogo aberto ou fechado (rascunho mutável). */
 export function passarExpedicoes(s: GameState, dt: number, eventos: EventoJogo[]): void {
   if (!(dt > 0)) return;
+  const passou = dt * velocidadeViagem(s);
   for (const e of s.expedicoes) {
     if (e.resta <= 0) continue;
-    e.resta = Math.max(0, e.resta - dt);
+    e.resta = Math.max(0, e.resta - passou);
     if (e.resta <= 0) eventos.push({ tipo: 'expedicaoVoltou', heroi: e.heroi, destino: e.destino });
   }
 }
@@ -55,7 +57,7 @@ export function multLembrancas(s: GameState, id: HeroiId): number {
 export function fragmentosDaViagem(s: GameState, destino: DestinoId, id: HeroiId): number {
   const recorde = Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
   const extra = proximaLembranca(s, id) ? 1 : 1 + EXPEDICAO_BONUS_COMPLETO;
-  return Math.max(1, Math.round((5 + recorde / 3) * DESTINO_POR_ID[destino].fragmentos * extra));
+  return Math.max(1, Math.round((5 + recorde / 3) * DESTINO_POR_ID[destino].fragmentos * extra * multFragmentos(s)));
 }
 
 /**

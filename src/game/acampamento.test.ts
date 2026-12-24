@@ -66,8 +66,8 @@ describe('acampamento', () => {
     expect(calcularOuroPorSegundo(s)).toBeCloseTo(5);
     s.ecos = 10; // ×1,05 por Eco
     expect(calcularOuroPorSegundo(s)).toBeCloseTo(5 * 1.05 ** 10);
-    s.arvoreEcos.ganancia = 1; // ×1,25
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(5 * 1.05 ** 10 * 1.25);
+    s.arvoreEcos.ganancia = 1; // ×1,25, e o Eco gasto continua valendo
+    expect(calcularOuroPorSegundo(s)).toBeCloseTo(5 * 1.05 ** 11 * 1.25);
   });
   it('o tick gera ouro do acampamento', () => {
     const s = criarEstadoInicial(0);

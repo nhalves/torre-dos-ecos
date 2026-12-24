@@ -1,10 +1,11 @@
 import { calcularOuroPorSegundo } from './acampamento';
-import { HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
+import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
 import { clonarEstado } from './estado';
 import { passarExpedicoes } from './expedicoes';
 import { calcularDPS } from './herois';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
+import { bonusVila } from './vila';
 import type { GameState } from './types';
 
 export interface GanhosOffline {
@@ -32,21 +33,22 @@ function seguro(n: number): number {
 }
 
 /**
- * Ganhos offline (GDD §9): ouro do acampamento × tempo + 50% do ouro dos monstros que o grupo
+ * Ganhos offline (GDD §9): ouro do acampamento × tempo + 50% (mais com Sonho) do ouro dos monstros que o grupo
  * derrotaria no andar atual, sem subir de andar e sem gerar itens.
  */
 export function calcularGanhosOffline(s: GameState, segundosFora: number): GanhosOffline {
   const limiteS = limiteOfflineS(s);
   const segundos = Math.min(seguro(segundosFora), limiteS);
-  const ouroAcampamento = seguro(calcularOuroPorSegundo(s) * segundos);
+  const fogueira = 1 + bonusVila(s, 'fogueira');
+  const ouroAcampamento = seguro(calcularOuroPorSegundo(s) * segundos * fogueira);
   // usa o monstro normal do andar atual (mesmo se for andar de chefe)
-  const dps = calcularDPS(s);
+  const dps = calcularDPS(s) * (s.arvoreEcos.ronda > 0 ? 1 + BONUS_RONDA : 1);
   let abates = 0;
   let ouroCombate = 0;
   if (dps > 0 && segundos > 0) {
     const tempoPorAbate = hpMonstro(s.andarAtual) / dps + TEMPO_ENTRE_MONSTROS_S;
     abates = Math.floor(segundos / tempoPorAbate);
-    ouroCombate = seguro(abates * ouroInimigo(s, s.andarAtual, false) * OFFLINE_FRACAO_COMBATE);
+    ouroCombate = seguro(abates * ouroInimigo(s, s.andarAtual, false) * (OFFLINE_FRACAO_COMBATE + BONUS_SONHO * s.arvoreEcos.sonho) * fogueira);
   }
   return {
     segundosFora: seguro(segundosFora),

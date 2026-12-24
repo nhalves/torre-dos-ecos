@@ -133,3 +133,11 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Cópia do save em arquivo, com a data da última cópia na confirmação do Sino e nas Configurações. O convite para instalar aparece uma vez, depois do primeiro chefe. No iPhone ele avisa que o jogo instalado tem um progresso separado do Safari.
 - Entre 1100 e 1599 px de largura o painel da luta usa duas linhas; a faixa única cortava o preço em 1366 px.
 - Save versão 6: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v6`.
+
+## Versão 2.2 — Partitura do Sino e Vila útil
+- Eco gasto continua multiplicando (`ecosAcumulados`), então comprar nunca enfraquece. O total gasto é calculado pelos níveis, por isso saves antigos recebem de volta o efeito dos Ecos que já tinham usado. As seis notas antigas mantêm id, nível e custo.
+- Simulação de 10 subidas de 1 h: sem partitura, andar 140 (parado) e 160 (ativo). Com ela: Vigília 180, Compasso 189, Estrada 160 (sem contar o tempo fora). Os três solos foram medidos para valer perto de +50% de dano.
+- A devolução de fragmentos de melhorias não recebe o bônus da Mina, senão melhorar e desmontar daria lucro.
+- Horta e Passo leve mudam a velocidade do tempo de viagem, não a duração gravada, para o save continuar igual.
+- "Melhor compra" pode sugerir ir direto ao próximo marco de uma construção. A simulação passou a usar essa mesma sugestão; com ela, a 1ª subida leva uns 36 min até o andar 30 (a 2.1, medida do mesmo jeito, 35 min), e a meta do teste virou 30–50 min.
+- Save versão 7: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v7`.

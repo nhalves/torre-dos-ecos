@@ -65,7 +65,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
             >
               <span>Desmontar</span>
               <span className="preco">
-                <Icone nome="fragmento" tam={16} /> +{fmt(fragmentosDoItem(item))}
+                <Icone nome="fragmento" tam={16} /> +{fmt(fragmentosDoItem(estado, item))}
               </span>
             </button>
           )}

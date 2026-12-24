@@ -1,16 +1,14 @@
 // Simulação headless de um jogador "razoável", usada para balancear o jogo (fase 9).
-import { calcularOuroPorSegundo, comprarConstrucao, ofertaConstrucao, producaoBase } from './acampamento';
+import { calcularOuroPorSegundo, comprarAteMarco, comprarConstrucao } from './acampamento';
 import { compassoAtivo } from './compasso';
 import { desafiarChefe, tocarInimigo, tocarSino } from './combate';
-import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
-import { calcularDPS, comprarNiveisHeroi, ofertaHeroi } from './herois';
+import { calcularDPS, comprarNiveisHeroi } from './herois';
 import { desmontarRaridade, diferencaAoEquipar, equipar } from './itens';
 import { recolherMemoria } from './memorias';
-import { hpMonstro, ouroInimigo } from './monstros';
-import { multOuroGlobal } from './multiplicadores';
 import { prestigiar } from './prestigio';
+import { melhorCompra } from './sugestao';
 import { tick } from './tick';
 import type { GameState, HeroiId } from './types';
 
@@ -43,40 +41,12 @@ function rngComSemente(semente: number): () => number {
   };
 }
 
-/** Renda estimada de combate por segundo no andar atual. */
-function rendaCombate(s: GameState): number {
-  const dps = calcularDPS(s);
-  if (dps <= 0) return 0;
-  const tempoAbate = hpMonstro(s.andarAtual) / dps + 0.25;
-  return ouroInimigo(s, s.andarAtual, false) / tempoAbate;
-}
-
-/** Faz a melhor compra pelo critério de "tempo de retorno". Retorna false se nada foi comprado. */
-function comprarMelhor(s: GameState, travado: boolean): GameState | null {
-  const renda = rendaCombate(s);
-  const dps = calcularDPS(s);
-  let melhor: { retorno: number; aplicar: () => GameState } | null = null;
-
-  for (const h of HEROIS) {
-    const o = ofertaHeroi(s, h.id, 1);
-    if (o.quantidade <= 0) continue;
-    const teste = structuredClone(s);
-    teste.herois[h.id].nivel += 1;
-    const ganhoRel = dps > 0 ? (calcularDPS(teste) - dps) / dps : 1;
-    // DPS vale renda de combate e progresso; travado no chefe vale o dobro
-    const ganho = Math.max(1e-9, renda * ganhoRel * (travado ? 3 : 1.5));
-    const retorno = o.custo / ganho;
-    if (!melhor || retorno < melhor.retorno) melhor = { retorno, aplicar: () => comprarNiveisHeroi(s, h.id as HeroiId, 1) };
-  }
-  for (const c of CONSTRUCOES) {
-    const o = ofertaConstrucao(s, c.id, 1);
-    const ganho = (producaoBase(c.id, s.construcoes[c.id] + 1) - producaoBase(c.id, s.construcoes[c.id])) * multOuroGlobal(s);
-    const retorno = o.custo / Math.max(1e-9, ganho);
-    if (!melhor || retorno < melhor.retorno) melhor = { retorno, aplicar: () => comprarConstrucao(s, c.id, 1) };
-  }
-  if (!melhor) return null;
-  const novo = melhor.aplicar();
-  return novo === s ? null : novo;
+/** Compra o que o botão "Melhor compra" sugere. Retorna null se nada cabe no bolso. */
+function comprarSugestao(s: GameState): GameState | null {
+  const sug = melhorCompra(s);
+  if (!sug?.podeComprar) return null;
+  if (sug.tipo === 'heroi') return comprarNiveisHeroi(s, sug.id, 1);
+  return sug.ateMarco ? comprarAteMarco(s, sug.id) : comprarConstrucao(s, sug.id, 1);
 }
 
 function equiparMelhores(s: GameState): GameState {
@@ -125,7 +95,7 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     const travado = !s.combate.autoSubir;
     // gasta o ouro (algumas compras por segundo)
     for (let i = 0; i < 20; i++) {
-      const n = comprarMelhor(s, travado);
+      const n = comprarSugestao(s);
       if (!n) break;
       s = n;
     }

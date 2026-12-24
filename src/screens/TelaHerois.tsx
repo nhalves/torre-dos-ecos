@@ -6,8 +6,7 @@ import { useFormato } from '../components/useFormato';
 import { proximoMarco } from '../game/acampamento';
 import { MARCOS_HEROI } from '../game/config';
 import { HEROIS } from '../game/data/herois';
-import { emExpedicao } from '../game/expedicoes';
-import { calcularDPS, danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
+import { calcularDPS, danoHeroi, lutando, multDanoGlobal, ofertaHeroi } from '../game/herois';
 import { formatarTempo } from '../game/format';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -21,7 +20,7 @@ export function TelaHerois() {
   const [ficha, setFicha] = useState<HeroiId | null>(null);
   const mult = multDanoGlobal(estado);
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0);
-  const somaDano = HEROIS.reduce((t, h) => t + (emExpedicao(estado, h.id) ? 0 : danoHeroi(estado, h.id)), 0);
+  const somaDano = HEROIS.reduce((t, h) => t + (lutando(estado, h.id) ? danoHeroi(estado, h.id) : 0), 0);
 
   return (
     <section className="tela">

@@ -51,7 +51,7 @@ describe('heróis', () => {
     s.ecos = 2;
     s.arvoreEcos.furia = 1;
     s.conquistas = ['a', 'b'];
-    expect(multDanoGlobal(s)).toBeCloseTo(1.05 ** 2 * 1.25 * 1.02);
+    expect(multDanoGlobal(s)).toBeCloseTo(1.05 ** 3 * 1.25 * 1.02);
   });
   it('DPS nunca é NaN ou infinito', () => {
     const s = criarEstadoInicial(0);

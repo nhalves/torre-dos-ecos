@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calcularOuroPorSegundo } from './acampamento';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS } from './herois';
-import { comprarNo, custoNo, ecosAoPrestigiar, ecosPorAndar, podeComprarNo,
-  efeitoDaCompra,
-  valeComprarNo, prestigiar, prestigioLiberado, proximoAndarComMaisEcos } from './prestigio';
+import { ecosAoPrestigiar, ecosPorAndar, prestigiar, prestigioLiberado, proximoAndarComMaisEcos } from './prestigio';
 import type { Item } from './types';
 
 const arma: Item = { id: 'a', nome: 'Espada', slot: 'arma', raridade: 'raro', andar: 30, melhoria: 1, novo: false };
@@ -63,7 +61,7 @@ describe('prestígio', () => {
     expect(r.construcoes.mina).toBe(0);
     expect(r.combate.hp).toBe(10);
   });
-  it('cada Eco não gasto multiplica dano e ouro por 1,05, com freio depois de 100', () => {
+  it('cada Eco multiplica dano e ouro por 1,05, com freio depois de 100', () => {
     const s = criarEstadoInicial(0);
     s.construcoes.fogueira = 2;
     const dps = calcularDPS(s);
@@ -75,38 +73,6 @@ describe('prestígio', () => {
     expect(calcularDPS(s) / dps).toBeCloseTo(1.05 ** 100, 5);
     s.ecos = 400;
     expect(calcularDPS(s) / dps / 1.05 ** 200).toBeCloseTo(1);
-  });
-  it('árvore: custo 1, 2, 4, 8 e limites', () => {
-    expect([0, 1, 2, 3].map(custoNo)).toEqual([1, 2, 4, 8]);
-    let s = criarEstadoInicial(0);
-    s.ecos = 100;
-    s = comprarNo(s, 'ganancia');
-    s = comprarNo(s, 'ganancia');
-    expect(s.arvoreEcos.ganancia).toBe(2);
-    expect(s.ecos).toBe(97);
-    for (let i = 0; i < 10; i++) s = comprarNo(s, 'paciencia');
-    expect(s.arvoreEcos.paciencia).toBe(4);
-    expect(podeComprarNo(s, 'paciencia')).toBe(false);
-    const pobre = { ...s, ecos: 0 };
-    expect(comprarNo(pobre, 'furia')).toBe(pobre);
-  });
-  it('compra que enfraquece o grupo não ganha destaque', () => {
-    const s = criarEstadoInicial(0);
-    s.ecos = 16;
-    expect(efeitoDaCompra(s, 'furia').dano).toBeCloseTo(1.25 / 1.05);
-    expect(efeitoDaCompra(s, 'furia').ouro).toBeCloseTo(1 / 1.05);
-    expect(valeComprarNo(s, 'furia')).toBe(true);
-    s.arvoreEcos.furia = 3;
-    expect(podeComprarNo(s, 'furia')).toBe(true);
-    expect(efeitoDaCompra(s, 'furia').dano).toBeLessThan(1);
-    expect(valeComprarNo(s, 'furia')).toBe(false);
-    // o efeito mostrado é o que a compra faz de verdade
-    const e = efeitoDaCompra(s, 'furia');
-    expect(calcularDPS(comprarNo(s, 'furia')) / calcularDPS(s)).toBeCloseTo(e.dano);
-    s.arvoreEcos.paciencia = 1;
-    expect(valeComprarNo(s, 'paciencia')).toBe(true); // custa 2 Ecos, menos de 10% da força
-    s.arvoreEcos.paciencia = 3;
-    expect(valeComprarNo(s, 'paciencia')).toBe(false);
   });
   it('Herança e Salto mudam o começo da run', () => {
     const s = criarEstadoInicial(0);

@@ -5,10 +5,11 @@ import { Icone } from '../components/Icone';
 import { SeletorCompra } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
 import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase, proximoMarco } from '../game/acampamento';
-import { FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
+import { BONUS_VILA, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from '../game/data/construcoes';
 import { expedicoesLiberadas } from '../game/expedicoes';
 import { multOuroGlobal } from '../game/multiplicadores';
+import { nivelVila, textoUtilidade } from '../game/vila';
 import type { ConstrucaoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
@@ -51,6 +52,7 @@ export function TelaVila() {
   const c = CONSTRUCAO_POR_ID[escolhida];
   const revelada = construcaoRevelada(estado, escolhida);
   const qtd = estado.construcoes[escolhida];
+  const nivel = nivelVila(qtd);
   const o = ofertaConstrucao(estado, escolhida, modo);
   const marco = proximoMarco(qtd, MARCOS_CONSTRUCAO);
   const rende = producaoBase(escolhida, qtd) * mult;
@@ -112,15 +114,16 @@ export function TelaVila() {
                 )}
               </span>
             </div>
-            {marco !== null ? (
+            <div className="vila-util">
+              <Icone nome={c.icone} tam={18} /> {textoUtilidade(escolhida, Math.max(1, nivel))}
+            </div>
+            {qtd > 0 && marco !== null && (
               <div className="heroi-marco">
                 <span className="barra-mini">
                   <span style={{ width: `${(qtd / marco) * 100}%` }} />
                 </span>
-                {qtd} de {marco} para render ×2
+                {qtd} de {marco} para {Math.round(BONUS_VILA[escolhida] * (nivel + 1) * 100)}% e render ×2
               </div>
-            ) : (
-              <div className="texto-2">{qtd} unidades, todos os bônus alcançados</div>
             )}
             <div className="vila-compra">
               <SeletorCompra />

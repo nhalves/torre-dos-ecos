@@ -9,9 +9,9 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
-import { emExpedicao } from '../game/expedicoes';
+import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
-import { tempoChefe } from '../game/herois';
+import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { golpeAtual, regraDoAndar } from '../game/regras';
 import type { GameState, GolpeId, HeroiId } from '../game/types';
@@ -93,7 +93,7 @@ export function Cena() {
   const derrotados = useJogo((s) => s.estado.estatisticas.monstrosDerrotados);
   const surgindo = useJogo((s) => s.estado.combate.espera > 0);
   const chefe = useJogo((s) => s.estado.combate.chefeTempoRestante !== null);
-  const presentes = useJogo((s) => IDS_HEROIS.filter((id) => s.estado.herois[id].nivel > 0 && !emExpedicao(s.estado, id)).join(' '));
+  const presentes = useJogo((s) => IDS_HEROIS.filter((id) => lutando(s.estado, id)).join(' '));
   const ensinar = useJogo((s) => dica(s.estado));
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
@@ -157,7 +157,7 @@ export function Cena() {
       const t = agora / 1000;
       if (s.combate.espera <= 0 && s.combate.sumido <= 0) {
         for (const id of IDS_HEROIS) {
-          if (s.herois[id].nivel === 0 || emExpedicao(s, id) || t < proximoGolpe[id]) continue;
+          if (!lutando(s, id) || t < proximoGolpe[id]) continue;
           proximoGolpe[id] = t + CADENCIA_S[id] * (0.85 + Math.random() * 0.3) * (s.combate.rufar > 0 ? 0.45 : 1);
           const critico = s.combate.certeira > 0;
           const cor = critico ? '#ffd27a' : COR_HEROI[id];
@@ -273,7 +273,7 @@ export function Cena() {
       } else if (e.tipo === 'nota' && !e.certa) {
         const c = centro();
         flutuarRef.current('desafinou', c.x, c.y + 40, 'aviso-curto');
-      } else if (e.tipo === 'melodia') {
+      } else if (e.tipo === 'melodia' || e.tipo === 'notaCheia') {
         const c = centro();
         p.explosao(c.x, c.y, '#a8ecff', 60, 2.2);
         flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'perfeito grito');
@@ -302,7 +302,7 @@ export function Cena() {
   };
 
   const atacar = (x: number, y: number, t: number) => {
-    const r = useJogo.getState().tocar(tentar(t));
+    const r = useJogo.getState().tocar(tentar(t, janelaDoCompasso(useJogo.getState().estado)));
     if (r.dano <= 0) {
       if (useJogo.getState().estado.combate.sumido > 0) flutuar('sumiu', x, y - 18, 'aviso-curto');
       return;

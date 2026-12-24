@@ -575,6 +575,7 @@
 }
 
 .predio-placa {
+  z-index: 1;
   position: absolute;
   left: 50%;
   top: 87%;
@@ -619,6 +620,14 @@
   margin: 0;
 }
 
+.vila-util {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--eco);
+}
+
 .vila-compra {
   display: flex;
   gap: 8px;
@@ -640,21 +649,25 @@
 /* ---------- Sino ---------- */
 .tela-sino {
   flex: 1 0 auto;
+  gap: 9px;
 }
 
-.sino-ondas {
-  position: relative;
-  aspect-ratio: 390 / 375;
-  margin: -14px -12px 0;
-  overflow: hidden;
+.sino-cabeca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sino-cabeca p {
+  margin: 2px 0 0;
+}
+
+.sino-cabeca .sino-parado {
+  width: 58px;
 }
 
 .sino-parado {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 37%;
-  margin-left: -18.5%;
+  flex: none;
   transform-origin: 50% 6%;
   animation: balanco 5s ease-in-out infinite;
 }
@@ -669,54 +682,72 @@
   }
 }
 
-.onda {
-  position: absolute;
-  left: 50%;
-  top: 18%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 2px solid var(--eco);
+.sino-estreia {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: auto 0;
+  padding: 0 8px;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.o1 {
-  width: 62%;
-  opacity: 0.55;
+.sino-estreia .sino-parado {
+  width: min(48%, 200px);
 }
 
-.o2 {
-  width: 96%;
-  opacity: 0.32;
+.sino-estreia p {
+  margin: 0;
 }
 
-.o3 {
-  width: 136%;
-  opacity: 0.18;
+.caminho h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 0;
+  font: 600 21px/1.1 var(--titulo);
+}
+
+.caminho h3 small {
+  font: 500 15px/1.2 'Alegreya Sans', sans-serif;
+  color: var(--texto-2);
+}
+
+/* as cinco linhas da pauta passam atrás das notas */
+.caminho-notas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 4px -12px 0;
+  padding: 0 6px;
+  background: repeating-linear-gradient(rgba(159, 240, 200, 0.2) 0 1px, transparent 1px 10px) 0 12px / 100% 41px no-repeat;
 }
 
 .no {
-  position: absolute;
-  transform: translate(-50%, -32px);
-  padding: 0;
+  padding: 4px 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  font-size: 16px;
+  gap: 1px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--texto-2);
-  text-shadow: 0 0 6px var(--fundo), 0 0 6px var(--fundo);
 }
 
 .no-bola {
   position: relative;
-  width: 62px;
-  height: 62px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--fundo-2);
   box-shadow: inset 0 0 0 2px var(--borda);
+}
+
+.no.solo .no-bola {
+  border-radius: 16px;
 }
 
 .no.aceso {
@@ -729,53 +760,82 @@
   box-shadow: inset 0 0 0 2px var(--eco);
 }
 
+.no.solo.aceso .no-bola {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
 .no.cabe .no-bola {
   box-shadow: inset 0 0 0 2px var(--dourado);
 }
 
 .no.escolhido .no-bola {
   outline: 2px solid var(--texto);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .no-nivel {
   position: absolute;
-  right: -5px;
+  right: -6px;
   bottom: -2px;
-  min-width: 24px;
+  min-width: 22px;
   padding: 0 5px;
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--eco);
   color: var(--fundo);
   font-size: 15px;
   font-weight: 800;
-  line-height: 22px;
-  text-shadow: none;
+  line-height: 21px;
+}
+
+.no-nivel.cheio {
+  background: var(--texto);
 }
 
 .no-ficha {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 84px;
+  min-height: 92px;
   padding: 10px 12px;
   border-radius: var(--raio);
   background: var(--fundo-2);
 }
 
 .no-ficha strong {
-  font: 600 24px/1 var(--titulo);
+  font: 600 22px/1.1 var(--titulo);
 }
 
-.sino-nota {
-  margin: 0;
+.no-ganho::first-letter {
+  text-transform: uppercase;
+}
+
+.no-ficha small {
+  margin-left: 8px;
+  font: 500 15px/1 'Alegreya Sans', sans-serif;
+  color: var(--texto-2);
+}
+
+.no-ficha .botao {
+  flex: none;
+}
+
+.sino-refazer {
+  gap: 12px;
+}
+
+.sino-refazer .botao {
+  flex: none;
 }
 
 .sino-pe {
   position: sticky;
   bottom: -16px;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
   margin: auto -12px -16px;
-  padding: 10px 12px 12px;
+  padding: 8px 12px 12px;
   background: var(--fundo);
 }
 
@@ -1595,60 +1655,23 @@
   height: 78%;
 }
 
-/* ---------- Sino: efeito real da compra ---------- */
-.no-efeito {
-  display: block;
-  margin-top: 4px;
-}
-
-.no-efeito strong {
-  font: inherit;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.negativo {
-  color: var(--vermelho);
-}
-
-/* Celular deitado: sino à esquerda, os seis bônus em duas linhas ao lado */
+/* Celular deitado: só a ficha da nota acompanha a rolagem */
 @media (max-height: 560px) and (orientation: landscape) {
-  .sino-ondas {
-    aspect-ratio: auto;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 0.8fr 1fr 1fr 1fr;
-    gap: 6px 4px;
-    align-items: center;
-    justify-items: center;
-    overflow: visible;
+  .sino-pe {
+    display: contents;
   }
 
-  .sino-ondas .onda {
+  .no-ficha {
+    position: sticky;
+    bottom: -16px;
+    z-index: 1;
+    min-height: 0;
+    padding: 6px 12px 8px;
+    box-shadow: 0 0 0 12px var(--fundo);
+  }
+
+  .sino-cabeca .sino-parado {
     display: none;
-  }
-
-  .sino-parado {
-    position: static;
-    grid-row: 1 / 3;
-    width: 100%;
-    max-width: 70px;
-    margin: 0;
-  }
-
-  .sino-ondas .no {
-    position: static;
-    transform: none;
-    font-size: 14px;
-  }
-
-  .no-bola {
-    width: 48px;
-    height: 48px;
-  }
-
-  .sino-ondas .no.escolhido .no-bola {
-    outline-offset: 1px;
   }
 }
 

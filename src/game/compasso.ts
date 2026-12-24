@@ -14,9 +14,9 @@ export function compassoAtivo(s: GameState): boolean {
  * Julga um toque pelo momento em que caiu.
  * `desvio` = segundos até o fechamento mais próximo do anel (negativo = ainda vai fechar).
  */
-export function julgarToque(desvio: number): Ritmo {
+export function julgarToque(desvio: number, janela = JANELA_PERFEITO_S): Ritmo {
   if (!Number.isFinite(desvio)) return 'normal';
-  if (Math.abs(desvio) <= JANELA_PERFEITO_S) return 'perfeito';
+  if (Math.abs(desvio) <= janela) return 'perfeito';
   if (desvio < 0 && desvio >= -JANELA_CEDO_S) return 'cedo';
   return 'normal';
 }

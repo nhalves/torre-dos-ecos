@@ -7,6 +7,7 @@ import { HEROIS, HEROI_POR_ID } from '../../game/data/herois';
 import { DESTINOS, LEMBRANCAS, type DestinoDef } from '../../game/data/viagens';
 import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaLembranca } from '../../game/expedicoes';
 import { formatarTempo } from '../../game/format';
+import { velocidadeViagem } from '../../game/vila';
 import type { HeroiId } from '../../game/types';
 import { useJogo } from '../../store/jogo';
 
@@ -15,7 +16,7 @@ export function Expedicoes() {
   const ler = useJogo((s) => s.ler);
   return (
     <>
-      <p className="texto-2">Quem viaja não luta até voltar, mas o tempo passa também com o jogo fechado.</p>
+      <p className="texto-2">{estado.arvoreEcos.caravana > 0 ? 'Com a Caravana, quem viaja continua lutando. O' : 'Quem viaja não luta até voltar. O'} tempo passa também com o jogo fechado.</p>
       {DESTINOS.map((d) => (
         <Destino key={d.id} d={d} />
       ))}
@@ -63,6 +64,7 @@ function Destino({ d }: { d: DestinoDef }) {
   const voltou = e !== null && e.resta <= 0;
   const heroi = escolhido && podeViajar(estado, escolhido) ? escolhido : null;
   const total = d.horas * 3600;
+  const velocidade = velocidadeViagem(estado);
   return (
     <section className={`destino ${voltou ? 'voltou' : ''}`}>
       <header style={{ backgroundImage: `url(${arte(`viagem-${d.id}`)})` }}>
@@ -70,13 +72,13 @@ function Destino({ d }: { d: DestinoDef }) {
           <strong>{d.nome}</strong>
           <span>{d.descricao}</span>
         </div>
-        <b>{d.horas} h</b>
+        <b>{formatarTempo(total / velocidade)}</b>
         {e && <img className="destino-viajante" style={{ left: `${8 + 74 * (1 - e.resta / total)}%` }} src={arte(`heroi-${e.heroi}`)} alt="" />}
       </header>
       {e ? (
         <div className="destino-corpo linha-entre">
           <div className="cresce">
-            <strong>{voltou ? `${HEROI_POR_ID[e.heroi].nome} voltou` : `${HEROI_POR_ID[e.heroi].nome} volta em ${formatarTempo(Math.max(60, e.resta))}`}</strong>
+            <strong>{voltou ? `${HEROI_POR_ID[e.heroi].nome} voltou` : `${HEROI_POR_ID[e.heroi].nome} volta em ${formatarTempo(Math.max(60, e.resta / velocidade))}`}</strong>
             <div className="barra-mini grossa">
               <div style={{ width: `${(1 - e.resta / total) * 100}%` }} />
             </div>

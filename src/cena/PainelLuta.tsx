@@ -1,14 +1,15 @@
 import { arte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { MONSTROS_POR_ANDAR } from '../game/config';
+import { BONUS_RONDA, MONSTROS_POR_ANDAR } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { habilidadeAprendida } from '../game/habilidades';
 import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
-import { calcularDPS, ofertaHeroi } from '../game/herois';
+import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
 import { ehAndarChefe } from '../game/monstros';
+import { rondando } from '../game/partitura';
 import { melhorCompra } from '../game/sugestao';
 import type { ModoCompra } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -58,6 +59,7 @@ export function PainelLuta() {
         <div className="luta-dano">
           <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">dano/s</span>
           {dpsDoEco(estado) > 0 && <span className="luta-eco">+{fmt(dpsDoEco(estado))} eco</span>}
+          {rondando(estado) && <span className="luta-eco">Ronda +{BONUS_RONDA * 100}%</span>}
         </div>
         {HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
           <button
@@ -99,7 +101,7 @@ export function PainelLuta() {
           return (
             <button
               key={h.id}
-              className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${emExpedicao(estado, h.id) ? 'viajando' : ''}`}
+              className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${nivel > 0 && !lutando(estado, h.id) ? 'viajando' : ''}`}
               aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
               aria-disabled={!o.podeComprar}
               {...aoAcionar(() => o.podeComprar && comprarHeroi(h.id))}

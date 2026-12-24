@@ -4,14 +4,14 @@ import {
   CURA_FRACAO,
   ENGOLIR_S,
   ESCUDO_S,
-  FORCA_AUTOMATICA,
   INTERVALO_GOLPE_S,
   MAX_ABATES_POR_PASSO,
   MONSTROS_POR_ANDAR,
   MULT_CRITICO,
-  MULT_PERFEITO,
+  NOTA_CHEIA_A_CADA,
   PRIMEIRO_GOLPE_S,
-  SEQUENCIA_MAX,
+  RONDA_ESPERA_S,
+  SEGUNDOS_NOTA_CHEIA,
   SILENCIO_S,
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
@@ -22,6 +22,7 @@ import { aplicarHabilidade, dpsEfetivo, escolherAutomatica, habilidadeAprendida,
 import { chanceCritico, danoToque, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
+import { forcaAutomatica, multAcerto, rondando, sequenciaMax } from './partitura';
 import { proximaCena } from './memorias';
 import { ganharOuro } from './ouro';
 import { forcaDoEco } from './ecoAnterior';
@@ -138,7 +139,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     }
     const auto = escolherAutomatica(s);
     if (auto) {
-      aplicarHabilidade(s, auto, FORCA_AUTOMATICA, eventos);
+      aplicarHabilidade(s, auto, forcaAutomatica(s), eventos);
       if (c.hp <= 0) derrotarInimigo(s, rng, eventos);
       continue;
     }
@@ -147,6 +148,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     let trecho = t;
     for (const d of DURACOES) if (c[d] > 0) trecho = Math.min(trecho, c[d]);
     trecho = Math.min(trecho, ateMudarRegra(s));
+    if (s.arvoreEcos.ronda > 0 && !rondando(s)) trecho = Math.min(trecho, RONDA_ESPERA_S - c.quieto);
     if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
     if (chefe) trecho = Math.min(trecho, c.chefeTempoRestante as number, c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
     const tempoMatar = dps > 0 ? c.hp / dps : Infinity;
@@ -154,6 +156,8 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (venceu) trecho = tempoMatar;
 
     t -= trecho;
+    c.quieto = Math.min(RONDA_ESPERA_S, c.quieto + trecho);
+    if (RONDA_ESPERA_S - c.quieto < 1e-9) c.quieto = RONDA_ESPERA_S;
     for (const d of DURACOES) c[d] = gastar(c[d], trecho);
     if (venceu) {
       derrotarInimigo(s, rng, eventos);
@@ -197,10 +201,11 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   if (estado.combate.espera > 0 || estado.combate.sumido > 0) return { estado, dano: 0, critico: false, eventos };
   const s = clonarEstado(estado);
   const c = s.combate;
+  c.quieto = 0;
   const critico = ritmo === 'perfeito' || c.certeira > 0 || rng() < chanceCritico(s);
   let mult = critico ? MULT_CRITICO : 1;
   if (ritmo === 'perfeito') {
-    mult = MULT_PERFEITO * (1 + BONUS_SEQUENCIA * Math.min(c.sequencia, SEQUENCIA_MAX));
+    mult = multAcerto(s) * (1 + BONUS_SEQUENCIA * Math.min(c.sequencia, sequenciaMax(s)));
     c.sequencia++;
     c.sequenciaTempo = TEMPO_SEQUENCIA_S;
     s.estatisticas.perfeitos++;
@@ -210,7 +215,12 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   } else if (ritmo === 'cedo') {
     c.sequencia = 0;
   }
-  const dano = danoToque(s) * mult * multAlvo(s);
+  let dano = danoToque(s) * mult * multAlvo(s);
+  if (ritmo === 'perfeito' && s.arvoreEcos.notaCheia > 0 && c.sequencia % NOTA_CHEIA_A_CADA === 0) {
+    const golpe = dpsEfetivo(s) * SEGUNDOS_NOTA_CHEIA;
+    dano += golpe;
+    eventos.push({ tipo: 'notaCheia', dano: golpe });
+  }
   s.estatisticas.toques++;
   c.hp = Math.max(0, c.hp - dano);
   if (c.hp <= 0) derrotarInimigo(s, rng, eventos);

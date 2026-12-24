@@ -18,6 +18,7 @@ import {
 import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { bonusVila, multFragmentos } from './vila';
 import type { EventoJogo, GameState, HeroiEstado, HeroiId, Item, Raridade, Slot } from './types';
 
 export type Rng = () => number;
@@ -42,22 +43,22 @@ export function efeitoItem(item: Item): number {
   return b;
 }
 
-/** Multiplicador de dano do herói vindo da arma e da armadura. */
-export function multDanoEquipamento(h: HeroiEstado): number {
-  let m = 1;
+/** Multiplicador de dano do herói vindo da arma e da armadura, reforçado pela Ferraria. */
+export function multDanoEquipamento(h: HeroiEstado, ferraria = 0): number {
+  let m = 0;
   if (h.equip.arma) m += efeitoItem(h.equip.arma);
   if (h.equip.armadura) m += efeitoItem(h.equip.armadura);
-  return m;
+  return 1 + m * (1 + ferraria);
 }
 
 /** Multiplicador de ouro por monstro vindo dos amuletos de heróis recrutados. */
 export function multOuroAmuletos(s: GameState): number {
-  let m = 1;
+  let m = 0;
   for (const id of IDS_HEROIS) {
     const h = s.herois[id];
     if (h.nivel > 0 && h.equip.amuleto) m += efeitoItem(h.equip.amuleto);
   }
-  return m;
+  return 1 + m * (1 + bonusVila(s, 'ferraria'));
 }
 
 export function chanceDrop(s: GameState, chefe: boolean): number {
@@ -100,7 +101,7 @@ function tirarMaisFraca(s: GameState): void {
     .sort((a, b) => RARIDADES.indexOf(a.raridade) - RARIDADES.indexOf(b.raridade) || efeitoItem(a) - efeitoItem(b));
   if (!pior) return;
   s.inventario.splice(s.inventario.indexOf(pior), 1);
-  s.fragmentos += fragmentosDoItem(pior);
+  s.fragmentos += fragmentosDoItem(s, pior);
 }
 
 /**
@@ -116,7 +117,7 @@ export function receberItem(s: GameState, item: Item, eventos: EventoJogo[]): vo
     s.inventario.push(item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: false });
   } else if (cheia || descartavel(s, item)) {
-    s.fragmentos += FRAGMENTOS_DESMONTAR[item.raridade];
+    s.fragmentos += fragmentosDoItem(s, item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: true });
   } else {
     s.inventario.push(item);
@@ -169,11 +170,11 @@ export function desequipar(estado: GameState, heroiId: HeroiId, slot: Slot): Gam
   return s;
 }
 
-export function fragmentosDoItem(item: Item): number {
-  // devolve também metade dos fragmentos gastos em melhorias
+export function fragmentosDoItem(s: GameState, item: Item): number {
+  // devolve também metade dos fragmentos gastos em melhorias (essa parte sem bônus, senão daria lucro melhorar e desmontar)
   let gastos = 0;
   for (let m = 0; m < item.melhoria; m++) gastos += custoMelhoriaNivel(item.raridade, m);
-  return FRAGMENTOS_DESMONTAR[item.raridade] + Math.floor(gastos / 2);
+  return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * multFragmentos(s)) + Math.floor(gastos / 2);
 }
 
 export function desmontar(estado: GameState, itemId: string): GameState {
@@ -181,14 +182,14 @@ export function desmontar(estado: GameState, itemId: string): GameState {
   if (idx < 0) return estado;
   const s = clonarEstado(estado);
   const [item] = s.inventario.splice(idx, 1);
-  s.fragmentos += fragmentosDoItem(item);
+  s.fragmentos += fragmentosDoItem(s, item);
   return s;
 }
 
 export function desmontarRaridade(estado: GameState, raridade: Raridade): GameState {
   if (!estado.inventario.some((i) => i.raridade === raridade)) return estado;
   const s = clonarEstado(estado);
-  for (const i of s.inventario) if (i.raridade === raridade) s.fragmentos += fragmentosDoItem(i);
+  for (const i of s.inventario) if (i.raridade === raridade) s.fragmentos += fragmentosDoItem(s, i);
   s.inventario = s.inventario.filter((i) => i.raridade !== raridade);
   return s;
 }

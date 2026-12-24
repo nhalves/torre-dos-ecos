@@ -1,13 +1,13 @@
-import { construcaoRevelada, ofertaConstrucao, producaoBase } from './acampamento';
+import { construcaoRevelada, ofertaAteMarco, ofertaConstrucao, producaoBase } from './acampamento';
 import { TEMPO_ENTRE_MONSTROS_S } from './config';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { calcularDPS, ofertaHeroi } from './herois';
-import { hpMonstro, ouroInimigo } from './monstros';
+import { hpMonstro, multOuroMonstro, ouroInimigo } from './monstros';
 import { multOuroGlobal } from './multiplicadores';
 import type { ConstrucaoId, GameState, HeroiId, ModoCompra } from './types';
 
-export type Sugestao = ({ tipo: 'heroi'; id: HeroiId } | { tipo: 'construcao'; id: ConstrucaoId }) & {
+export type Sugestao = ({ tipo: 'heroi'; id: HeroiId } | { tipo: 'construcao'; id: ConstrucaoId; ateMarco?: boolean }) & {
   quantidade: number;
   custo: number;
   podeComprar: boolean;
@@ -17,6 +17,20 @@ export type Sugestao = ({ tipo: 'heroi'; id: HeroiId } | { tipo: 'construcao'; i
 const PESO_DANO = 1.5;
 /** Compras de troco (abaixo desta fração do ouro) contam como se custassem isso: com o bolso cheio, vale o ganho maior. */
 const TROCO = 0.02;
+/** Quanto pesam os bônus que não dão ouro nem dano direto (viagens, fragmentos, ouro de quando se está fora). */
+const PESO_CONFORTO = 0.02;
+
+/** Quanto vale, em ouro por segundo, a construção chegar a `quantidade` só pelo que ela faz pelo grupo. */
+function valorDoMarco(s: GameState, id: ConstrucaoId, quantidade: number, renda: number): number {
+  const depois: GameState = { ...s, construcoes: { ...s.construcoes, [id]: quantidade } };
+  if (id === 'mercado') return renda * (multOuroMonstro(depois) / multOuroMonstro(s) - 1);
+  if (id === 'ferraria') {
+    const ouro = multOuroMonstro(depois) / multOuroMonstro(s) - 1;
+    const dano = calcularDPS(depois) / Math.max(1e-300, calcularDPS(s)) - 1;
+    return renda * (ouro + dano * PESO_DANO);
+  }
+  return renda * PESO_CONFORTO;
+}
 
 /**
  * Compra que se paga mais rápido. Prefere o que cabe no bolso agora; se nada couber,
@@ -55,6 +69,12 @@ export function melhorCompra(s: GameState, modo: ModoCompra = 1): Sugestao | nul
     const ganho = (producaoBase(c.id, q + 1) - producaoBase(c.id, q)) * multOuroGlobal(s);
     const o = ofertaConstrucao(s, c.id, modo);
     avaliar({ tipo: 'construcao', id: c.id, ...o }, ofertaConstrucao(s, c.id, 1).custo, ganho);
+    // se o ouro já paga o próximo marco, compara também ir direto até ele
+    const m = ofertaAteMarco(s, c.id);
+    if (!m?.podeComprar) continue;
+    const marco = q + m.quantidade;
+    const ganhoMarco = (producaoBase(c.id, marco) - producaoBase(c.id, q)) * multOuroGlobal(s) + valorDoMarco(s, c.id, marco, renda);
+    avaliar({ tipo: 'construcao', id: c.id, ateMarco: true, ...m }, m.custo, ganhoMarco);
   }
   return (melhor as { s: Sugestao } | null)?.s ?? maisPerto;
 }

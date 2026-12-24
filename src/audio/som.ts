@@ -1,5 +1,5 @@
 import { IDS_HEROIS } from '../game/data/herois';
-import { emExpedicao } from '../game/expedicoes';
+import { lutando } from '../game/herois';
 import type { GameState, HeroiId } from '../game/types';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
@@ -76,7 +76,7 @@ function acompanharJogo(s: GameState): void {
   const c = s.configuracoes;
   musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(s.herois[id].nivel > 0 && !emExpedicao(s, id) ? 1 : 0, t, 0.8);
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(lutando(s, id) ? 1 : 0, t, 0.8);
 }
 
 /** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
@@ -189,6 +189,7 @@ function tocarEfeito(e: EventoCena): void {
       }
       break;
     case 'melodia':
+    case 'notaCheia':
       [65, 69, 72, 76, 77, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.06, 1.5, 1.6));
       badalada(ctx, d, t + 0.1, 175, 0.6, 3);
       break;

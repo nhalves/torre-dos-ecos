@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 6;
+export const VERSAO_SAVE = 7;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -18,8 +18,11 @@ export const OURO_INICIAL = 15;
 
 // ---- Acampamento (GDD §7) ----
 export const FATOR_CUSTO_CONSTRUCAO = 1.15;
-export const MARCOS_CONSTRUCAO = [25, 50, 100];
+export const MARCOS_CONSTRUCAO = [25, 50, ...Array.from({ length: 40 }, (_, i) => 100 + i * 50)];
 export const MULT_MARCO_CONSTRUCAO = 2;
+// cada marco (e a primeira unidade) sobe o nível do que a construção faz pelo grupo
+export const MARCOS_VILA = [1, ...MARCOS_CONSTRUCAO];
+export const BONUS_VILA = { fogueira: 0.1, horta: 0.1, mina: 0.1, ferraria: 0.1, mercado: 0.1, biblioteca: 0.05 };
 export const FRACAO_REVELAR_CONSTRUCAO = 0.5; // "???" até ter 50% do custo
 
 // ---- Heróis (GDD §4) ----
@@ -174,16 +177,29 @@ export const ANDAR_PRESTIGIO = 30;
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;
-export const BONUS_POR_ECO = 0.05; // composto: 1,05 ^ Ecos guardados
+export const BONUS_POR_ECO = 0.05; // composto: 1,05 ^ Ecos ganhos, gastos ou não
 export const ECOS_INTEIROS = 100; // acima disso cada Eco soma menos, senão o jogo dispara
 export const MULT_ECOS_MAX = 1e60;
 export const BONUS_GANANCIA = 0.25;
 export const BONUS_FURIA = 0.25;
-export const PERDA_ACEITAVEL = 0.1; // bônus que não dá dano nem ouro só ganha destaque se custar menos que isto do grupo
-export const HORAS_PACIENCIA = 2;
+export const HORAS_PACIENCIA = 4;
 export const OURO_HERANCA_BASE = 1000;
 export const ANDARES_SALTO = 5;
 export const BONUS_SORTE = 0.01;
+export const PULSO_TOQUES = 2; // toques a mais por acerto no compasso
+export const EMBALO_ACERTOS = 10; // acertos a mais no teto da sequência
+export const JANELA_OUVIDO_S = 0.02;
+export const BONUS_SONHO = 0.1; // somado à fração do ouro da luta quando fora
+export const BONUS_MAO_FIRME = 0.1; // somado à força das habilidades automáticas
+export const BONUS_BAGAGEM = 0.2;
+export const BONUS_PASSO_LEVE = 0.15;
+// solos: só um por vez, depois de alguns níveis no caminho
+export const NIVEIS_PARA_SOLO = 5;
+export const NOTA_CHEIA_A_CADA = 10;
+export const SEGUNDOS_NOTA_CHEIA = 8;
+export const RONDA_ESPERA_S = 15;
+export const BONUS_RONDA = 0.5;
+export const BONUS_CARAVANA = 0.15; // por herói em viagem
 
 // ---- Conquistas (GDD §11) ----
 export const BONUS_POR_CONQUISTA = 0.01;

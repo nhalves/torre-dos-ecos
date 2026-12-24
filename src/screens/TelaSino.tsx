@@ -4,136 +4,65 @@ import { BaixarBackup } from '../components/Backup';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_PRESTIGIO, ECO_ALCANCE } from '../game/config';
-import { NOS_ECO } from '../game/data/arvore';
-import { formatarPercentual } from '../game/format';
+import { ANDAR_PRESTIGIO, ECO_ALCANCE, NIVEIS_PARA_SOLO } from '../game/config';
+import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { multEcos } from '../game/multiplicadores';
-import {
-  andarInicialRun,
-  custoNo,
-  ecosAoPrestigiar,
-  efeitoDaCompra,
-  efeitoNo,
-  noNoMaximo,
-  ouroInicialRun,
-  podeComprarNo,
-  prestigioLiberado,
-  proximoAndarComMaisEcos,
-  valeComprarNo,
-} from '../game/prestigio';
+import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
+import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import type { NoEcoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
-/** Posição dos bônus nas duas ondas que saem do sino (em % da caixa). */
-const LUGARES: Record<NoEcoId, [number, number]> = {
-  ganancia: [16, 36],
-  furia: [50, 47],
-  paciencia: [84, 36],
-  heranca: [16, 74],
-  salto: [50, 82],
-  sorte: [84, 74],
-};
-
 const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? v.toFixed(2).replace('.', ',') : fmt(v));
 
-function Mudanca({ nome, vezes }: { nome: string; vezes: number }) {
-  const d = vezes - 1;
-  if (Math.abs(d) < 0.0005) return <span>{nome} igual</span>;
-  return (
-    <strong className={d > 0 ? 'positivo' : 'negativo'}>
-      {nome} {d > 0 ? '+' : '−'}
-      {formatarPercentual(Math.round(Math.abs(d) * 1000) / 1000)}
-    </strong>
-  );
+function textoTrava(t: Trava): string {
+  if (t.tipo === 'outroSolo') return `Só um solo soa por vez. Hoje é ${NO_POR_ID[t.id].nome}: refaça a partitura para trocar.`;
+  return `Abre com ${NIVEIS_PARA_SOLO} níveis nesta pauta. ${t.faltam === 1 ? 'Falta 1.' : `Faltam ${t.faltam}.`}`;
 }
 
 export function TelaSino() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const prestigiar = useJogo((s) => s.prestigiar);
-  const comprarNo = useJogo((s) => s.comprarNo);
-  const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => valeComprarNo(estado, n.id))?.id ?? 'ganancia');
   const [confirmando, setConfirmando] = useState(false);
+  const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => podeComprarNo(estado, n.id))?.id ?? 'furia');
   const liberado = prestigioLiberado(estado);
   const ganho = ecosAoPrestigiar(estado);
-  const no = NOS_ECO.find((n) => n.id === escolhido)!;
-  const nivel = estado.arvoreEcos[escolhido];
-  const cheio = noNoMaximo(estado, escolhido);
-  const pode = podeComprarNo(estado, escolhido);
-  const vale = valeComprarNo(estado, escolhido);
-  const efeito = pode ? efeitoDaCompra(estado, escolhido) : null;
+  const temEcos = ecosAcumulados(estado) > 0;
 
   return (
     <section className="tela tela-sino">
-      <div className="linha-entre">
-        <h2 className="titulo-tela">O Grande Sino</h2>
-        <span className="texto-2">{estado.estatisticas.prestigios === 0 ? 'Nunca tocado' : `Tocado ${fmt(estado.estatisticas.prestigios)}×`}</span>
-      </div>
-
-      <div className="sino-ondas">
-        <span className="onda o1" />
-        <span className="onda o2" />
-        <span className="onda o3" />
-        <img className="sino-parado" src={arte('sino')} alt="" />
-        {NOS_ECO.map((n) => {
-          const [x, y] = LUGARES[n.id];
-          const nv = estado.arvoreEcos[n.id];
-          return (
-            <button
-              key={n.id}
-              className={`no ${nv > 0 ? 'aceso' : ''} ${valeComprarNo(estado, n.id) ? 'cabe' : ''} ${escolhido === n.id ? 'escolhido' : ''}`}
-              style={{ left: `${x}%`, top: `${y}%` }}
-              aria-pressed={escolhido === n.id}
-              onClick={() => setEscolhido(n.id)}
-            >
-              <span className="no-bola">
-                <Icone nome={n.icone} tam={28} />
-                {nv > 0 && <span className="no-nivel">{nv}</span>}
-              </span>
-              {n.nome}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="no-ficha">
+      <header className="sino-cabeca">
+        {temEcos && <img className="sino-parado" src={arte('sino')} alt="" />}
         <div className="cresce">
-          <strong>{no.nome}</strong>
-          <div className="texto-2">
-            {nivel > 0 ? `Agora: ${efeitoNo(no.id, nivel, fmt)}` : no.descricao}
-            {!cheio && (
-              <>
-                <br />
-                <span className="positivo">Nível {nivel + 1}: {efeitoNo(no.id, nivel + 1, fmt)}</span>
-              </>
-            )}
-            {efeito && (
-              <span className="no-efeito">
-                Efeito no grupo hoje: <Mudanca nome="dano" vezes={efeito.dano} />, <Mudanca nome="ouro" vezes={efeito.ouro} />
-              </span>
-            )}
+          <div className="linha-entre">
+            <h2 className="titulo-tela">O Grande Sino</h2>
+            <span className="texto-2">{estado.estatisticas.prestigios === 0 ? 'Nunca tocado' : `Tocado ${fmt(estado.estatisticas.prestigios)}×`}</span>
           </div>
-        </div>
-        <button className={`botao botao-compra ${pode && !vale ? 'botao-sec' : ''}`} disabled={!pode} onClick={() => comprarNo(no.id)}>
-          {cheio ? (
-            'Completo'
-          ) : (
-            <>
-              <span>Despertar</span>
-              <span className="preco">
-                <Icone nome="eco" tam={16} /> {fmt(custoNo(nivel))}
-              </span>
-            </>
+          {temEcos && (
+            <p>
+              Dano e ouro <strong className="eco">×{vezesEcos(multEcos(estado), fmt)}</strong> pelos {fmt(ecosAcumulados(estado))} Ecos que você já ganhou, gastos ou não.
+            </p>
           )}
-        </button>
-      </div>
-      <p className="texto-2 sino-nota">
-        {estado.ecos > 0
-          ? `Seus ${fmt(estado.ecos)} Ecos guardados multiplicam dano e ouro por ${vezesEcos(multEcos(estado), fmt)}. Gastar diminui isso, e o dourado marca só o que compensa.`
-          : 'Cada Eco guardado aumenta dano e ouro em 5%, um por cima do outro. Gastos aqui, viram bônus permanentes.'}
-      </p>
+        </div>
+      </header>
+
+      {temEcos ? (
+        <>
+          {CAMINHOS.map((c) => (
+            <Pauta key={c.id} c={c} escolhido={escolhido} aoEscolher={setEscolhido} />
+          ))}
+          <Refazer />
+        </>
+      ) : (
+        <div className="sino-estreia">
+          <img className="sino-parado" src={arte('sino')} alt="" />
+          <p>Tocar o Sino recomeça a subida e traz Ecos, que deixam o grupo mais forte para sempre.</p>
+          <p className="texto-2">Com os primeiros Ecos você também começa a escrever a partitura: bônus permanentes em quatro caminhos, do seu jeito de jogar.</p>
+        </div>
+      )}
 
       <div className="sino-pe">
+        {temEcos && <FichaNota id={escolhido} />}
         {liberado ? (
           <button className="melhor pode" onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
@@ -181,7 +110,7 @@ export function TelaSino() {
             </div>
             <div>
               <h3 className="subtitulo positivo">Fica com você</h3>
-              <p>Ecos, bônus do Sino, equipamentos, fragmentos, memórias, lembranças e conquistas</p>
+              <p>Ecos, partitura, equipamentos, fragmentos, memórias, lembranças e conquistas</p>
             </div>
           </div>
           <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
@@ -193,5 +122,107 @@ export function TelaSino() {
         </Painel>
       )}
     </section>
+  );
+}
+
+/** Um caminho da partitura: quatro notas em uma pauta, a última é o solo. */
+function Pauta({ c, escolhido, aoEscolher }: { c: CaminhoDef; escolhido: NoEcoId; aoEscolher: (id: NoEcoId) => void }) {
+  const estado = useJogo((s) => s.estado);
+  return (
+    <section className="caminho" aria-label={c.nome}>
+      <h3>
+        {c.nome} <small>{c.descricao}</small>
+      </h3>
+      <div className="caminho-notas">
+        {NOS_ECO.filter((n) => n.caminho === c.id).map((n) => {
+          const nivel = estado.arvoreEcos[n.id];
+          const trancado = travaDoNo(estado, n.id) !== null;
+          const estados = [nivel > 0 && 'aceso', podeComprarNo(estado, n.id) && 'cabe', n.solo && 'solo', trancado && 'trancado', escolhido === n.id && 'escolhido'];
+          return (
+            <button
+              key={n.id}
+              className={`no ${estados.filter(Boolean).join(' ')}`}
+              aria-pressed={escolhido === n.id}
+              aria-label={`${n.nome}, ${n.solo ? 'solo, ' : ''}${nivel > 0 ? `nível ${nivel}` : trancado ? 'fechado' : 'ainda não escrita'}`}
+              onClick={() => aoEscolher(n.id)}
+            >
+              <span className="no-bola">
+                <Icone nome={trancado ? 'cadeado' : n.icone} tam={24} />
+                {nivel > 0 && !n.solo && <span className={`no-nivel ${noNoMaximo(estado, n.id) ? 'cheio' : ''}`}>{nivel}</span>}
+              </span>
+              {n.nome}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function FichaNota({ id }: { id: NoEcoId }) {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const comprar = useJogo((s) => s.comprarNo);
+  const no = NO_POR_ID[id];
+  const nivel = estado.arvoreEcos[id];
+  const cheio = noNoMaximo(estado, id);
+  const trava = travaDoNo(estado, id);
+  return (
+    <div className="no-ficha" aria-live="polite">
+      <div className="cresce">
+        <strong>
+          {no.nome}{' '}
+          {no.solo ? <small>solo</small> : nivel > 0 && <small>nível {nivel}{no.max ? ` de ${no.max}` : ''}</small>}
+        </strong>
+        {!no.solo && nivel > 0 && <div className="texto-2">Agora: {efeitoNo(id, nivel, fmt)}</div>}
+        {(!cheio || no.solo) && (
+          <div className={`no-ganho ${trava ? '' : 'positivo'}`}>
+            {no.solo ? '' : nivel > 0 ? 'Depois: ' : 'Dá: '}
+            {efeitoNo(id, cheio ? nivel : nivel + 1, fmt)}
+          </div>
+        )}
+        {trava && <div className="texto-2">{textoTrava(trava)}</div>}
+      </div>
+      <button className="botao botao-compra" disabled={!podeComprarNo(estado, id)} onClick={() => comprar(id)}>
+        {cheio ? (
+          no.solo ? 'Soando' : 'Completo'
+        ) : (
+          <>
+            <span>Escrever</span>
+            <span className="preco">
+              <Icone nome="eco" tam={16} /> {fmt(custoNo(id, nivel))}
+            </span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
+
+/** Devolve os Ecos para escolher de novo, uma vez por subida. */
+function Refazer() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const refazer = useJogo((s) => s.refazerPartitura);
+  const [certeza, setCerteza] = useState(false);
+  const gastos = ecosGastos(estado);
+  if (gastos === 0) return null;
+  const pode = podeRefazer(estado);
+  return (
+    <div className="linha-entre sino-refazer">
+      <span className="texto-2">{pode ? `Devolve ${fmt(gastos)} Ecos para escolher de novo. Vale uma vez por subida.` : 'Você já refez a partitura nesta subida. Volta a valer na próxima badalada.'}</span>
+      {pode && (
+        <button
+          className="botao botao-sec"
+          onClick={() => {
+            if (certeza) refazer();
+            setCerteza(!certeza);
+          }}
+          onBlur={() => setCerteza(false)}
+        >
+          {certeza ? 'Refazer mesmo' : 'Refazer'}
+        </button>
+      )}
+    </div>
   );
 }

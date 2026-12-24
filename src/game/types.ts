@@ -2,7 +2,11 @@ import type { RARIDADES } from './config';
 
 export type HeroiId = 'bruna' | 'ravi' | 'lucia' | 'tome' | 'kira' | 'icaro';
 export type ConstrucaoId = 'fogueira' | 'horta' | 'mina' | 'ferraria' | 'mercado' | 'biblioteca';
-export type NoEcoId = 'ganancia' | 'furia' | 'paciencia' | 'heranca' | 'salto' | 'sorte';
+export type NoEcoId =
+  | 'ganancia' | 'furia' | 'heranca' | 'salto'
+  | 'pulso' | 'embalo' | 'ouvido' | 'notaCheia'
+  | 'paciencia' | 'sonho' | 'maoFirme' | 'ronda'
+  | 'sorte' | 'bagagem' | 'passoLeve' | 'caravana';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -110,6 +114,7 @@ export interface Combate {
   // compasso
   sequencia: number; // acertos seguidos
   sequenciaTempo: number; // segundos até a sequência se perder
+  quieto: number; // segundos sem toque no inimigo (Ronda)
   // habilidades em andamento, em segundos (0 = nada)
   rufar: number;
   certeira: number;
@@ -134,7 +139,7 @@ export interface Combate {
 
 export interface GameState {
   ouro: number;
-  ecos: number; // ecos não gastos
+  ecos: number; // ecos na mão; os gastos estão na partitura
   andarAtual: number;
   andarMax: number; // maior andar alcançado nesta run
   monstrosNoAndar: number;
@@ -144,6 +149,7 @@ export interface GameState {
   inventario: Item[];
   fragmentos: number;
   arvoreEcos: Record<NoEcoId, number>;
+  partituraRefeita: boolean; // a troca grátis desta subida já foi usada
   conquistas: string[];
   missoes: Missao[];
   memorias: string[]; // fragmentos de história achados
@@ -174,6 +180,7 @@ export type EventoJogo =
   | { tipo: 'reapareceu' }
   | { tipo: 'nota'; sino: number; certa: boolean }
   | { tipo: 'melodia'; dano: number }
+  | { tipo: 'notaCheia'; dano: number }
   | { tipo: 'memoria'; id: string; regiao: number; completou: boolean }
   | { tipo: 'cena'; id: string }
   | { tipo: 'ecoPartiu' }

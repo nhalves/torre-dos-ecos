@@ -1,6 +1,6 @@
-import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MULT_MARCO_CONSTRUCAO } from './config';
+import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO } from './config';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
-import { oferta, type Oferta } from './custos';
+import { custoN, oferta, type Oferta } from './custos';
 import { clonarEstado } from './estado';
 import { multOuroGlobal } from './multiplicadores';
 import type { ConstrucaoId, GameState, ModoCompra } from './types';
@@ -46,7 +46,25 @@ export function construcaoRevelada(s: GameState, id: ConstrucaoId): boolean {
 
 export function comprarConstrucao(estado: GameState, id: ConstrucaoId, modo: ModoCompra): GameState {
   const o = ofertaConstrucao(estado, id, modo);
-  if (!o.podeComprar) return estado;
+  return o.podeComprar ? pagarConstrucao(estado, id, o) : estado;
+}
+
+/** O que falta para o próximo marco, tudo de uma vez (null se não há mais marcos). */
+export function ofertaAteMarco(s: GameState, id: ConstrucaoId): Oferta | null {
+  const atual = s.construcoes[id];
+  const marco = proximoMarco(atual, MARCOS_VILA);
+  if (marco === null) return null;
+  const quantidade = marco - atual;
+  const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, atual, quantidade);
+  return { quantidade, custo, podeComprar: custo <= s.ouro };
+}
+
+export function comprarAteMarco(estado: GameState, id: ConstrucaoId): GameState {
+  const o = ofertaAteMarco(estado, id);
+  return o?.podeComprar ? pagarConstrucao(estado, id, o) : estado;
+}
+
+function pagarConstrucao(estado: GameState, id: ConstrucaoId, o: Oferta): GameState {
   const s = clonarEstado(estado);
   s.ouro = Math.max(0, s.ouro - o.custo);
   s.construcoes[id] += o.quantidade;

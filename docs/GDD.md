@@ -94,7 +94,8 @@ No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda um
 
 - **Custo da próxima unidade:** `custoBase × 1,15^quantidade`.
 - **Produção:** `ouroBase × quantidade × multiplicadores`.
-- Marcos de quantidade 25/50/100: produção daquela construção ×2.
+- Marcos de quantidade 25, 50, 100 e, daí em diante, a cada 50: produção daquela construção ×2.
+- Cada construção também ajuda o grupo. O bônus vem na primeira unidade e cresce em cada marco: Fogueira +10% de ouro fora, Horta viagens 10% mais rápidas, Mina +10% de fragmentos, Ferraria equipamentos 10% mais fortes, Mercado +10% de ouro por monstro, Biblioteca habilidades 5% mais rápidas.
 - Opções de compra: ×1, ×10, ×Máx.
 
 ## 8. Equipamentos
@@ -115,16 +116,19 @@ No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda um
 ## 10. Prestígio (Eco)
 - Liberado ao alcançar o **andar 30**.
 - **Ecos ganhos:** `piso( ((andarMáx − 25) / 5) ^ 1,5 )`.
-- Cada Eco não gasto multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
+- Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
 - Reseta: ouro, andar, heróis (volta só Bruna nível 1), acampamento.
 - Mantém: Ecos, árvore de Ecos, equipamentos, fragmentos, conquistas, estatísticas.
-- **Árvore de Ecos** (gastar Ecos remove o bônus de +5% daquele Eco, então é escolha):
-  - Ganância: +25% ouro por nível (custo 1, 2, 4, 8…)
-  - Fúria: +25% dano por nível
-  - Paciência: +2 h de limite offline por nível (máx 4 níveis)
-  - Herança: começa o prestígio com X de ouro (1.000 × 10^nível)
-  - Salto: começa no andar 5 × nível (máx 10 níveis)
-  - Sorte: +1% chance de drop por nível (máx 5)
+- **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
+
+| Caminho | Notas (custo base, máximo) | Solo (12 Ecos) |
+|---|---|---|
+| Voz da torre | Fúria +25% de dano (1, sem limite) · Ganância +25% de ouro (1, sem limite) · Herança começa com 1.000 × 10^nível (1, sem limite) · Salto começa no andar 5 × nível (1, 10) | não tem |
+| Compasso | Pulso +2 toques por acerto (1, 5) · Embalo +10 no teto da sequência (2, 3) · Ouvido +0,02 s de margem (2, 3) | Nota cheia: a cada 10 acertos seguidos, 8 s de dano |
+| Vigília | Paciência +4 h fora (1, 4) · Sonho +10 pontos no ouro da luta fora (1, 5) · Mão firme +10 pontos na força do Auto (2, 3) | Ronda: +50% de dano após 15 s sem tocar no inimigo, e fora do jogo |
+| Estrada | Sorte +1% de item (1, 5) · Bagagem +20% de fragmentos (1, 5) · Passo leve viagens 15% mais rápidas (2, 3) | Caravana: quem viaja continua lutando e dá +15% de dano cada um |
+
+- O solo abre com 5 níveis no caminho, e só um soa por vez. Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.

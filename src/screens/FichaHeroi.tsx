@@ -11,6 +11,7 @@ import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { ICONE_SLOT, NOMES_SLOT } from '../game/data/itens';
 import { danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
+import { recargaDaHabilidade } from '../game/habilidades';
 import { diferencaAoEquipar, efeitoItem } from '../game/itens';
 import type { HeroiId, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -110,7 +111,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
         <Icone nome={HABILIDADES[id].icone} tam={30} />
         <div>
           <strong>{HABILIDADES[id].nome}</strong>
-          <span className="texto-2">{nivel >= NIVEL_HABILIDADE ? `Volta em ${HABILIDADES[id].recargaS} s` : `Aprende no nível ${NIVEL_HABILIDADE}`}</span>
+          <span className="texto-2">{nivel >= NIVEL_HABILIDADE ? `Volta em ${Math.round(recargaDaHabilidade(estado, id))} s` : `Aprende no nível ${NIVEL_HABILIDADE}`}</span>
           <p>{HABILIDADES[id].descricao}</p>
         </div>
       </div>

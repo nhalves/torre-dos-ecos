@@ -2,8 +2,8 @@ import { Icone } from '../components/Icone';
 import { NIVEL_HABILIDADE } from '../game/config';
 import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
-import { emExpedicao } from '../game/expedicoes';
-import { habilidadeAprendida, podeUsarHabilidade } from '../game/habilidades';
+import { lutando } from '../game/herois';
+import { habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
 import type { GameState, HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_HABILIDADE } from '../useAtalhos';
@@ -19,7 +19,7 @@ export function Habilidades() {
   const usar = useJogo((s) => s.usarHabilidade);
   const urgente = estado.combate.aviso > 0;
   const botao = (id: HeroiId) => {
-    if (estado.herois[id].nivel === 0 || emExpedicao(estado, id)) return null;
+    if (!lutando(estado, id)) return null;
     const def = HABILIDADES[id];
     const sabe = habilidadeAprendida(estado, id);
     const falta = estado.recargas[id];
@@ -40,7 +40,7 @@ export function Habilidades() {
       >
         <Icone nome={def.icone} tam={26} />
         {sabe && falta > 0 && (
-          <span className="habilidade-recarga" style={{ '--falta': `${Math.min(1, falta / def.recargaS) * 360}deg` } as React.CSSProperties}>
+          <span className="habilidade-recarga" style={{ '--falta': `${Math.min(1, falta / recargaDaHabilidade(estado, id)) * 360}deg` } as React.CSSProperties}>
             {Math.ceil(falta)}
           </span>
         )}

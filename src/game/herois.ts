@@ -1,4 +1,5 @@
 import {
+  BONUS_CARAVANA,
   BONUS_FURIA,
   BONUS_POR_CONQUISTA,
   CHANCE_CRITICO_BASE,
@@ -23,6 +24,7 @@ import { clonarEstado } from './estado';
 import { multDanoEquipamento } from './itens';
 import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
+import { bonusVila } from './vila';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
@@ -32,6 +34,11 @@ function finito(n: number): number {
 
 export function recrutado(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel > 0;
+}
+
+/** Quem viaja não luta, a não ser com a Caravana. */
+export function lutando(s: GameState, id: HeroiId): boolean {
+  return recrutado(s, id) && (s.arvoreEcos.caravana > 0 || !emExpedicao(s, id));
 }
 
 /** Custo do próximo nível: custoBase × 1,07^nível. */
@@ -62,26 +69,27 @@ export function danoHeroi(s: GameState, id: HeroiId): number {
   const h = s.herois[id];
   if (h.nivel <= 0) return 0;
   const marcos = marcosAtingidos(h.nivel, MARCOS_HEROI);
-  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * multDanoEquipamento(h) * multLembrancas(s, id));
+  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * multDanoEquipamento(h, bonusVila(s, 'ferraria')) * multLembrancas(s, id));
 }
 
 export function chanceCritico(s: GameState): number {
   return Math.min(1, CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? PASSIVA_RAVI_CRITICO : 0));
 }
 
-/** Multiplicador global de dano: Tomé, Ecos não gastos, Fúria e conquistas. */
+/** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias e Caravana. */
 export function multDanoGlobal(s: GameState): number {
   const tome = recrutado(s, 'tome') ? 1 + PASSIVA_TOME_DANO : 1;
   const furia = 1 + BONUS_FURIA * s.arvoreEcos.furia;
   const conquistas = 1 + BONUS_POR_CONQUISTA * s.conquistas.length;
   const memorias = regiaoCompleta(s, 0) ? 1 + MEMORIA_BONUS_DANO : 1;
-  return tome * multEcos(s) * furia * conquistas * memorias;
+  const caravana = s.arvoreEcos.caravana > 0 ? 1 + BONUS_CARAVANA * s.expedicoes.filter((e) => e.resta > 0).length : 1;
+  return tome * multEcos(s) * furia * conquistas * memorias * caravana;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
 export function calcularDPS(s: GameState, contraChefe = false): number {
   let soma = 0;
-  for (const h of HEROIS) if (!emExpedicao(s, h.id)) soma += danoHeroi(s, h.id);
+  for (const h of HEROIS) if (lutando(s, h.id)) soma += danoHeroi(s, h.id);
   const crit = 1 + chanceCritico(s) * (MULT_CRITICO - 1);
   const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + PASSIVA_LUCIA_CHEFE : 1;
   return finito(soma * multDanoGlobal(s) * crit * chefe);
