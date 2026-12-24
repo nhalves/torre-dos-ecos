@@ -80,6 +80,7 @@ export function Cena() {
   const monstroRef = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const numeros = useRef<HTMLDivElement>(null);
+  const alvorada = useRef({ dano: 0, em: -1000 });
   const alvo = useRef<HTMLButtonElement>(null);
   const particulas = useRef<Particulas | null>(null);
   const [m, setM] = useState<Medidas>(() => medir(390, 560));
@@ -249,10 +250,11 @@ export function Cena() {
           ?.querySelector(`[data-heroi="${e.id}"]`)
           ?.animate([{ transform: 'none' }, { transform: 'translateY(-26%) scale(1.14)', offset: 0.35, filter: 'brightness(1.8)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
         // perto da borda o nome não pode sair da tela
-        flutuarRef.current(HABILIDADES[e.id].nome, Math.min(medidas.current.w - 80, Math.max(80, x)), y - 8, 'grito');
+        flutuarRef.current(HABILIDADES[e.id].nome, Math.min(medidas.current.w - 138, Math.max(138, x)), y - 8, 'grito');
         if (e.id === 'lucia') p.explosao(c.x, c.y, COR_HEROI.lucia, 40, 1.6);
         if (e.id === 'tome') flutuarRef.current(`+${SEGUNDOS_CORO} s`, c.x, c.y - 60, 'critico');
         if (e.id === 'icaro') {
+          alvorada.current = { dano: e.dano, em: performance.now() };
           flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'perfeito grito');
           p.explosao(c.x, c.y, '#fff1c4', 50, 2.2);
           if (!leveRef.current) {
@@ -277,8 +279,11 @@ export function Cena() {
         }
         // em tela baixa, sem subir por cima do placar
         const alto = Math.max(placar + 62, c.y - 74);
+        // o dueto fala sozinho: sai o que a habilidade que o completou acabou de escrever, e os danos se somam
+        numeros.current?.querySelectorAll('.grito').forEach((n) => n.remove());
+        const junto = performance.now() - alvorada.current.em < 100 ? alvorada.current.dano : 0;
         flutuarRef.current(nome, w / 2, alto, 'grito nome-dueto');
-        if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, Math.max(c.y, alto + 48), 'perfeito grito');
+        if (e.dano + junto > 0) flutuarRef.current(fmtRef.current(e.dano + junto), c.x, Math.max(c.y, alto + 56), 'perfeito grito');
         if (!leveRef.current) sacudir(13);
       } else if (e.tipo === 'golpeInterrompido') {
         const c = centro();

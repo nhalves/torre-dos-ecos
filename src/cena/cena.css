@@ -1631,3 +1631,12 @@ body:has(.painel) .app .toasts {
     animation: none;
   }
 }
+
+/* Nomes compridos quebram em duas linhas em vez de passar por trás dos botões. */
+.dano.nome-dueto {
+  width: max-content;
+  max-width: calc(100% - 136px);
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
