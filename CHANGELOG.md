@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.1 · Além do Céu
+- Três regiões novas acima do andar 150: a Relojoaria Parada, onde o tempo corre e se arrasta; o Mar de Dentro, onde a maré escolhe quem bate em dobro; e O Avesso, que junta duas regras de uma vez e troca o par a cada dez andares.
+- Quinze monstros, seis chefes, três músicas, doze memórias e doze histórias de volta ao jogo.
+- Depois do final, dá para refundir o Sino a partir do andar 250. Os Ecos e a partitura voltam ao fogo e viram Bronze, que compra um sétimo refrão, um terceiro dueto, dois solos ao mesmo tempo e mais dano, tudo para sempre.
+- No mapa, cada região mostra os chefes perto de onde você está.
+
 ## 3.0 · Refrões e luta com impacto
 - Seis vezes por subida a torre oferece três refrões, e você fica com um. Cada um muda uma regra até o próximo Sino. São 24, em quatro estilos.
 - Três refrões do mesmo estilo despertam um efeito maior, como o grupo inteiro bater junto ou o relógio do chefe andar pela metade.

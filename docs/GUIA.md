@@ -40,6 +40,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
 | Andar 100 | Promoção dos heróis |
+| Andar 250, depois do final | Refundir o Sino |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -114,7 +115,10 @@ O dueto afina com o uso, até ficar 60% mais forte.
 | Salões Esquecidos | 11 a 25 | O inimigo some e volta desprevenido | Guardar as habilidades para a volta, quando ele recebe o dobro de dano |
 | Biblioteca Viva | 26 a 50 | O inimigo copia sua última habilidade | Acertar o anel ou usar outra habilidade para impedir |
 | Forja Rubra | 51 a 100 | O calor sobe e tira até 40% do dano | Acertar o anel e usar habilidades para esfriar |
-| Céu Partido | 101 em diante | Três sinos soltos | Tocar os sinos na ordem mostrada para dar um golpe forte |
+| Céu Partido | 101 a 150 | Três sinos soltos | Tocar os sinos na ordem mostrada para dar um golpe forte |
+| Relojoaria Parada | 151 a 200 | O tempo corre e se arrasta | Gastar as habilidades quando corre: o grupo bate 50% mais. Quando se arrasta, o relógio do chefe anda pela metade |
+| Mar de Dentro | 201 a 300 | A maré vira a cada 10 segundos | Usar a habilidade de quem está na vez: Ravi, Lúcia e Ícaro na cheia; Bruna, Tomé e Kira na vazante |
+| O Avesso | 301 em diante | Duas regras de uma vez | Ler o par novo a cada dez andares |
 
 Em cada região há quatro **memórias** brilhando em andares fixos. Toque para recolher. Completar uma região dá um bônus permanente, e o mapa mostra as que ficaram para trás.
 
@@ -205,7 +209,7 @@ Os Ecos compram notas na **Partitura**, em quatro caminhos:
 - **Vigília:** para quem deixa o grupo lutar sozinho e fica muito tempo fora.
 - **Estrada:** viagens, fragmentos e itens.
 
-Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
+Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez, até você forjar o segundo com Bronze. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
 
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
@@ -257,6 +261,14 @@ Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, esc
 | Longe de casa | A vila não constrói | +10% de ouro |
 | Primeira vez | Os Ecos não aumentam dano nem ouro | +5% de Ecos |
 
+### Refundir o Sino
+
+Com o final visto e o andar 250 alcançado, a aba Sino oferece um recomeço maior. O Sino inteiro volta ao fogo: vocês perdem **todos os Ecos e a partitura** e recebem **Bronze**, 5 no andar 250 e mais 1 a cada dez andares. Equipamentos, classes, memórias e o resto da coleção ficam.
+
+Cada Bronze já ganho aumenta em 5% os Ecos de toda badalada, mesmo depois de gasto. Na oficina ele compra um sétimo refrão, um terceiro dueto, dois solos ao mesmo tempo e +20% de dano quantas vezes você quiser.
+
+Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesmo andar leva umas 3 a 4 horas, e as seguintes levam menos.
+
 </details>
 
 ## Controles e configurações
@@ -267,7 +279,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 |---|---|
 | Espaço | Atacar |
 | Q, W, E, Z, X, C | Habilidades |
-| J, K, L | Sinos do Céu Partido |
+| J, K, L | Sinos do Céu Partido e do Avesso |
 | 1 a 6 | Subir nível do herói |
 | B | Melhor compra |
 | H, V, M, S | Heróis, Vila, Mochila, Sino |

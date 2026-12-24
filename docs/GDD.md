@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -27,6 +27,7 @@
 | Ouro | Monstros, Vila e missões | Sim | Níveis, construções, recrutar, chave da mercadora |
 | Ecos | Prestígio | Não | Partitura do Sino (bônus permanentes) |
 | Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, peças da mercadora |
+| Bronze | Refundir o Sino | Não | Melhorias que nenhum recomeço apaga |
 | Chaves | Chefe vencido pela primeira vez, viagem às Vilas mudas e mercadora | Não | Câmaras de equipamento |
 
 ## 4. Heróis (6)
@@ -96,9 +97,13 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 | Salões Esquecidos | 11–25 | Esqueleto Guarda, Fantasma Choroso, Servo Morto-Vivo, Ossada Andante, Tecelã Sombria | Conde Esquecido (escudo), Senhor dos Ossos (cura) |
 | Biblioteca Viva | 26–50 | Livro Mordedor, Coruja Arcana, Traça Devoradora, Pena Enfeitiçada, Pergaminho Vivo | Arquivista Louco (silêncio), Dragão de Papel (escudo) |
 | Forja Rubra | 51–100 | Elemental de Brasa, Salamandra, Demônio Ferreiro, Golem de Magma, Pedra Ardente | Mestre da Forja (cura), Wyrm Rubro (engolir) |
-| Céu Partido | 101 em diante | Faísca Errante, Vórtice, Grifo Celeste, Olho do Vazio, Tempestade Viva | Anjo Caído (silêncio), Eco do Vazio (engolir), A Regente (todos) |
+| Céu Partido | 101–150 | Faísca Errante, Vórtice, Grifo Celeste, Olho do Vazio, Tempestade Viva | Anjo Caído (silêncio), Eco do Vazio (engolir), A Regente (todos) |
 
-Acima do andar 200 o nome da região ganha um sufixo a cada 100 andares (Antigo, Ancestral, Primordial, Eterno, Infinito).
+| Relojoaria Parada | 151–200 | Cuco Atrasado, Soldado de Corda, Pêndulo Torto, Roda Dentada, Ampulheta Rachada | Relojoeiro Parado (engolir), Carrilhão Cego (silêncio) |
+| Mar de Dentro | 201–300 | Água-viva Surda, Caranguejo de Âncora, Peixe-lanterna, Concha que Escuta, Arraia de Vidro | Faroleiro Afogado (escudo), Baleia sem Canto (cura) |
+| O Avesso | 301 em diante | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
+
+A Regente é a chefe do andar 150 e de cada 50 depois dele. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...).
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -106,9 +111,12 @@ Acima do andar 200 o nome da região ganha um sufixo a cada 100 andares (Antigo,
 - **Biblioteca Viva:** o inimigo copia a última habilidade usada; em 3 s ela se volta contra o grupo, a menos que seja interrompida.
 - **Forja Rubra:** o calor sobe com a luta, até -40% de dano. Acertar o compasso e usar habilidades esfria.
 - **Céu Partido:** tocar três sinos na ordem de 4 notas vale 6 s de dano do grupo.
+- **Relojoaria Parada:** o tempo alterna a cada 9 s. Quando corre, a música acelera e o grupo causa +50% de dano. Quando se arrasta, o relógio do chefe anda pela metade.
+- **Mar de Dentro:** a maré vira a cada 10 s. Na cheia, Ravi, Lúcia e Ícaro causam o dobro; na vazante, Bruna, Tomé e Kira. A habilidade usada por quem está na vez é 50% mais forte.
+- **O Avesso:** duas das regras acima ao mesmo tempo. O par muda a cada 10 andares, em uma volta de seis pares.
 
 ### 6.2 Memórias e a Regente
-- 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos.
+- 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos, golpes no anel 25% mais fortes, duetos 25% mais fortes e +2 de Bronze ao refundir.
 - A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
 
 ### 6.3 As seis vozes e o final
@@ -128,7 +136,7 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 | Primeira vez | Ecos não multiplicam nada | 80, 150, 220 | +5% de Ecos |
 
 ### 6.5 Refrões
-- Seis escolhas por subida, cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
+- Seis escolhas por subida (sete, com a melhoria de Bronze), cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
 - **Quando chegam:** na primeira vez, nos andares 18, 30, 35, 40, 45 e 50. Nas subidas seguintes, a 10%, 20%, 35%, 50%, 65% e 80% do recorde (contado como 40 no mínimo).
 - Trocar as três cartas: uma vez por subida. Estilo já começado sai mais.
 - Três do mesmo estilo despertam o efeito maior dele.
@@ -214,7 +222,7 @@ Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, rec
 | Vigília | Paciência +4 h fora (1, 4) · Sonho +10 pontos no ouro da luta fora (1, 5) · Mão firme +10 pontos na força do Auto (2, 3) | Ronda: +50% de dano após 15 s sem tocar no inimigo, e fora do jogo |
 | Estrada | Sorte +1% de item (1, 5) · Bagagem +20% de fragmentos (1, 5) · Passo leve viagens 15% mais rápidas (2, 3) | Caravana: quem viaja continua lutando e dá +15% de dano cada um |
 
-- O solo abre com 5 níveis no caminho, e só um soa por vez. Refazer a partitura devolve todos os Ecos, uma vez por subida.
+- O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
@@ -224,6 +232,20 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 - Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
 - Trazem fragmentos (crescem com o recorde) e talvez uma lembrança (15%, 50% e 100%). Cada herói tem duas; com as duas causa +25% de dano, para sempre, e passa a trazer 50% mais fragmentos.
 - Quem volta espera para ser recebido, sem prazo. Chamado antes da hora, traz só a parte dos fragmentos que já juntou.
+
+### 10.3 Refundir o Sino
+- Abre depois do final, para quem chegou ao **andar 250** desde a última fundição.
+- **Bronze ganho:** `piso( (andar − 200) / 10 )`, mais 2 com as memórias do Avesso. Andar 250 dá 5, andar 300 dá 10.
+- Além do que o Sino já recomeça, zera: todos os Ecos, a partitura e o eco da subida anterior. A subida seguinte começa no andar 1.
+- Mantém todo o resto: classes, equipamentos, fragmentos, chaves e câmaras, memórias, lembranças, vozes, desafios, cancioneiro, duetos e conquistas.
+- Cada Bronze já ganho, gasto ou não, dá **+5% de Ecos** em toda badalada.
+
+| Melhoria | Custo em Bronze | Efeito |
+|---|---|---|
+| Sétimo refrão | 3 | Mais uma escolha por subida, a 70% do recorde |
+| Terceiro dueto | 5 | Três duetos por vez |
+| Dois solos | 7 | Dois solos da partitura ao mesmo tempo |
+| Liga forte | 2, e +1 a cada nível | +20% de dano por nível, sem limite |
 
 ## 11. Missões e conquistas
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
@@ -238,7 +260,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições e a mercadora.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar.
-5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça.
+5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 

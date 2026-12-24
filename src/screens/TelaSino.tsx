@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { arte } from '../arte';
 import { BaixarBackup } from '../components/Backup';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
+import { Sino } from '../components/Sino';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO, ECO_ALCANCE, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
@@ -38,7 +38,7 @@ export function TelaSino() {
   return (
     <section className="tela tela-sino">
       <header className="sino-cabeca">
-        {temEcos && <img className="sino-parado" src={arte('sino')} alt="" />}
+        {temEcos && <Sino classe="sino-parado" />}
         <div className="cresce">
           <div className="linha-entre">
             <h2 className="titulo-tela">O Grande Sino</h2>
@@ -63,7 +63,7 @@ export function TelaSino() {
         </>
       ) : (
         <div className="sino-estreia">
-          <img className="sino-parado" src={arte('sino')} alt="" />
+          <Sino classe="sino-parado" />
           {estado.metal.refundicoes > 0 ? (
             <p>O Sino novo ainda não tocou. A primeira badalada dele abre a partitura em branco.</p>
           ) : (

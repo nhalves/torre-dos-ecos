@@ -33,3 +33,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **2.7 — Mercadora.** Quitéria visita a Vila a cada 4 a 8 horas com três ofertas: uma peça à vista, a troca de três Épicas e uma chave das câmaras.
 - [x] **2.8 — Classes.** Cada herói é promovido uma vez e segue um de dois caminhos, um para quem toca e outro para quem deixa o grupo lutar, com roupa própria.
 - [x] **3.0 — Refrões e luta com impacto.** Seis escolhas por subida, entre 24 cartas de quatro estilos, mudam as regras até o próximo Sino. Na luta, os heróis avançam com a arma na mão, o monstro sente cada golpe e as habilidades saíram de cima da cena.
+- [x] **3.1 — Além do Céu.** Três regiões até o andar 300 e além, cada uma com regra, música, monstros, chefes e memórias, e a refundição do Sino, um segundo recomeço que troca os Ecos por Bronze.

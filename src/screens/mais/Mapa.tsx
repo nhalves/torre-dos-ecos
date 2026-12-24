@@ -1,6 +1,7 @@
 import { Rosto } from '../../components/Retrato';
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../../arte';
+import { Sino } from '../../components/Sino';
 import { Icone } from '../../components/Icone';
 import { TEMAS } from '../../game/data/temas';
 import { COLECOES } from '../../game/data/memorias';
@@ -38,7 +39,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
 
   return (
     <div className={`mapa ${resumo ? 'resumo' : ''}`}>
-      <img className="mapa-sino" src={arte('sino')} alt="" />
+      <Sino classe="mapa-sino" />
       {faixas.map(({ t, i, de, ate, chefes }) => {
         const chegou = max >= de;
         const pendente = !resumo && memorias ? memoriaPendente(useJogo.getState().estado, i) : null;

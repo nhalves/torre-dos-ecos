@@ -30,7 +30,7 @@ const meio = () => 0.5;
 function pronto(andar = 85, chaves = 5): GameState {
   const s = criarEstadoInicial(0);
   for (const id of Object.keys(s.herois) as HeroiId[]) s.herois[id].nivel = 60;
-  s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = andar;
+  s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = s.metal.recorde = andar;
   s.camaras.chaves = chaves;
   iniciarInimigo(s, meio);
   return s;

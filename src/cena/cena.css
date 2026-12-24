@@ -1160,6 +1160,11 @@ body:has(.painel) .app .toasts {
   padding: 0 8px;
 }
 
+/* a pauta dos sinos ocupa o outro canto */
+.estados.ao-lado {
+  justify-content: flex-start;
+}
+
 .estado-regra {
   position: relative;
   display: flex;
@@ -1199,7 +1204,7 @@ body:has(.painel) .app .toasts {
   color: #a9d8d0;
 }
 
-.estado-regra.mare {
+.estado-regra.da-mare {
   color: #a8e6ff;
 }
 
@@ -1266,6 +1271,18 @@ body:has(.painel) .app .toasts {
 
 .anuncio-regiao span {
   font-size: 18px;
+}
+
+/* o par de regras do Avesso é uma frase: cabe entre os sinos e o botão dos refrões */
+.anuncio-regiao.dupla {
+  padding-inline: max(92px, calc(50% - 210px));
+}
+
+.anuncio-regiao.dupla strong {
+  margin-inline: 0;
+  font-size: 30px;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 /* Sinos do Céu Partido */
@@ -1609,13 +1626,13 @@ body:has(.painel) .app .toasts {
 }
 
 .mare.cheia {
-  --linha: 24%;
+  --linha: 22%;
 }
 
 .mare i {
   position: absolute;
   inset: 0 -120px 0 0;
-  background: linear-gradient(rgba(143, 230, 246, 0.5), rgba(30, 110, 170, 0.42) 40%, rgba(8, 34, 74, 0.62));
+  background: linear-gradient(rgba(143, 230, 246, 0.42), rgba(30, 110, 170, 0.26) 40%, rgba(8, 34, 74, 0.5));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600' viewBox='0 0 120 600'%3E%3Cpath d='M0 9C20-3 40-3 60 9S100 21 120 9V600H0Z'/%3E%3C/svg%3E") 0 0 / 120px 600px repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600' viewBox='0 0 120 600'%3E%3Cpath d='M0 9C20-3 40-3 60 9S100 21 120 9V600H0Z'/%3E%3C/svg%3E") 0 0 / 120px 600px repeat-x;
   animation: ondular 4.6s linear infinite;
@@ -1639,7 +1656,7 @@ body:has(.painel) .app .toasts {
   position: absolute;
   inset: 8% -8% -4%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(143, 230, 255, 0.75), rgba(143, 230, 255, 0.24) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(200, 246, 255, 0.95), rgba(143, 230, 255, 0.4) 55%, transparent);
 }
 
 @keyframes clima-deriva {
@@ -1737,6 +1754,41 @@ body:has(.painel) .app .toasts {
 
   .anuncio-regiao {
     top: 24%;
+  }
+
+  .anuncio-regiao.dupla {
+    padding-inline: 124px;
+  }
+
+  .anuncio-regiao.dupla strong {
+    font-size: 25px;
+  }
+
+  .estados.ao-lado {
+    justify-content: center;
+  }
+}
+
+/* celular baixo: a pauta deita ao lado dos sinos, para não subir em cima da vida */
+@media (max-height: 700px) and (orientation: portrait) {
+  .app:not(.larga) .sinos {
+    bottom: 3%;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .app:not(.larga) .sino-solto {
+    width: 48px;
+    height: 48px;
+  }
+
+  .app:not(.larga) .sinos-linha {
+    gap: 4px;
+  }
+
+  .anuncio-regiao.dupla {
+    top: 34%;
+    padding-bottom: 20px;
   }
 }
 

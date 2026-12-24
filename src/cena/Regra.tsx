@@ -27,7 +27,7 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
   const [indice, ...ids] = mostrar.split(' ');
   const t = TEMAS[Number(indice)];
   return (
-    <div className="anuncio-regiao" role="status">
+    <div className={`anuncio-regiao ${ids.length > 1 ? 'dupla' : ''}`} role="status">
       <strong>{ids.length > 1 ? ids.map((id) => REGRA_CURTA[id as RegraId]).join(' e ').replace(/ e (.)/, (_, l: string) => ` e ${l.toLowerCase()}`) : t.nome}</strong>
       {t.regra && <span>{t.regra.texto}</span>}
     </div>
@@ -102,7 +102,7 @@ export function SituacaoRegra() {
     nivelCalor(c) > 0 && <Calor key="calor" nivel={nivelCalor(c)} />,
   ].filter(Boolean);
   if (etiquetas.length === 0) return null;
-  return <div className={`estados ${etiquetas.length > 1 ? 'juntos' : ''}`}>{etiquetas}</div>;
+  return <div className={`estados ${etiquetas.length > 1 ? 'juntos' : ''} ${temRegra(estado, 'melodia') ? 'ao-lado' : ''}`}>{etiquetas}</div>;
 }
 
 function Etiqueta({ tom, passou, children }: { tom: string; passou?: number; children: ReactNode }) {
@@ -126,7 +126,7 @@ function SituacaoMare({ passou }: { passou: number }) {
   const cheia = useJogo((s) => mareCheia(s.estado));
   const daVez = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id) && s.estado.herois[id].nivel > 0).join(' '));
   return (
-    <Etiqueta tom="mare" passou={passou}>
+    <Etiqueta tom="da-mare" passou={passou}>
       {cheia ? 'Cheia' : 'Vazante'}
       <span className="mare-rostos" aria-label={`${daVez.split(' ').map((id) => HEROI_POR_ID[id as HeroiId]?.nome).join(', ')} em dobro`}>
         {daVez && daVez.split(' ').map((id) => <Rosto key={id} heroi={id as HeroiId} />)}

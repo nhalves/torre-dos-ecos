@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -217,3 +217,14 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - No modo leve e em "reduzir movimento" ficam só um passo curto e o disparo.
 - O aviso de mochila cheia aparece no máximo uma vez por minuto, porque cobria a luta o tempo todo em andares fáceis.
 - Save versão 14, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v14`.
+
+## Versão 3.1 — Além do Céu
+- A simulação da 2.8 já dizia que a última região chegava na hora 5. O Céu Partido agora termina no andar 150, e três regiões dividem o resto do caminho até o 300. O Avesso segue sem fim, com pares de regras que se repetem a cada 60 andares.
+- Quem já estava acima do andar 150 continua no mesmo andar, só que em uma região nova.
+- O tempo da Relojoaria mexe no andamento da música de verdade. A troca espera o anel fechar, para nunca mudar um toque no meio.
+- **Refundição:** os Ecos não aumentam o Bronze. Só o andar conta, para ninguém precisar tocar o Sino uma última vez antes de refundir.
+- **Quanto o Bronze ajuda a voltar:** com +20% de Ecos por Bronze, a primeira volta ao recorde levava 1 a 2 h e a fundição virava rotina. Sem nada, levava 5 a 6 h e parecia castigo. Com +5% fica em 3 a 4 h, depois 2 a 3 h, depois 1,5 a 3 h (três sementes, jogando ativo).
+- O plano pedia preços altos para sétimo refrão, terceiro dueto e dois solos. A primeira fundição rende 5 a 11 de Bronze, então dá para levar um ou dois deles, e escolher qual é a graça.
+- O Sino da tela fica rachado até a primeira fundição. Depois, aparece o de metal novo.
+- Com as duas regras do Avesso, a etiqueta da maré vai para o canto esquerdo, porque a pauta dos sinos ocupa o direito.
+- Save versão 15, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v15`.

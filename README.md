@@ -49,15 +49,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 
 | O quê | Como é |
 |---|---|
-| **5 regiões** | Do Porão Úmido ao Céu Partido, cada uma com cenário, trilha, monstros e uma regra própria de luta |
+| **8 regiões** | Do Porão Úmido ao Avesso, passando por uma relojoaria parada e um mar dentro da torre, cada uma com cenário, trilha, monstros e uma regra própria de luta |
 | **24 refrões** | Seis vezes por subida você escolhe uma carta entre três, e ela muda uma regra até o próximo recomeço |
 | **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
-| **25 monstros e 10 chefes** | Os chefes anunciam o golpe, e dá para interromper |
+| **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
 | **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
 | **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
-| **História com final** | 20 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
+| **Fundição** | Depois do final, derreta o Sino inteiro e troque os Ecos por melhorias que nenhum recomeço apaga |
+| **História com final** | 32 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
 
 <table>
 <tr>
@@ -79,6 +80,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Vila</td>
 <td align="center">Classes</td>
 <td align="center">Grande Sino</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/relojoaria.webp" alt="Luta na Relojoaria Parada, com um mostrador gigante ao fundo"></td>
+<td><img src="docs/imagens/mar.webp" alt="Luta no Mar de Dentro, com a maré cheia na altura do grupo"></td>
+<td><img src="docs/imagens/fundicao.webp" alt="Refundir o Sino: o metal derretido enche a fôrma, com a lista de melhorias embaixo"></td>
+</tr>
+<tr>
+<td align="center">Relojoaria Parada</td>
+<td align="center">Mar de Dentro</td>
+<td align="center">Fundição</td>
 </tr>
 </table>
 

@@ -1,5 +1,5 @@
-import { arte } from '../arte';
 import { useJogo } from '../store/jogo';
+import { Sino } from './Sino';
 
 export function AnimacaoPrestigio() {
   const ativa = useJogo((s) => s.animandoPrestigio);
@@ -10,7 +10,7 @@ export function AnimacaoPrestigio() {
         <div className="anel a1" />
         <div className="anel a2" />
         <div className="anel a3" />
-        <img className="sino" src={arte('sino')} alt="" />
+        <Sino classe="sino" />
       </div>
       <div className="texto-eco">O Grande Sino toca</div>
     </div>
