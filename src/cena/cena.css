@@ -2676,6 +2676,9 @@ body:has(.painel) .app .toasts {
 }
 
 .pedido-luta .ficha {
+  flex: none;
+  width: auto;
+  padding-inline: 12px;
   background: var(--eco);
   color: var(--fundo);
 }

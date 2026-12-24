@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
+import { chaveDaPauta, compassoDoEnsaio, ensaiar, pautaDaChave } from '../audio/som';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Figura, Rosto } from '../components/Retrato';
+import { Tira } from '../components/Tira';
 import { Segmentos } from '../components/Segmentos';
 import { useFormato } from '../components/useFormato';
 import { codigoDoGrupo, placarDaSemana, type ResultadoDeAmigo } from '../game/amigos';
-import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX, SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_TENTATIVA_S } from '../game/config';
+import { AMIGO_BONUS, AMIGOS_MAX, COMPASSO_S, NOME_MAX, PAUTA_COMPASSOS, SEMANA_ANDAR, SEMANA_CHAVES, SEMANA_TENTATIVA_S } from '../game/config';
 import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import type { NomeIcone } from '../game/data/icones';
@@ -15,9 +17,10 @@ import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { REFRAO_POR_ID } from '../game/data/refroes';
 import { TEMAS } from '../game/data/temas';
 import { finalVisto } from '../game/desafios';
+import { pautaAberta } from '../game/pauta';
 import { minutoGuardado } from '../game/reflexos';
 import { condicoesDaSemana, fragmentosDaSemana, grupoDaSemana, nomeDaTorre, semanaAtual, semanaDe, semanaLiberada, torreDaSemana, type TorreDaSemana } from '../game/semana';
-import type { Amigo, GameState } from '../game/types';
+import type { Amigo, Casa, GameState } from '../game/types';
 import { arquivoDoCartao, desenharCartao, type TipoCartao } from '../praca/cartao';
 import { datasDaSemana, faltaParaVirar } from '../praca/datas';
 import { mandarTexto, mensagemDoEco } from '../praca/mandar';
@@ -334,7 +337,7 @@ function Amigos() {
             </span>
           </button>
         </div>
-        <small className="texto-2">Quem receber vê este nome, o seu recorde e o seu grupo. Mais nada.</small>
+        <small className="texto-2">Quem receber vê este nome, o seu recorde e o seu grupo{pautaAberta(estado) ? ', e pode ouvir a sua música' : ''}. Mais nada.</small>
       </form>
       {mostrar && (
         <label className="praca-copiar">
@@ -401,7 +404,34 @@ function LinhaDeAmigo({ a, junto, recorde }: { a: Amigo; junto: boolean; recorde
       <button className={`praca-tirar ${certeza ? 'certeza' : ''}`} aria-label={certeza ? `Confirmar: tirar ${a.nome} da praça` : `Tirar ${a.nome} da praça`} onBlur={() => setCerteza(false)} onClick={() => (certeza ? tirar(a.id) : setCerteza(true))}>
         {certeza ? 'Tirar?' : <Icone nome="lixeira" tam={22} />}
       </button>
+      {a.musica.length > 0 && <MusicaDeAmigo nome={a.nome} casas={a.musica} />}
     </li>
+  );
+}
+
+/** A pauta que veio no código: toca uma vez, para ouvir como o outro grupo soa. */
+function MusicaDeAmigo({ nome, casas }: { nome: string; casas: readonly Casa[] }) {
+  const mudo = useJogo((s) => s.estado.configuracoes.volumeMusica <= 0);
+  const [vez, setVez] = useState<number | null>(null);
+  const ouvindo = vez !== null;
+  const chave = chaveDaPauta(casas);
+  useEffect(() => {
+    if (!ouvindo) return;
+    ensaiar(pautaDaChave(chave));
+    const inicio = performance.now();
+    const id = window.setInterval(() => setVez(performance.now() - inicio < PAUTA_COMPASSOS * COMPASSO_S * 1000 ? (compassoDoEnsaio() ?? 0) : null), 80);
+    return () => {
+      window.clearInterval(id);
+      ensaiar(null);
+    };
+  }, [ouvindo, chave]);
+  return (
+    <div className="praca-musica">
+      <Tira casas={casas} vez={vez} />
+      <button className="botao botao-sec" disabled={mudo} aria-pressed={ouvindo} aria-label={ouvindo ? `Parar a música de ${nome}` : `Ouvir a música de ${nome}`} onClick={() => setVez(ouvindo ? null : 0)}>
+        <Icone nome={mudo ? 'mudo' : ouvindo ? 'pausa' : 'som'} tam={20} /> {ouvindo ? 'Parar' : 'Ouvir'}
+      </button>
+    </div>
   );
 }
 

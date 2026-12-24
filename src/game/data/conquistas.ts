@@ -101,7 +101,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'reflexosTodos', nome: 'Doze na Escada', descricao: 'Reúna os seis reflexos', icone: 'trofeu', condicao: (s) => s.reflexos.length >= IDS_HEROIS.length },
   { id: 'minuto', nome: 'Boa Noite', descricao: 'Guarde o minuto com O Silêncio', icone: 'lua', condicao: (s) => s.cenas.includes('minuto') },
   { id: 'concerto1', nome: 'De Pé', descricao: 'Agrade uma plateia', icone: 'nota', condicao: (s) => s.musica.concertos.length >= 1 },
-  { id: 'frasesTodas', nome: 'Repertório Próprio', descricao: 'Aprenda as 12 frases da pauta', icone: 'livro', condicao: (s) => FRASES.every((f) => s.musica.frases[f.id] > 0) },
+  { id: 'frasesTodas', nome: 'Repertório Próprio', descricao: 'Aprenda 12 frases da pauta', icone: 'livro', condicao: (s) => FRASES.filter((f) => s.musica.frases[f.id] > 0).length >= 12 },
+  { id: 'musicaDaCidade', nome: 'Na Boca do Povo', descricao: 'Toque para a cidade inteira', icone: 'medalha', condicao: (s) => s.musica.daCidade.length > 0 },
+  { id: 'frases24', nome: 'Cancioneiro', descricao: 'Aprenda as 24 frases da pauta', icone: 'trofeu', condicao: (s) => FRASES.every((f) => s.musica.frases[f.id] > 0) },
   { id: 'missoes25', nome: 'Pode Deixar', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

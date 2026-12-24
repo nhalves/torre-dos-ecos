@@ -87,6 +87,7 @@ export function musicaInicial(): Musica {
     voltas: 0,
     concertos: [],
     direto: false,
+    daCidade: [],
   };
 }
 

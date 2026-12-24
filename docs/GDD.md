@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 4.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 4.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -214,27 +214,44 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 |---|---|---|---|---|
 | Tomé | Amém curto | Vem com a pauta | O relógio do chefe anda na metade da velocidade. O grupo causa +200% de dano. | Com 2 pausas na pauta, o relógio para de vez. |
 | Tomé | Oração baixa | A madrugada | +400% de dano para cada pausa da pauta. | Quanto mais silêncio em volta, melhor. Vale até quatro pausas. |
+| Tomé | Procissão | A cidade | +130% de dano para cada compasso desde a última frase de Tomé, contando o dela. | Quando é a única dele na pauta, conta a volta inteira: oito. |
+| Tomé | Nave vazia | Andar 1150 | +550% de dano do grupo. | Com uma pausa antes e outra depois, dobra mais uma vez. |
 | Bruna | Marcha torta | Vem com a pauta | +700% de dano do grupo. | Depois de uma pausa vale o triplo, e não o dobro. |
-| Bruna | Passo dobrado | As crianças | +250% de dano para cada compasso seguido sem pausa até ela, contando o dela. | No fim de uma sequência longa. Uma pausa zera a conta. |
+| Bruna | Passo dobrado | As crianças | +250% de dano para cada compasso seguido sem pausa até ela, contando o dela. | No fim de uma sequência longa. Conta até 6 compassos, e uma pausa zera a conta. |
+| Bruna | Rufo | A companhia de Bruna | +200% de dano do grupo. A frase seguinte soa 60% mais forte. | Antes da frase mais forte, quando não sobra lugar para uma pausa. |
+| Bruna | Bumbo da frente | A companhia de Bruna | +600% de dano do grupo. | No primeiro compasso, ele dobra. |
 | Ícaro | Alvorada baixa | Vem com a pauta | As habilidades recarregam 2,5 vezes mais depressa. O grupo causa +200% de dano. | No último compasso, a pressa das habilidades dobra. |
 | Ícaro | Toque de reunir | Os sineiros | +160% de dano para cada herói diferente na pauta. | Com os seis na música, em qualquer compasso. |
+| Ícaro | Degrau | A cidade | +600% de dano do grupo. | Dobra entre um instrumento mais grave, antes, e um mais agudo, depois. |
+| Ícaro | Retreta | Andar 1050 | +140% de dano para cada compasso já tocado na volta, contando o dela. | Quanto mais perto do último compasso, melhor. |
 | Ravi | Assobio longo | Vem com a pauta | +600% de dano do grupo. | Dobra com outra frase de Ravi do lado oposto, quatro compassos depois. |
 | Ravi | Refrão da janela | A madrugada | +300% de dano, e mais +120% a cada volta da mesma música, até 5 voltas. | Em uma pauta que você não pretende mudar. |
+| Ravi | Cantiga de roda | Andar 1000 | +600% de dano do grupo. | Dobra se o primeiro e o último compasso forem do mesmo herói. |
+| Ravi | Moda a dois | Os vizinhos de baixo | +550% de dano do grupo. | Dobra ao lado de uma frase de Lúcia, antes ou depois. |
 | Kira | Troco errado | Vem com a pauta | Cada monstro paga 2 vezes o ouro. O grupo leva metade do dano a mais da frase anterior. | Logo depois da frase mais forte da pauta. |
 | Kira | Dedo no trinco | As crianças | +800% de dano. Um golpe que o chefe anunciar enquanto ela soa é cortado na hora. | Contra quem bate muito. Não faz barulho nem quando o golpe pede silêncio. |
+| Kira | Bolso fundo | Andar 1100 | Cada monstro paga +50% de ouro neste compasso e nos dois seguintes. O grupo causa +200% de dano. | Perto do Troco errado: os dois somam. |
+| Kira | Porta dos fundos | Andar 950 | +600% de dano do grupo. | Logo depois de uma pausa: a frase que vier em seguida também ganha a força dela. |
 | Lúcia | Meia nota | Vem com a pauta | O relógio do chefe anda 2 vezes mais devagar. O grupo causa +200% de dano. | No último compasso, ela continua soando no primeiro da volta seguinte. |
 | Lúcia | Vidro fino | Os sineiros | +300% de dano neste compasso e nos dois seguintes. | Antes de uma pausa: a nota continua soando dentro dela. |
+| Lúcia | Água corrente | Os vizinhos de baixo | +500% de dano do grupo. | Dobra em uma pauta sem nenhuma pausa. |
+| Lúcia | Tinido | Andar 1200 | +500% de dano do grupo. Com ela na pauta, frase repetida perde menos força: fica com 70%, e não com a metade. | Em uma pauta que repete as suas favoritas. |
 
-- **Concertos:** andares 650, 700 e 750, e depois a cada 50, repetindo a ordem. A barra é de aplauso. Fora do pedido, ela cresce 8 vezes mais devagar.
+- **Concertos:** a cada 50 andares, do 650 em diante. A barra é de aplauso. Fora do pedido, ela cresce 8 vezes mais devagar.
 
 | Andar | Plateia | Pedido | Ensina |
 |---|---|---|---|
 | 650 | A madrugada | Duas pausas ou mais, e nenhum tambor no último compasso | Oração baixa, Refrão da janela |
 | 700 | As crianças | Nenhuma frase repetida e no máximo uma pausa | Passo dobrado, Dedo no trinco |
 | 750 | Os sineiros | Três heróis seguidos, do grave ao agudo (Tomé, Bruna, Ícaro, Ravi, Kira, Lúcia) | Toque de reunir, Vidro fino |
+| 800 | A companhia de Bruna | Três tambores ou mais, nunca dois seguidos | Rufo, Bumbo da frente |
+| 850 | Os vizinhos de baixo | Sem trombeta e sem órgão | Moda a dois, Água corrente |
+| 900 | A cidade | Os seis heróis na mesma música, e uma pausa | Procissão, Degrau |
 
+- **Duplas:** do 950 em diante, duas plateias por concerto, com o primeiro pedido de cada uma. São 13, e depois recomeçam. 950: a madrugada e os vizinhos; 1000: as crianças e os sineiros; 1050: a madrugada e a companhia; 1100: os sineiros e a cidade; 1150: a companhia e os vizinhos; 1200: a madrugada e as crianças; 1250: os sineiros e os vizinhos; 1300: a madrugada e a cidade; 1350: a companhia e as crianças; 1400: a madrugada e os sineiros; 1450: as crianças e os vizinhos; 1500: a companhia e os sineiros; 1550: as crianças e a cidade.
+- **O final da turnê:** na primeira vitória do 900 a praça toca a pauta que venceu. Ela passa a tocar na Vila fora dos chefes, e cada bis afina duas frases em vez de uma. Vencer a cidade de novo troca a música.
 - Vencer de novo afina um ponto da frase mais desafinada da pauta. **Adaptar** muda o mínimo da pauta para atender o pedido, e dá para desfazer.
-- **Conversas:** quatro, em ordem, a partir dos andares 610, 650, 700 e 750, depois das do Avesso.
+- **Conversas:** sete, em ordem, a partir dos andares 610, 650, 700, 750, 800, 850 e 900, depois das do Avesso.
 
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
@@ -394,7 +411,7 @@ Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 66 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 68 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).

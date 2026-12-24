@@ -126,6 +126,10 @@ export function ensaiar(casas: readonly Casa[] | null): void {
   if (mesa) proximo = Math.max(proximo, mesa.ctx.currentTime + 0.05);
 }
 
+/** A pauta em uma linha só: o estado é recriado a cada passo, e a lista nova não pode reiniciar a música. */
+export const chaveDaPauta = (casas: readonly Casa[]): string => casas.join();
+export const pautaDaChave = (chave: string): Casa[] => (chave === '' ? [] : (chave.split(',') as Casa[]));
+
 /** O compasso que está soando no ensaio, ou null fora dele. */
 export function compassoDoEnsaio(): number | null {
   if (!ensaio) return null;

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { amigoJunto, chamarAmigo, codigoDoGrupo, conferirAmigos, lerCodigo, limparNome, multAmigo, placarDaSemana, receberAmigo, tirarAmigo } from './amigos';
 import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX } from './config';
+import { FRASES } from './data/frases';
+import { IDS_HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
+import { abrirPauta, escreverPauta } from './pauta';
+import { desserializar, serializar } from './save';
 import type { EventoJogo, GameState } from './types';
 
 function pessoa(id: string, nome: string, recorde: number): GameState {
@@ -26,6 +30,23 @@ describe('código de amigo', () => {
   it('é achado no meio de uma mensagem ou de um link', () => {
     const c = codigoDoGrupo(bia, 2970);
     expect(lerCodigo(`Olha meu eco:\nhttps://exemplo.com/#${c}\nabraço`)?.nome).toBe('Bia');
+  });
+
+  it('leva a música de quem já escreve, e o código antigo, sem ela, continua valendo', () => {
+    const s = structuredClone(bia);
+    for (const id of IDS_HEROIS) s.instrumentos.niveis[id] = 1;
+    abrirPauta(s);
+    for (const f of FRASES) s.musica.frases[f.id] = 1;
+    const pautas = [FRASES.slice(0, 8), FRASES.slice(8, 16), FRASES.slice(16, 24)].map((l) => l.map((f) => f.id));
+    for (const pauta of pautas) {
+      const lido = lerCodigo(codigoDoGrupo(escreverPauta(s, 0, pauta), 2970));
+      expect(lido).toMatchObject({ nome: 'Bia', andar: 187, musica: pauta });
+      const { estado } = receberAmigo(criarEstadoInicial(0), codigoDoGrupo(escreverPauta(s, 0, pauta), 2970));
+      const volta = desserializar(serializar(estado), 0);
+      expect(volta.ok && volta.estado.praca.amigos[0].musica).toEqual(pauta);
+    }
+    // gerado pela versão 4.0
+    expect(lerCodigo('ECO-AaGywwC7BEALmgAAQmlhOxw')).toMatchObject({ nome: 'Bia', andar: 187, musica: [] });
   });
 
   it('recusa código cortado, mexido ou inventado', () => {

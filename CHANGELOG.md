@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 4.1 · A praça sabe de cor
+- Três plateias novas. No andar 800 sobe a companhia de Bruna, no 850 os vizinhos de baixo e no 900 a cidade inteira. Cada uma tem um pedido e ensina duas frases.
+- Mais 12 frases, agora são 24, quatro por herói. Quase todas dependem do lugar: o Bumbo quer abrir a música, a Nave quer silêncio dos dois lados, a Porta dos fundos leva a pausa adiante.
+- Do 950 em diante as plateias vêm em dupla, cada uma com o seu pedido. São 13 combinações, e as seis primeiras ensinam uma frase nova cada.
+- No andar 900 a turnê tem um final: a praça toca a sua música do começo ao fim. Depois disso ela toca na Vila, e cada bis passa a afinar duas frases.
+- O código que você manda para um amigo leva a sua música, e ele pode ouvir na Praça. Códigos antigos continuam valendo.
+- Três conversas novas e duas conquistas.
+- O Passo dobrado agora conta até seis compassos seguidos, para não valer mais que todas as outras juntas.
+
 ## 4.0 · Uma que ela não conheça
 - Com os seis instrumentos de volta, no andar 600, você passa a escrever a música da luta. São oito compassos, e cada um recebe a frase de um herói ou uma pausa. O que está na pauta é o que toca, e cada frase faz uma coisa enquanto soa.
 - São 12 frases. Seis já vêm com a pauta, uma de cada herói. A ordem importa: a frase depois de uma pausa vale o dobro, e a repetida vale metade.

@@ -7,7 +7,7 @@ import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from './data/minuto';
 import { FRASES } from './data/frases';
 import { CENAS } from './data/regente';
 import { IDS_HEROIS } from './data/herois';
-import { PLATEIAS } from './data/plateias';
+import { FRASES_DAS_DUPLAS, PLATEIAS, plateiasJuntas } from './data/plateias';
 import { entrarDireto, ouroDoTrecho } from './entrada';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo } from './habilidades';
@@ -189,8 +189,8 @@ describe('a música na luta', () => {
 });
 
 describe('concertos', () => {
-  it('uma plateia a cada cinquenta andares, a partir do 650, e depois o bis', () => {
-    expect([600, 650, 660, 700, 750, 800].map((a) => plateiaDoAndar(a)?.id ?? null)).toEqual([null, 'madrugada', null, 'criancas', 'sineiros', 'madrugada']);
+  it('uma plateia a cada cinquenta andares, a partir do 650, e depois da cidade elas vêm juntas', () => {
+    expect([600, 650, 660, 700, 750, 800, 850, 900, 950].map((a) => plateiaDoAndar(a)?.id ?? null)).toEqual([null, 'madrugada', null, 'criancas', 'sineiros', 'companhia', 'vizinhos', 'cidade', 'madrugada+vizinhos']);
     expect(chefeDoAndar(650, true, true).nome).toBe('A madrugada');
     expect(chefeDoAndar(650).nome).toBe('Tambor-Mor');
   });
@@ -232,7 +232,7 @@ describe('concertos', () => {
       s = r.estado;
       return r.eventos.find((e) => e.tipo === 'concerto');
     };
-    expect(vencer()).toMatchObject({ andar: 650, novas: ['oracao', 'janela'], afinou: null });
+    expect(vencer()).toMatchObject({ andar: 650, novas: ['oracao', 'janela'], afinou: [] });
     expect(s.andarMax).toBe(651);
     s.andarAtual = 650;
     iniciarInimigo(s, meio);
@@ -249,6 +249,86 @@ describe('concertos', () => {
     s.combate.voltaEm = 100;
     expect(escolherPauta(s, 1).combate.voltaEm).toBeLessThan(20);
     expect(desafiarChefe(s).combate.voltaDano).toBe(0);
+  });
+});
+
+describe('as frases da 4.1', () => {
+  it('Procissão conta desde a última frase de Tomé', () => {
+    const sozinha = dano(p('marcha troco procissao marcha passo troco trinco janela'), 2);
+    expect(sozinha).toBeCloseTo(2 * dano(p('marcha troco procissao marcha passo troco amem janela'), 2), 6);
+  });
+  it('Nave vazia dobra de novo com silêncio dos dois lados', () => {
+    expect(dano(p('marcha - nave - passo troco trinco janela'), 2)).toBe(2 * dano(p('marcha - nave troco passo troco trinco janela'), 2));
+  });
+  it('Rufo fortalece só a seguinte', () => {
+    const [com, sem] = ['rufo', 'amem'].map((x) => p(`marcha ${x} trinco moda passo troco amem janela`));
+    expect(dano(com, 2) / dano(sem, 2)).toBeCloseTo(1.6, 6);
+    expect(dano(com, 3)).toBe(dano(sem, 3));
+  });
+  it('Bumbo da frente, Retreta e Cantiga de roda dependem do lugar', () => {
+    expect(dano(p('bumbo amem marcha amem marcha amem marcha amem'), 0)).toBe(2 * dano(p('amem bumbo marcha amem marcha amem marcha amem'), 1));
+    expect(dano(p('amem marcha amem marcha amem marcha amem retreta'), 7)).toBeCloseTo(8 * dano(p('retreta marcha amem marcha amem marcha amem amem'), 0), 6);
+    expect(dano(p('marcha amem roda amem amem amem amem passo'), 2)).toBe(2 * dano(p('marcha amem roda amem amem amem amem troco'), 2));
+  });
+  it('Degrau quer grave antes e agudo depois; Moda quer Lúcia ao lado; Água corrente não aceita pausa', () => {
+    expect(dano(p('amem marcha degrau troco amem amem amem amem'), 2)).toBe(2 * dano(p('amem troco degrau marcha amem amem amem amem'), 2));
+    expect(dano(p('amem moda meianota amem amem amem amem amem'), 1)).toBe(2 * dano(p('amem moda amem meianota amem amem amem amem'), 1));
+    expect(dano(p('amem amem corrente amem amem amem amem amem'), 2)).toBe(2 * dano(p('amem amem corrente amem amem amem amem -'), 2));
+  });
+  it('Porta dos fundos leva a pausa para a frase seguinte', () => {
+    expect(dano(p('amem - fundos trinco amem amem amem amem'), 3)).toBe(2 * dano(p('amem amem fundos trinco amem amem amem amem'), 3));
+  });
+  it('Bolso fundo paga por três compassos e soma com o Troco', () => {
+    const e = [0, 1, 2, 3].map((i) => efeitoDoCompasso(p('bolso amem troco amem amem amem amem amem'), i, UM, 0).ouro);
+    expect(e).toEqual([1.5, 1.5, 2.5, 1]);
+  });
+  it('Tinido deixa a repetição mais barata', () => {
+    expect(dano(p('marcha amem marcha tinido amem troco amem troco'), 0) / dano(p('marcha amem marcha vidrofino amem troco amem troco'), 0)).toBeCloseTo(0.7 / 0.5, 6);
+  });
+});
+
+describe('as duplas de plateias', () => {
+  const duplas = Array.from({ length: 13 }, (_, i) => plateiasJuntas(i));
+  it('cada noite traz dois pedidos diferentes e nenhuma plateia vem duas vezes seguidas', () => {
+    expect(new Set(duplas.map((d) => d.id)).size).toBe(13);
+    duplas.forEach((d, i) => {
+      expect(d.pedidos).toHaveLength(2);
+      const seguinte = duplas[(i + 1) % duplas.length].id.split('+');
+      if (i < 12) expect(d.id.split('+').some((x) => seguinte.includes(x)), `${d.id} e depois ${seguinte.join('+')}`).toBe(false);
+    });
+  });
+  it('o grupo sozinho e o Adaptar agradam todas, com o que se sabe naquela altura', () => {
+    duplas.forEach((d, i) => {
+      const s = comPauta(615);
+      for (const f of FRASES_DAS_DUPLAS.slice(Math.min(i, 6))) s.musica.frases[f] = 0;
+      expect(atende(d, pautaDoGrupo(s, d)), d.id).toBe(true);
+      for (const de of ['marcha marcha marcha marcha marcha marcha marcha marcha', '- - - - - - - -', 'amem oracao alvorada reunir amem oracao alvorada reunir', 'meianota troco assobio alvorada marcha amem - troco']) {
+        expect(atende(d, adaptarPauta(s, p(de), d)), `${d.id} de ${de}`).toBe(true);
+      }
+    });
+  });
+  it('as seis primeiras ensinam uma frase nova, e com isso ninguém fica sem aprender nada', () => {
+    const ensinadas = [...PLATEIAS.flatMap((x) => x.ensina), ...duplas.flatMap((x) => x.ensina), ...FRASES.filter((f) => f.primeira).map((f) => f.id)];
+    expect([...ensinadas].sort()).toEqual(FRASES.map((f) => f.id).sort());
+  });
+});
+
+describe('a cidade', () => {
+  it('fica com a música que ouviu, e daí em diante o bis afina duas', () => {
+    let s = comPauta(900);
+    s.musica.frases.procissao = s.musica.frases.degrau = 0;
+    const vencer = (andar: number) => {
+      s.andarAtual = s.andarMax = andar;
+      iniciarInimigo(s, meio);
+      s.combate.espera = 0;
+      s.combate.hp = 1;
+      const r = tick(s, 0.1, meio);
+      s = r.estado;
+      return r.eventos.find((e) => e.tipo === 'concerto');
+    };
+    expect(vencer(900)).toMatchObject({ novas: ['procissao', 'degrau'] });
+    expect(s.musica.daCidade).toHaveLength(8);
+    expect(vencer(650)).toMatchObject({ novas: [], afinou: [expect.any(String), expect.any(String)] });
   });
 });
 
@@ -357,7 +437,7 @@ describe('a história e os recados', () => {
     s.instrumentos.niveis.kira = 1;
     expect(proximaCena(s, 600)).toBeNull();
     for (const c of CENAS_DOS_CONCERTOS) {
-      expect(proximaCena(s, 750)?.id).toBe(c.id);
+      expect(proximaCena(s, 900)?.id).toBe(c.id);
       expect(CENA_POR_ID[c.id]).toBe(c);
       s.cenas.push(c.id);
     }

@@ -17,6 +17,7 @@ import { Icone } from './Icone';
 import { ConcertoGanho } from '../screens/Pauta';
 import { InstrumentoGanho } from './Instrumento';
 import { Minuto } from './Minuto';
+import { PracaToca } from './PracaToca';
 import { efeitoDoReflexo, REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { minutoLiberado } from '../game/reflexos';
 import { Abertura } from './Abertura';
@@ -32,8 +33,9 @@ export function Historia() {
   if (leitura.tipo === 'abertura') return <Abertura />;
   if (leitura.tipo === 'final') return <Final />;
   if (leitura.tipo === 'minuto') return <Minuto />;
+  if (leitura.tipo === 'praca') return <PracaToca />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
-  if (leitura.tipo === 'concerto') return <ConcertoGanho key={leitura.id} id={leitura.id} />;
+  if (leitura.tipo === 'concerto') return <ConcertoGanho key={leitura.id} andar={Number(leitura.id)} />;
   if (leitura.tipo === 'instrumento') return <InstrumentoGanho key={leitura.id} id={leitura.id as HeroiId} />;
   return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} tipo={leitura.tipo} />;
 }

@@ -49,7 +49,8 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 | Os seis instrumentos | A sua música |
 | Andar 601 | Entrada direta, na hora de tocar o Sino |
-| Andares 650, 700 e 750 | Concertos |
+| Andares 650 a 900, a cada 50 | Concertos |
+| Andar 950 em diante | Concertos com duas plateias |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -182,27 +183,30 @@ Quando os seis instrumentos voltam, no andar 600, a luta passa a tocar o que voc
 3. **Ouvir a música** toca o resultado sem esperar a luta.
 
 - Cada frase faz uma coisa **enquanto soa**: dano, ouro, habilidades mais rápidas, relógio mais lento.
-- A frase logo depois de uma **pausa** vale o dobro. Um pouco de silêncio rende mais que oito frases coladas.
+- A frase logo depois de uma **pausa** vale o dobro. Um pouco de silêncio costuma render mais que oito frases coladas.
 - Frase **repetida** vale metade.
 - A ordem importa. O painel mostra quanto cada compasso rende ali e a média da pauta inteira.
 
 | Herói | Frases | Boa ideia |
 |---|---|---|
-| Tomé | Amém curto, Oração baixa | O Amém para o relógio do chefe se a pauta tiver duas pausas |
-| Bruna | Marcha torta, Passo dobrado | A Marcha depois de uma pausa vale o triplo. O Passo, no fim de uma sequência sem pausa |
-| Ícaro | Alvorada baixa, Toque de reunir | A Alvorada no último compasso. O Reunir quando os seis tocam |
-| Ravi | Assobio longo, Refrão da janela | Uma do lado oposto da outra. O Refrão cresce se você não mexer na pauta |
-| Kira | Troco errado, Dedo no trinco | O Troco logo depois da frase mais forte. O Dedo corta golpes |
-| Lúcia | Meia nota, Vidro fino | A Meia nota no fim. O Vidro antes de uma pausa |
+| Tomé | Amém curto, Oração baixa, Procissão, Nave vazia | O Amém para o relógio do chefe se a pauta tiver duas pausas. A Procissão quer ser a única dele, e a Nave quer pausa dos dois lados |
+| Bruna | Marcha torta, Passo dobrado, Rufo, Bumbo da frente | A Marcha depois de uma pausa vale o triplo. O Passo, no fim de uma sequência sem pausa. O Rufo antes da frase mais forte, e o Bumbo no primeiro compasso |
+| Ícaro | Alvorada baixa, Toque de reunir, Degrau, Retreta | A Alvorada no último compasso. O Reunir quando os seis tocam. O Degrau entre um grave e um agudo, e a Retreta perto do fim |
+| Ravi | Assobio longo, Refrão da janela, Cantiga de roda, Moda a dois | O Assobio do lado oposto de outra frase dele. O Refrão cresce se você não mexer na pauta. A Cantiga quer o mesmo herói no começo e no fim, e a Moda quer Lúcia ao lado |
+| Kira | Troco errado, Dedo no trinco, Bolso fundo, Porta dos fundos | O Troco logo depois da frase mais forte. O Dedo corta golpes. O Bolso soma ouro com o Troco, e a Porta depois de uma pausa leva a força dela adiante |
+| Lúcia | Meia nota, Vidro fino, Água corrente, Tinido | A Meia nota no fim. O Vidro antes de uma pausa. A Água em uma pauta sem pausa, e o Tinido em uma que repete frases |
 
 ### Os concertos
 
-Nos andares 650, 700 e 750 quem espera é uma plateia. A barra é de **aplauso** e enche até 100%. Cada plateia tem um pedido, que aparece na tela da pauta desde antes. Sem atender, o aplauso cresce 8 vezes mais devagar.
+A cada 50 andares, do 650 em diante, quem espera é uma plateia. A barra é de **aplauso** e enche até 100%. Cada plateia tem um pedido, que aparece na tela da pauta desde antes. Sem atender, o aplauso cresce 8 vezes mais devagar.
 
 <p align="center"><img src="imagens/concerto.webp" width="260" alt="Concerto do andar 700: uma pilha de crianças ouve o grupo, e a barra em cima é de aplauso"></p>
 
 - **Adaptar** muda o mínimo da sua pauta para agradar. Se não gostar, dá para desfazer.
 - A primeira vez em cada plateia ensina duas frases. Depois disso, cada bis afina uma frase da sua pauta, até cinco.
+- Do andar 950 em diante elas vêm em dupla, cada uma com um pedido. As seis primeiras duplas ensinam uma frase cada.
+- No 900 é a cidade inteira. Quando ela aplaude, a praça toca a sua música do começo ao fim. Depois ela toca na Vila, e cada bis afina duas frases.
+- O código que você manda para um amigo, na Praça, leva a sua música. Quem recebe pode ouvir.
 
 ## Equipamentos
 

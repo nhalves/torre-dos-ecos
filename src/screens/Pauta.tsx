@@ -6,11 +6,11 @@ import { Icone } from '../components/Icone';
 import { Afinacao } from '../components/Instrumento';
 import { Figura, Rosto } from '../components/Retrato';
 import { useVoltarFecha } from '../components/voltar';
-import { ANDAR_CONCERTOS, CONCERTO_VIDA, FRASE_NIVEL_MAX, INTERVALO_REGENTE, PAUTAS_GUARDADAS } from '../game/config';
+import { ANDAR_CONCERTOS, CONCERTO_VIDA, FRASE_NIVEL_MAX, FRASE_REPETIDA_TINIDO, FRASE_RUFO, INTERVALO_REGENTE, PAUTAS_GUARDADAS } from '../game/config';
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID, FRASES, type FraseDef } from '../game/data/frases';
 import { HEROI_POR_ID } from '../game/data/herois';
-import { PLATEIAS } from '../game/data/plateias';
-import { concertoAtual, compassoDaVez, efeitoDoCompasso, forcaDaFrase, musicaToca, pautaDoGrupo, proximoConcerto, valorDaPauta } from '../game/pauta';
+import { FRASES_DAS_DUPLAS, PLATEIAS, type PlateiaDef } from '../game/data/plateias';
+import { concertoAtual, compassoDaVez, efeitoDoCompasso, forcaDaFrase, musicaToca, pautaDoGrupo, plateiaDoAndar, temPausaAntes, proximoConcerto, valorDaPauta } from '../game/pauta';
 import type { Casa, FraseId, GameState } from '../game/types';
 import { useJogo } from '../store/jogo';
 import './pauta.css';
@@ -24,7 +24,7 @@ function pautaNaTela(s: GameState): readonly Casa[] {
 }
 
 /** Os pedidos da plateia, cada um atendido ou não por esta pauta. */
-function Pedidos({ plateia, casas }: { plateia: (typeof PLATEIAS)[number]; casas: readonly Casa[] }) {
+function Pedidos({ plateia, casas }: { plateia: PlateiaDef; casas: readonly Casa[] }) {
   return (
     <ul className="pedidos">
       {plateia.pedidos.map((p) => {
@@ -106,7 +106,8 @@ function Detalhe({ casas, i }: { casas: readonly Casa[]; i: number }) {
     );
   }
   const def = FRASE_POR_ID[id];
-  const depoisDePausa = casas[(i + casas.length - 1) % casas.length] === '';
+  const depoisDePausa = temPausaAntes(casas, i);
+  const depoisDoRufo = casas[(i + casas.length - 1) % casas.length] === 'rufo';
   const repetida = casas.filter((c) => c === id).length > 1;
   return (
     <div className="frase-detalhe">
@@ -116,17 +117,21 @@ function Detalhe({ casas, i }: { casas: readonly Casa[]; i: number }) {
       </h3>
       <p>{def.efeito(forcaDaFrase(casas, i, niveis))}</p>
       <p className="texto-2">{def.lugar}</p>
-      {(depoisDePausa || repetida) && (
+      {(depoisDePausa || depoisDoRufo || repetida) && (
         <p className="frase-ajustes">
           {depoisDePausa && <span className="positivo">Veio depois de uma pausa: {id === 'marcha' ? 'triplo' : 'dobro'} da força</span>}
-          {repetida && <span className="negativo">Repetida na pauta: metade da força</span>}
+          {depoisDoRufo && <span className="positivo">Veio depois do Rufo: +{Math.round(FRASE_RUFO * 100)}% de força</span>}
+          {repetida && <span className="negativo">Repetida na pauta: {casas.includes('tinido') ? `${Math.round(FRASE_REPETIDA_TINIDO * 100)}%` : 'metade'} da força</span>}
         </p>
       )}
     </div>
   );
 }
 
-const andarQueEnsina = (id: FraseId) => ANDAR_CONCERTOS + PLATEIAS.findIndex((p) => p.ensina.includes(id)) * INTERVALO_REGENTE;
+const andarQueEnsina = (id: FraseId) => {
+  const i = PLATEIAS.findIndex((p) => p.ensina.includes(id));
+  return ANDAR_CONCERTOS + (i >= 0 ? i : PLATEIAS.length + FRASES_DAS_DUPLAS.indexOf(id)) * INTERVALO_REGENTE;
+};
 
 function Frase({ def, nivel, atual, parada, aoEscolher }: { def: FraseDef; nivel: number; atual: boolean; parada: boolean; aoEscolher: () => void }) {
   if (nivel === 0) {
@@ -205,11 +210,12 @@ export function Pauta() {
               <small>Dobra a frase seguinte</small>
             </span>
           </button>
-          {FRASES.map((f) => (
+          {/* as que faltam ficam no fim, na ordem em que as plateias ensinam */}
+          {[...FRASES.filter((f) => musica.frases[f.id] > 0), ...FRASES.filter((f) => musica.frases[f.id] === 0).sort((a, b) => andarQueEnsina(a.id) - andarQueEnsina(b.id))].map((f) => (
             <Frase key={f.id} def={f} nivel={musica.frases[f.id]} atual={casas[i] === f.id} parada={musica.sozinha} aoEscolher={() => trocar(f.id)} />
           ))}
         </div>
-        <p className="texto-2">Cada concerto vencido de novo afina uma frase da pauta, até {FRASE_NIVEL_MAX}. Quem mexe na música ouve a mudança na volta seguinte.</p>
+        <p className="texto-2">Cada concerto vencido de novo afina {musica.daCidade.length > 0 ? 'duas frases' : 'uma frase'} da pauta, até {FRASE_NIVEL_MAX}. Quem mexe na música ouve a mudança na volta seguinte.</p>
       </div>
     </>
   );
@@ -243,11 +249,11 @@ export function RodapePauta() {
 }
 
 /** O primeiro concerto para cada plateia: ela ensina duas frases. */
-export function ConcertoGanho({ id }: { id: string }) {
+export function ConcertoGanho({ andar }: { andar: number }) {
   const fechar = useJogo((s) => s.fecharLeitura);
   const abrir = useJogo((s) => s.abrirPainel);
   useVoltarFecha(true, fechar);
-  const plateia = PLATEIAS.find((p) => p.id === id);
+  const plateia = plateiaDoAndar(andar);
   if (!plateia) return null;
   return (
     <div className="modal-fundo achado" onClick={fechar}>
@@ -255,7 +261,7 @@ export function ConcertoGanho({ id }: { id: string }) {
         <span className="achado-luz" aria-hidden="true" />
         <img className="concerto-plateia" src={arte(plateia.chefe.arte)} alt="" />
         <h2 id="concerto-titulo">De pé!</h2>
-        <p className="instrumento-dono">Duas frases novas, presente da plateia</p>
+        <p className="instrumento-dono">{plateia.ensina.length > 1 ? 'Duas frases novas' : 'Uma frase nova'}, presente da plateia</p>
         <div className="concerto-frases">
           {plateia.ensina.map((f) => {
             const def = FRASE_POR_ID[f];

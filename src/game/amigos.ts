@@ -1,12 +1,20 @@
 // Eco de um amigo: um código curto leva nome, recorde e grupo de uma pessoa para o jogo da outra. Sem servidor.
-import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX } from './config';
+import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX, PAUTA_COMPASSOS } from './config';
 import { caminhosDe } from './data/classes';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { pautaAberta, proximaPauta } from './pauta';
 import { semanaAtual } from './semana';
-import type { Amigo, ClasseId, EventoJogo, GameState, HeroiId } from './types';
+import type { Amigo, Casa, ClasseId, EventoJogo, GameState, HeroiId } from './types';
 
 const VERSAO_CODIGO = 1;
+/** Com a pauta logo depois da parte fixa: um byte por compasso. */
+const VERSAO_COM_MUSICA = 2;
+/** O número de cada compasso no código. Só acrescentar no fim: códigos antigos continuam valendo. */
+const CASAS: Casa[] = [
+  '', 'amem', 'oracao', 'marcha', 'passo', 'alvorada', 'reunir', 'assobio', 'janela', 'troco', 'trinco', 'meianota', 'vidrofino',
+  'procissao', 'nave', 'rufo', 'bumbo', 'degrau', 'retreta', 'roda', 'moda', 'bolso', 'fundos', 'corrente', 'tinido',
+];
 const PREFIXO = 'ECO-';
 
 /** Tira controles e espaços sobrando e corta no tamanho, sem partir um caractere ao meio. */
@@ -29,7 +37,7 @@ const doisBytes = (n: number) => {
   return [v >> 8, v & 255];
 };
 
-/** O código que a pessoa manda: quem é, até onde foi, com que grupo e como está na semana. */
+/** O código que a pessoa manda: quem é, até onde foi, com que grupo, como está na semana e a música dela, se já escreve uma. */
 export function codigoDoGrupo(s: GameState, semana: number): string {
   const recorde = Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
   const jogada = semanaAtual(s, semana);
@@ -41,7 +49,8 @@ export function codigoDoGrupo(s: GameState, semana: number): string {
     grupo = grupo * 4 + (presente ? 2 + caminho : 0);
   }
   const id = (s.praca.id || '000000').match(/../g)!.map((x) => parseInt(x, 16));
-  const bytes = [VERSAO_CODIGO, ...id, ...doisBytes(recorde), ...doisBytes(grupo), ...doisBytes(semana), ...doisBytes(jogada.melhor), ...new TextEncoder().encode(limparNome(s.praca.nome))];
+  const musica = pautaAberta(s) ? proximaPauta(s).map((c) => CASAS.indexOf(c)) : [];
+  const bytes = [musica.length > 0 ? VERSAO_COM_MUSICA : VERSAO_CODIGO, ...id, ...doisBytes(recorde), ...doisBytes(grupo), ...doisBytes(semana), ...doisBytes(jogada.melhor), ...musica, ...new TextEncoder().encode(limparNome(s.praca.nome))];
   const tudo = [...bytes, ...doisBytes(soma(bytes))];
   return PREFIXO + btoa(String.fromCharCode(...tudo)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
@@ -54,6 +63,7 @@ export interface CodigoLido {
   classes: (ClasseId | '')[]; // na ordem de `herois`
   semana: number;
   melhor: number;
+  musica: Casa[]; // vazia = quem mandou ainda não escreve
 }
 
 /** Lê um código, mesmo no meio de uma mensagem ou de um link. Null se não houver nenhum válido. */
@@ -62,9 +72,11 @@ export function lerCodigo(texto: string): CodigoLido | null {
     try {
       const b = Array.from(atob(corpo.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
       const conteudo = b.slice(0, -2);
-      if (conteudo.length < 12 || conteudo[0] !== VERSAO_CODIGO || soma(conteudo) !== b[b.length - 2] * 256 + b[b.length - 1]) continue;
+      if (conteudo.length < 12 || ![VERSAO_CODIGO, VERSAO_COM_MUSICA].includes(conteudo[0]) || soma(conteudo) !== b[b.length - 2] * 256 + b[b.length - 1]) continue;
       const par = (i: number) => conteudo[i] * 256 + conteudo[i + 1];
-      const nome = limparNome(new TextDecoder().decode(Uint8Array.from(conteudo.slice(12))));
+      const fimDaMusica = conteudo[0] === VERSAO_COM_MUSICA ? 12 + PAUTA_COMPASSOS : 12;
+      const musica = conteudo.slice(12, fimDaMusica).map((n) => CASAS[n] ?? '');
+      const nome = limparNome(new TextDecoder().decode(Uint8Array.from(conteudo.slice(fimDaMusica))));
       const grupo = par(6);
       const herois: HeroiId[] = [];
       const classes: (ClasseId | '')[] = [];
@@ -75,7 +87,7 @@ export function lerCodigo(texto: string): CodigoLido | null {
         classes.push(caminhosDe(h)[v - 2]?.id ?? '');
       });
       if (!nome || herois.length === 0 || par(4) < 1) continue;
-      return { id: conteudo.slice(1, 4).map((n) => n.toString(16).padStart(2, '0')).join(''), nome, andar: par(4), herois, classes, semana: par(8), melhor: par(10) };
+      return { id: conteudo.slice(1, 4).map((n) => n.toString(16).padStart(2, '0')).join(''), nome, andar: par(4), herois, classes, semana: par(8), melhor: par(10), musica };
     } catch {
       // não era um código inteiro: tenta o próximo trecho
     }

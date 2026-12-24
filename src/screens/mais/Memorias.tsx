@@ -181,7 +181,7 @@ export function Memorias() {
           <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('praca-festa')})` }}>
             <div>
               <strong>Os concertos</strong>
-              <span>{dosConcertos.length < CENAS_DOS_CONCERTOS.length ? `A conversa segue no chefe do andar ${CENAS_DOS_CONCERTOS[dosConcertos.length].andar}` : 'As três plateias já ouviram vocês'}</span>
+              <span>{dosConcertos.length < CENAS_DOS_CONCERTOS.length ? `A conversa segue no chefe do andar ${CENAS_DOS_CONCERTOS[dosConcertos.length].andar}` : 'A cidade inteira já ouviu vocês'}</span>
             </div>
             <b>
               {dosConcertos.length}/{CENAS_DOS_CONCERTOS.length}
@@ -194,6 +194,14 @@ export function Memorias() {
                 <Icone nome="direita" tam={18} />
               </button>
             </li>
+            {estado.musica.daCidade.length > 0 && (
+              <li>
+                <button onClick={() => ler({ tipo: 'praca', id: 'praca' })}>
+                  <Icone nome="som" tam={22} classe="ouro" /> Ouvir a música da cidade
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            )}
             {dosConcertos.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>

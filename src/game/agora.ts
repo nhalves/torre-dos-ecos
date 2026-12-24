@@ -5,7 +5,8 @@ import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from './data/herois';
 import { INSTRUMENTOS } from './data/instrumentos';
-import { PLATEIAS } from './data/plateias';
+import { FRASE_POR_ID } from './data/frases';
+import { FRASES_DAS_DUPLAS, PLATEIAS, plateiasJuntas } from './data/plateias';
 import { REFLEXOS } from './data/reflexos';
 import type { NomeIcone } from './data/icones';
 import { NOME_MERCADORA } from './data/mercadora';
@@ -100,6 +101,7 @@ const TODAS: Abertura[] = [
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
   ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: 'Uma plateia com um pedido, e duas frases para ensinar.', onde: '' })),
+  ...FRASES_DAS_DUPLAS.map((f, i) => ({ andar: ANDAR_CONCERTOS + (PLATEIAS.length + i) * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${plateiasJuntas(i).nome}`, texto: `Dois pedidos na mesma noite, e uma frase nova: ${FRASE_POR_ID[f].nome}.`, onde: '' })),
   { andar: ANDAR_ENTRADA_DIRETA + 1, icone: 'escada', nome: 'Entrada direta', texto: 'A subida pode começar na metade do recorde.', onde: 'na hora de tocar o Sino' },
   ...REFLEXOS.map((r) => ({ andar: r.andar, icone: 'eco' as const, nome: r.chefe.nome, texto: 'Alguém do outro lado, com o mesmo rosto.', onde: '', depoisDoFinal: true })),
 ];

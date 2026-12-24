@@ -1,0 +1,248 @@
+/* ---------- Oito compassos em miniatura ---------- */
+.tira-musica {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.tira-musica i {
+  position: relative;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cor, transparent);
+  opacity: 0.75;
+}
+
+.tira-musica i.pausa {
+  border: 2px dashed #8ea7a0;
+  box-shadow: none;
+}
+
+/* a música da cidade, no canto livre da Vila */
+.vila-cancao {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  bottom: 12px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(8, 24, 27, 0.9);
+  box-shadow: 0 0 0 2px var(--eco);
+  color: var(--eco);
+}
+
+.vila-cancao svg {
+  animation: nota-balanca 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes nota-balanca {
+  from {
+    transform: rotate(-9deg) translateY(1px);
+  }
+  to {
+    transform: rotate(9deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vila-cancao svg {
+    animation: none;
+  }
+}
+
+.tira-musica i img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.tira-musica i.vez {
+  opacity: 1;
+  scale: 1.16;
+  box-shadow: 0 0 0 3px #fff6d6, 0 0 14px var(--cor, #fff6d6);
+}
+
+/* ---------- A praça toca a sua música ---------- */
+.final.praca-toca {
+  background: #0a0d22;
+}
+
+.praca-toca-fundo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 70%;
+  animation: aparecer 1.4s ease-out;
+}
+
+.praca-toca-palco {
+  --alto: min(38dvh, 62vw);
+  position: absolute;
+  inset: 0 0 196px;
+  overflow: hidden;
+}
+
+.praca-toca-palco > img {
+  position: absolute;
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.7s, translate 0.7s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.praca-toca-palco > img.chegou {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.praca-toca-plateia {
+  width: calc(var(--alto) * 0.92);
+  bottom: calc(var(--alto) * 0.42);
+}
+
+.praca-toca-plateia.p0 { left: calc(50% - var(--alto) * 1.02); }
+.praca-toca-plateia.p1 { right: calc(50% - var(--alto) * 1.02); }
+.praca-toca-plateia.p2 { left: calc(50% - var(--alto) * 0.46); bottom: calc(var(--alto) * 0.7); }
+.praca-toca-plateia.p3 { left: calc(50% - var(--alto) * 0.98); bottom: calc(var(--alto) * 0.98); }
+.praca-toca-plateia.p4 { right: calc(50% - var(--alto) * 0.98); bottom: calc(var(--alto) * 0.98); }
+
+/* quem chega depois fica mais longe do palco */
+.praca-toca-plateia.p2 { z-index: -1; filter: brightness(0.88); }
+.praca-toca-plateia.p3,
+.praca-toca-plateia.p4 { z-index: -2; filter: brightness(0.74); }
+
+.praca-toca-palco {
+  isolation: isolate;
+}
+
+.praca-toca-convidado {
+  z-index: 1;
+  width: calc(var(--alto) * 0.5);
+  bottom: calc(var(--alto) * 0.3);
+}
+
+.praca-toca-convidado.silencio { left: max(-14px, calc(50% - var(--alto) * 0.86)); }
+.praca-toca-convidado.regente { right: max(-14px, calc(50% - var(--alto) * 0.86)); }
+
+.praca-toca-grupo {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.praca-toca-grupo img {
+  width: calc(var(--alto) * 0.34);
+  margin-inline: calc(var(--alto) * -0.035);
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s, filter 0.25s;
+}
+
+.praca-toca-grupo img.tocando {
+  transform: scale(1.16);
+  filter: drop-shadow(0 0 10px #ffe9a8);
+}
+
+.praca-toca-baixo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 196px;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #0c1226;
+}
+
+.praca-toca-baixo p {
+  margin: 0;
+  min-height: 2.6em;
+  display: grid;
+  place-items: center;
+  max-width: 460px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.3;
+  text-wrap: balance;
+  animation: aparecer 0.5s ease-out;
+}
+
+.praca-toca-baixo .botao {
+  min-height: 48px;
+  margin-top: auto;
+}
+
+.praca-toca.q-fim .praca-toca-fundo,
+.praca-toca.q-fim .praca-toca-palco {
+  filter: brightness(0.6);
+  transition: filter 0.8s;
+}
+
+.praca-toca.q-fim .praca-toca-palco {
+  inset-block-end: 0;
+}
+
+@media (max-height: 480px) {
+  .praca-toca-palco {
+    --alto: 58dvh;
+    inset-block-end: 104px;
+  }
+
+  .praca-toca-baixo {
+    height: 104px;
+    display: grid;
+    grid-template-columns: 300px 1fr auto;
+    align-items: center;
+  }
+
+  .praca-toca-baixo p {
+    min-height: 0;
+  }
+
+  .praca-toca-baixo .botao {
+    margin: 0;
+  }
+}
+
+/* ---------- A música de um amigo ---------- */
+.praca-lista li {
+  flex-wrap: wrap;
+}
+
+.praca-musica {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.praca-musica .tira-musica {
+  flex: 1;
+  max-width: 320px;
+}
+
+.praca-musica .botao {
+  flex-direction: row;
+  gap: 6px;
+  min-height: 48px;
+  margin-left: auto;
+}
+
+/* celular deitado: a Vila rola, e o botão fica logo abaixo dos atalhos */
+@media (max-height: 620px) {
+  .vila-cancao {
+    top: 112px;
+    bottom: auto;
+    width: 48px;
+    height: 48px;
+  }
+}

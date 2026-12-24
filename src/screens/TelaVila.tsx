@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
+import { chaveDaPauta, ensaiar, pautaDaChave } from '../audio/som';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { Icone } from '../components/Icone';
 import { SeletorCompra } from '../components/SeletorCompra';
@@ -10,6 +11,7 @@ import { CONSTRUCAO_POR_ID, CONSTRUCOES } from '../game/data/construcoes';
 import { NOME_MERCADORA } from '../game/data/mercadora';
 import { expedicoesLiberadas } from '../game/expedicoes';
 import { multOuroGlobal } from '../game/multiplicadores';
+import { musicaToca } from '../game/pauta';
 import { nivelVila, textoUtilidade } from '../game/vila';
 import type { ConstrucaoId } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -28,6 +30,19 @@ const L = 780;
 const A = 900;
 const FIGURA = { w: 320 * 0.86, h: 330 * 0.86, base: 292 * 0.86 };
 
+/** Na Vila toca a música que a cidade adotou, menos durante um chefe ou com outra tela por cima. */
+function useMusicaDaCidade(): boolean {
+  const chave = useJogo((s) => chaveDaPauta(s.estado.musica.daCidade));
+  const livre = useJogo((s) => musicaToca(s.estado) && s.estado.combate.chefeTempoRestante === null && s.painel === null && s.leitura === null);
+  const toca = livre && chave !== '';
+  useEffect(() => {
+    if (!toca) return;
+    ensaiar(pautaDaChave(chave));
+    return () => ensaiar(null);
+  }, [toca, chave]);
+  return chave !== '';
+}
+
 /** A construção muda de tamanho nos marcos de 25 e 50. */
 const tamanho = (qtd: number) => (qtd >= 50 ? 3 : qtd >= 25 ? 2 : 1);
 
@@ -45,6 +60,8 @@ export function TelaVila() {
   useEffect(() => {
     cena.current?.querySelector('.escolhido')?.scrollIntoView({ block: 'center' });
   }, []);
+  const temMusica = useMusicaDaCidade();
+  const lerDeNovo = useJogo((s) => s.ler);
   const abrirMercador = useJogo((s) => s.abrirMercador);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const voltaram = estado.expedicoes.filter((e) => e.resta <= 0).length;
@@ -91,6 +108,11 @@ export function TelaVila() {
             </button>
           )}
         </div>
+        {temMusica && (
+          <button className="vila-cancao" aria-label="Ouvir a praça tocar a sua música" onClick={() => lerDeNovo({ tipo: 'praca', id: 'praca' })}>
+            <Icone nome="nota" tam={26} />
+          </button>
+        )}
         <div ref={cena} className="vila-cena" style={{ backgroundImage: `url(${arte('vila')})` }}>
           {LUGARES.map(([id, x, y]) => {
             const n = estado.construcoes[id];

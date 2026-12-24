@@ -99,7 +99,7 @@ function pracaValida(fonte: unknown): Praca {
     const deles = IDS_HEROIS.filter((id) => herois.includes(id));
     if (!nome || deles.length === 0 || amigos.some((x) => x.id === a.id)) continue;
     const classeDe = (id: HeroiId) => caminhosDe(id).find((c) => Array.isArray(classes) && classes.includes(c.id))?.id ?? '';
-    amigos.push({ id: a.id, nome, andar: Math.max(1, inteiro(a.andar)), herois: deles, classes: deles.map(classeDe), semana: inteiro(a.semana), melhor: inteiro(a.melhor), passou: a.passou === true });
+    amigos.push({ id: a.id, nome, andar: Math.max(1, inteiro(a.andar)), herois: deles, classes: deles.map(classeDe), semana: inteiro(a.semana), melhor: inteiro(a.melhor), passou: a.passou === true, musica: pautaValida(a.musica) ?? [] });
   }
   return {
     id: typeof o.id === 'string' && /^[0-9a-f]{6}$/.test(o.id) ? o.id : '',
@@ -155,7 +155,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
     if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
     if (chave === 'pautas') return (padrao as Casa[][]).map((p, i) => pautaValida(fonte[i]) ?? p);
-    if (chave === 'tocando') return pautaValida(fonte) ?? [];
+    if (chave === 'tocando' || chave === 'daCidade') return pautaValida(fonte) ?? [];
     if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'caminho') return fonte.map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
@@ -242,6 +242,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   20: (s) => ({ ...s, cenas: [...(Array.isArray(s.cenas) ? s.cenas : []), 'abertura'] }),
   // v22: a pauta, os concertos e a entrada direta (só campos novos). Quem já tem os seis instrumentos a encontra aberta: ver `abrirPauta`.
   21: (s) => s,
+  // v23: mais 12 frases, a música da cidade e a pauta dos amigos (só campos novos)
+  22: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

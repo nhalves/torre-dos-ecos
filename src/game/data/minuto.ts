@@ -125,6 +125,53 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
       { quem: 'regente', texto: 'Escrevam outra, então. Ainda tem gente acordada na rua de baixo.' },
     ],
   },
+  {
+    id: 'companhia',
+    andar: 800,
+    titulo: 'Quarenta presentes',
+    falas: [
+      { quem: 'bruna', texto: 'Vieram os quarenta. Subiram oitocentos andares marchando fora do passo.' },
+      { quem: 'icaro', texto: 'Fora do passo? E você deixou?' },
+      { quem: 'bruna', texto: 'Fui eu que ensinei. A gente marchava junto e nunca se ouvia. Agora cada um espera o outro bater.' },
+      { quem: 'silencio', texto: 'O espaço entre dois tambores também marcha. Só não faz barulho.' },
+    ],
+  },
+  {
+    id: 'vizinhos',
+    andar: 850,
+    titulo: 'Reclamação por escrito',
+    falas: [
+      { quem: 'tome', texto: 'Entregaram uma carta. Três páginas contra o órgão, uma contra a trombeta.' },
+      { quem: 'icaro', texto: 'Só uma? Eu toco há anos em cima da casa deles.' },
+      { quem: 'lucia', texto: 'Ficaram até o fim. A da vassoura marcou o compasso no teto e não percebeu.' },
+      { quem: 'silencio', texto: 'Também recebi uma carta. Pedem que eu apareça mais vezes. Vou emoldurar.' },
+    ],
+  },
+  {
+    id: 'cidade',
+    andar: 900,
+    titulo: 'Uma que ninguém conhecia',
+    falas: [
+      { quem: 'regente', texto: 'Desci hoje cedo para comprar pão. O padeiro estava assobiando a música de vocês. Errado.' },
+      { quem: 'ravi', texto: 'Errado como?' },
+      { quem: 'regente', texto: 'Do jeito dele. Pôs um pedaço no meio que vocês não escreveram.' },
+      { quem: 'kira', texto: 'E ninguém vai cobrar por isso?' },
+      { quem: 'silencio', texto: 'É assim que se sabe que uma música ficou pronta. Ela não precisa mais de vocês.' },
+      { quem: 'regente', texto: 'Era essa que eu queria ouvir. Eu não sabia como acabava. Ainda não sei.' },
+    ],
+  },
+];
+
+/** O final da turnê: a praça toca a sua música inteira. Uma linha por compasso. */
+export const LINHAS_DA_PRACA: string[] = [
+  'Alguém na praça começou a tocar. Era a sua.',
+  'Foram chegando pela rua de baixo, ainda de pijama.',
+  'A companhia achou o passo. Cada um o seu.',
+  'As crianças pediram outra, e pararam para ouvir esta.',
+  'Os vizinhos trouxeram a vassoura, por costume.',
+  'Os sineiros descruzaram os braços.',
+  'O Silêncio ficou na primeira fila. Guardaram o lugar dele.',
+  'E a Regente, pela primeira vez, só escutou.',
 ];
 
 /** O que aparece enquanto o minuto passa, no segundo em que entra. */

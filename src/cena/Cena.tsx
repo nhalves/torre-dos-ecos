@@ -32,7 +32,7 @@ import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { PORTA_POR_ID, TIPO_POR_ID } from '../game/data/portas';
 import { fimDoTrecho, inicioDoTrecho, naEncruzilhada, portaAtual, trechoDoAndar } from '../game/portas';
-import { atende, compassoDaVez, concertoAtual, musicaToca } from '../game/pauta';
+import { compassoDaVez, concertoAtual, musicaToca } from '../game/pauta';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { Folego } from '../screens/Camaras';
 import type { PlateiaDef } from '../game/data/plateias';
@@ -726,7 +726,10 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const { luta } = estado.camaras;
   const plateia = concertoAtual(estado);
   const aplauso = Math.round((1 - vida) * 100);
-  const agrada = plateia !== null && atende(plateia, estado.musica.tocando);
+  const faltam = plateia ? plateia.pedidos.filter((p) => !p.cumpre(estado.musica.tocando)).length : 0;
+  const agrada = plateia !== null && faltam === 0;
+  // com duas plateias os nomes não cabem ao lado da barra: quem chegou, o anúncio já disse
+  const situacaoDoPedido = plateia?.id.includes('+') ? (agrada ? 'Os dois pedidos atendidos' : `Dois pedidos: ${faltam === 1 ? 'falta um' : 'faltam os dois'}`) : `${nome}: ${agrada ? 'pedido atendido' : 'falta o pedido'}`;
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
   return (
@@ -778,7 +781,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
       )}
       <div className="vida-bloco">
         <div className="vida-nomes">
-          <span className={`vida-nome ${agrada ? 'agrada' : ''}`}>{plateia ? `${nome}: ${agrada ? 'pedido atendido' : 'falta o pedido'}` : nome}</span>
+          <span className={`vida-nome ${agrada ? 'agrada' : ''}`}>{plateia ? situacaoDoPedido : nome}</span>
           <span className="vida-numero">{plateia ? `Aplauso ${aplauso}%` : fmt(Math.ceil(combate.hp))}</span>
         </div>
         <div className="vida" role="progressbar" aria-label={plateia ? 'Aplauso' : 'Vida do inimigo'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={plateia ? aplauso : Math.round(vida * 100)}>

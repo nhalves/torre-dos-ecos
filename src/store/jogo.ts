@@ -63,7 +63,7 @@ export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refr
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'praca';
   id: string;
 }
 
@@ -858,8 +858,11 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'concerto') {
       vibrarSeLigado([40, 40, 40, 40, 40, 40, 160]);
       const plateia = plateiaDoAndar(e.andar);
-      if (e.novas.length > 0 && plateia) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'concerto', id: plateia.id }), useJogo.getState().estado.combate.espera * 1000 + 150);
-      else if (e.afinou) avisar(`Bis! ${FRASE_POR_ID[e.afinou].nome}: afinação ${useJogo.getState().estado.musica.frases[e.afinou]}`, 'raro', { icone: 'nota' });
+      const espera = useJogo.getState().estado.combate.espera * 1000;
+      // a primeira vez para a cidade: antes de tudo, a praça toca
+      if (plateia?.id === 'cidade' && e.novas.length > 0) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'praca', id: 'praca' }), espera + 50);
+      if (e.novas.length > 0) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'concerto', id: String(e.andar) }), espera + 150);
+      else if (e.afinou.length > 0) avisar(`Bis! ${e.afinou.map((id) => `${FRASE_POR_ID[id].nome}: afinação ${useJogo.getState().estado.musica.frases[id]}`).join('. ')}`, 'raro', { icone: 'nota' });
       useJogo.getState().salvar();
       continue;
     }

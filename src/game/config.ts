@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 22;
+export const VERSAO_SAVE = 23;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -317,6 +317,7 @@ export const FRASE_POR_NIVEL = 0.25; // força a mais em cada afinação
 // dano somado ao ×1 do grupo enquanto a frase soa, com força 1
 export const FRASE_MARCHA = 7;
 export const FRASE_PASSO = 2.5; // por compasso seguido sem pausa, contando o dela
+export const PASSO_MAX = 6;
 export const FRASE_ASSOBIO = 6;
 export const FRASE_JANELA = 3;
 export const FRASE_JANELA_VOLTA = 1.2; // a cada volta da música sem mudar nada
@@ -329,7 +330,21 @@ export const FRASE_LEVE = 2; // as frases que servem para outra coisa
 export const FRASE_TROCO_COPIA = 0.5; // do dano da frase anterior
 export const AMEM_PAUSAS = 2; // com elas o relógio para de vez
 export const FRASE_ALVORADA_RECARGA = 1.5; // velocidade a mais das recargas
+export const FRASE_PROCISSAO = 1.3; // por compasso desde a última frase de Tomé
+export const FRASE_NAVE = 5.5; // dobra com pausa dos dois lados
+export const FRASE_RUFO = 0.6; // força a mais da frase seguinte
+export const FRASE_BUMBO = 6; // dobra no primeiro compasso
+export const FRASE_DEGRAU = 6; // dobra entre um grave e um agudo
+export const FRASE_RETRETA = 1.4; // por compasso já tocado na volta, contando o dela
+export const FRASE_RODA = 6; // dobra se a pauta começa e acaba no mesmo herói
+export const FRASE_MODA = 5.5; // dobra ao lado de Lúcia
+export const FRASE_BOLSO = 0.5; // ouro a mais, neste compasso e nos dois seguintes
+export const FRASE_FUNDOS = 6; // e a pausa de antes vale também para a frase seguinte
+export const FRASE_CORRENTE = 5; // dobra numa pauta sem pausa
+export const FRASE_TINIDO = 5;
+export const FRASE_REPETIDA_TINIDO = 0.7; // com o Tinido na pauta, repetir custa menos
 export const ANDAR_CONCERTOS = 650;
+export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
 export const ANDAR_ENTRADA_DIRETA = 600; // recorde que libera
 export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde

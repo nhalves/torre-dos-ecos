@@ -1,12 +1,13 @@
 // A música que a pessoa escreve: quando ela toca, o que cada compasso faz na luta e como o grupo escreve sozinho.
 import {
+  BIS_DEPOIS_DA_PRACA, FRASE_BOLSO, FRASE_BUMBO, FRASE_CORRENTE, FRASE_DEGRAU, FRASE_FUNDOS, FRASE_MODA, FRASE_NAVE, FRASE_PROCISSAO, FRASE_REPETIDA_TINIDO, FRASE_RETRETA, FRASE_RODA, FRASE_RUFO, FRASE_TINIDO, PASSO_MAX,
   AMEM_PAUSAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, COMPASSO_PRESSA_CHEFE, COMPASSO_S, FRACAO_ENTRADA_DIRETA, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA,
   FRASE_NIVEL_MAX, FRASE_ORACAO, FRASE_PASSO, FRASE_POR_NIVEL, FRASE_REPETIDA, FRASE_REUNIR, FRASE_TRINCO, FRASE_TROCO_COPIA, FRASE_VIDRO, INTERVALO_REGENTE, JANELA_VOLTAS_MAX, PAUSA_DOBRA, PAUSA_MARCHA,
   PAUTA_COMPASSOS, PAUTAS_GUARDADAS, VOLTA_CHEFE_S,
 } from './config';
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID, FRASES } from './data/frases';
 import { IDS_HEROIS } from './data/herois';
-import { PLATEIAS, type PlateiaDef } from './data/plateias';
+import { PLATEIAS, plateiasJuntas, type PlateiaDef } from './data/plateias';
 import { clonarEstado } from './estado';
 import { emExpedicao } from './expedicoes';
 import type { Casa, EventoJogo, FraseId, GameState, HeroiId } from './types';
@@ -27,7 +28,8 @@ export const frasesConhecidas = (s: GameState): FraseId[] => FRASES.filter((f) =
 /** A plateia que espera neste andar, ou null. */
 export function plateiaDoAndar(andar: number): PlateiaDef | null {
   if (andar < ANDAR_CONCERTOS || andar % INTERVALO_REGENTE !== 0) return null;
-  return PLATEIAS[((andar - ANDAR_CONCERTOS) / INTERVALO_REGENTE) % PLATEIAS.length];
+  const i = (andar - ANDAR_CONCERTOS) / INTERVALO_REGENTE;
+  return PLATEIAS[i] ?? plateiasJuntas(i - PLATEIAS.length);
 }
 
 /** A plateia da luta de agora: a barra é de aplauso, e não de vida. */
@@ -62,9 +64,23 @@ export function forcaDaFrase(p: Pauta, i: number, niveis: Record<FraseId, number
   const id = casa(p, i);
   if (id === '') return 0;
   const nivel = 1 + FRASE_POR_NIVEL * (Math.max(1, niveis[id]) - 1);
-  const repetida = p.filter((c) => c === id).length > 1 ? FRASE_REPETIDA : 1;
-  const pausa = casa(p, i - 1) === '' ? (id === 'marcha' ? PAUSA_MARCHA : PAUSA_DOBRA) : 1;
-  return nivel * repetida * pausa;
+  const repetida = p.filter((c) => c === id).length > 1 ? (p.includes('tinido') ? FRASE_REPETIDA_TINIDO : FRASE_REPETIDA) : 1;
+  const pausa = temPausaAntes(p, i) ? (id === 'marcha' ? PAUSA_MARCHA : PAUSA_DOBRA) : 1;
+  const rufo = casa(p, i - 1) === 'rufo' ? 1 + FRASE_RUFO : 1;
+  return nivel * repetida * pausa * rufo;
+}
+
+/** A força da pausa atravessa a Porta dos fundos e chega na frase seguinte. */
+export const temPausaAntes = (p: Pauta, i: number): boolean => casa(p, i - 1) === '' || (casa(p, i - 1) === 'fundos' && casa(p, i - 2) === '');
+
+const heroiDe = (c: Casa): HeroiId | null => (c === '' ? null : FRASE_POR_ID[c].heroi);
+const alturaDe = (c: Casa): number => (c === '' ? -1 : DO_GRAVE_AO_AGUDO.indexOf(FRASE_POR_ID[c].heroi));
+
+/** Compassos desde a última frase do mesmo herói, dando a volta. */
+function desdeOMesmo(p: Pauta, i: number): number {
+  let n = 1;
+  while (n < p.length && heroiDe(casa(p, i - n)) !== heroiDe(casa(p, i))) n++;
+  return n;
 }
 
 /** Compassos seguidos sem pausa até este, contando ele. */
@@ -84,7 +100,7 @@ function danoProprio(p: Pauta, i: number, niveis: Record<FraseId, number>, volta
     case 'marcha':
       return FRASE_MARCHA * f;
     case 'passo':
-      return FRASE_PASSO * f * semPausaAte(p, i);
+      return FRASE_PASSO * f * Math.min(PASSO_MAX, semPausaAte(p, i));
     case 'assobio': {
       const resposta = casa(p, i + p.length / 2);
       return FRASE_ASSOBIO * f * (resposta !== '' && resposta !== id && FRASE_POR_ID[resposta].heroi === 'ravi' ? 2 : 1);
@@ -102,6 +118,29 @@ function danoProprio(p: Pauta, i: number, niveis: Record<FraseId, number>, volta
     case 'troco':
       // uma cópia de outra cópia não anda a pauta inteira para trás
       return casa(p, i - 1) === 'troco' ? 0 : FRASE_TROCO_COPIA * f * danoProprio(p, i - 1, niveis, voltas, fora);
+    case 'procissao':
+      return FRASE_PROCISSAO * f * desdeOMesmo(p, i);
+    case 'nave':
+      return FRASE_NAVE * f * (casa(p, i - 1) === '' && casa(p, i + 1) === '' ? 2 : 1);
+    case 'bumbo':
+      return FRASE_BUMBO * f * (i === 0 ? 2 : 1);
+    case 'degrau': {
+      const [antes, depois] = [alturaDe(casa(p, i - 1)), alturaDe(casa(p, i + 1))];
+      const meu = alturaDe(id);
+      return FRASE_DEGRAU * f * (antes >= 0 && antes < meu && depois > meu ? 2 : 1);
+    }
+    case 'retreta':
+      return FRASE_RETRETA * f * (i + 1);
+    case 'roda':
+      return FRASE_RODA * f * (p[0] !== '' && heroiDe(p[0]) === heroiDe(p[p.length - 1]) ? 2 : 1);
+    case 'moda':
+      return FRASE_MODA * f * ([-1, 1].some((d) => heroiDe(casa(p, i + d)) === 'lucia') ? 2 : 1);
+    case 'fundos':
+      return FRASE_FUNDOS * f;
+    case 'corrente':
+      return FRASE_CORRENTE * f * (pausas === 0 ? 2 : 1);
+    case 'tinido':
+      return FRASE_TINIDO * f;
     default:
       return FRASE_LEVE * f;
   }
@@ -111,6 +150,7 @@ function danoProprio(p: Pauta, i: number, niveis: Record<FraseId, number>, volta
 export function efeitoDoCompasso(p: Pauta, i: number, niveis: Record<FraseId, number>, voltas: number, fora: Ausente = NINGUEM): Efeito {
   const e: Efeito = { dano: danoProprio(p, i, niveis, voltas, fora), relogio: 1, recarga: 1, ouro: 1, corta: false };
   for (const antes of [1, 2]) if (casa(p, i - antes) === 'vidrofino') e.dano += danoProprio(p, i - antes, niveis, voltas, fora);
+  if (!fora('kira')) for (const antes of [0, 1, 2]) if (casa(p, i - antes) === 'bolso') e.ouro += FRASE_BOLSO * forcaDaFrase(p, i - antes, niveis);
   const id = casa(p, i);
   // a Meia nota do último compasso atravessa a virada
   const ultima = p.length - 1;
@@ -123,7 +163,7 @@ export function efeitoDoCompasso(p: Pauta, i: number, niveis: Record<FraseId, nu
   // dois améns dividem o efeito: nenhum dos dois para o relógio
   if (id === 'amem') e.relogio = p.filter((c) => c === '').length >= AMEM_PAUSAS && p.filter((c) => c === 'amem').length === 1 ? 0 : e.relogio / 2;
   else if (id === 'alvorada') e.recarga = 1 + FRASE_ALVORADA_RECARGA * f * (i === ultima ? 2 : 1);
-  else if (id === 'troco') e.ouro = 1 + f;
+  else if (id === 'troco') e.ouro += f;
   else if (id === 'trinco') e.corta = true;
   return e;
 }
@@ -149,32 +189,59 @@ export function valorDaPauta(p: Pauta, niveis: Record<FraseId, number>, voltas =
 // ---------- A pauta que o grupo escreve ----------
 
 /** Simples e correta: o grupo respira duas vezes e sobe do grave ao agudo, com a frase de cada um que melhor cabe ali. */
-export function pautaDoGrupo(s: GameState, plateia: PlateiaDef | null): Casa[] {
+function pautaSimples(s: GameState): Casa[] {
   const niveis = s.musica.frases;
   const deles = DO_GRAVE_AO_AGUDO.map((h) => FRASES.filter((f) => f.heroi === h && niveis[f.id] > 0).map((f) => f.id)).filter((l) => l.length > 0);
-  const montar = (uma: FraseId[]): Casa[] => {
-    const cheia = plateia?.id === 'criancas' ? frasesConhecidas(s).find((f) => !uma.includes(f)) : undefined;
-    return ['', ...uma.slice(0, 3), cheia ?? '', ...uma.slice(3), ...Array<Casa>(PAUTA_COMPASSOS).fill('')].slice(0, PAUTA_COMPASSOS) as Casa[];
-  };
+  const montar = (uma: FraseId[]): Casa[] => ['', ...uma.slice(0, 3), '', ...uma.slice(3), ...Array<Casa>(PAUTA_COMPASSOS).fill('')].slice(0, PAUTA_COMPASSOS) as Casa[];
   const uma = deles.map((l) => l[0]);
   deles.forEach((l, i) => {
-    if (l.length > 1 && valorDaPauta(montar(uma.map((f, j) => (j === i ? l[1] : f))), niveis) > valorDaPauta(montar(uma), niveis)) uma[i] = l[1];
+    for (const outra of l.slice(1)) if (valorDaPauta(montar(uma.map((f, j) => (j === i ? outra : f))), niveis) > valorDaPauta(montar(uma), niveis)) uma[i] = outra;
   });
   return montar(uma);
 }
 
+const falta = (p: Pauta, plateia: PlateiaDef) => plateia.pedidos.reduce((t, x) => t + x.falta(p), 0);
+
 /** Muda a pauta um compasso por vez, sempre o que mais aproxima do pedido e menos custa em dano. */
-export function adaptarPauta(s: GameState, p: Pauta, plateia: PlateiaDef): Casa[] {
+function consertar(s: GameState, p: Pauta, plateia: PlateiaDef): Casa[] {
   const opcoes: Casa[] = ['', ...frasesConhecidas(s)];
-  const falta = (c: Pauta) => plateia.pedidos.reduce((t, x) => t + x.falta(c), 0);
   let atual: Casa[] = [...p];
-  for (let passo = 0; passo < p.length && falta(atual) > 0; passo++) {
-    const nota = (c: Casa[]) => valorDaPauta(c, s.musica.frases) - falta(c) * 1000;
-    const trocas = atual.flatMap((x, i) => opcoes.filter((o) => o !== x).map((o) => atual.map((y, j) => (j === i ? o : y))));
-    atual = trocas.reduce((m, c) => (nota(c) > nota(m) ? c : m));
+  for (let passo = 0; passo < p.length && falta(atual, plateia) > 0; passo++) {
+    const nota = (c: Casa[]) => valorDaPauta(c, s.musica.frases) - falta(c, plateia) * 1e6;
+    let melhor = atual;
+    let nela = nota(atual);
+    for (let i = 0; i < p.length; i++) {
+      for (const o of opcoes) {
+        if (o === atual[i]) continue;
+        const c = atual.map((y, j) => (j === i ? o : y));
+        const n = nota(c);
+        if (n > nela) [melhor, nela] = [c, n];
+      }
+    }
+    if (melhor === atual) break;
+    atual = melhor;
   }
+  return atual;
+}
+
+let escrita: { chave: string; casas: Casa[] } | null = null;
+
+/** O que o grupo toca sozinho, já do jeito que a plateia pede. */
+export function pautaDoGrupo(s: GameState, plateia: PlateiaDef | null): Casa[] {
+  // a mesma conta se repete a cada volta e a cada desenho da tela
+  const chave = `${plateia?.id ?? ''}|${FRASES.map((f) => s.musica.frases[f.id]).join()}`;
+  if (escrita?.chave !== chave) {
+    const simples = pautaSimples(s);
+    escrita = { chave, casas: plateia ? consertar(s, simples, plateia) : simples };
+  }
+  return [...escrita.casas];
+}
+
+/** A pauta da pessoa com o mínimo de mudanças para agradar. */
+export function adaptarPauta(s: GameState, p: Pauta, plateia: PlateiaDef): Casa[] {
+  const minha = consertar(s, p, plateia);
   // com poucas frases conhecidas pode não haver conserto pequeno
-  return falta(atual) === 0 ? atual : pautaDoGrupo(s, plateia);
+  return falta(minha, plateia) === 0 ? minha : pautaDoGrupo(s, plateia);
 }
 
 // ---------- A música andando ----------
@@ -230,7 +297,7 @@ export function abrirPauta(s: GameState): boolean {
   return true;
 }
 
-/** A plateia aplaudiu de pé: na primeira vez ela ensina duas frases; nas outras, a mais desafinada da pauta sobe um ponto (rascunho mutável). */
+/** A plateia aplaudiu de pé: na primeira vez ela ensina duas frases; nas outras, as mais desafinadas da pauta sobem um ponto (rascunho mutável). */
 export function ganharConcerto(s: GameState, andar: number, eventos: EventoJogo[]): void {
   const plateia = concertoAtual(s);
   if (!plateia || andar < s.andarMax) return;
@@ -238,12 +305,22 @@ export function ganharConcerto(s: GameState, andar: number, eventos: EventoJogo[
   const novas = plateia.ensina.filter((id) => !sabe(s, id));
   for (const id of novas) musica.frases[id] = 1;
   if (!musica.concertos.includes(andar)) musica.concertos.push(andar);
-  let afinou: FraseId | null = null;
+  const afinou: FraseId[] = [];
   if (novas.length === 0) {
     const daPauta = musica.tocando.filter((c) => c !== '');
-    afinou = [...new Set([...daPauta, ...frasesConhecidas(s)])].filter((id) => musica.frases[id] < FRASE_NIVEL_MAX).reduce<FraseId | null>((m, id) => (m === null || (daPauta.includes(id) && musica.frases[id] < musica.frases[m]) ? id : m), null);
-    if (afinou) musica.frases[afinou]++;
+    const ordem = [...new Set([...daPauta, ...frasesConhecidas(s)])];
+    // antes as da pauta, e entre elas a mais desafinada
+    const nota = (id: FraseId) => (daPauta.includes(id) ? 0 : 100) + musica.frases[id];
+    for (let n = musica.daCidade.length > 0 ? BIS_DEPOIS_DA_PRACA : 1; n > 0; n--) {
+      const cabem = ordem.filter((id) => musica.frases[id] < FRASE_NIVEL_MAX && !afinou.includes(id));
+      if (cabem.length === 0) break;
+      const id = cabem.reduce((m, x) => (nota(x) < nota(m) ? x : m));
+      musica.frases[id]++;
+      afinou.push(id);
+    }
   }
+  // a praça passa a cantar o que ouviu
+  if (plateia.id === 'cidade') musica.daCidade = [...musica.tocando];
   eventos.push({ tipo: 'concerto', andar, novas, afinou });
 }
 

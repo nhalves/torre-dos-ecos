@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -302,3 +302,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Entrada direta desligada de início.** Os primeiros andares de uma subida longa são só passagem, mas quem gosta de passar por eles continua passando. O ritmo por hora simulado é o mesmo com e sem ela.
 - **Ritmo**, em três partidas simuladas: a pauta abre por volta de 24 h de jogo, o primeiro concerto vem entre 25 e 26 h e as 12 frases até 30 h. O andar por hora segue o da 3.7 (893 e 895 em 34 h, contra 839 a 888).
 - Save versão 22: campo `musica`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v22`.
+
+## Versão 4.1 — A praça sabe de cor
+- **As frases novas mexem no lugar, e não só no número.** Cada uma pede uma vizinhança diferente. As constantes foram acertadas até pautas com pausa e sem pausa empatarem no topo, sem nenhuma frase presente em todas.
+- **O Passo dobrado ganhou teto de seis compassos.** Com o Tinido, uma pauta de sete Passos seria a melhor do jogo.
+- **Do 950 em diante, duplas em vez de sorteio.** Cada concerto junta duas plateias conhecidas, com o primeiro pedido de cada uma. A pessoa reconhece quem é e já sabe o que quer. Ficaram de fora só as duas duplas com pedidos que não cabem na mesma pauta.
+- **Uma frase por dupla, em seis andares.** Espalhar as últimas seis entre o 950 e o 1200 leva a novidade até perto da hora 47 de jogo.
+- **O final usa a pauta que venceu o andar 900.** É a música da pessoa, tocada inteira. Vencer a cidade outra vez troca a música.
+- **O prêmio do final é ritmo de afinação.** Com 24 frases há 96 pontos de afinação a ganhar, e um por bis seria pouco.
+- **A cena da praça conta pelo relógio, e não pelo som.** Com a música desligada ela anda igual.
+- **Código de amigo versão 2:** um byte por compasso logo depois da parte fixa. Quem ainda não escreve continua mandando a versão 1, e as duas são lidas.
+- **Ritmo**, em duas partidas simuladas: andar 900 por volta de 34 h, 950 na 36ª e 1000 entre 38 e 39 h. O andar por hora segue o da 4.0.
+- Save versão 23: campos `daCidade`, as 12 frases e a música dos amigos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v23`.
