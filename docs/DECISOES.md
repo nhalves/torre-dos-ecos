@@ -159,3 +159,10 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Um desafio não troca o eco guardado por um mais fraco.
 - Botão voltar: fechar um painel e abrir outro no mesmo instante tirava a pessoa do jogo. Agora o novo painel aproveita a entrada do histórico.
 - Save versão 9. Cópia do anterior em `torre-dos-ecos-save-antes-da-v9`.
+
+## Versão 2.5 — A volta ao jogo
+- A janela de volta só aparece depois de 10 minutos fora. Antes disso o ouro entra sozinho, com um aviso curto.
+- São 40 histórias curtas, escolhidas pela região, por quem está na torre, por quem viaja, pelo tempo fora e por já ter visto o final. As novas saem primeiro, e um herói não fala duas vezes na mesma volta.
+- Uma história entre 10 min e 2 h, duas até 8 h, três daí em diante. Elas não dão prêmio além da conquista "Boa Companhia" (15 histórias).
+- Quem terminou a viagem é recebido no mesmo toque, e dá para mandar todos de volta ao mesmo destino.
+- Save versão 10. Cópia do anterior em `torre-dos-ecos-save-antes-da-v10`.

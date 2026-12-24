@@ -1,6 +1,7 @@
 import { ANDAR_REGENTE, ANDARES_DUETO, INTERVALO_REGENTE, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
+import { AUSENCIAS } from './data/ausencias';
 import { DESAFIOS, IDS_DESAFIOS } from './data/desafios';
 import { VOZES } from './data/regente';
 import { DUETO_POR_ID, DUETOS } from './data/duetos';
@@ -79,6 +80,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (!Array.isArray(fonte)) return padrao;
     if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
     if (chave === 'lembrancas') return LEMBRANCAS.map((l) => l.id).filter((id) => fonte.includes(id));
+    if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
     if (chave === 'duetos') return duetosValidos(fonte);
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
@@ -124,6 +126,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
     const vitorias = 1 + Math.max(0, Math.floor((recorde - ANDAR_REGENTE - 1) / INTERVALO_REGENTE));
     return { ...s, vozes: Math.min(VOZES.length - 1, vitorias) };
   },
+  // v10: histórias da volta (só campos novos)
+  9: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

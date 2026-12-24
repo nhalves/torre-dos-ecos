@@ -166,6 +166,7 @@ export interface GameState {
   expedicoes: Expedicao[];
   duetos: DuetoId[]; // escolhidos, do mais antigo ao mais novo
   duetosTocados: Record<DuetoId, number>;
+  historias: string[]; // o que o grupo já contou nas voltas
   lembrancas: string[]; // o que os heróis acharam fora da torre
   ecoAnterior: EcoAnterior;
   estatisticas: Estatisticas;

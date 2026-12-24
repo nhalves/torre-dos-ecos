@@ -16,13 +16,13 @@ import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE } from '../game/data/itens';
-import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA } from '../game/config';
+import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, refazerPartitura } from '../game/partitura';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
-import { formatarNumero } from '../game/format';
+import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import type { ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
@@ -88,7 +88,8 @@ interface StoreJogo {
   alternarDueto: (id: DuetoId) => void;
   refazerPartitura: () => void;
   ganhosOffline: GanhosOffline | null;
-  coletarOffline: () => void;
+  /** Recebe o ouro e quem voltou de viagem. `reenviar`: os mesmos partem de novo para o mesmo lugar. */
+  coletarOffline: (reenviar?: boolean) => void;
   voltarDeAusencia: (segundos: number) => void;
   modoCompra: ModoCompra;
   setModoCompra: (m: ModoCompra) => void;
@@ -217,11 +218,21 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   refazerPartitura: () => aplicar(refazerPartitura(get().estado)),
-  ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
-  coletarOffline: () => {
+  ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= VOLTA_COM_JANELA_S ? ganhosIniciais : null,
+  coletarOffline: (reenviar = false) => {
     const g = get().ganhosOffline;
     if (!g) return;
-    set((s) => ({ estado: aplicarGanhosOffline(s.estado, g), ganhosOffline: null }));
+    let estado = aplicarGanhosOffline(get().estado, g);
+    const eventos: EventoJogo[] = [];
+    for (const { destino, heroi } of estado.expedicoes.filter((e) => e.resta <= 0)) {
+      const r = receberExpedicao(estado, destino);
+      eventos.push(...r.eventos);
+      estado = reenviar ? enviarExpedicao(r.estado, destino, heroi) : r.estado;
+    }
+    set({ ganhosOffline: null });
+    emitir({ tipo: 'compra' });
+    aplicar(estado, eventos);
+    get().salvar();
   },
   voltarDeAusencia: (segundos) => {
     if (segundos < OFFLINE_MIN_S_JANELA) {
@@ -229,6 +240,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
       return;
     }
     const pendente = get().ganhosOffline;
+    if (segundos < VOLTA_COM_JANELA_S) {
+      // saiu rapidinho: nada de janela
+      const g = calcularGanhosOffline(get().estado, segundos);
+      set((s) => ({ estado: aplicarGanhosOffline(s.estado, g) }));
+      if (g.total > 0) get().avisar(`${formatarTempo(segundos)} fora: +${formatarNumero(g.total, get().estado.configuracoes.notacao)} de ouro`, 'bom', { icone: 'ouro' });
+      return;
+    }
     const estado = pendente ? aplicarGanhosOffline(get().estado, pendente) : get().estado;
     set({ estado, ganhosOffline: calcularGanhosOffline(estado, segundos) });
   },
@@ -369,6 +387,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
   };
 });
 
+if (ganhosIniciais && ganhosIniciais.segundosFora < VOLTA_COM_JANELA_S) useJogo.getState().voltarDeAusencia(ganhosIniciais.segundosFora);
+
 function agendarSaida(id: number): void {
   setTimeout(() => useJogo.getState().removerToast(id), DURACAO_AVISO_MS);
 }
@@ -422,7 +442,7 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'expedicaoRecebida') {
       if (e.fragmentos > 0) avisar(`${HEROI_POR_ID[e.heroi].nome} trouxe ${fmt(e.fragmentos)} fragmentos`, 'bom', { icone: 'fragmento' });
-      if (e.lembranca) useJogo.getState().ler({ tipo: 'lembranca', id: e.lembranca });
+      if (e.lembranca) useJogo.getState().lerDepois({ tipo: 'lembranca', id: e.lembranca });
       continue;
     }
     if (e.tipo === 'conquista') {

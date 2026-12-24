@@ -1,4 +1,5 @@
 import { calcularOuroPorSegundo } from './acampamento';
+import { sortearHistorias } from './ausencia';
 import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
 import { clonarEstado } from './estado';
 import { passarExpedicoes } from './expedicoes';
@@ -6,7 +7,7 @@ import { calcularDPS } from './herois';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
 import { bonusVila } from './vila';
-import type { GameState } from './types';
+import type { Expedicao, GameState } from './types';
 
 export interface GanhosOffline {
   segundosFora: number; // tempo real fora
@@ -16,6 +17,7 @@ export interface GanhosOffline {
   ouroCombate: number;
   abates: number;
   total: number;
+  historias: string[]; // o que o grupo conta na volta
 }
 
 export function limiteOfflineS(s: GameState): number {
@@ -36,7 +38,7 @@ function seguro(n: number): number {
  * Ganhos offline (GDD §9): ouro do acampamento × tempo + 50% (mais com Sonho) do ouro dos monstros que o grupo
  * derrotaria no andar atual, sem subir de andar e sem gerar itens.
  */
-export function calcularGanhosOffline(s: GameState, segundosFora: number): GanhosOffline {
+export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: () => number = Math.random): GanhosOffline {
   const limiteS = limiteOfflineS(s);
   const segundos = Math.min(seguro(segundosFora), limiteS);
   const fogueira = 1 + bonusVila(s, 'fogueira');
@@ -58,6 +60,7 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number): Ganho
     ouroCombate,
     abates: seguro(abates),
     total: seguro(ouroAcampamento + ouroCombate),
+    historias: sortearHistorias(s, seguro(segundosFora), rng),
   };
 }
 
@@ -65,6 +68,12 @@ export function aplicarGanhosOffline(estado: GameState, g: GanhosOffline): GameS
   const s = clonarEstado(estado);
   ganharOuro(s, g.total);
   s.estatisticas.monstrosDerrotados += g.abates;
+  for (const id of g.historias) if (!s.historias.includes(id)) s.historias.push(id);
   passarExpedicoes(s, g.segundosFora, []); // sem o limite de horas: quem viajou não depende dele
   return s;
+}
+
+/** Quem termina a viagem durante a ausência (ou já tinha terminado antes dela). */
+export function chegaramNaVolta(s: GameState, g: GanhosOffline): Expedicao[] {
+  return aplicarGanhosOffline(s, g).expedicoes.filter((e) => e.resta <= 0);
 }

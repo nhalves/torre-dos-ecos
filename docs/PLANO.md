@@ -24,3 +24,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **2.2 — Partitura do Sino e Vila útil.** Quatro caminhos de bônus com solos, Eco gasto que continua valendo, refazer uma vez por subida e construções que ajudam o grupo.
 - [x] **2.3 — Duetos.** Seis pares de heróis com golpe combinado, escolha na aba Heróis e afinação permanente.
 - [x] **2.4 — O final da Regente.** Seis vozes devolvidas, cena final e seis desafios da praça com prêmios permanentes.
+- [x] **2.5 — A volta ao jogo.** Histórias do grupo durante a ausência e viajantes recebidos num toque só.

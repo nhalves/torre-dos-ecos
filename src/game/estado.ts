@@ -103,6 +103,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     expedicoes: [],
     duetos: [],
     duetosTocados: duetosTocadosIniciais(),
+    historias: [],
     lembrancas: [],
     ecoAnterior: { dps: 0, andar: 0, herois: [] },
     estatisticas: {

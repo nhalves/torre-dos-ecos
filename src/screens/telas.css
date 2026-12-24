@@ -2313,3 +2313,240 @@
   background: rgba(11, 8, 32, 0.62);
   color: #f3ead7;
 }
+
+/* ---------- Volta ao jogo ---------- */
+.volta {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--fundo-2);
+  box-shadow: 0 0 0 2px #e8bd68, 0 0 60px rgba(255, 170, 80, 0.25);
+  text-align: left;
+  outline: none;
+  animation: aparecer 0.35s ease-out;
+}
+
+.volta-cena {
+  position: relative;
+  flex: none;
+  height: clamp(170px, 31dvh, 260px);
+  display: flex;
+  align-items: flex-start;
+  background-size: cover;
+  background-position: 50% 60%;
+  isolation: isolate;
+}
+
+/* a noite, com a luz só da fogueira */
+.volta-cena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 58% 62% at 50% 92%, rgba(255, 160, 70, 0.42), transparent), linear-gradient(rgba(6, 14, 22, 0.86), rgba(6, 14, 22, 0.55) 60%, rgba(6, 14, 22, 0.82));
+}
+
+.volta-cena h2 {
+  margin: 0;
+  padding: 14px 18px;
+  font: 600 29px/1.05 var(--titulo);
+  text-shadow: 0 1px 8px #000;
+}
+
+.volta-cena small {
+  display: block;
+  margin-top: 5px;
+  font: 700 16px/1.25 'Alegreya Sans', sans-serif;
+  color: #ffdf9e;
+}
+
+.volta-roda {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.volta-roda img {
+  width: 16.5%;
+  margin-inline: -1.4%;
+  filter: drop-shadow(0 0 6px rgba(255, 170, 80, 0.75));
+}
+
+.volta-roda .volta-fogo {
+  width: 27%;
+  margin: 0 -3.5% -2%;
+  filter: none;
+  animation: fogo-vivo 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes fogo-vivo {
+  from {
+    filter: brightness(0.94);
+  }
+  to {
+    filter: brightness(1.16);
+  }
+}
+
+.volta-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.historias {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.historias li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.34;
+}
+
+.volta .historias li {
+  animation: aparecer 0.5s ease-out both;
+}
+
+.volta .historias li:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.volta .historias li:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.colecao .historias {
+  padding: 12px;
+}
+
+.historias img {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.historias .da-regente {
+  object-fit: cover;
+  object-position: 50% 22%;
+  background: #241c55;
+}
+
+.historias em {
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--eco);
+  color: var(--fundo);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.volta-ouro {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+
+.volta-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffdf9e;
+  font-variant-numeric: tabular-nums;
+}
+
+.volta-limite {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.volta-limite .icone {
+  flex: none;
+}
+
+.volta-chegadas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.volta-chegadas > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.volta-chegadas img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--eco);
+}
+
+.volta-chegadas strong,
+.volta-chegadas small {
+  display: block;
+  line-height: 1.25;
+}
+
+.volta-chegadas small {
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.volta-pe {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
+}
+
+.colecao-fogueira {
+  background-size: cover;
+  background-position: 50% 70%;
+}
+
+@media (max-height: 560px) {
+  .volta {
+    max-width: 780px;
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / 40% 1fr;
+  }
+
+  .volta-cena {
+    grid-row: 1 / 3;
+    height: auto;
+  }
+
+  .volta-pe {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding-block: 8px 12px;
+  }
+}

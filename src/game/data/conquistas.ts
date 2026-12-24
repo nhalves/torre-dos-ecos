@@ -72,6 +72,7 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },
+  { id: 'historias15', nome: 'Boa Companhia', descricao: 'Ouça 15 histórias do grupo ao voltar', icone: 'fogo', condicao: (s) => s.historias.length >= 15 },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

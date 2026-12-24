@@ -141,7 +141,9 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
 - Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
-- Mostrar janela "Bem-vindo de volta" com tempo fora e ganhos, botão "Coletar".
+- Até 10 minutos fora: o ouro entra sozinho, com um aviso.
+- Depois disso, a janela "Enquanto você esteve fora" mostra o ouro, quem voltou de viagem e de uma a três histórias do grupo. Um toque recebe tudo; outro botão também manda os viajantes de novo.
+- As histórias já contadas ficam no Diário, em "Em volta da fogueira".
 
 ## 10. Prestígio (Eco)
 - Liberado ao alcançar o **andar 30**.

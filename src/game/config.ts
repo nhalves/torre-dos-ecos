@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 9;
+export const VERSAO_SAVE = 10;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -196,7 +196,8 @@ export const FRACAO_AMULETO = 0.5;
 // ---- Offline (GDD §9) ----
 export const OFFLINE_MAX_HORAS = 8;
 export const OFFLINE_FRACAO_COMBATE = 0.5;
-export const OFFLINE_MIN_S_JANELA = 60; // ausência mínima para mostrar a janela
+export const OFFLINE_MIN_S_JANELA = 60; // ausência mínima para contar como volta
+export const VOLTA_COM_JANELA_S = 10 * 60; // antes disso, o ouro entra sozinho com um aviso
 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;

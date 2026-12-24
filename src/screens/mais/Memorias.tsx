@@ -1,6 +1,8 @@
 import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
 import { COLECOES, MEMORIAS } from '../../game/data/memorias';
+import { HistoriaDaVolta } from '../../components/BemVindo';
+import { AUSENCIAS } from '../../game/data/ausencias';
 import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { TEMAS } from '../../game/data/temas';
@@ -14,6 +16,7 @@ export function Memorias() {
   const ir = useJogo((s) => s.irParaAndar);
   const fechar = useJogo((s) => s.fecharPainel);
   const recorde = Math.max(estado.andarMax, estado.estatisticas.andarMaxHistorico);
+  const contadas = AUSENCIAS.filter((a) => estado.historias.includes(a.id));
   const vozes = VOZES.slice(0, estado.vozes);
   const final = estado.cenas.includes('final');
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
@@ -126,6 +129,24 @@ export function Memorias() {
                 </button>
               </li>
             )}
+          </ul>
+        </section>
+      )}
+      {contadas.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-fogueira" style={{ backgroundImage: `url(${arte('viagem-vilas')})` }}>
+            <div>
+              <strong>Em volta da fogueira</strong>
+              <span>O que o grupo conta quando você volta</span>
+            </div>
+            <b>
+              {contadas.length}/{AUSENCIAS.length}
+            </b>
+          </header>
+          <ul className="historias">
+            {contadas.map((a) => (
+              <HistoriaDaVolta key={a.id} a={a} />
+            ))}
           </ul>
         </section>
       )}
