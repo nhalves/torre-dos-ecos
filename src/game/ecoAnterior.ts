@@ -4,6 +4,7 @@ import type { GameState } from './types';
 
 /** Primeiro andar em que o eco já não ajuda (0 = não há eco). */
 export function limiteDoEco(s: GameState): number {
+  if (s.desafio !== '') return 0; // nos desafios o grupo sobe sozinho
   return s.ecoAnterior.dps > 0 ? Math.floor(s.ecoAnterior.andar * ECO_ALCANCE) : 0;
 }
 

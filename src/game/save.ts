@@ -1,6 +1,8 @@
-import { ANDARES_DUETO, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, INTERVALO_REGENTE, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
+import { DESAFIOS, IDS_DESAFIOS } from './data/desafios';
+import { VOZES } from './data/regente';
 import { DUETO_POR_ID, DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { NOS_ECO } from './data/arvore';
@@ -115,6 +117,13 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   6: (s) => s,
   // v8: duetos (só campos novos)
   7: (s) => s,
+  // v9: vozes, final e desafios. Quem já venceu a Regente recebe as vozes que ela teria devolvido, menos a última: o final é para ser visto.
+  8: (s) => {
+    if (!Array.isArray(s.cenas) || !s.cenas.includes('verdade')) return s;
+    const recorde = ehObjeto(s.estatisticas) ? Number(s.estatisticas.andarMaxHistorico) || 0 : 0;
+    const vitorias = 1 + Math.max(0, Math.floor((recorde - ANDAR_REGENTE - 1) / INTERVALO_REGENTE));
+    return { ...s, vozes: Math.min(VOZES.length - 1, vitorias) };
+  },
 };
 
 export function migrar(dados: Obj): Obj {
@@ -167,6 +176,9 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     conf.volumeMusica = Math.min(1, conf.volumeMusica);
     conf.volumeEfeitos = Math.min(1, conf.volumeEfeitos);
     for (const n of NOS_ECO) estado.arvoreEcos[n.id] = Math.min(n.max ?? NIVEL_NOTA_MAX, Math.floor(estado.arvoreEcos[n.id]));
+    estado.vozes = Math.min(VOZES.length, Math.floor(estado.vozes));
+    if (!(IDS_DESAFIOS as string[]).includes(estado.desafio)) estado.desafio = '';
+    for (const d of DESAFIOS) estado.desafiosFeitos[d.id] = Math.min(d.metas.length, Math.floor(estado.desafiosFeitos[d.id]));
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };

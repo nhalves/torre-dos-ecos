@@ -24,7 +24,8 @@ import { chanceCritico, danoToque, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
 import { forcaAutomatica, multAcerto, rondando, sequenciaMax } from './partitura';
-import { proximaCena } from './memorias';
+import { proximaCena, vozDevolvida } from './memorias';
+import { conferirDesafio } from './desafios';
 import { ganharOuro } from './ouro';
 import { forcaDoEco } from './ecoAnterior';
 import { aliviarCalor, ateMudarRegra, golpeAtual, novaMelodia, passarRegra, prepararRegra, regraDoAndar, tocarNota } from './regras';
@@ -55,6 +56,7 @@ function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
   if (s.andarAtual > s.andarMax) {
     s.andarMax = s.andarAtual;
     eventos.push({ tipo: 'novoAndar', andar: s.andarAtual });
+    conferirDesafio(s, eventos);
   }
   if (s.andarAtual > s.estatisticas.andarMaxHistorico) s.estatisticas.andarMaxHistorico = s.andarAtual;
 }
@@ -74,6 +76,11 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
     if (cena) {
       s.cenas.push(cena.id);
       eventos.push({ tipo: 'cena', id: cena.id });
+    }
+    const voz = vozDevolvida(s, s.andarAtual);
+    if (voz) {
+      s.vozes++;
+      eventos.push({ tipo: 'voz', id: voz.heroi });
     }
     irParaAndar(s, s.andarAtual + 1, eventos);
   } else {

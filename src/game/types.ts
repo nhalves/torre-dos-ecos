@@ -8,6 +8,7 @@ export type NoEcoId =
   | 'paciencia' | 'sonho' | 'maoFirme' | 'ronda'
   | 'sorte' | 'bagagem' | 'passoLeve' | 'caravana';
 export type DuetoId = 'avancar' | 'roda' | 'vidro' | 'missa' | 'oferenda' | 'porta';
+export type DesafioId = 'tres' | 'silencio' | 'pressa' | 'maos' | 'longe' | 'primeira';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -159,6 +160,9 @@ export interface GameState {
   missoes: Missao[];
   memorias: string[]; // fragmentos de história achados
   cenas: string[]; // encontros com a Regente já vistos
+  vozes: number; // quantas vozes a Regente já devolveu, na ordem de VOZES
+  desafio: DesafioId | ''; // regra que vale nesta subida
+  desafiosFeitos: Record<DesafioId, number>; // metas cumpridas em cada um
   expedicoes: Expedicao[];
   duetos: DuetoId[]; // escolhidos, do mais antigo ao mais novo
   duetosTocados: Record<DuetoId, number>;
@@ -191,6 +195,8 @@ export type EventoJogo =
   | { tipo: 'notaCheia'; dano: number }
   | { tipo: 'memoria'; id: string; regiao: number; completou: boolean }
   | { tipo: 'cena'; id: string }
+  | { tipo: 'voz'; id: HeroiId }
+  | { tipo: 'desafio'; id: DesafioId; meta: number }
   | { tipo: 'ecoPartiu' }
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
   | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null }

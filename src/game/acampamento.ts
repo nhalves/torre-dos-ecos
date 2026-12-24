@@ -35,7 +35,8 @@ export function calcularOuroPorSegundo(s: GameState): number {
 
 export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {
   const def = CONSTRUCAO_POR_ID[id];
-  return oferta(modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
+  const o = oferta(modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
+  return s.desafio === 'longe' ? { ...o, podeComprar: false } : o;
 }
 
 /** Construção aparece como "???" até o jogador ter 50% do custo (ou já ter comprado alguma vez). */
@@ -56,7 +57,7 @@ export function ofertaAteMarco(s: GameState, id: ConstrucaoId): Oferta | null {
   if (marco === null) return null;
   const quantidade = marco - atual;
   const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, atual, quantidade);
-  return { quantidade, custo, podeComprar: custo <= s.ouro };
+  return { quantidade, custo, podeComprar: custo <= s.ouro && s.desafio !== 'longe' };
 }
 
 export function comprarAteMarco(estado: GameState, id: ConstrucaoId): GameState {

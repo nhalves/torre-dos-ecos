@@ -6,6 +6,8 @@ import { useFormato } from '../components/useFormato';
 import { AVISO_GOLPE_S, MONSTROS_POR_ANDAR, SEGUNDOS_CORO } from '../game/config';
 import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
+import { DESAFIO_POR_ID } from '../game/data/desafios';
+import { proximaMeta } from '../game/desafios';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
@@ -475,6 +477,12 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
           <span className="andar-regiao">
             {temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
           </span>
+          {estado.desafio !== '' && (
+            <span className="andar-desafio">
+              <Icone nome={DESAFIO_POR_ID[estado.desafio].icone} tam={15} /> {DESAFIO_POR_ID[estado.desafio].nome}
+              {proximaMeta(estado, estado.desafio) !== null && `: meta ${proximaMeta(estado, estado.desafio)}`}
+            </span>
+          )}
         </button>
         <button className="seta" aria-label="Próximo andar" disabled={andarAtual >= andarMax} onClick={() => mudarAndar(1)}>
           <Icone nome="direita" tam={24} />

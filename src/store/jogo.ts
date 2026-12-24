@@ -6,6 +6,8 @@ import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { alternarDueto } from '../game/duetos';
+import { DESAFIO_POR_ID } from '../game/data/desafios';
+import { desistirDoDesafio, finalVisto, proximaMeta } from '../game/desafios';
 import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { HEROI_POR_ID } from '../game/data/herois';
@@ -22,7 +24,7 @@ import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import type { ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -33,11 +35,11 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'desafios' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena' | 'lembranca';
+  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final';
   id: string;
 }
 
@@ -70,13 +72,18 @@ interface StoreJogo {
   fecharPainel: () => void;
   leitura: Leitura | null;
   ler: (l: Leitura) => void;
+  /** Leituras que esperam a aberta terminar. */
+  filaLeitura: Leitura[];
+  /** Abre agora, ou assim que a leitura aberta fechar. */
+  lerDepois: (l: Leitura) => void;
   fecharLeitura: () => void;
   recolherMemoria: () => void;
   tocarSino: (sino: number) => void;
   enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
   receberExpedicao: (destino: DestinoId) => void;
   animandoPrestigio: boolean;
-  prestigiar: () => void;
+  prestigiar: (desafio?: DesafioId) => void;
+  desistirDoDesafio: () => void;
   comprarNo: (id: NoEcoId) => void;
   alternarDueto: (id: DuetoId) => void;
   refazerPartitura: () => void;
@@ -143,9 +150,18 @@ export const useJogo = create<StoreJogo>((set, get) => {
   painel: null,
   abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false } : { painel }),
   fecharPainel: () => set({ painel: null }),
-  leitura: null,
+  // quem fechou o jogo no meio do final volta para ele
+  leitura: finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
+  filaLeitura: [],
   ler: (leitura) => set({ leitura }),
-  fecharLeitura: () => set({ leitura: null }),
+  lerDepois: (l) => (get().leitura ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
+  fecharLeitura: () => {
+    const viuFinal = get().leitura?.tipo === 'final' && !get().estado.cenas.includes('final');
+    set((s) => ({ leitura: s.filaLeitura[0] ?? null, filaLeitura: s.filaLeitura.slice(1) }));
+    if (!viuFinal) return;
+    set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'final'] } }));
+    get().salvar();
+  },
   recolherMemoria: () => {
     const r = recolherMemoria(get().estado);
     aplicar(r.estado, r.eventos);
@@ -168,11 +184,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
     aplicar(r.estado, r.eventos);
   },
   animandoPrestigio: false,
-  prestigiar: () => {
+  desistirDoDesafio: () => {
+    aplicar(desistirDoDesafio(get().estado));
+    get().salvar();
+  },
+  prestigiar: (desafio) => {
     const antes = get().estado;
     const ganho = ecosAoPrestigiar(antes);
     const chegadas: EventoJogo[] = [];
-    const depois = prestigiar(antes, Date.now(), chegadas);
+    const depois = prestigiar(antes, Date.now(), chegadas, Math.random, desafio ?? '');
     if (depois === antes) return;
     set({ animandoPrestigio: true, painel: null });
     emitir({ tipo: 'sino' });
@@ -181,6 +201,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
       set({ aba: 'torre' });
       aplicar(depois, chegadas);
       get().salvar();
+      if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
       get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
     }, 1300);
     setTimeout(() => set({ animandoPrestigio: false }), 3000);
@@ -275,7 +296,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, ganhosOffline: null, painel: null, leitura: null, aba: 'torre' });
+    set({ estado: r.estado, ganhosOffline: null, painel: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -381,6 +402,18 @@ function processarEventos(eventos: EventoJogo[]): void {
       }
       // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
       if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
+      continue;
+    }
+    if (e.tipo === 'voz') {
+      vibrarSeLigado([40, 60, 140]);
+      useJogo.getState().lerDepois({ tipo: 'voz', id: e.id });
+      if (finalVisto(useJogo.getState().estado)) useJogo.getState().lerDepois({ tipo: 'final', id: 'final' });
+      continue;
+    }
+    if (e.tipo === 'desafio') {
+      vibrarSeLigado([40, 40, 40, 40, 120]);
+      const d = DESAFIO_POR_ID[e.id];
+      avisar(`${d.nome}, andar ${e.meta}: ${d.premio(useJogo.getState().estado.desafiosFeitos[e.id])}, para sempre`, 'raro', { icone: 'trofeu' });
       continue;
     }
     if (e.tipo === 'expedicaoVoltou') {

@@ -150,3 +150,12 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - No Auto, quem tem o par esperando responde primeiro, com a mesma força reduzida das habilidades automáticas.
 - Afinação: 10, 40, 120 e 300 vezes tocado, +15% de efeito em cada nível, para sempre.
 - Save versão 8: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v8`.
+
+## Versão 2.4 — O final da Regente
+- A promessa "devolvo um pouco a cada vez que me alcançarem" virou a regra do final: seis vitórias, seis vozes. Nas simulações o final chega perto de 12 h jogando ativo e 14 h deixando o Auto trabalhar.
+- Saves que já tinham vencido a Regente recebem as vozes estimadas pelo recorde, no máximo cinco: o final é para ser visto, não pulado.
+- Quem fecha o jogo no meio do final volta para ele ao abrir.
+- Metas dos desafios: com 100 a 200 todas caíam em 6 min, porque o grupo de fim de jogo já passa do 230. As atuais levam de 9 a 10 subidas de 1 h nas simulações.
+- Um desafio não troca o eco guardado por um mais fraco.
+- Botão voltar: fechar um painel e abrir outro no mesmo instante tirava a pessoa do jogo. Agora o novo painel aproveita a entrada do histórico.
+- Save versão 9. Cópia do anterior em `torre-dos-ecos-save-antes-da-v9`.

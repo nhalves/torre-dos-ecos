@@ -18,6 +18,7 @@ function emUso(s: GameState, id: HeroiId): boolean {
 export function Habilidades() {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
+  const calados = estado.desafio === 'silencio';
   const urgente = estado.combate.aviso > 0;
   const botao = (id: HeroiId) => {
     if (!lutando(estado, id)) return null;
@@ -53,6 +54,7 @@ export function Habilidades() {
       </button>
     );
   };
+  if (calados) return null;
   return (
     <>
       <div className="habilidades esq">{IDS_HEROIS.slice(0, 3).map(botao)}</div>

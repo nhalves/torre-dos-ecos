@@ -11,6 +11,7 @@ import {
   MULT_ESTILHACO,
   MULT_RODA,
   MULT_RUFAR,
+  PREMIO_SILENCIO,
   NIVEL_HABILIDADE,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
@@ -32,6 +33,7 @@ export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
 }
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
+  if (s.desafio === 'silencio') return false;
   if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   // fora de chefe, o Coro só serve para completar um dueto
   if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id)) return false;
@@ -65,7 +67,7 @@ export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
 
 /** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
 export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
-  return (HABILIDADES[id].recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca'));
+  return (HABILIDADES[id].recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio);
 }
 
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. */

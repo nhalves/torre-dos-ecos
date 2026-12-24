@@ -1,9 +1,10 @@
 import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
+import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Combate, ConstrucaoId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
+import type { Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -36,6 +37,12 @@ export function recargasIniciais(): Record<HeroiId, number> {
 export function duetosTocadosIniciais(): Record<DuetoId, number> {
   const r = {} as Record<DuetoId, number>;
   for (const id of IDS_DUETOS) r[id] = 0;
+  return r;
+}
+
+export function desafiosIniciais(): Record<DesafioId, number> {
+  const r = {} as Record<DesafioId, number>;
+  for (const id of IDS_DESAFIOS) r[id] = 0;
   return r;
 }
 
@@ -90,6 +97,9 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     missoes: [],
     memorias: [],
     cenas: [],
+    vozes: 0,
+    desafio: '',
+    desafiosFeitos: desafiosIniciais(),
     expedicoes: [],
     duetos: [],
     duetosTocados: duetosTocadosIniciais(),

@@ -13,6 +13,7 @@ import {
   FRAGMENTOS_DESMONTAR,
   INVENTARIO_MAX,
   MELHORIA_MAX,
+  PREMIO_MAOS,
   RARIDADES,
 } from './config';
 import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
@@ -43,22 +44,28 @@ export function efeitoItem(item: Item): number {
   return b;
 }
 
-/** Multiplicador de dano do herói vindo da arma e da armadura, reforçado pela Ferraria. */
-export function multDanoEquipamento(h: HeroiEstado, ferraria = 0): number {
+/** Quanto a Ferraria e o desafio Mãos vazias reforçam os equipamentos. */
+export function reforcoItens(s: GameState): number {
+  return bonusVila(s, 'ferraria') + PREMIO_MAOS * s.desafiosFeitos.maos;
+}
+
+/** Multiplicador de dano do herói vindo da arma e da armadura, com o reforço de `reforcoItens`. */
+export function multDanoEquipamento(h: HeroiEstado, reforco = 0): number {
   let m = 0;
   if (h.equip.arma) m += efeitoItem(h.equip.arma);
   if (h.equip.armadura) m += efeitoItem(h.equip.armadura);
-  return 1 + m * (1 + ferraria);
+  return 1 + m * (1 + reforco);
 }
 
 /** Multiplicador de ouro por monstro vindo dos amuletos de heróis recrutados. */
 export function multOuroAmuletos(s: GameState): number {
+  if (s.desafio === 'maos') return 1;
   let m = 0;
   for (const id of IDS_HEROIS) {
     const h = s.herois[id];
     if (h.nivel > 0 && h.equip.amuleto) m += efeitoItem(h.equip.amuleto);
   }
-  return 1 + m * (1 + bonusVila(s, 'ferraria'));
+  return 1 + m * (1 + reforcoItens(s));
 }
 
 export function chanceDrop(s: GameState, chefe: boolean): number {

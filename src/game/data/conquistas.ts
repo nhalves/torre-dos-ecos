@@ -1,3 +1,4 @@
+import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { COLECOES } from './memorias';
@@ -65,6 +66,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'memoriaTodas', nome: 'A História Inteira', descricao: 'Ache todas as memórias da torre', icone: 'livro', condicao: (s) => COLECOES.every((_, i) => regiaoCompleta(s, i)) },
   { id: 'melodias20', nome: 'De Ouvido', descricao: 'Complete 20 melodias no Céu Partido', icone: 'sino', condicao: (s) => e(s).melodias >= 20 },
   { id: 'regente', nome: 'Cara a Cara', descricao: 'Vença a Regente', icone: 'coroa', condicao: (s) => s.cenas.includes('verdade') },
+  { id: 'vozes', nome: 'A Praça Ouviu', descricao: 'Traga as seis vozes de volta', icone: 'som', condicao: (s) => s.vozes >= 6 },
+  { id: 'desafio1', nome: 'A Pedidos', descricao: 'Cumpra uma meta dos desafios da praça', icone: 'medalha', condicao: (s) => Object.values(s.desafiosFeitos).some((n) => n > 0) },
+  { id: 'desafiosTodos', nome: 'Bis', descricao: 'Cumpra todas as metas dos desafios', icone: 'trofeu', condicao: (s) => DESAFIOS.every((d) => s.desafiosFeitos[d.id] >= d.metas.length) },
   { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },

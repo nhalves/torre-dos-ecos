@@ -23,3 +23,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **2.1 — Consertos e Sino justo.** Efeito real das compras do Sino, telas de notebook e celular, mochila que não perde Épico nem Lendário, cópia do save em arquivo, convite para instalar e acessibilidade dos painéis.
 - [x] **2.2 — Partitura do Sino e Vila útil.** Quatro caminhos de bônus com solos, Eco gasto que continua valendo, refazer uma vez por subida e construções que ajudam o grupo.
 - [x] **2.3 — Duetos.** Seis pares de heróis com golpe combinado, escolha na aba Heróis e afinação permanente.
+- [x] **2.4 — O final da Regente.** Seis vozes devolvidas, cena final e seis desafios da praça com prêmios permanentes.

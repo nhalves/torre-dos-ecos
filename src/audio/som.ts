@@ -206,6 +206,8 @@ function tocarEfeito(e: EventoCena): void {
     case 'memoria':
       (e.completou ? [62, 66, 69, 74, 78, 81, 86] : [74, 69, 78, 81]).forEach((n, i) => vidro(ctx, d, n, t + i * 0.16, 1.4, 2.2));
       break;
+    case 'voz':
+    case 'desafio':
     case 'cena':
       badalada(ctx, d, t + 0.4, 110, 0.7, 5);
       coro(ctx, d, 57, t + 0.5, 3.5, 1.6);

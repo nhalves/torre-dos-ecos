@@ -7,6 +7,7 @@ import { proximoMarco } from '../game/acampamento';
 import { MARCOS_HEROI } from '../game/config';
 import { HEROIS } from '../game/data/herois';
 import { calcularDPS, danoHeroi, lutando, multDanoGlobal, ofertaHeroi } from '../game/herois';
+import { foraDoDesafio } from '../game/desafios';
 import { formatarTempo } from '../game/format';
 import { velocidadeViagem } from '../game/vila';
 import type { HeroiId } from '../game/types';
@@ -21,7 +22,7 @@ export function TelaHerois() {
   const comprar = useJogo((s) => s.comprarHeroi);
   const [ficha, setFicha] = useState<HeroiId | null>(null);
   const mult = multDanoGlobal(estado);
-  const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0);
+  const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
   const somaDano = HEROIS.reduce((t, h) => t + (lutando(estado, h.id) ? danoHeroi(estado, h.id) : 0), 0);
 
   return (
@@ -43,7 +44,7 @@ export function TelaHerois() {
                 <span className="heroi-figura">
                   <img src={arte(`heroi-${h.id}`)} alt="" />
                 </span>
-                <span className="texto-2">Ainda perdido na torre</span>
+                <span className="texto-2">{foraDoDesafio(estado, h.id) ? 'Ficou na praça, ouvindo' : 'Ainda perdido na torre'}</span>
               </div>
             );
           }

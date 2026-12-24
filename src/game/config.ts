@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 8;
+export const VERSAO_SAVE = 9;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -127,6 +127,17 @@ export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças
 // ---- Regente ----
 export const ANDAR_REGENTE = 150;
 export const INTERVALO_REGENTE = 50;
+export const BONUS_POR_VOZ = 0.1; // dano do grupo por voz devolvida
+
+// ---- Desafios da praça ----
+export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes
+// o que cada meta cumprida dá, para sempre
+export const PREMIO_TRES = 0.1; // dano
+export const PREMIO_SILENCIO = 0.05; // recargas
+export const PREMIO_PRESSA = 1; // segundos contra chefes
+export const PREMIO_MAOS = 0.1; // força dos equipamentos
+export const PREMIO_LONGE = 0.1; // ouro
+export const PREMIO_PRIMEIRA = 0.05; // Ecos
 
 // ---- Andares e monstros (GDD §6) ----
 export const HP_BASE_MONSTRO = 10;

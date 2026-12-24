@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
-import { CENA_POR_ID, type Fala } from '../game/data/regente';
+import { CENA_POR_ID, VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
+import type { HeroiId } from '../game/types';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { LEMBRANCA_POR_ID } from '../game/data/viagens';
-import { BONUS_LEMBRANCAS } from '../game/config';
+import { BONUS_LEMBRANCAS, BONUS_POR_VOZ } from '../game/config';
 import { proximaLembranca } from '../game/expedicoes';
 import { TEMAS } from '../game/data/temas';
 import { achadasNaRegiao, regiaoCompleta } from '../game/memorias';
 import { useJogo } from '../store/jogo';
+import { Final } from './Final';
 import { Icone } from './Icone';
 import { useVoltarFecha } from './voltar';
 
@@ -18,7 +20,8 @@ export function Historia() {
   const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio);
   if (!leitura || !livre) return null;
   if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
-  return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.id} id={leitura.id} />;
+  if (leitura.tipo === 'final') return <Final />;
+  return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} voz={leitura.tipo === 'voz'} />;
 }
 
 function useFocoInicial() {
@@ -97,11 +100,23 @@ function Lembranca({ id }: { id: string }) {
   );
 }
 
-function Conversa({ id }: { id: string }) {
+/** Os seis rostos, acesos conforme a voz de cada um voltou. */
+export function Vozes({ ate }: { ate: number }) {
+  return (
+    <span className="vozes" role="img" aria-label={`${ate} de ${VOZES.length} vozes devolvidas`}>
+      {VOZES.map((v, i) => (
+        <img key={v.heroi} className={i < ate ? 'voltou' : ''} src={arte(`rosto-${v.heroi}`)} alt="" />
+      ))}
+    </span>
+  );
+}
+
+function Conversa({ id, voz }: { id: string; voz: boolean }) {
+  const def = voz ? VOZ_POR_HEROI[id as HeroiId] : CENA_POR_ID[id];
   const fechar = useJogo((s) => s.fecharLeitura);
   const herois = useJogo((s) => s.estado.herois);
   // o elenco é o de quando a conversa começou
-  const [falas] = useState<Fala[]>(() => CENA_POR_ID[id].falas.filter((f) => f.quem === 'regente' || herois[f.quem].nivel > 0));
+  const [falas] = useState<Fala[]>(() => def.falas.filter((f) => voz || f.quem === 'regente' || herois[f.quem].nivel > 0));
   const [i, setI] = useState(0);
   const foco = useFocoInicial();
   useVoltarFecha(true, fechar);
@@ -110,9 +125,15 @@ function Conversa({ id }: { id: string }) {
   const avancar = () => (ultima ? fechar() : setI(i + 1));
   const dela = fala.quem === 'regente';
   return (
-    <div className="modal-fundo conversa" role="dialog" aria-modal="true" aria-label={CENA_POR_ID[id].titulo}>
-      <h2 className="conversa-titulo">{CENA_POR_ID[id].titulo}</h2>
-      <img className={`conversa-regente ${dela ? 'falando' : ''} ${id === 'verdade' ? 'revelada' : ''}`} src={arte('chefe-regente')} alt="" />
+    <div className="modal-fundo conversa" role="dialog" aria-modal="true" aria-label={def.titulo}>
+      <h2 className="conversa-titulo">{def.titulo}</h2>
+      {voz && (
+        <p className="conversa-voz">
+          A voz de {HEROI_POR_ID[id as HeroiId].nome} voltou. <span className="eco">+{BONUS_POR_VOZ * 100}% de dano</span>
+          <Vozes ate={VOZES.findIndex((v) => v.heroi === id) + 1} />
+        </p>
+      )}
+      <img className={`conversa-regente ${dela ? 'falando' : ''} ${voz || id === 'verdade' ? 'revelada' : ''}`} src={arte('chefe-regente')} alt="" />
       <button ref={foco} className="conversa-caixa" onClick={avancar}>
         <span key={i} className={`fala ${dela ? 'dela' : ''}`} aria-live="polite">
           {fala.quem !== 'regente' && <img src={arte(`rosto-${fala.quem}`)} alt="" />}

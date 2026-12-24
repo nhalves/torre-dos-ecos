@@ -90,3 +90,89 @@ export const CENAS: CenaDef[] = [
 ];
 
 export const CENA_POR_ID = Object.fromEntries(CENAS.map((c) => [c.id, c])) as Record<string, CenaDef>;
+
+export interface VozDef {
+  heroi: HeroiId;
+  titulo: string;
+  falas: Fala[];
+}
+
+/** A cada vitória sobre a Regente ela devolve uma voz, nesta ordem. A última abre o final. */
+export const VOZES: VozDef[] = [
+  {
+    heroi: 'bruna',
+    titulo: 'A marcha',
+    falas: [
+      { quem: 'regente', texto: 'Esta é sua, Bruna. Quarenta soldados com um pé no ar, esperando o próximo tempo.' },
+      { quem: 'bruna', texto: 'Um, dois. Um, dois. Eu tinha esquecido que era só isso.' },
+      { quem: 'regente', texto: 'Era só isso. Leve. Eles já podem pisar.' },
+    ],
+  },
+  {
+    heroi: 'ravi',
+    titulo: 'O assobio',
+    falas: [
+      { quem: 'regente', texto: 'Um assobio de fim de tarde. Deixei perto da janela, para não abafar.' },
+      { quem: 'ravi', texto: 'É ele. Desafina no mesmo lugar que eu.' },
+      { quem: 'regente', texto: 'Responda na descida, Ravi. Tem alguém na janela há muito tempo.' },
+    ],
+  },
+  {
+    heroi: 'lucia',
+    titulo: 'A canção',
+    falas: [
+      { quem: 'regente', texto: 'A nota que não voltou. Passei todo esse tempo com ela na garganta.' },
+      { quem: 'lucia', texto: 'Então era você. Eu ouvia alguém cantando comigo, sempre uma sala à frente.' },
+      { quem: 'regente', texto: 'Eu só sabia a sua parte. O fim é você quem canta.' },
+    ],
+  },
+  {
+    heroi: 'tome',
+    titulo: 'A oração',
+    falas: [
+      { quem: 'regente', texto: 'Quarenta tentativas na margem do livro, Tomé. E a palavra era curta.' },
+      { quem: 'tome', texto: 'Qual era?' },
+      { quem: 'regente', texto: 'Juntos.' },
+      { quem: 'tome', texto: 'Claro que era. Que vergonha.' },
+    ],
+  },
+  {
+    heroi: 'icaro',
+    titulo: 'A retirada',
+    falas: [
+      { quem: 'regente', texto: 'O toque que você não deu. Nunca soou, Ícaro. Só ficou quente aqui dentro.' },
+      { quem: 'icaro', texto: 'Se eu tivesse tocado, eles teriam voltado.' },
+      { quem: 'regente', texto: 'Toque agora. Ainda tem gente lá fora esperando a ordem.' },
+    ],
+  },
+  {
+    heroi: 'kira',
+    titulo: 'O nome',
+    falas: [
+      { quem: 'regente', texto: 'Falta o seu. Riscaram do papel, mas eu repeti todas as noites.' },
+      { quem: 'kira', texto: 'Não diga alto.' },
+      { quem: 'regente', texto: 'Chegue perto, então.' },
+      { quem: 'kira', texto: 'É bonito. Eu tinha medo que não fosse.' },
+      { quem: 'regente', texto: 'Pronto. São seis. Não sobrou nada de vocês aqui em cima. Subam comigo até o Sino.' },
+    ],
+  },
+];
+
+export const VOZ_POR_HEROI = Object.fromEntries(VOZES.map((v) => [v.heroi, v])) as Record<HeroiId, VozDef>;
+
+/** O final, quadro a quadro. */
+export const FINAL_TEXTOS = {
+  coroa: 'A Regente tirou a coroa e encostou na rachadura do Sino. Serviu. Era dali que as lascas tinham saído.',
+  badalada: 'Tocaram os sete. Desta vez ninguém ficou para trás no topo, e o som também não. Desceu a escada, andar por andar, abrindo as portas.',
+  panela: 'Na praça, alguém deixou cair uma panela. Todo mundo virou para olhar. Fazia anos que uma panela não fazia barulho.',
+};
+
+/** O que cada um fez com a voz que voltou. */
+export const DEPOIS: { heroi: HeroiId; texto: string }[] = [
+  { heroi: 'bruna', texto: 'Bateu dois tempos no tambor. Quarenta soldados terminaram o passo e pediram desculpa pelo atraso.' },
+  { heroi: 'ravi', texto: 'Assobiou da estrada. A janela respondeu antes de ele dobrar a esquina.' },
+  { heroi: 'lucia', texto: 'Cantou até o fim. Depois do fim, inventou mais um pedaço.' },
+  { heroi: 'tome', texto: 'Terminou a oração da noite. Ninguém se levantou para ir embora.' },
+  { heroi: 'icaro', texto: 'Tocou a retirada. Demorou, mas chegou todo mundo.' },
+  { heroi: 'kira', texto: 'Disse o nome de verdade uma vez só, para quem perguntou direito.' },
+];

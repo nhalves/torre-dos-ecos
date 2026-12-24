@@ -1,5 +1,6 @@
 import { COLECOES, MEMORIA_POR_ID, MEMORIAS, type MemoriaDef } from './data/memorias';
-import { CENAS, type CenaDef } from './data/regente';
+import { ANDAR_REGENTE, INTERVALO_REGENTE } from './config';
+import { CENAS, VOZES, type CenaDef, type VozDef } from './data/regente';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
 
@@ -36,4 +37,10 @@ export function recolherMemoria(estado: GameState): { estado: GameState; eventos
 export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null {
   const c = CENAS.find((x) => !s.cenas.includes(x.id));
   return c && c.andar <= andarDoChefe ? c : null;
+}
+
+/** Voz que a Regente devolve por ser vencida neste andar. Cada andar dela vale uma vez por subida. */
+export function vozDevolvida(s: GameState, andar: number): VozDef | null {
+  if (andar < ANDAR_REGENTE || andar % INTERVALO_REGENTE !== 0 || andar < s.andarMax) return null;
+  return VOZES[s.vozes] ?? null;
 }

@@ -4,6 +4,7 @@ import {
   MEMORIA_BONUS_ECOS,
   OURO_HERANCA_BASE,
   OURO_INICIAL,
+  PREMIO_PRIMEIRA,
   PRESTIGIO_ANDAR_DESCONTO,
   PRESTIGIO_DIVISOR,
   PRESTIGIO_EXPOENTE,
@@ -15,7 +16,8 @@ import { ehAndarChefe } from './monstros';
 import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { regiaoCompleta } from './memorias';
-import type { EventoJogo, GameState } from './types';
+import { finalVisto, proximaMeta } from './desafios';
+import type { DesafioId, EventoJogo, GameState } from './types';
 
 export function prestigioLiberado(s: GameState): boolean {
   return s.andarMax >= ANDAR_PRESTIGIO;
@@ -30,7 +32,7 @@ export function ecosPorAndar(andarMax: number): number {
 
 /** Ecos de quem tocar o Sino tendo chegado a este andar, com o bônus das memórias do Céu Partido. */
 function ecosNoAndar(s: GameState, andar: number): number {
-  return Math.floor(ecosPorAndar(andar) * (regiaoCompleta(s, 4) ? 1 + MEMORIA_BONUS_ECOS : 1));
+  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {
@@ -59,14 +61,16 @@ export function andarInicialRun(s: GameState): number {
 /**
  * Prestígio (Eco): reseta ouro, andar, heróis e acampamento; mantém Ecos, partitura, equipamentos,
  * fragmentos, conquistas, missões e estatísticas. O grupo desta subida vira o eco da próxima,
- * e quem estava em expedição é chamado de volta.
+ * e quem estava em expedição é chamado de volta. A próxima subida pode começar com um desafio da praça.
  */
-export function prestigiar(estado: GameState, agora: number = Date.now(), eventos: EventoJogo[] = [], rng: () => number = Math.random): GameState {
+export function prestigiar(estado: GameState, agora: number = Date.now(), eventos: EventoJogo[] = [], rng: () => number = Math.random, desafio: DesafioId | '' = ''): GameState {
   if (!prestigioLiberado(estado)) return estado;
+  if (desafio !== '' && (!finalVisto(estado) || proximaMeta(estado, desafio) === null)) return estado;
   const ganho = ecosAoPrestigiar(estado);
   const s = clonarEstado(estado);
   for (const e of [...s.expedicoes]) receberNoRascunho(s, e.destino, rng, eventos);
-  s.ecoAnterior = { dps: calcularDPS(s), andar: s.andarMax, herois: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0) };
+  // um desafio deixa o grupo mais fraco: só vira eco se foi mais longe que o eco guardado
+  if (s.desafio === '' || s.andarMax > s.ecoAnterior.andar) s.ecoAnterior = { dps: calcularDPS(s), andar: s.andarMax, herois: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0) };
   s.ecos += ganho;
   s.estatisticas.ecosTotais += ganho;
   s.estatisticas.prestigios++;
@@ -80,6 +84,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.construcoes = construcoesIniciais();
   s.recargas = recargasIniciais();
   s.partituraRefeita = false;
+  s.desafio = desafio;
   s.combate = combateInicial();
   iniciarInimigo(s);
   return s;

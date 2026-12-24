@@ -1640,3 +1640,18 @@ body:has(.painel) .app .toasts {
   text-align: center;
   text-wrap: balance;
 }
+
+/* ---------- Desafio valendo ---------- */
+.andar-desafio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--eco);
+  white-space: nowrap;
+}
+
+.andar-info:has(.andar-desafio) .andar-regiao {
+  display: none;
+}

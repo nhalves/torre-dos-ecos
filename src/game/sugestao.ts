@@ -2,6 +2,7 @@ import { construcaoRevelada, ofertaAteMarco, ofertaConstrucao, producaoBase } fr
 import { TEMPO_ENTRE_MONSTROS_S } from './config';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
+import { foraDoDesafio } from './desafios';
 import { calcularDPS, ofertaHeroi } from './herois';
 import { hpMonstro, multOuroMonstro, ouroInimigo } from './monstros';
 import { multOuroGlobal } from './multiplicadores';
@@ -53,6 +54,7 @@ export function melhorCompra(s: GameState, modo: ModoCompra = 1): Sugestao | nul
 
   let viuRecruta = false;
   for (const h of HEROIS) {
+    if (foraDoDesafio(s, h.id)) continue;
     const heroi = s.herois[h.id];
     if (heroi.nivel === 0) {
       if (viuRecruta) continue; // só o próximo a recrutar aparece no jogo
@@ -64,6 +66,7 @@ export function melhorCompra(s: GameState, modo: ModoCompra = 1): Sugestao | nul
     avaliar({ tipo: 'heroi', id: h.id, ...o }, ofertaHeroi(s, h.id, 1).custo, renda * ganhoRelativo * PESO_DANO);
   }
   for (const c of CONSTRUCOES) {
+    if (s.desafio === 'longe') break;
     if (!construcaoRevelada(s, c.id)) continue;
     const q = s.construcoes[c.id];
     const ganho = (producaoBase(c.id, q + 1) - producaoBase(c.id, q)) * multOuroGlobal(s);

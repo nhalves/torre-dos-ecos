@@ -125,6 +125,7 @@ export function TelaVila() {
                 {qtd} de {marco} para {Math.round(BONUS_VILA[escolhida] * (nivel + 1) * 100)}% e render ×2
               </div>
             )}
+            {estado.desafio === 'longe' && <p className="texto-2">Dia de folga: neste desafio ninguém constrói.</p>}
             <div className="vila-compra">
               <SeletorCompra />
               <BotaoCompra

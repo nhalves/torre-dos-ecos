@@ -96,6 +96,22 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 - 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos.
 - A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
 
+### 6.3 As seis vozes e o final
+- Cada vitória sobre a Regente (andares 150, 200, 250...) devolve uma voz, na ordem Bruna, Ravi, Lúcia, Tomé, Ícaro, Kira. Cada andar dela vale uma vez por subida. Cada voz dá +10% de dano, para sempre.
+- A sexta voz abre o final, em cinco quadros. Dá para rever no Diário. O jogo continua depois.
+
+### 6.4 Desafios da praça
+Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra, e a meta cumprida vale na hora.
+
+| Desafio | Regra | Metas (andar) | Prêmio por meta |
+|---|---|---|---|
+| Três vozes | Só Bruna, Ravi e Lúcia | 220, 250, 280 | +10% de dano |
+| Sem solos | Sem habilidades nem duetos | 230, 260, 290 | habilidades 5% mais rápidas |
+| Dobrado | Metade do tempo nos chefes | 230, 260, 290 | +1 s contra chefes |
+| Mãos vazias | Equipamentos não valem | 210, 240, 270 | equipamentos 10% mais fortes |
+| Longe de casa | A vila não constrói | 230, 260, 290 | +10% de ouro |
+| Primeira vez | Ecos não multiplicam nada | 80, 150, 220 | +5% de Ecos |
+
 ## 7. Acampamento (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|

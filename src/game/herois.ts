@@ -2,6 +2,7 @@ import {
   BONUS_CARAVANA,
   BONUS_FURIA,
   BONUS_POR_CONQUISTA,
+  BONUS_POR_VOZ,
   CHANCE_CRITICO_BASE,
   DANO_TOQUE_BASE,
   DANO_TOQUE_FRACAO_DPS,
@@ -15,16 +16,19 @@ import {
   PASSIVA_LUCIA_CHEFE,
   PASSIVA_RAVI_CRITICO,
   PASSIVA_TOME_DANO,
+  PREMIO_PRESSA,
+  PREMIO_TRES,
   TEMPO_CHEFE_S,
+  TEMPO_DESAFIO_PRESSA,
 } from './config';
 import { marcosAtingidos } from './acampamento';
 import { oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
+import { foraDoDesafio } from './desafios';
 import { clonarEstado } from './estado';
-import { multDanoEquipamento } from './itens';
+import { multDanoEquipamento, reforcoItens } from './itens';
 import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
-import { bonusVila } from './vila';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
@@ -51,7 +55,8 @@ export function ofertaHeroi(s: GameState, id: HeroiId, modo: ModoCompra): Oferta
   const nivel = s.herois[id].nivel;
   // recrutar compra sempre exatamente 1 nível
   const m: ModoCompra = nivel === 0 ? 1 : modo;
-  return oferta(m, def.custoBase, FATOR_CUSTO_HEROI, nivel, s.ouro);
+  const o = oferta(m, def.custoBase, FATOR_CUSTO_HEROI, nivel, s.ouro);
+  return foraDoDesafio(s, id) ? { ...o, podeComprar: false } : o;
 }
 
 export function comprarNiveisHeroi(estado: GameState, id: HeroiId, modo: ModoCompra): GameState {
@@ -69,21 +74,23 @@ export function danoHeroi(s: GameState, id: HeroiId): number {
   const h = s.herois[id];
   if (h.nivel <= 0) return 0;
   const marcos = marcosAtingidos(h.nivel, MARCOS_HEROI);
-  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * multDanoEquipamento(h, bonusVila(s, 'ferraria')) * multLembrancas(s, id));
+  return finito(HEROI_POR_ID[id].danoBase * h.nivel * MULT_MARCO_HEROI ** marcos * (s.desafio === 'maos' ? 1 : multDanoEquipamento(h, reforcoItens(s))) * multLembrancas(s, id));
 }
 
 export function chanceCritico(s: GameState): number {
   return Math.min(1, CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? PASSIVA_RAVI_CRITICO : 0));
 }
 
-/** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias e Caravana. */
+/** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias, Caravana, vozes e desafios. */
 export function multDanoGlobal(s: GameState): number {
   const tome = recrutado(s, 'tome') ? 1 + PASSIVA_TOME_DANO : 1;
   const furia = 1 + BONUS_FURIA * s.arvoreEcos.furia;
   const conquistas = 1 + BONUS_POR_CONQUISTA * s.conquistas.length;
   const memorias = regiaoCompleta(s, 0) ? 1 + MEMORIA_BONUS_DANO : 1;
   const caravana = s.arvoreEcos.caravana > 0 ? 1 + BONUS_CARAVANA * s.expedicoes.filter((e) => e.resta > 0).length : 1;
-  return tome * multEcos(s) * furia * conquistas * memorias * caravana;
+  const vozes = 1 + BONUS_POR_VOZ * s.vozes;
+  const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
+  return tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
@@ -101,5 +108,6 @@ export function danoToque(s: GameState): number {
 }
 
 export function tempoChefe(s: GameState): number {
-  return TEMPO_CHEFE_S + (recrutado(s, 'icaro') ? PASSIVA_ICARO_TEMPO_CHEFE : 0) + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0);
+  const total = TEMPO_CHEFE_S + (recrutado(s, 'icaro') ? PASSIVA_ICARO_TEMPO_CHEFE : 0) + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa;
+  return s.desafio === 'pressa' ? total * TEMPO_DESAFIO_PRESSA : total;
 }

@@ -1,7 +1,8 @@
 import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
 import { COLECOES, MEMORIAS } from '../../game/data/memorias';
-import { CENAS } from '../../game/data/regente';
+import { CENAS, VOZES } from '../../game/data/regente';
+import { Vozes } from '../../components/Historia';
 import { TEMAS } from '../../game/data/temas';
 import { achadasNaRegiao, regiaoCompleta } from '../../game/memorias';
 import { useJogo } from '../../store/jogo';
@@ -13,6 +14,8 @@ export function Memorias() {
   const ir = useJogo((s) => s.irParaAndar);
   const fechar = useJogo((s) => s.fecharPainel);
   const recorde = Math.max(estado.andarMax, estado.estatisticas.andarMaxHistorico);
+  const vozes = VOZES.slice(0, estado.vozes);
+  const final = estado.cenas.includes('final');
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
   return (
     <>
@@ -97,6 +100,35 @@ export function Memorias() {
           </ul>
         )}
       </section>
+      {vozes.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-regente">
+            <div>
+              <strong>As seis vozes</strong>
+              <span>{final ? 'Todas de volta à praça' : 'A Regente devolve uma a cada derrota'}</span>
+            </div>
+            <Vozes ate={vozes.length} />
+          </header>
+          <ul>
+            {vozes.map((v) => (
+              <li key={v.heroi}>
+                <button onClick={() => ler({ tipo: 'voz', id: v.heroi })}>
+                  <Icone nome="som" tam={22} classe="eco" /> {v.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
+            {final && (
+              <li>
+                <button onClick={() => ler({ tipo: 'final', id: 'final' })}>
+                  <Icone nome="sino" tam={22} classe="ouro" /> Ver o final de novo
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            )}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

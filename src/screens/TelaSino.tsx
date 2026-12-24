@@ -6,9 +6,11 @@ import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO, ECO_ALCANCE, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
+import { DESAFIO_POR_ID } from '../game/data/desafios';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
+import { EntradaDesafios } from './Desafios';
 import type { NoEcoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
@@ -40,7 +42,7 @@ export function TelaSino() {
           </div>
           {temEcos && (
             <p>
-              Dano e ouro <strong className="eco">×{vezesEcos(multEcos(estado), fmt)}</strong> pelos {fmt(ecosAcumulados(estado))} Ecos que você já ganhou, gastos ou não.
+              {estado.desafio === 'primeira' && 'Neste desafio, os Ecos não ajudam. '}Dano e ouro <strong className="eco">×{vezesEcos(multEcos({ ...estado, desafio: '' }), fmt)}</strong> pelos {fmt(ecosAcumulados(estado))} Ecos que você já ganhou, gastos ou não.
             </p>
           )}
         </div>
@@ -48,6 +50,7 @@ export function TelaSino() {
 
       {temEcos ? (
         <>
+          <EntradaDesafios />
           {CAMINHOS.map((c) => (
             <Pauta key={c.id} c={c} escolhido={escolhido} aoEscolher={setEscolhido} />
           ))}
@@ -93,7 +96,7 @@ export function TelaSino() {
               <button className="botao botao-sec" onClick={() => setConfirmando(false)}>
                 Agora não
               </button>
-              <button className="botao cresce" onClick={prestigiar}>
+              <button className="botao cresce" onClick={() => prestigiar()}>
                 <span>Tocar o Sino</span>
                 <span className="preco">
                   <Icone nome="eco" tam={16} /> +{fmt(ganho)}
@@ -113,7 +116,11 @@ export function TelaSino() {
               <p>Ecos, partitura, equipamentos, fragmentos, memórias, lembranças e conquistas</p>
             </div>
           </div>
-          <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
+          {estado.desafio === '' ? (
+            <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
+          ) : (
+            <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas já cumpridas ficam com você.</p>
+          )}
           {estado.expedicoes.length > 0 && <p>Quem está em viagem volta antes da badalada, com os fragmentos que já juntou.</p>}
           <p className="texto-2">
             A próxima subida começa no andar {andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro. Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.

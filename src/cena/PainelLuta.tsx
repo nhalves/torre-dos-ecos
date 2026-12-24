@@ -4,6 +4,7 @@ import { useFormato } from '../components/useFormato';
 import { BONUS_RONDA, MONSTROS_POR_ANDAR } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
+import { foraDoDesafio } from '../game/desafios';
 import { habilidadeAprendida } from '../game/habilidades';
 import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
@@ -44,7 +45,7 @@ export function PainelLuta() {
   const { combate, andarAtual, monstrosNoAndar } = estado;
   const chefe = combate.chefeTempoRestante !== null;
   const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= MONSTROS_POR_ANDAR;
-  const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0);
+  const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
   const sug = melhorCompra(estado, modo);
 
   let acaoSug = '';
@@ -61,7 +62,7 @@ export function PainelLuta() {
           {dpsDoEco(estado) > 0 && <span className="luta-eco">+{fmt(dpsDoEco(estado))} eco</span>}
           {rondando(estado) && <span className="luta-eco">Ronda +{BONUS_RONDA * 100}%</span>}
         </div>
-        {HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
+        {estado.desafio !== 'silencio' && HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
           <button
             className={`ficha ${automatico ? 'ligada' : ''}`}
             aria-pressed={automatico}
