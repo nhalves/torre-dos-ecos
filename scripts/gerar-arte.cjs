@@ -165,6 +165,20 @@ const PE={icaro:168,bruna:126,ravi:166};
 for(const a of [false,true]){const n=a?'arma':'corpo';
 for(const k in HC)S[n+'-'+k]=[300,300,.88,()=>contorno(parte(hero[k],k,a),HC[k],PE[k]||146,286,1.95,'#eaffdf')];
 for(const k in DE)for(const c of DE[k])S[n+'-'+k+'-'+c]=[300,300,.88,()=>contorno(parte(CLASSES[c][2],c,a),HC[k],CLASSES[c][0],288,1.8,'#eaffdf')];}
+// ---------- regiões depois do Céu: no fim da lista, porque o sorteio dos detalhes depende da ordem ----------
+{const A=require('./arte-alem.cjs')({gd,luz,olho,sim,grad,arches,fog,shafts,dust,grain,gear,rr});
+A.cenarios.forEach((r,k)=>{const i=MOLD.length;MOLD.push(A.molduras[k]);
+S['fundo'+i+'r']=[...P,.8,()=>`<rect width="780" height="1240" fill="${MOLD[i][2]}"/><g transform="translate(${390-600*1.95} 92) scale(1.95)">${inner(r)}</g>`+grain(...P)];
+S['fundo'+i+'l']=[...L,.8,()=>`<rect width="1600" height="1000" fill="${MOLD[i][2]}"/><g transform="translate(${800-600*1.75} -40) scale(1.75)">${inner(r)}</g>`+grain(...L)];
+S['frente'+i+'r']=[...P,.82,()=>moldura(...P,{y:120,aw:690,pw:170},i)+chao(...P,1170,i)];
+S['frente'+i+'l']=[...L,.82,()=>moldura(...L,{y:-60,aw:1360,pw:200},i)+chao(...L,800,i)];
+for(const m in A.monstros[k]){const chefe=A.chefes.includes(m);S[(chefe?'chefe-':'monstro-')+m]=[720,620,chefe?.86:.84,()=>`<g transform="translate(360 ${chefe?556:550}) scale(${chefe?({farol:.77,costureira:.79}[m]||.8):m=='caranguejo'?.98:1})">${A.monstros[k][m](A.cores[k])}</g>`]}});}
+// ---------- a fundição: o Sino velho no cadinho, o novo na fôrma ----------
+S.fundicao=[800,440,.84,()=>`<defs>${grad('fz',[[0,'#1a0a10'],[.55,'#5a1d18'],[1,'#d9662c']])}${grad('fm',[[0,'#fff6c8'],[.4,'#ffc062'],[1,'#e2642a']])}</defs><rect width="800" height="440" fill="url(#fz)"/>${gear(120,60,120,16,'#2a0f14')}${gear(700,40,150,18,'#2a0f14')}<ellipse cx="500" cy="330" rx="330" ry="150" fill="#ff9a3e" opacity=".55" filter="url(#b70)"/>
+<path d="M330-20V60M470-20V60" stroke="#1a0a10" stroke-width="12"/><g transform="rotate(24 400 90)"><g filter="url(#rough)"><path d="M300 40H500L482 158C470 190 330 190 318 158Z" fill="#241016"/><path d="M300 40H500L498 56H302Z" fill="#6b3a2a"/></g><ellipse cx="400" cy="46" rx="92" ry="13" fill="url(#fm)"/><path d="M352 44C356 0 366-22 384-28H416C434-22 444 0 448 44Z" fill="#c98f45"/><path d="M404-28L392-6L410 12L398 44" stroke="#fff6c8" stroke-width="5" fill="none"/></g>
+<path d="M478 84C520 96 536 130 538 262" stroke="#ff8a3a" stroke-width="30" fill="none" filter="url(#b10)" stroke-linecap="round"/><path d="M478 84C520 96 536 130 538 262" stroke="url(#fm)" stroke-width="15" fill="none" stroke-linecap="round"/>
+<g filter="url(#rough)"><path d="M430 420V262H510V250H566V262H646V420Z" fill="#2a1418"/><path d="M430 262H510V276H446V420H430Z" fill="#7a4030"/></g><path d="M538 262C582 266 588 312 594 346C598 366 612 378 622 392H454C464 378 478 366 482 346C488 312 494 266 538 262Z" fill="url(#fm)"/><path d="M538 262C582 266 588 312 594 346C598 366 612 378 622 392H454C464 378 478 366 482 346C488 312 494 266 538 262Z" fill="#ffc062" opacity=".7" filter="url(#b10)"/>
+${['icaro','tome','lucia','ravi','kira','bruna'].map((k,i)=>rimHero(k,44+i*62,400+(i%2)*10,1.02,'#ffb56b')).join('')}<path d="M-20 404C200 388 420 412 820 396V460H-20Z" fill="#140709" filter="url(#rough)"/>${dust(70,120,790,20,390,'#ffd98a')}${grain(800,440)}`];
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
 for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma)/.test(k)?.8:/^vila-/.test(k)?.85:1;
 const url=await p.evaluate(async([svg,w,h,q])=>{const im=new Image();im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/webp',q)},[svg,Math.round(w*esc),Math.round(h*esc),q]);

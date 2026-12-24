@@ -82,8 +82,8 @@ export const TEMAS: Tema[] = [
     ate: 200,
     nome: 'Relojoaria Parada',
     regra: { id: 'tempo', nome: 'O tempo tropeça', texto: 'O anel corre e se arrasta. Quando corre, o grupo bate 50% mais. Quando se arrasta, o relógio do chefe anda pela metade.' },
-    arte: ['monstro-cuco', 'monstro-corda', 'monstro-pendulo', 'monstro-engrenagem', 'monstro-ampulheta'],
-    nomes: ['Cuco Atrasado', 'Sapo de Corda', 'Pêndulo Torto', 'Roda Dentada', 'Ampulheta Rachada'],
+    arte: ['monstro-cuco', 'monstro-soldado', 'monstro-pendulo', 'monstro-engrenagem', 'monstro-ampulheta'],
+    nomes: ['Cuco Atrasado', 'Soldado de Corda', 'Pêndulo Torto', 'Roda Dentada', 'Ampulheta Rachada'],
     chefes: [
       { arte: 'chefe-relojoeiro', nome: 'Relojoeiro Parado', golpe: 'engolir', golpeNome: 'Adiantar os ponteiros' },
       { arte: 'chefe-carrilhao', nome: 'Carrilhão Cego', golpe: 'silencio', golpeNome: 'Bater a hora errada' },

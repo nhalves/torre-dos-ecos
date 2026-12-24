@@ -11,13 +11,17 @@ import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import { EntradaDesafios } from './Desafios';
+import { EntradaFundicao } from './Fundicao';
 import type { NoEcoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
 const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? v.toFixed(2).replace('.', ',') : fmt(v));
 
 function textoTrava(t: Trava): string {
-  if (t.tipo === 'outroSolo') return `Só um solo soa por vez. Hoje é ${NO_POR_ID[t.id].nome}: refaça a partitura para trocar.`;
+  if (t.tipo === 'outroSolo') {
+    const nomes = t.ids.map((id) => NO_POR_ID[id].nome).join(' e ');
+    return `${t.ids.length > 1 ? `Só dois solos soam por vez. Hoje são ${nomes}` : `Só um solo soa por vez. Hoje é ${nomes}`}: refaça a partitura para trocar.`;
+  }
   return `Abre com ${NIVEIS_PARA_SOLO} níveis nesta pauta. ${t.faltam === 1 ? 'Falta 1.' : `Faltam ${t.faltam}.`}`;
 }
 
@@ -51,6 +55,7 @@ export function TelaSino() {
       {temEcos ? (
         <>
           <EntradaDesafios />
+          <EntradaFundicao />
           {CAMINHOS.map((c) => (
             <Pauta key={c.id} c={c} escolhido={escolhido} aoEscolher={setEscolhido} />
           ))}
@@ -59,8 +64,15 @@ export function TelaSino() {
       ) : (
         <div className="sino-estreia">
           <img className="sino-parado" src={arte('sino')} alt="" />
-          <p>Tocar o Sino recomeça a subida e traz Ecos, que deixam o grupo mais forte para sempre.</p>
-          <p className="texto-2">Com os primeiros Ecos você também começa a escrever a partitura: bônus permanentes em quatro caminhos, do seu jeito de jogar.</p>
+          {estado.metal.refundicoes > 0 ? (
+            <p>O Sino novo ainda não tocou. A primeira badalada dele abre a partitura em branco.</p>
+          ) : (
+            <>
+              <p>Tocar o Sino recomeça a subida e traz Ecos, que deixam o grupo mais forte para sempre.</p>
+              <p className="texto-2">Com os primeiros Ecos você também começa a escrever a partitura: bônus permanentes em quatro caminhos, do seu jeito de jogar.</p>
+            </>
+          )}
+          <EntradaFundicao />
         </div>
       )}
 

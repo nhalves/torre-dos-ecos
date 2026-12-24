@@ -27,10 +27,13 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
 
   const faixas = TEMAS.map((t, i) => {
     const de = i === 0 ? 1 : TEMAS[i - 1].ate + 1;
-    const ate = Number.isFinite(t.ate) ? t.ate : Math.max(130, Math.ceil(recorde / 10) * 10 + 10);
+    const ate = Number.isFinite(t.ate) ? t.ate : Math.max(360, Math.ceil(recorde / 10) * 10 + 10);
     const chefes: number[] = [];
     for (let a = Math.ceil(de / 10) * 10; a <= ate; a += 10) chefes.push(a);
-    return { t, i, de, ate, chefes: chefes.slice(-6) };
+    // seis chefes em volta de onde o grupo chegou
+    const proximo = chefes.findIndex((c) => c >= max);
+    const inicio = Math.max(0, Math.min(chefes.length - 6, proximo < 0 ? chefes.length : proximo - 3));
+    return { t, i, de, ate, chefes: chefes.slice(inicio, inicio + 6) };
   }).reverse();
 
   return (
@@ -40,7 +43,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
         const chegou = max >= de;
         const pendente = !resumo && memorias ? memoriaPendente(useJogo.getState().estado, i) : null;
         return (
-          <div key={t.nome} ref={i === atual ? aqui : undefined} className={`faixa ${chegou ? '' : 'escura'} ${i === atual ? 'atual' : ''}`} style={{ marginInline: `${i * 2.5}%`, backgroundImage: `url(${arte(`fundo${i}l`)})` }}>
+          <div key={t.nome} ref={i === atual ? aqui : undefined} className={`faixa ${chegou ? '' : 'escura'} ${i === atual ? 'atual' : ''}`} style={{ marginInline: `${i * 1.7}%`, backgroundImage: `url(${arte(`fundo${i}l`)})` }}>
             <div className="faixa-nome">
               <strong>{t.nome}</strong>
               <span>{Number.isFinite(t.ate) ? `Andares ${de} a ${ate}` : `Do andar ${de} em diante`}</span>

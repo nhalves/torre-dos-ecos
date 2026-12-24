@@ -4,6 +4,7 @@ import { podePromover } from '../game/classes';
 import { IDS_HEROIS } from '../game/data/herois';
 import { podeEscolherDueto } from '../game/duetos';
 import { podeComprarNo } from '../game/partitura';
+import { temMetalParaComprar } from '../game/metal';
 import { prestigioLiberado } from '../game/prestigio';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
 import { Icone } from './Icone';
@@ -19,7 +20,7 @@ export const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; tecla: string }[
 export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
-  const sinoPronto = useEstado((s) => prestigioLiberado(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
+  const sinoPronto = useEstado((s) => prestigioLiberado(s) || temMetalParaComprar(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
   const faltaDueto = useEstado(podeEscolherDueto);
   const alguemPromove = useEstado((s) => IDS_HEROIS.some((id) => podePromover(s, id)));
   const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));

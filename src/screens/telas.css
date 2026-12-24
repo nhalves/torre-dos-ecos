@@ -3583,3 +3583,228 @@
     animation: none;
   }
 }
+
+/* ---------- Fundição ---------- */
+.bronze {
+  color: var(--bronze);
+}
+
+.entrada-fundicao {
+  background-size: cover;
+  background-position: 50% 78%;
+}
+
+.entrada-fundicao.pronta {
+  box-shadow: inset 0 0 0 2px var(--bronze);
+}
+
+.bronze-saldo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(26, 10, 14, 0.86);
+  color: var(--bronze);
+  font-weight: 800;
+}
+
+.fundicao-cena {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 20 / 9;
+  max-height: 32dvh;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: var(--raio);
+  background-size: cover;
+  background-position: 50% 60%;
+}
+
+.fundicao-bolso {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: rgba(26, 10, 14, 0.88);
+  color: var(--bronze);
+  font-size: 18px;
+}
+
+.fundicao-bolso strong {
+  font: 600 26px/1 var(--titulo);
+}
+
+.metal-lista,
+.metal-ganhos {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.metal-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 10px;
+  border-radius: var(--raio);
+  background: var(--fundo-2);
+}
+
+.metal-lista li.pronta {
+  background: linear-gradient(90deg, rgba(232, 146, 96, 0.24), transparent), var(--fundo-2);
+}
+
+.metal-lista strong,
+.metal-lista .texto-2 {
+  display: block;
+  line-height: 1.25;
+}
+
+.metal-lista strong {
+  font-size: 18px;
+}
+
+.metal-selo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50% 50% 12px 12px;
+  background: #3a1a1a;
+  color: var(--bronze);
+}
+
+.metal-feito {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bronze);
+  font-weight: 800;
+}
+
+.metal-ganhos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botao-bronze {
+  background: linear-gradient(#f0a070, #c96f42);
+  color: #2a0f0a;
+}
+
+.animacao-fundicao {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #1a0a10;
+  animation: prestigio-fundo 4.4s ease-in-out forwards;
+}
+
+.animacao-fundicao img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 50%;
+  transform-origin: 66% 80%;
+  animation: fundicao-chega 4.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+/* o clarão do metal enchendo a fôrma */
+.animacao-fundicao i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 80%, #fff3c4, #ff9a4a 34%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: fundicao-clarao 4.4s ease-in-out both;
+}
+
+.fundicao-fala {
+  position: absolute;
+  inset: auto 0 12%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px;
+  background: linear-gradient(transparent, rgba(20, 7, 9, 0.85) 40%, transparent);
+  color: var(--bronze);
+  font-size: 22px;
+  font-weight: 800;
+  animation: fundicao-fala 4.4s ease-out both;
+}
+
+.fundicao-fala strong {
+  color: var(--texto);
+  font: 600 38px/1 var(--titulo);
+}
+
+.fundicao-fala span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes fundicao-chega {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.22);
+  }
+}
+
+@keyframes fundicao-clarao {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  72%,
+  100% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes fundicao-fala {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  60%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animacao-fundicao img {
+    animation: none;
+  }
+
+  .animacao-fundicao i {
+    display: none;
+  }
+}
+
+/* três pares: só os rostos cabem na faixa */
+.faixa-duetos.tres .faixa-dueto {
+  justify-content: center;
+}
+
+.faixa-duetos.tres .faixa-dueto strong {
+  display: none;
+}

@@ -1,13 +1,7 @@
 // Monstros e chefes das regiões 2 a 5. Usado por gerar-arte.cjs.
 // Cada desenho tem a origem no meio da base, com cerca de 420 de altura (chefes: 520).
 module.exports=({gd,luz,olho,sim,grad})=>{
-const G=s=>`<g filter="url(#rough)">${s}</g>`;
-const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
-const l=(d,c,w,x='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
-const e=(x,y,rx,ry,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`;
-const BD='url(#bd)';
-const brilho=(x,y,r,c,o=.6)=>e(x,y,r,r,c,`opacity="${o}" filter="url(#b30)"`);
-const olhinho=(x,y,rx,ry,c,g)=>e(x,y,rx*2,ry*2,g,'opacity=".65" filter="url(#b10)"')+e(x,y,rx,ry,c);
+const {G,p,l,e,BD,brilho,olhinho}=require('./arte-tracos.cjs');
 const caveira=(k,c,osso,o={})=>`<g transform="scale(${k})">`+G(p('M0-96C46-96 72-64 70-24C69-2 56 8 46 16L42 44H-42L-46 16C-56 8-69-2-70-24C-72-64-46-96 0-96Z',osso)+p('M0-96C46-96 72-64 70-24C64-60 40-80 0-80C-40-80-64-60-70-24C-72-64-46-96 0-96Z','#fff',' opacity=".7"'))+e(-27,-18,18,20,c.lo)+e(27,-18,18,20,c.lo)+p('M0 0L9 18H-9Z',c.lo)+l('M-24 30V43M-8 30V44M8 30V44M24 30V43',c.lo,5)+(o.luz===false?'':olhinho(-27,-16,6,7,'#fff',c.glow)+olhinho(27,-16,6,7,'#fff',c.glow))+`</g>`;
 
 const R=[null,{

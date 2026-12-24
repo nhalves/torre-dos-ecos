@@ -29,14 +29,14 @@ export function FaixaDuetos() {
   const falta = podeEscolherDueto(estado);
   return (
     <>
-      <button className={`faixa-duetos ${falta ? 'falta' : ''}`} aria-label={estado.duetos.length > 0 ? `Trocar duetos. Escolhidos: ${estado.duetos.map((id) => DUETO_POR_ID[id].nome).join(' e ')}` : undefined} onClick={() => setAberto(true)}>
+      <button className={`faixa-duetos ${falta ? 'falta' : ''} ${estado.duetos.length > 2 ? 'tres' : ''}`} aria-label={estado.duetos.length > 0 ? `Trocar duetos. Escolhidos: ${estado.duetos.map((id) => DUETO_POR_ID[id].nome).join(' e ')}` : undefined} onClick={() => setAberto(true)}>
         {estado.duetos.map((id) => (
           <span key={id} className="faixa-dueto">
             <Par d={DUETO_POR_ID[id]} />
             <strong>{DUETO_POR_ID[id].nome}</strong>
           </span>
         ))}
-        {estado.duetos.length < 2 && (
+        {estado.duetos.length < Math.max(2, vagas) && (
           <span className="cresce">
             {estado.duetos.length === 0 && <strong>Duetos</strong>}
             <small>{falta ? (estado.duetos.length === 0 ? 'Escolha dois heróis para tocar juntos' : 'Há lugar para mais um') : estado.duetos.length === 0 ? 'Recrute mais heróis para formar um par' : 'Toque para trocar'}</small>
@@ -50,7 +50,7 @@ export function FaixaDuetos() {
             Use a habilidade de um herói e, em até {DEIXA_S} segundos, a do par dele. As duas viram um golpe a mais. No Auto, eles se combinam sozinhos.
           </p>
           <p className="texto-2">
-            {vagas === 1 ? `Um dueto por vez. O segundo lugar abre no andar ${ANDARES_DUETO[1]}.` : 'Dois duetos por vez, e cada herói toca em um só.'}
+            {vagas === 1 ? `Um dueto por vez. O segundo lugar abre no andar ${ANDARES_DUETO[1]}.` : `${vagas === 2 ? 'Dois' : 'Três'} duetos por vez, e cada herói toca em um só.`}
           </p>
           {DUETOS.map((d) => (
             <CartaoDueto key={d.id} d={d} />

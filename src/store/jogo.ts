@@ -29,10 +29,12 @@ import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
+import { comprarMetal } from '../game/metal';
+import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, RefraoId, Ritmo, Slot } from '../game/types';
+import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, Raridade, RefraoId, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -43,7 +45,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'refroes' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -115,6 +117,10 @@ interface StoreJogo {
   trocarCaminho: (classe: ClasseId) => void;
   animandoPrestigio: boolean;
   prestigiar: (desafio?: DesafioId) => void;
+  /** Bronze ganho enquanto a cena da fundição está na tela; null fora dela. */
+  fundindo: number | null;
+  refundir: () => void;
+  comprarMetal: (id: MetalId) => void;
   desistirDoDesafio: () => void;
   comprarNo: (id: NoEcoId) => void;
   alternarDueto: (id: DuetoId) => void;
@@ -174,7 +180,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     set({ estado: r.estado });
     processarEventos([...eventosExtras, ...r.eventos]);
-    avisarChefe(antes, r.estado);
+    avisarViradas(antes, r.estado);
   };
   return {
   estado: inicial.estado,
@@ -195,6 +201,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (!viuFinal) return;
     set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'final'] } }));
     get().salvar();
+    if (podeRefundir(get().estado)) avisarFornalha();
   },
   recolherMemoria: () => {
     const r = recolherMemoria(get().estado);
@@ -312,6 +319,32 @@ export const useJogo = create<StoreJogo>((set, get) => {
       get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
     }, 1300);
     setTimeout(() => set({ animandoPrestigio: false }), 3000);
+  },
+  fundindo: null,
+  refundir: () => {
+    if (get().fundindo !== null) return;
+    const eventos: EventoJogo[] = [];
+    const depois = refundir(get().estado, Date.now(), eventos);
+    const fundiu = eventos.find((e) => e.tipo === 'refundiu');
+    if (!fundiu) return;
+    set({ fundindo: fundiu.bronze, painel: null });
+    emitir(fundiu);
+    vibrarSeLigado([60, 300, 60, 300, 200]);
+    // troca o estado no meio da cena, atrás do clarão
+    setTimeout(() => {
+      set({ aba: 'sino' });
+      aplicar(depois, eventos.filter((e) => e !== fundiu));
+      get().salvar();
+    }, 1800);
+    setTimeout(() => set({ fundindo: null, painel: 'metal' }), 4400);
+  },
+  comprarMetal: (id) => {
+    const antes = get().estado;
+    const depois = comprarMetal(antes, id);
+    if (depois === antes) return;
+    emitir({ tipo: 'compra' });
+    aplicar(depois);
+    get().salvar();
   },
   comprarNo: (id) => {
     const antes = get().estado;
@@ -463,7 +496,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const r = tick(antes, dt * (naCamara ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
     set({ estado: r.estado });
     processarEventos(r.eventos);
-    avisarChefe(antes, r.estado);
+    avisarViradas(antes, r.estado);
   },
   salvar: () => {
     const agora = Date.now();
@@ -507,7 +540,13 @@ function agendarSaida(id: number): void {
   setTimeout(() => useJogo.getState().removerToast(id), DURACAO_AVISO_MS);
 }
 
-function avisarChefe(antes: GameState, depois: GameState): void {
+function avisarFornalha(): void {
+  useJogo.getState().avisar('A fornalha acendeu: veja Refundir o Sino, na aba Sino', 'raro', { icone: 'bronze' });
+}
+
+/** O que vira de um instante para o outro e a pessoa precisa saber. */
+function avisarViradas(antes: GameState, depois: GameState): void {
+  if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
 }
 

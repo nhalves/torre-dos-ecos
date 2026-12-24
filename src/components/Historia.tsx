@@ -18,7 +18,7 @@ import { Figura, Rosto } from './Retrato';
 /** Memória recolhida ou conversa com a Regente, por cima do jogo. A luta continua atrás. */
 export function Historia() {
   const leitura = useJogo((s) => s.leitura);
-  const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio);
+  const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio && s.fundindo === null);
   if (!leitura || !livre) return null;
   if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
   if (leitura.tipo === 'final') return <Final />;

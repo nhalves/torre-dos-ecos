@@ -30,7 +30,7 @@ interface P {
   desenho?: 'flecha' | 'caco' | 'luz';
 }
 
-type Forma = 'luz' | 'folha' | 'papel' | 'gota' | 'caco';
+type Forma = 'luz' | 'folha' | 'papel' | 'gota' | 'caco' | 'bolha' | 'linha';
 
 interface Clima {
   forma: Forma;
@@ -60,6 +60,18 @@ const CLIMAS: Clima[][] = [
   [
     { forma: 'luz', cores: ['#ffffff', '#c9e8ff'], n: 16, vy: [-6, 6], vx: [14, 40], tam: [2, 6] },
     { forma: 'caco', cores: ['#7d6fae', '#a598cf'], n: 6, vy: [-16, -6], vx: [-5, 5], tam: [4, 9] },
+  ],
+  [
+    { forma: 'luz', cores: ['#ffe2b8', '#9fe8d4'], n: 16, vy: [-5, 5], vx: [-6, 6], tam: [2, 5] },
+    { forma: 'caco', cores: ['#b27a43', '#d9b06a'], n: 6, vy: [10, 24], vx: [-5, 5], tam: [2.5, 5] },
+  ],
+  [
+    { forma: 'bolha', cores: ['#dff8ff'], n: 13, vy: [-70, -26], vx: [-5, 5], tam: [2, 7] },
+    { forma: 'luz', cores: ['#8fd8ff', '#c9f4ff'], n: 12, vy: [-6, 6], vx: [-10, 10], tam: [2, 5] },
+  ],
+  [
+    { forma: 'linha', cores: ['#d8465a', '#ff8f98'], n: 9, vy: [-26, -8], vx: [-10, 10], tam: [8, 18] },
+    { forma: 'luz', cores: ['#ffffff', '#f0d8f0'], n: 14, vy: [-9, 3], vx: [-6, 6], tam: [2, 5] },
   ],
 ];
 
@@ -221,7 +233,24 @@ export class Particulas {
     g.save();
     g.translate(p.x, p.y);
     if (p.forma === 'gota') g.fillRect(-p.tam / 2, 0, p.tam, p.tam * 9);
-    else {
+    else if (p.forma === 'bolha') {
+      g.strokeStyle = cor;
+      g.lineWidth = 1.2;
+      g.beginPath();
+      g.arc(0, 0, p.tam, 0, Math.PI * 2);
+      g.moveTo(-p.tam * 0.2, -p.tam * 0.6);
+      g.arc(0, 0, p.tam * 0.62, -1.9, -2.9, true);
+      g.stroke();
+    } else if (p.forma === 'linha') {
+      // um fio solto da costura, ondulando
+      g.rotate(giro * 0.3);
+      g.strokeStyle = cor;
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.moveTo(-p.tam, 0);
+      g.bezierCurveTo(-p.tam * 0.3, -p.tam * Math.sin(giro), p.tam * 0.3, p.tam * Math.sin(giro), p.tam, 0);
+      g.stroke();
+    } else {
       g.rotate(giro * (p.forma === 'caco' ? 0.4 : 0.8));
       g.scale(1, p.forma === 'caco' ? 1 : Math.max(0.15, Math.abs(Math.cos(giro * 1.4))));
       g.beginPath();

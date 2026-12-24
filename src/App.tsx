@@ -3,6 +3,7 @@ import { Habilidades } from './cena/Habilidades';
 import { usePaisagemBaixa, useTelaEnorme, useTelaLarga } from './cena/hooks';
 import { PainelCamara } from './cena/Camara';
 import { PainelLuta } from './cena/PainelLuta';
+import { AnimacaoFundicao } from './screens/Fundicao';
 import { AnimacaoPrestigio } from './components/AnimacaoPrestigio';
 import { BarraAbas } from './components/BarraAbas';
 import { BemVindo } from './components/BemVindo';
@@ -77,6 +78,7 @@ export default function App() {
       <Historia />
       <BemVindo />
       <AnimacaoPrestigio />
+      <AnimacaoFundicao />
     </div>
   );
 }

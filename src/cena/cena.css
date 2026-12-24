@@ -1036,7 +1036,7 @@ body:has(.painel) .app .toasts {
   color: #ff9a80;
 }
 
-.app .luta:has(.golpe, .estado-chefe) ~ .toasts {
+.app .luta:has(.golpe, .estado-chefe, .estados) ~ .toasts {
   opacity: 0;
 }
 
@@ -1149,15 +1149,89 @@ body:has(.painel) .app .toasts {
   filter: hue-rotate(70deg) brightness(1.25) drop-shadow(0 0 12px #ffe58a);
 }
 
-.estado-chefe.calor {
+.estados {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 22px);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.estado-regra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  min-height: 29px;
+  padding: 3px 12px 4px;
+  border-radius: 14px;
+  background: rgba(6, 19, 21, 0.86);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.juntos .estado-regra {
+  padding-inline: 9px;
+  font-size: 15px;
+}
+
+.estado-regra.bom {
+  color: var(--eco);
+}
+
+.estado-regra.ruim {
+  color: #ff9a80;
+}
+
+.estado-regra.calor {
   color: #ffc07a;
+}
+
+.estado-regra.corre {
+  color: #ffd9a0;
+}
+
+.estado-regra.arrasta {
+  color: #a9d8d0;
+}
+
+.estado-regra.mare {
+  color: #a8e6ff;
+}
+
+/* quanto falta para a fase virar */
+.estado-regra .fase {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+
+.mare-rostos {
+  display: inline-flex;
+}
+
+.mare-rostos img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.mare-rostos img + img {
+  margin-left: -5px;
 }
 
 .calor-pontos {
   display: inline-flex;
   gap: 3px;
-  margin-right: 8px;
-  vertical-align: 1px;
+  margin-right: 2px;
 }
 
 .calor-pontos i {
@@ -1442,7 +1516,7 @@ body:has(.painel) .app .toasts {
   opacity: 0.5;
 }
 
-.r3 b {
+.clima .fornalha {
   background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(255, 70, 20, 0.62));
   transition: opacity 0.8s;
 }
@@ -1458,6 +1532,114 @@ body:has(.painel) .app .toasts {
   inset: 30% -60% 38%;
   animation-duration: 52s;
   animation-direction: alternate-reverse;
+}
+
+/* Relojoaria: a luz do mostrador respira no passo do tempo */
+.r5 i {
+  background: radial-gradient(circle at 50% 42%, rgba(190, 255, 232, 0.26), transparent 46%);
+  animation: clima-brasa 4s ease-in-out infinite alternate;
+}
+
+.r5 i + i {
+  inset: -10% 10% 0 -20%;
+  background: linear-gradient(108deg, transparent 40%, rgba(255, 226, 184, 0.16) 48%, transparent 56%);
+  animation: clima-facho 17s ease-in-out infinite alternate;
+}
+
+/* o ponteiro que varre a cena: depressa quando o tempo corre, quase parando quando se arrasta */
+.clima .ponteiro {
+  inset: auto;
+  left: 50%;
+  top: 42%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background: conic-gradient(from 0deg, rgba(255, 236, 190, 0.34), rgba(255, 226, 184, 0.08) 16deg, transparent 46deg 359deg, rgba(255, 236, 190, 0.34));
+  transform: scaleX(-1);
+  animation: varrer 3.2s linear infinite;
+}
+
+.clima .ponteiro.arrasta {
+  opacity: 0.6;
+  animation-duration: 16s;
+}
+
+@keyframes varrer {
+  from {
+    transform: scaleX(-1) rotate(0);
+  }
+  to {
+    transform: scaleX(-1) rotate(-360deg);
+  }
+}
+
+/* Mar: rede de luz da superfície dançando nas paredes */
+.r6 i {
+  inset: -10% -20% 20%;
+  background: repeating-radial-gradient(ellipse 34% 16% at 40% -6%, transparent 0 22px, rgba(210, 250, 255, 0.16) 30px 34px, transparent 44px 62px);
+  animation: clima-deriva 8s ease-in-out infinite alternate;
+}
+
+.r6 i + i {
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+
+/* Avesso: a lua respira por trás do pano */
+.r7 i {
+  background: radial-gradient(ellipse 46% 26% at 50% 78%, rgba(255, 232, 236, 0.4), transparent);
+  animation: clima-brasa 5.5s ease-in-out infinite alternate;
+}
+
+.r7 i + i {
+  background: radial-gradient(ellipse 30% 22% at 50% 4%, rgba(255, 120, 130, 0.32), transparent);
+  animation-duration: 3.4s;
+}
+
+/* ---------- Maré ---------- */
+.mare {
+  --linha: 9%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--linha);
+  pointer-events: none;
+  transition: height 2.4s cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+.mare.cheia {
+  --linha: 24%;
+}
+
+.mare i {
+  position: absolute;
+  inset: 0 -120px 0 0;
+  background: linear-gradient(rgba(143, 230, 246, 0.5), rgba(30, 110, 170, 0.42) 40%, rgba(8, 34, 74, 0.62));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600' viewBox='0 0 120 600'%3E%3Cpath d='M0 9C20-3 40-3 60 9S100 21 120 9V600H0Z'/%3E%3C/svg%3E") 0 0 / 120px 600px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='600' viewBox='0 0 120 600'%3E%3Cpath d='M0 9C20-3 40-3 60 9S100 21 120 9V600H0Z'/%3E%3C/svg%3E") 0 0 / 120px 600px repeat-x;
+  animation: ondular 4.6s linear infinite;
+}
+
+.mare i + i {
+  top: 8px;
+  opacity: 0.6;
+  animation-duration: 7.4s;
+  animation-direction: reverse;
+}
+
+@keyframes ondular {
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+.heroi-cena.na-mare::before {
+  content: '';
+  position: absolute;
+  inset: 8% -8% -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(143, 230, 255, 0.75), rgba(143, 230, 255, 0.24) 55%, transparent);
 }
 
 @keyframes clima-deriva {
@@ -1509,6 +1691,11 @@ body:has(.painel) .app .toasts {
   }
 }
 
+.cena.leve .clima .ponteiro {
+  display: none;
+}
+
+.cena.leve .mare i,
 .cena.leve .clima i {
   animation: none;
 }

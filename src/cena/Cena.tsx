@@ -22,7 +22,7 @@ import { podeUsarHabilidade } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { monstrosPorAndar } from '../game/refroes';
-import { golpeAtual, regraAtual } from '../game/regras';
+import { golpeAtual, naMare, temRegra } from '../game/regras';
 import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
@@ -34,12 +34,12 @@ import { Sequencia } from './Camara';
 import { Habilidades } from './Habilidades';
 import { usePaisagemBaixa, useModoLeve } from './hooks';
 import { Particulas } from './particulas';
-import { AnuncioRegiao, BrilhoMemoria, Clima, Sinos, SituacaoRegra } from './Regra';
+import { AnuncioRegiao, BrilhoMemoria, Clima, Mare, Sinos, SituacaoRegra } from './Regra';
 import { ALTURA_FIGURA, BASE_FIGURA, LARGURA_FIGURA, PAISAGEM, RETRATO, type Palco } from './posicoes';
 import { Figura, nomeDaArte } from '../components/Retrato';
 
 const CADENCIA_S: Record<HeroiId, number> = { bruna: 1.1, ravi: 0.85, lucia: 1.5, tome: 1.9, kira: 0.65, icaro: 1.35 };
-const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff'];
+const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff', '#9fe8d4', '#8fd8ff', '#ffb0b8'];
 
 const TEXTO_GOLPE: Record<GolpeId, string> = { engolir: '-3 s', escudo: 'Protegido', cura: 'Recuperou vida', silencio: 'Habilidades +8 s' };
 
@@ -59,13 +59,13 @@ function dica(s: GameState): string | null {
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
-  if (e.melodias < 2 && regraAtual(s) === 'melodia') return 'Toque os sinos na ordem das notas';
+  if (e.melodias < 2 && temRegra(s, 'melodia')) return 'Toque os sinos na ordem das notas';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
 }
 
 /** Quem não pisa no chão balança no ar em vez de respirar. */
-const VOADORES = new Set(['fantasma', 'traca', 'pena', 'livro', 'morcego', 'faisca', 'vortice', 'olho', 'tempestade', 'brasa', 'regente', 'anjo'].map((n) => (n === 'regente' || n === 'anjo' ? `chefe-${n}` : `monstro-${n}`)));
+const VOADORES = new Set(['fantasma', 'traca', 'pena', 'livro', 'morcego', 'faisca', 'vortice', 'olho', 'tempestade', 'brasa', 'agua', 'lanterna', 'arraia', 'mascara', 'regente', 'anjo', 'baleia'].map((n) => (n === 'regente' || n === 'anjo' || n === 'baleia' ? `chefe-${n}` : `monstro-${n}`)));
 
 /** Classe do monstro conforme o que está acontecendo com ele. */
 function situacao(s: GameState): string {
@@ -131,6 +131,7 @@ export function Cena() {
   const surgindo = useJogo((s) => s.estado.combate.espera > 0);
   const chefe = useJogo((s) => s.estado.combate.chefeTempoRestante !== null);
   const presentes = useJogo((s) => IDS_HEROIS.filter((id) => lutando(s.estado, id)).join(' '));
+  const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const ensinar = useJogo((s) => dica(s.estado));
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
@@ -345,6 +346,11 @@ export function Cena() {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         for (const id of IDS_HEROIS) p.explosao(x0 + (q.herois[id] + q.tamHeroi * 0.4) * k, y0 + (q.chao - q.tamHeroi * 0.7) * k, '#a8ecff', 12, 0.9);
         flutuarRef.current('O eco se despede', medidas.current.w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito');
+      } else if (e.tipo === 'mareMudou') {
+        const { palco: q, esc: k, y0, w } = medidas.current;
+        const daVez = grupo().filter((id) => naMare(useJogo.getState().estado, id));
+        for (const id of daVez) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 20, '#8fd8ff', 12, 1);
+        p.onda(w / 2, y0 + (q.chao - q.tamHeroi * 0.3) * k, w * 0.5, '#8fd8ff', 0.7);
       } else if (e.tipo === 'reapareceu') {
         const c = centro();
         p.explosao(c.x, c.y, COR_ECO[1], 26, 1.4);
@@ -500,13 +506,14 @@ export function Cena() {
         {IDS_HEROIS.filter((id) => presentes.split(' ').includes(id)).map((id) => (
           <div
             key={id}
-            className="heroi-cena"
+            className={`heroi-cena ${daMare.includes(id) ? 'na-mare' : ''}`}
             style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi / 2), top: u(palco.chao - palco.tamHeroi * 0.953) }}
           >
             <Ator heroi={id} />
           </div>
         ))}
       </div>
+      {!porta && <Mare />}
       {alvoEstado !== 'sumido' && <Anel x={m.x0 + u(palco.largura / 2)} y={anelY} tam={tamAnel} />}
       {porta && <Sequencia x={m.x0 + u(palco.largura / 2)} y={anelY + tamAnel / 2 + 30} />}
       <canvas ref={canvas} className="particulas" aria-hidden="true" />

@@ -1,28 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icone } from '../components/Icone';
-import { CALOR_MAX, CALOR_PENALIDADE, MELODIA_ESPERA_S } from '../game/config';
-import { TEMAS } from '../game/data/temas';
+import { Rosto } from '../components/Retrato';
+import { CALOR_MAX, CALOR_PENALIDADE, MARE_FASE_S, MELODIA_ESPERA_S, TEMPO_FASE_S } from '../game/config';
+import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
+import { REGRA_CURTA, TEMAS, type RegraId } from '../game/data/temas';
 import { memoriaAqui } from '../game/memorias';
-import { nivelCalor, regraAtual } from '../game/regras';
+import { mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
+import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_SINO } from '../useAtalhos';
 
-/** Ao entrar em outra região: o nome dela e a regra que vale ali. */
+/** Ao entrar em outra região: o nome dela e a regra que vale ali. No Avesso, também quando o par de regras muda. */
 export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolean }) {
-  const anterior = useRef(regiao);
-  const [mostrar, setMostrar] = useState<number | null>(null);
+  const regras = useJogo((s) => regrasDoAndar(s.estado.andarAtual).join(' '));
+  const lugar = `${regiao} ${regras}`;
+  const anterior = useRef(lugar);
+  const [mostrar, setMostrar] = useState('');
   useEffect(() => {
-    if (anterior.current === regiao) return;
-    anterior.current = regiao;
-    setMostrar(regiao);
-    const t = window.setTimeout(() => setMostrar(null), 5200);
+    if (anterior.current === lugar) return;
+    anterior.current = lugar;
+    setMostrar(lugar);
+    const t = window.setTimeout(() => setMostrar(''), 5200);
     return () => window.clearTimeout(t);
-  }, [regiao]);
-  if (mostrar === null || chefe) return null;
-  const t = TEMAS[mostrar];
+  }, [lugar]);
+  if (!mostrar || chefe) return null;
+  const [indice, ...ids] = mostrar.split(' ');
+  const t = TEMAS[Number(indice)];
   return (
     <div className="anuncio-regiao" role="status">
-      <strong>{t.nome}</strong>
+      <strong>{ids.length > 1 ? ids.map((id) => REGRA_CURTA[id as RegraId]).join(' e ').replace(/ e (.)/, (_, l: string) => ` e ${l.toLowerCase()}`) : t.nome}</strong>
       {t.regra && <span>{t.regra.texto}</span>}
     </div>
   );
@@ -32,7 +38,7 @@ const NOMES_SINO = ['Sino grave', 'Sino médio', 'Sino agudo'];
 
 /** Os três sinos soltos do Céu Partido e a melodia pedida. */
 export function Sinos() {
-  const ativo = useJogo((s) => regraAtual(s.estado) === 'melodia');
+  const ativo = useJogo((s) => temRegra(s.estado, 'melodia'));
   const { melodia, melodiaFeitas, melodiaEspera } = useJogo((s) => s.estado.combate);
   const tocar = useJogo((s) => s.tocarSino);
   if (!ativo) return null;
@@ -83,35 +89,89 @@ export function BrilhoMemoria({ topo }: { topo: number }) {
   );
 }
 
-/** Uma linha embaixo da vida dizendo o que a regra está fazendo agora. */
+/** Embaixo da vida, o que cada regra está fazendo agora: uma etiqueta por regra. */
 export function SituacaoRegra() {
-  const c = useJogo((s) => s.estado.combate);
+  const estado = useJogo((s) => s.estado);
+  const c = estado.combate;
   if (c.aviso > 0 || c.atordoado > 0 || c.escudo > 0) return null;
-  if (c.sumido > 0) return <div className="estado-chefe ruim">Sumiu! Espere ele voltar</div>;
-  if (c.exposto > 0) return <div className="estado-chefe bom">Voltou desprevenido: dano em dobro</div>;
-  const calor = nivelCalor(c);
-  if (calor === 0) return null;
+  const etiquetas = [
+    c.sumido > 0 && <Etiqueta key="sumir" tom="ruim">Sumiu! Espere ele voltar</Etiqueta>,
+    c.exposto > 0 && <Etiqueta key="sumir" tom="bom">Desprevenido: dano em dobro</Etiqueta>,
+    temRegra(estado, 'tempo') && <Tempo key="tempo" corre={tempoCorre(estado)} passou={(c.tempo % TEMPO_FASE_S) / TEMPO_FASE_S} chefe={c.chefeTempoRestante !== null} />,
+    temRegra(estado, 'mare') && <SituacaoMare key="mare" passou={(c.mare % MARE_FASE_S) / MARE_FASE_S} />,
+    nivelCalor(c) > 0 && <Calor key="calor" nivel={nivelCalor(c)} />,
+  ].filter(Boolean);
+  if (etiquetas.length === 0) return null;
+  return <div className={`estados ${etiquetas.length > 1 ? 'juntos' : ''}`}>{etiquetas}</div>;
+}
+
+function Etiqueta({ tom, passou, children }: { tom: string; passou?: number; children: ReactNode }) {
   return (
-    <div className="estado-chefe calor" role="status">
+    <div className={`estado-regra ${tom}`}>
+      {children}
+      {passou !== undefined && <i className="fase" style={{ transform: `scaleX(${1 - passou})` }} />}
+    </div>
+  );
+}
+
+function Tempo({ corre, passou, chefe }: { corre: boolean; passou: number; chefe: boolean }) {
+  return (
+    <Etiqueta tom={corre ? 'corre' : 'arrasta'} passou={passou}>
+      <Icone nome={corre ? 'rapido' : 'ampulheta'} tam={18} /> {corre ? 'Corre: +50% de dano' : chefe ? 'Arrasta: relógio lento' : 'O tempo se arrasta'}
+    </Etiqueta>
+  );
+}
+
+function SituacaoMare({ passou }: { passou: number }) {
+  const cheia = useJogo((s) => mareCheia(s.estado));
+  const daVez = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id) && s.estado.herois[id].nivel > 0).join(' '));
+  return (
+    <Etiqueta tom="mare" passou={passou}>
+      {cheia ? 'Cheia' : 'Vazante'}
+      <span className="mare-rostos" aria-label={`${daVez.split(' ').map((id) => HEROI_POR_ID[id as HeroiId]?.nome).join(', ')} em dobro`}>
+        {daVez && daVez.split(' ').map((id) => <Rosto key={id} heroi={id as HeroiId} />)}
+      </span>
+      ×2
+    </Etiqueta>
+  );
+}
+
+function Calor({ nivel }: { nivel: number }) {
+  return (
+    <Etiqueta tom="calor">
       <span className="calor-pontos" aria-hidden="true">
         {Array.from({ length: CALOR_MAX }, (_, i) => (
-          <i key={i} className={i < calor ? 'aceso' : ''} />
+          <i key={i} className={i < nivel ? 'aceso' : ''} />
         ))}
       </span>
-      Calor: -{Math.round(calor * CALOR_PENALIDADE * 100)}% de dano
+      Calor: -{Math.round(nivel * CALOR_PENALIDADE * 100)}%
+    </Etiqueta>
+  );
+}
+
+/** A água do Mar de Dentro, na frente do grupo: sobe até o peito na cheia e desce aos pés na vazante. */
+export function Mare() {
+  const ha = useJogo((s) => temRegra(s.estado, 'mare'));
+  const cheia = useJogo((s) => mareCheia(s.estado));
+  if (!ha) return null;
+  return (
+    <div className={`mare ${cheia ? 'cheia' : ''}`} aria-hidden="true">
+      <i />
+      <i />
     </div>
   );
 }
 
 /** Luz e névoa próprias da região, entre o fundo e o monstro. */
 export function Clima({ regiao }: { regiao: number }) {
-  const calor = useJogo((s) => (regraAtual(s.estado) === 'calor' ? nivelCalor(s.estado.combate) : 0));
+  const calor = useJogo((s) => (temRegra(s.estado, 'calor') ? nivelCalor(s.estado.combate) : 0));
+  const tempo = useJogo((s) => (tempoCorre(s.estado) ? 'corre' : tempoArrasta(s.estado) ? 'arrasta' : ''));
   return (
     <div className={`clima r${regiao}`} aria-hidden="true">
       <i />
       <i />
-      {regiao === 3 && <b style={{ opacity: calor / CALOR_MAX }} />}
+      {calor > 0 && <b className="fornalha" style={{ opacity: calor / CALOR_MAX }} />}
+      {tempo && <b className={`ponteiro ${tempo}`} />}
     </div>
   );
 }
-

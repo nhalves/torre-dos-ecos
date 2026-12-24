@@ -1,7 +1,8 @@
 // Ferramentas do painel dev (escondido: 7 toques na versão, em Configurações).
 import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
-import { ANDAR_PROMOCAO, FRAGMENTOS_PROMOCAO } from './config';
+import { ANDAR_PROMOCAO, ANDAR_REFUNDIR, FRAGMENTOS_PROMOCAO } from './config';
+import { CENAS, VOZES } from './data/regente';
 import { IDS_HEROIS } from './data/herois';
 import { LEMBRANCAS } from './data/viagens';
 import { clonarEstado } from './estado';
@@ -30,6 +31,22 @@ export function devAndar(estado: GameState, delta: number): GameState {
 export function devEcos(estado: GameState, n: number): GameState {
   const s = clonarEstado(estado);
   s.ecos += n;
+  return s;
+}
+
+/** História terminada, para abrir a fundição sem jogar até lá. */
+export function devFinal(estado: GameState): GameState {
+  const s = clonarEstado(estado);
+  s.vozes = VOZES.length;
+  s.cenas = [...new Set([...s.cenas, ...CENAS.map((c) => c.id), 'final'])];
+  s.metal.recorde = Math.max(s.metal.recorde, ANDAR_REFUNDIR);
+  return s;
+}
+
+export function devBronze(estado: GameState, n: number): GameState {
+  const s = clonarEstado(estado);
+  s.metal.bronze += n;
+  s.metal.total += n;
   return s;
 }
 

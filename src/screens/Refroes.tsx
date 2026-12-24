@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icone } from '../components/Icone';
-import { REFROES_PARA_DESPERTAR, REFROES_POR_SUBIDA } from '../game/config';
+import { REFROES_PARA_DESPERTAR } from '../game/config';
 import { ESTILOS, ESTILO_POR_ID, REFROES, REFRAO_POR_ID } from '../game/data/refroes';
 import { andaresDosRefroes, despertou, escolhasPendentes, quantosDoEstilo } from '../game/refroes';
 import type { EstiloId, RefraoId } from '../game/types';
@@ -63,20 +63,20 @@ function Oferta() {
   );
 }
 
-/** As seis escolhas da subida como notas em uma pauta: cada estilo tem a sua altura e a sua cor. */
+/** As escolhas da subida como notas em uma pauta: cada estilo tem a sua altura e a sua cor. */
 function Pauta() {
   const estado = useJogo((s) => s.estado);
   const andares = andaresDosRefroes(estado);
   const { meus } = estado.refroes;
   const altura = (e: EstiloId) => 58 - ESTILOS.findIndex((x) => x.id === e) * 12;
   return (
-    <div className="refrao-pauta" role="img" aria-label={`${meus.length} de ${REFROES_POR_SUBIDA} refrões nesta subida`}>
+    <div className="refrao-pauta" role="img" aria-label={`${meus.length} de ${andares.length} refrões nesta subida`}>
       <svg viewBox="0 -14 340 112" aria-hidden="true">
         {[16, 28, 40, 52, 64].map((y) => (
           <path key={y} d={`M4 ${y}H336`} className="linha" />
         ))}
         {andares.map((andar, i) => {
-          const x = 34 + i * 54.5;
+          const x = 34 + (i * 272) / (andares.length - 1);
           const id = meus[i];
           const e = id && REFRAO_POR_ID[id].estilo;
           const y = e ? altura(e) : 40;
