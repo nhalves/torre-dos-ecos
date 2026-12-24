@@ -3,6 +3,7 @@ import { ANDAR_CAMARAS, BONUS_LEMBRANCAS, EXPEDICAO_ANDAR, EXPEDICAO_BONUS_COMPL
 import { DESTINO_POR_ID, LEMBRANCAS, type LembrancaDef } from './data/viagens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { procurarReliquia } from './reliquias';
 import { multFragmentos, velocidadeViagem } from './vila';
 import type { DestinoId, EventoJogo, Expedicao, GameState, HeroiId } from './types';
 
@@ -89,6 +90,7 @@ export function receberNoRascunho(s: GameState, destino: DestinoId, rng: Rng, ev
     }
   }
   eventos.push({ tipo: 'expedicaoRecebida', heroi: e.heroi, destino, fragmentos, lembranca, chave });
+  if (e.resta <= 0) procurarReliquia(s, destino, rng, eventos);
 }
 
 export function receberExpedicao(estado: GameState, destino: DestinoId, rng: Rng = Math.random): { estado: GameState; eventos: EventoJogo[] } {

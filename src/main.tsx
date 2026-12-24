@@ -10,6 +10,7 @@ import { iniciarSom } from './audio/som';
 import './styles.css';
 import './cena/cena.css';
 import './screens/telas.css';
+import './screens/reliquias.css';
 
 iniciarPwa();
 iniciarSom();

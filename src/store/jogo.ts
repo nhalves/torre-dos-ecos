@@ -6,6 +6,8 @@ import { promover, trocarCaminho } from '../game/classes';
 import { compassoAtivo, julgarToque } from '../game/compasso';
 import { escolherRefrao, escolherSozinho, trocarOferta } from '../game/refroes';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
+import { RELIQUIA_POR_ID } from '../game/data/reliquias';
+import { levarReliquia, verReliquia } from '../game/reliquias';
 import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
@@ -24,7 +26,7 @@ import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../gam
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
-import { comprarChave, comprarPeca, trocarEpicas, verMercador } from '../game/mercador';
+import { comprarChave, comprarPeca, comprarReliquia, trocarEpicas, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
@@ -34,7 +36,7 @@ import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, Raridade, RefraoId, Ritmo, Slot } from '../game/types';
+import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -45,11 +47,11 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'reliquias' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final';
+  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia';
   id: string;
 }
 
@@ -97,6 +99,11 @@ interface StoreJogo {
   trocarOferta: () => void;
   /** Estilo que o grupo escolhe sozinho; vazio devolve a escolha à pessoa. */
   escolherSozinho: (estilo: EstiloId | '') => void;
+  /** Relíquia com a ficha aberta; null mostra a estante. */
+  reliquiaAberta: ReliquiaId | null;
+  olharReliquia: (id: ReliquiaId | null) => void;
+  verReliquia: (id: ReliquiaId) => void;
+  levarReliquia: (id: ReliquiaId, sai?: ReliquiaId) => void;
   portaEscolhida: Slot | null;
   escolherPorta: (porta: Slot) => void;
   resultadoCamara: ResultadoDeCamara | null;
@@ -109,7 +116,7 @@ interface StoreJogo {
   /** Peça que acabou de sair da banca, para mostrar e equipar. */
   pecaComprada: Item | null;
   abrirMercador: () => void;
-  comprarDoMercador: (oferta: 'peca' | 'reserva' | 'chave' | Slot) => void;
+  comprarDoMercador: (oferta: 'peca' | 'reserva' | 'chave' | 'reliquia' | Slot) => void;
   /** Quem acabou de ser promovido, para a cerimônia. */
   promovido: ClasseId | null;
   fecharPromocao: () => void;
@@ -238,6 +245,20 @@ export const useJogo = create<StoreJogo>((set, get) => {
     aplicar(r.estado, r.eventos);
     get().salvar();
   },
+  reliquiaAberta: null,
+  olharReliquia: (reliquiaAberta) => {
+    set({ reliquiaAberta });
+    if (get().painel !== 'reliquias') get().abrirPainel('reliquias');
+  },
+  verReliquia: (id) => aplicar(verReliquia(get().estado, id)),
+  levarReliquia: (id, sai) => {
+    const antes = get().estado;
+    const depois = levarReliquia(antes, id, sai);
+    if (depois === antes) return;
+    emitir({ tipo: 'compra' });
+    aplicar(depois);
+    get().salvar();
+  },
   portaEscolhida: null,
   escolherPorta: (portaEscolhida) => set({ portaEscolhida }),
   resultadoCamara: null,
@@ -270,7 +291,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   comprarDoMercador: (oferta) => {
     const e = get().estado;
-    const r = oferta === 'peca' || oferta === 'reserva' ? comprarPeca(e, oferta === 'reserva') : oferta === 'chave' ? comprarChave(e) : trocarEpicas(e, oferta);
+    const r = oferta === 'peca' || oferta === 'reserva' ? comprarPeca(e, oferta === 'reserva') : oferta === 'chave' ? comprarChave(e) : oferta === 'reliquia' ? comprarReliquia(e) : trocarEpicas(e, oferta);
     if (r.estado === e) return;
     if (r.item) set({ pecaComprada: r.item });
     // a peça aparece na própria banca: o aviso por cima seria repetido
@@ -408,9 +429,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
   tocar: (pedido = 'normal') => {
     const ritmo = compassoAtivo(get().estado) ? pedido : 'normal';
     const r = tocarInimigo(get().estado, Math.random, ritmo);
-    if (r.dano > 0) emitir({ tipo: 'toque', critico: r.critico, ritmo, sequencia: r.estado.combate.sequencia });
+    if (r.dano > 0) emitir({ tipo: 'toque', critico: r.critico, ritmo: r.ritmo, sequencia: r.estado.combate.sequencia });
     aplicar(r.estado, r.eventos);
-    return { dano: r.dano, critico: r.critico, ritmo };
+    return { dano: r.dano, critico: r.critico, ritmo: r.ritmo };
   },
   usarHabilidade: (id) => {
     const e = get().estado;
@@ -455,7 +476,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    set({ estado: r.estado, reliquiaAberta: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -645,6 +666,19 @@ function processarEventos(eventos: EventoJogo[]): void {
       const r = e.missao.recompensa;
       avisar(`${descricaoMissao(e.missao, fmt)}: +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom', { icone: 'pergaminho', grupo: 'missao' });
       novidade = true;
+      continue;
+    }
+    if (e.tipo === 'reliquiaAchada') {
+      const { estado } = useJogo.getState();
+      vibrarSeLigado([40, 60, 40, 60, 160]);
+      // espera o chefe terminar de cair
+      window.setTimeout(() => {
+        const jogo = useJogo.getState();
+        // quem deixou o jogo aberto não volta para uma pilha de cartas: as outras esperam na estante
+        if ([jogo.leitura, ...jogo.filaLeitura].some((l) => l?.tipo === 'reliquia')) jogo.avisar(`Relíquia: ${RELIQUIA_POR_ID[e.id].nome}`, 'raro', { icone: 'cofre' });
+        else jogo.lerDepois({ tipo: 'reliquia', id: e.id });
+      }, estado.combate.espera * 1000 + 100);
+      useJogo.getState().salvar();
       continue;
     }
     if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. Fique mais forte e volte.`, 'ruim', { icone: 'relogio' });

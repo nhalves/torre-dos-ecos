@@ -19,6 +19,7 @@ import {
 import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { temReliquia } from './reliquias';
 import { bonusVila, multFragmentos } from './vila';
 import type { EventoJogo, GameState, HeroiEstado, HeroiId, Item, Raridade, Slot } from './types';
 
@@ -70,6 +71,7 @@ export function multOuroAmuletos(s: GameState): number {
 
 export function chanceDrop(s: GameState, chefe: boolean): number {
   if (chefe) return CHANCE_DROP_CHEFE;
+  if (temReliquia(s, 'pedra')) return 0;
   return Math.min(1, CHANCE_DROP_NORMAL + BONUS_SORTE * s.arvoreEcos.sorte);
 }
 
@@ -137,7 +139,8 @@ export function receberItem(s: GameState, item: Item, eventos: EventoJogo[], gua
 
 export function tentarDrop(s: GameState, chefe: boolean, rng: Rng, eventos: EventoJogo[]): void {
   if (rng() >= chanceDrop(s, chefe)) return;
-  receberItem(s, gerarItem(s, s.andarAtual, chefe, rng), eventos);
+  const raridade = sortearRaridade(chefe, rng);
+  receberItem(s, gerarItem(s, s.andarAtual, chefe, rng, chefe && temReliquia(s, 'pedra') && raridade !== 'lendario' ? 'epico' : raridade), eventos);
 }
 
 // ---------- Ações da mochila ----------

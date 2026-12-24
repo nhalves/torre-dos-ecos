@@ -3,6 +3,7 @@ import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { COLECOES } from './memorias';
 import { ESTILOS, REFROES } from './refroes';
+import { RELIQUIAS } from './reliquias';
 import { LEMBRANCAS } from './viagens';
 import { IDS_HEROIS } from './herois';
 import { regiaoCompleta } from '../memorias';
@@ -76,6 +77,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'refrao1', nome: 'Ficou na Cabeça', descricao: 'Escolha um refrão', icone: 'nota', condicao: (s) => s.refroes.conhecidos.length >= 1 },
   { id: 'despertos', nome: 'Repertório', descricao: 'Desperte os quatro estilos de refrão', icone: 'estrela', condicao: (s) => ESTILOS.every((x) => s.refroes.despertos.includes(x.id)) },
   { id: 'refroesTodos', nome: 'De Cor', descricao: 'Escolha cada um dos 24 refrões', icone: 'livro', condicao: (s) => s.refroes.conhecidos.length >= REFROES.length },
+  { id: 'reliquia1', nome: 'Isto Era de Alguém', descricao: 'Ache uma relíquia', icone: 'cofre', condicao: (s) => s.reliquias.achadas.length >= 1 },
+  { id: 'reliquias12', nome: 'Meia Estante', descricao: 'Ache 12 relíquias', icone: 'cofre', condicao: (s) => s.reliquias.achadas.length >= 12 },
+  { id: 'reliquiasTodas', nome: 'Curador', descricao: 'Ache as 24 relíquias', icone: 'trofeu', condicao: (s) => s.reliquias.achadas.length >= RELIQUIAS.length },
   { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },

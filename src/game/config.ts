@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 15;
+export const VERSAO_SAVE = 16;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -139,6 +139,46 @@ export const REFRAO_CAIXINHA_OURO = 20;
 export const REFRAO_PECHINCHA = 0.3; // fração do preço que sobra
 export const REFRAO_PRECO_VIDA = 1.5;
 export const REFRAO_PRECO_OURO = 5;
+
+// ---- Relíquias ----
+export const ANDAR_RELIQUIAS = 40; // recorde a partir do qual os chefes deixam relíquias; a primeira é certa
+export const RELIQUIAS_NA_MOCHILA = 3;
+// a chance soma este tanto a cada tentativa sem achar, então uma hora vem
+export const CHANCE_RELIQUIA_CHEFE = [0.3, 0.3, 0.12, 0.08, 0.08, 0.08, 0.05, 0.05]; // por região: onde há menos chefes, a chance é maior
+export const CHANCE_RELIQUIA_CAMARA = 0.12;
+export const CHANCE_RELIQUIA_VIAGEM = { rio: 0.08, estrada: 0.25, vilas: 0.45 };
+export const PRECO_RELIQUIA = 2000; // em fragmentos; cada uma já comprada soma outro tanto
+export const RELIQUIA_VELA_S = 10;
+export const RELIQUIA_ROLHA_MULT = 6;
+export const RELIQUIA_CADERNETA_S = 1.5;
+export const RELIQUIA_BRASA_POR_S = 0.06;
+export const RELIQUIA_BRASA_MAX = 2; // +200%
+export const RELIQUIA_VAGALUME_CHANCE = 1 / 12;
+export const RELIQUIA_VAGALUME_SEGUIDO = 0.5;
+export const RELIQUIA_AMPULHETA_MULT = 1.5; // tempo atordoado de quem teve o golpe interrompido
+export const RELIQUIA_AMPULHETA_S = 15; // que o relógio pode ficar parado em uma luta: sem teto, com o Coro ela não acabaria nunca
+export const RELIQUIA_CONCHA = 0.5; // parte do estrago que sobra para a próxima tentativa
+export const RELIQUIA_SAPATO_ALCANCE = 0.5; // do recorde
+export const RELIQUIA_SAPATO_MONSTROS = 2;
+export const RELIQUIA_BAQUETA_TOQUES = 8;
+export const RELIQUIA_FIVELA_S = 12;
+export const RELIQUIA_DADO_MULT = 6; // no lugar do ×3
+export const RELIQUIA_DADO_CHANCE = 0.5;
+export const RELIQUIA_APITO_GOLPE = 0.4; // fração do intervalo entre golpes
+export const RELIQUIA_APITO_DANO = 0.3;
+export const RELIQUIA_APITO_MAX = 7;
+export const RELIQUIA_CACO_S = 10;
+export const RELIQUIA_TERCO_MAX_S = 24;
+export const RELIQUIA_TALABARTE_MULT = 3;
+export const RELIQUIA_LUVA_INIMIGOS = 10;
+export const RELIQUIA_BOCAL_S = 10;
+export const RELIQUIA_BOCAL_MULT = 4;
+export const RELIQUIA_PORQUINHO_PARTE = 0.5;
+export const RELIQUIA_PORQUINHO_MULT = 8;
+export const RELIQUIA_MUSICA_A_CADA_S = 20;
+export const RELIQUIA_MALA_DANO = 0.4;
+export const RELIQUIA_GUDE_CHEFE = 0.25; // da vida
+export const RELIQUIA_GUDE_INIMIGOS = 10;
 
 // ---- Golpes dos chefes ----
 export const PRIMEIRO_GOLPE_S = 6;

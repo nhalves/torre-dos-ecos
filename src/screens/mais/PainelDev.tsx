@@ -1,6 +1,6 @@
 import { useFormato } from '../../components/useFormato';
 import { calcularOuroPorSegundo } from '../../game/acampamento';
-import { devAndar, devBronze, devChaves, devEcos, devFinal, devFragmentos, devItem, devMercador, devOuro, devPromocoes } from '../../game/dev';
+import { devAndar, devBronze, devChaves, devEcos, devFinal, devFragmentos, devItem, devMercador, devOuro, devPromocoes, devReliquias } from '../../game/dev';
 import { calcularDPS } from '../../game/herois';
 import { hpInimigo } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
@@ -55,6 +55,9 @@ export function PainelDev() {
         </button>
         <button className="botao botao-sec" onClick={() => aplicar(devFinal)}>
           Liberar fundição
+        </button>
+        <button className="botao botao-sec" onClick={() => aplicar(devReliquias)}>
+          Todas as relíquias
         </button>
         <button className="botao botao-sec" onClick={() => aplicar((e) => devBronze(e, 5))}>
           +5 Bronze

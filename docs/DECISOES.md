@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -228,3 +228,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - O Sino da tela fica rachado até a primeira fundição. Depois, aparece o de metal novo.
 - Com as duas regras do Avesso, a etiqueta da maré vai para o canto esquerdo, porque a pauta dos sinos ocupa o direito.
 - Save versão 15, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v15`.
+
+## Versão 3.2 — Relíquias
+- Uma relíquia muda uma regra, não só um número. Por isso são três por vez e a troca é livre: a graça é montar o trio para o jeito de jogar do momento. Só trava no meio da luta com chefe ou guardião.
+- **De onde vêm:** oito dos chefes, seis das câmaras, seis das viagens e quatro da Quitéria, para cada sistema antigo ganhar um motivo novo. A estante mostra o lugar de cada peça que falta.
+- **Sorte com piso:** a chance soma a cada tentativa sem achar, e a primeira relíquia é certa no primeiro chefe a partir do recorde 40. Cada chefe conta uma vez por subida, para ninguém ficar repetindo o mesmo andar.
+- As três primeiras achadas já vão com o grupo, para o jogador sentir o efeito na hora. Rolha, Pedra e Apito ficam na estante, porque cobram algo em troca e a escolha tem de ser de quem joga.
+- **Força medida** no andar de chefe mais alto que o grupo vence: uma relíquia sozinha soma de 0 a 5 andares, e um trio que combina, de 5 a 10. Fica abaixo de um estilo completo de refrões, que soma de 12 a 15.
+- A Ampulheta parava o relógio enquanto o chefe estivesse atordoado e, com o Coro do Tomé, a luta nunca acabava. Agora ela para no máximo 15 s por luta.
+- A Rolha saiu 4 a 6 andares atrás na primeira conta, porque tirar as habilidades custa muito. Subiu de 2,5 para 6 vezes o dano.
+- No automático, Ícaro guarda a Alvorada para os últimos segundos quando leva o Bocal.
+- Só uma descoberta abre na tela por vez. Se outra vier junto, ela aparece como aviso e espera na estante.
+- Save versão 16, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v16`.

@@ -6,6 +6,7 @@ import type { Particulas } from './particulas';
 export const COR_HEROI: Record<HeroiId, string> = { bruna: '#ffb35c', ravi: '#b5e36a', lucia: '#7fe0ff', tome: '#ffe9a3', kira: '#d59bff', icaro: '#fff1c4' };
 
 /** Igual às cores `.e-*` do CSS. */
+export const COR_RELIQUIA = '#ffce80';
 export const COR_ESTILO: Record<EstiloId, string> = { compasso: '#ff9f86', solo: '#86cbff', coro: '#c8b2ff', feira: '#bfe06e' };
 
 type Ataque = 'corte' | 'estocada' | 'duplo' | 'investida' | 'flecha' | 'magia' | 'som';

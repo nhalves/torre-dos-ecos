@@ -36,6 +36,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 18 | Primeiro refrão |
 | Andar 20 | Primeiro dueto |
 | Andar 30 | Grande Sino |
+| Andar 40 | Relíquias, com os chefes |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
@@ -159,6 +160,25 @@ O guardião mostra os golpes antes de bater. Toque quando o anel fechar para def
 - A peça é Rara, Épica ou Lendária. A quinta vitória sem Lendário garante um.
 - Nível já vencido entrega a peça na hora, sem luta.
 
+## Relíquias
+
+<p align="center"><img src="imagens/reliquias.webp" width="260" alt="A estante de relíquias, com as três que o grupo leva no topo"></p>
+
+São 24 objetos perdidos na torre. Cada um muda uma regra do jogo, e o grupo leva **três por vez**. Elas ficam na aba Mochila, no botão **Relíquias**.
+
+| De onde vem | Quantas | Como |
+|---|---|---|
+| Chefes | 8, uma por região | Vencendo chefes com recorde no andar 40 ou mais. A primeira é certa |
+| Câmaras | 6, duas por porta | Vencendo o guardião daquela porta |
+| Viagens | 6, duas por destino | Recebendo quem volta. Viagem mais longa tem chance maior |
+| Quitéria | 4 | Uma por visita, por 2.000 fragmentos. Cada compra encarece a seguinte em 2.000 |
+
+- Na estante, a sombra de cada peça que falta diz de onde ela vem. Toque nela para ver mais.
+- Cada tentativa sem achar aumenta a chance da próxima. Cada chefe conta uma vez por subida.
+- Trocar é de graça, menos no meio da luta com um chefe ou um guardião.
+- Toda ficha diz com o que a relíquia combina. Três que se ajudam valem bem mais do que três soltas.
+- Nada tira uma relíquia de você: nem o Sino, nem a fornalha.
+
 ## A Vila
 
 <p align="center"><img src="imagens/vila.webp" width="260" alt="A Vila, com as construções e a mercadora"></p>
@@ -190,7 +210,7 @@ Cada herói tem duas lembranças. Com as duas ele causa 25% mais dano, para semp
 
 <p align="center"><img src="imagens/mercadora.webp" width="260" alt="Quitéria e as ofertas da visita"></p>
 
-A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras por ouro.
+A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras por ouro. Às vezes traz também uma [relíquia](#relíquias).
 
 ## O Grande Sino
 
@@ -198,7 +218,7 @@ A partir do andar 30, tocar o Sino recomeça a subida em troca de **Ecos**.
 
 | Volta ao começo | Fica com você |
 |---|---|
-| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, classes, duetos e conquistas |
+| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, relíquias, classes, duetos e conquistas |
 
 Cada Eco já ganho aumenta dano e ouro, **mesmo depois de gasto**. Pode gastar sem medo.
 
@@ -287,6 +307,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | P | Câmaras de equipamento |
 | N | Mercadora |
 | R | Refrões |
+| G | Relíquias |
 | D | Diário |
 | Esc | Fechar painel |
 

@@ -37,7 +37,7 @@ flowchart LR
 | `src/game/data/` | Conteúdo: heróis, classes, monstros, textos da história, conquistas |
 | `src/store/` | Store do Zustand, loop, gravação do save e eventos |
 | `src/cena/` | A luta: cenário, anel, habilidades, regras das regiões, câmaras e partículas |
-| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, Sino, câmaras, mercadora, mapa, Diário |
+| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, mapa, Diário |
 | `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
 | `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
 | `src/assets/arte/` | Imagens geradas pelos scripts. Não editar à mão |

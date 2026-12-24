@@ -10,6 +10,7 @@ import {
   MERCADOR_VOLTA_MAX_H,
   MERCADOR_VOLTA_MIN_H,
   PRECO_PECA_MERCADOR,
+  PRECO_RELIQUIA,
   SEGUNDOS_PRECO_CHAVE,
   TEMPO_ENTRE_MONSTROS_S,
 } from './config';
@@ -18,7 +19,8 @@ import { clonarEstado } from './estado';
 import { calcularDPS } from './herois';
 import { efeitoItem, fragmentosDoItem, gerarItem, receberItem, type Rng } from './itens';
 import { hpMonstro, ouroInimigo } from './monstros';
-import type { EventoJogo, GameState, Item, Slot } from './types';
+import { acharReliquia, doLugar, faltamEm } from './reliquias';
+import type { EventoJogo, GameState, Item, ReliquiaId, Slot } from './types';
 
 const recorde = (s: GameState) => Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
 
@@ -32,7 +34,7 @@ export function chegarMercador(s: GameState, rng: Rng, eventos: EventoJogo[]): v
   const sortear = () => gerarItem(s, recorde(s), false, rng, rng() < CHANCE_LENDARIA_MERCADOR ? 'lendario' : 'epico');
   const peca = sortear();
   m.visitas++;
-  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, reserva: sortear(), reservaVendida: false, vista: false };
+  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, reserva: sortear(), reservaVendida: false, reliquiaVendida: false, vista: false };
   m.volta = (MERCADOR_VOLTA_MIN_H + rng() * (MERCADOR_VOLTA_MAX_H - MERCADOR_VOLTA_MIN_H)) * 3600;
   eventos.push({ tipo: 'mercadorChegou' });
 }
@@ -93,6 +95,27 @@ export function comprarPeca(estado: GameState, reservada = false): Venda {
   const item = { ...peca, novo: true };
   receberItem(s, item, eventos, true);
   return { estado: s, eventos, item };
+}
+
+/** A relíquia que ela trouxe: uma por visita, sempre a próxima que falta. */
+export function reliquiaNaBanca(s: GameState): ReliquiaId | null {
+  const v = s.mercador.visita;
+  return v && !v.reliquiaVendida ? (faltamEm(s, 'mercadora')[0] ?? null) : null;
+}
+
+export const precoDaReliquia = (s: GameState): number => PRECO_RELIQUIA * (1 + doLugar('mercadora').length - faltamEm(s, 'mercadora').length);
+
+export function comprarReliquia(estado: GameState): Venda {
+  const id = reliquiaNaBanca(estado);
+  const preco = precoDaReliquia(estado);
+  if (!id || estado.fragmentos < preco) return { estado, eventos: [], item: null };
+  const s = clonarEstado(estado);
+  const eventos: EventoJogo[] = [{ tipo: 'mercadorVendeu' }];
+  s.fragmentos -= preco;
+  s.mercador.visita!.reliquiaVendida = true;
+  s.estatisticas.comprasMercador++;
+  acharReliquia(s, id, eventos);
+  return { estado: s, eventos, item: null };
 }
 
 export function trocarEpicas(estado: GameState, slot: Slot, rng: Rng = Math.random): Venda {

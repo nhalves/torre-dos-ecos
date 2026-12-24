@@ -9,9 +9,11 @@ import { falaDaVisita, NOME_MERCADORA } from '../game/data/mercadora';
 import { HEROIS } from '../game/data/herois';
 import { formatarTempo } from '../game/format';
 import { diferencaAoEquipar } from '../game/itens';
-import { epicasParaTroca, pecaReservada, precoDaChave, precoDaPeca } from '../game/mercador';
-import type { Item, Slot } from '../game/types';
+import { epicasParaTroca, pecaReservada, precoDaChave, precoDaPeca, precoDaReliquia, reliquiaNaBanca } from '../game/mercador';
+import { RELIQUIA_POR_ID } from '../game/data/reliquias';
+import type { Item, ReliquiaId, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { FiguraReliquia } from './Reliquias';
 import { Diferenca, efeitoCurto, QuemEquipa, SLOTS } from './itemUi';
 
 /** Uma peça à vista, paga em fragmentos. */
@@ -45,6 +47,30 @@ function PecaAVenda({ peca, reservada = false, aoComprar }: { peca: Item; reserv
   );
 }
 
+/** Uma relíquia por visita, com o efeito à mostra: aqui ninguém compra no escuro. */
+function ReliquiaAVenda({ id, aoComprar }: { id: ReliquiaId; aoComprar: () => void }) {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const preco = precoDaReliquia(estado);
+  return (
+    <section className="oferta oferta-reliquia">
+      <div className="oferta-peca">
+        <FiguraReliquia id={id} tam={84} />
+        <div>
+          <strong>{RELIQUIA_POR_ID[id].nome}</strong>
+          <span>{RELIQUIA_POR_ID[id].efeito}</span>
+        </div>
+      </div>
+      <button className="botao botao-eco botao-largo" disabled={estado.fragmentos < preco} onClick={aoComprar}>
+        <span>Comprar a relíquia</span>
+        <span className="preco">
+          <Icone nome="fragmento" tam={17} /> {fmt(preco)} de {fmt(estado.fragmentos)}
+        </span>
+      </button>
+    </section>
+  );
+}
+
 /** A banca da mercadora: três negócios por visita, ou quatro para a sócia, sem pressa. */
 export function Mercador() {
   const fmt = useFormato();
@@ -58,7 +84,8 @@ export function Mercador() {
   const chave = precoDaChave(estado);
   const epicas = epicasParaTroca(estado);
   const reservada = pecaReservada(estado);
-  const acabou = !reservada && visita.pecaVendida && visita.trocaFeita && visita.chaveVendida;
+  const reliquia = reliquiaNaBanca(estado);
+  const acabou = !reservada && !reliquia && visita.pecaVendida && visita.trocaFeita && visita.chaveVendida;
   return (
     <>
       <div className="banca-cena" style={{ backgroundImage: `url(${arte('viagem-estrada')})` }}>
@@ -85,6 +112,7 @@ export function Mercador() {
         </section>
       )}
 
+      {reliquia && <ReliquiaAVenda id={reliquia} aoComprar={() => comprar('reliquia')} />}
       {!visita.pecaVendida && <PecaAVenda peca={peca} aoComprar={() => comprar('peca')} />}
       {reservada && <PecaAVenda peca={reservada} reservada aoComprar={() => comprar('reserva')} />}
 

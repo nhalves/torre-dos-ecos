@@ -14,6 +14,7 @@ import { diferencaAoEquipar, efeitoItem, fragmentosDoItem, multOuroAmuletos } fr
 import type { DesmontarAuto, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, PainelItem } from './itemUi';
+import { EntradaReliquias } from './Reliquias';
 
 type Filtro = 'todos' | Slot;
 const FILTROS: { valor: Filtro; rotulo: string }[] = [
@@ -61,6 +62,8 @@ export function TelaMochila() {
           <Icone nome="fragmento" classe="eco" /> <strong className="numero-forte">{fmt(estado.fragmentos)}</strong> <span className="texto-2">fragmentos</span>
         </span>
       </div>
+
+      <EntradaReliquias />
 
       <button className="melhor-equipar" disabled={!ganho} onClick={aplicarMelhores}>
         <Icone nome="espadas" tam={26} />

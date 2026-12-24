@@ -15,6 +15,11 @@ export type RefraoId =
   | 'ecoNoPalco' | 'duetoAberto' | 'passaVez' | 'abertura' | 'semEnsaio' | 'palcoAceso'
   | 'maosTrocadas' | 'unissono' | 'semPausa' | 'semPlateia' | 'cerco' | 'ecoFiel'
   | 'chuva' | 'doisDegraus' | 'caixinha' | 'pechincha' | 'moedaNoAnel' | 'precoAlto';
+export type ReliquiaId =
+  | 'vela' | 'rolha' | 'caderneta' | 'brasa' | 'vagalume' | 'ampulheta' | 'concha' | 'sapato'
+  | 'baqueta' | 'pedra' | 'fivela' | 'no' | 'dado' | 'apito'
+  | 'caco' | 'palheta' | 'terco' | 'talabarte' | 'luva' | 'bocal'
+  | 'porquinho' | 'musica' | 'mala' | 'gude';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -132,6 +137,22 @@ export interface Refroes {
   despertos: EstiloId[];
 }
 
+/** Objetos que mudam uma regra do jogo enquanto o grupo os carrega. Ficam para sempre. */
+export interface Reliquias {
+  achadas: ReliquiaId[]; // na ordem em que apareceram
+  novas: ReliquiaId[]; // ainda não olhadas na estante
+  usando: ReliquiaId[]; // no máximo três
+  azar: Record<string, number>; // tentativas sem achar nada, por lugar
+  // desta subida
+  chefes: number[]; // andares de chefe que já contaram como tentativa
+  toques: number; // Baqueta lascada
+  porquinho: number; // ouro guardado
+  coro: number; // segundos guardados pelo Terço
+  musica: number; // segundos até a Caixa de música tocar
+  feridaAndar: number; // chefe que a Concha não deixou se curar (0 = nenhum)
+  ferida: number; // fração da vida que ele já perdeu
+}
+
 export interface Combate {
   hp: number;
   hpMax: number;
@@ -147,6 +168,7 @@ export interface Combate {
   certeira: number;
   estilhaco: number;
   dedoLeve: number; // multiplicador de ouro do próximo monstro (0 = nada)
+  dedoLeveResta: number; // inimigos que ele ainda alcança
   // duetos
   deixas: Record<HeroiId, number>; // segundos que o parceiro ainda tem para responder
   roda: number; // segundos de dano aumentado (Roda de viola)
@@ -169,6 +191,12 @@ export interface Combate {
   melodiaEspera: number;
   tempo: number; // segundos no ciclo em que o tempo corre e se arrasta
   mare: number; // segundos no ciclo da maré
+  // relíquias
+  luta: number; // segundos contra este inimigo
+  provocado: number; // golpes interrompidos deste chefe com o Apito
+  velaAcesa: boolean; // o relógio já zerou uma vez
+  areia: number; // segundos que o relógio do chefe já ficou parado (Ampulheta)
+  sobra: number; // dano que passou da vida do último inimigo
 }
 
 /** golpe = defenda no anel; pausa = nada acontece; finta = golpe falso, não toque. */
@@ -206,6 +234,7 @@ export interface VisitaMercador {
   chaveVendida: boolean;
   reserva: Item | null; // a peça a mais, só para a sócia (Kira Negociante)
   reservaVendida: boolean;
+  reliquiaVendida: boolean;
   vista: boolean; // a pessoa já abriu a banca
 }
 
@@ -266,6 +295,7 @@ export interface GameState {
   classes: Classes;
   refroes: Refroes;
   metal: Metal;
+  reliquias: Reliquias;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -313,7 +343,10 @@ export type EventoJogo =
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }
   | { tipo: 'despertou'; id: EstiloId }
-  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId; dano: number }
+  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId; dano: number }
+  | { tipo: 'reliquia'; id: ReliquiaId } // o efeito dela acabou de acontecer
+  | { tipo: 'porquinho'; ouro: number }
+  | { tipo: 'reliquiaAchada'; id: ReliquiaId }
   | { tipo: 'improviso'; par: [HeroiId, HeroiId]; dano: number }
   | { tipo: 'moedaNoAnel'; ouro: number }
   | { tipo: 'mercadorChegou' }

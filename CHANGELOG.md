@@ -2,6 +2,14 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.2 · Relíquias
+- São 24 objetos perdidos na torre, cada um com desenho, história e um efeito que muda uma regra do jogo, como uma vela que salva a luta quando o relógio do chefe zera.
+- O grupo leva três por vez, e trocar é de graça. A coleção não se perde no Sino nem na fornalha.
+- Os chefes deixam relíquias a partir do andar 40, e a primeira é certa. As outras vêm das câmaras, das expedições e da banca da Quitéria.
+- Cada tentativa sem achar aumenta a chance da próxima.
+- A estante fica na aba Mochila e mostra de onde vem cada peça que falta. No computador, a tecla G abre direto.
+- Três conquistas novas.
+
 ## 3.1 · Além do Céu
 - Três regiões novas acima do andar 150: a Relojoaria Parada, onde o tempo corre e se arrasta; o Mar de Dentro, onde a maré escolhe quem bate em dobro; e O Avesso, que junta duas regras de uma vez e troca o par a cada dez andares.
 - Quinze monstros, seis chefes, três músicas, doze memórias e doze histórias de volta ao jogo.

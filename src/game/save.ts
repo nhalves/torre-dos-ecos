@@ -1,4 +1,4 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
@@ -14,7 +14,8 @@ import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
-import type { DuetoId, Expedicao, GameState, Item, RefraoId, VisitaMercador } from './types';
+import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
+import type { DuetoId, Expedicao, GameState, Item, RefraoId, ReliquiaId, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -69,10 +70,15 @@ function refroesValidos(fonte: unknown[]): RefraoId[] {
   return [...new Set(fonte)].filter((id): id is RefraoId => typeof id === 'string' && Object.hasOwn(REFRAO_POR_ID, id));
 }
 
+/** Sem repetir e sem relíquia que não existe, na ordem em que apareceram. */
+function reliquiasValidas(fonte: unknown[]): ReliquiaId[] {
+  return [...new Set(fonte)].filter((id): id is ReliquiaId => typeof id === 'string' && Object.hasOwn(RELIQUIA_POR_ID, id));
+}
+
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
-  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...v.reserva, novo: true } : null, reservaVendida: v.reservaVendida === true, vista: v.vista === true };
+  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...v.reserva, novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true };
 }
 
 /**
@@ -104,6 +110,8 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1);
     if (chave === 'oferta') return refroesValidos(fonte).slice(0, 3);
     if (chave === 'conhecidos') return refroesValidos(fonte);
+    if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
+    if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
@@ -116,6 +124,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     }
     return fonte;
   }
+  if (chave === 'azar') return ehObjeto(fonte) ? Object.fromEntries(LUGARES.map((l) => [l.id, fonte[l.id]]).filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n > 0)) : {};
   if (ehObjeto(padrao)) {
     const fonteObj = ehObjeto(fonte) ? fonte : {};
     const r: Obj = {};
@@ -169,6 +178,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
     const e = ehObjeto(s.estatisticas) ? s.estatisticas : {};
     return { ...s, metal: { recorde: Number(e.andarMaxHistorico) || 1 } };
   },
+  // v16: relíquias (só campos novos)
+  15: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -237,6 +248,11 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     const { metal } = estado;
     for (const m of METAIS) metal.compras[m.id] = Math.min(m.max ?? NIVEL_LIGA_MAX, Math.floor(metal.compras[m.id]));
     metal.recorde = Math.max(estado.andarMax, metal.recorde);
+    const rel = estado.reliquias;
+    rel.novas = rel.novas.filter((id) => rel.achadas.includes(id));
+    rel.usando = rel.usando.filter((id) => rel.achadas.includes(id)).slice(0, RELIQUIAS_NA_MOCHILA);
+    rel.ferida = Math.min(RELIQUIA_CONCHA, rel.ferida);
+    rel.coro = Math.min(RELIQUIA_TERCO_MAX_S, rel.coro);
     estado.duetos = estado.duetos.slice(0, vagasDeDueto(estado));
     if (estado.combate.tempo >= 2 * TEMPO_FASE_S) estado.combate.tempo = 0;
     if (estado.combate.mare >= 2 * MARE_FASE_S) estado.combate.mare = 0;

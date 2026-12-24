@@ -212,6 +212,16 @@ function tocarEfeito(e: EventoCena): void {
       [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.15 + i * 0.07, 1.4, 2));
       badalada(ctx, d, t + 0.15, 294, 0.6, 3);
       break;
+    case 'reliquiaAchada':
+      [57, 62, 69, 74, 78, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + 0.2 + i * 0.12, 1.4, 2.4));
+      badalada(ctx, d, t + 1.05, 294, 0.55, 3);
+      break;
+    case 'reliquia':
+      if (podeTocar('reliquia', 4)) [69, 76, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.06, 1.1, 0.9));
+      break;
+    case 'porquinho':
+      if (podeTocar('porquinho', 4)) [86, 81, 88, 84, 91].forEach((n, i) => vidro(ctx, d, n, t + i * 0.05, 1.2, 0.5));
+      break;
     case 'golpeDeRefrao':
       if (!podeTocar('refrao', 0.2)) break;
       tambor(ctx, d, t + 0.27, 1.1, 48);

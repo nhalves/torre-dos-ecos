@@ -5,7 +5,7 @@ import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { marcaAtual } from '../game/camaras';
 import { deixaPara } from '../game/duetos';
 import { lutando } from '../game/herois';
-import { descricaoDaHabilidade, habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
+import { descricaoDaHabilidade, habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade, semHabilidades } from '../game/habilidades';
 import type { GameState, HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_HABILIDADE } from '../useAtalhos';
@@ -19,7 +19,7 @@ function emUso(s: GameState, id: HeroiId): boolean {
 export function Habilidades({ colunas = false }: { colunas?: boolean }) {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
-  const calados = estado.desafio === 'silencio';
+  const calados = semHabilidades(estado);
   const urgente = estado.combate.aviso > 0 || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
   const botao = (id: HeroiId) => {
     if (!lutando(estado, id)) return colunas ? null : <span key={id} />;
@@ -29,7 +29,7 @@ export function Habilidades({ colunas = false }: { colunas?: boolean }) {
     const pronta = podeUsarHabilidade(estado, id);
     const par = pronta ? deixaPara(estado, id) : null;
     const deixa = par?.resta ?? 0;
-    const situacao = par ? `pronta para ${par.dueto ? `completar ${par.dueto.nome}` : `improvisar com ${HEROI_POR_ID[par.de].nome}`}` : !sabe ? `aprende no nível ${NIVEL_HABILIDADE}` : falta > 0 ? `volta em ${Math.ceil(falta)} segundos` : def.soChefe ? 'só contra chefes' : 'pronta';
+    const situacao = par ? `pronta para ${par.dueto ? `completar ${par.dueto.nome}` : `improvisar com ${HEROI_POR_ID[par.de].nome}`}` : !sabe ? `aprende no nível ${NIVEL_HABILIDADE}` : falta > 0 ? `volta em ${Math.ceil(falta)} segundos`  : def.soChefe && !pronta ? 'só contra chefes' : 'pronta';
     return (
       <button
         key={id}

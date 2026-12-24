@@ -24,6 +24,7 @@ import { tempoChefe } from './herois';
 import { rufarDaSentinela } from './habilidades';
 import { gerarItem, receberItem, sortearNaTabela } from './itens';
 import { hpMonstro } from './monstros';
+import { procurarReliquia } from './reliquias';
 import { multFragmentos } from './vila';
 import type { EventoJogo, GameState, LutaCamara, MarcaCamara, Slot } from './types';
 
@@ -277,6 +278,7 @@ function premiar(s: GameState, porta: Slot, nivel: number, lutou: boolean, rng: 
   const novoNivel = nivel > s.camaras.niveis[porta];
   if (novoNivel) s.camaras.niveis[porta] = nivel;
   eventos.push({ tipo: 'camaraVencida', porta, nivel, item, fragmentos, novoNivel, lutou });
+  procurarReliquia(s, porta, rng, eventos);
 }
 
 export function vencerCamara(s: GameState, rng: Rng, eventos: EventoJogo[]): void {

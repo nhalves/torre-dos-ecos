@@ -4,6 +4,8 @@ import { iniciarInimigo } from './combate';
 import { ANDAR_PROMOCAO, ANDAR_REFUNDIR, FRAGMENTOS_PROMOCAO } from './config';
 import { CENAS, VOZES } from './data/regente';
 import { IDS_HEROIS } from './data/herois';
+import { RELIQUIAS } from './data/reliquias';
+import { acharReliquia } from './reliquias';
 import { LEMBRANCAS } from './data/viagens';
 import { clonarEstado } from './estado';
 import { gerarItem, receberItem, type Rng } from './itens';
@@ -75,6 +77,13 @@ export function devPromocoes(estado: GameState): GameState {
 export function devMercador(estado: GameState, rng: Rng): GameState {
   const s = clonarEstado(estado);
   chegarMercador(s, rng, []);
+  return s;
+}
+
+/** Todas as relíquias na estante. */
+export function devReliquias(estado: GameState): GameState {
+  const s = clonarEstado(estado);
+  for (const r of RELIQUIAS) acharReliquia(s, r.id, []);
   return s;
 }
 

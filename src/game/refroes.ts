@@ -15,9 +15,11 @@ import {
   REFRAO_SUBIDA_MAX,
   REFRAO_SUBIDA_POR_ANDAR,
   REFROES_PARA_DESPERTAR,
+  RELIQUIA_SAPATO_MONSTROS,
 } from './config';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { clonarEstado, refroesIniciais } from './estado';
+import { andarDoSapato, chanceDoVagalume } from './reliquias';
 import type { EstiloId, EventoJogo, GameState, RefraoId } from './types';
 
 type Rng = () => number;
@@ -153,10 +155,10 @@ export function recomecarRefroes(s: GameState): void {
 
 // ---------- O que mudam na conta ----------
 
-export const monstrosPorAndar = (s: GameState): number => (temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : MONSTROS_POR_ANDAR);
+export const monstrosPorAndar = (s: GameState): number => (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : MONSTROS_POR_ANDAR);
 
 export function chanceDourado(s: GameState): number {
-  return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0);
+  return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + chanceDoVagalume(s);
 }
 
 export function multOuroRefroes(s: GameState, chefe: boolean): number {

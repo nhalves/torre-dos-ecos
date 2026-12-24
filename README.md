@@ -55,6 +55,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
 | **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
+| **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
 | **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
 | **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
 | **Fundição** | Depois do final, derreta o Sino inteiro e troque os Ecos por melhorias que nenhum recomeço apaga |
@@ -90,6 +91,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Relojoaria Parada</td>
 <td align="center">Mar de Dentro</td>
 <td align="center">Fundição</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/reliquias.webp" alt="A estante de relíquias, com as três que o grupo leva no topo"></td>
+<td><img src="docs/imagens/mercadora.webp" alt="Quitéria e as ofertas da visita"></td>
+<td><img src="docs/imagens/mapa.webp" alt="O mapa da torre, com as regiões empilhadas"></td>
+</tr>
+<tr>
+<td align="center">Relíquias</td>
+<td align="center">Mercadora</td>
+<td align="center">Mapa da torre</td>
 </tr>
 </table>
 

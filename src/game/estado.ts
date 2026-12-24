@@ -1,10 +1,10 @@
-import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Refroes } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Refroes, Reliquias } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -63,6 +63,10 @@ export function metalInicial(): Metal {
   return { bronze: 0, total: 0, refundicoes: 0, recorde: 1, compras: { refrao: 0, dueto: 0, solos: 0, liga: 0 } };
 }
 
+export function reliquiasIniciais(): Reliquias {
+  return { achadas: [], novas: [], usando: [], azar: {}, chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
+}
+
 export function combateInicial(): Combate {
   return {
     hp: HP_BASE_MONSTRO,
@@ -77,6 +81,7 @@ export function combateInicial(): Combate {
     certeira: 0,
     estilhaco: 0,
     dedoLeve: 0,
+    dedoLeveResta: 0,
     deixas: recargasIniciais(),
     roda: 0,
     oferenda: 0,
@@ -96,6 +101,11 @@ export function combateInicial(): Combate {
     melodiaEspera: 0,
     tempo: 0,
     mare: 0,
+    luta: 0,
+    provocado: 0,
+    velaAcesa: false,
+    areia: 0,
+    sobra: 0,
   };
 }
 
@@ -131,6 +141,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     classes: classesIniciais(),
     refroes: refroesIniciais(),
     metal: metalInicial(),
+    reliquias: reliquiasIniciais(),
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,

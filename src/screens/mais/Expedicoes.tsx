@@ -7,6 +7,7 @@ import { HEROIS, HEROI_POR_ID } from '../../game/data/herois';
 import { DESTINOS, LEMBRANCAS, type DestinoDef } from '../../game/data/viagens';
 import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaLembranca, trazChave } from '../../game/expedicoes';
 import { formatarTempo } from '../../game/format';
+import { chanceDaReliquia } from '../../game/reliquias';
 import { velocidadeViagem } from '../../game/vila';
 import type { HeroiId } from '../../game/types';
 import { useJogo } from '../../store/jogo';
@@ -131,6 +132,11 @@ function Destino({ d }: { d: DestinoDef }) {
               {(heroi === null || proximaLembranca(estado, heroi)) && (
                 <span className="com-icone">
                   <Icone nome="presente" tam={17} classe="eco" /> {d.chanceLembranca * 100}% lembrança
+                </span>
+              )}
+              {chanceDaReliquia(estado, d.id) > 0 && (
+                <span className="com-icone">
+                  <Icone nome="cofre" tam={17} classe="eco" /> {Math.round(chanceDaReliquia(estado, d.id) * 100)}% relíquia
                 </span>
               )}
             </span>

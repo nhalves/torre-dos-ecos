@@ -8,6 +8,7 @@ import { ANDAR_CAMARAS, CAMARA_FOLEGO } from '../game/config';
 import { andarDaCamara, andarDaPeca, camarasAbertas, fragmentosDaCamara, nivelMaximo, nivelSugerido, podeEntrar, vitoriasAteGarantia } from '../game/camaras';
 import { CAMARA_POR_PORTA, CAMARAS } from '../game/data/camaras';
 import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { chanceDaReliquia } from '../game/reliquias';
 import type { GameState, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, QuemEquipa } from './itemUi';
@@ -115,6 +116,14 @@ export function Camaras() {
               <Icone nome="fragmento" tam={20} classe="eco" /> {fmt(fragmentosDaCamara(estado, nivel))} fragmentos
             </dt>
           </div>
+          {chanceDaReliquia(estado, porta) > 0 && (
+            <div>
+              <dt>
+                <Icone nome="cofre" tam={20} classe="eco" /> Relíquia
+              </dt>
+              <dd>{Math.round(chanceDaReliquia(estado, porta) * 100)}% de chance</dd>
+            </div>
+          )}
         </dl>
       </section>
 

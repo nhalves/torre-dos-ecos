@@ -18,6 +18,7 @@ import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { multEcosDoBronze } from './metal';
 import { recomecarRefroes } from './refroes';
+import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
 import { finalVisto, proximaMeta } from './desafios';
 import type { DesafioId, EventoJogo, GameState } from './types';
@@ -96,6 +97,7 @@ export function voltarAoPe(s: GameState, agora: number): void {
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   recomecarRefroes(s);
+  recomecarReliquias(s);
   s.combate = combateInicial();
   iniciarInimigo(s);
 }

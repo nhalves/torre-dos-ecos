@@ -3,7 +3,7 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, SEGUNDOS_CORO } from '../game/config';
+import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
@@ -23,13 +23,14 @@ import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { monstrosPorAndar } from '../game/refroes';
 import { golpeAtual, naMare, temRegra } from '../game/regras';
-import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId } from '../game/types';
+import { RELIQUIA_POR_ID } from '../game/data/reliquias';
+import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { Folego } from '../screens/Camaras';
 import { Anel } from './Anel';
 import { BotaoRefroes } from './BotaoRefroes';
-import { COR_ESTILO, COR_HEROI, Coreografia, figuraDaLuta } from './coreografia';
+import { COR_ESTILO, COR_HEROI, COR_RELIQUIA, Coreografia, figuraDaLuta } from './coreografia';
 import { Sequencia } from './Camara';
 import { Habilidades } from './Habilidades';
 import { usePaisagemBaixa, useModoLeve } from './hooks';
@@ -109,6 +110,8 @@ export function Cena() {
 
   /** Até quando uma morte conta como de golpe forte e parte o monstro em dois. */
   const golpeForte = useRef(-1000);
+  /** Quando cada relíquia se anunciou pela última vez. */
+  const ultimaReliquia = useRef<Partial<Record<ReliquiaId, number>>>({});
   const centroAnel = useRef(0);
 
   const leve = useModoLeve();
@@ -371,7 +374,8 @@ export function Cena() {
       } else if (e.tipo === 'golpeDeRefrao') {
         const c = centro();
         const estilo = ESTILO_POR_ID[e.id as EstiloId];
-        const cor = COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
+        const reliquia = RELIQUIA_POR_ID[e.id as ReliquiaId];
+        const cor = reliquia ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
         // o grupo inteiro só para os grandes; os outros são um baque com o nome da carta
         if (estilo || e.id === 'unissono') c3.todosAtacam(grupo(), classes(), cor);
         else {
@@ -381,8 +385,29 @@ export function Cena() {
           p.explosao(c.x, c.y, cor, 22, 1.5);
         }
         golpeForte.current = performance.now() + 300;
-        flutuarRef.current(estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
+        flutuarRef.current(reliquia?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
         if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, estilo ? 'perfeito grito' : 'critico');
+      } else if (e.tipo === 'reliquia' || e.tipo === 'porquinho') {
+        const c = centro();
+        const w = medidas.current.w / 2;
+        const alto = Math.max(medidas.current.placar + 40, c.y - 96);
+        const id = e.tipo === 'porquinho' ? 'porquinho' : e.id;
+        // com o jogo correndo pelos primeiros andares, estes aconteceriam a cada segundo
+        if (performance.now() - (ultimaReliquia.current[id] ?? -1e9) < 6000) return;
+        ultimaReliquia.current[id] = performance.now();
+        flutuarRef.current(RELIQUIA_POR_ID[id].nome, w, alto, 'grito refrao', COR_RELIQUIA);
+        p.onda(c.x, c.y, 130, COR_RELIQUIA, 0.5);
+        if (e.tipo === 'porquinho') {
+          flutuarRef.current(`+${fmtRef.current(e.ouro)}`, c.x, c.y - 30, 'perfeito grito');
+          p.moedas(c.x, c.y + 20, alvoOuro(), 20);
+        } else if (id === 'vela') {
+          clarear(0, 0.6);
+          flutuarRef.current(`+${RELIQUIA_VELA_S} s`, c.x, c.y - 40, 'critico');
+          for (const h of grupo()) p.explosao(c3.heroi(h).x, c3.heroi(h).y - 20, COR_RELIQUIA, 14, 1.2);
+        } else if (id === 'gude') {
+          p.explosao(c.x, c.y, '#7fd6c4', 26, 1.6);
+          c3.levar(10);
+        }
       } else if (e.tipo === 'improviso') {
         const c = centro();
         c3.duplaAtaca([...e.par], classes(), 1.6);

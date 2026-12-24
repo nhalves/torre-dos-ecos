@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | Ouro | Monstros, Vila e missões | Sim | Níveis, construções, recrutar, chave da mercadora |
 | Ecos | Prestígio | Não | Partitura do Sino (bônus permanentes) |
-| Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, peças da mercadora |
+| Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, peças e relíquias da mercadora |
 | Bronze | Refundir o Sino | Não | Melhorias que nenhum recomeço apaga |
 | Chaves | Chefe vencido pela primeira vez, viagem às Vilas mudas e mercadora | Não | Câmaras de equipamento |
 
@@ -200,6 +200,39 @@ Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, rec
 | Kira | Gatuna: Dedo leve em chefe rouba uma peça | Negociante: ouro de 20% para 50% e uma peça reservada pela Quitéria |
 | Ícaro | Arauto: Alvorada ×3 se usada no compasso | Estandarte: relógio do chefe de 5 s para 15 s |
 
+### 8.4 Relíquias
+São 24, abertas a partir do recorde 40. O grupo leva três por vez e troca de graça, menos em luta de chefe ou câmara. Nenhum recomeço apaga a coleção.
+
+- **Chance por tentativa**, que soma a cada vez sem achar: chefes de 30% (Porão e Salões) a 5% (Mar de Dentro e Avesso), câmaras 12%, viagens 8%, 25% e 45%. A primeira de todas é certa. Cada chefe conta uma vez por subida.
+- **Quitéria** traz uma por visita. Custa 2.000 fragmentos, e mais 2.000 a cada uma já comprada.
+
+| Relíquia | De onde vem | Efeito |
+|---|---|---|
+| Toco de vela | Chefe do Porão Úmido | Na primeira vez que o relógio do chefe zera, a luta continua por mais 10 s e todas as habilidades voltam prontas. |
+| Rolha de cera | Chefe dos Salões Esquecidos | Ninguém usa habilidades. Em troca, o grupo bate 6 vezes mais forte. |
+| Caderneta de rondas | Chefes da Biblioteca Viva | Cada inimigo vencido adianta todas as habilidades em 1,5 s. |
+| Brasa teimosa | Chefes da Forja Rubra | O grupo bate 6% mais forte a cada segundo contra o mesmo inimigo, até 200%. |
+| Vaga-lume no pote | Chefes do Céu Partido | Um em cada 12 monstros aparece dourado e paga 12 vezes mais. Depois de um dourado, metade das vezes vem outro. |
+| Ampulheta deitada | Chefes da Relojoaria Parada | Enquanto o chefe está atordoado, o relógio dele para, até 15 s por luta. E interromper um golpe atordoa por mais tempo. |
+| Concha que lembra | Chefes do Mar de Dentro | Perder para um chefe não é do zero: 50% do estrago continua nele na próxima tentativa. |
+| Sapato do avesso | Chefes do Avesso | Até a metade do seu recorde, cada andar pede só 2 monstros. |
+| Baqueta lascada | Câmara das armas | A cada 8 toques comuns, um vale como acerto no anel. |
+| Pedra de amolar | Câmara das armas | Chefes deixam sempre uma peça Épica ou melhor. Monstros comuns não deixam mais nada. |
+| Fivela polida | Câmara das armaduras | Um golpe interrompido volta contra quem o deu: 12 s de dano do grupo de uma vez. |
+| Nó cego | Câmara das armaduras | A sequência de acertos não acaba com o tempo. Só errar o anel a desfaz. |
+| Dado viciado | Câmara dos amuletos | O crítico sai metade das vezes, mas vale 6 vezes o dano em vez de 3. |
+| Apito de briga | Câmara dos amuletos | O chefe tenta golpes bem mais vezes. Cada um que você interrompe deixa o grupo 30% mais forte até o fim da luta, até 210%. |
+| Caco de copo | Viagem ao Rio parado | Com o Estilhaço de Lúcia no alvo, cada habilidade de outro herói causa mais 10 s de dano. |
+| Palheta de osso | Viagem ao Rio parado | Em luta de chefe, a Nota certeira de Ravi não acaba. Ela só para quando o chefe cai. |
+| Terço de sineiro | Viagem à Estrada dos sineiros | O Coro de Tomé pode ser usado fora de chefes. Os segundos ficam guardados para o próximo que resistir, até 24 s. |
+| Talabarte dos quarenta | Viagem à Estrada dos sineiros | Enquanto o Rufar de Bruna toca, as habilidades dos outros heróis voltam três vezes mais rápido. |
+| Luva sem par | Viagem às Vilas mudas | O Dedo leve de Kira vale para os próximos 10 inimigos, em vez de um. |
+| Bocal amassado | Viagem às Vilas mudas | Nos últimos 10 s do relógio do chefe, a Alvorada de Ícaro vale 4 vezes mais. No automático, ele espera por esse momento. |
+| Porquinho de barro | Banca da Quitéria | Metade do ouro dos monstros fica guardada. Cada chefe vencido quebra o porquinho e devolve 8 vezes o que havia nele. |
+| Caixa de música | Banca da Quitéria | A cada 20 s de luta, toca sozinha a habilidade de um herói, sem gastar a espera dela. |
+| Mala vazia | Banca da Quitéria | Cada herói em viagem deixa o grupo 40% mais forte. |
+| Bola de gude | Banca da Quitéria | O dano que sobra de um golpe passa para o próximo inimigo e pode derrubar vários em fila. Em chefes, tira até 25% da vida. |
+
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência).
 - Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
@@ -212,7 +245,7 @@ Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, rec
 - **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
 - Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
 - Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem estava em expedição é chamado de volta.
-- Mantém: Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
+- Mantém: Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
 - **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
 
 | Caminho | Notas (custo base, máximo) | Solo (12 Ecos) |
@@ -237,7 +270,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 - Abre depois do final, para quem chegou ao **andar 250** desde a última fundição.
 - **Bronze ganho:** `piso( (andar − 200) / 10 )`, mais 2 com as memórias do Avesso. Andar 250 dá 5, andar 300 dá 10.
 - Além do que o Sino já recomeça, zera: todos os Ecos, a partitura e o eco da subida anterior. A subida seguinte começa no andar 1.
-- Mantém todo o resto: classes, equipamentos, fragmentos, chaves e câmaras, memórias, lembranças, vozes, desafios, cancioneiro, duetos e conquistas.
+- Mantém todo o resto: classes, equipamentos, fragmentos, chaves e câmaras, memórias, lembranças, relíquias, vozes, desafios, cancioneiro, duetos e conquistas.
 - Cada Bronze já ganho, gasto ou não, dá **+5% de Ecos** em toda badalada.
 
 | Melhoria | Custo em Bronze | Efeito |
@@ -249,7 +282,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 
 ## 11. Missões e conquistas
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 47 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 56 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
@@ -259,7 +292,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições e a mercadora.
-4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar.
+4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.

@@ -24,6 +24,9 @@ import {
   PREMIO_PRESSA,
   PREMIO_TRES,
   REFRAO_PECHINCHA,
+  RELIQUIA_DADO_CHANCE,
+  RELIQUIA_DADO_MULT,
+  RELIQUIA_MALA_DANO,
   TEMPO_CHEFE_S,
   TEMPO_DESAFIO_PRESSA,
 } from './config';
@@ -37,6 +40,7 @@ import { multDanoEquipamento, reforcoItens } from './itens';
 import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
 import { multSemPausa, temRefrao } from './refroes';
+import { temReliquia } from './reliquias';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
@@ -86,8 +90,12 @@ export function danoHeroi(s: GameState, id: HeroiId): number {
 }
 
 export function chanceCritico(s: GameState): number {
-  return Math.min(1, CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? (temClasse(s, 'batedor') ? BATEDOR_CRITICO : PASSIVA_RAVI_CRITICO) : 0));
+  const chance = CHANCE_CRITICO_BASE + (recrutado(s, 'ravi') ? (temClasse(s, 'batedor') ? BATEDOR_CRITICO : PASSIVA_RAVI_CRITICO) : 0);
+  return Math.min(1, chance * (temReliquia(s, 'dado') ? RELIQUIA_DADO_CHANCE : 1));
 }
+
+/** Quantas vezes o dano vale um crítico. */
+export const multCritico = (s: GameState): number => (temReliquia(s, 'dado') ? RELIQUIA_DADO_MULT : MULT_CRITICO);
 
 /** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias, Caravana, vozes e desafios. */
 export function multDanoGlobal(s: GameState): number {
@@ -99,7 +107,8 @@ export function multDanoGlobal(s: GameState): number {
   const vozes = 1 + BONUS_POR_VOZ * s.vozes;
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
   const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
-  return liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  const mala = temReliquia(s, 'mala') ? 1 + RELIQUIA_MALA_DANO * s.expedicoes.filter((e) => e.resta > 0).length : 1;
+  return mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
@@ -107,7 +116,7 @@ export function calcularDPS(s: GameState, contraChefe = false): number {
   const danos = HEROIS.filter((h) => lutando(s, h.id)).map((h) => danoHeroi(s, h.id));
   let soma = danos.reduce((t, d) => t + d, 0);
   if (danos.length > 1 && temRefrao(s, 'maosTrocadas')) soma += Math.max(...danos) - Math.min(...danos);
-  const crit = 1 + chanceCritico(s) * (MULT_CRITICO - 1);
+  const crit = 1 + chanceCritico(s) * (multCritico(s) - 1);
   const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + (temClasse(s, 'arcanista') ? ARCANISTA_CHEFE : PASSIVA_LUCIA_CHEFE) : 1;
   return finito(soma * multDanoGlobal(s) * crit * chefe * multSemPausa(s));
 }
