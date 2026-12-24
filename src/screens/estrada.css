@@ -946,3 +946,144 @@
     animation: none;
   }
 }
+
+/* ---------- as cidades que mudam a tira ---------- */
+.tira-toda.com-folhas {
+  display: grid;
+}
+
+.folhas {
+  display: flex;
+  gap: 4px;
+  padding-left: 10px;
+}
+
+.folhas button {
+  min-width: 104px;
+  min-height: 48px;
+  padding: 2px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px 12px 0 0;
+  background: #8d7a58;
+  color: #1f150a;
+  font-weight: 700;
+}
+
+.folhas .aberta {
+  background: #eddcb2;
+  color: #2a1c0c;
+}
+
+.tira-cidade .delas {
+  opacity: 1;
+  background: rgba(35, 60, 96, 0.2);
+}
+
+.tira-cidade .delas + .delas {
+  border-left: 0;
+}
+
+.tira-cidade .delas .tira-nota {
+  background: #24405f;
+}
+
+/* a orelha dobrada: esta frase também está na outra folha */
+.tira-cidade .repete::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 1px;
+  border: 8px solid;
+  border-color: #b23b33 #b23b33 transparent transparent;
+  border-radius: 0 5px 0 0;
+}
+
+/* o passo forte da dança */
+.tira-cidade.em-trespassos button:nth-child(3n + 1) {
+  box-shadow: inset 0 4px 0 #b23b33;
+}
+
+.tira-cidade.em-trespassos button.escolhido:nth-child(3n + 1) {
+  box-shadow: inset 0 0 0 3px #14705c, inset 0 7px 0 #b23b33;
+}
+
+/* ---------- a resposta e os amigos ---------- */
+.margem-convite {
+  width: 100%;
+  min-height: 84px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  background: #14233e center 56% / cover;
+  box-shadow: 0 0 0 2px #ffd98a;
+  color: var(--texto);
+  text-align: left;
+  font-size: 19px;
+  text-shadow: 0 1px 6px #06101e;
+}
+
+.margem-convite svg {
+  flex: none;
+}
+
+.do-amigo {
+  display: grid;
+  gap: 10px;
+}
+
+.do-amigo .tira-musica {
+  max-width: none;
+}
+
+.praca-noite {
+  flex: 1 0 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: 50% 60%;
+}
+
+.praca-noite strong,
+.praca-noite small {
+  display: block;
+  line-height: 1.2;
+  white-space: normal;
+  overflow: visible;
+}
+
+.praca-noite .botao {
+  flex: none;
+  min-height: 48px;
+}
+
+/* a cidade pode ser clara: quem lê as frases precisa de um fundo parado atrás */
+.noite-vaga:has(.escolha-frase),
+.noite-vaga:has(.noite-fim),
+.noite-vaga:has(.ofertas) {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #0a1a1d;
+}
+
+/* celular pequeno com as frases abertas: sobra só o fundo da cidade */
+@container (max-height: 90px) {
+  .noite-grupo,
+  .noite-plateia {
+    display: none;
+  }
+}
+
+@media (max-height: 680px) and (orientation: portrait) {
+  .noite-vaga {
+    max-height: 50dvh;
+  }
+}

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { amigoJunto, chamarAmigo, codigoDoGrupo, conferirAmigos, lerCodigo, limparNome, multAmigo, placarDaSemana, receberAmigo, tirarAmigo } from './amigos';
 import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX } from './config';
+import { CIDADES } from './data/cidades';
 import { FRASES } from './data/frases';
 import { IDS_HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
+import { musicaDoTrio } from './estrada';
 import { abrirPauta, escreverPauta } from './pauta';
 import { desserializar, serializar } from './save';
 import type { EventoJogo, GameState } from './types';
@@ -47,6 +49,33 @@ describe('código de amigo', () => {
     }
     // gerado pela versão 4.0
     expect(lerCodigo('ECO-AaGywwC7BEALmgAAQmlhOxw')).toMatchObject({ nome: 'Bia', andar: 187, musica: [] });
+  });
+
+  it('leva a última noite na estrada, e a mesma música vencida continua vencida', () => {
+    const s = structuredClone(bia);
+    for (const id of IDS_HEROIS) s.instrumentos.niveis[id] = 1;
+    abrirPauta(s);
+    for (const f of FRASES) s.musica.frases[f.id] = 1;
+    for (const { id } of CIDADES) {
+      s.estrada.noites[id] = 1;
+      s.estrada.mostra = id;
+      s.estrada.trios[id] = ['kira', 'tome', 'lucia'];
+      s.estrada.musicas[id] = musicaDoTrio(s, id, ['kira', 'tome', 'lucia']);
+      const codigo = codigoDoGrupo(s, 2970);
+      const lido = lerCodigo(codigo)!;
+      expect(lido.nome).toBe('Bia');
+      expect(lido.noite).toMatchObject({ cidade: id, musica: s.estrada.musicas[id] });
+      expect([...lido.noite!.trio].sort()).toEqual(['kira', 'lucia', 'tome']);
+      const recebeu = receberAmigo(criarEstadoInicial(0), codigo).estado;
+      expect(recebeu.praca.amigos[0].superou).toBe(false);
+      recebeu.praca.amigos[0].superou = true;
+      const volta = desserializar(serializar(recebeu), 0);
+      expect(volta.ok && volta.estado.praca.amigos).toEqual(recebeu.praca.amigos);
+      expect(receberAmigo(recebeu, codigo).estado.praca.amigos[0].superou).toBe(true);
+      // outra música, outro desafio
+      s.estrada.musicas[id] = s.estrada.musicas[id].map((c, i) => (i === 0 ? (c === 'troco' ? '' : 'troco') : c));
+      expect(receberAmigo(recebeu, codigoDoGrupo(s, 2970)).estado.praca.amigos[0].superou).toBe(false);
+    }
   });
 
   it('recusa código cortado, mexido ou inventado', () => {

@@ -66,7 +66,7 @@ O que é sorteado na semana sai de `sorteioDe(texto)`, com semente no número da
 
 `src/game/estrada.ts` tem as regras da noite, puras, e `src/game/costumes.ts` o que ela muda na torre. A noite em andamento vive só em `src/store/noite.ts`, com relógio próprio, chamado pelo `useLoop` e antes de cada palma. No save entram as noites vencidas, o último trio e a música de cada cidade.
 
-Para uma cidade nova: acrescente em `data/cidades.ts` (ordem de leitura, regra, ruas e medida), o recorde em `ANDARES_ESTRADA`, a cena em `data/cenas-estrada.ts` e a arte em `scripts/arte-cidades.cjs`.
+Para uma cidade nova: acrescente em `data/cidades.ts` (ordem de leitura, regra, ruas e medida), o recorde em `ANDARES_ESTRADA`, a cena em `data/cenas-estrada.ts` e a arte em `scripts/arte-cidades-2.cjs`. O código de amigo guarda a cidade pela ordem de `CIDADES_NO_CODIGO`, em `amigos.ts`: só acrescente no fim.
 
 ## Save
 

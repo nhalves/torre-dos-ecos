@@ -1,7 +1,7 @@
 import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
-import type { Casa, GameState, HeroiId } from '../game/types';
+import type { Casa, GameState, HeroiId, Noite } from '../game/types';
 import { COMPASSO_CIDADE_S, COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
 import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
@@ -11,9 +11,10 @@ import { badalada, bigorna, coro, freq, marimba, sopro, tambor, trombeta, vidro,
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
-import { agendarPauta, PASSOS_COMPASSO } from './pauta';
+import { agendarMargem, agendarPauta, PASSOS_COMPASSO } from './pauta';
 import { PAUTA_COMPASSOS } from '../game/config';
 import { useNoite } from '../store/noite';
+import { compassoLido } from '../game/estrada';
 import { andamentoDaPauta, musicaToca, proximaPauta } from '../game/pauta';
 
 interface Mesa {
@@ -121,19 +122,29 @@ function fonte(s: GameState): { posicao: number; andamento: number; casas: reado
   const { noite, parada } = useNoite.getState();
   if (ensaio) return { posicao: 0, andamento: 1 / COMPASSO_S, casas: ensaio.casas, parada: false };
   // entre uma rua e outra sobra só o pulso, bem baixo
-  if (noite) return { posicao: noite.posicao, andamento: 1 / COMPASSO_CIDADE_S, casas: noite.fase === 'toca' && !parada ? noite.tocando : [], parada: noite.fase !== 'toca' || parada };
+  if (noite) return { posicao: noite.posicao, andamento: 1 / COMPASSO_CIDADE_S, casas: noite.fase === 'toca' && !parada ? paginaDaNoite(noite) : [], parada: noite.fase !== 'toca' || parada };
   if (!musicaToca(s)) return null;
   // a volta nova pode trazer outra pauta, e a trilha chega nela um instante antes da luta
   return { posicao: s.musica.posicao, andamento: andamentoDaPauta(s), casas: Math.floor(passoPauta / PASSOS_COMPASSO) === 0 && s.musica.posicao > PAUTA_COMPASSOS - 1 ? proximaPauta(s) : s.musica.tocando, parada: false };
 }
 
-let ensaio: { casas: readonly Casa[]; ouvindo: number } | null = null;
+/** A folha que soa agora. A trilha anda um instante na frente da luta, e na virada já lê a próxima. */
+function paginaDaNoite(n: Noite): Casa[] {
+  const naVirada = Math.floor(passoPauta / PASSOS_COMPASSO) === 0 && n.posicao > PAUTA_COMPASSOS - 1;
+  const inicio = ((Math.floor(compassoLido(n) / PAUTA_COMPASSOS) + (naVirada ? 1 : 0)) * PAUTA_COMPASSOS) % n.tocando.length;
+  return n.tocando.slice(inicio, inicio + PAUTA_COMPASSOS);
+}
+
+/** Quem canta no ensaio: o grupo ou a gente de Outra Margem. */
+export type Voz = 'grupo' | 'margem';
+
+let ensaio: { casas: readonly Casa[]; ouvindo: number; voz: Voz } | null = null;
 const agendados: { indice: number; em: number }[] = [];
 
 /** Toca uma pauta inteira do começo, sem mexer na luta. `null` volta para a música dela. */
-export function ensaiar(casas: readonly Casa[] | null): void {
+export function ensaiar(casas: readonly Casa[] | null, voz: Voz = 'grupo'): void {
   acordar();
-  ensaio = casas && { casas: [...casas], ouvindo: 0 };
+  ensaio = casas && { casas: [...casas], ouvindo: 0, voz };
   agendados.length = 0;
   passoPauta = 0;
   if (mesa) proximo = Math.max(proximo, mesa.ctx.currentTime + 0.05);
@@ -173,8 +184,10 @@ function passoDaPauta(s: GameState, f: NonNullable<ReturnType<typeof fonte>>, m:
   const indice = Math.floor(passoPauta / PASSOS_COMPASSO);
   const casa = f.casas[indice] ?? '';
   if (ensaio && passoPauta % PASSOS_COMPASSO === 0) agendados.push({ indice, em: proximo });
-  if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: naCidade || (!ensaio && s.combate.chefeTempoRestante !== null), nivel: casa === '' ? 0 : naCidade ? 1 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
-  passoPauta = (passoPauta + 1) % PASSOS_DA_VOLTA;
+  if (s.configuracoes.volumeMusica > 0 && ensaio?.voz === 'margem') agendarMargem(m.ctx, m.canais, casa, indice, passoPauta % PASSOS_COMPASSO, proximo, dp);
+  else if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: naCidade || (!ensaio && s.combate.chefeTempoRestante !== null), nivel: casa === '' ? 0 : naCidade ? 1 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
+  // o ensaio pode ter mais de uma página
+  passoPauta = (passoPauta + 1) % (ensaio ? Math.max(PASSOS_DA_VOLTA, ensaio.casas.length * PASSOS_COMPASSO) : PASSOS_DA_VOLTA);
   return dp;
 }
 

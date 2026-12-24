@@ -10,7 +10,8 @@ import { ANDAR_CONCERTOS, CONCERTO_VIDA, FRASE_NIVEL_MAX, FRASE_REPETIDA_TINIDO,
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID, FRASES, type FraseDef } from '../game/data/frases';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { FRASES_DAS_DUPLAS, PLATEIAS, type PlateiaDef } from '../game/data/plateias';
-import { concertoAtual, compassoDaVez, efeitoDoCompasso, forcaDaFrase, musicaToca, pautaDoGrupo, plateiaDoAndar, temPausaAntes, proximoConcerto, valorDaPauta } from '../game/pauta';
+import { temCostume } from '../game/costumes';
+import { concertoAtual, compassoDaVez, efeitoNaTorre, forcaDaFrase, musicaToca, pautaDoGrupo, plateiaDoAndar, temPausaAntes, proximoConcerto, valorNaTorre } from '../game/pauta';
 import type { Casa, FraseId, GameState } from '../game/types';
 import { useJogo } from '../store/jogo';
 import './pauta.css';
@@ -89,10 +90,10 @@ function Compasso({ c, i, escolhido, tocando, aoEscolher }: { c: Casa; i: number
 
 /** O que o compasso escolhido faz, com a força que ele tem ali. */
 function Detalhe({ casas, i }: { casas: readonly Casa[]; i: number }) {
-  const niveis = useJogo((s) => s.estado.musica.frases);
-  const voltas = useJogo((s) => s.estado.musica.voltas);
+  const estado = useJogo((s) => s.estado);
+  const niveis = estado.musica.frases;
   const id = casas[i];
-  const { dano } = efeitoDoCompasso(casas, i, niveis, voltas);
+  const { dano } = efeitoNaTorre(estado, casas, i);
   if (id === '') {
     const seguinte = casas[(i + 1) % casas.length];
     return (
@@ -100,7 +101,7 @@ function Detalhe({ casas, i }: { casas: readonly Casa[]; i: number }) {
         <h3>
           Pausa <small>compasso {i + 1}</small>
         </h3>
-        <p>{dano > 0 ? `O vidro ainda soa: ${vezes(1 + dano)} de dano aqui dentro.` : 'Ninguém toca, e o grupo luta com a força normal.'}</p>
+        <p>{temCostume(estado, 'outramargem') ? `Alguém de Outra Margem responde: ${vezes(1 + dano)} de dano aqui dentro.` : dano > 0 ? `O vidro ainda soa: ${vezes(1 + dano)} de dano aqui dentro.` : 'Ninguém toca, e o grupo luta com a força normal.'}</p>
         <p className="texto-2">{seguinte === '' ? 'A frase que vier depois do silêncio vale o dobro.' : `${FRASE_POR_ID[seguinte].nome}, logo depois, vale ${seguinte === 'marcha' ? 'o triplo' : 'o dobro'}.`}</p>
       </div>
     );
@@ -234,7 +235,7 @@ export function RodapePauta() {
   return (
     <>
       <div className="pauta-media">
-        <strong>{vezes(valorDaPauta(casas, estado.musica.frases, estado.musica.voltas))}</strong> de dano, na média
+        <strong>{vezes(valorNaTorre(estado, casas))}</strong> de dano, na média
       </div>
       <button
         className="botao botao-eco cresce"

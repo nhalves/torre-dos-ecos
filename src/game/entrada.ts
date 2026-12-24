@@ -1,5 +1,5 @@
 // Entrada direta: a subida começa perto do recorde, com o ouro e os instrumentos do trecho que ficou para trás.
-import { ANDAR_CONCERTOS, ANDAR_INSTRUMENTOS, INTERVALO_REGENTE } from './config';
+import { ANDAR_CONCERTOS, ANDAR_INSTRUMENTOS, INTERVALO_REGENTE, OURO_MAXIMO } from './config';
 import { ganharInstrumento } from './instrumentos';
 import { ehAndarChefe, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
@@ -11,7 +11,7 @@ import type { EventoJogo, GameState } from './types';
 export function ouroDoTrecho(s: GameState, ate: number): number {
   let total = 0;
   for (let a = s.andarAtual; a < ate; a++) total += ouroInimigo(s, a, ehAndarChefe(a)) * (ehAndarChefe(a) ? 1 : monstrosPorAndar(s));
-  return total;
+  return Math.min(OURO_MAXIMO, total);
 }
 
 /** Leva o grupo direto, se a pessoa pediu e já pode (rascunho mutável). Os refrões do trecho chegam sozinhos pelo andar. */

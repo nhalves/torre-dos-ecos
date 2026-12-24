@@ -12,6 +12,7 @@ import {
   NEGOCIANTE_OURO,
   PASSIVA_KIRA_OURO,
   PORTA_SINOS_INTERVALO,
+  OURO_MAXIMO,
 } from './config';
 import { temClasse } from './classes';
 import { REGENTE, TEMAS, type ChefeDef } from './data/temas';
@@ -64,7 +65,8 @@ export function multOuroMonstro(s: GameState): number {
 
 export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(andar)): number {
   const r = ouroBaseInimigo(andar, chefe) * multOuroMonstro(s);
-  return Number.isFinite(r) && r > 0 ? r : 0;
+  // passou do maior número que existe: vale o teto, e nunca zero
+  return r > 0 ? Math.min(OURO_MAXIMO, r) : 0;
 }
 
 export function temaDoAndar(andar: number): { nome: string; indice: number } {

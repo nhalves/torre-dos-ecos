@@ -1,17 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { compassoDoEnsaio, ensaiar } from '../audio/som';
 import { Icone } from '../components/Icone';
+import { Tira } from '../components/Tira';
 import { Painel } from '../components/Painel';
 import { EditorDaCidade } from '../components/PautaDaCidade';
 import { Rosto } from '../components/Retrato';
-import { NOITES_POR_CIDADE, PAUTA_COMPASSOS, PREMIO_NOITE, TRIO } from '../game/config';
+import { NOITES_POR_CIDADE, PREMIO_NOITE, RUAS_POR_NOITE, TRIO } from '../game/config';
 import { multEstrada, noitesVencidas } from '../game/costumes';
 import { CARTA_DA_ESTRADA } from '../game/data/cenas-estrada';
-import { CIDADE_POR_ID, CIDADES, CIDADES_DEPOIS, NOITES, type CidadeDef } from '../game/data/cidades';
+import { CIDADE_POR_ID, CIDADES, NOITES, type CidadeDef } from '../game/data/cidades';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
-import { andarDaCidade, bagagem, cidadeAberta, cidadeEsperando, estradaAberta, limpar, musicaDoTrio, noiteDaVez, pedeARua, trioSugerido, valorNaRua, type Lugar } from '../game/estrada';
-import type { Casa, CidadeId, HeroiId } from '../game/types';
+import { andarDaCidade, aplausoDoAmigo, bagagem, cidadeAberta, cidadeEsperando, estradaAberta, lida, limpar, musicaDoTrio, naEscrita, noiteDaVez, pedeARua, tamanhoDaMusica, trioSugerido, valorNaRua, type Lugar } from '../game/estrada';
+import type { Amigo, Casa, CidadeId, HeroiId } from '../game/types';
 import { useEstado, useJogo } from '../store/jogo';
 import { useNoite } from '../store/noite';
 
@@ -36,11 +37,16 @@ export function EntradaEstrada() {
 
 export function Estrada({ aoFechar }: { aoFechar: () => void }) {
   const [cidade, setCidade] = useState<CidadeId | null>(null);
+  const { desafio, desafiar } = useNoite();
+  const amigo = useEstado((s) => s.praca.amigos.find((a) => a.id === desafio) ?? null);
+  // fechar o painel também desiste do desafio
+  useEffect(() => () => useNoite.setState({ desafio: null }), []);
   const vista = useEstado((s) => s.cenas.includes(CARTA_DA_ESTRADA));
   const verCena = useJogo((s) => s.verCena);
   useEffect(() => {
     if (!vista) verCena(CARTA_DA_ESTRADA);
   }, [vista, verCena]);
+  if (amigo?.noite) return <Preparo key={amigo.id} def={CIDADE_POR_ID[amigo.noite.cidade]} amigo={amigo} aoVoltar={() => desafiar(null)} aoFechar={aoFechar} />;
   if (cidade) return <Preparo key={cidade} def={CIDADE_POR_ID[cidade]} aoVoltar={() => setCidade(null)} aoFechar={aoFechar} />;
   return (
     <Painel titulo="A estrada" aoFechar={aoFechar} classe="painel-estrada">
@@ -53,8 +59,23 @@ function MapaDaEstrada({ aoEntrar }: { aoEntrar: (id: CidadeId) => void }) {
   const estado = useJogo((s) => s.estado);
   const venceu = noitesVencidas(estado);
   const espera = cidadeEsperando(estado);
+  const ler = useJogo((s) => s.ler);
+  const lista = useRef<HTMLOListElement>(null);
+  // com seis paradas, abre já na que tem carta
+  useEffect(() => {
+    lista.current?.querySelector('.espera')?.scrollIntoView({ block: 'center' });
+  }, []);
+  const margem = estado.estrada.noites.outramargem > 0;
   return (
     <>
+      {margem && (
+        <button className="margem-convite" style={{ backgroundImage: `url(${arte('margem')})` }} onClick={() => ler({ tipo: 'margem', id: 'margem' })}>
+          <Icone nome="som" tam={24} />
+          <span>
+            <strong>{estado.estrada.resposta ? 'Ouvir Outra Margem de novo' : 'Outra Margem quer tocar para vocês'}</strong>
+          </span>
+        </button>
+      )}
       <p>Sua música chegou às cidades antes de vocês. Três heróis vão tocar lá, e os outros seguem na torre.</p>
       <p className="estrada-forca">
         <Icone nome="espadas" tam={22} />
@@ -62,7 +83,7 @@ function MapaDaEstrada({ aoEntrar }: { aoEntrar: (id: CidadeId) => void }) {
           {venceu === 0 ? `Cada noite vencida deixa o grupo ${PREMIO_NOITE} vezes mais forte na torre.` : <><strong>×{multEstrada(estado).toLocaleString('pt-BR')} de dano na torre</strong> por {venceu} {venceu === 1 ? 'noite vencida' : 'noites vencidas'}. Cada noite nova multiplica por {PREMIO_NOITE}.</>}
         </span>
       </p>
-      <ol className="mapa-estrada">
+      <ol ref={lista} className="mapa-estrada">
         {CIDADES.map((c) => {
           const aberta = cidadeAberta(estado, c.id);
           const n = estado.estrada.noites[c.id];
@@ -81,19 +102,6 @@ function MapaDaEstrada({ aoEntrar }: { aoEntrar: (id: CidadeId) => void }) {
             </li>
           );
         })}
-        {CIDADES_DEPOIS.map((nome) => (
-          <li key={nome}>
-            <div className="parada longe">
-              <span className="parada-foto">
-                <Icone nome="pergaminho" tam={26} />
-              </span>
-              <span className="parada-nome">
-                <strong>{nome}</strong>
-                <span>Ainda não mandou carta</span>
-              </span>
-            </div>
-          </li>
-        ))}
       </ol>
       {venceu > 0 && (
         <section>
@@ -122,7 +130,7 @@ function Luas({ n }: { n: number }) {
   );
 }
 
-function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => void; aoFechar: () => void }) {
+function Preparo({ def, amigo, aoVoltar, aoFechar }: { def: CidadeDef; amigo?: Amigo; aoVoltar: () => void; aoFechar: () => void }) {
   const estado = useJogo((s) => s.estado);
   const guardar = useJogo((s) => s.prepararCidade);
   const comecar = useNoite((s) => s.comecar);
@@ -131,20 +139,22 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
   const [trio, setTrio] = useState<HeroiId[]>(() => trioSugerido(estado, def.id));
   const [casas, setCasas] = useState<Casa[]>(() => {
     const antes = estado.estrada.musicas[def.id];
-    return antes.length === PAUTA_COMPASSOS ? limpar(estado, trio, antes) : musicaDoTrio(estado, def.id, trio);
+    return antes.length === tamanhoDaMusica(def.id) ? limpar(estado, def.id, trio, antes) : musicaDoTrio(estado, def.id, trio);
   });
-  const [rua, setRua] = useState(0);
+  const praca = RUAS_POR_NOITE - 1;
+  const [rua, setRua] = useState(amigo ? praca : 0);
   const [ouvindo, setOuvindo] = useState(false);
   const mudo = estado.configuracoes.volumeMusica <= 0;
   const chave = casas.join();
   const aceso = useCompassoLido(ouvindo, def);
   useEffect(() => {
-    if (ouvindo) ensaiar(def.ler(chave.split(',') as Casa[]));
-  }, [ouvindo, chave, def]);
+    if (ouvindo) ensaiar(lida({ cidade: def.id, resposta: def.ruas[rua].resposta }, chave.split(',') as Casa[]));
+  }, [ouvindo, chave, def, rua]);
   useEffect(() => (ouvindo ? () => ensaiar(null) : undefined), [ouvindo]);
 
-  const lugarNa = (n: number): Lugar => ({ cidade: def.id, gosta: def.ruas[n].gosta, ajudas: [], bagagem: bagagem(estado, trio) });
-  const rende = (n: number) => valorNaRua(lugarNa(n), casas, 1) / pedeARua(def.id, qual, n);
+  const lugarNa = (n: number): Lugar => ({ cidade: def.id, gosta: def.ruas[n].gosta, resposta: def.ruas[n].resposta, ajudas: [], bagagem: amigo ? 1 : bagagem(estado, trio) });
+  const doAmigo = amigo?.noite ? aplausoDoAmigo(estado, amigo.noite) : 0;
+  const rende = (n: number) => amigo ? aplausoDoAmigo(estado, { cidade: def.id, trio, musica: casas }) / doAmigo : valorNaRua(lugarNa(n), casas, 1) / pedeARua(def.id, qual, n);
   const mudar = (t: HeroiId[], c: Casa[]) => {
     setTrio(t);
     setCasas(c);
@@ -153,7 +163,7 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
   const trocarHeroi = (h: HeroiId) => {
     if (trio.includes(h)) return;
     const novo = [...trio.slice(1), h];
-    mudar(novo, limpar(estado, novo, casas));
+    mudar(novo, limpar(estado, def.id, novo, casas));
   };
   const aqui = rende(rua);
   const ocupado = estado.camaras.luta !== null || estado.tentativa !== null;
@@ -161,7 +171,7 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
     <Painel
       titulo={
         <span className="titulo-cidade">
-          <button className="painel-fechar" aria-label="Voltar para o mapa" onClick={aoVoltar}>
+          <button className="painel-fechar" aria-label={amigo ? 'Voltar para a Praça' : 'Voltar para o mapa'} onClick={aoVoltar}>
             <Icone nome="voltar" tam={24} />
           </button>
           {def.nome}
@@ -175,7 +185,7 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
             <Icone nome={mudo ? 'mudo' : ouvindo ? 'pausa' : 'som'} tam={22} /> {ouvindo ? 'Parar' : 'Ouvir'}
           </button>
           <button className="botao botao-eco cresce" disabled={ocupado} onClick={() => comecar(def.id, qual, trio, casas)}>
-            {ocupado ? 'Termine a câmara primeiro' : 'Começar a noite'}
+            {ocupado ? 'Termine a câmara primeiro' : amigo ? `Tocar na ${def.ruas[praca].nome}` : 'Começar a noite'}
           </button>
         </>
       }
@@ -186,18 +196,29 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
       <p className="cidade-regra">
         <strong>{def.regra}</strong> {def.dica}
       </p>
-      {vencidas === 0 && <blockquote className="cidade-carta">{def.carta}</blockquote>}
+      {amigo?.noite && (
+        <section className="do-amigo">
+          <h3 className="titulo-secao">A música de {amigo.nome}</h3>
+          <Tira casas={def.escreve < 8 ? lida({ cidade: def.id }, amigo.noite.musica) : amigo.noite.musica} vez={null} />
+          <p className="texto-2">Vocês tocam só na praça, sem classes nem relíquias. Para ficar com a noite, junte mais aplauso do que esta música juntou.</p>
+        </section>
+      )}
+      {!amigo && vencidas === 0 && <blockquote className="cidade-carta">{def.carta}</blockquote>}
 
-      <div className="seletor seletor-noites" role="group" aria-label="Qual noite">
-        {NOITES.map((n, i) => (
-          <button key={n.nome} className={i === qual ? 'ativo' : ''} aria-pressed={i === qual} disabled={i > vencidas} onClick={() => setQual(i)}>
-            <Icone nome={i < vencidas ? 'ok' : i > vencidas ? 'cadeado' : 'lua'} tam={18} /> {n.nome}
-          </button>
-        ))}
-      </div>
-      <p className="texto-2">
-        {NOITES[qual].texto} {qual < vencidas ? 'Já vencida: tocar de novo é só por gosto.' : `Prêmio: o grupo fica ${PREMIO_NOITE} vezes mais forte na torre${vencidas === 0 ? ` e aprende um costume. ${def.costume.texto}` : '.'}`}
-      </p>
+      {!amigo && (
+        <>
+          <div className="seletor seletor-noites" role="group" aria-label="Qual noite">
+            {NOITES.map((n, i) => (
+              <button key={n.nome} className={i === qual ? 'ativo' : ''} aria-pressed={i === qual} disabled={i > vencidas} onClick={() => setQual(i)}>
+                <Icone nome={i < vencidas ? 'ok' : i > vencidas ? 'cadeado' : 'lua'} tam={18} /> {n.nome}
+              </button>
+            ))}
+          </div>
+          <p className="texto-2">
+            {NOITES[qual].texto} {qual < vencidas ? 'Já vencida: tocar de novo é só por gosto.' : `Prêmio: o grupo fica ${PREMIO_NOITE} vezes mais forte na torre${vencidas === 0 ? ` e aprende um costume. ${def.costume.texto}` : '.'}`}
+          </p>
+        </>
+      )}
 
       <h3 className="titulo-secao">Quem vai</h3>
       <div className="trio" role="group" aria-label={`Escolha ${TRIO} heróis`}>
@@ -208,7 +229,7 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
           </button>
         ))}
       </div>
-      <p className="texto-2">Tocar em outro herói troca pelo que está há mais tempo no trio. Nível, equipamento e afinação ficam em casa. Classes e relíquias viajam: +{Math.round((bagagem(estado, trio) - 1) * 100)}% de aplauso.</p>
+      <p className="texto-2">Tocar em outro herói troca pelo que está há mais tempo no trio. {!amigo && <>Nível, equipamento e afinação ficam em casa. Classes e relíquias viajam: +{Math.round((bagagem(estado, trio) - 1) * 100)}% de aplauso.</>}</p>
 
       <div className="linha-entre">
         <h3 className="titulo-secao">A música da noite</h3>
@@ -216,20 +237,28 @@ function Preparo({ def, aoVoltar, aoFechar }: { def: CidadeDef; aoVoltar: () => 
           O grupo escreve
         </button>
       </div>
-      <div className="ruas" role="group" aria-label="As cinco ruas da noite">
-        {def.ruas.map((r, i) => {
-          const ok = rende(i) >= 1;
-          return (
-            <button key={r.nome} className={`${i === rua ? 'ativo' : ''} ${ok ? 'ok' : ''}`} aria-pressed={i === rua} aria-label={`${r.nome}. ${r.gosta ? `Prefere ${HEROI_POR_ID[r.gosta].nome}.` : 'Sem preferência.'} A música rende ${Math.round(rende(i) * 100)}% do que ela pede.`} onClick={() => setRua(i)}>
-              {r.gosta ? <Rosto heroi={r.gosta} draggable={false} /> : <Icone nome="bandeira" tam={26} />}
-              <b>{Math.round(rende(i) * 100)}%</b>
-            </button>
-          );
-        })}
-      </div>
-      <p className="rua-detalhe">
-        <strong>{def.ruas[rua].nome}.</strong> {def.ruas[rua].gosta ? `Aplaude 50% mais as frases de ${HEROI_POR_ID[def.ruas[rua].gosta].nome}.` : 'A praça ouve a noite inteira de uma vez.'} {aqui >= 1 ? 'A música já basta aqui.' : rua === 0 ? 'Ainda falta: as palmas ajudam, mas melhore a música antes de ir.' : 'O que falta pode vir das palmas e de quem oferecer ajuda no caminho.'}
-      </p>
+      {amigo ? (
+        <p className="rua-detalhe">
+          <strong>Sem palmas, a sua junta {Math.round(aqui * 100)}% do aplauso que a de {amigo.nome} juntou.</strong> {aqui >= 1 ? 'Já basta.' : 'As palmas ajudam: cada uma na hora vale +25%.'}
+        </p>
+      ) : (
+        <>
+          <div className="ruas" role="group" aria-label="As cinco ruas da noite">
+            {def.ruas.map((r, i) => {
+              const ok = rende(i) >= 1;
+              return (
+                <button key={r.nome} className={`${i === rua ? 'ativo' : ''} ${ok ? 'ok' : ''}`} aria-pressed={i === rua} aria-label={`${r.nome}. ${r.gosta ? `Prefere ${HEROI_POR_ID[r.gosta].nome}.` : 'Sem preferência.'} A música rende ${Math.round(rende(i) * 100)}% do que ela pede.`} onClick={() => setRua(i)}>
+                  {r.gosta ? <Rosto heroi={r.gosta} draggable={false} /> : <Icone nome="bandeira" tam={26} />}
+                  <b>{Math.round(rende(i) * 100)}%</b>
+                </button>
+              );
+            })}
+          </div>
+          <p className="rua-detalhe">
+            <strong>{def.ruas[rua].nome}.</strong> {def.ruas[rua].gosta ? `Aplaude 50% mais as frases de ${HEROI_POR_ID[def.ruas[rua].gosta].nome}.` : 'A praça ouve a noite inteira de uma vez.'} {aqui >= 1 ? 'A música já basta aqui.' : def.escreve < 8 && rua > 0 ? 'Aqui a resposta é outra: entre uma rua e a seguinte, reescreva os seus compassos.' : rua === 0 ? 'Ainda falta: as palmas ajudam, mas melhore a música antes de ir.' : 'O que falta pode vir das palmas e de quem oferecer ajuda no caminho.'}
+          </p>
+        </>
+      )}
       <EditorDaCidade lugar={lugarNa(rua)} casas={casas} trio={trio} aceso={aceso} aoTrocar={(c) => mudar(trio, c)} />
     </Painel>
   );
@@ -240,10 +269,9 @@ function useCompassoLido(ouvindo: boolean, def: CidadeDef): number | null {
   const [i, setI] = useState<number | null>(null);
   useEffect(() => {
     if (!ouvindo) return setI(null);
-    const ordem = def.ler(Array.from({ length: PAUTA_COMPASSOS }, (_, k) => k));
     const t = window.setInterval(() => {
       const n = compassoDoEnsaio();
-      setI(n === null ? null : ordem[n]);
+      setI(n === null ? null : naEscrita(def.id, n));
     }, 80);
     return () => window.clearInterval(t);
   }, [ouvindo, def]);

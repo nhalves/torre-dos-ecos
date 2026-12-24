@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 5.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 5.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -254,8 +254,8 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Conversas:** sete, em ordem, a partir dos andares 610, 650, 700, 750, 800, 850 e 900, depois das do Avesso.
 
 ### 6.11 A estrada
-- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100. Três outras aparecem fechadas no mapa.
-- A pessoa escolhe **três heróis** e escreve oito compassos só com as frases deles. Os três não lutam na torre até a noite acabar; ela continua por trás.
+- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100, Três Passos 1200, Vira-Folha 1250 e Outra Margem 1300.
+- A pessoa escolhe **três heróis** e escreve a música só com as frases deles: oito compassos, 16 em Vira-Folha e quatro em Outra Margem. Os três não lutam na torre até a noite acabar; ela continua por trás.
 - **O que viaja:** as frases, todas no nível 1. Nível, ouro, equipamento e afinação ficam. Cada herói promovido dá +10% de aplauso, e cada relíquia em uso, +3%.
 - **Como cada cidade escuta:**
 
@@ -264,13 +264,18 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | Falatório | A frase depois de uma pausa vale metade, em vez do dobro | 8 monstros por andar |
 | Vidraça | Tomé, Bruna e Ícaro a 40% | Interromper golpe pula para o compasso mais forte da pauta |
 | Contramão | Lida ao contrário; primeira metade a 50%, segunda a 150% | Entrada direta 100 andares mais perto |
+| Três Passos | Compassos 1, 4 e 7 a 200%; os outros a 25% | Na torre, os compassos 1, 4 e 7 a 150% |
+| Vira-Folha | Duas folhas de oito compassos que se revezam. A frase que está nas duas soa a 25% | No concerto, se a pauta ativa não atende o pedido e outra guardada atende, o grupo toca a outra |
+| Outra Margem | A pessoa escreve os quatro primeiros compassos; os quatro últimos são a resposta da rua, diferente em cada uma. A frase com a resposta de altura contrária quatro compassos depois soa a 150%; com a de altura igual, a 40% | Na torre, cada pausa da pauta dá +100% de dano |
 
 - **Noite:** cinco ruas de 48 compassos (a praça, 56), a 2,4 s cada. A barra enche com o aplauso de cada compasso. As ruas pedem 0,85, 1, 1,2, 1,4 e 1,65 vezes a medida da cidade, e as três noites, 0,46, 0,84 e 1,08. As quatro primeiras ruas preferem um herói (+50% nas frases dele).
 - **Palma:** até 0,16 s da virada do compasso, +15% no compasso que começa; até 0,07 s, +25%. Uma por compasso.
 - **Moradores:** depois de cada rua, três de dez oferecem ajuda, e uma fica até o fim da noite.
 - **Perder** não tira nada: a mesma rua recomeça com as mesmas ajudas. Sair da cidade recomeça a noite.
 - **Prêmio:** cada noite nova multiplica a força do grupo por 4, para sempre. Vencer de novo não paga outra vez.
-- **Conversas:** a carta e uma por cidade, na primeira noite vencida.
+- **Conversas:** a carta, uma por cidade na primeira noite vencida, e a da volta.
+- **Final:** depois da primeira noite em Outra Margem, a cidade toca oito compassos dela e o grupo só escuta. A Vila passa a ter duas músicas, e a pessoa escolhe qual toca.
+- **Noite de um amigo:** o código leva a cidade da última noite vencida, o trio e a música. Quem recebe, se já abriu essa cidade, toca só na praça dela, sem classes nem relíquias. A meta é o aplauso que a música do amigo junta ali sem palmas. Vencer fica marcado e não dá força.
 
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
@@ -430,7 +435,7 @@ Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 71 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 74 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).

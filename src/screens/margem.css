@@ -1,0 +1,168 @@
+/* O fim da estrada: as janelas de lá acendem, e o grupo só escuta. */
+.final.margem {
+  background: #0c1a26;
+}
+
+.margem-rio {
+  position: absolute;
+  --baixo: 120px;
+  top: 0;
+  left: 0;
+  width: max(100vw, calc((100dvh - var(--baixo)) * 4 / 3));
+  height: calc(100% - var(--baixo));
+  /* no celular a rua não cabe inteira: o olhar acompanha as janelas */
+  transform: translateX(calc((100vw - 100%) * var(--onde)));
+  transition: transform 3s linear;
+  animation: aparecer 1.6s ease-out;
+}
+
+.margem-casa {
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+
+.margem-casa.acesa {
+  opacity: 1;
+}
+
+.margem-casa .halo {
+  opacity: 0.5;
+  transition: opacity 0.5s;
+}
+
+.margem-casa.canta .halo {
+  opacity: 1;
+}
+
+.margem-casa .reflexo {
+  animation: reflexo-treme 2.4s ease-in-out infinite alternate;
+}
+
+.margem-casa:nth-of-type(even) .reflexo {
+  animation-delay: -1.1s;
+}
+
+@keyframes reflexo-treme {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+
+/* sentados na beira, no escuro */
+.margem-grupo {
+  --alto: min(20dvh, 14.6vw, 150px);
+  position: absolute;
+  inset: auto 0 128px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.margem-grupo img {
+  width: var(--alto);
+  margin-inline: calc(var(--alto) * -0.06);
+  filter: brightness(0.6) saturate(0.8) drop-shadow(0 0 7px rgba(255, 217, 138, 0.35));
+}
+
+.margem-grupo .margem-silencio {
+  width: calc(var(--alto) * 1.15);
+}
+
+.margem-baixo {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 128px;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  gap: 8px;
+  background: #0c1a26;
+}
+
+.margem-baixo p {
+  margin: 0;
+  min-height: 2.6em;
+  display: grid;
+  place-items: center;
+  max-width: 460px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.3;
+  text-wrap: balance;
+  animation: aparecer 0.8s ease-out;
+}
+
+.margem-baixo .botao {
+  min-height: 48px;
+}
+
+.margem.q-fim .margem-rio {
+  --baixo: 0px;
+}
+
+.margem.q-fim .margem-grupo {
+  display: none;
+}
+
+.qual-na-vila {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.qual-na-vila .seletor button {
+  min-height: 48px;
+}
+
+@media (max-height: 480px) {
+  .margem-baixo {
+    min-height: 72px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .margem-baixo p {
+    min-height: 0;
+  }
+
+  .margem-rio {
+    --baixo: 72px;
+  }
+
+  .margem-grupo {
+    --alto: 24dvh;
+    inset-block-end: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .margem-casa .reflexo {
+    animation: none;
+  }
+
+  .margem-rio {
+    transition: none;
+  }
+}
+
+.margem .minuto-premios {
+  grid-template-columns: 1fr;
+}
+
+.margem .final-fim h2 {
+  font-size: clamp(34px, 9.6vw, 50px);
+}
+
+@media (max-height: 480px) {
+  .margem .final-fim h2 {
+    font-size: 30px;
+  }
+
+  .margem .final-fim > p {
+    display: none;
+  }
+}

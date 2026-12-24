@@ -1,6 +1,6 @@
 // A música que a pessoa escreve: quando ela toca, o que cada compasso faz na luta e como o grupo escreve sozinho.
 import {
-  ENTRADA_ATRAS_DO_RECORDE, PREMIO_CONTRAMAO_ANDARES,
+  ENTRADA_ATRAS_DO_RECORDE, PREMIO_CONTRAMAO_ANDARES, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS,
   BIS_DEPOIS_DA_PRACA, FRASE_BOLSO, FRASE_BUMBO, FRASE_CORRENTE, FRASE_DEGRAU, FRASE_FUNDOS, FRASE_MODA, FRASE_NAVE, FRASE_PROCISSAO, FRASE_REPETIDA_TINIDO, FRASE_RETRETA, FRASE_RODA, FRASE_RUFO, FRASE_TINIDO, PASSO_MAX,
   AMEM_PAUSAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, COMPASSO_PRESSA_CHEFE, COMPASSO_S, FRACAO_ENTRADA_DIRETA, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA,
   FRASE_NIVEL_MAX, FRASE_ORACAO, FRASE_PASSO, FRASE_POR_NIVEL, FRASE_REPETIDA, FRASE_REUNIR, FRASE_TRINCO, FRASE_TROCO_COPIA, FRASE_VIDRO, INTERVALO_REGENTE, JANELA_VOLTAS_MAX, PAUSA_DOBRA, PAUSA_MARCHA,
@@ -187,15 +187,28 @@ export const compassoDaVez = (s: GameState): number => Math.min(PAUTA_COMPASSOS 
 export function saltarParaOForte(s: GameState, eventos: EventoJogo[]): void {
   const { musica } = s;
   if (!musicaToca(s) || musica.tocando.length === 0) return;
-  const danos = musica.tocando.map((_, i) => efeitoDoCompasso(musica.tocando, i, musica.frases, musica.voltas, foraDe(s)).dano);
+  const danos = musica.tocando.map((_, i) => efeitoNaTorre(s, musica.tocando, i).dano);
   musica.posicao = danos.indexOf(Math.max(...danos));
   eventos.push({ tipo: 'compasso', casa: musica.posicao });
 }
 
+/** Três Passos: o primeiro de cada três compassos soa mais forte. */
+const passoNoLugar: Ajuste = (_, i) => (i % 3 === 0 ? 1 + PREMIO_TRES_PASSOS : 1);
+
+/** O que o compasso faz na torre, já com os costumes que o grupo trouxe da estrada. */
+export function efeitoNaTorre(s: GameState, p: Pauta, i: number, voltas = s.musica.voltas): Efeito {
+  const e = efeitoDoCompasso(p, i, s.musica.frases, voltas, foraDe(s), temCostume(s, 'trespassos') ? passoNoLugar : IGUAL);
+  if (casa(p, i) === '' && temCostume(s, 'outramargem')) e.dano += PREMIO_OUTRA_MARGEM;
+  return e;
+}
+
+/** Dano médio da volta na torre, em vezes o do grupo sem música. */
+export const valorNaTorre = (s: GameState, p: Pauta): number => 1 + p.reduce((t, _, i) => t + efeitoNaTorre(s, p, i).dano, 0) / p.length;
+
 /** O que a música faz na luta neste instante. */
 export function musicaAgora(s: GameState): Efeito {
   if (!musicaToca(s) || s.musica.tocando.length === 0) return CALADA;
-  return efeitoDoCompasso(s.musica.tocando, compassoDaVez(s), s.musica.frases, s.musica.voltas, foraDe(s));
+  return efeitoNaTorre(s, s.musica.tocando, compassoDaVez(s));
 }
 
 /** Dano médio da volta inteira, em vezes o dano do grupo sem música. */
@@ -266,7 +279,12 @@ export function adaptarPauta(s: GameState, p: Pauta, plateia: PlateiaDef): Casa[
 /** A pauta escolhida para a próxima volta. */
 export function proximaPauta(s: GameState): Casa[] {
   const { musica } = s;
-  return musica.sozinha ? pautaDoGrupo(s, concertoAtual(s)) : musica.pautas[musica.ativa];
+  const plateia = concertoAtual(s);
+  if (musica.sozinha) return pautaDoGrupo(s, plateia);
+  const minha = musica.pautas[musica.ativa];
+  // Vira-Folha: das três guardadas, a que agrada quem está ouvindo
+  if (plateia && temCostume(s, 'virafolha') && !atende(plateia, minha)) return musica.pautas.find((p) => atende(plateia, p)) ?? minha;
+  return minha;
 }
 
 /** Do primeiro compasso, com a pauta escolhida (rascunho mutável). */

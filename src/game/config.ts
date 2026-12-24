@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 24;
+export const VERSAO_SAVE = 25;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -376,6 +376,12 @@ export const FALATORIO_PAUSA = 0.5;
 export const VIDRACA_GRAVES = 0.4;
 export const CONTRAMAO_COMECO = 0.5;
 export const CONTRAMAO_FIM = 1.5;
+export const TRES_FORTE = 2; // Três Passos: o primeiro de cada três compassos
+export const TRES_FRACO = 0.25;
+export const VIRA_REPETIDA = 0.25; // Vira-Folha: frase que está nas duas páginas
+export const OUTRA_COMPASSOS = 4; // Outra Margem: os que a pessoa escreve
+export const OUTRA_CONTRASTE = 1.5; // grave respondido por agudo, ou o contrário
+export const OUTRA_IGUAL = 0.4;
 export const MORADOR_PADEIRA = 2;
 export const MORADOR_CARTEIRO = 0.12;
 export const MORADOR_VIZINHA = 2;
@@ -386,6 +392,8 @@ export const MORADOR_CACHORRO = 2;
 export const PREMIO_NOITE = 4; // força do grupo na torre, por noite vencida
 export const PREMIO_FALATORIO_MONSTROS = 8;
 export const PREMIO_CONTRAMAO_ANDARES = 100;
+export const PREMIO_TRES_PASSOS = 0.5;
+export const PREMIO_OUTRA_MARGEM = 1;
 
 // ---- Desafios da praça ----
 export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes

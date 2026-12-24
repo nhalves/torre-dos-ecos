@@ -18,10 +18,11 @@ import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS, NOTICIAS } from './data/viagens';
 import { FRASE_POR_ID } from './data/frases';
 import { hpInimigo } from './monstros';
+import { tamanhoDaMusica } from './estrada';
 import { abrirPauta } from './pauta';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import type { Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, NoiteDeAmigo, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -100,7 +101,7 @@ function pracaValida(fonte: unknown): Praca {
     const deles = IDS_HEROIS.filter((id) => herois.includes(id));
     if (!nome || deles.length === 0 || amigos.some((x) => x.id === a.id)) continue;
     const classeDe = (id: HeroiId) => caminhosDe(id).find((c) => Array.isArray(classes) && classes.includes(c.id))?.id ?? '';
-    amigos.push({ id: a.id, nome, andar: Math.max(1, inteiro(a.andar)), herois: deles, classes: deles.map(classeDe), semana: inteiro(a.semana), melhor: inteiro(a.melhor), passou: a.passou === true, musica: pautaValida(a.musica) ?? [] });
+    amigos.push({ id: a.id, nome, andar: Math.max(1, inteiro(a.andar)), herois: deles, classes: deles.map(classeDe), semana: inteiro(a.semana), melhor: inteiro(a.melhor), passou: a.passou === true, musica: pautaValida(a.musica) ?? [], noite: noiteDeAmigoValida(a.noite), superou: a.superou === true });
   }
   return {
     id: typeof o.id === 'string' && /^[0-9a-f]{6}$/.test(o.id) ? o.id : '',
@@ -112,9 +113,17 @@ function pracaValida(fonte: unknown): Praca {
   };
 }
 
-/** Oito compassos com frases que existem, ou nada. */
-function pautaValida(v: unknown): Casa[] | null {
-  return Array.isArray(v) && v.length === PAUTA_COMPASSOS && v.every((c) => c === '' || (typeof c === 'string' && c in FRASE_POR_ID)) ? (v as Casa[]) : null;
+function noiteDeAmigoValida(v: unknown): NoiteDeAmigo | null {
+  if (!ehObjeto(v)) return null;
+  const cidade = CIDADES.find((c) => c.id === v.cidade)?.id;
+  const trio = IDS_HEROIS.filter((h) => Array.isArray(v.trio) && v.trio.includes(h));
+  const musica = cidade ? pautaValida(v.musica, tamanhoDaMusica(cidade)) : null;
+  return cidade && musica && trio.length === TRIO ? { cidade, trio, musica } : null;
+}
+
+/** Compassos com frases que existem, ou nada. */
+function pautaValida(v: unknown, tamanho = PAUTA_COMPASSOS): Casa[] | null {
+  return Array.isArray(v) && v.length === tamanho && v.every((c) => c === '' || (typeof c === 'string' && c in FRASE_POR_ID)) ? (v as Casa[]) : null;
 }
 
 /** Uma visita da mercadora só vale com a peça inteira. */
@@ -132,9 +141,12 @@ function estradaValida(v: unknown): Estrada {
     const n = de('noites', id);
     const trio = de('trios', id);
     if (typeof n === 'number' && Number.isInteger(n) && n > 0) r.noites[id] = Math.min(NOITES_POR_CIDADE, n);
-    r.musicas[id] = pautaValida(de('musicas', id)) ?? [];
+    r.musicas[id] = pautaValida(de('musicas', id), tamanhoDaMusica(id)) ?? [];
     if (Array.isArray(trio)) r.trios[id] = IDS_HEROIS.filter((h) => trio.includes(h)).slice(0, TRIO);
   }
+  r.mostra = CIDADES.find((c) => c.id === v.mostra && r.noites[c.id] > 0)?.id ?? '';
+  r.resposta = v.resposta === true;
+  r.naPraca = r.resposta && v.naPraca === 'delas' ? 'delas' : 'nossa';
   return r;
 }
 
@@ -263,6 +275,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   22: (s) => s,
   // v24: a estrada e as cidades (só campos novos)
   23: (s) => s,
+  // v25: a resposta de Outra Margem, a cidade que vai no código e a noite dos amigos (só campos novos)
+  24: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

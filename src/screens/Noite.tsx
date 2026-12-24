@@ -10,7 +10,7 @@ import { CIDADE_POR_ID, NOITES } from '../game/data/cidades';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { MORADOR_POR_ID } from '../game/data/moradores';
-import { compassoDaNoite, compassoEscrito, compassoNaRua, lugarDaNoite, metaDaRua, ruaDe, valorNaRua, type Palma } from '../game/estrada';
+import { compassoEscrito, compassoLido, compassoNaRua, pedeARua, lugarDaNoite, metaDaRua, ruaDe, valorNaRua, type Palma } from '../game/estrada';
 import type { Noite } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { posicaoAgora, useNoite } from '../store/noite';
@@ -35,10 +35,11 @@ function Palco({ n }: { n: Noite }) {
   const l = lugarDaNoite(estado, n);
   const meta = metaDaRua(n);
   const tocando = n.fase === 'toca' && !parada;
-  const i = compassoDaNoite(n);
-  const casa = n.tocando[i];
+  const casa = n.tocando[compassoLido(n)];
   const heroi = tocando && casa !== '' ? FRASE_POR_ID[casa].heroi : null;
-  const agora = (1 + compassoNaRua(l, n.tocando, i, n.voltas).dano) * l.bagagem * (1 + n.palma);
+  // entre as ruas a pessoa escreve para a próxima, e é ela que a tira mostra
+  const adiante = n.fase === 'oferta' ? lugarDaNoite(estado, { ...n, rua: n.rua + 1 }) : l;
+  const agora = (1 + compassoNaRua(l, n.tocando, compassoLido(n), n.voltas).dano) * l.bagagem * (1 + n.palma);
   // até onde o aplauso chega se nada mudar
   const chega = Math.min(1, (n.aplauso + valorNaRua(l, n.escrita, n.voltas) * n.resta) / meta);
   const cheio = n.aplauso / meta;
@@ -89,7 +90,7 @@ function Palco({ n }: { n: Noite }) {
         <div className="cresce">
           <h2>{rua.nome}</h2>
           <p>
-            {def.nome}, {NOITES[n.qual].nome.toLowerCase()}. Rua {n.rua + 1} de {RUAS_POR_NOITE}
+            {n.amigo ? `${def.nome}, contra a música de ${n.amigo.nome}` : `${def.nome}, ${NOITES[n.qual].nome.toLowerCase()}. Rua ${n.rua + 1} de ${RUAS_POR_NOITE}`}
           </p>
         </div>
         {n.fase === 'toca' && (
@@ -134,14 +135,14 @@ function Palco({ n }: { n: Noite }) {
       </div>
 
       <div className="noite-baixo">
-        <TiraDaCidade lugar={l} casas={n.escrita} escolhido={compasso} aceso={tocando ? compassoEscrito(n) : null} voltas={n.voltas} aoEscolher={(x) => setCompasso(x === compasso ? null : x)} />
+        <TiraDaCidade lugar={adiante} casas={n.escrita} escolhido={compasso} aceso={tocando ? compassoEscrito(n) : null} voltas={n.voltas} aoEscolher={(x) => setCompasso(x === compasso ? null : x)} />
         <div className="noite-vaga">
           {saindo ? (
-            <Saida aoFicar={ficar} />
+            <Saida amigo={n.amigo !== null} aoFicar={ficar} />
           ) : compasso !== null && n.fase !== 'ganhou' ? (
             <>
               {n.fase === 'toca' && n.posicao > 0 && <p className="texto-2 aviso-volta">A mudança entra na próxima volta da música.</p>}
-              <EscolhaDaFrase lugar={l} casas={n.escrita} trio={n.trio} i={compasso} voltas={n.voltas} aoTrocar={escrever} aoFechar={() => setCompasso(null)} />
+              <EscolhaDaFrase lugar={adiante} casas={n.escrita} trio={n.trio} i={compasso} voltas={n.voltas} aoTrocar={escrever} aoFechar={() => setCompasso(null)} />
             </>
           ) : n.fase === 'toca' ? (
             <Tocando n={n} parada={parada} resposta={resposta} aoBater={bater} />
@@ -211,7 +212,10 @@ function Tocando({ n, parada, resposta, aoBater }: { n: Noite; parada: boolean; 
 
 function Oferta({ n }: { n: Noite }) {
   const aceitar = useNoite((s) => s.aceitar);
-  const prox = CIDADE_POR_ID[n.cidade].ruas[n.rua + 1];
+  const estado = useJogo((s) => s.estado);
+  const def = CIDADE_POR_ID[n.cidade];
+  const prox = def.ruas[n.rua + 1];
+  const rende = Math.round((valorNaRua(lugarDaNoite(estado, { ...n, rua: n.rua + 1 }), n.escrita, 1) / pedeARua(n.cidade, n.qual, n.rua + 1)) * 100);
   return (
     <>
       <h3>Quem ajuda daqui para a frente?</h3>
@@ -230,7 +234,7 @@ function Oferta({ n }: { n: Noite }) {
         })}
       </div>
       <p className="texto-2">
-        A seguir: {prox.nome}.{prox.gosta && ` Lá preferem ${HEROI_POR_ID[prox.gosta].nome}.`} Antes de escolher, você ainda pode mudar a música.
+        A seguir: {prox.nome}.{prox.gosta && ` Lá preferem ${HEROI_POR_ID[prox.gosta].nome}.`} {def.escreve < 8 ? 'A resposta lá é outra. ' : ''}Sua música rende {rende}% do que ela pede, e dá para mudar antes de escolher.
       </p>
     </>
   );
@@ -240,12 +244,12 @@ function Dormiu({ n }: { n: Noite }) {
   const deNovo = useNoite((s) => s.tentarDeNovo);
   return (
     <div className="noite-fim">
-      <h3>A rua dormiu antes do fim</h3>
+      <h3>{n.amigo ? 'A praça dormiu primeiro' : 'A rua dormiu antes do fim'}</h3>
       <p>
-        O aplauso chegou a {Math.floor((n.aplauso / metaDaRua(n)) * 100)}%. {CIDADE_POR_ID[n.cidade].dica} Toque em um compasso para mudar a música e tente de novo: nada se perdeu.
+        O aplauso chegou a {Math.floor((n.aplauso / metaDaRua(n)) * 100)}%{n.amigo ? ` do que a música de ${n.amigo.nome} juntou` : ''}. {CIDADE_POR_ID[n.cidade].dica} Toque em um compasso para mudar a música e tente de novo: nada se perdeu.
       </p>
       <button className="botao botao-eco botao-largo" onClick={deNovo}>
-        Tocar nesta rua de novo
+        {n.amigo ? 'Tocar na praça de novo' : 'Tocar nesta rua de novo'}
       </button>
     </div>
   );
@@ -255,6 +259,17 @@ function Venceu({ n }: { n: Noite }) {
   const ganho = useNoite((s) => s.ganho);
   const sair = useNoite((s) => s.sair);
   const def = CIDADE_POR_ID[n.cidade];
+  if (n.amigo) {
+    return (
+      <div className="noite-fim">
+        <h3>A praça ficou com a sua</h3>
+        <p>A música de vocês juntou mais aplauso que a de {n.amigo.nome} em {def.nome}. Mande seu eco de volta e veja se vem resposta.</p>
+        <button className="botao botao-eco botao-largo" onClick={sair}>
+          Voltar para a Praça
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="noite-fim">
       <h3>{def.nome} não quer ir dormir</h3>
@@ -293,12 +308,12 @@ function Venceu({ n }: { n: Noite }) {
   );
 }
 
-function Saida({ aoFicar }: { aoFicar: () => void }) {
+function Saida({ amigo, aoFicar }: { amigo: boolean; aoFicar: () => void }) {
   const sair = useNoite((s) => s.sair);
   return (
     <div className="noite-fim">
       <h3>Ir embora agora?</h3>
-      <p>As ruas desta noite recomeçam da primeira. A música que você escreveu fica guardada.</p>
+      <p>{amigo ? 'O desafio continua na Praça.' : 'As ruas desta noite recomeçam da primeira.'} A música que você escreveu fica guardada.</p>
       <div className="linha-botoes">
         <button className="botao botao-sec" onClick={sair}>
           Ir embora

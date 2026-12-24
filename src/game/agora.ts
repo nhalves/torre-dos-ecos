@@ -1,4 +1,5 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
+import { temCostume } from './costumes';
 import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
@@ -62,7 +63,7 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
 
   if (pautaAberta(s) && !s.musica.sozinha) {
     const { andar, plateia } = proximoConcerto(s);
-    if (andar - s.andarAtual <= INTERVALO_REGENTE / 2 && !atende(plateia, s.musica.pautas[s.musica.ativa])) por('concerto', 'nota', `Prepare a música do andar ${andar}`, `${plateia.nome}: sua pauta ainda não atende o pedido.`);
+    if (andar - s.andarAtual <= INTERVALO_REGENTE / 2 && !(temCostume(s, 'virafolha') ? s.musica.pautas : [s.musica.pautas[s.musica.ativa]]).some((p) => atende(plateia, p))) por('concerto', 'nota', `Prepare a música do andar ${andar}`, `${plateia.nome}: ${temCostume(s, 'virafolha') ? 'nenhuma das suas pautas' : 'sua pauta ainda não'} atende o pedido.`);
   }
 
   const cidade = cidadeEsperando(s);

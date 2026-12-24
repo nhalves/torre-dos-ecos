@@ -1,6 +1,6 @@
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID } from '../game/data/frases';
 import type { Casa, FraseId, HeroiId } from '../game/types';
-import { marimba, orgao, tambor, trombeta, viola, vidro } from './instrumentos';
+import { coro, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
 import type { Canais } from './musica';
 
 /**
@@ -93,6 +93,21 @@ function cantar(ctx: BaseAudioContext, d: AudioNode, id: HeroiId, compasso: numb
       return marimba(ctx, d, altura(compasso, grau, 1), t, v * 1.35);
     case 'lucia':
       return vidro(ctx, d, altura(compasso, grau, 1), t, v * 1.6, 0.5 + dur * dp);
+  }
+}
+
+/** A resposta de Outra Margem: ninguém tem instrumento, então cantam. Uma voz no começo, a rua inteira no fim. */
+export function agendarMargem(ctx: BaseAudioContext, c: Canais, casa: Casa, indice: number, passo: number, t: number, dp: number): void {
+  // o rio
+  if (passo % 8 === 0) sopro(ctx, c.fundo, t, 0.055, dp * 9, passo === 0 ? 260 : 420, passo === 0 ? 420 : 260, 'lowpass');
+  if (casa === '') return;
+  const vozes = 1 + Math.floor(indice / 2);
+  if (passo === 0 && indice >= 2) coro(ctx, c.fundo, altura(indice, 0, -1), t, dp * 15, 0.8);
+  for (const [em, grau, dur, forca = 1] of MELODIAS[casa]) {
+    if (em !== passo) continue;
+    const nota = altura(indice, grau > 7 ? grau - 7 : grau);
+    const som = Math.max(3, dur + 1) * dp;
+    for (let v = 0; v < vozes; v++) coro(ctx, c.fundo, nota + (v === 2 ? 12 : v === 3 ? -12 : 0), t + v * 0.022, som, (2.1 * forca) / (1 + v * 0.45));
   }
 }
 

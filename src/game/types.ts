@@ -192,7 +192,7 @@ export type FraseId = 'marcha' | 'passo' | 'assobio' | 'janela' | 'meianota' | '
 /** Um compasso da pauta: uma frase ou uma pausa. */
 export type Casa = FraseId | '';
 
-export type CidadeId = 'falatorio' | 'vidraca' | 'contramao';
+export type CidadeId = 'falatorio' | 'vidraca' | 'contramao' | 'trespassos' | 'virafolha' | 'outramargem';
 export type MoradorId = 'padeira' | 'carteiro' | 'vizinha' | 'relojoeiro' | 'menino' | 'moca' | 'coro' | 'sapateiro' | 'vendedora' | 'cachorro';
 
 /** O que fica das viagens pela estrada. */
@@ -200,6 +200,9 @@ export interface Estrada {
   noites: Record<CidadeId, number>; // noites vencidas em cada cidade, de 0 a 3
   musicas: Record<CidadeId, Casa[]>; // a última música tocada lá
   trios: Record<CidadeId, HeroiId[]>;
+  mostra: CidadeId | ''; // a última cidade vencida: é a música dela que vai no código de amigo
+  resposta: boolean; // Outra Margem já respondeu com a música dela
+  naPraca: 'nossa' | 'delas'; // qual das duas toca na Vila
   fora: HeroiId[]; // quem está tocando em outra cidade agora: não vai para o save
 }
 
@@ -209,7 +212,7 @@ export interface Noite {
   qual: number; // 0, 1 ou 2
   trio: HeroiId[];
   escrita: Casa[]; // como a pessoa escreveu
-  tocando: Casa[]; // como a cidade lê, nesta volta
+  tocando: Casa[]; // como a cidade lê, com todas as páginas
   fase: 'toca' | 'oferta' | 'ganhou' | 'perdeu';
   rua: number;
   aplauso: number; // em compassos de força 1
@@ -222,6 +225,14 @@ export interface Noite {
   palmaVem: number; // a do próximo, de quem bateu um pouco antes da virada
   palmas: number;
   compassos: number; // quantos já tocou nesta rua
+  amigo: { id: string; nome: string; meta: number } | null; // uma noite só na praça, contra a música de outra pessoa
+}
+
+/** A música que alguém tocou em outra cidade, do jeito que veio no código. */
+export interface NoiteDeAmigo {
+  cidade: CidadeId;
+  trio: HeroiId[];
+  musica: Casa[];
 }
 
 /** A música que a pessoa escreve para a luta. */
@@ -374,6 +385,8 @@ export interface Amigo {
   melhor: number;
   passou: boolean; // o recorde dela já ficou para trás
   musica: Casa[]; // a pauta que veio no código (vazia = não veio)
+  noite: NoiteDeAmigo | null;
+  superou: boolean; // a noite acima já foi vencida por quem joga
 }
 
 export interface Praca {

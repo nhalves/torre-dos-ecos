@@ -54,6 +54,9 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 950 em diante | Concertos com duas plateias |
 | Andar 1000 | Vidraça |
 | Andar 1100 | Contramão |
+| Andar 1200 | Três Passos |
+| Andar 1250 | Vira-Folha |
+| Andar 1300 | Outra Margem, o fim da estrada |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -220,8 +223,11 @@ Quando a praça já sabe a sua música e o recorde passa do 900, as cidades de f
 | Falatório | 900 | A frase depois de uma pausa perde metade da força. Encha os oito compassos | Cada andar da torre passa a ter 8 monstros em vez de 10 |
 | Vidraça | 1000 | Tomé, Bruna e Ícaro soam com 40% da força. Leve quem toca agudo | Interromper um golpe de chefe pula a música para o compasso mais forte |
 | Contramão | 1100 | Lê do fim para o começo, e a segunda metade vale três vezes a primeira. O melhor vai nos quatro primeiros compassos | A entrada direta começa 100 andares mais perto do recorde |
+| Três Passos | 1200 | Dança de três em três: o 1º, o 4º e o 7º compasso soam com o dobro da força, e os outros, com 25% | O 1º, o 4º e o 7º compasso da sua pauta soam 50% mais fortes |
+| Vira-Folha | 1250 | Você escreve duas folhas, e a cidade vira a cada volta. Frase que está nas duas perde força: divida | No concerto, se a sua pauta não agrada e outra das guardadas agrada, o grupo troca sozinho |
+| Outra Margem | 1300 | Você escreve quatro compassos, e a rua responde com quatro. Grave pede resposta aguda, e agudo pede grave. A resposta muda em cada rua | As pausas da sua pauta ganham uma voz, com +100% de dano |
 
-<p align="center"><img src="imagens/estrada.webp" width="260" alt="O mapa da estrada com as três cidades"> <img src="imagens/noite.webp" width="260" alt="Uma noite em Vidraça: o trio toca, a plateia de vidro ouve e o botão de palma espera embaixo"></p>
+<p align="center"><img src="imagens/estrada.webp" width="260" alt="O mapa da estrada"> <img src="imagens/noite.webp" width="260" alt="Uma noite em Vidraça: o trio toca, a plateia de vidro ouve e o botão de palma espera embaixo"> <img src="imagens/virafolha.webp" width="260" alt="Vira-Folha: as abas Frente e Verso em cima da pauta"></p>
 
 **Antes de ir.** Escolha o trio e a música. As cinco ruas aparecem com quanto a sua música rende em cada uma, e cada troca de frase mostra quanto a música inteira ganha ou perde. O rosto na rua é do herói preferido dela, que rende 50% mais ali. Nível, equipamento e afinação ficam em casa. Cada herói promovido dá +10% de aplauso, e cada relíquia que o grupo leva, +3%.
 
@@ -229,7 +235,11 @@ Quando a praça já sabe a sua música e o recorde passa do 900, as cidades de f
 
 **Entre as ruas** três moradores oferecem ajuda, e você fica com um até o fim da noite. Se uma rua dormir, tente de novo com as mesmas ajudas.
 
-**Três noites por cidade**, cada uma mais exigente. Toda noite vencida multiplica por 4 a força do grupo na torre, para sempre. As outras três cidades do mapa ainda não mandaram carta.
+**Três noites por cidade**, cada uma mais exigente. Toda noite vencida multiplica por 4 a força do grupo na torre, para sempre.
+
+**No fim da estrada**, depois da sua primeira noite em Outra Margem, é a vez deles tocarem. Você só escuta. A música vai com o grupo, e a Vila passa a tocar a deles ou a de vocês: o botão da nota, na Vila, abre a escolha.
+
+**Contra a música de um amigo.** O código que você manda na Praça também leva a música da sua última noite vencida na estrada. Quem recebe vê a cidade embaixo do seu nome e pode tocar na praça dela, tentando juntar mais aplauso que você. É preciso já ter aquela cidade no mapa. Classes e relíquias não contam.
 
 ## Equipamentos
 

@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -327,3 +327,14 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Entrada direta 250 andares antes do recorde.** Na metade, quem tinha 1300 refazia 650 andares sem novidade.
 - **A noite não vai para o save, só o preparo e o resultado.** Fechar o jogo no meio recomeça a noite, e o trio volta sozinho para a torre.
 - Save versão 24: campo `estrada`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v24`.
+
+## Versão 5.1 — Outra Margem
+- **Cada cidade nova pede um jeito de escrever, e não só outro peso.** Três Passos pede lugar certo, Vira-Folha pede variedade e Outra Margem pede que a pessoa escute antes.
+- **Dificuldade**, em 24 a 40 noites simuladas por caso, sem palmas: com a música que o grupo escreve, a primeira noite se vence em 75% a 100% das vezes, a segunda em até 29% e a última em nenhuma. Com uma música feita para a cidade, as duas primeiras ficam em 92% a 100% e a última em 92% a 100%. Em Outra Margem isso conta reescrever entre as ruas.
+- **Medida por rua em Outra Margem.** A resposta muda o quanto dá para render, então cada rua tem a sua medida.
+- **O final não tem botão para apertar.** A estrada inteira é a pessoa tocando para os outros; no fim ela escuta. Dá para pular, e ouvir de novo depois.
+- **A resposta de Outra Margem é cantada.** Usa as mesmas melodias, com vozes no lugar dos instrumentos, para soar como a música da pessoa contada por outra gente.
+- **Noite de amigo sem servidor.** O código leva cidade, trio e música, e o aplauso do amigo é calculado no aparelho de quem recebe, com a mesma bagagem para os dois. Não dá força, para ninguém depender de ter amigos no jogo.
+- **O mapa aponta a primeira cidade sem noite vencida**, e não a mais nova. Assim o final da estrada fica por último.
+- **Ouro acima do limite vale o teto, e não zero.** A conta do ouro por monstro passava do maior número do JavaScript e devolvia 0. Quanto mais Ecos, mais cedo: 1687 com 150 mil, 1250 com 430 mil.
+- Save versão 25: em `estrada`, `mostra`, `resposta` e `naPraca`; nos amigos, `noite` e `superou`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v25`.

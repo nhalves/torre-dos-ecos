@@ -220,7 +220,7 @@ export function Memorias() {
           <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('cidade-falatorio')})` }}>
             <div>
               <strong>Na estrada</strong>
-              <span>{naEstrada.length < CENAS_DA_ESTRADA.length ? 'A primeira noite vencida em cada cidade traz uma conversa' : 'Três cidades já sabem quem vocês são'}</span>
+              <span>{naEstrada.length < CENAS_DA_ESTRADA.length ? 'A primeira noite vencida em cada cidade traz uma conversa' : 'As seis cidades já sabem quem vocês são'}</span>
             </div>
             <b>
               {naEstrada.length}/{CENAS_DA_ESTRADA.length}
@@ -233,6 +233,14 @@ export function Memorias() {
                 <Icone nome="direita" tam={18} />
               </button>
             </li>
+            {estado.estrada.resposta && (
+              <li>
+                <button onClick={() => ler({ tipo: 'margem', id: 'margem' })}>
+                  <Icone nome="som" tam={22} classe="ouro" /> Ouvir Outra Margem de novo
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            )}
             {naEstrada.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>

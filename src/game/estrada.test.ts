@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { passoCombate } from './combate';
-import { COMPASSO_CIDADE_S, MONSTROS_POR_ANDAR, OURO_MAXIMO, PAUTA_COMPASSOS, PREMIO_NOITE, RUAS_POR_NOITE, VERSAO_SAVE } from './config';
+import { COMPASSO_CIDADE_S, MONSTROS_POR_ANDAR, OURO_MAXIMO, PAUTA_COMPASSOS, PREMIO_NOITE, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS, RUAS_POR_NOITE, VERSAO_SAVE } from './config';
 import { multEstrada, noitesVencidas, temCostume } from './costumes';
-import { CIDADES } from './data/cidades';
+import { CIDADE_POR_ID, CIDADES } from './data/cidades';
 import { FRASES } from './data/frases';
 import { IDS_HEROIS } from './data/herois';
 import { MORADORES } from './data/moradores';
 import { criarEstadoInicial } from './estado';
-import { aceitarAjuda, andarDaCidade, andarNoite, aplausoPorCompasso, baterPalma, cidadeAberta, comecarNoite, compassoEscrito, escreverNaNoite, frasesDoTrio, guardarNoite, metaDaRua, musicaDoTrio, partir, prepararCidade, tentarRuaDeNovo, trioSugerido, valorNaRua, type Lugar } from './estrada';
+import { aceitarAjuda, andarDaCidade, andarNoite, aplausoDoAmigo, aplausoPorCompasso, baterPalma, cidadeAberta, comecarNoite, compassoEscrito, desafiarAmigo, escreverNaNoite, frasesDoTrio, guardarNoite, metaDaRua, musicaDoTrio, partir, prepararCidade, tentarRuaDeNovo, trioSugerido, valorNaRua, type Lugar } from './estrada';
+import { calcularOuroPorSegundo } from './acampamento';
+import { ouroDoTrecho } from './entrada';
+import { ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
-import { andarDaEntrada } from './pauta';
+import { adaptarPauta, andarDaEntrada, atende, concertoAtual, efeitoNaTorre, proximaPauta, valorNaTorre } from './pauta';
 import { monstrosPorAndar } from './refroes';
 import { desserializar, serializar } from './save';
-import type { Casa, CidadeId, FraseId, GameState, HeroiId, Noite } from './types';
+import type { Amigo, Casa, CidadeId, FraseId, GameState, HeroiId, Noite } from './types';
 
 const zero = () => 0;
 const p = (texto: string): Casa[] => texto.split(' ').map((c) => (c === '-' ? '' : (c as FraseId)));
@@ -46,7 +49,7 @@ describe('as cidades', () => {
   it('cada uma lê a mesma música de outro jeito', () => {
     const casas = p('- marcha - janela oracao assobio amem vidrofino');
     const valores = CIDADES.map((c) => valorNaRua(lugar(c.id), casas));
-    expect(new Set(valores).size).toBe(3);
+    expect(new Set(valores).size).toBe(CIDADES.length);
     for (const v of valores) expect(v).toBeGreaterThan(0);
   });
   it('em Falatório a pausa atrapalha a frase que vem depois', () => {
@@ -61,6 +64,36 @@ describe('as cidades', () => {
     expect(compassoEscrito(n)).toBe(PAUTA_COMPASSOS - 1);
     const v = aplausoPorCompasso(lugar('contramao'), p('marcha - - - - - - marcha'));
     expect(v[0]).toBeGreaterThan(v[7]);
+  });
+  it('em Três Passos só o primeiro de cada três soa forte', () => {
+    const v = aplausoPorCompasso(lugar('trespassos'), p('janela - - janela - - janela -'));
+    const fraco = aplausoPorCompasso(lugar('trespassos'), p('- janela - - janela - - janela'));
+    expect(v[3]).toBeGreaterThan(fraco[4] * 2);
+  });
+  it('em Vira-Folha as duas folhas se revezam, e a frase repetida perde força', () => {
+    const s = naEstrada(1250);
+    const uma = 'marcha - janela - - - - -';
+    const iguais = p(`${uma} ${uma}`);
+    const l = lugar('virafolha');
+    expect(aplausoPorCompasso(l, iguais)[0]).toBeLessThan(aplausoPorCompasso(l, p(`${uma} - moda - - - - - -`))[0]);
+    let n: Noite = { ...comeca(s, 'virafolha', iguais), resta: 999, aplauso: -1e9 };
+    expect(n.tocando).toHaveLength(16);
+    expect(compassoEscrito(n)).toBe(0);
+    n = andarNoite(s, n, COMPASSO_CIDADE_S * 8.5, zero);
+    expect(compassoEscrito(n)).toBe(8);
+    n = andarNoite(s, n, COMPASSO_CIDADE_S * 8, zero);
+    expect(compassoEscrito(n)).toBe(0);
+  });
+  it('em Outra Margem a pessoa escreve quatro compassos e cada rua responde do seu jeito', () => {
+    const s = naEstrada(1300);
+    const n = comeca(s, 'outramargem', p('marcha janela marcha janela marcha janela marcha janela'));
+    expect(n.escrita.slice(4)).toEqual(['', '', '', '']);
+    const { ruas } = CIDADE_POR_ID.outramargem;
+    expect(n.tocando.slice(4)).toEqual(ruas[0].resposta);
+    for (const r of ruas) expect(r.resposta).toHaveLength(4);
+    // grave ouvindo agudo soa mais que grave ouvindo grave
+    const com = (resposta: Casa[]) => aplausoPorCompasso(lugar('outramargem', { resposta }), p('marcha - - - - - - -'))[0];
+    expect(com(p('janela - - -'))).toBeGreaterThan(com(p('nave - - -')) * 1.5);
   });
   it('todo morador muda alguma coisa, e nenhum quebra a conta', () => {
     for (const c of CIDADES) for (const m of MORADORES) {
@@ -152,6 +185,35 @@ describe('o que volta para a torre', () => {
     s.estrada.noites.contramao = 1;
     expect(andarDaEntrada(s)).toBe(antes + 100);
   });
+  it('Três Passos e Outra Margem mudam a pauta da torre', () => {
+    const s = naEstrada(1300);
+    const casas = p('marcha - janela - oracao - amem -');
+    const antes = casas.map((_, i) => efeitoNaTorre(s, casas, i).dano);
+    s.estrada.noites.trespassos = s.estrada.noites.outramargem = 1;
+    const depois = casas.map((_, i) => efeitoNaTorre(s, casas, i).dano);
+    expect(depois[0]).toBeCloseTo(antes[0] * (1 + PREMIO_TRES_PASSOS));
+    expect(depois[2]).toBeCloseTo(antes[2]);
+    expect(depois[1]).toBeCloseTo(antes[1] + PREMIO_OUTRA_MARGEM);
+    expect(valorNaTorre(s, casas)).toBeGreaterThan(1);
+  });
+  it('Vira-Folha troca para a pauta guardada que agrada a plateia, e só quando a atual não agrada', () => {
+    const s = naEstrada(1300);
+    s.andarAtual = 650;
+    s.combate.chefeTempoRestante = 60;
+    const plateia = concertoAtual(s)!;
+    const boa = adaptarPauta(s, musicaDoTrio(s, 'falatorio', TRIO), plateia);
+    expect(atende(plateia, boa)).toBe(true);
+    const ruim = p('marcha marcha marcha marcha marcha marcha marcha marcha');
+    expect(atende(plateia, ruim)).toBe(false);
+    s.musica.sozinha = false;
+    s.musica.pautas = [ruim, boa, ruim];
+    s.musica.ativa = 0;
+    expect(proximaPauta(s)).toEqual(ruim);
+    s.estrada.noites.virafolha = 1;
+    expect(proximaPauta(s)).toEqual(boa);
+    s.musica.pautas = [ruim, ruim, ruim];
+    expect(proximaPauta(s)).toEqual(ruim);
+  });
   it('quem viaja não luta na torre, e volta a lutar depois', () => {
     const s = naEstrada();
     const dano = (e: GameState) => {
@@ -162,6 +224,20 @@ describe('o que volta para a torre', () => {
     };
     expect(dano(partir(s, IDS_HEROIS))).toBe(0);
     expect(partir(partir(s, TRIO), []).estrada.fora).toEqual([]);
+  });
+  it('em andar muito alto o ouro fica no teto, e nunca some', () => {
+    const s = naEstrada(1760);
+    s.ecos = 430_000;
+    for (const id in s.construcoes) s.construcoes[id as keyof typeof s.construcoes] = 2000;
+    for (const andar of [1250, 1700, 1760, 2500, 9000]) expect(ouroInimigo(s, andar)).toBeGreaterThan(1e200);
+    expect(ouroInimigo(s, 9000)).toBe(OURO_MAXIMO);
+    s.andarAtual = 1;
+    expect(ouroDoTrecho(s, 2500)).toBe(OURO_MAXIMO);
+    expect(calcularOuroPorSegundo(s)).toBeGreaterThan(0);
+    ganharOuro(s, Infinity);
+    expect(s.ouro).toBe(OURO_MAXIMO);
+    ganharOuro(s, NaN);
+    expect(s.ouro).toBe(OURO_MAXIMO);
   });
   it('o ouro para no limite em vez de virar infinito', () => {
     const s = naEstrada();
@@ -194,7 +270,59 @@ describe('o save da estrada', () => {
     const velho = JSON.parse(serializar(naEstrada()));
     velho.estrada = { noites: { falatorio: 99, vidraca: -3, contramao: 'x' }, musicas: { falatorio: ['nada', 7] }, trios: { falatorio: ['bruna', 'bruna', 'bruna'] }, fora: ['bruna'] };
     const r = desserializar(JSON.stringify(velho), 0);
-    expect(r.ok && r.estado.estrada.noites).toEqual({ falatorio: 3, vidraca: 0, contramao: 0 });
+    expect(r.ok && r.estado.estrada.noites).toEqual({ falatorio: 3, vidraca: 0, contramao: 0, trespassos: 0, virafolha: 0, outramargem: 0 });
     expect(r.ok && r.estado.estrada.fora).toEqual([]);
+  });
+});
+
+describe('o save da 5.1', () => {
+  it('um save da 5.0 ganha as cidades novas sem perder as noites', () => {
+    const s = naEstrada(1300);
+    s.estrada.noites.falatorio = 2;
+    s.estrada.musicas.falatorio = musicaDoTrio(s, 'falatorio', TRIO);
+    const velho = JSON.parse(serializar(s));
+    velho.versaoSave = 24;
+    for (const k of ['mostra', 'resposta', 'naPraca']) delete velho.estrada[k];
+    for (const id of ['trespassos', 'virafolha', 'outramargem']) for (const k of ['noites', 'musicas', 'trios']) delete velho.estrada[k][id];
+    for (const a of velho.praca.amigos) delete a.noite;
+    const r = desserializar(JSON.stringify(velho), 0);
+    expect(r.ok && r.estado.estrada).toEqual(s.estrada);
+  });
+  it('guarda a resposta, a música de 16 compassos e a cidade do código', () => {
+    const s = naEstrada(1300);
+    s.estrada = { ...s.estrada, resposta: true, naPraca: 'delas', mostra: 'virafolha' };
+    s.estrada.noites.virafolha = 1;
+    s.estrada.musicas.virafolha = musicaDoTrio(s, 'virafolha', TRIO);
+    s.estrada.trios.virafolha = [...TRIO];
+    const r = desserializar(serializar(s), 0);
+    expect(r.ok && r.estado.estrada).toEqual(s.estrada);
+    expect(s.estrada.musicas.virafolha).toHaveLength(16);
+  });
+});
+
+describe('a noite de um amigo', () => {
+  const amigo = (cidade: CidadeId, musica: Casa[]): Amigo => ({ id: 'x', nome: 'Nina', andar: 1300, herois: [], classes: [], refroes: [], semana: 0, melhor: 0, musica: [], passou: false, noite: { cidade, trio: TRIO, musica }, superou: false }) as unknown as Amigo;
+  it('é só a praça, sem bagagem, e a meta é o aplauso da música dele', () => {
+    const s = naEstrada(1300);
+    s.classes.caminho.bruna = 'x' as never;
+    const boa = musicaDoTrio(s, 'virafolha', TRIO, 6);
+    const a = amigo('virafolha', musicaDoTrio(s, 'virafolha', TRIO, 0));
+    s.praca.amigos = [a];
+    const n = desafiarAmigo(s, a, TRIO, boa)!;
+    expect(n.rua).toBe(RUAS_POR_NOITE - 1);
+    expect(metaDaRua(n)).toBeGreaterThan(0);
+    expect(Number.isFinite(metaDaRua(n))).toBe(true);
+    expect(aplausoDoAmigo(s, { cidade: 'virafolha', trio: TRIO, musica: boa })).toBeGreaterThan(metaDaRua(n));
+    const fim = andarNoite(s, n, 500, zero);
+    expect(fim.fase).toBe('ganhou');
+    const depois = guardarNoite(s, fim);
+    expect(depois.praca.amigos[0].superou).toBe(true);
+    // não conta como noite vencida
+    expect(depois.estrada.noites.virafolha).toBe(0);
+    expect(depois.estrada.mostra).toBe('');
+  });
+  it('não começa em cidade fechada', () => {
+    const s = naEstrada(1000);
+    expect(desafiarAmigo(s, amigo('outramargem', p('marcha - - - - - - -')), TRIO, [])).toBeNull();
   });
 });

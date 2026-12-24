@@ -1,15 +1,21 @@
 // Eco de um amigo: um código curto leva nome, recorde e grupo de uma pessoa para o jogo da outra. Sem servidor.
-import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX, PAUTA_COMPASSOS } from './config';
+import { AMIGO_BONUS, AMIGOS_MAX, NOME_MAX, PAUTA_COMPASSOS, TRIO } from './config';
 import { caminhosDe } from './data/classes';
+import { FRASE_POR_ID } from './data/frases';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { limparMusica, tamanhoDaMusica } from './estrada';
 import { pautaAberta, proximaPauta } from './pauta';
 import { semanaAtual } from './semana';
-import type { Amigo, Casa, ClasseId, EventoJogo, GameState, HeroiId } from './types';
+import type { Amigo, Casa, CidadeId, ClasseId, EventoJogo, GameState, HeroiId, NoiteDeAmigo } from './types';
 
 const VERSAO_CODIGO = 1;
 /** Com a pauta logo depois da parte fixa: um byte por compasso. */
 const VERSAO_COM_MUSICA = 2;
+/** Com a noite em outra cidade depois da pauta: a cidade, o trio e os compassos. */
+const VERSAO_COM_NOITE = 3;
+/** Só acrescentar no fim, pelo mesmo motivo das casas. */
+const CIDADES_NO_CODIGO: CidadeId[] = ['falatorio', 'vidraca', 'contramao', 'trespassos', 'virafolha', 'outramargem'];
 /** O número de cada compasso no código. Só acrescentar no fim: códigos antigos continuam valendo. */
 const CASAS: Casa[] = [
   '', 'amem', 'oracao', 'marcha', 'passo', 'alvorada', 'reunir', 'assobio', 'janela', 'troco', 'trinco', 'meianota', 'vidrofino',
@@ -50,9 +56,27 @@ export function codigoDoGrupo(s: GameState, semana: number): string {
   }
   const id = (s.praca.id || '000000').match(/../g)!.map((x) => parseInt(x, 16));
   const musica = pautaAberta(s) ? proximaPauta(s).map((c) => CASAS.indexOf(c)) : [];
-  const bytes = [musica.length > 0 ? VERSAO_COM_MUSICA : VERSAO_CODIGO, ...id, ...doisBytes(recorde), ...doisBytes(grupo), ...doisBytes(semana), ...doisBytes(jogada.melhor), ...musica, ...new TextEncoder().encode(limparNome(s.praca.nome))];
+  const noite = musica.length > 0 ? noiteNoCodigo(s) : [];
+  const bytes = [noite.length > 0 ? VERSAO_COM_NOITE : musica.length > 0 ? VERSAO_COM_MUSICA : VERSAO_CODIGO, ...id, ...doisBytes(recorde), ...doisBytes(grupo), ...doisBytes(semana), ...doisBytes(jogada.melhor), ...musica, ...noite, ...new TextEncoder().encode(limparNome(s.praca.nome))];
   const tudo = [...bytes, ...doisBytes(soma(bytes))];
   return PREFIXO + btoa(String.fromCharCode(...tudo)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function noiteNoCodigo(s: GameState): number[] {
+  const { mostra, trios, musicas } = s.estrada;
+  if (mostra === '' || trios[mostra].length !== TRIO || musicas[mostra].length !== tamanhoDaMusica(mostra)) return [];
+  return [CIDADES_NO_CODIGO.indexOf(mostra), IDS_HEROIS.reduce((t, h) => t * 2 + (trios[mostra].includes(h) ? 1 : 0), 0), ...musicas[mostra].map((c) => CASAS.indexOf(c))];
+}
+
+/** A noite que veio no código, a partir de `bytes[0]`, e quantos bytes ela ocupa. */
+function lerNoite(bytes: number[]): { noite: NoiteDeAmigo | null; usou: number } {
+  const cidade = CIDADES_NO_CODIGO[bytes[0]];
+  if (!cidade) return { noite: null, usou: bytes.length };
+  const usou = 2 + tamanhoDaMusica(cidade);
+  const trio = IDS_HEROIS.filter((_, i) => Math.floor(bytes[1] / 2 ** (IDS_HEROIS.length - 1 - i)) % 2 === 1);
+  const sabe = (c: Casa) => (c !== '' && trio.includes(FRASE_POR_ID[c].heroi) ? c : '');
+  const musica = limparMusica(cidade, bytes.slice(2, usou).map((n) => sabe(CASAS[n] ?? '')));
+  return { noite: trio.length === TRIO && musica.some((c) => c !== '') ? { cidade, trio, musica } : null, usou };
 }
 
 export interface CodigoLido {
@@ -64,6 +88,7 @@ export interface CodigoLido {
   semana: number;
   melhor: number;
   musica: Casa[]; // vazia = quem mandou ainda não escreve
+  noite: NoiteDeAmigo | null;
 }
 
 /** Lê um código, mesmo no meio de uma mensagem ou de um link. Null se não houver nenhum válido. */
@@ -72,11 +97,12 @@ export function lerCodigo(texto: string): CodigoLido | null {
     try {
       const b = Array.from(atob(corpo.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
       const conteudo = b.slice(0, -2);
-      if (conteudo.length < 12 || ![VERSAO_CODIGO, VERSAO_COM_MUSICA].includes(conteudo[0]) || soma(conteudo) !== b[b.length - 2] * 256 + b[b.length - 1]) continue;
+      if (conteudo.length < 12 || ![VERSAO_CODIGO, VERSAO_COM_MUSICA, VERSAO_COM_NOITE].includes(conteudo[0]) || soma(conteudo) !== b[b.length - 2] * 256 + b[b.length - 1]) continue;
       const par = (i: number) => conteudo[i] * 256 + conteudo[i + 1];
-      const fimDaMusica = conteudo[0] === VERSAO_COM_MUSICA ? 12 + PAUTA_COMPASSOS : 12;
+      const fimDaMusica = conteudo[0] >= VERSAO_COM_MUSICA ? 12 + PAUTA_COMPASSOS : 12;
+      const { noite, usou } = conteudo[0] === VERSAO_COM_NOITE ? lerNoite(conteudo.slice(fimDaMusica)) : { noite: null, usou: 0 };
       const musica = conteudo.slice(12, fimDaMusica).map((n) => CASAS[n] ?? '');
-      const nome = limparNome(new TextDecoder().decode(Uint8Array.from(conteudo.slice(fimDaMusica))));
+      const nome = limparNome(new TextDecoder().decode(Uint8Array.from(conteudo.slice(fimDaMusica + usou))));
       const grupo = par(6);
       const herois: HeroiId[] = [];
       const classes: (ClasseId | '')[] = [];
@@ -87,7 +113,7 @@ export function lerCodigo(texto: string): CodigoLido | null {
         classes.push(caminhosDe(h)[v - 2]?.id ?? '');
       });
       if (!nome || herois.length === 0 || par(4) < 1) continue;
-      return { id: conteudo.slice(1, 4).map((n) => n.toString(16).padStart(2, '0')).join(''), nome, andar: par(4), herois, classes, semana: par(8), melhor: par(10), musica };
+      return { id: conteudo.slice(1, 4).map((n) => n.toString(16).padStart(2, '0')).join(''), nome, andar: par(4), herois, classes, semana: par(8), melhor: par(10), musica, noite };
     } catch {
       // não era um código inteiro: tenta o próximo trecho
     }
@@ -106,7 +132,9 @@ export function receberAmigo(estado: GameState, texto: string): { estado: GameSt
   const i = s.praca.amigos.findIndex((a) => a.id === c.id);
   if (i < 0 && s.praca.amigos.length >= AMIGOS_MAX) return { estado, resultado: 'cheio', nome: c.nome };
   const recorde = Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
-  const amigo: Amigo = { ...c, passou: recorde > c.andar };
+  // a mesma música de antes continua vencida
+  const superou = i >= 0 && s.praca.amigos[i].superou && JSON.stringify(s.praca.amigos[i].noite) === JSON.stringify(c.noite);
+  const amigo: Amigo = { ...c, passou: recorde > c.andar, superou };
   if (i < 0) s.praca.amigos.push(amigo);
   else s.praca.amigos[i] = amigo;
   if (!s.praca.junto) s.praca.junto = c.id;

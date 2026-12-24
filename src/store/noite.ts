@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { CidadeId, HeroiId, MoradorId, Casa, Noite } from '../game/types';
-import { aceitarAjuda, andarNoite, baterPalma, comecarNoite, escreverNaNoite, guardarNoite, partir, prepararCidade, tentarRuaDeNovo, type Palma } from '../game/estrada';
+import { aceitarAjuda, andarNoite, baterPalma, comecarNoite, desafiarAmigo, escreverNaNoite, guardarNoite, partir, prepararCidade, tentarRuaDeNovo, type Palma } from '../game/estrada';
 import { CENA_DA_CIDADE } from '../game/data/cenas-estrada';
 import { emitir } from './eventos';
 import { useJogo } from './jogo';
@@ -12,6 +12,9 @@ interface StoreNoite {
   /** O que a noite que acabou de ser vencida trouxe, para a tela do fim. */
   ganho: { primeira: boolean; nova: boolean } | null;
   sair: () => void;
+  /** O amigo cuja música a pessoa quer superar: o preparo da estrada abre para ela. */
+  desafio: string | null;
+  desafiar: (amigo: string | null) => void;
   comecar: (cidade: CidadeId, qual: number, trio: HeroiId[], escrita: Casa[]) => void;
   escrever: (casas: Casa[]) => void;
   aceitar: (id: MoradorId) => void;
@@ -27,12 +30,20 @@ export const useNoite = create<StoreNoite>((set, get) => ({
   noite: null,
   parada: false,
   ganho: null,
+  desafio: null,
+  desafiar: (desafio) => {
+    set({ desafio });
+    if (desafio) useJogo.getState().abrirPainel('estrada');
+    else useJogo.getState().abrirPraca('amigos');
+  },
   comecar: (cidade, qual, trio, escrita) => {
     const jogo = useJogo.getState();
-    const noite = comecarNoite(jogo.estado, cidade, qual, trio, escrita);
+    const { desafio } = get();
+    const amigo = jogo.estado.praca.amigos.find((a) => a.id === desafio);
+    const noite = desafio === null ? comecarNoite(jogo.estado, cidade, qual, trio, escrita) : amigo ? desafiarAmigo(jogo.estado, amigo, trio, escrita) : null;
     if (!noite) return;
     vistaEm = performance.now();
-    set({ noite, parada: false, ganho: null });
+    set({ noite, parada: false, ganho: null, desafio: null });
     useJogo.setState((s) => ({ painel: null, toasts: [], estado: partir(prepararCidade(s.estado, cidade, trio, noite.escrita), trio) }));
     jogo.salvar();
     emitir({ tipo: 'rua', como: 'comeca' });
@@ -45,7 +56,10 @@ export const useNoite = create<StoreNoite>((set, get) => ({
     useJogo.setState((s) => ({ estado: partir(prepararCidade(s.estado, noite.cidade, noite.trio, noite.escrita), []) }));
     const jogo = useJogo.getState();
     jogo.salvar();
-    if (primeira) jogo.verCena(CENA_DA_CIDADE[noite.cidade]);
+    if (primeira) {
+      jogo.verCena(CENA_DA_CIDADE[noite.cidade]);
+      if (noite.cidade === 'outramargem') useJogo.getState().lerDepois({ tipo: 'margem', id: 'margem' });
+    } else if (noite.amigo) jogo.abrirPraca('amigos');
     else jogo.abrirPainel('estrada');
   },
   escrever: (casas) => set((s) => (s.noite ? { noite: escreverNaNoite(useJogo.getState().estado, s.noite, casas) } : {})),
@@ -92,7 +106,7 @@ export function passarNoite(): void {
   if (depois.fase !== 'ganhou') return;
   const jogo = useJogo.getState();
   const antes = jogo.estado.estrada.noites[depois.cidade];
-  useNoite.setState({ ganho: { primeira: antes === 0, nova: depois.qual >= antes } });
+  useNoite.setState({ ganho: { primeira: !depois.amigo && antes === 0, nova: !depois.amigo && depois.qual >= antes } });
   jogo.guardarViagem(guardarNoite(jogo.estado, depois));
 }
 

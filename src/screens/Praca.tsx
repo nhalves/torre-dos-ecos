@@ -16,16 +16,19 @@ import type { NomeIcone } from '../game/data/icones';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { REFRAO_POR_ID } from '../game/data/refroes';
 import { TEMAS } from '../game/data/temas';
+import { CIDADE_POR_ID } from '../game/data/cidades';
+import { andarDaCidade, cidadeAberta } from '../game/estrada';
 import { finalVisto } from '../game/desafios';
 import { pautaAberta } from '../game/pauta';
 import { minutoGuardado } from '../game/reflexos';
 import { condicoesDaSemana, fragmentosDaSemana, grupoDaSemana, nomeDaTorre, semanaAtual, semanaDe, semanaLiberada, torreDaSemana, type TorreDaSemana } from '../game/semana';
-import type { Amigo, Casa, GameState } from '../game/types';
+import type { Amigo, Casa, GameState, NoiteDeAmigo } from '../game/types';
 import { arquivoDoCartao, desenharCartao, type TipoCartao } from '../praca/cartao';
 import { datasDaSemana, faltaParaVirar } from '../praca/datas';
 import { mandarTexto, mensagemDoEco } from '../praca/mandar';
 import { PODE_VIRAR_APP } from '../pwa';
 import { useEstado, useJogo, type AbaPraca, type FimDeTentativa } from '../store/jogo';
+import { useNoite } from '../store/noite';
 import { EntradaDesafios } from './Desafios';
 import { FiguraReliquia } from './Reliquias';
 
@@ -337,7 +340,7 @@ function Amigos() {
             </span>
           </button>
         </div>
-        <small className="texto-2">Quem receber vê este nome, o seu recorde e o seu grupo{pautaAberta(estado) ? ', e pode ouvir a sua música' : ''}. Mais nada.</small>
+        <small className="texto-2">Quem receber vê este nome, o seu recorde e o seu grupo{estado.estrada.mostra ? ', pode ouvir a sua música e tentar superar a da sua última cidade' : pautaAberta(estado) ? ', e pode ouvir a sua música' : ''}. Mais nada.</small>
       </form>
       {mostrar && (
         <label className="praca-copiar">
@@ -405,7 +408,28 @@ function LinhaDeAmigo({ a, junto, recorde }: { a: Amigo; junto: boolean; recorde
         {certeza ? 'Tirar?' : <Icone nome="lixeira" tam={22} />}
       </button>
       {a.musica.length > 0 && <MusicaDeAmigo nome={a.nome} casas={a.musica} />}
+      {a.noite && <NoiteDoAmigo a={a} noite={a.noite} />}
     </li>
+  );
+}
+
+/** A música que essa pessoa tocou em outra cidade, para ouvir e tentar superar. */
+function NoiteDoAmigo({ a, noite }: { a: Amigo; noite: NoiteDeAmigo }) {
+  const desafiar = useNoite((s) => s.desafiar);
+  const aberta = useJogo((s) => cidadeAberta(s.estado, noite.cidade));
+  const def = CIDADE_POR_ID[noite.cidade];
+  return (
+    <div className="praca-noite" style={{ backgroundImage: `linear-gradient(90deg, rgba(10, 26, 29, 0.94) 30%, rgba(10, 26, 29, 0.55)), url(${arte(`cidade-${noite.cidade}`)})` }}>
+      <span className="cresce">
+        <strong>{a.superou ? `Você superou a noite em ${def.nome}` : `Tocou em ${def.nome}`}</strong>
+        <small>{aberta ? (a.superou ? 'Dá para tocar de novo por gosto.' : 'A praça aplaudiu. E a sua música, junta mais?') : `Essa cidade escreve para você no andar ${andarDaCidade(noite.cidade)}.`}</small>
+      </span>
+      {aberta && (
+        <button className={`botao ${a.superou ? 'botao-sec' : 'botao-eco'}`} aria-label={`Tocar contra a música de ${a.nome} em ${def.nome}`} onClick={() => desafiar(a.id)}>
+          {a.superou ? 'De novo' : 'Superar'}
+        </button>
+      )}
+    </div>
   );
 }
 

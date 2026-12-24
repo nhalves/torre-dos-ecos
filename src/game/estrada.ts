@@ -10,7 +10,7 @@ import { IDS_HEROIS } from './data/herois';
 import { MORADORES } from './data/moradores';
 import { clonarEstado } from './estado';
 import { efeitoDoCompasso, frasesConhecidas, pautaAberta, temPausaAntes, type Efeito, type Pauta } from './pauta';
-import type { Casa, CidadeId, FraseId, GameState, HeroiId, MoradorId, Noite } from './types';
+import type { Amigo, Casa, CidadeId, FraseId, GameState, HeroiId, MoradorId, Noite, NoiteDeAmigo } from './types';
 
 // ---------- O caminho ----------
 
@@ -21,8 +21,8 @@ export const andarDaCidade = (id: CidadeId): number => ANDARES_ESTRADA[CIDADES.f
 
 export const cidadeAberta = (s: GameState, id: CidadeId): boolean => estradaAberta(s) && s.estatisticas.andarMaxHistorico >= andarDaCidade(id);
 
-/** A cidade que ainda tem noite para vencer, a mais nova primeiro. */
-export const cidadeEsperando = (s: GameState): CidadeDef | null => CIDADES.findLast((c) => cidadeAberta(s, c.id) && s.estrada.noites[c.id] === 0) ?? null;
+/** A primeira cidade do caminho em que o grupo ainda não venceu nenhuma noite. */
+export const cidadeEsperando = (s: GameState): CidadeDef | null => CIDADES.find((c) => cidadeAberta(s, c.id) && s.estrada.noites[c.id] === 0) ?? null;
 
 // ---------- Como a cidade ouve ----------
 
@@ -34,17 +34,36 @@ export interface Lugar {
   cidade: CidadeId;
   gosta: HeroiId | null;
   ajudas: readonly MoradorId[];
+  /** O que a cidade toca nos compassos dela. Sem dizer, o da praça. */
+  resposta?: Pauta;
   /** Classes e relíquias que viajaram junto. */
   bagagem: number;
 }
 
+/** A música do jeito que a cidade toca, com todas as páginas seguidas. */
+export function lida(l: Pick<Lugar, 'cidade' | 'resposta'>, escrita: Pauta): Casa[] {
+  const { paginas, escreve, aoContrario, ruas } = CIDADE_POR_ID[l.cidade];
+  const dela = l.resposta ?? ruas[RUAS_POR_NOITE - 1].resposta ?? [];
+  return Array.from({ length: paginas * PAUTA_COMPASSOS }, (_, k) => {
+    const [pagina, i] = [Math.floor(k / PAUTA_COMPASSOS), k % PAUTA_COMPASSOS];
+    if (i >= escreve) return dela[i - escreve] ?? '';
+    return escrita[pagina * PAUTA_COMPASSOS + (aoContrario ? PAUTA_COMPASSOS - 1 - i : i)] ?? '';
+  });
+}
+
+/** Quantos compassos a pauta desta cidade tem, contando os que são dela. */
+export const tamanhoDaMusica = (cidade: CidadeId): number => CIDADE_POR_ID[cidade].paginas * PAUTA_COMPASSOS;
+
+/** Onde o compasso `k` da música lida está na pauta escrita. */
+export const naEscrita = (cidade: CidadeId, k: number): number => (CIDADE_POR_ID[cidade].aoContrario ? PAUTA_COMPASSOS - 1 - k : k);
+
 /** Força de cada frase nesta rua, sobre a que ela tem na torre. `p` já é a música como a cidade lê. */
-function forcaNaRua(l: Lugar, p: Pauta, i: number): number {
+function forcaNaRua(l: Lugar, p: Pauta, i: number, outra: Pauta): number {
   const id = p[i];
   if (id === '') return 1;
   const { heroi } = FRASE_POR_ID[id];
   const tem = (m: MoradorId) => l.ajudas.includes(m);
-  let f = CIDADE_POR_ID[l.cidade].ouvir(p, i, temPausaAntes(p, i));
+  let f = CIDADE_POR_ID[l.cidade].ouvir(p, i, temPausaAntes(p, i), outra);
   if (heroi === l.gosta) f *= RUA_FAVORITO;
   if (tem('menino') && ehGrave(heroi)) f *= 1 + MORADOR_ALTURA;
   if (tem('moca') && !ehGrave(heroi)) f *= 1 + MORADOR_ALTURA;
@@ -56,40 +75,45 @@ function forcaNaRua(l: Lugar, p: Pauta, i: number): number {
   return f;
 }
 
-/** O que o compasso `i` da música lida faz nesta rua. O dano aqui é aplauso. */
-export const compassoNaRua = (l: Lugar, lida: Pauta, i: number, voltas = 0): Efeito => efeitoDoCompasso(lida, i, NIVEIS, voltas, undefined, (p, j) => forcaNaRua(l, p, j));
+/** O que o compasso `k` da música lida faz nesta rua. O dano aqui é aplauso. */
+export function compassoNaRua(l: Lugar, tudo: Pauta, k: number, voltas = 0): Efeito {
+  const pagina = (n: number) => tudo.slice(n * PAUTA_COMPASSOS, (n + 1) * PAUTA_COMPASSOS);
+  const qual = Math.floor(k / PAUTA_COMPASSOS);
+  const paginas = tudo.length / PAUTA_COMPASSOS;
+  const outra = paginas > 1 ? pagina((qual + 1) % paginas) : [];
+  return efeitoDoCompasso(pagina(qual), k % PAUTA_COMPASSOS, NIVEIS, voltas, undefined, (p, j) => forcaNaRua(l, p, j, outra));
+}
 
 /** Aplauso de um compasso: as pessoas batem palma até na pausa. */
 const aplausoDe = (l: Lugar, e: Efeito) => (1 + e.dano) * l.bagagem;
 
 /** Aplauso médio da volta inteira. `escrita` é a pauta do jeito que a pessoa vê. */
 export function valorNaRua(l: Lugar, escrita: Pauta, voltas = 0): number {
-  const lida = CIDADE_POR_ID[l.cidade].ler(escrita);
-  return lida.reduce((t, _, i) => t + aplausoDe(l, compassoNaRua(l, lida, i, voltas)), 0) / lida.length;
+  const tudo = lida(l, escrita);
+  return tudo.reduce((t, _, k) => t + aplausoDe(l, compassoNaRua(l, tudo, k, voltas)), 0) / tudo.length;
 }
 
 /** Quanto cada compasso escrito rende aqui, na ordem em que a pessoa escreveu. */
 export function aplausoPorCompasso(l: Lugar, escrita: Pauta, voltas = 0): number[] {
-  const { ler } = CIDADE_POR_ID[l.cidade];
-  const lida = ler(escrita);
-  return ler(lida.map((_, i) => aplausoDe(l, compassoNaRua(l, lida, i, voltas))));
+  const tudo = lida(l, escrita);
+  return tudo.map((_, i) => aplausoDe(l, compassoNaRua(l, tudo, naEscrita(l.cidade, i), voltas)));
 }
 
 export function bagagem(s: GameState, trio: readonly HeroiId[]): number {
   return 1 + CIDADE_CLASSE * trio.filter((h) => s.classes.caminho[h] !== '').length + CIDADE_RELIQUIA * s.reliquias.usando.length;
 }
 
-export const lugarDaNoite = (s: GameState, n: Pick<Noite, 'cidade' | 'trio' | 'rua' | 'ajudas'>): Lugar => ({ cidade: n.cidade, gosta: ruaDe(n).gosta, ajudas: n.ajudas, bagagem: bagagem(s, n.trio) });
+export const lugarDaNoite = (s: GameState, n: Pick<Noite, 'cidade' | 'trio' | 'rua' | 'ajudas' | 'amigo'>): Lugar => ({ cidade: n.cidade, gosta: ruaDe(n).gosta, ajudas: n.ajudas, resposta: ruaDe(n).resposta, bagagem: n.amigo ? 1 : bagagem(s, n.trio) });
 
 export const ruaDe = (n: Pick<Noite, 'cidade' | 'rua'>): Rua => CIDADE_POR_ID[n.cidade].ruas[n.rua];
 
 /** Aplauso médio por compasso que a rua pede. */
-export const pedeARua = (cidade: CidadeId, qual: number, rua: number): number => CIDADE_POR_ID[cidade].medida * NOITE_PEDE[qual] * RUA_PEDE[rua];
+export const pedeARua = (cidade: CidadeId, qual: number, rua: number): number => (CIDADE_POR_ID[cidade].ruas[rua].medida ?? CIDADE_POR_ID[cidade].medida) * NOITE_PEDE[qual] * RUA_PEDE[rua];
 
 const compassosDaRua = (rua: number) => (rua === RUAS_POR_NOITE - 1 ? PRACA_COMPASSOS : RUA_COMPASSOS);
 
 /** Aplauso que enche a barra desta rua. */
-export const metaDaRua = (n: Pick<Noite, 'cidade' | 'qual' | 'rua'>): number => pedeARua(n.cidade, n.qual, n.rua) * compassosDaRua(n.rua);
+export const metaDaRua = (n: Pick<Noite, 'cidade' | 'qual' | 'rua' | 'amigo'>): number => n.amigo?.meta ?? pedeARua(n.cidade, n.qual, n.rua) * compassosDaRua(n.rua);
 
 // ---------- A música que o grupo escreve ----------
 
@@ -99,10 +123,12 @@ export const frasesDoTrio = (s: GameState, trio: readonly HeroiId[]): FraseId[] 
 /** Sem a pessoa, o grupo reveza as frases que sabe e muda só o que mais incomoda a cidade. */
 export function musicaDoTrio(s: GameState, cidade: CidadeId, trio: readonly HeroiId[], mudancas = GRUPO_MUDANCAS): Casa[] {
   const sabe = frasesDoTrio(s, trio);
-  if (sabe.length === 0) return Array<Casa>(PAUTA_COMPASSOS).fill('');
+  const { escreve } = CIDADE_POR_ID[cidade];
+  const tamanho = tamanhoDaMusica(cidade);
+  if (sabe.length === 0) return Array<Casa>(tamanho).fill('');
   const deles = trio.map((h) => sabe.filter((id) => FRASE_POR_ID[id].heroi === h)).filter((l) => l.length > 0);
-  let atual: Casa[] = Array.from({ length: PAUTA_COMPASSOS }, (_, i) => {
-    if (i % 4 === 0) return '';
+  let atual: Casa[] = Array.from({ length: tamanho }, (_, i) => {
+    if (i % 4 === 0 || i % PAUTA_COMPASSOS >= escreve) return '';
     const k = i - 1 - Math.floor(i / 4);
     const l = deles[k % deles.length];
     return l[Math.floor(k / deles.length) % l.length];
@@ -117,6 +143,7 @@ function melhorTroca(l: Lugar, p: Casa[], sabe: readonly FraseId[]): Casa[] | nu
   let melhor: Casa[] | null = null;
   let valor = valorNaRua(l, p) + 1e-9;
   for (let i = 0; i < p.length; i++) {
+    if (i % PAUTA_COMPASSOS >= CIDADE_POR_ID[l.cidade].escreve) continue;
     for (const c of ['', ...sabe] as Casa[]) {
       if (c === p[i]) continue;
       const nova = p.map((x, j) => (j === i ? c : x));
@@ -135,24 +162,43 @@ export const noiteDaVez = (s: GameState, cidade: CidadeId): number => Math.min(N
 // nível não conta: logo depois de um recomeço a pessoa também pode viajar
 const trioValido = (trio: readonly HeroiId[]) => trio.length === TRIO && new Set(trio).size === TRIO && trio.every((h) => IDS_HEROIS.includes(h));
 
+const VAZIA: Omit<Noite, 'cidade' | 'trio' | 'escrita' | 'amigo'> = { qual: 0, tocando: [], fase: 'toca', rua: 0, aplauso: 0, resta: 0, posicao: 0, voltas: 0, ajudas: [], oferta: [], palma: 0, palmaVem: 0, palmas: 0, compassos: 0 };
+
 export function comecarNoite(s: GameState, cidade: CidadeId, qual: number, trio: readonly HeroiId[], escrita: Pauta): Noite | null {
   if (s.tentativa || s.camaras.luta || !cidadeAberta(s, cidade) || qual > noiteDaVez(s, cidade) || qual < 0 || !trioValido(trio)) return null;
-  const n: Noite = { cidade, qual, trio: [...trio], escrita: limpar(s, trio, escrita), tocando: [], fase: 'toca', rua: 0, aplauso: 0, resta: 0, posicao: 0, voltas: 0, ajudas: [], oferta: [], palma: 0, palmaVem: 0, palmas: 0, compassos: 0 };
-  return entrarNaRua(n, 0);
+  return entrarNaRua({ ...VAZIA, cidade, qual, trio: [...trio], escrita: limpar(s, cidade, trio, escrita), amigo: null }, 0);
 }
 
-/** Só fica na pauta o que o trio sabe tocar. */
-export function limpar(s: GameState, trio: readonly HeroiId[], p: Pauta): Casa[] {
-  const sabe = frasesDoTrio(s, trio);
-  return Array.from({ length: PAUTA_COMPASSOS }, (_, i) => {
-    const c = p[i] ?? '';
-    return c === '' || sabe.includes(c) ? c : '';
-  });
+// ---------- A noite de um amigo ----------
+
+/** Quanto aplauso a música dele junta na praça da cidade, sem palma e sem ajuda. */
+export function aplausoDoAmigo(s: GameState, { cidade, trio, musica }: NoiteDeAmigo): number {
+  let n = entrarNaRua({ ...VAZIA, cidade, trio, escrita: musica, amigo: { id: '', nome: '', meta: Infinity } }, RUAS_POR_NOITE - 1);
+  // com a Meia nota a praça demora mais para dormir
+  for (let i = 0; i < PRACA_COMPASSOS * 4 && n.fase === 'toca'; i++) n = andarNoite(s, n, COMPASSO_CIDADE_S);
+  return n.aplauso;
 }
+
+/** Só a praça, com a mesma bagagem para os dois: vence quem escreveu melhor. */
+export function desafiarAmigo(s: GameState, a: Amigo, trio: readonly HeroiId[], escrita: Pauta): Noite | null {
+  if (s.tentativa || s.camaras.luta || !a.noite || !cidadeAberta(s, a.noite.cidade) || !trioValido(trio)) return null;
+  const { cidade } = a.noite;
+  return entrarNaRua({ ...VAZIA, cidade, trio: [...trio], escrita: limpar(s, cidade, trio, escrita), amigo: { id: a.id, nome: a.nome, meta: aplausoDoAmigo(s, a.noite) } }, RUAS_POR_NOITE - 1);
+}
+
+/** Só fica na pauta o que o trio sabe tocar, nos compassos que são da pessoa. */
+export function limpar(s: GameState, cidade: CidadeId, trio: readonly HeroiId[], p: Pauta): Casa[] {
+  const sabe = frasesDoTrio(s, trio);
+  return limparMusica(cidade, p.map((c) => (c === '' || sabe.includes(c) ? c : '')));
+}
+
+/** Os compassos que são da cidade ficam vazios na pauta da pessoa. */
+export const limparMusica = (cidade: CidadeId, p: Pauta): Casa[] => Array.from({ length: tamanhoDaMusica(cidade) }, (_, i) => (i % PAUTA_COMPASSOS < CIDADE_POR_ID[cidade].escreve ? (p[i] ?? '') : ''));
 
 function entrarNaRua(n: Noite, rua: number): Noite {
   const tem = (m: MoradorId) => n.ajudas.includes(m);
-  const nova: Noite = { ...n, rua, fase: 'toca', posicao: 0, voltas: 0, palma: 0, palmaVem: 0, palmas: 0, compassos: 0, oferta: [], tocando: CIDADE_POR_ID[n.cidade].ler(n.escrita) };
+  const nova: Noite = { ...n, rua, fase: 'toca', posicao: 0, voltas: 0, palma: 0, palmaVem: 0, palmas: 0, compassos: 0, oferta: [], tocando: [] };
+  nova.tocando = lida({ cidade: n.cidade, resposta: ruaDe(nova).resposta }, n.escrita);
   nova.resta = compassosDaRua(rua) + (tem('relojoeiro') ? MORADOR_RELOJOEIRO : 0);
   nova.aplauso = tem('carteiro') ? metaDaRua(nova) * MORADOR_CARTEIRO : 0;
   return nova;
@@ -160,8 +206,11 @@ function entrarNaRua(n: Noite, rua: number): Noite {
 
 export const compassoDaNoite = (n: Noite): number => Math.min(PAUTA_COMPASSOS - 1, Math.floor(n.posicao + 1e-9));
 
+/** O mesmo, contando as páginas: a volta par toca a frente, e a ímpar, o verso. */
+export const compassoLido = (n: Noite): number => (Math.floor(n.compassos / PAUTA_COMPASSOS) % CIDADE_POR_ID[n.cidade].paginas) * PAUTA_COMPASSOS + compassoDaNoite(n);
+
 /** Onde o compasso que soa está na pauta escrita. */
-export const compassoEscrito = (n: Noite): number => (n.cidade === 'contramao' ? PAUTA_COMPASSOS - 1 - compassoDaNoite(n) : compassoDaNoite(n));
+export const compassoEscrito = (n: Noite): number => naEscrita(n.cidade, compassoLido(n));
 
 /** Passa `dt` segundos. Devolve outra noite; a pausa e as escolhas param o relógio. */
 export function andarNoite(s: GameState, antes: Noite, dt: number, sorte: () => number = Math.random): Noite {
@@ -172,7 +221,7 @@ export function andarNoite(s: GameState, antes: Noite, dt: number, sorte: () => 
   const meta = metaDaRua(n);
   while (falta > 1e-9) {
     const i = compassoDaNoite(n);
-    const e = compassoNaRua(l, n.tocando, i, n.voltas);
+    const e = compassoNaRua(l, n.tocando, compassoLido(n), n.voltas);
     const passo = Math.min(falta, i + 1 - n.posicao, e.relogio > 0 ? n.resta / e.relogio : Infinity);
     n.aplauso += passo * aplausoDe(l, e) * (1 + n.palma);
     n.resta = Math.max(0, n.resta - passo * e.relogio);
@@ -193,7 +242,7 @@ export function andarNoite(s: GameState, antes: Noite, dt: number, sorte: () => 
 
 /** Na virada entra o que a pessoa mudou (rascunho mutável). */
 function virarVolta(n: Noite): void {
-  const nova = CIDADE_POR_ID[n.cidade].ler(n.escrita);
+  const nova = lida({ cidade: n.cidade, resposta: ruaDe(n).resposta }, n.escrita);
   const igual = nova.every((c, i) => c === n.tocando[i]);
   n.posicao = 0;
   n.voltas = igual ? Math.min(JANELA_VOLTAS_MAX, n.voltas + 1) : 0;
@@ -219,7 +268,7 @@ export const tentarRuaDeNovo = (n: Noite): Noite => (n.fase === 'perdeu' ? entra
 
 /** Muda a pauta. A volta que está soando termina antes; parado na rua, já vale. */
 export function escreverNaNoite(s: GameState, n: Noite, escrita: Pauta): Noite {
-  return { ...n, escrita: limpar(s, n.trio, escrita) };
+  return { ...n, escrita: limpar(s, n.cidade, n.trio, escrita) };
 }
 
 // ---------- A palma ----------
@@ -235,7 +284,7 @@ export function baterPalma(n: Noite, atraso = 0): { noite: Noite; palma: Palma }
   const cedo = d < 0;
   if (n.fase !== 'toca' || Math.abs(d) > PALMA_JANELA_S || (cedo ? n.palmaVem : n.palma) !== 0) return { noite: n, palma: 'fora' };
   const palma: Palma = Math.abs(d) <= PALMA_JANELA_PERFEITA_S ? 'perfeita' : 'boa';
-  const qual = (compassoDaNoite(n) + (cedo ? 1 : 0)) % PAUTA_COMPASSOS;
+  const qual = (compassoLido(n) + (cedo ? 1 : 0)) % n.tocando.length;
   const forca = (palma === 'perfeita' ? PALMA_PERFEITA : PALMA_BOA) * (n.ajudas.includes('sapateiro') ? 2 : 1) * (n.tocando[qual] === 'alvorada' ? 2 : 1);
   return { noite: { ...n, [cedo ? 'palmaVem' : 'palma']: forca, palmas: n.palmas + 1 }, palma };
 }
@@ -270,6 +319,13 @@ export function guardarNoite(estado: GameState, n: Noite): GameState {
   const s = clonarEstado(estado);
   s.estrada.musicas[n.cidade] = [...n.escrita];
   s.estrada.trios[n.cidade] = [...n.trio];
-  if (n.fase === 'ganhou') s.estrada.noites[n.cidade] = Math.max(s.estrada.noites[n.cidade], n.qual + 1);
+  if (n.fase !== 'ganhou') return s;
+  if (n.amigo) {
+    const a = s.praca.amigos.find((x) => x.id === n.amigo?.id);
+    if (a) a.superou = true;
+    return s;
+  }
+  s.estrada.noites[n.cidade] = Math.max(s.estrada.noites[n.cidade], n.qual + 1);
+  s.estrada.mostra = n.cidade;
   return s;
 }

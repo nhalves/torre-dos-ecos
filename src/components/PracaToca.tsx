@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte, prepararArte } from '../arte';
-import { chaveDaPauta, ensaiar, pautaDaChave } from '../audio/som';
+import { chaveDaPauta, ensaiar, pautaDaChave, type Voz } from '../audio/som';
 import { COMPASSO_S, PAUTA_COMPASSOS } from '../game/config';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { IDS_HEROIS } from '../game/data/herois';
@@ -21,7 +21,7 @@ export function PracaToca() {
   const casas = pautaDaChave(chave);
   const mudo = useJogo((s) => s.estado.configuracoes.volumeMusica <= 0);
   const [quadro, setQuadro] = useState<'toca' | 'fim'>('toca');
-  const vez = useVolta(chave, quadro === 'toca', () => setQuadro('fim'));
+  const vez = useVolta(chave, 'grupo', quadro === 'toca', () => setQuadro('fim'));
   const ref = useFocoPreso<HTMLDivElement>();
   useVoltarFecha(true, fechar);
   useEffect(() => prepararArte(['praca-festa', 'chefe-plateia-cidade', 'chefe-silencio', 'regente-sem-coroa']), []);
@@ -71,6 +71,7 @@ export function PracaToca() {
               </span>
             </li>
           </ul>
+          <QualNaVila />
           <button className="botao botao-eco botao-largo" onClick={fechar}>
             Voltar para a torre
           </button>
@@ -80,14 +81,33 @@ export function PracaToca() {
   );
 }
 
+/** Depois que Outra Margem responde, a Vila tem duas músicas para tocar. */
+export function QualNaVila() {
+  const { resposta, naPraca } = useJogo((s) => s.estado.estrada);
+  const tocar = useJogo((s) => s.tocarNaPraca);
+  if (!resposta) return null;
+  return (
+    <div className="qual-na-vila">
+      <span id="qual-na-vila">Na Vila toca</span>
+      <div className="seletor" role="group" aria-labelledby="qual-na-vila">
+        {([['nossa', 'A de vocês'], ['delas', 'A de Outra Margem']] as const).map(([id, nome]) => (
+          <button key={id} className={naPraca === id ? 'ativo' : ''} aria-pressed={naPraca === id} onClick={() => tocar(id)}>
+            {nome}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Toca a música uma vez e avisa quando termina. Conta pelo relógio: sem som, a cena anda igual. */
-function useVolta(chave: string, toca: boolean, aoFim: () => void): number {
+export function useVolta(chave: string, voz: Voz, toca: boolean, aoFim: () => void): number {
   const [vez, setVez] = useState(0);
   const fim = useRef(aoFim);
   fim.current = aoFim;
   useEffect(() => {
     if (!toca) return;
-    ensaiar(pautaDaChave(chave));
+    ensaiar(pautaDaChave(chave), voz);
     const inicio = performance.now();
     const id = window.setInterval(() => {
       const agora = Math.floor((performance.now() - inicio) / 1000 / COMPASSO_S);
@@ -98,6 +118,6 @@ function useVolta(chave: string, toca: boolean, aoFim: () => void): number {
       window.clearInterval(id);
       ensaiar(null);
     };
-  }, [toca, chave]);
+  }, [toca, chave, voz]);
   return vez;
 }

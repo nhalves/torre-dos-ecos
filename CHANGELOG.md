@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 5.1 · Outra Margem
+- Mais três cidades na estrada. Três Passos (1200) dança: só o 1º, o 4º e o 7º compasso soam fortes. Vira-Folha (1250) pede duas folhas de música e vira a página a cada volta. Em Outra Margem (1300) você escreve quatro compassos e cada rua responde com outros quatro.
+- Três costumes novos para a torre: compassos mais fortes na sua pauta, troca automática de pauta no concerto e pausas que também dão dano.
+- A estrada tem um final. Depois da sua noite em Outra Margem, quem toca são eles. A música vem para casa, e você escolhe qual das duas a Vila toca.
+- **Noite de amigo:** o código da Praça agora leva a música da sua última cidade. Quem recebe pode tocar na mesma praça e tentar superar você. Códigos antigos continuam valendo.
+- Entre uma rua e outra a pauta já mostra quanto a música rende na próxima.
+- Conserto: perto do andar 1760, ou antes com muitos Ecos, os monstros paravam de dar ouro e a subida travava de vez.
+- Quatro conversas novas e três conquistas.
+
 ## 5.0 · A estrada
 - As cidades de fora ouviram a sua música e mandaram cartas. A partir do recorde 900, a Vila tem a entrada da **estrada**. Você escolhe três heróis, escreve uma música para a cidade e toca a noite na rua, enquanto os outros seguem na torre.
 - Três cidades, e cada uma escuta de um jeito. Em Falatório (900) a pausa atrapalha. Em Vidraça (1000) os instrumentos graves tocam baixinho. Contramão (1100) lê a pauta do fim para o começo.

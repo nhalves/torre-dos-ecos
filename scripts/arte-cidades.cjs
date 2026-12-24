@@ -99,3 +99,4 @@ module.exports = ({ gd, grad, rr, fog, grain }) => {
   };
   return { lugares, plateias, moradores };
 };
+module.exports.pecas = { PELES, roupa, balao, rabisco, cabelos, oculos };

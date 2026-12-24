@@ -1,3 +1,4 @@
+import { MUSICA_DA_MARGEM } from '../game/data/cenas-estrada';
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { chaveDaPauta, ensaiar, pautaDaChave } from '../audio/som';
@@ -34,15 +35,16 @@ const FIGURA = { w: 320 * 0.86, h: 330 * 0.86, base: 292 * 0.86 };
 
 /** Na Vila toca a música que a cidade adotou, menos durante um chefe ou com outra tela por cima. */
 function useMusicaDaCidade(): boolean {
-  const chave = useJogo((s) => chaveDaPauta(s.estado.musica.daCidade));
+  const delas = useJogo((s) => s.estado.estrada.naPraca === 'delas');
+  const chave = useJogo((s) => chaveDaPauta(delas ? MUSICA_DA_MARGEM : s.estado.musica.daCidade));
   const livre = useJogo((s) => musicaToca(s.estado) && s.estado.combate.chefeTempoRestante === null && s.painel === null && s.leitura === null);
   const viajando = useNoite((s) => s.noite !== null);
   const toca = livre && !viajando && chave !== '';
   useEffect(() => {
     if (!toca) return;
-    ensaiar(pautaDaChave(chave));
+    ensaiar(pautaDaChave(chave), delas ? 'margem' : 'grupo');
     return () => ensaiar(null);
-  }, [toca, chave]);
+  }, [toca, chave, delas]);
   return chave !== '';
 }
 
@@ -113,7 +115,7 @@ export function TelaVila() {
           )}
         </div>
         {temMusica && (
-          <button className="vila-cancao" aria-label="Ouvir a praça tocar a sua música" onClick={() => lerDeNovo({ tipo: 'praca', id: 'praca' })}>
+          <button className="vila-cancao" aria-label={estado.estrada.naPraca === 'delas' ? 'Ouvir a música de Outra Margem' : 'Ouvir a praça tocar a sua música'} onClick={() => lerDeNovo(estado.estrada.naPraca === 'delas' ? { tipo: 'margem', id: 'margem' } : { tipo: 'praca', id: 'praca' })}>
             <Icone nome="nota" tam={26} />
           </button>
         )}

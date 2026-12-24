@@ -1,4 +1,4 @@
-import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO } from './config';
+import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO, OURO_MAXIMO } from './config';
 import { vilaParada } from './condicoes';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
 import { custoN, oferta, type Oferta } from './custos';
@@ -31,7 +31,7 @@ export function calcularOuroPorSegundo(s: GameState): number {
   let total = 0;
   for (const c of CONSTRUCOES) total += producaoBase(c.id, s.construcoes[c.id]);
   const r = total * multOuroGlobal(s);
-  return Number.isFinite(r) && r > 0 ? r : 0;
+  return r > 0 ? Math.min(OURO_MAXIMO, r) : 0;
 }
 
 export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {

@@ -94,7 +94,7 @@ export function musicaInicial(): Musica {
 
 export function estradaInicial(): Estrada {
   const porCidade = <T>(v: () => T) => Object.fromEntries(CIDADES.map((c) => [c.id, v()])) as Record<CidadeId, T>;
-  return { noites: porCidade(() => 0), musicas: porCidade((): Casa[] => []), trios: porCidade((): HeroiId[] => []), fora: [] };
+  return { noites: porCidade(() => 0), musicas: porCidade((): Casa[] => []), trios: porCidade((): HeroiId[] => []), mostra: '', resposta: false, naPraca: 'nossa', fora: [] };
 }
 
 export function pracaInicial(): Praca {

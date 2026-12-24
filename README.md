@@ -62,7 +62,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **Seis instrumentos** | Chefes a partir do andar 350 guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
 | **Sua música** | Depois do andar 600 você escreve a música da luta em oito compassos. São 24 frases, e a ordem delas muda o que acontece |
 | **Concertos** | Seis plateias com um pedido no lugar do chefe, e depois em dupla. A barra é de aplauso, e quem agrada aprende frases novas |
-| **A estrada** | Três cidades que escutam cada uma de um jeito. Leve três heróis, escreva uma música para elas e toque cinco ruas antes de a noite acabar |
+| **A estrada** | Seis cidades que escutam cada uma de um jeito. Leve três heróis, escreva uma música para elas e toque cinco ruas antes de a noite acabar |
 | **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
 | **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
 | **Ecos de amigos** | Mande um código e o seu grupo luta como fantasma na torre de outra pessoa. Sem conta |
@@ -113,7 +113,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">O final da turnê</td>
 </tr>
 <tr>
-<td><img src="docs/imagens/estrada.webp" alt="O mapa da estrada com as três cidades"></td>
+<td><img src="docs/imagens/estrada.webp" alt="O mapa da estrada"></td>
 <td><img src="docs/imagens/noite.webp" alt="Uma noite em Vidraça, a cidade de vidro"></td>
 <td><img src="docs/imagens/moradores.webp" alt="Três moradores oferecem ajuda entre uma rua e outra"></td>
 </tr>

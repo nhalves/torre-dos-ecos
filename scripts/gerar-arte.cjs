@@ -204,9 +204,10 @@ S['sino-festa']=[...S['sino-inteiro'].slice(0,3),()=>S['sino-inteiro'][3]().repl
 // ---------- as plateias dos concertos ----------
 {const B=require('./arte-plateias.cjs')({gd});for(const k in B)S['chefe-plateia-'+k]=[720,620,.86,()=>`<g transform="translate(360 556) scale(.9)">${B[k]()}</g>`];}
 // ---------- a estrada: as cidades, quem ouve lá e a gente que ajuda ----------
-{const B=require('./arte-cidades.cjs')({gd,grad,rr,fog,grain});
+for(const arq of ['./arte-cidades.cjs','./arte-cidades-2.cjs']){const B=require(arq)({gd,grad,rr,fog,grain});
 for(const k in B.lugares)S['cidade-'+k]=[1200,900,.82,B.lugares[k]];
 for(const k in B.plateias)S['chefe-cidade-'+k]=[720,620,.86,()=>`<g transform="translate(360 562) scale(.86)">${B.plateias[k]()}</g>`];
+for(const k in B.cenas||{})S[k]=[1200,900,.82,B.cenas[k]];
 for(const k in B.moradores)S['morador-'+k]=[260,260,.88,()=>`<g transform="translate(130 128)">${B.moradores[k]()}</g>`];}
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
 for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma|leva|porta-(?!arma))/.test(k)?.8:/^vila-/.test(k)?.85:1;

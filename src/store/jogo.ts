@@ -53,6 +53,7 @@ import { CLASSE_POR_ID } from '../game/data/classes';
 import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
+import { CENA_DA_VOLTA } from '../game/data/cenas-estrada';
 import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
 import { PODE_VIRAR_APP } from '../pwa';
@@ -65,7 +66,7 @@ export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refr
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'praca';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'praca' | 'margem';
   id: string;
 }
 
@@ -137,6 +138,10 @@ interface StoreJogo {
   verCena: (id: string) => void;
   /** Lembra o trio e a pauta de uma cidade. */
   prepararCidade: (cidade: CidadeId, trio: HeroiId[], casas: Casa[]) => void;
+  /** A outra margem já respondeu: a Vila passa a tocar a música dela. */
+  ouvirMargem: () => void;
+  /** Qual das duas músicas a Vila toca. */
+  tocarNaPraca: (qual: 'nossa' | 'delas') => void;
   /** O que uma noite na estrada deixou. */
   guardarViagem: (estado: GameState) => void;
   /** O minuto inteiro passou. */
@@ -342,6 +347,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
       set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'abertura'] } }));
       get().salvar();
     }
+    if (get().leitura?.tipo === 'margem' && !get().estado.cenas.includes(CENA_DA_VOLTA)) {
+      get().ouvirMargem();
+      get().verCena(CENA_DA_VOLTA);
+    }
     const viuFinal = get().leitura?.tipo === 'final' && !get().estado.cenas.includes('final');
     set((s) => ({ leitura: s.filaLeitura[0] ?? null, filaLeitura: s.filaLeitura.slice(1), estado: esperarDeNovo(s.estado) }));
     if (!viuFinal) return;
@@ -356,6 +365,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   prepararCidade: (cidade, trio, casas) => {
     set((s) => ({ estado: prepararCidade(s.estado, cidade, trio, casas) }));
+    get().salvar();
+  },
+  ouvirMargem: () => {
+    if (get().estado.estrada.resposta) return;
+    set((s) => ({ estado: { ...s.estado, estrada: { ...s.estado.estrada, resposta: true, naPraca: 'delas' } } }));
+    get().salvar();
+  },
+  tocarNaPraca: (qual) => {
+    set((s) => ({ estado: { ...s.estado, estrada: { ...s.estado.estrada, naPraca: s.estado.estrada.resposta ? qual : 'nossa' } } }));
     get().salvar();
   },
   guardarViagem: (estado) => {
