@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro) · [5.4](#versão-54--quem-espera-também-sobe)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -362,3 +362,11 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **A peça nova herda as melhorias.** Com peças até +30, uma Lendária recém-achada perdia para a Épica melhorada.
 - Fora das câmaras, dos desafios e da torre da semana.
 - Save versão 27: campo `combate.teatro` e estatística `decor`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v27`.
+
+## Versão 5.4 — Quem espera também sobe
+- **O jogo castigava quem joga com calma.** Em 14 h simuladas, tocar na boa hora chegava ao andar 823 e tocar a cada hora, ao 330. Com a espera, o segundo chega ao 773 e o primeiro ao 830. Tocando a cada 2 h, de 190 para 490.
+- **Só soma, nunca tira.** A outra ideia medida cortava pela metade os Ecos de quem toca cedo; ela pune quem segue o aviso do próprio jogo.
+- **Limite em ×5.** Com ×4 quem toca a cada hora chegava ao 580 em uma partida que dá 770 com ×5; com ×8 não houve ganho claro a mais nesse ritmo.
+- **Depois do andar 500 a diferença ainda existe:** em 10 h a partir do 480, 710 tocando a cada hora contra 1201 na boa hora.
+- **A primeira subida fica de fora**, para não mudar o começo do jogo.
+- Sem campo novo no save: a conta usa `alemDoRecordeS`, da 5.2.

@@ -64,3 +64,6 @@ export function formatarPercentual(fracao: number): string {
   const casas = p >= 100 || p % 1 === 0 ? 0 : 1;
   return `${comVirgula(p.toFixed(casas))}%`;
 }
+
+/** "×2,4", sem arredondar para cima. */
+export const formatarVezes = (v: number): string => `×${comVirgula((Math.floor(v * 10 + 1e-9) / 10).toFixed(1)).replace(/,0$/, '')}`;

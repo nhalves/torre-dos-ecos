@@ -514,6 +514,8 @@ export const VOLTA_COM_JANELA_S = 10 * 60; // antes disso, o ouro entra sozinho 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;
 export const SINO_BOA_HORA_S = 600; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
+export const ESPERA_POR_HORA = 3; // depois da boa hora, cada hora de luta soma isto ao multiplicador de Ecos da subida
+export const ESPERA_MAX = 5; // e para aqui, 80 minutos depois
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;

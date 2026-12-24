@@ -390,7 +390,7 @@ Os Ecos compram notas na **Partitura**, em quatro caminhos:
 
 Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez, até você forjar o segundo com Bronze. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
 
-**Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Ficar horas na mesma subida rende bem menos do que recomeçar.
+**Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu. Depois do ×5, esperar não aumenta mais.
 
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 

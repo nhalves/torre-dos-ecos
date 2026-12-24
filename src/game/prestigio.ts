@@ -1,6 +1,8 @@
 import {
   ANDAR_PRESTIGIO,
   ANDARES_SALTO,
+  ESPERA_MAX,
+  ESPERA_POR_HORA,
   MEMORIA_BONUS_ECOS,
   OURO_HERANCA_BASE,
   OURO_INICIAL,
@@ -8,6 +10,7 @@ import {
   PRESTIGIO_ANDAR_DESCONTO,
   PRESTIGIO_DIVISOR,
   PRESTIGIO_EXPOENTE,
+  SINO_BOA_HORA_S,
 } from './config';
 import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
@@ -37,9 +40,18 @@ export function ecosPorAndar(andarMax: number): number {
   return Number.isFinite(r) && r > 0 ? r : 0;
 }
 
-/** Ecos de quem tocar o Sino tendo chegado a este andar, com o bônus das memórias do Céu Partido. */
+/**
+ * Quantas vezes valem os Ecos de quem segue subindo depois da boa hora. Só soma, nunca tira.
+ * Fica em 1 na primeira subida, que já tem o próprio ritmo, e nos desafios, que têm metas próprias.
+ */
+export function multDaEspera(s: GameState): number {
+  if (s.refroes.recorde < ANDAR_PRESTIGIO || s.desafio !== '') return 1;
+  return Math.min(ESPERA_MAX, 1 + (Math.max(0, s.alemDoRecordeS - SINO_BOA_HORA_S) / 3600) * ESPERA_POR_HORA);
+}
+
+/** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes e o da espera. */
 function ecosNoAndar(s: GameState, andar: number): number {
-  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s));
+  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {

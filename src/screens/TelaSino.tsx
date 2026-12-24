@@ -4,9 +4,10 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Sino } from '../components/Sino';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_PRESTIGIO, ECO_ALCANCE, NIVEIS_PARA_SOLO } from '../game/config';
+import { ANDAR_PRESTIGIO, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
+import { formatarVezes } from '../game/format';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
@@ -88,7 +89,7 @@ export function TelaSino() {
         {liberado ? (
           <button className="melhor pode" onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
-              <small>{hora?.fase === 'boa' ? 'Boa hora para recomeçar' : 'Recomeçar mais forte'}</small>
+              <small>{hora?.fase === 'boa' ? (hora.vezes >= 1.1 ? `Boa hora: Ecos ${formatarVezes(hora.vezes)}` : 'Boa hora para recomeçar') : 'Recomeçar mais forte'}</small>
               Tocar o Sino
             </span>
             <span className="melhor-custo">
@@ -164,15 +165,28 @@ export function TelaSino() {
 /** Diz se já vale recomeçar. Sem isto, esperar por mais Ecos parece sempre a melhor escolha. */
 function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
   const boa = hora.fase === 'boa';
+  const recorde = useJogo((s) => s.estado.refroes.recorde);
+  const espera = boa && recorde >= ANDAR_PRESTIGIO;
   return (
-    <p className={`sino-hora ${boa ? 'boa' : ''}`}>
+    <div className={`sino-hora ${boa ? 'boa' : ''}`}>
       <Icone nome={boa ? 'sino' : 'escada'} tam={20} />
-      <span>
-        {boa && 'Boa hora: recomeçar agora leva mais longe do que esperar.'}
+      <div className="cresce">
+        {hora.fase === 'boa' && !espera && 'Boa hora: recomeçar agora leva mais longe do que esperar.'}
+        {hora.fase === 'boa' && espera && (
+          <>
+            {hora.cheio ? `O Sino está no ponto: os Ecos desta subida valem ${formatarVezes(ESPERA_MAX)}.` : `Boa hora para tocar. Se seguirem subindo, os Ecos rendem até ${formatarVezes(ESPERA_MAX)}.`}
+            <span className="sino-espera" role="img" aria-label={`Ecos ${formatarVezes(hora.vezes)} pela espera`}>
+              <i>
+                <b style={{ transform: `scaleX(${(hora.vezes - 1) / (ESPERA_MAX - 1)})` }} />
+              </i>
+              <strong>{formatarVezes(hora.vezes)}</strong>
+            </span>
+          </>
+        )}
         {hora.fase === 'quase' && `Vocês passaram do recorde. Subam mais uns ${Math.ceil(hora.faltaS / 60)} min antes de tocar.`}
         {hora.fase === 'cedo' && `Ainda é cedo: passe antes do andar ${hora.recorde}, o recorde.`}
-      </span>
-    </p>
+      </div>
+    </div>
   );
 }
 

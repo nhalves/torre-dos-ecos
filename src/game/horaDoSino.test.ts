@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { afazeres } from './agora';
-import { ANDAR_PRESTIGIO, SINO_BOA_HORA_S } from './config';
+import { ANDAR_PRESTIGIO, ESPERA_MAX, ESPERA_POR_HORA, SINO_BOA_HORA_S } from './config';
 import { criarEstadoInicial } from './estado';
 import { boaHoraDoSino, horaDoSino } from './horaDoSino';
-import { prestigiar } from './prestigio';
+import { ecosAoPrestigiar, multDaEspera, prestigiar } from './prestigio';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
 import type { EventoJogo, GameState } from './types';
@@ -57,6 +57,22 @@ describe('boa hora do Sino', () => {
   });
   it('fica quieta em desafio', () => {
     expect(horaDoSino({ ...subida(95, 1), desafio: 'tres' })).toBeNull();
+  });
+  it('quem segue subindo leva mais Ecos, até o limite, e o jogo avisa quando chega lá', () => {
+    const base = subida(95, 91);
+    const cheioS = SINO_BOA_HORA_S + ((ESPERA_MAX - 1) / ESPERA_POR_HORA) * 3600;
+    expect(multDaEspera({ ...base, alemDoRecordeS: SINO_BOA_HORA_S })).toBe(1);
+    expect(multDaEspera({ ...base, alemDoRecordeS: SINO_BOA_HORA_S + 1200 })).toBeCloseTo(1 + ESPERA_POR_HORA / 3);
+    expect(multDaEspera({ ...base, alemDoRecordeS: cheioS * 9 })).toBe(ESPERA_MAX);
+    expect(ecosAoPrestigiar({ ...base, alemDoRecordeS: cheioS })).toBeGreaterThanOrEqual(ecosAoPrestigiar(base) * ESPERA_MAX);
+    const r = lutar({ ...base, alemDoRecordeS: cheioS - 30 }, 60);
+    expect(r.avisos).toBe(1);
+    expect(horaDoSino(r.s)).toMatchObject({ cheio: true });
+    expect(lutar(r.s, 60).avisos).toBe(0);
+  });
+  it('a espera não vale antes do primeiro Sino nem em desafio', () => {
+    expect(multDaEspera({ ...subida(95, 1), alemDoRecordeS: 1e6 })).toBe(1);
+    expect(multDaEspera({ ...subida(95, 91), alemDoRecordeS: 1e6, desafio: 'tres' })).toBe(1);
   });
   it('a luta parada não conta', () => {
     expect(tick(subida(95, 91), 60, meio, true).estado.alemDoRecordeS).toBe(0);

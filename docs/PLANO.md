@@ -46,3 +46,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **5.1 — Outra Margem.** As três últimas cidades, com pauta de duas folhas e ruas que respondem, o final em que o grupo escuta, a música que volta para a Vila e a noite contra a música de um amigo.
 - [x] **5.2 — A hora do Sino.** O jogo avisa quando vale recomeçar, a entrada direta abre no recorde 300 e as peças melhoram até +30.
 - [x] **5.3 — O pessoal do teatro.** Chefes depois do andar 500 que param a luta e fazem perguntas, 12 conversas e melhorias que passam para a peça nova.
+- [x] **5.4 — Quem espera também sobe.** Depois da boa hora, os Ecos da subida rendem até 5 vezes mais, para quem não toca o Sino toda hora.

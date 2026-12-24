@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 5.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 5.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -413,7 +413,8 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 
 - O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
-- **Boa hora:** o jogo recomenda o toque 10 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora é o próprio andar 30. O aviso aparece uma vez por subida, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
+- **Espera:** depois da boa hora, os Ecos da subida são multiplicados por `1 + 3 × horas de luta`, até ×5 (80 minutos). Fica em ×1 na primeira subida, na primeira depois de refundir e nos desafios. Só o tempo de luta conta, como na boa hora.
+- **Boa hora:** o jogo recomenda o toque 10 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora é o próprio andar 30. Um aviso aparece nessa hora e outro quando a espera enche, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
 
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.

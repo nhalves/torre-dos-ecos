@@ -2,6 +2,11 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 5.4 · Quem espera também sobe
+- **Quem demora a tocar o Sino não fica mais para trás.** Passada a boa hora, os Ecos da subida rendem cada vez mais: ×2 uns 20 minutos depois, até ×5 em 1 hora e 20.
+- A tela do Sino mostra quanto a espera já rende, e o jogo avisa quando chega ao limite.
+- Quem toca na boa hora não perde nada: os Ecos são os mesmos de antes.
+
 ## 5.3 · O pessoal do teatro
 - **Os chefes depois do andar 500 voltaram a pedir a sua atenção.** Antes o grupo os derrubava em segundos. Agora três figuras de uma peça que nunca começou param a luta e esperam uma resposta. Dona Réplica quer que você acerte o anel três vezes. O Lanterninha pede três segundos de silêncio. O Ponto chama um herói, e a habilidade dele volta na hora.
 - São duas perguntas por chefe, três a partir do andar 800 e quatro a partir do 1100, já misturadas.

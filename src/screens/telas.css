@@ -868,6 +868,34 @@
   color: var(--eco);
 }
 
+/* quanto a espera já rendeu: a barra enche até o limite */
+.sino-espera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.sino-espera i {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), var(--fundo) calc(25% - 2px) 25%), color-mix(in srgb, var(--eco) 22%, transparent);
+}
+
+.sino-espera b {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+
+.sino-espera strong {
+  min-width: 2.6em;
+  text-align: right;
+}
+
 /* em tela baixa a partitura precisa do espaço: o botão e a confirmação já dizem a hora */
 @media (max-height: 700px) {
   .sino-pe .sino-hora {

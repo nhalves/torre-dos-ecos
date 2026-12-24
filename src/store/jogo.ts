@@ -916,7 +916,7 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'boaHoraDoSino') {
       // na primeira vez, quem conta é a novidade do Grande Sino
       const s = useJogo.getState().estado;
-      if (s.estatisticas.prestigios > 0) avisar(`Boa hora para tocar o Sino: +${fmt(ecosAoPrestigiar(s))} Ecos`, 'bom', { icone: 'sino' });
+      if (s.estatisticas.prestigios > 0) avisar(`${e.cheio ? 'O Sino está no ponto' : 'Boa hora para tocar o Sino'}: +${fmt(ecosAoPrestigiar(s))} Ecos`, 'bom', { icone: 'sino' });
       continue;
     }
     if (e.tipo === 'reflexo') {
