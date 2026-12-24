@@ -47,7 +47,8 @@ describe('vozes e final', () => {
     expect(ev.some((e) => e.tipo === 'cena' && e.id === 'verdade')).toBe(true);
     expect(ev).toContainEqual({ tipo: 'voz', id: 'bruna' });
     for (const [i, v] of VOZES.slice(1).entries()) {
-      s.andarAtual = s.andarMax = 200 + i * 50;
+      // só ela aparece do 150 ao 300; quem não terminou ali a reencontra na próxima subida
+      s.andarAtual = s.andarMax = [200, 250, 300, 150, 200][i];
       expect(finalVisto(s)).toBe(false);
       expect(vencer(s)).toContainEqual({ tipo: 'voz', id: v.heroi });
     }

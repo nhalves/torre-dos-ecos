@@ -1,3 +1,4 @@
+import { FEITICO_S } from '../config';
 import type { GolpeId } from '../types';
 
 export interface ChefeDef {
@@ -147,9 +148,23 @@ export const REGENTE: ChefeDef = {
   ],
 };
 
+/** O segundo golpe que os chefes aprendem na Ala dos rivais. */
+export const GOLPES_DE_RIVAL: { golpe: GolpeId; golpeNome: string }[] = [
+  { golpe: 'escudo', golpeNome: 'Fechar a guarda' },
+  { golpe: 'engolir', golpeNome: 'Puxar o relógio' },
+  { golpe: 'silencio', golpeNome: 'Gritar mais alto' },
+  { golpe: 'cura', golpeNome: 'Beber do troféu' },
+];
+
 export const EFEITO_GOLPE: Record<GolpeId, string> = {
   engolir: 'Tira 3 s do seu relógio',
   escudo: 'Corta seu dano pela metade por 4 s',
   cura: 'Recupera parte da vida dele',
   silencio: 'Atrasa todas as habilidades em 8 s',
+  marcha: `O relógio corre em dobro por ${FEITICO_S.marcha} s`,
+  cortar: 'Acaba com a sequência e com as habilidades ativas',
+  vidro: `Por ${FEITICO_S.vidro} s, só o anel e as habilidades ferem`,
+  acorde: `Recupera vida sem parar por ${FEITICO_S.acorde} s`,
+  noite: `O grupo bate mais fraco e o anel some por ${FEITICO_S.noite} s`,
+  furto: 'Leva uma parte do seu ouro',
 };

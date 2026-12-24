@@ -3,6 +3,7 @@ import { useJogo, type PainelAberto } from '../../store/jogo';
 import { Camaras, EntradaCamaras } from '../Camaras';
 import { Mercador } from '../Mercador';
 import { Desafios } from '../Desafios';
+import { Encruzilhadas, EntradaEncruzilhadas } from '../Encruzilhadas';
 import { Fundicao } from '../Fundicao';
 import { Praca, RodapePraca } from '../Praca';
 import { Refroes } from '../Refroes';
@@ -13,7 +14,7 @@ import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias'>, string> = { praca: 'Praça', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias'>, string> = { praca: 'Praça', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', encruzilhadas: 'Encruzilhadas', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {
@@ -26,6 +27,7 @@ export function Paineis() {
   return (
     <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} classe={`painel-${painel}`} rodape={painel === 'mapa' ? (
         <div className="rodape-mapa">
+          <EntradaEncruzilhadas />
           <EntradaCamaras />
           <Viagem aoViajar={fechar} />
         </div>
@@ -34,6 +36,7 @@ export function Paineis() {
       {painel === 'mercador' && <Mercador />}
       {painel === 'desafios' && <Desafios />}
       {painel === 'refroes' && <Refroes />}
+      {painel === 'encruzilhadas' && <Encruzilhadas />}
       {painel === 'praca' && <Praca />}
       {painel === 'expedicoes' && <Expedicoes />}
       {painel === 'diario' && <PainelDiario />}

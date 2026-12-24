@@ -139,6 +139,7 @@ describe('regra de cada região', () => {
       expect(regrasDoAndar(andar)).toHaveLength(2);
       const a = luta(andar);
       const b = luta(andar);
+      for (const s of [a, b]) Object.assign(s.portas, { oferta: [], caminho: Array(4).fill({ porta: '', premio: false }) });
       for (let i = 0; i < 40; i++) passar(a, 1);
       for (let i = 0; i < 400; i++) passar(b, 0.1);
       expect((a.combate.hpMax - a.combate.hp) / (b.combate.hpMax - b.combate.hp)).toBeCloseTo(1, 4);

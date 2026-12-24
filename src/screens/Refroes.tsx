@@ -66,7 +66,8 @@ function Oferta() {
 /** As escolhas da subida como notas em uma pauta: cada estilo tem a sua altura e a sua cor. */
 function Pauta() {
   const estado = useJogo((s) => s.estado);
-  const andares = andaresDosRefroes(estado);
+  // os ganhos na Sala sem eco entram no fim da pauta
+  const andares: (number | null)[] = [...andaresDosRefroes(estado), ...Array<null>(estado.portas.refroes).fill(null)];
   const { meus } = estado.refroes;
   const altura = (e: EstiloId) => 58 - ESTILOS.findIndex((x) => x.id === e) * 12;
   return (
@@ -84,7 +85,7 @@ function Pauta() {
             <g key={i} className={e ? `e-${e}` : 'vazia'}>
               {e && <path d={`M${x + 8.5} ${y - 2}V${y - 32}q9 5 7 16`} className="haste" />}
               <ellipse cx={x} cy={y} rx="9.5" ry="7" transform={`rotate(-20 ${x} ${y})`} />
-              <text x={x} y="92">{i === meus.length && estado.andarMax >= andar ? 'agora' : andar}</text>
+              <text x={x} y="92">{i === meus.length && estado.andarMax >= (andar ?? 0) ? 'agora' : andar ?? 'a mais'}</text>
             </g>
           );
         })}

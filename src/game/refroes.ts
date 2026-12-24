@@ -23,6 +23,7 @@ import { temCondicao } from './condicoes';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { clonarEstado, refroesIniciais } from './estado';
 import { refroesDaTentativa } from './semana';
+import { naPorta } from './portas';
 import { sorteioDe } from './sorteio';
 import { andarDoSapato, chanceDoVagalume } from './reliquias';
 import type { EstiloId, EventoJogo, GameState, RefraoId } from './types';
@@ -51,7 +52,7 @@ export function andaresDosRefroes(s: GameState): number[] {
 
 /** Escolhas que os andares já alcançados liberaram e ainda não foram feitas, contando a que está na mesa. */
 export function escolhasPendentes(s: GameState): number {
-  return Math.max(0, andaresDosRefroes(s).filter((a) => s.andarMax >= a).length - s.refroes.meus.length);
+  return Math.max(0, andaresDosRefroes(s).filter((a) => s.andarMax >= a).length + s.portas.refroes - s.refroes.meus.length);
 }
 
 /** Andar da próxima escolha, ou null se todas já foram liberadas. */
@@ -98,7 +99,7 @@ export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): Re
 /** Põe as três cartas na mesa quando um andar libera uma escolha (rascunho mutável). */
 export function prepararOferta(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   const { refroes } = s;
-  for (let i = 0; i < 7 && escolhasPendentes(s) > 0; i++) {
+  for (let i = 0; i < 10 && escolhasPendentes(s) > 0; i++) {
     if (refroes.oferta.length === 0) {
       refroes.oferta = sortearOferta(s, rng);
       if (refroes.oferta.length === 0) return;
@@ -163,7 +164,7 @@ export function recomecarRefroes(s: GameState): void {
 
 // ---------- O que mudam na conta ----------
 
-export const monstrosPorAndar = (s: GameState): number => (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : MONSTROS_POR_ANDAR);
+export const monstrosPorAndar = (s: GameState): number => (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : MONSTROS_POR_ANDAR);
 
 export function chanceDourado(s: GameState): number {
   return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + (temCondicao(s, 'feira') ? SEMANA_DOURADO : 0) + chanceDoVagalume(s);

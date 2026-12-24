@@ -2,6 +2,14 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.5 · Encruzilhadas e instrumentos
+- Depois do andar 300, a cada 25 andares o grupo para diante de duas portas e você escolhe uma. A regra dela vale até a próxima encruzilhada, e no fim do trecho sai um prêmio. São 12 portas, de quatro tipos: Briga, Fartura, Ritmo e Sossego.
+- Sem escolha, o grupo entra sozinho em 20 segundos. Dá para dizer que tipo ele prefere, ou pedir para nunca parar.
+- Seis chefes novos, um a cada 50 andares a partir do 350, com golpes que ninguém mais tem. Cada um guarda o instrumento definitivo de um herói.
+- O instrumento muda a habilidade do herói para sempre e aparece nas costas dele em todas as telas. Vencer o mesmo chefe em outra subida afina mais um ponto, até cinco.
+- A Regente agora só aparece do andar 150 ao 300.
+- Cinco conquistas novas. No computador, a tecla O abre as encruzilhadas e as setas escolhem a porta.
+
 ## 3.4 · O que fazer agora
 - O grupo volta sozinho ao chefe que resistiu, assim que fica forte o bastante ou depois de 2 minutos. Antes, sem apertar Desafiar, ele ficava parado para sempre. Dá para desligar nas Configurações.
 - O Diário abre em **Agora**: uma lista do que espera por você, como um refrão para escolher, um viajante de volta ou uma peça melhor na Mochila. Tocar leva direto ao lugar.

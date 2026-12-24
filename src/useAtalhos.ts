@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ABAS } from './components/BarraAbas';
 import { IDS_HEROIS } from './game/data/herois';
 import type { HeroiId } from './game/types';
+import { naEncruzilhada, portasAbertas } from './game/portas';
 import { refroesConhecidos } from './game/refroes';
 import { reliquiasAbertas } from './game/reliquias';
 import { pracaAberta } from './screens/Praca';
@@ -23,6 +24,8 @@ export const ATALHOS: [string, string][] = [
   ['P', 'Abrir as câmaras'],
   ['N', 'Negociar com a mercadora'],
   ['R', 'Abrir os refrões'],
+  ['O', 'Abrir as encruzilhadas'],
+  ['Setas ← e →', 'Escolher a porta da encruzilhada'],
   ['G', 'Abrir a estante de relíquias'],
   ['F', 'Ir à praça'],
   ['D', 'Abrir o diário'],
@@ -60,7 +63,11 @@ export function useAtalhos(): void {
       const habilidade = IDS_HEROIS.find((id) => TECLAS_HABILIDADE[id] === tecla);
       const aba = ABAS.find((a) => a.tecla === tecla);
       const sino = TECLAS_SINO.indexOf(tecla);
-      if (sino >= 0) {
+      if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && naEncruzilhada(jogo.estado)) {
+        if (!e.repeat) jogo.atravessar(jogo.estado.portas.oferta[e.key === 'ArrowLeft' ? 0 : 1]);
+      } else if (tecla === 'O') {
+        if (portasAbertas(jogo.estado)) jogo.abrirPainel('encruzilhadas');
+      } else if (sino >= 0) {
         if (!e.repeat) jogo.tocarSino(sino);
       } else if (habilidade) {
         if (!e.repeat) jogo.usarHabilidade(habilidade);

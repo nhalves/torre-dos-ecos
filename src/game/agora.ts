@@ -1,12 +1,14 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
-import { ANDAR_CAMARAS, ANDAR_MERCADOR, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_CAMARAS, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from './data/herois';
+import { INSTRUMENTOS } from './data/instrumentos';
 import type { NomeIcone } from './data/icones';
 import { NOME_MERCADORA } from './data/mercadora';
 import { podeEscolherDueto } from './duetos';
+import { andarDoInstrumento } from './instrumentos';
 import { equiparMelhores } from './equipar';
 import { temMetalParaComprar } from './metal';
 import { podeComprarNo } from './partitura';
@@ -82,6 +84,8 @@ export const ABERTURAS: Abertura[] = [
   { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Cada um escolhe uma de duas classes.', onde: 'na ficha de cada herói' },
   { andar: ANDAR_REGENTE, icone: 'eco', nome: 'A Regente', texto: 'Alguém espera lá em cima.', onde: '' },
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
+  { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
+  ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
 ];
 
 export const recordeDe = (s: GameState): number => Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);

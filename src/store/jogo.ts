@@ -1,11 +1,15 @@
 import { create } from 'zustand';
 import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
 import { abriram } from '../game/agora';
-import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
+import { alternarAutoSubir, desafiarChefe, escolherPorta, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { agoraS, desvioDoAnel } from '../audio/relogio';
 import { promover, trocarCaminho } from '../game/classes';
 import { compassoAtivo, julgarToque } from '../game/compasso';
 import { escolherRefrao, escolherSozinho, trocarOferta } from '../game/refroes';
+import { INSTRUMENTO_POR_HEROI } from '../game/data/instrumentos';
+import { PORTA_POR_ID } from '../game/data/portas';
+import { esperarDeNovo, preferirPorta } from '../game/portas';
+import { ICONE_PREMIO } from '../game/premios';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { levarReliquia, verReliquia } from '../game/reliquias';
@@ -39,7 +43,7 @@ import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot } from '../game/types';
+import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -50,11 +54,11 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia';
+  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento';
   id: string;
 }
 
@@ -122,6 +126,9 @@ interface StoreJogo {
   /** Abre agora, ou assim que a leitura aberta fechar. */
   lerDepois: (l: Leitura) => void;
   fecharLeitura: () => void;
+  /** Entra por uma das duas portas da encruzilhada. */
+  atravessar: (id: PortaId) => void;
+  preferirPorta: (tipo: TipoPorta | '', direto: boolean) => void;
   recolherMemoria: () => void;
   tocarSino: (sino: number) => void;
   enviarExpedicao: (destino: DestinoId, heroi: HeroiId) => void;
@@ -293,7 +300,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (get().guardado && !['refroes', 'configuracoes', 'dev'].includes(painel)) return;
     set(painel === 'diario' ? { painel, novidadesDiario: false, resultadoCamara: null } : { painel, resultadoCamara: null });
   },
-  fecharPainel: () => set({ painel: null }),
+  fecharPainel: () => set((s) => ({ painel: null, estado: esperarDeNovo(s.estado) })),
   // quem fechou o jogo no meio do final volta para ele
   leitura: finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
   filaLeitura: [],
@@ -301,11 +308,20 @@ export const useJogo = create<StoreJogo>((set, get) => {
   lerDepois: (l) => (get().leitura ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
   fecharLeitura: () => {
     const viuFinal = get().leitura?.tipo === 'final' && !get().estado.cenas.includes('final');
-    set((s) => ({ leitura: s.filaLeitura[0] ?? null, filaLeitura: s.filaLeitura.slice(1) }));
+    set((s) => ({ leitura: s.filaLeitura[0] ?? null, filaLeitura: s.filaLeitura.slice(1), estado: esperarDeNovo(s.estado) }));
     if (!viuFinal) return;
     set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'final'] } }));
     get().salvar();
     if (podeRefundir(get().estado)) avisarFornalha();
+  },
+  atravessar: (id) => {
+    const r = escolherPorta(get().estado, id);
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+  },
+  preferirPorta: (tipo, direto) => {
+    aplicar(preferirPorta(get().estado, tipo, direto));
+    get().salvar();
   },
   recolherMemoria: () => {
     const r = recolherMemoria(get().estado);
@@ -730,6 +746,24 @@ function processarEventos(eventos: EventoJogo[]): void {
       vibrarSeLigado([40, 60, 140]);
       useJogo.getState().lerDepois({ tipo: 'voz', id: e.id });
       if (finalVisto(useJogo.getState().estado)) useJogo.getState().lerDepois({ tipo: 'final', id: 'final' });
+      continue;
+    }
+    if (e.tipo === 'encruzilhada') vibrarSeLigado([30, 50, 30]);
+    if (e.tipo === 'premioDaPorta') {
+      const { premio, nome } = PORTA_POR_ID[e.porta];
+      const { valor } = e;
+      // a peça se anuncia sozinha
+      const texto = { fragmentos: `+${fmt(valor)} fragmentos`, ouro: `+${fmt(valor)} de ouro`, chave: valor > 1 ? `${valor} chaves das câmaras` : 'uma chave das câmaras', refrao: valor > 1 ? `${valor} refrões a mais` : valor > 0 ? 'um refrão a mais' : 'os refrões a mais já acabaram', peca: valor > 1 ? 'duas peças raras' : 'uma peça rara' }[premio.tipo];
+      avisar(`Saída de ${nome}: ${texto}${e.dobrado ? ', em dobro pelo Realejo' : ''}`, 'bom', { icone: ICONE_PREMIO[premio.tipo] });
+      continue;
+    }
+    if (e.tipo === 'instrumento') {
+      vibrarSeLigado([40, 60, 40, 60, 160]);
+      const { nome } = INSTRUMENTO_POR_HEROI[e.id];
+      // espera o guardião terminar de cair
+      if (e.nivel === 1) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'instrumento', id: e.id }), useJogo.getState().estado.combate.espera * 1000 + 100);
+      else avisar(`${nome}: afinação ${e.nivel}`, 'raro', { icone: 'nota' });
+      useJogo.getState().salvar();
       continue;
     }
     if (e.tipo === 'desafio') {

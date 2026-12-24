@@ -6,7 +6,9 @@ import { Icone } from '../../components/Icone';
 import { TEMAS } from '../../game/data/temas';
 import { COLECOES } from '../../game/data/memorias';
 import { achadasNaRegiao, memoriaPendente } from '../../game/memorias';
-import { ehAndarChefe, temaDoAndar } from '../../game/monstros';
+import { ANDAR_PORTAS } from '../../game/config';
+import { instrumentoDoAndar, proximoInstrumento } from '../../game/instrumentos';
+import { haChefe, temaDoAndar } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
 
 /** A torre inteira, de cima para baixo. No modo `resumo` só mostra onde o grupo está. */
@@ -17,6 +19,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const ir = useJogo((s) => s.irParaAndar);
   const memorias = useJogo((s) => s.estado.memorias);
   const amigos = useJogo((s) => s.estado.praca.amigos);
+  const proximo = proximoInstrumento(useJogo.getState().estado);
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
 
@@ -50,6 +53,11 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
               <strong>{t.nome}</strong>
               <span>{Number.isFinite(t.ate) ? `Andares ${de} a ${ate}` : `Do andar ${de} em diante`}</span>
               {!resumo && recorde >= de && t.regra && <em>{t.regra.nome}</em>}
+              {!resumo && !Number.isFinite(t.ate) && recorde >= ANDAR_PORTAS && proximo && (
+                <span className="faixa-instrumento">
+                  <img src={arte(`instrumento-${proximo.def.heroi}`)} alt="" /> {proximo.def.nome}, andar {proximo.andar}
+                </span>
+              )}
             </div>
             {!resumo && recorde >= de && (
               <div className="faixa-memorias">
@@ -91,13 +99,13 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
                     key={c}
                     className={`chefe-no ${c < max ? 'vencido' : ''} ${c === andar ? 'aqui' : ''}`}
                     disabled={c > max}
-                    aria-label={`Chefe do andar ${c}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
+                    aria-label={`Chefe do andar ${c}${instrumentoDoAndar(c) ? `, que guarda ${instrumentoDoAndar(c)!.oNome}` : ''}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
                     onClick={() => {
                       ir(c);
                       aoViajar?.();
                     }}
                   >
-                    <Icone nome={c < max ? 'ok' : c > max ? 'cadeado' : 'coroa'} tam={18} />
+                    {instrumentoDoAndar(c) && c >= max ? <img src={arte(`instrumento-${instrumentoDoAndar(c)!.heroi}`)} alt="" /> : <Icone nome={c < max ? 'ok' : c > max ? 'cadeado' : 'coroa'} tam={18} />}
                     {c}
                   </button>
                 ))}
@@ -123,7 +131,7 @@ export function Viagem({ aoViajar }: { aoViajar: () => void }) {
       <label>
         <span>
           Andar {alvo}
-          {ehAndarChefe(alvo) && <span className="negativo"> (chefe)</span>}
+          {haChefe(useJogo.getState().estado, alvo) && <span className="negativo"> (chefe)</span>}
         </span>
         <input type="range" min={1} max={max} value={Math.min(alvo, max)} onChange={(e) => setAlvo(Number(e.target.value))} aria-label="Escolher andar" />
       </label>

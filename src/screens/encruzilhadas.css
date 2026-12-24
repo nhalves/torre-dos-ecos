@@ -1,0 +1,286 @@
+/* Painel das encruzilhadas, instrumento na ficha e a cerimônia dele. */
+.porta-agora {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.porta-agora img {
+  width: 100%;
+}
+
+.porta-agora h3 {
+  margin: 0;
+  color: var(--porta);
+}
+
+.porta-agora p {
+  margin: 4px 0 0;
+}
+
+.porta-caminho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.porta-caminho li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 46px;
+  color: var(--texto-2);
+}
+
+.porta-caminho img,
+.porta-vaga {
+  width: 42px;
+  height: 56px;
+}
+
+.porta-vaga {
+  border: 2px dashed var(--borda);
+  border-radius: 21px 21px 0 0;
+}
+
+.porta-caminho .aqui {
+  color: var(--texto);
+  font-weight: 800;
+}
+
+.porta-caminho .aqui img {
+  filter: drop-shadow(0 0 7px var(--porta));
+}
+
+.refrao-sozinho.portas .p-briga { --estilo: #ff9f86; }
+.refrao-sozinho.portas .p-fartura { --estilo: #f0cf8a; }
+.refrao-sozinho.portas .p-ritmo { --estilo: #8ff0c8; }
+.refrao-sozinho.portas .p-sossego { --estilo: #b8c4ff; }
+
+.porta-direto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  cursor: pointer;
+}
+
+.porta-direto input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.porta-direto small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 16px;
+}
+
+.porta-colecao {
+  display: grid;
+  gap: 18px;
+}
+
+.porta-colecao h4 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--porta);
+  font-size: 18px;
+}
+
+.porta-colecao h4 small {
+  color: var(--texto-2);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.porta-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.porta-trio button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.porta-trio img {
+  width: min(100%, 96px);
+}
+
+.porta-trio [aria-expanded='true'] img {
+  filter: drop-shadow(0 0 9px var(--porta));
+}
+
+.porta-trio .falta {
+  color: var(--texto-2);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.porta-trio .falta img {
+  filter: brightness(0) opacity(0.55);
+}
+
+.porta-detalhe {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--fundo-3);
+}
+
+.porta-detalhe p {
+  margin: 0 0 4px;
+}
+
+/* ---------- instrumento na ficha ---------- */
+.ficha-instrumento {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.ficha-instrumento img {
+  width: 100%;
+}
+
+.ficha-instrumento.falta img {
+  filter: brightness(0) opacity(0.6);
+}
+
+.ficha-instrumento strong {
+  display: block;
+  font-size: 19px;
+}
+
+.ficha-instrumento p {
+  margin: 4px 0 0;
+}
+
+.afinacao {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.afinacao i {
+  width: 11px;
+  height: 15px;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--fundo-3);
+  box-shadow: inset 0 0 0 1px var(--borda);
+}
+
+.afinacao .tem {
+  background: var(--eco);
+  box-shadow: none;
+}
+
+/* ---------- o reencontro ---------- */
+.instrumento-carta {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.instrumento-encontro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.instrumento-encontro img {
+  height: clamp(96px, 26dvh, 190px);
+  animation: achado-sobe 0.9s 0.1s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.instrumento-encontro img + img {
+  height: clamp(110px, 29dvh, 215px);
+  margin-left: -18px;
+  animation: heroi-chega 0.6s 0.7s ease-out both;
+}
+
+@keyframes heroi-chega {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.instrumento-dono {
+  color: var(--eco);
+  font-weight: 700;
+}
+
+.chefe-no img {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .instrumento-carta {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .instrumento-encontro {
+    grid-row: 1 / 6;
+    align-self: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .instrumento-encontro img,
+  .instrumento-encontro img + img {
+    height: 38dvh;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrumento-encontro img,
+  .instrumento-encontro img + img {
+    animation: none;
+  }
+}
+
+.faixa-instrumento {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.faixa-instrumento img {
+  width: 24px;
+  height: 24px;
+}
+
+/* as duas entradas do mapa dividem a linha */
+.rodape-mapa:has(.entrada-camaras + .entrada-camaras) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rodape-mapa:has(.entrada-camaras + .entrada-camaras) > :not(.entrada-camaras) {
+  grid-column: 1 / -1;
+}
+
+.rodape-mapa .entrada-camaras + .entrada-camaras .entrada-portas,
+.rodape-mapa .entrada-camaras:has(+ .entrada-camaras) .entrada-portas {
+  display: none;
+}

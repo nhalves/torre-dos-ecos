@@ -21,7 +21,7 @@ interface Dados {
   andar: number;
   acima: string; // linha sobre o número
   abaixo: string; // linha sob o número
-  grupo: { heroi: HeroiId; classe: ClasseId | '' }[];
+  grupo: { heroi: HeroiId; classe: ClasseId | ''; instrumento?: boolean }[];
   selos: { icone: NomeIcone; nome: string }[];
   reliquias: ReliquiaId[];
 }
@@ -46,7 +46,7 @@ function dadosDoCartao(s: GameState, tipo: TipoCartao, semana: number): Dados {
     andar,
     acima: quem ? `${quem} chegou ao andar` : 'Meu grupo chegou ao andar',
     abaixo: andar >= recorde ? `${temaDoAndar(andar).nome}, o meu recorde` : `${temaDoAndar(andar).nome}. Recorde: andar ${recorde}`,
-    grupo: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0).map((heroi) => ({ heroi, classe: s.classes.caminho[heroi] })),
+    grupo: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0).map((heroi) => ({ heroi, classe: s.classes.caminho[heroi], instrumento: s.instrumentos.niveis[heroi] > 0 })),
     selos: s.refroes.meus.map((id) => ({ icone: REFRAO_POR_ID[id].icone, nome: REFRAO_POR_ID[id].nome })),
     reliquias: s.reliquias.usando,
   };
@@ -75,7 +75,7 @@ export async function desenharCartao(s: GameState, tipo: TipoCartao, semana: num
   const [fundo, frente, figuras, selos, reliquias] = await Promise.all([
     imagem(arte(`fundo${regiao}r`)),
     imagem(arte(`frente${regiao}r`)),
-    Promise.all(d.grupo.map((g) => imagem(arte(nomeDaArte('heroi', g.heroi, g.classe))))),
+    Promise.all(d.grupo.map((g) => imagem(arte(nomeDaArte('heroi', g.heroi, g.classe, g.instrumento))))),
     Promise.all(d.selos.map((x) => icone(x.icone, '#9ff0c8'))),
     Promise.all(d.reliquias.map((id) => imagem(arte(`reliquia-${id}`)))),
     document.fonts.load(`600 200px ${TITULO}`, '0123456789Torre'),

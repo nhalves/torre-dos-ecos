@@ -20,8 +20,9 @@ import {
   TEMPO_FASE_S,
 } from './config';
 import { HABILIDADES } from './data/habilidades';
-import { PARES_DO_AVESSO, TEMAS, type RegraId } from './data/temas';
+import { GOLPES_DE_RIVAL, PARES_DO_AVESSO, TEMAS, type RegraId } from './data/temas';
 import { chefeDoAndar, temaDoAndar } from './monstros';
+import { naEncruzilhada, naPorta } from './portas';
 import type { Combate, EventoJogo, GameState, GolpeId, HeroiId } from './types';
 
 /** Nenhuma no Porão, uma em cada região e duas no Avesso. */
@@ -34,9 +35,13 @@ export function regrasDoAndar(andar: number): readonly RegraId[] {
   return PARES_DO_AVESSO[par % PARES_DO_AVESSO.length];
 }
 
-/** Se a regra vale na luta de agora. Dentro de uma câmara, nenhuma vale. */
+/** As que valem na luta de agora: nenhuma dentro de uma câmara, no Poço das vozes ou diante de uma encruzilhada. */
+export function regrasDeAgora(s: GameState): readonly RegraId[] {
+  return s.camaras.luta || naPorta(s, 'poco') || naEncruzilhada(s) ? [] : regrasDoAndar(s.andarAtual);
+}
+
 export function temRegra(s: GameState, regra: RegraId): boolean {
-  return !s.camaras.luta && regrasDoAndar(s.andarAtual).includes(regra);
+  return regrasDeAgora(s).includes(regra);
 }
 
 // ---------- O tempo e a maré: ciclos de duas fases que não param entre um monstro e outro ----------
@@ -84,10 +89,9 @@ export function nivelCalor(c: Combate): number {
 
 /** Segundos até a regra mudar o dano: a simulação para exatamente ali. */
 export function ateMudarRegra(s: GameState): number {
-  if (s.camaras.luta) return Infinity;
   const c = s.combate;
   let t = Infinity;
-  for (const regra of regrasDoAndar(s.andarAtual)) {
+  for (const regra of regrasDeAgora(s)) {
     if (regra === 'sumir') t = Math.min(t, c.sumido > 0 ? c.sumido : c.exposto > 0 ? c.exposto : c.aviso > 0 ? Infinity : c.sumirEm);
     else if (regra === 'calor' && nivelCalor(c) < CALOR_MAX) t = Math.min(t, Math.max(1e-6, (nivelCalor(c) + 1 - c.calor) / CALOR_POR_S));
     else if (regra === 'tempo') t = Math.min(t, ateVirar(c.tempo, TEMPO_FASE_S));
@@ -98,9 +102,8 @@ export function ateMudarRegra(s: GameState): number {
 
 /** Passa o tempo das regras. Quem chama garante que `dt` não atravessa uma mudança. */
 export function passarRegra(s: GameState, dt: number, eventos: EventoJogo[]): void {
-  if (s.camaras.luta) return;
   const c = s.combate;
-  for (const regra of regrasDoAndar(s.andarAtual)) {
+  for (const regra of regrasDeAgora(s)) {
     if (regra === 'calor') c.calor = Math.min(CALOR_MAX, c.calor + dt * CALOR_POR_S);
     else if (regra === 'sumir') passarSumico(c, dt, eventos);
     else if (regra === 'tempo') {
@@ -150,12 +153,23 @@ export function comecarCopia(s: GameState, id: HeroiId, eventos: EventoJogo[]): 
 
 const COPIA: Record<HeroiId, GolpeId> = { bruna: 'cura', ravi: 'cura', icaro: 'cura', lucia: 'escudo', kira: 'escudo', tome: 'engolir' };
 
+function golpeDeRival(andar: number, deles: { golpe: GolpeId }[]) {
+  const outros = GOLPES_DE_RIVAL.filter((g) => !deles.some((d) => d.golpe === g.golpe));
+  return outros.length > 0 ? outros[Math.floor(andar / 10) % outros.length] : GOLPES_DE_RIVAL[0];
+}
+
+/** O golpe próprio de um guardião que está em andamento, ou null. */
+export function feiticoAtual(s: GameState): GolpeId | null {
+  return s.combate.feitico > 0 && !s.camaras.luta ? chefeDoAndar(s.andarAtual).golpe : null;
+}
+
 /** O golpe que está anunciado agora: do chefe ou uma cópia. */
 export function golpeAtual(s: GameState): { golpe: GolpeId; nome: string } {
   const id = s.combate.copiando;
   if (id) return { golpe: COPIA[id], nome: `Copiando ${HABILIDADES[id].nome}` };
   const def = chefeDoAndar(s.andarAtual);
-  const lista = def.golpes ?? [{ golpe: def.golpe, golpeNome: def.golpeNome }];
+  const deles = def.golpes ?? [{ golpe: def.golpe, golpeNome: def.golpeNome }];
+  const lista = naPorta(s, 'rivais') ? [...deles, golpeDeRival(s.andarAtual, deles)] : deles;
   const g = lista[s.combate.golpesDados % lista.length];
   return { golpe: g.golpe, nome: g.golpeNome };
 }

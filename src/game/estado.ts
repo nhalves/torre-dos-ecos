@@ -4,7 +4,7 @@ import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Praca, Refroes, Reliquias } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, NoEcoId, Portas, Praca, Refroes, Reliquias } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -67,6 +67,14 @@ export function reliquiasIniciais(): Reliquias {
   return { achadas: [], novas: [], usando: [], azar: {}, chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
 }
 
+export function portasIniciais(): Portas {
+  return { caminho: [], oferta: [], espera: 0, refroes: 0, dobro: false, sozinho: '', direto: false, ultima: '', conhecidas: [] };
+}
+
+export function instrumentosIniciais(): Instrumentos {
+  return { niveis: recargasIniciais(), orgao: 0 };
+}
+
 export function pracaInicial(): Praca {
   return { id: '', nome: '', amigos: [], junto: '', semana: { semana: 0, melhor: 0, metas: 0, tentativas: 0 }, historico: [] };
 }
@@ -95,6 +103,8 @@ export function combateInicial(): Combate {
     golpeEm: 0,
     aviso: 0,
     escudo: 0,
+    feitico: 0,
+    rachaduras: 0,
     atordoado: 0,
     golpesDados: 0,
     copiando: '',
@@ -148,6 +158,8 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     refroes: refroesIniciais(),
     metal: metalInicial(),
     reliquias: reliquiasIniciais(),
+    portas: portasIniciais(),
+    instrumentos: instrumentosIniciais(),
     praca: pracaInicial(),
     tentativa: null,
     estatisticas: {

@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -258,3 +258,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - A conta usa a fração da vida que o chefe perdeu, para não gastar tentativas sem chance. O prazo de 2 minutos cobre o que a conta não vê, como habilidades e sorte.
 - **Uma lista só** no lugar de procurar bolinhas em cinco abas. O número conta o que já é da pessoa e está parado. Sugestões ficam na lista, mas não acendem o número, para o jogo não virar cobrança.
 - Save versão 18, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v18`.
+
+## Versão 3.5 — Encruzilhadas e instrumentos
+- **O que faltava não era força, era novidade.** Em 24 h simuladas, o grupo chega ao andar 300 na hora 11 e ao 600 na hora 24, sem nenhum sistema novo no meio. Agora há uma escolha a cada 25 andares e um chefe com prêmio próprio a cada 50.
+- **Uma regra por trecho, não um bônus.** Cada porta dá e cobra. Nas simulações com três sementes, os quatro tipos terminam a subida, em média, a no máximo 10 andares um do outro no jogo ativo, então a escolha é de jeito de jogar.
+- **Ninguém fica parado.** A luta espera 20 s e o grupo entra sozinho. Quem estava lendo outra janela volta com os 20 s inteiros.
+- **Passar correndo:** com recorde de 510, os primeiros 450 andares passam em 15 minutos. Parar em cada porta ali viraria trabalho, então o grupo repete a última e não ganha prêmio.
+- **Força medida:** um instrumento na afinação máxima soma em média de 0 a 10 andares, conforme o herói e a semente, e os seis juntos de 8 a 13. O plano falava em 5 a 10 para cada um, mas cada andar pede 35% mais dano, e isso exigiria multiplicar o dano por mais de quatro com um instrumento só.
+- O Órgão guardava tempo só quando o Coro era usado, e quase nunca sobrava nada. Agora guarda o que sobrar de qualquer chefe.
+- O instrumento fica nas costas, e não no lugar da arma, para a roupa da classe e o golpe de cada herói continuarem iguais.
+- As portas ficam fora da torre da semana, para todo mundo subir a mesma torre.
+- A Regente saiu do 350 em diante para dar lugar aos guardiões. As seis vozes continuam possíveis em duas subidas.
+- Save versão 19, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v19`. Quem já está acima do 300 encontra a primeira porta na próxima encruzilhada.

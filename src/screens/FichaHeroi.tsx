@@ -5,7 +5,7 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { proximoMarco } from '../game/acampamento';
-import { MARCOS_HEROI, NIVEL_HABILIDADE } from '../game/config';
+import { ANDAR_PORTAS, MARCOS_HEROI, NIVEL_HABILIDADE } from '../game/config';
 import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { ICONE_SLOT, NOMES_SLOT } from '../game/data/itens';
@@ -18,6 +18,8 @@ import type { HeroiId, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { CaminhosDoHeroi, mostraClasses, Promocao } from './Classe';
 import { Diferenca, efeitoCurto, PainelItem, SLOTS } from './itemUi';
+import { InstrumentoDaFicha } from '../components/Instrumento';
+import { recordeDe } from '../game/agora';
 import { Figura } from '../components/Retrato';
 
 interface Props {
@@ -126,6 +128,8 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
           <Icone nome="brilho" /> {(classe && CLASSE_POR_ID[classe].passiva) || h.passiva}
         </p>
       )}
+
+      {recordeDe(estado) > ANDAR_PORTAS && <InstrumentoDaFicha id={id} />}
 
       {mostraClasses(estado, id) && <CaminhosDoHeroi key={id} id={id} />}
 

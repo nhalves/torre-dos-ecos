@@ -3,8 +3,10 @@ import {
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
   BONUS_RONDA,
+  CAIXA_RUFAR,
   CAPITA_RUFAR,
   DEIXA_S,
+  HARPA_CRITICO,
   MARE_DANO,
   MARE_HABILIDADE,
   MEMORIA_BONUS_RECARGA,
@@ -15,7 +17,13 @@ import {
   MULT_ESTILHACO,
   MULT_RODA,
   MULT_RUFAR,
+  NOITE_DANO,
+  PORTA_ESPELHO_DANO,
+  PORTA_SONO_MULT,
+  PORTA_TAMBOR_RECARGA,
+  PORTA_TAMBOR_RELOGIO_S,
   PREMIO_SILENCIO,
+  REALEJO_OURO,
   NIVEL_HABILIDADE,
   REFRAO_CERCO_MULT,
   REFRAO_ECO_FORCA,
@@ -45,6 +53,7 @@ import {
   SEMANA_GARGANTA,
   SENTINELA_RUFAR_S,
   TEMPO_CORRE_DANO,
+  TROMBETA_DANO,
   VIDREIRA_ESTILHACO,
 } from './config';
 import { temCondicao } from './condicoes';
@@ -57,11 +66,13 @@ import { afinacao, deixaPara, duetoDoHeroi, esperandoResposta, tocarDueto } from
 import { dpsDoEco } from './ecoAnterior';
 import { calcularDPS, chanceCritico, danoHeroi, lutando, multCritico } from './herois';
 import { regiaoCompleta } from './memorias';
+import { instrumento } from './instrumentos';
+import { naEncruzilhada, naPorta, portaAtual } from './portas';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
 import { bonusVila } from './vila';
-import { aliviarCalor, comecarCopia, multRegra, naMare, temRegra, tempoCorre } from './regras';
+import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, naMare, temRegra, tempoCorre } from './regras';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
@@ -75,10 +86,10 @@ export function descricaoDaHabilidade(s: GameState, id: HeroiId): string {
 }
 
 /** Ninguém pode usar habilidades: pelo desafio ou pela Rolha de cera. */
-export const semHabilidades = (s: GameState): boolean => s.desafio === 'silencio' || temReliquia(s, 'rolha');
+export const semHabilidades = (s: GameState): boolean => s.desafio === 'silencio' || temReliquia(s, 'rolha') || naPorta(s, 'semeco');
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
-  if (semHabilidades(s)) return false;
+  if (semHabilidades(s) || naEncruzilhada(s)) return false;
   if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   // fora de chefe, o Coro só serve para completar um dueto
   if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id) && !temRefrao(s, 'duetoAberto') && !(temReliquia(s, 'terco') && s.reliquias.coro < RELIQUIA_TERCO_MAX_S)) return false;
@@ -108,10 +119,17 @@ function multMare(s: GameState): number {
 /** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
 export function dpsEfetivo(s: GameState): number {
   const c = s.combate;
-  const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) : 1) * (c.roda > 0 ? MULT_RODA : 1);
+  const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) + CAIXA_RUFAR * instrumento(s, 'bruna') : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
-  const certeira = c.certeira > 0 ? multCritico(s) / (1 + chanceCritico(s) * (multCritico(s) - 1)) : 1;
-  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s);
+  const certeira = c.certeira > 0 ? (multCritico(s) + HARPA_CRITICO * instrumento(s, 'ravi')) / (1 + chanceCritico(s) * (multCritico(s) - 1)) : 1;
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s) * multPorta(s);
+}
+
+/** A porta desta parte da torre e o golpe próprio do guardião. */
+function multPorta(s: GameState): number {
+  const porta = portaAtual(s);
+  const feitico = feiticoAtual(s);
+  return (porta === 'sonolenta' ? PORTA_SONO_MULT : porta === 'espelhos' ? PORTA_ESPELHO_DANO : 1) * (feitico === 'vidro' ? 0 : feitico === 'noite' ? NOITE_DANO : 1);
 }
 
 /** Relíquias que mudam o dano do grupo conforme a luta. */
@@ -174,7 +192,7 @@ export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
 
 /** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
 export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
-  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio);
+  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1);
 }
 
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. */
@@ -189,6 +207,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   aliviarCalor(c, 'habilidade');
   s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);
+  if (c.chefeTempoRestante !== null && naPorta(s, 'tambores')) c.chefeTempoRestante = Math.max(0.1, c.chefeTempoRestante - PORTA_TAMBOR_RELOGIO_S);
   switch (id) {
     case 'bruna':
       c.rufar += def.duracaoS * forca; // soma ao da Sentinela
@@ -208,11 +227,11 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       if (temClasse(s, 'mestre')) c.atordoado = Math.max(c.atordoado, MESTRE_ATORDOA_S * forca);
       break;
     case 'kira':
-      c.dedoLeve = MULT_DEDO_LEVE * forca;
+      c.dedoLeve = (MULT_DEDO_LEVE + REALEJO_OURO * instrumento(s, 'kira')) * forca;
       c.dedoLeveResta = temReliquia(s, 'luva') ? RELIQUIA_LUVA_INIMIGOS : 1;
       break;
     case 'icaro':
-      dano = calcularDPS(s, c.chefeTempoRestante !== null) * SEGUNDOS_ALVORADA * forca * multAlvo(s);
+      dano = calcularDPS(s, c.chefeTempoRestante !== null) * SEGUNDOS_ALVORADA * forca * multAlvo(s) * (1 + TROMBETA_DANO * instrumento(s, 'icaro'));
       if (noCompasso && temClasse(s, 'arauto')) {
         dano *= ARAUTO_MULT;
         eventos.push({ tipo: 'classe', id: 'arauto' });
@@ -222,6 +241,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
         eventos.push({ tipo: 'reliquia', id: 'bocal' });
       }
       ferir(s, dano);
+      if (c.hp <= 0 && c.chefeTempoRestante !== null && instrumento(s, 'icaro') > 0) s.recargas.icaro /= 2;
       break;
   }
   eventos.push({ tipo: 'habilidade', id, dano });

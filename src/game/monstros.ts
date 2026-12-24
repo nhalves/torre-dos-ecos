@@ -11,11 +11,14 @@ import {
   MULT_OURO_CHEFE,
   NEGOCIANTE_OURO,
   PASSIVA_KIRA_OURO,
+  PORTA_SINOS_INTERVALO,
 } from './config';
 import { temClasse } from './classes';
 import { REGENTE, TEMAS, type ChefeDef } from './data/temas';
+import { instrumentoDoAndar } from './instrumentos';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
+import { trechoDoAndar } from './portas';
 import { bonusVila } from './vila';
 import type { GameState } from './types';
 
@@ -23,6 +26,11 @@ const HP_MAXIMO = 1e300;
 
 export function ehAndarChefe(andar: number): boolean {
   return andar > 0 && andar % INTERVALO_CHEFE === 0;
+}
+
+/** Há um chefe neste andar para esta pessoa: o Corredor dos sinos tem um a cada 5. */
+export function haChefe(s: GameState, andar: number): boolean {
+  return ehAndarChefe(andar) || (andar % PORTA_SINOS_INTERVALO === 0 && !s.tentativa && s.portas.caminho[trechoDoAndar(andar)]?.porta === 'sinos');
 }
 
 /** HP de um monstro normal no andar n (GDD §6). */
@@ -36,8 +44,8 @@ export function hpMonstro(andar: number): number {
 }
 
 /** HP do inimigo do andar (chefe = ×10). */
-export function hpInimigo(andar: number): number {
-  return Math.min(HP_MAXIMO, hpMonstro(andar) * (ehAndarChefe(andar) ? MULT_HP_CHEFE : 1));
+export function hpInimigo(andar: number, chefe = ehAndarChefe(andar)): number {
+  return Math.min(HP_MAXIMO, hpMonstro(andar) * (chefe ? MULT_HP_CHEFE : 1));
 }
 
 /** Ouro base de um inimigo, sem multiplicadores: HP/15 (mín. 1), chefe ×5. */
@@ -66,15 +74,17 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
 }
 
 export function chefeDoAndar(andar: number): ChefeDef {
+  const instrumento = instrumentoDoAndar(andar);
+  if (instrumento) return instrumento.guardiao;
   if (andar >= ANDAR_REGENTE && andar % INTERVALO_REGENTE === 0) return REGENTE;
   const { chefes } = TEMAS[temaDoAndar(andar).indice];
   return chefes[Math.floor(andar / INTERVALO_CHEFE) % chefes.length];
 }
 
 /** Aparência do inimigo (figura + nome), determinística por andar e posição. */
-export function aparenciaInimigo(andar: number, posicao: number): { arte: string; nome: string } {
+export function aparenciaInimigo(andar: number, posicao: number, chefe = ehAndarChefe(andar)): { arte: string; nome: string } {
   const tema = TEMAS[temaDoAndar(andar).indice];
-  if (ehAndarChefe(andar)) {
+  if (chefe) {
     const c = chefeDoAndar(andar);
     return { arte: c.arte, nome: c.nome };
   }

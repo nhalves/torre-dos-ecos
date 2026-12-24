@@ -43,6 +43,8 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 80 | Praça: torre da semana, amigos e cartão |
 | Andar 100 | Promoção dos heróis |
 | Andar 250, depois do final | Refundir o Sino |
+| Andar 301 | Encruzilhadas |
+| Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -129,6 +131,30 @@ Em cada região há quatro **memórias** brilhando em andares fixos. Toque para 
 O **mapa** abre pelo nome do andar, no topo da luta.
 
 <p align="center"><img src="imagens/mapa.webp" width="260" alt="Mapa da torre, com as regiões, os chefes vencidos e as memórias achadas"></p>
+
+## Encruzilhadas
+
+Depois do andar 300, a cada 25 andares o grupo para diante de duas portas. Toque em uma: a regra dela vale até a próxima encruzilhada, e o prêmio sai no fim do trecho. Se você não escolher em 20 segundos, o grupo entra sozinho.
+
+| Tipo | Portas | Para quem |
+|---|---|---|
+| Briga | Corredor dos sinos, Ala dos rivais, Porta selada | Quer peça, chave e fragmentos, e aguenta chefe duro |
+| Fartura | Escada torta, Sala do cofre, Ponte do pedágio | Precisa de ouro para subir níveis |
+| Ritmo | Galeria escura, Sala dos espelhos, Salão dos tambores | Acerta o anel e usa as habilidades |
+| Sossego | Sala sem eco, Ala dos sonolentos, Poço das vozes | Deixa o grupo lutar |
+
+- Pelo mapa você abre a coleção, vê o caminho desta subida e diz que tipo o grupo prefere sem você.
+- **Entrar sem esperar** faz o grupo nunca parar.
+- Nos trechos bem abaixo do seu recorde, o grupo repete a última porta e passa correndo, sem prêmio.
+- No Sino o caminho recomeça, e as portas são outras.
+
+### Os seis instrumentos
+
+Cada herói procura o instrumento dele desde o começo. Do andar 350 em diante, a cada 50 andares, um chefe guarda um deles: Bruna no 350, Ravi no 400, Lúcia no 450, Tomé no 500, Ícaro no 550 e Kira no 600.
+
+O instrumento muda a habilidade do herói e fica com ele para sempre, em qualquer recomeço. Vencer o mesmo chefe em outra subida afina mais um ponto, até cinco. A ficha do herói mostra o que ele faz e o que a próxima afinação dá.
+
+Esses chefes têm golpes próprios. Interrompa como os outros: acerte o anel ou use uma habilidade enquanto o aviso está na tela.
 
 ## Equipamentos
 
@@ -299,7 +325,7 @@ O botão de pergaminho, no topo, abre o Diário:
 
 <br>
 
-A Regente é a chefe do andar 150 e de cada 50 andares depois dele. Cada vitória devolve a voz de um herói e dá +10% de dano, para sempre. Cada andar dela vale uma vez por subida. A sexta voz abre o final, e o jogo continua depois.
+A Regente é a chefe dos andares 150, 200, 250 e 300. Cada vitória devolve a voz de um herói e dá +10% de dano, para sempre. Cada andar dela vale uma vez por subida. A sexta voz abre o final, e o jogo continua depois.
 
 Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, escolhidas na hora de tocar o Sino. Cada um tem três metas de andar, com prêmios permanentes.
 
@@ -339,6 +365,8 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | N | Mercadora |
 | R | Refrões |
 | G | Relíquias |
+| O | Encruzilhadas |
+| Setas ← e → | Escolher a porta da encruzilhada |
 | F | Praça |
 | D | Diário |
 | Esc | Fechar painel |

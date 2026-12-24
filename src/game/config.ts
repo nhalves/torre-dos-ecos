@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 18;
+export const VERSAO_SAVE = 19;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -248,6 +248,53 @@ export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças
 export const ANDAR_REGENTE = 150;
 export const INTERVALO_REGENTE = 50;
 export const BONUS_POR_VOZ = 0.1; // dano do grupo por voz devolvida
+
+// ---- Encruzilhadas ----
+export const ANDAR_PORTAS = 300; // vencer o chefe daqui leva à primeira
+export const ANDARES_POR_PORTA = 25;
+export const PORTA_ESPERA_S = 20; // sem escolha, o grupo entra sozinho
+export const PORTA_ALCANCE = 0.85; // antes desta parte do recorde o grupo repete a última porta sem perguntar
+export const PORTA_REFROES_MAX = 3; // refrões a mais por subida
+export const PORTA_BAU = 60; // o baú de ouro vale tantos monstros do andar da saída
+export const PORTA_CHANCE_LENDARIO = 0.35; // peça da Porta selada; se não vier, é Épica
+export const PORTA_CHANCE_RELIQUIA = 0.25;
+export const PORTA_SINOS_INTERVALO = 5;
+export const PORTA_RIVAIS_PRESSA = 0.5; // fração do intervalo entre golpes
+export const PORTA_SELADA_TEMPO = 0.6;
+export const PORTA_TORTA_OURO = 8;
+export const PORTA_COFRE_VIDA = 2;
+export const PORTA_COFRE_OURO = 60;
+export const PORTA_PEDAGIO_CUSTO = 0.5;
+export const PORTA_PEDAGIO_PRECO = 0.3;
+export const PORTA_ESCURA_ACERTO = 3;
+export const PORTA_ESPELHO_DANO = 0.75;
+export const PORTA_ESPELHO_S = 2;
+export const PORTA_TAMBOR_RECARGA = 0.5;
+export const PORTA_TAMBOR_RELOGIO_S = 1;
+export const PORTA_SONO_MULT = 1.8;
+export const PORTA_POCO_TEMPO = 10;
+export const PORTA_POCO_OURO = 0.5;
+
+// ---- Instrumentos ----
+export const ANDAR_INSTRUMENTOS = 350; // daqui em diante, um guardião a cada INTERVALO_REGENTE andares
+export const INSTRUMENTO_MAX = 5; // afinação
+export const CAIXA_RUFAR = 0.8; // por nível, somado ao ×2
+export const HARPA_ADIANTA_S = 0.4;
+export const HARPA_ADIANTA_NIVEL_S = 0.2;
+export const HARPA_CRITICO = 0.5; // por nível, na Nota certeira
+export const HARMONICA_ATORDOA_S = 4;
+export const HARMONICA_VIDA = 0.06; // da vida, em cada rachadura
+export const HARMONICA_VIDA_NIVEL = 0.03;
+export const ORGAO_MAX_S = 6;
+export const ORGAO_MAX_NIVEL_S = 4;
+export const TROMBETA_DANO = 0.8; // por nível
+export const REALEJO_OURO = 10; // por nível, somado ao ×10
+// golpes que só os guardiões dos instrumentos têm
+export const FEITICO_S = { marcha: 6, vidro: 4, acorde: 8, noite: 8 };
+export const MARCHA_RELOGIO = 2;
+export const ACORDE_CURA_S = 0.015; // da vida, por segundo
+export const NOITE_DANO = 0.6;
+export const FURTO_OURO = 0.15;
 
 // ---- Desafios da praça ----
 export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes

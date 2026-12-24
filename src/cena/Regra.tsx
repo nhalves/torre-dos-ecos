@@ -5,6 +5,7 @@ import { CALOR_MAX, CALOR_PENALIDADE, MARE_FASE_S, MELODIA_ESPERA_S, TEMPO_FASE_
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { REGRA_CURTA, TEMAS, type RegraId } from '../game/data/temas';
 import { memoriaAqui } from '../game/memorias';
+import { naEncruzilhada, naPorta } from '../game/portas';
 import { mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -13,16 +14,18 @@ import { TECLAS_SINO } from '../useAtalhos';
 /** Ao entrar em outra região: o nome dela e a regra que vale ali. No Avesso, também quando o par de regras muda. */
 export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolean }) {
   const regras = useJogo((s) => regrasDoAndar(s.estado.andarAtual).join(' '));
+  const calado = useJogo((s) => naPorta(s.estado, 'poco') || naEncruzilhada(s.estado));
   const lugar = `${regiao} ${regras}`;
   const anterior = useRef(lugar);
   const [mostrar, setMostrar] = useState('');
   useEffect(() => {
-    if (anterior.current === lugar) return;
+    // no Poço das vozes as regras não valem, e na encruzilhada quem fala são as portas
+    if (calado || anterior.current === lugar) return;
     anterior.current = lugar;
     setMostrar(lugar);
     const t = window.setTimeout(() => setMostrar(''), 5200);
     return () => window.clearTimeout(t);
-  }, [lugar]);
+  }, [lugar, calado]);
   if (!mostrar || chefe) return null;
   const [indice, ...ids] = mostrar.split(' ');
   const t = TEMAS[Number(indice)];

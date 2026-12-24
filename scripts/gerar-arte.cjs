@@ -75,6 +75,7 @@ const R5=[1200,560,()=>{const cl=(y,c,n)=>Array.from({length:n},(_,i)=>`<ellipse
 
 const inner=r=>r[2]();
 // ---------- cenários: fundo (opaco) e frente (moldura + chão, com transparência) ----------
+const contornoSolto=g=>`<g filter="url(#b4)" opacity=".55">${g}</g>${g}`;
 const S={};
 const MOLD=[['#06191d','#6cc4b4','#041215','#7fd6c1'],['#1c1026','#d98aa0','#150b1e','#e2a0b0'],['#1a140a','#d8c26a','#120d06','#c9b45e'],['#160507','#ff8a4a','#0f0304','#ff9a55'],['#4b4072','#fff0e2','#3a3160','#ffe3d3']];
 const chao=(W,H,y,i)=>{const [, ,c,r]=MOLD[i];const d=`M-20 ${y+20}C${W*.18} ${y-6} ${W*.34} ${y+10} ${W*.5} ${y}C${W*.66} ${y-8} ${W*.84} ${y+8} ${W+20} ${y-10}`;return `<path d="${d}V${H+20}H-20Z" fill="${c}" filter="url(#rough)"/><path d="${d}" stroke="${r}" stroke-opacity=".6" stroke-width="4" fill="none" filter="url(#rough)"/>`};
@@ -183,8 +184,18 @@ S.fundicao=[800,440,.84,()=>`<defs>${grad('fz',[[0,'#1a0a10'],[.55,'#5a1d18'],[1
 ${['icaro','tome','lucia','ravi','kira','bruna'].map((k,i)=>rimHero(k,44+i*62,400+(i%2)*10,1.02,'#ffb56b')).join('')}<path d="M-20 404C200 388 420 412 820 396V460H-20Z" fill="#140709" filter="url(#rough)"/>${dust(70,120,790,20,390,'#ffd98a')}${grain(800,440)}`];
 // ---------- relíquias ----------
 {const Q=require('./arte-reliquias.cjs')({grad,rad});for(const k in Q)S[k]=[320,320,.88,Q[k]];}
+// ---------- encruzilhadas e instrumentos ----------
+{const Q=require('./arte-portas.cjs')({grad});for(const k in Q)S[k]=[300,400,.86,Q[k]];
+const B=require('./arte-guardioes.cjs')({gd,luz,sim});for(const k in B)S['chefe-'+k]=[720,620,.86,()=>`<g transform="translate(360 556) scale(${({tambormor:.74,galo:.72,vidro:.8,organista:.82,realejo:.78}[k]||.86)})">${B[k]()}</g>`];
+// o instrumento solto, nas costas (só ele, para a luta) e o herói inteiro com ele
+const I=require('./arte-instrumentos.cjs');const COSTAS={sentinela:[-46,32,.62],mestre:[0,-8,.95],negociante:[0,-6,.8],estandarte:[0,0,.82],icaro:[6,-14,.85],arauto:[0,8,.72],gatuna:[2,2,.72],kira:[2,2,.72],arcanista:[0,6,.74]};
+for(const k in I){S['instrumento-'+k]=[320,320,.88,()=>`<ellipse cx="160" cy="160" rx="120" ry="120" fill="${HC[k]}" opacity=".35" filter="url(#b30)"/><g transform="translate(160 164) scale(${k=="icaro"?1.35:1.7})">${I[k]()}</g>`];
+for(const n of ['',...DE[k]]){const xf=n?CLASSES[n][0]:PE[k]||146,[dx,dy,s]=COSTAS[n||k]||[0,0,.78],f=n?CLASSES[n][2]:hero[k],pe=n?288:286,esc=n?1.8:1.95,fim=k+(n?'-'+n:'');
+const leva=()=>`<g transform="translate(${xf+dx} ${206+dy}) scale(${s})">${contornoSolto(I[k]())}</g>`;
+S['leva-'+fim]=[300,300,.86,leva];
+S['heroi-'+fim+'-i']=[300,300,.9,()=>contorno(parte(f,n||k,false),HC[k],xf,pe,esc,'#eaffdf')+leva()+contorno(parte(f,n||k,true),HC[k],xf,pe,esc,'#eaffdf')];}}}
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
-for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma)/.test(k)?.8:/^vila-/.test(k)?.85:1;
+for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma|leva|porta-(?!arma))/.test(k)?.8:/^vila-/.test(k)?.85:1;
 const url=await p.evaluate(async([svg,w,h,q])=>{const im=new Image();im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/webp',q)},[svg,Math.round(w*esc),Math.round(h*esc),q]);
 fs.writeFileSync(path.join(dir,k+'.webp'),Buffer.from(url.split(',')[1],'base64'));}
 await b.close()})();

@@ -1640,6 +1640,7 @@ body:has(.painel) .app .toasts {
 
 .mare i + i {
   top: 8px;
+  bottom: auto;
   opacity: 0.6;
   animation-duration: 7.4s;
   animation-direction: reverse;
@@ -2214,4 +2215,292 @@ body:has(.painel) .app .toasts {
 [data-ator='lucia'] .arma {
   mask-image: linear-gradient(to left, transparent 1%, #000 13%), linear-gradient(transparent 1%, #000 13%);
   mask-composite: intersect;
+}
+
+/* ---------- Encruzilhada: duas portas no lugar do monstro ---------- */
+.p-briga { --porta: #ff9f86; }
+.p-fartura { --porta: #f0cf8a; }
+.p-ritmo { --porta: #8ff0c8; }
+.p-sossego { --porta: #b8c4ff; }
+
+.andar-desafio.andar-porta {
+  color: var(--porta);
+}
+
+.na-encruzilhada .monstro,
+.na-encruzilhada .vida-bloco,
+.na-encruzilhada .alvo,
+.na-encruzilhada .estados,
+.na-encruzilhada .botao-refroes {
+  visibility: hidden;
+}
+
+.na-encruzilhada .fundo {
+  filter: brightness(0.55) saturate(0.8);
+}
+
+.encruzilhada {
+  position: absolute;
+  inset: 96px 0 0;
+  container-type: size;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 0 10px 10px;
+}
+
+.encruzilhada-portas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.encruzilhada-porta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 8px;
+  border-radius: 14px;
+  background: linear-gradient(transparent 26%, rgba(6, 19, 21, 0.93) 46%);
+  color: var(--texto);
+  text-align: center;
+  animation: porta-chega 0.5s cubic-bezier(0.2, 1.1, 0.4, 1) both;
+}
+
+.encruzilhada-porta + .encruzilhada-porta {
+  animation-delay: 0.09s;
+}
+
+.encruzilhada-porta:focus-visible {
+  outline: 3px solid var(--porta);
+}
+
+@keyframes porta-chega {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.porta-figura {
+  position: relative;
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.porta-figura img {
+  display: block;
+  height: clamp(64px, calc(100cqh - 226px), 230px);
+  min-height: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+  transition: transform 0.18s ease-out, filter 0.18s;
+}
+
+@media (hover: hover) {
+  .encruzilhada-porta:hover img {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 16px var(--porta));
+  }
+}
+
+.encruzilhada-porta:active img {
+  transform: scale(1.08);
+  filter: brightness(1.3) drop-shadow(0 0 18px var(--porta));
+}
+
+.porta-figura em {
+  position: absolute;
+  top: 10px;
+  right: 2px;
+  padding: 1px 9px 2px;
+  border-radius: 10px;
+  background: var(--porta);
+  color: #0a1a1d;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.porta-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px 0;
+}
+
+.porta-texto small,
+.porta-premio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.porta-texto small {
+  color: var(--porta);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.porta-texto strong {
+  font: 600 24px/1 var(--titulo);
+}
+
+.porta-regra {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.porta-premio {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.porta-premio .icone {
+  flex: none;
+  color: var(--porta, var(--eco));
+}
+
+.encruzilhada-espera {
+  position: relative;
+  margin: 0;
+  padding: 7px 12px 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(6, 19, 21, 0.88);
+  text-align: center;
+  font-size: 16px;
+}
+
+.encruzilhada-espera i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--eco);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+
+.cena.leve .encruzilhada-porta {
+  animation: none;
+}
+
+.porta-curta {
+  display: none;
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+/* pouca altura: a regra em uma linha; se houver largura, imagem ao lado do texto */
+@container (max-height: 300px) {
+  .porta-regra {
+    display: none;
+  }
+
+  .porta-curta {
+    display: block;
+  }
+
+  .porta-figura img {
+    height: clamp(60px, calc(100cqh - 138px), 120px);
+  }
+
+  .porta-figura em {
+    top: -4px;
+    right: -34px;
+  }
+
+  .porta-texto {
+    gap: 2px;
+    padding: 2px 6px 0;
+  }
+
+  .porta-texto small {
+    display: none;
+  }
+
+  .porta-texto strong {
+    font-size: 21px;
+  }
+
+  .encruzilhada-espera {
+    padding: 3px 10px 7px;
+  }
+}
+
+@container (max-height: 300px) and (min-width: 560px) {
+  .encruzilhada-porta {
+    flex-direction: row;
+    padding: 6px;
+    background: rgba(6, 19, 21, 0.9);
+    text-align: left;
+  }
+
+  .porta-figura {
+    flex: none;
+  }
+
+  .porta-figura em {
+    top: 4px;
+    right: 0;
+  }
+
+  .porta-figura img {
+    height: 150px;
+  }
+
+  .porta-texto {
+    align-items: flex-start;
+  }
+
+  .porta-regra {
+    display: block;
+  }
+
+  .porta-curta {
+    display: none;
+  }
+}
+
+/* o que a porta e o guardião fazem com a luz da cena */
+.sala-escura .fundo,
+.feitico-noite .fundo {
+  filter: brightness(0.4) saturate(0.7);
+}
+
+.feitico-vidro .monstro > img {
+  filter: saturate(0.4) brightness(1.35) drop-shadow(0 0 14px #bff3fb);
+}
+
+.feitico-acorde .monstro > img {
+  filter: drop-shadow(0 0 18px #ffd27a);
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  /* entre as duas colunas de habilidades */
+  .encruzilhada {
+    width: auto;
+    inset-inline: 66px;
+    padding-inline: 0;
+  }
+}
+
+.app .luta:has(.encruzilhada) ~ .toasts {
+  top: 8px;
+  bottom: auto;
+}
+
+/* o dobro de monstros na Escada torta */
+.passos:has(:nth-child(17)) {
+  grid-template-columns: repeat(auto-fit, minmax(6px, 1fr));
 }

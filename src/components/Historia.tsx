@@ -13,6 +13,7 @@ import { useJogo } from '../store/jogo';
 import { ReliquiaAchada } from '../screens/Reliquias';
 import { Final } from './Final';
 import { Icone } from './Icone';
+import { InstrumentoGanho } from './Instrumento';
 import { useVoltarFecha } from './voltar';
 import { Figura, Rosto } from './Retrato';
 
@@ -24,6 +25,7 @@ export function Historia() {
   if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
   if (leitura.tipo === 'final') return <Final />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
+  if (leitura.tipo === 'instrumento') return <InstrumentoGanho key={leitura.id} id={leitura.id as HeroiId} />;
   return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} voz={leitura.tipo === 'voz'} />;
 }
 

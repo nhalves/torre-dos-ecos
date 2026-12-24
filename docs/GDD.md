@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.5. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -103,7 +103,7 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 | Mar de Dentro | 201–300 | Água-viva Surda, Caranguejo de Âncora, Peixe-lanterna, Concha que Escuta, Arraia de Vidro | Faroleiro Afogado (escudo), Baleia sem Canto (cura) |
 | O Avesso | 301 em diante | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
 
-A Regente é a chefe do andar 150 e de cada 50 depois dele. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...).
+A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...).
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -120,7 +120,7 @@ A Regente é a chefe do andar 150 e de cada 50 depois dele. A partir do andar 40
 - A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
 
 ### 6.3 As seis vozes e o final
-- Cada vitória sobre a Regente (andares 150, 200, 250...) devolve uma voz, na ordem Bruna, Ravi, Lúcia, Tomé, Ícaro, Kira. Cada andar dela vale uma vez por subida. Cada voz dá +10% de dano, para sempre.
+- Cada vitória sobre a Regente (andares 150, 200, 250 e 300) devolve uma voz, na ordem Bruna, Ravi, Lúcia, Tomé, Ícaro, Kira. Cada andar dela vale uma vez por subida. Cada voz dá +10% de dano, para sempre.
 - A sexta voz abre o final, em cinco quadros. Dá para rever no Diário. O jogo continua depois.
 
 ### 6.4 Desafios da praça
@@ -154,6 +154,43 @@ As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](.
 
 ### 6.6 Volta ao chefe
 Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo sozinho quando o dano/s passa de `dano/s da derrota ÷ fração da vida tirada × 1,1`, ou depois de 120 s. Mudar de andar, parar a subida ou desligar a opção cancela.
+
+### 6.7 Encruzilhadas
+- Do andar 301 em diante, a torre se divide em trechos de 25 andares. Ao chegar a cada um pela primeira vez na subida, a luta para e o grupo escolhe uma de duas portas, sempre de tipos diferentes e nunca a do trecho anterior.
+- Sem escolha em 20 s, o grupo entra na do tipo preferido, ou na da esquerda. O tipo preferido, quando marcado, aparece sempre em uma das duas. Dá para entrar sem esperar.
+- A regra vale no trecho inteiro. O prêmio sai uma vez, no primeiro andar depois dele.
+- Trechos que terminam antes de 85% do recorde repetem a última porta, sem parar e sem prêmio.
+- Não há portas na torre da semana, e a regra não vale dentro das câmaras. O Sino apaga o caminho; a coleção fica.
+- O baú vale 60 monstros do andar da saída.
+
+| Tipo | Porta | Regra | Prêmio na saída |
+|---|---|---|---|
+| Briga | Corredor dos sinos | Chefe a cada 5 andares | 1.500 fragmentos |
+| Briga | Ala dos rivais | Chefes atacam em metade do tempo e misturam um segundo golpe | 1 chave |
+| Briga | Porta selada | Chefes dão 40% menos tempo | Peça Épica ou Lendária (35%), com 25% de chance de relíquia |
+| Fartura | Escada torta | O dobro de monstros, ouro ×8 | Baú de ouro |
+| Fartura | Sala do cofre | Chefes com o dobro da vida e ouro ×60 | Baú de ouro |
+| Fartura | Ponte do pedágio | Leva 50% do ouro na entrada; heróis 70% mais baratos | Baú de ouro |
+| Ritmo | Galeria escura | O anel só aparece no fim; acertos ×3; a sequência não cai com o tempo | 1.000 fragmentos |
+| Ritmo | Sala dos espelhos | Grupo -25%; cada acerto repete 2 s do dano dele | 1.000 fragmentos |
+| Ritmo | Salão dos tambores | Recarga pela metade; cada habilidade tira 1 s do relógio do chefe | 1.000 fragmentos |
+| Sossego | Sala sem eco | Sem habilidades | 1 refrão a mais (até 3 por subida) |
+| Sossego | Ala dos sonolentos | Toques não ferem; grupo +80% | 600 fragmentos |
+| Sossego | Poço das vozes | Sem as regras do Avesso; chefes +10 s; monstros pagam metade | 600 fragmentos |
+
+### 6.8 Guardiões e instrumentos
+- Do andar 350 em diante, um guardião a cada 50 andares. Depois do sexto, a volta recomeça no 650.
+- A primeira vitória dá o instrumento ao herói; cada outra vitória, uma por andar e por subida, afina um ponto, até 5. O instrumento não se perde em nenhum recomeço.
+- A Regente aparece no 150, 200, 250 e 300. Quem ainda não juntou as seis vozes a reencontra na próxima subida.
+
+| Andar | Guardião | Golpe | Instrumento | Efeito |
+|---|---|---|---|---|
+| 350 | Tambor-Mor | Relógio em dobro por 6 s | Bruna, Caixa de guerra | Rufar +0,8 por ponto; volta na hora se um chefe cai com ele tocando |
+| 400 | O Luthier | Zera a sequência e as habilidades ativas | Ravi, Harpa inteira | Acerto no anel adianta as habilidades em 0,4 s + 0,2 s por ponto; crítico da Nota certeira +0,5 por ponto |
+| 450 | Dama de Vidro | Por 4 s o dano contínuo do grupo não fere | Lúcia, Harmônica de vidro | No Estilhaço, a vida do chefe racha a 2/3 e a 1/3: cada vez, 6% + 3% por ponto e 4 s atordoado |
+| 500 | Organista Surdo | Recupera 1,5% da vida por segundo, por 8 s | Tomé, Órgão de tubos | O tempo que sobra em um chefe passa para o próximo, até 6 s + 4 s por ponto |
+| 550 | Galo de Bronze | Por 8 s, grupo -40% e anel escondido | Ícaro, Trombeta da alvorada | Alvorada +80% por ponto; meia recarga se derrubar um chefe |
+| 600 | Macaco de Corda | Leva 15% do ouro | Kira, Realejo | Dedo leve +10 por ponto; usado em um chefe, dobra o prêmio da porta |
 
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
@@ -309,7 +346,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 56 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 61 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).

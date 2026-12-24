@@ -55,6 +55,8 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
 | **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
+| **Encruzilhadas** | Depois do andar 300, duas portas a cada 25 andares. São 12, e cada uma muda a regra do trecho e paga um prêmio |
+| **Seis instrumentos** | Chefes a partir do andar 350 guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
 | **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
 | **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
 | **Ecos de amigos** | Mande um código e o seu grupo luta como fantasma na torre de outra pessoa. Sem conta |
@@ -113,6 +115,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Torre da semana</td>
 <td align="center">Ecos de amigos</td>
 <td align="center">Cartão da subida</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/encruzilhada.webp" alt="Uma encruzilhada: duas portas, cada uma com a regra e o prêmio"></td>
+<td><img src="docs/imagens/guardiao.webp" alt="Luta contra o Tambor-Mor, no andar 350"></td>
+<td><img src="docs/imagens/instrumento.webp" alt="Ravi encontra a Harpa inteira"></td>
+</tr>
+<tr>
+<td align="center">Encruzilhada</td>
+<td align="center">Guardião de instrumento</td>
+<td align="center">O instrumento do herói</td>
 </tr>
 </table>
 

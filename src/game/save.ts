@@ -1,4 +1,4 @@
-import { AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
@@ -10,13 +10,15 @@ import { VOZES } from './data/regente';
 import { DUETO_POR_ID, DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { METAIS } from './data/metal';
+import { PORTA_POR_ID, PORTAS, TIPOS_PORTA } from './data/portas';
+import { limiteDoOrgao } from './instrumentos';
 import { vagasDeDueto } from './duetos';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Amigo, DuetoId, Expedicao, GameState, HeroiId, Item, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import type { Amigo, DuetoId, Expedicao, GameState, HeroiId, Item, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -75,6 +77,8 @@ function refroesValidos(fonte: unknown[]): RefraoId[] {
 function reliquiasValidas(fonte: unknown[]): ReliquiaId[] {
   return [...new Set(fonte)].filter((id): id is ReliquiaId => typeof id === 'string' && Object.hasOwn(RELIQUIA_POR_ID, id));
 }
+
+const portaValida = (v: unknown): v is PortaId => typeof v === 'string' && Object.hasOwn(PORTA_POR_ID, v);
 
 const inteiro = (v: unknown, max = Infinity): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0);
 
@@ -138,12 +142,15 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
     if (chave === 'duetos') return duetosValidos(fonte);
-    if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1);
-    if (chave === 'oferta') return refroesValidos(fonte).slice(0, 3);
+    if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1 + PORTA_REFROES_MAX);
+    if (chave === 'oferta' && !fonte.some(portaValida)) return refroesValidos(fonte).slice(0, 3);
     if (chave === 'conhecidos') return refroesValidos(fonte);
     if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
     if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
+    if (chave === 'caminho') return fonte.map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
+    if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
+    if (chave === 'conhecidas') return PORTAS.map((p) => p.id).filter((id) => fonte.includes(id));
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
@@ -216,6 +223,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   16: (s) => s,
   // v18: volta ao chefe sozinho (só campos novos)
   17: (s) => s,
+  // v19: encruzilhadas e instrumentos (só campos novos). Quem já está acima do andar 300 encontra a primeira porta na próxima.
+  18: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -281,6 +290,13 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     const ref = estado.refroes;
     if (!ESTILOS.some((x) => x.id === ref.sozinho)) ref.sozinho = '';
     ref.oferta = ref.oferta.filter((id) => !ref.meus.includes(id));
+    const { portas, instrumentos } = estado;
+    if (!TIPOS_PORTA.some((t) => t.id === portas.sozinho)) portas.sozinho = '';
+    if (!portaValida(portas.ultima)) portas.ultima = '';
+    portas.refroes = Math.min(PORTA_REFROES_MAX, Math.floor(portas.refroes));
+    portas.espera = Math.min(PORTA_ESPERA_S, portas.espera);
+    for (const id of IDS_HEROIS) instrumentos.niveis[id] = Math.min(INSTRUMENTO_MAX, Math.floor(instrumentos.niveis[id]));
+    instrumentos.orgao = Math.min(limiteDoOrgao(estado), instrumentos.orgao);
     const { metal } = estado;
     for (const m of METAIS) metal.compras[m.id] = Math.min(m.max ?? NIVEL_LIGA_MAX, Math.floor(metal.compras[m.id]));
     metal.recorde = Math.max(estado.andarMax, metal.recorde);

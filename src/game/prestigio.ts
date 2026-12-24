@@ -17,6 +17,7 @@ import { ehAndarChefe } from './monstros';
 import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { multEcosDoBronze } from './metal';
+import { recomecarPortas } from './portas';
 import { recomecarRefroes } from './refroes';
 import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
@@ -97,6 +98,8 @@ export function voltarAoPe(s: GameState, agora: number): void {
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   recomecarRefroes(s);
+  recomecarPortas(s);
+  s.instrumentos.orgao = 0;
   recomecarReliquias(s);
   s.combate = combateInicial();
   iniciarInimigo(s);

@@ -212,6 +212,30 @@ function tocarEfeito(e: EventoCena): void {
       [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.15 + i * 0.07, 1.4, 2));
       badalada(ctx, d, t + 0.15, 294, 0.6, 3);
       break;
+    case 'encruzilhada':
+      tambor(ctx, d, t, 0.8, 52);
+      [62, 69].forEach((n, i) => trombeta(ctx, d, n, t + 0.05 + i * 0.16, 0.5, 0.9));
+      break;
+    case 'porta':
+      sopro(ctx, d, t, 0.4, 0.7, 300, 1500, 'lowpass');
+      tambor(ctx, d, t, 1, 44);
+      [57, 64, 69].forEach((n, i) => vidro(ctx, d, n, t + 0.12 + i * 0.06, 1.1, 1.4));
+      break;
+    case 'premioDaPorta':
+      [74, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + 0.2 + i * 0.07, 1.1, 1));
+      break;
+    case 'instrumento':
+      [62, 66, 69, 74, 81].forEach((n, i) => vidro(ctx, d, n, t + 0.3 + i * 0.1, 1.3, 2.2));
+      apresentar(ctx, d, e.id, t + 0.9, 0.13);
+      badalada(ctx, d, t + 0.9, 294, 0.6, 3);
+      break;
+    case 'rachadura':
+      sopro(ctx, d, t, 0.4, 0.3, 5000, 1200);
+      [93, 88, 96].forEach((n, i) => vidro(ctx, d, n, t + i * 0.03, 1.2, 0.8));
+      break;
+    case 'furto':
+      [79, 74, 70].forEach((n, i) => marimba(ctx, d, n, t + i * 0.07, 0.9));
+      break;
     case 'reliquiaAchada':
       [57, 62, 69, 74, 78, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + 0.2 + i * 0.12, 1.4, 2.4));
       badalada(ctx, d, t + 1.05, 294, 0.55, 3);

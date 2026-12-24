@@ -1,6 +1,8 @@
 import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
+import { INSTRUMENTO_MAX } from '../config';
+import { PORTAS } from './portas';
 import { COLECOES } from './memorias';
 import { ESTILOS, REFROES } from './refroes';
 import { RELIQUIAS } from './reliquias';
@@ -89,6 +91,11 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'mercador5', nome: 'Freguesia', descricao: 'Feche 5 negócios com a mercadora', icone: 'presente', condicao: (s) => e(s).comprasMercador >= 5 },
   { id: 'camaras5', nome: 'Dono do Chaveiro', descricao: 'Vença o nível 5 das três câmaras', icone: 'cofre', condicao: (s) => SLOTS.every((p) => s.camaras.niveis[p] >= 5) },
   { id: 'historias15', nome: 'Boa Companhia', descricao: 'Ouça 15 histórias do grupo ao voltar', icone: 'fogo', condicao: (s) => s.historias.length >= 15 },
+  { id: 'porta1', nome: 'Por Aqui', descricao: 'Atravesse uma porta das encruzilhadas', icone: 'escada', condicao: (s) => s.portas.conhecidas.length >= 1 },
+  { id: 'portasTodas', nome: 'Porteiro', descricao: 'Conheça as 12 portas das encruzilhadas', icone: 'trofeu', condicao: (s) => s.portas.conhecidas.length >= PORTAS.length },
+  { id: 'instrumento1', nome: 'Este É Meu', descricao: 'Recupere o instrumento de um herói', icone: 'nota', condicao: (s) => IDS_HEROIS.some((id) => s.instrumentos.niveis[id] > 0) },
+  { id: 'instrumentosTodos', nome: 'Orquestra', descricao: 'Recupere os seis instrumentos', icone: 'trofeu', condicao: (s) => IDS_HEROIS.every((id) => s.instrumentos.niveis[id] > 0) },
+  { id: 'afinacao5', nome: 'Ouvido Absoluto', descricao: 'Leve um instrumento à afinação perfeita', icone: 'medalha', condicao: (s) => IDS_HEROIS.some((id) => s.instrumentos.niveis[id] >= INSTRUMENTO_MAX) },
   { id: 'missoes25', nome: 'Sempre Pronto', descricao: 'Conclua 25 missões', icone: 'pergaminho', condicao: (s) => e(s).missoesConcluidas >= 25 },
 ];
 

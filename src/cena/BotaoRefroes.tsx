@@ -6,7 +6,7 @@ import { useJogo } from '../store/jogo';
 export function BotaoRefroes() {
   const visivel = useJogo((s) => refroesConhecidos(s.estado));
   const meus = useJogo((s) => s.estado.refroes.meus.length);
-  const total = useJogo((s) => andaresDosRefroes(s.estado).length);
+  const total = useJogo((s) => andaresDosRefroes(s.estado).length + s.estado.portas.refroes);
   const espera = useJogo((s) => s.estado.refroes.oferta.length > 0);
   const abrir = useJogo((s) => s.abrirPainel);
   if (!visivel) return null;

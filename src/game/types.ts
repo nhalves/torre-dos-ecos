@@ -26,7 +26,11 @@ export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
 /** O que o golpe anunciado de um chefe faz se ninguém interromper. */
-export type GolpeId = 'engolir' | 'escudo' | 'cura' | 'silencio';
+export type GolpeId = 'engolir' | 'escudo' | 'cura' | 'silencio' | GolpeDeGuardiao;
+/** Os que só os guardiões dos instrumentos têm. */
+export type GolpeDeGuardiao = 'marcha' | 'cortar' | 'vidro' | 'acorde' | 'noite' | 'furto';
+export type TipoPorta = 'briga' | 'fartura' | 'ritmo' | 'sossego';
+export type PortaId = 'sinos' | 'rivais' | 'selada' | 'torta' | 'cofre' | 'pedagio' | 'escura' | 'espelhos' | 'tambores' | 'semeco' | 'sonolenta' | 'poco';
 /** Como o toque caiu em relação ao anel do compasso. */
 export type Ritmo = 'normal' | 'perfeito' | 'cedo';
 export type Efeitos = 'auto' | 'completo' | 'leve';
@@ -156,6 +160,32 @@ export interface Reliquias {
   ferida: number; // fração da vida que ele já perdeu
 }
 
+/** Um trecho de 25 andares depois do 300. */
+export interface Trecho {
+  porta: PortaId | ''; // '' = a pessoa já estava lá em cima quando as encruzilhadas chegaram ao jogo
+  premio: boolean; // falso quando o grupo repetiu a porta sem perguntar
+}
+
+export interface Portas {
+  // desta subida
+  caminho: Trecho[];
+  oferta: PortaId[]; // as duas da encruzilhada em que o grupo está (vazia = nenhuma)
+  espera: number; // segundos até o grupo entrar sozinho
+  refroes: number; // a mais, ganhos na Sala sem eco
+  dobro: boolean; // o Realejo dobrou o próximo prêmio
+  // para sempre
+  sozinho: TipoPorta | ''; // o tipo que o grupo prefere sem a pessoa
+  direto: boolean; // entra na hora, sem esperar
+  ultima: PortaId | '';
+  conhecidas: PortaId[];
+}
+
+/** O instrumento definitivo de cada herói. */
+export interface Instrumentos {
+  niveis: Record<HeroiId, number>; // 0 = ainda com o guardião
+  orgao: number; // segundos que o Órgão guardou para o próximo chefe
+}
+
 export interface Combate {
   hp: number;
   hpMax: number;
@@ -183,6 +213,8 @@ export interface Combate {
   golpeEm: number; // segundos até o próximo anúncio
   aviso: number; // segundos que restam para interromper (0 = nada anunciado)
   escudo: number;
+  feitico: number; // segundos do golpe próprio de um guardião de instrumento
+  rachaduras: number; // que a Harmônica já abriu neste chefe
   atordoado: number;
   golpesDados: number; // quantos golpes este chefe já anunciou
   // regras das regiões
@@ -339,6 +371,8 @@ export interface GameState {
   refroes: Refroes;
   metal: Metal;
   reliquias: Reliquias;
+  portas: Portas;
+  instrumentos: Instrumentos;
   praca: Praca;
   tentativa: Tentativa | null;
   estatisticas: Estatisticas;
@@ -398,5 +432,12 @@ export type EventoJogo =
   | { tipo: 'mercadorVendeu' }
   | { tipo: 'tentativaAcabou' }
   | { tipo: 'passouAmigo'; nome: string; andar: number }
+  | { tipo: 'encruzilhada' }
+  | { tipo: 'porta'; id: PortaId; repetida: boolean }
+  | { tipo: 'premioDaPorta'; porta: PortaId; valor: number; dobrado: boolean }
+  | { tipo: 'instrumento'; id: HeroiId; nivel: number }
+  | { tipo: 'rachadura'; dano: number }
+  | { tipo: 'espelho'; dano: number }
+  | { tipo: 'furto'; ouro: number }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

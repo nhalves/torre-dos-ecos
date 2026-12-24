@@ -1,17 +1,18 @@
 // Simulação headless de um jogador "razoável", usada para balancear o jogo (fase 9).
 import { calcularOuroPorSegundo, comprarAteMarco, comprarConstrucao } from './acampamento';
 import { compassoAtivo } from './compasso';
-import { desafiarChefe, tocarInimigo, tocarSino } from './combate';
+import { desafiarChefe, escolherPorta, tocarInimigo, tocarSino } from './combate';
 import { HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS, comprarNiveisHeroi } from './herois';
 import { desmontarRaridade, diferencaAoEquipar, equipar } from './itens';
 import { escolherRefrao } from './refroes';
 import { recolherMemoria } from './memorias';
+import { naEncruzilhada, portaPreferida } from './portas';
 import { prestigiar } from './prestigio';
 import { melhorCompra } from './sugestao';
 import { tick } from './tick';
-import type { EstiloId, GameState, HeroiId } from './types';
+import type { EstiloId, GameState, HeroiId, TipoPorta } from './types';
 
 export interface OpcoesSimulacao {
   toquesPorSegundo: number;
@@ -23,6 +24,8 @@ export interface OpcoesSimulacao {
   habilidades?: boolean;
   /** Estilo de refrão que o jogo escolhe sozinho (sem valor = pega a primeira carta). */
   estilo?: EstiloId;
+  /** Tipo de porta preferido nas encruzilhadas (sem valor = a primeira). */
+  porta?: TipoPorta;
   segundosMax: number;
   marcos: number[]; // andares cujo tempo queremos medir
   pararNoAndar?: number;
@@ -77,6 +80,7 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
   let s = structuredClone(inicial);
   s.configuracoes.habilidadesAuto = op.habilidades ?? false;
   s.refroes.sozinho = op.estilo ?? '';
+  s.portas.sozinho = op.porta ?? '';
   const tempos: Record<number, number | null> = {};
   for (const m of op.marcos) tempos[m] = s.andarMax >= m ? 0 : null;
   let falhouEm = -1;
@@ -86,6 +90,7 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     const r = tick(s, 1, rng);
     s = r.estado;
     if (s.refroes.oferta.length > 0) s = escolherRefrao(s, s.refroes.oferta[0], rng).estado;
+    if (naEncruzilhada(s)) s = escolherPorta(s, portaPreferida(s), rng).estado;
     for (let i = 0; i < op.toquesPorSegundo; i++) s = tocarInimigo(s, rng).estado;
     if (op.compassoS && t % op.compassoS === 0 && compassoAtivo(s)) s = tocarInimigo(s, rng, 'perfeito').estado;
     if (op.explora) {

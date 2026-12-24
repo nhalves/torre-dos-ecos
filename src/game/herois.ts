@@ -21,6 +21,9 @@ import {
   PASSIVA_LUCIA_CHEFE,
   PASSIVA_RAVI_CRITICO,
   PASSIVA_TOME_DANO,
+  PORTA_PEDAGIO_PRECO,
+  PORTA_POCO_TEMPO,
+  PORTA_SELADA_TEMPO,
   PREMIO_PRESSA,
   PREMIO_TRES,
   REFRAO_PECHINCHA,
@@ -41,6 +44,7 @@ import { clonarEstado } from './estado';
 import { multDanoEquipamento, reforcoItens } from './itens';
 import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
+import { naPorta, portaAtual } from './portas';
 import { multSemPausa, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
 import { multEcos } from './multiplicadores';
@@ -69,7 +73,7 @@ export function ofertaHeroi(s: GameState, id: HeroiId, modo: ModoCompra): Oferta
   const nivel = s.herois[id].nivel;
   // recrutar compra sempre exatamente 1 nível
   const m: ModoCompra = nivel === 0 ? 1 : modo;
-  const o = oferta(m, def.custoBase * (temRefrao(s, 'pechincha') ? REFRAO_PECHINCHA : 1), FATOR_CUSTO_HEROI, nivel, s.ouro);
+  const o = oferta(m, def.custoBase * (temRefrao(s, 'pechincha') ? REFRAO_PECHINCHA : 1) * (naPorta(s, 'pedagio') ? PORTA_PEDAGIO_PRECO : 1), FATOR_CUSTO_HEROI, nivel, s.ouro);
   return foraDoDesafio(s, id) ? { ...o, podeComprar: false } : o;
 }
 
@@ -130,6 +134,7 @@ export function danoToque(s: GameState): number {
 
 export function tempoChefe(s: GameState): number {
   const icaro = recrutado(s, 'icaro') ? (temClasse(s, 'estandarte') ? ESTANDARTE_TEMPO_CHEFE : PASSIVA_ICARO_TEMPO_CHEFE) : 0;
-  const total = TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa;
+  const porta = portaAtual(s);
+  const total = (TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa + (porta === 'poco' ? PORTA_POCO_TEMPO : 0)) * (porta === 'selada' ? PORTA_SELADA_TEMPO : 1);
   return s.desafio === 'pressa' || temCondicao(s, 'pressa') ? total * TEMPO_DESAFIO_PRESSA : total;
 }
