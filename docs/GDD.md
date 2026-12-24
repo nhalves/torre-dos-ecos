@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.6. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.7. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -67,7 +67,7 @@
 No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda uma para interromper o golpe.
 
 ### 5.2.1 Duetos
-Abrem no recorde 20 (uma vaga) e 60 (duas). Usar as habilidades dos dois heróis do par em até 8 s soma um golpe. Cada herói toca em um dueto só.
+Abrem no recorde 22 (uma vaga) e 60 (duas). Quem já tocou um dueto fica com a primeira vaga, mesmo abaixo do 22. Usar as habilidades dos dois heróis do par em até 8 s soma um golpe. Cada herói toca em um dueto só.
 
 | Dueto | Par | Efeito |
 |---|---|---|
@@ -93,11 +93,11 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 
 | Região | Andares | Monstros | Chefes (golpe) |
 |---|---|---|---|
-| Porão Úmido | 1–10 | Rato do Porão, Aranha Gosmenta, Morcego Faminto, Lesma Gigante, Barata Blindada | Rei Sapo (engolir) |
-| Salões Esquecidos | 11–25 | Esqueleto Guarda, Fantasma Choroso, Servo Morto-Vivo, Ossada Andante, Tecelã Sombria | Conde Esquecido (escudo), Senhor dos Ossos (cura) |
-| Biblioteca Viva | 26–50 | Livro Mordedor, Coruja Arcana, Traça Devoradora, Pena Enfeitiçada, Pergaminho Vivo | Arquivista Louco (silêncio), Dragão de Papel (escudo) |
-| Forja Rubra | 51–100 | Elemental de Brasa, Salamandra, Demônio Ferreiro, Golem de Magma, Pedra Ardente | Mestre da Forja (cura), Wyrm Rubro (engolir) |
-| Céu Partido | 101–150 | Faísca Errante, Vórtice, Grifo Celeste, Olho do Vazio, Tempestade Viva | Anjo Caído (silêncio), Eco do Vazio (engolir), A Regente (todos) |
+| Porão Úmido | 1–10 | Rato de Despensa, Aranha Bordadeira, Morcego Rouco, Lesma sem Pressa, Barata de Casaca | Rei Sapo (engolir) |
+| Salões Esquecidos | 11–25 | Porteiro de Ossos, Fantasma sem Par, Garçom Esquecido, Ossos de Valsa, Tecelã de Véus | Conde Esquecido (escudo), Senhor dos Ossos (cura) |
+| Biblioteca Viva | 26–50 | Livro Mordedor, Coruja da Multa, Traça de Rodapé, Pena Teimosa, Pergaminho Fofoqueiro | Arquivista Exausto (silêncio), Dragão de Papel (escudo) |
+| Forja Rubra | 51–100 | Brasa Acordada, Salamandra de Fole, Ferreiro sem Folga, Golem de Escória, Pedra que Chia | Mestre da Forja (cura), Serpente do Fole (engolir) |
+| Céu Partido | 101–150 | Faísca sem Fio, Redemoinho Tonto, Grifo de Cata-vento, Olho de Fechadura, Trovão Mudo | Anjo de Para-raios (silêncio), Eco sem Dono (engolir), A Regente (todos) |
 
 | Relojoaria Parada | 151–200 | Cuco Atrasado, Soldado de Corda, Pêndulo Torto, Roda Dentada, Ampulheta Rachada | Relojoeiro Parado (engolir), Carrilhão Cego (silêncio) |
 | Mar de Dentro | 201–300 | Água-viva Surda, Caranguejo de Âncora, Peixe-lanterna, Concha que Escuta, Arraia de Vidro | Faroleiro Afogado (escudo), Baleia sem Canto (cura) |
@@ -118,6 +118,11 @@ A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o no
 ### 6.2 Memórias e a Regente
 - 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos, golpes no anel 25% mais fortes, duetos 25% mais fortes e +2 de Bronze ao refundir.
 - A Regente conversa com o grupo depois de alguns chefes (a partir do 10) e é a chefe do andar 150 e de cada 50 depois dele.
+
+### 6.2.1 Abertura e falas do Sino
+- **Abertura:** três quadros antes da primeira luta de um jogo novo (a festa, a rachadura, a porta da torre). O primeiro toque do jogo é no Sino. Dá para pular, a luta espera, e ela fica no Diário, em Memórias. Quem já jogava não é interrompido.
+- **Falas do Sino:** a cada toque a Regente diz uma frase. São 31: 12 de ocasião (primeiro toque, décimo, subida curta, longa, desafio, refundição...), ditas uma vez cada, e as da fase da história (antes de conhecê-la 5, depois 5, depois do final 5, depois do minuto 4), em ordem e depois em repetição. Uma ocasião nova passa na frente.
+- Uma fala nova segura a cena por 6,2 s, e uma repetida por 4,2 s. Tocar na tela segue antes, a partir de 1,3 s. O Diário guarda as que já foram ditas.
 
 ### 6.3 As seis vozes e o final
 - Cada vitória sobre a Regente (andares 150, 200, 250 e 300) devolve uma voz, na ordem Bruna, Ravi, Lúcia, Tomé, Ícaro, Kira. Cada andar dela vale uma vez por subida. Cada voz dá +10% de dano, para sempre.
@@ -332,9 +337,10 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
 ### 10.2 Expedições
-- Abrem no andar 10, na Vila. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
+- Abrem no andar 26, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
 - Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
 - Trazem fragmentos (crescem com o recorde) e talvez uma lembrança (15%, 50% e 100%). Cada herói tem duas; com as duas causa +25% de dano, para sempre, e passa a trazer 50% mais fragmentos.
+- Depois do final, quem já tem as duas lembranças ainda traz uma notícia de casa, uma por herói. Não dá bônus nem conta para a promoção.
 - Quem volta espera para ser recebido, sem prazo. Chamado antes da hora, traz só a parte dos fragmentos que já juntou.
 
 ### 10.3 Refundir o Sino

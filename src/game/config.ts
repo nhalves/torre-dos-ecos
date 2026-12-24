@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 20;
+export const VERSAO_SAVE = 21;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -81,7 +81,7 @@ export const SEGUNDOS_CORO = 8;
 export const AUTO_TEMPO_MONSTRO_S = 3; // no automático, só gasta em monstro que aguenta mais que isso
 
 // ---- Duetos ----
-export const ANDARES_DUETO = [20, 60]; // recorde que abre cada vaga
+export const ANDARES_DUETO = [22, 60]; // recorde que abre cada vaga
 export const DEIXA_S = 8; // tempo para o parceiro responder
 export const AFINACAO_VEZES = [10, 40, 120, 300]; // vezes tocadas para cada nível
 export const BONUS_AFINACAO = 0.15;
@@ -240,7 +240,7 @@ export const ECO_CANSACO = 0.3; // nos últimos 30% desse caminho a força vai c
 export const VOLTA_CHEFE_S = 120; // o grupo tenta de novo o chefe que resistiu depois disto
 export const VOLTA_FOLGA = 1.1; // ou antes, com este tanto a mais do que a conta diz que basta
 export const VOLTA_PISO = 0.05; // fração mínima da vida que a conta considera tirada
-export const EXPEDICAO_ANDAR = 10; // andar que libera
+export const EXPEDICAO_ANDAR = 26; // andar que libera
 export const EXPEDICAO_BONUS_COMPLETO = 0.5; // mais fragmentos quando não há lembrança a achar
 export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças
 

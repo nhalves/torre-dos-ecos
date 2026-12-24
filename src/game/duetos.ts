@@ -25,7 +25,10 @@ import type { DuetoId, GameState, HeroiId } from './types';
 /** Quantos duetos podem estar escolhidos ao mesmo tempo. */
 export function vagasDeDueto(s: GameState): number {
   const recorde = Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
-  return ANDARES_DUETO.filter((a) => recorde >= a).length + s.metal.compras.dueto;
+  const abertas = ANDARES_DUETO.filter((a) => recorde >= a).length;
+  // o primeiro já abriu mais cedo: quem tocou um continua com ele
+  const jaTocou = Object.values(s.duetosTocados).some((n) => n > 0);
+  return (jaTocou ? Math.max(1, abertas) : abertas) + s.metal.compras.dueto;
 }
 
 /** O outro herói de um dueto escolhido, ou null se ele não toca com ninguém. */

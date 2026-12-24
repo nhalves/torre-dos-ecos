@@ -383,6 +383,6 @@ describe('relíquias: save', () => {
     velho.versaoSave = 15;
     for (const k of ['luta', 'provocado', 'velaAcesa', 'sobra', 'areia', 'dedoLeveResta']) delete velho.combate[k];
     const r = desserializar(JSON.stringify(velho), 0);
-    expect(r.ok && r.estado).toEqual(s);
+    expect(r.ok && r.estado).toEqual({ ...s, cenas: [...s.cenas, 'abertura'] });
   });
 });

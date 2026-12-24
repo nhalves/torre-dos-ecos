@@ -22,6 +22,7 @@ import { recomecarRefroes } from './refroes';
 import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
 import { finalVisto, proximaMeta } from './desafios';
+import { falaDoSino } from './sinos';
 import type { DesafioId, EventoJogo, GameState } from './types';
 
 export function prestigioLiberado(s: GameState): boolean {
@@ -72,7 +73,9 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   if (!prestigioLiberado(estado)) return estado;
   if (desafio !== '' && (!finalVisto(estado) || proximaMeta(estado, desafio) === null)) return estado;
   const ganho = ecosAoPrestigiar(estado);
+  const fala = falaDoSino(estado, agora);
   const s = clonarEstado(sairDaCamara(estado));
+  if (!s.falasDoSino.includes(fala.id)) s.falasDoSino.push(fala.id);
   for (const e of [...s.expedicoes]) receberNoRascunho(s, e.destino, rng, eventos);
   // um desafio deixa o grupo mais fraco: só vira eco se foi mais longe que o eco guardado
   if (s.desafio === '' || s.andarMax > s.ecoAnterior.andar) s.ecoAnterior = { dps: calcularDPS(s), andar: s.andarMax, herois: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0) };

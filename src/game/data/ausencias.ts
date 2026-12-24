@@ -33,7 +33,7 @@ export const AUSENCIAS: AusenciaDef[] = [
   { id: 'saloes-kira', quem: 'kira', regiao: 1, texto: 'Kira voltou com sete colheres de prata e cara de quem não esteve no salão.' },
   { id: 'saloes-bruna', quem: 'bruna', regiao: 1, texto: 'Faltava um par na valsa. Bruna ficou parada na beira da pista até alguém mandar ela ir.' },
   // Biblioteca Viva
-  { id: 'biblioteca-tome', quem: 'tome', regiao: 2, texto: 'Tomé foi devolver um livro. A coruja calculou a multa: quarenta anos de atraso.' },
+  { id: 'biblioteca-tome', quem: 'tome', regiao: 2, texto: 'Tomé foi devolver um livro. A coruja calculou a multa: trinta e um anos de atraso.' },
   { id: 'biblioteca-ravi', quem: 'ravi', regiao: 2, texto: 'Um livro anotou o assobio de Ravi na margem. Desafinado, mas com letra bonita.' },
   { id: 'biblioteca-lucia', quem: 'lucia', regiao: 2, texto: 'Lúcia tocou a harpa para as estantes. As folhas se viraram para ouvir melhor.' },
   { id: 'biblioteca-icaro', quem: 'icaro', regiao: 2, texto: 'Ícaro segurou uma estante que ia cair. Passou a tarde assim, lendo as lombadas.' },
@@ -85,6 +85,11 @@ export const AUSENCIAS: AusenciaDef[] = [
   { id: 'depois-kira', quem: 'kira', final: true, texto: 'Uma criança gritou o nome de Kira lá na praça, o de verdade. Ela desceu correndo e disse que ia buscar água.' },
   { id: 'depois-ravi', quem: 'ravi', final: true, texto: 'No fim da tarde a janela assobiou. Ravi parou a luta para responder, e o monstro esperou.' },
   { id: 'depois-regente', quem: 'regente', final: true, texto: 'A Regente desceu para ver como vocês estavam. Corrigiu a postura de todo mundo e subiu de novo.' },
+  { id: 'depois-lucia', quem: 'lucia', final: true, texto: 'Lúcia cantou alto demais e um lustre aplaudiu. Ela pediu desculpa ao lustre.' },
+  { id: 'depois-bruna', quem: 'bruna', final: true, texto: 'Um menino da praça pediu o autógrafo de Bruna em um tambor. Ela assinou em quatro tempos.' },
+  { id: 'depois-tome', quem: 'tome', final: true, texto: 'Pediram a Tomé uma oração curta para antes do almoço. Ele fez uma tão curta que ninguém notou.' },
+  { id: 'minuto-silencio', quem: 'regente', minuto: true, texto: 'O Silêncio passou por aqui enquanto vocês dormiam. Ajeitou os cobertores e não acordou ninguém.' },
+  { id: 'minuto-kira', quem: 'kira', minuto: true, texto: 'Kira tentou furtar um cartão do Silêncio. Estava escrito: "Pode ficar com este".' },
   { id: 'depois-icaro', quem: 'icaro', final: true, texto: 'Um sino pequeno tocou na praça. Ícaro correu para o escudo. Era só o almoço.' },
 ];
 

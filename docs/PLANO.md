@@ -39,3 +39,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **3.4 — O que fazer agora.** O grupo volta sozinho ao chefe que resistiu, e o Diário reúne o que espera pela pessoa e a próxima novidade.
 - [x] **3.5 — Encruzilhadas e instrumentos.** Depois do andar 300, duas portas a cada 25 andares mudam a regra do trecho, e seis chefes novos guardam os instrumentos definitivos dos heróis.
 - [x] **3.6 — O minuto.** Segundo ato da história depois do final da Regente: seis conversas no Avesso, os reflexos dos heróis como chefes, golpes que só falham no silêncio e um final novo.
+- [x] **3.7 — A noite em que o Sino rachou.** Abertura em três quadros, 31 falas da Regente no Sino, o mundo depois do final, nomes próprios e novidades do começo mais espaçadas.

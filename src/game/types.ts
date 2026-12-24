@@ -358,6 +358,7 @@ export interface GameState {
   missoes: Missao[];
   memorias: string[]; // fragmentos de história achados
   cenas: string[]; // encontros com a Regente já vistos
+  falasDoSino: string[]; // o que ela já disse ao tocar o Sino
   vozes: number; // quantas vozes a Regente já devolveu, na ordem de VOZES
   desafio: DesafioId | ''; // regra que vale nesta subida
   desafiosFeitos: Record<DesafioId, number>; // metas cumpridas em cada um

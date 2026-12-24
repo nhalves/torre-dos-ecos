@@ -128,7 +128,7 @@ export const VOZES: VozDef[] = [
     heroi: 'tome',
     titulo: 'A oração',
     falas: [
-      { quem: 'regente', texto: 'Quarenta tentativas na margem do livro, Tomé. E a palavra era curta.' },
+      { quem: 'regente', texto: 'Vinte e sete tentativas na margem do livro, Tomé. E a palavra era curta.' },
       { quem: 'tome', texto: 'Qual era?' },
       { quem: 'regente', texto: 'Obrigado.' },
       { quem: 'tome', texto: 'Claro que era. Que vergonha.' },

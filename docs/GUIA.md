@@ -32,9 +32,9 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Recorde | O que abre |
 |---|---|
 | Nível 10 de um herói | A habilidade dele |
-| Andar 10 | Expedições, na Vila |
 | Andar 18 | Primeiro refrão |
-| Andar 20 | Primeiro dueto |
+| Andar 22 | Primeiro dueto |
+| Andar 26 | Expedições, na Vila |
 | Andar 30 | Grande Sino |
 | Andar 40 | Relíquias, com os chefes |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
@@ -246,6 +246,8 @@ Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta co
 
 Cada herói tem duas lembranças. Com as duas ele causa 25% mais dano, para sempre, e fica mais perto da promoção. O tempo passa com o jogo fechado, e quem volta espera por você sem prazo.
 
+Depois do final, quem já achou as duas ainda traz uma notícia de casa.
+
 ### A mercadora
 
 <p align="center"><img src="imagens/mercadora.webp" width="260" alt="Quitéria e as ofertas da visita"></p>
@@ -282,6 +284,8 @@ Uma imagem com o seu andar, o grupo e as relíquias, para mandar ou baixar.
 ## O Grande Sino
 
 A partir do andar 30, tocar o Sino recomeça a subida em troca de **Ecos**.
+
+A cada toque, alguém lá em cima comenta a subida. O que ela diz muda com a história e com o jeito como você subiu. Toque na tela para seguir sem esperar.
 
 | Volta ao começo | Fica com você |
 |---|---|
@@ -325,7 +329,7 @@ O botão de pergaminho, no topo, abre o Diário:
 
 - **Agora:** o que espera por você neste momento e a próxima novidade da torre. Toque em um item para ir até ele. O número no botão conta quantos são.
 - **Missões:** sempre três ativas. O prêmio entra sozinho ao concluir.
-- **Memórias:** o que você já achou da história, com as lembranças, as conversas e as histórias da fogueira.
+- **Memórias:** o que você já achou da história, com a abertura, as lembranças, as conversas, as falas do Sino e as histórias da fogueira.
 - **Conquistas:** cada uma dá +1% de dano, para sempre.
 - **Números:** suas estatísticas.
 

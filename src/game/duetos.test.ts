@@ -35,9 +35,9 @@ describe('duetos', () => {
 
   it('vagas abrem com o recorde, e cada herói toca em um só', () => {
     const s = luta([]);
-    s.andarMax = s.estatisticas.andarMaxHistorico = 19;
+    s.andarMax = s.estatisticas.andarMaxHistorico = 21;
     expect(alternarDueto(s, 'roda')).toBe(s);
-    s.estatisticas.andarMaxHistorico = 20;
+    s.estatisticas.andarMaxHistorico = 22;
     expect(vagasDeDueto(s)).toBe(1);
     expect(alternarDueto(alternarDueto(s, 'roda'), 'missa').duetos).toEqual(['missa']);
     s.estatisticas.andarMaxHistorico = 60;
@@ -46,6 +46,13 @@ describe('duetos', () => {
     expect(alternarDueto(dois, 'vidro').duetos).toEqual(['vidro']); // divide Ravi e Lúcia
     expect(alternarDueto(dois, 'porta').duetos).toEqual(['missa', 'porta']); // sai o mais antigo
     expect(alternarDueto(dois, 'roda').duetos).toEqual(['missa']);
+  });
+
+  it('quem já tocou um dueto continua com a vaga que abriu mais cedo', () => {
+    const s = luta([]);
+    s.andarMax = s.estatisticas.andarMaxHistorico = 20;
+    s.duetosTocados.roda = 1;
+    expect(vagasDeDueto(s)).toBe(1);
   });
 
   it('duas habilidades do par em 8 s soltam o golpe, uma vez', () => {

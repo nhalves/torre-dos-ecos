@@ -23,6 +23,8 @@ Na noite em que o Grande Sino rachou, os sons da cidade foram embora. A marcha d
 
 Bruna sobe primeiro. Lá em cima, alguém já sabe o nome dela.
 
+<p align="center"><img src="docs/imagens/abertura.webp" width="260" alt="A abertura do jogo: a praça em festa à noite e o Grande Sino pronto para tocar"></p>
+
 ## Como é jogar
 
 <p align="center"><img width="300" src="docs/imagens/luta.webp" alt="Animação de uma luta: os heróis avançam e batem, e os monstros tombam um atrás do outro"></p>

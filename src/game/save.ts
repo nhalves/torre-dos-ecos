@@ -14,7 +14,7 @@ import { PORTA_POR_ID, PORTAS, TIPOS_PORTA } from './data/portas';
 import { limiteDoOrgao } from './instrumentos';
 import { vagasDeDueto } from './duetos';
 import { NOS_ECO } from './data/arvore';
-import { DESTINOS, LEMBRANCAS } from './data/viagens';
+import { DESTINOS, LEMBRANCAS, NOTICIAS } from './data/viagens';
 import { hpInimigo } from './monstros';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
@@ -138,9 +138,9 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   if (Array.isArray(padrao)) {
     if (!Array.isArray(fonte)) return padrao;
     if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
-    if (chave === 'lembrancas') return LEMBRANCAS.map((l) => l.id).filter((id) => fonte.includes(id));
+    if (chave === 'lembrancas') return [...LEMBRANCAS, ...NOTICIAS].map((l) => l.id).filter((id) => fonte.includes(id));
     if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
-    if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
+    if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas' || chave === 'falasDoSino') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
     if (chave === 'duetos') return duetosValidos(fonte);
     if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1 + PORTA_REFROES_MAX);
     if (chave === 'oferta' && !fonte.some(portaValida)) return refroesValidos(fonte).slice(0, 3);
@@ -228,6 +228,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   18: (s) => s,
   // v20: reflexos e o minuto de silêncio (só campos novos). Os reflexos esperam nos andares deles, mesmo para quem já passou.
   19: (s) => s,
+  // v21: a abertura e as falas do Sino. Quem já joga encontra a abertura no Diário, sem ela aparecer sozinha.
+  20: (s) => ({ ...s, cenas: [...(Array.isArray(s.cenas) ? s.cenas : []), 'abertura'] }),
 };
 
 export function migrar(dados: Obj): Obj {

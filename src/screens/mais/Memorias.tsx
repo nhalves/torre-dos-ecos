@@ -6,6 +6,7 @@ import { ANDAR_PORTAS } from '../../game/config';
 import { AUSENCIAS } from '../../game/data/ausencias';
 import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
+import { SINO_FALAS } from '../../game/data/sinos';
 import { CENAS_DO_AVESSO } from '../../game/data/minuto';
 import { REFLEXOS } from '../../game/data/reflexos';
 import { minutoGuardado, minutoLiberado } from '../../game/reflexos';
@@ -21,6 +22,7 @@ export function Memorias() {
   const fechar = useJogo((s) => s.fecharPainel);
   const recorde = Math.max(estado.andarMax, estado.estatisticas.andarMaxHistorico);
   const contadas = AUSENCIAS.filter((a) => estado.historias.includes(a.id));
+  const ditas = SINO_FALAS.filter((f) => estado.falasDoSino.includes(f.id));
   const vozes = VOZES.slice(0, estado.vozes);
   const final = estado.cenas.includes('final');
   const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
@@ -34,6 +36,22 @@ export function Memorias() {
         </strong>{' '}
         <span className="texto-2">memórias. Elas brilham em alguns andares da torre.</span>
       </p>
+      <section className="colecao">
+        <header style={{ backgroundImage: `url(${arte('praca-festa')})` }}>
+          <div>
+            <strong>Antes da torre</strong>
+            <span>Como tudo começou</span>
+          </div>
+        </header>
+        <ul>
+          <li>
+            <button onClick={() => ler({ tipo: 'abertura', id: 'abertura' })}>
+              <Icone nome="sino" tam={22} classe="ouro" /> A noite em que o Sino rachou
+              <Icone nome="direita" tam={18} />
+            </button>
+          </li>
+        </ul>
+      </section>
       {COLECOES.map((c, i) => {
         const chegou = recorde > (i === 0 ? 0 : TEMAS[i - 1].ate);
         const completa = regiaoCompleta(estado, i);
@@ -109,6 +127,22 @@ export function Memorias() {
           </ul>
         )}
       </section>
+      {ditas.length > 0 && (
+        <section className="colecao">
+          <header className="colecao-regente">
+            <div>
+              <strong>O que ela diz no Sino</strong>
+              <span>Uma fala a cada toque, conforme a história</span>
+            </div>
+            <b>{ditas.length}</b>
+          </header>
+          <ul className="falas-do-sino">
+            {ditas.map((f) => (
+              <li key={f.id}>{f.texto}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {vozes.length > 0 && (
         <section className="colecao">
           <header className="colecao-regente">

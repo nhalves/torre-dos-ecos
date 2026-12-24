@@ -41,7 +41,7 @@ export const COLECOES: ColecaoDef[] = [
     memorias: [
       { id: 'biblioteca1', andar: 28, titulo: 'O livro de botânica', texto: 'Um livro sobre árvores caiu aberto no chão e ninguém fechou. Hoje as estantes dão folhas, e as folhas têm letra miúda.' },
       { id: 'biblioteca2', andar: 33, titulo: 'Carta para Ravi', texto: '"Aprendi a assobiar do jeito que você ensinou. Assobio na janela toda tarde, para você saber o caminho de casa." O irmão mais novo não pôs data. A janela, hoje, está muda.' },
-      { id: 'biblioteca3', andar: 39, titulo: 'A oração pela metade', texto: 'Tomé conduzia a oração da noite quando o som acabou no meio de uma palavra. Nunca lembrou qual era. A margem deste livro tem quarenta tentativas, todas riscadas.' },
+      { id: 'biblioteca3', andar: 39, titulo: 'A oração pela metade', texto: 'Tomé conduzia a oração da noite quando o som acabou no meio de uma palavra. Nunca lembrou qual era. A margem deste livro tem vinte e sete tentativas, todas riscadas.' },
       { id: 'biblioteca4', andar: 46, titulo: 'Registro de subidas', texto: 'O Arquivista anotava cada grupo que subia a torre. A primeira página tem seis nomes. A segunda tem os mesmos seis. A terceira também.' },
     ],
   },

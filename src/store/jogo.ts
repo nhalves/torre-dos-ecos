@@ -1,3 +1,4 @@
+import { falaDoSino } from '../game/sinos';
 import { create } from 'zustand';
 import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
 import { abriram } from '../game/agora';
@@ -60,7 +61,7 @@ export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refr
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto';
   id: string;
 }
 
@@ -165,6 +166,10 @@ interface StoreJogo {
   promover: (classe: ClasseId) => void;
   trocarCaminho: (classe: ClasseId) => void;
   animandoPrestigio: boolean;
+  /** O que a Regente diz neste toque do Sino, e quanto tempo a cena espera pela leitura. */
+  falaDoToque: { texto: string; quem: string; duraMs: number } | null;
+  /** Fecha a cena do Sino antes da hora, depois que a subida nova já começou. */
+  terminarToque: () => void;
   prestigiar: (desafio?: DesafioId) => void;
   /** Bronze ganho enquanto a cena da fundição está na tela; null fora dela. */
   fundindo: number | null;
@@ -220,6 +225,10 @@ let avisouMochila = 0;
 
 const inicial = lerSave();
 const ganhosIniciais = inicial.novo ? null : calcularGanhosOffline(inicial.estado, tempoFora(Date.now(), inicial.estado.ultimoSave));
+
+const ABERTURA: Leitura = { tipo: 'abertura', id: 'abertura' };
+let relogioDoToque = 0;
+let aoTerminarToque: (() => void) | null = null;
 
 export const useJogo = create<StoreJogo>((set, get) => {
   /** Aplica um novo estado vindo de uma ação, conferindo conquistas e missões. */
@@ -306,11 +315,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   fecharPainel: () => set((s) => ({ painel: null, estado: esperarDeNovo(s.estado) })),
   // quem fechou o jogo no meio do final volta para ele
-  leitura: finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
+  leitura: !inicial.estado.cenas.includes('abertura') ? ABERTURA : finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
   filaLeitura: [],
   ler: (leitura) => set({ leitura }),
   lerDepois: (l) => (get().leitura ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
   fecharLeitura: () => {
+    if (get().leitura?.tipo === 'abertura' && !get().estado.cenas.includes('abertura')) {
+      set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'abertura'] } }));
+      get().salvar();
+    }
     const viuFinal = get().leitura?.tipo === 'final' && !get().estado.cenas.includes('final');
     set((s) => ({ leitura: s.filaLeitura[0] ?? null, filaLeitura: s.filaLeitura.slice(1), estado: esperarDeNovo(s.estado) }));
     if (!viuFinal) return;
@@ -444,6 +457,14 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   animandoPrestigio: false,
+  falaDoToque: null,
+  terminarToque: () => {
+    if (!get().animandoPrestigio || !aoTerminarToque) return;
+    window.clearTimeout(relogioDoToque);
+    set({ animandoPrestigio: false });
+    aoTerminarToque();
+    aoTerminarToque = null;
+  },
   desistirDoDesafio: () => {
     aplicar(desistirDoDesafio(get().estado));
     get().salvar();
@@ -452,19 +473,24 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     const ganho = ecosAoPrestigiar(antes);
     const chegadas: EventoJogo[] = [];
-    const depois = prestigiar(antes, Date.now(), chegadas, Math.random, desafio ?? '');
-    if (depois === antes) return;
-    set({ animandoPrestigio: true, painel: null });
+    const agora = Date.now();
+    const depois = prestigiar(antes, agora, chegadas, Math.random, desafio ?? '');
+    if (depois === antes || get().animandoPrestigio) return;
+    const fala = falaDoSino(antes, agora);
+    const nova = !antes.falasDoSino.includes(fala.id);
+    set({ animandoPrestigio: true, painel: null, falaDoToque: { texto: fala.texto, quem: antes.cenas.includes('verdade') ? 'A Regente' : 'Alguém, lá em cima', duraMs: nova ? 6200 : 4200 } });
     emitir({ tipo: 'sino' });
     // troca o estado no meio da animação
     setTimeout(() => {
       set({ aba: 'torre' });
       aplicar(depois, chegadas);
       get().salvar();
-      if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
-      get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+      aoTerminarToque = () => {
+        if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
+        get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+      };
     }, 1300);
-    setTimeout(() => set({ animandoPrestigio: false }), 3000);
+    relogioDoToque = window.setTimeout(() => get().terminarToque(), nova ? 6200 : 4200);
   },
   fundindo: null,
   refundir: () => {
@@ -639,11 +665,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   apagarProgresso: () => {
-    set({ estado: criarEstadoInicial(), guardado: null, fimDeTentativa: null, ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
+    set({ estado: criarEstadoInicial(), guardado: null, fimDeTentativa: null, ganhosOffline: null, painel: null, aba: 'torre', toasts: [], leitura: ABERTURA, filaLeitura: [] });
     get().salvar();
   },
   avancar: (dt, saiu = false) => {
     const antes = get().estado;
+    // a primeira luta espera a abertura terminar
+    if (get().leitura?.tipo === 'abertura' && !antes.cenas.includes('abertura')) return;
     // nas duas, uma janela aberta para o relógio
     const naCamara = antes.camaras.luta !== null || antes.tentativa !== null;
     const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));

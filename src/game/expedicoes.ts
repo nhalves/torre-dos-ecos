@@ -1,7 +1,8 @@
 // Heróis que saem da torre por algumas horas e voltam com fragmentos e lembranças.
 import { ANDAR_CAMARAS, BONUS_LEMBRANCAS, EXPEDICAO_ANDAR, EXPEDICAO_BONUS_COMPLETO } from './config';
-import { DESTINO_POR_ID, LEMBRANCAS, type LembrancaDef } from './data/viagens';
+import { DESTINO_POR_ID, LEMBRANCAS, NOTICIAS, type LembrancaDef } from './data/viagens';
 import { IDS_HEROIS } from './data/herois';
+import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
 import { procurarReliquia } from './reliquias';
 import { multFragmentos, velocidadeViagem } from './vila';
@@ -49,6 +50,11 @@ export function proximaLembranca(s: GameState, id: HeroiId): LembrancaDef | null
   return LEMBRANCAS.find((l) => l.heroi === id && !s.lembrancas.includes(l.id)) ?? null;
 }
 
+/** O que ele traz da próxima viagem: uma lembrança ou, com a história terminada, uma notícia. */
+export function proximaDaViagem(s: GameState, id: HeroiId): LembrancaDef | null {
+  return proximaLembranca(s, id) ?? (finalVisto(s) ? (NOTICIAS.find((l) => l.heroi === id && !s.lembrancas.includes(l.id)) ?? null) : null);
+}
+
 /** Herói com todas as lembranças luta melhor para sempre. */
 export function multLembrancas(s: GameState, id: HeroiId): number {
   return proximaLembranca(s, id) ? 1 : 1 + BONUS_LEMBRANCAS;
@@ -83,7 +89,7 @@ export function receberNoRascunho(s: GameState, destino: DestinoId, rng: Rng, ev
   if (chave) s.camaras.chaves++;
   if (e.resta <= 0) {
     s.estatisticas.expedicoes++;
-    const l = proximaLembranca(s, e.heroi);
+    const l = proximaDaViagem(s, e.heroi);
     if (l && rng() < def.chanceLembranca) {
       s.lembrancas.push(l.id);
       lembranca = l.id;

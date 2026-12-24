@@ -145,6 +145,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     missoes: [],
     memorias: [],
     cenas: [],
+    falasDoSino: [],
     vozes: 0,
     desafio: '',
     desafiosFeitos: desafiosIniciais(),

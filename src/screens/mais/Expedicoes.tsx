@@ -4,8 +4,9 @@ import { Icone } from '../../components/Icone';
 import { useFormato } from '../../components/useFormato';
 import { BONUS_LEMBRANCAS } from '../../game/config';
 import { HEROIS, HEROI_POR_ID } from '../../game/data/herois';
-import { DESTINOS, LEMBRANCAS, type DestinoDef } from '../../game/data/viagens';
-import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaLembranca, trazChave } from '../../game/expedicoes';
+import { DESTINOS, LEMBRANCAS, NOTICIAS, type DestinoDef } from '../../game/data/viagens';
+import { finalVisto } from '../../game/desafios';
+import { emExpedicao, expedicaoEm, fragmentosDaViagem, podeViajar, proximaDaViagem, proximaLembranca, trazChave } from '../../game/expedicoes';
 import { formatarTempo } from '../../game/format';
 import { chanceDaReliquia } from '../../game/reliquias';
 import { velocidadeViagem } from '../../game/vila';
@@ -16,6 +17,7 @@ import { Figura, Rosto } from '../../components/Retrato';
 export function Expedicoes() {
   const estado = useJogo((s) => s.estado);
   const ler = useJogo((s) => s.ler);
+  const final = finalVisto(estado);
   return (
     <>
       <p className="texto-2">{estado.arvoreEcos.caravana > 0 ? 'Com a Caravana, quem viaja continua lutando. O' : 'Quem viaja não luta até voltar. O'} tempo passa também com o jogo fechado.</p>
@@ -23,10 +25,10 @@ export function Expedicoes() {
         <Destino key={d.id} d={d} />
       ))}
       <h3 className="subtitulo">Lembranças</h3>
-      <p className="texto-2">Cada herói tem duas para achar. Com as duas, ele causa {BONUS_LEMBRANCAS * 100}% mais dano, para sempre.</p>
+      <p className="texto-2">Cada herói tem duas para achar. Com as duas, ele causa {BONUS_LEMBRANCAS * 100}% mais dano, para sempre.{final && ' Quem já achou as duas ainda traz uma notícia de casa.'}</p>
       <div className="lembrancas">
         {HEROIS.map((h) => {
-          const dele = LEMBRANCAS.filter((l) => l.heroi === h.id);
+          const dele = [...LEMBRANCAS, ...(final && !proximaLembranca(estado, h.id) ? NOTICIAS : [])].filter((l) => l.heroi === h.id);
           return (
             <div key={h.id} className={`lembranca-heroi h-${h.id}`}>
               <Rosto heroi={h.id} />
@@ -42,7 +44,7 @@ export function Expedicoes() {
                     </button>
                   ) : (
                     <span key={l.id} className="texto-2">
-                      Ainda não achou
+                      {NOTICIAS.includes(l) ? 'Falta uma notícia de casa' : 'Ainda não achou'}
                     </span>
                   ),
                 )}
@@ -72,7 +74,7 @@ function Destino({ d }: { d: DestinoDef }) {
       <header style={{ backgroundImage: `url(${arte(`viagem-${d.id}`)})` }}>
         <div>
           <strong>{d.nome}</strong>
-          <span>{d.descricao}</span>
+          <span>{finalVisto(estado) ? d.descricaoDepois : d.descricao}</span>
         </div>
         <b>{formatarTempo(total / velocidade)}</b>
         {e && <Figura className="destino-viajante" style={{ left: `${8 + 74 * (1 - e.resta / total)}%` }} heroi={e.heroi} />}
@@ -115,7 +117,7 @@ function Destino({ d }: { d: DestinoDef }) {
                 onClick={() => setEscolhido(h.id)}
               >
                 <Rosto heroi={h.id} />
-                {proximaLembranca(estado, h.id) && <i aria-hidden="true" />}
+                {proximaDaViagem(estado, h.id) && <i aria-hidden="true" />}
               </button>
             ))}
           </div>
@@ -129,9 +131,9 @@ function Destino({ d }: { d: DestinoDef }) {
                   <Icone nome="chave" tam={17} classe="eco" /> 1 chave
                 </span>
               )}
-              {(heroi === null || proximaLembranca(estado, heroi)) && (
+              {(heroi === null || proximaDaViagem(estado, heroi)) && (
                 <span className="com-icone">
-                  <Icone nome="presente" tam={17} classe="eco" /> {d.chanceLembranca * 100}% lembrança
+                  <Icone nome="presente" tam={17} classe="eco" /> {d.chanceLembranca * 100}% {heroi !== null && !proximaLembranca(estado, heroi) ? 'notícia' : 'lembrança'}
                 </span>
               )}
               {chanceDaReliquia(estado, d.id) > 0 && (

@@ -5,7 +5,7 @@ import { CENAS_DO_AVESSO } from '../game/data/minuto';
 import { VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
 import type { HeroiId, ReliquiaId } from '../game/types';
 import { HEROI_POR_ID } from '../game/data/herois';
-import { LEMBRANCA_POR_ID } from '../game/data/viagens';
+import { LEMBRANCA_POR_ID, NOTICIAS } from '../game/data/viagens';
 import { BONUS_LEMBRANCAS, BONUS_POR_VOZ } from '../game/config';
 import { proximaLembranca } from '../game/expedicoes';
 import { TEMAS } from '../game/data/temas';
@@ -18,6 +18,7 @@ import { InstrumentoGanho } from './Instrumento';
 import { Minuto } from './Minuto';
 import { efeitoDoReflexo, REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { minutoLiberado } from '../game/reflexos';
+import { Abertura } from './Abertura';
 import { useVoltarFecha } from './voltar';
 import { Figura, Rosto } from './Retrato';
 
@@ -27,6 +28,7 @@ export function Historia() {
   const livre = useJogo((s) => !s.ganhosOffline && !s.animandoPrestigio && s.fundindo === null);
   if (!leitura || !livre) return null;
   if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
+  if (leitura.tipo === 'abertura') return <Abertura />;
   if (leitura.tipo === 'final') return <Final />;
   if (leitura.tipo === 'minuto') return <Minuto />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
@@ -94,19 +96,20 @@ function Lembranca({ id }: { id: string }) {
   useVoltarFecha(true, fechar);
   const l = LEMBRANCA_POR_ID[id];
   const nome = HEROI_POR_ID[l.heroi].nome;
+  const noticia = NOTICIAS.some((n) => n.id === id);
   return (
     <div className="modal-fundo" onClick={fechar}>
       <div className="memoria-carta" role="dialog" aria-modal="true" aria-labelledby="memoria-titulo" onClick={(e) => e.stopPropagation()}>
         <div className="memoria-imagem lembranca" style={{ backgroundImage: `url(${arte('viagem-vilas')})` }}>
-          <span>Lembrança de {nome}</span>
+          <span>{noticia ? `Notícia de ${nome}` : `Lembrança de ${nome}`}</span>
           <Figura heroi={l.heroi} />
         </div>
         <div className="memoria-corpo">
           <h2 id="memoria-titulo">{l.titulo}</h2>
           <p className="memoria-texto">{l.texto}</p>
-          <div className={`memoria-progresso ${completa ? 'completa' : ''}`}>
+          {!noticia && <div className={`memoria-progresso ${completa ? 'completa' : ''}`}>
             {completa ? `${nome} agora causa ${BONUS_LEMBRANCAS * 100}% mais dano, para sempre` : `Falta uma lembrança para ${nome} lutar melhor`}
-          </div>
+          </div>}
           <button ref={foco} className="botao botao-eco botao-largo" onClick={fechar}>
             Guardar
           </button>

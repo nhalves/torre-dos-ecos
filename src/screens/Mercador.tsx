@@ -8,6 +8,8 @@ import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
 import { falaDaVisita, NOME_MERCADORA } from '../game/data/mercadora';
 import { HEROIS } from '../game/data/herois';
 import { formatarTempo } from '../game/format';
+import { finalVisto } from '../game/desafios';
+import { minutoGuardado } from '../game/reflexos';
 import { diferencaAoEquipar } from '../game/itens';
 import { epicasParaTroca, pecaReservada, precoDaChave, precoDaPeca, precoDaReliquia, reliquiaNaBanca } from '../game/mercador';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
@@ -92,7 +94,7 @@ export function Mercador() {
         <img src={arte('mercadora')} alt="" />
         <p>
           <strong>{NOME_MERCADORA}</strong>
-          {acabou ? 'Bom negócio. Levo as três coisas mais leves do mundo: a carroça vazia.' : falaDaVisita(visitas)}
+          {acabou ? 'Bom negócio. Levo as três coisas mais leves do mundo: a carroça vazia.' : falaDaVisita(visitas, minutoGuardado(estado) ? 'minuto' : finalVisto(estado) ? 'final' : '')}
         </p>
       </div>
       <p className="texto-2 banca-volta">Cada oferta vale uma vez. Ela troca a banca em {formatarTempo(Math.max(60, volta))}.</p>

@@ -2,6 +2,13 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.7 · A noite em que o Sino rachou
+- O jogo novo abre com três quadros: a festa, a rachadura e a porta da torre. Quem toca o Sino é você. Dá para pular, e quem já jogava encontra a cena no Diário, em Memórias.
+- A cada toque do Sino, alguém lá em cima diz uma frase. São 31, e elas mudam com a história e com o jeito da subida. O Diário guarda as que você já ouviu.
+- Depois do final, o mundo reage: Quitéria tem assunto novo, os destinos das expedições mudam e cada herói traz uma notícia de casa. São cinco histórias novas em volta da fogueira.
+- Monstros, chefes e conquistas que tinham nome genérico ganharam nome próprio, como Coruja da Multa, Porteiro de Ossos e Arquivista Exausto.
+- As novidades do começo estão mais espaçadas: o primeiro dueto abre no andar 22 e as expedições no 26. Quem já usava continua usando.
+
 ## 3.6 · O minuto
 - A história continua depois do final da Regente. A cidade recuperou o som e ninguém mais consegue dormir. Seis conversas novas esperam nos chefes do Avesso, do andar 310 ao 480.
 - Seis chefes novos: o reflexo de cada herói, do andar 320 ao 440. Eles têm golpes que pedem silêncio, e só falham se você não tocar em nada até o aviso passar.

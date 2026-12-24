@@ -32,7 +32,7 @@ export const TEMAS: Tema[] = [
     ate: 10,
     nome: 'Porão Úmido',
     arte: ['monstro-rato', 'monstro-aranha', 'monstro-morcego', 'monstro-lesma', 'monstro-barata'],
-    nomes: ['Rato do Porão', 'Aranha Gosmenta', 'Morcego Faminto', 'Lesma Gigante', 'Barata Blindada'],
+    nomes: ['Rato de Despensa', 'Aranha Bordadeira', 'Morcego Rouco', 'Lesma sem Pressa', 'Barata de Casaca'],
     chefes: [{ arte: 'monstro-sapo', nome: 'Rei Sapo', golpe: 'engolir', golpeNome: 'Engolir o tempo' }],
   },
   {
@@ -40,7 +40,7 @@ export const TEMAS: Tema[] = [
     nome: 'Salões Esquecidos',
     regra: { id: 'sumir', nome: 'Somem e voltam', texto: 'O inimigo some por um instante. Espere: na volta ele recebe o dobro de dano.' },
     arte: ['monstro-esqueleto', 'monstro-fantasma', 'monstro-servo', 'monstro-ossada', 'monstro-tecela'],
-    nomes: ['Esqueleto Guarda', 'Fantasma Choroso', 'Servo Morto-Vivo', 'Ossada Andante', 'Tecelã Sombria'],
+    nomes: ['Porteiro de Ossos', 'Fantasma sem Par', 'Garçom Esquecido', 'Ossos de Valsa', 'Tecelã de Véus'],
     chefes: [
       { arte: 'chefe-conde', nome: 'Conde Esquecido', golpe: 'escudo', golpeNome: 'Manto do baile' },
       { arte: 'chefe-ossos', nome: 'Senhor dos Ossos', golpe: 'cura', golpeNome: 'Remontar os ossos' },
@@ -51,9 +51,9 @@ export const TEMAS: Tema[] = [
     nome: 'Biblioteca Viva',
     regra: { id: 'copiar', nome: 'Copiam você', texto: 'O inimigo copia a última habilidade usada. Acerte o anel ou use outra para impedir.' },
     arte: ['monstro-livro', 'monstro-coruja', 'monstro-traca', 'monstro-pena', 'monstro-pergaminho'],
-    nomes: ['Livro Mordedor', 'Coruja Arcana', 'Traça Devoradora', 'Pena Enfeitiçada', 'Pergaminho Vivo'],
+    nomes: ['Livro Mordedor', 'Coruja da Multa', 'Traça de Rodapé', 'Pena Teimosa', 'Pergaminho Fofoqueiro'],
     chefes: [
-      { arte: 'chefe-arquivista', nome: 'Arquivista Louco', golpe: 'silencio', golpeNome: 'Pedir silêncio' },
+      { arte: 'chefe-arquivista', nome: 'Arquivista Exausto', golpe: 'silencio', golpeNome: 'Pedir silêncio' },
       { arte: 'chefe-dragao', nome: 'Dragão de Papel', golpe: 'escudo', golpeNome: 'Dobrar as asas' },
     ],
   },
@@ -62,10 +62,10 @@ export const TEMAS: Tema[] = [
     nome: 'Forja Rubra',
     regra: { id: 'calor', nome: 'O calor sobe', texto: 'Quanto mais a luta demora, menos dano o grupo faz. Acertar o anel e usar habilidades esfria.' },
     arte: ['monstro-brasa', 'monstro-salamandra', 'monstro-ferreiro', 'monstro-golem', 'monstro-pedra'],
-    nomes: ['Elemental de Brasa', 'Salamandra', 'Demônio Ferreiro', 'Golem de Magma', 'Pedra Ardente'],
+    nomes: ['Brasa Acordada', 'Salamandra de Fole', 'Ferreiro sem Folga', 'Golem de Escória', 'Pedra que Chia'],
     chefes: [
       { arte: 'chefe-mestre', nome: 'Mestre da Forja', golpe: 'cura', golpeNome: 'Temperar o aço' },
-      { arte: 'chefe-wyrm', nome: 'Wyrm Rubro', golpe: 'engolir', golpeNome: 'Queimar o relógio' },
+      { arte: 'chefe-wyrm', nome: 'Serpente do Fole', golpe: 'engolir', golpeNome: 'Queimar o relógio' },
     ],
   },
   {
@@ -73,10 +73,10 @@ export const TEMAS: Tema[] = [
     nome: 'Céu Partido',
     regra: { id: 'melodia', nome: 'Sinos soltos', texto: 'Toque os três sinos na ordem mostrada. A melodia completa vira um golpe forte.' },
     arte: ['monstro-faisca', 'monstro-vortice', 'monstro-grifo', 'monstro-olho', 'monstro-tempestade'],
-    nomes: ['Faísca Errante', 'Vórtice', 'Grifo Celeste', 'Olho do Vazio', 'Tempestade Viva'],
+    nomes: ['Faísca sem Fio', 'Redemoinho Tonto', 'Grifo de Cata-vento', 'Olho de Fechadura', 'Trovão Mudo'],
     chefes: [
-      { arte: 'chefe-anjo', nome: 'Anjo Caído', golpe: 'silencio', golpeNome: 'Calar o coro' },
-      { arte: 'chefe-vazio', nome: 'Eco do Vazio', golpe: 'engolir', golpeNome: 'Apagar o instante' },
+      { arte: 'chefe-anjo', nome: 'Anjo de Para-raios', golpe: 'silencio', golpeNome: 'Calar o coro' },
+      { arte: 'chefe-vazio', nome: 'Eco sem Dono', golpe: 'engolir', golpeNome: 'Apagar o instante' },
     ],
   },
   {
