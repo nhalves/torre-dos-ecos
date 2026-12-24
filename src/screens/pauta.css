@@ -416,6 +416,7 @@
 
 @media (max-height: 560px) and (orientation: landscape) {
   .achado-carta.concerto-carta {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 620px;
   }
 

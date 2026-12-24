@@ -72,6 +72,7 @@ function dica(s: GameState): string | null {
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && temRegra(s, 'melodia')) return 'Toque os sinos na ordem das notas';
+  if (musicaToca(s) && s.musica.sozinha && s.musica.concertos.length === 0) return 'Toque na faixa da música para escrever a sua';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
 }

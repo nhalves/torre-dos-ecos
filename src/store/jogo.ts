@@ -13,7 +13,7 @@ import { esperarDeNovo, preferirPorta } from '../game/portas';
 import { REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { guardarMinuto, minutoLiberado } from '../game/reflexos';
 import { ICONE_PREMIO } from '../game/premios';
-import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
+import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, pautaAberta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
@@ -773,6 +773,7 @@ function avisarFornalha(): void {
 /** O que vira de um instante para o outro e a pessoa precisa saber. */
 function avisarViradas(antes: GameState, depois: GameState): void {
   if (minutoLiberado(depois) && !minutoLiberado(antes)) useJogo.getState().avisar('O Silêncio espera por vocês: veja em Agora, no Diário', 'raro', { icone: 'lua' });
+  if (pautaAberta(depois) && !pautaAberta(antes) && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar('Os seis instrumentos voltaram: escreva a música da luta', 'raro', { icone: 'nota' });
   for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });

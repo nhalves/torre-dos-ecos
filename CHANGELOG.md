@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 4.0 · Uma que ela não conheça
+- Com os seis instrumentos de volta, no andar 600, você passa a escrever a música da luta. São oito compassos, e cada um recebe a frase de um herói ou uma pausa. O que está na pauta é o que toca, e cada frase faz uma coisa enquanto soa.
+- São 12 frases. Seis já vêm com a pauta, uma de cada herói. A ordem importa: a frase depois de uma pausa vale o dobro, e a repetida vale metade.
+- Uma faixa acima das habilidades mostra a música passando. Toque nela para abrir a pauta, trocar frases e ouvir como ficou. Dá para guardar três pautas, ou deixar o grupo escrever.
+- Três concertos, nos andares 650, 700 e 750. A plateia não quer briga: ela tem um pedido, e a barra é de aplauso. Quem agrada aprende duas frases. O botão Adaptar conserta a sua pauta mudando o mínimo.
+- Do 800 em diante as três plateias voltam para o bis, e cada bis afina uma frase, até cinco.
+- Quem já passou do andar 600 pode começar a subida na metade do recorde. A opção aparece na hora de tocar o Sino, desligada de início, e o ouro e os refrões do trecho pulado vêm junto.
+- Quatro conversas novas e duas conquistas. No computador, a tecla T abre a pauta.
+
 ## 3.7 · A noite em que o Sino rachou
 - O jogo novo abre com três quadros: a festa, a rachadura e a porta da torre. Quem toca o Sino é você. Dá para pular, e quem já jogava encontra a cena no Diário, em Memórias.
 - A cada toque do Sino, alguém lá em cima diz uma frase. São 31, e elas mudam com a história e com o jeito da subida. O Diário guarda as que você já ouviu.

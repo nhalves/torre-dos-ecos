@@ -60,6 +60,8 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **Encruzilhadas** | Depois do andar 300, duas portas a cada 25 andares. São 12, e cada uma muda a regra do trecho e paga um prêmio |
 | **Seis reflexos** | Depois do final, cada herói encontra no Avesso o que calou. O golpe deles só falha se você não tocar em nada |
 | **Seis instrumentos** | Chefes a partir do andar 350 guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
+| **Sua música** | Depois do andar 600 você escreve a música da luta em oito compassos. São 12 frases, e a ordem delas muda o que acontece |
+| **Três concertos** | Plateias com um pedido no lugar do chefe. A barra é de aplauso, e quem agrada aprende frases novas |
 | **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
 | **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
 | **Ecos de amigos** | Mande um código e o seu grupo luta como fantasma na torre de outra pessoa. Sem conta |
@@ -98,6 +100,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Relojoaria Parada</td>
 <td align="center">Mar de Dentro</td>
 <td align="center">Fundição</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/pauta.webp" alt="Sua música: a pauta em pergaminho com oito compassos e as frases embaixo"></td>
+<td><img src="docs/imagens/concerto.webp" alt="Concerto do andar 700: as crianças ouvem o grupo e a barra é de aplauso"></td>
+<td><img src="docs/imagens/frases-novas.webp" alt="De pé: os sineiros deixam duas frases novas para a pauta"></td>
+</tr>
+<tr>
+<td align="center">Sua música</td>
+<td align="center">Concerto</td>
+<td align="center">Frases novas</td>
 </tr>
 <tr>
 <td><img src="docs/imagens/reliquias.webp" alt="A estante de relíquias, com as três que o grupo leva no topo"></td>

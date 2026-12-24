@@ -9,6 +9,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 - [A luta](#a-luta)
 - [Os heróis](#os-heróis)
 - [As regiões](#as-regiões)
+- [Sua música](#sua-música)
 - [Equipamentos](#equipamentos)
 - [A Vila](#a-vila)
 - [O Grande Sino](#o-grande-sino)
@@ -46,6 +47,9 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 301 | Encruzilhadas |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
+| Os seis instrumentos | A sua música |
+| Andar 601 | Entrada direta, na hora de tocar o Sino |
+| Andares 650, 700 e 750 | Concertos |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -166,6 +170,39 @@ Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes
 **O golpe que pede silêncio.** Quando o aviso roxo diz "Não toque em nada", tire a mão da tela. Não toque no chefe nem use habilidades até a barra acabar: o golpe falha sozinho e o chefe fica atordoado. Qualquer barulho faz o golpe sair na hora. O outro golpe deles se interrompe como sempre.
 
 **O que você ganha.** O reflexo vencido sobe junto para sempre, em qualquer recomeço. Cinco segundos depois de cada habilidade do herói, ele se levanta do chão e repete com 40% da força.
+
+## Sua música
+
+Quando os seis instrumentos voltam, no andar 600, a luta passa a tocar o que você escrever. Uma faixa com oito compassos aparece acima das habilidades. Toque nela para abrir a pauta.
+
+<p align="center"><img src="imagens/pauta.webp" width="260" alt="A tela Sua música: a pauta em pergaminho com oito compassos, o rosto de quem toca em cada um e as frases embaixo"></p>
+
+1. Escolha uma das três pautas. Em **O grupo escreve**, eles cuidam de tudo sozinhos.
+2. Toque em um compasso e depois na frase que vai nele, ou em Pausa.
+3. **Ouvir a música** toca o resultado sem esperar a luta.
+
+- Cada frase faz uma coisa **enquanto soa**: dano, ouro, habilidades mais rápidas, relógio mais lento.
+- A frase logo depois de uma **pausa** vale o dobro. Um pouco de silêncio rende mais que oito frases coladas.
+- Frase **repetida** vale metade.
+- A ordem importa. O painel mostra quanto cada compasso rende ali e a média da pauta inteira.
+
+| Herói | Frases | Boa ideia |
+|---|---|---|
+| Tomé | Amém curto, Oração baixa | O Amém para o relógio do chefe se a pauta tiver duas pausas |
+| Bruna | Marcha torta, Passo dobrado | A Marcha depois de uma pausa vale o triplo. O Passo, no fim de uma sequência sem pausa |
+| Ícaro | Alvorada baixa, Toque de reunir | A Alvorada no último compasso. O Reunir quando os seis tocam |
+| Ravi | Assobio longo, Refrão da janela | Uma do lado oposto da outra. O Refrão cresce se você não mexer na pauta |
+| Kira | Troco errado, Dedo no trinco | O Troco logo depois da frase mais forte. O Dedo corta golpes |
+| Lúcia | Meia nota, Vidro fino | A Meia nota no fim. O Vidro antes de uma pausa |
+
+### Os concertos
+
+Nos andares 650, 700 e 750 quem espera é uma plateia. A barra é de **aplauso** e enche até 100%. Cada plateia tem um pedido, que aparece na tela da pauta desde antes. Sem atender, o aplauso cresce 8 vezes mais devagar.
+
+<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concerto do andar 700: uma pilha de crianças ouve o grupo, e a barra em cima é de aplauso"></p>
+
+- **Adaptar** muda o mínimo da sua pauta para agradar. Se não gostar, dá para desfazer.
+- A primeira vez em cada plateia ensina duas frases. Depois disso, cada bis afina uma frase da sua pauta, até cinco.
 
 ## Equipamentos
 
@@ -304,6 +341,8 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
+**Entrar direto.** Com os seis instrumentos e recorde acima do andar 600, a tela que confirma o toque do Sino deixa começar na metade do recorde. O ouro e os refrões do trecho pulado vêm junto.
+
 ## Classes
 
 Cada herói pode ser promovido uma vez, para sempre. A promoção pede as duas lembranças dele, recorde no andar 100 e 2.500 fragmentos.
@@ -386,6 +425,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | N | Mercadora |
 | R | Refrões |
 | G | Relíquias |
+| T | Sua música |
 | O | Encruzilhadas |
 | Setas ← e → | Escolher a porta da encruzilhada |
 | F | Praça |

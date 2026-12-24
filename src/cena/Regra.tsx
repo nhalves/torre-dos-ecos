@@ -26,9 +26,14 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
     }
     if (anterior.current === lugar) return;
     anterior.current = lugar;
-    setMostrar(lugar);
-    const t = window.setTimeout(() => setMostrar(''), 5200);
-    return () => window.clearTimeout(t);
+    // depois que o chefe terminar de cair, ou a plateia de aplaudir
+    const espera = Math.max(0, useJogo.getState().estado.combate.espera) * 1000;
+    const entra = window.setTimeout(() => setMostrar(lugar), espera);
+    const sai = window.setTimeout(() => setMostrar(''), espera + 5200);
+    return () => {
+      window.clearTimeout(entra);
+      window.clearTimeout(sai);
+    };
   }, [lugar, calado]);
   if (!mostrar || chefe) return null;
   const [indice, ...ids] = mostrar.split(' ');

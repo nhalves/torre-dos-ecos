@@ -270,19 +270,21 @@ export function ConcertoGanho({ id }: { id: string }) {
             );
           })}
         </div>
-        <button
-          autoFocus
-          className="botao botao-eco botao-largo"
-          onClick={() => {
-            fechar();
-            abrir('pauta');
-          }}
-        >
-          Escrever na pauta
-        </button>
-        <button className="botao botao-sec botao-largo" onClick={fechar}>
-          Depois
-        </button>
+        <div className="achado-acoes">
+          <button className="botao botao-sec" onClick={fechar}>
+            Depois
+          </button>
+          <button
+            autoFocus
+            className="botao botao-eco cresce"
+            onClick={() => {
+              fechar();
+              abrir('pauta');
+            }}
+          >
+            Escrever na pauta
+          </button>
+        </div>
       </div>
     </div>
   );

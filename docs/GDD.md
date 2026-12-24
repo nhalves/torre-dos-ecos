@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.7. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 4.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -205,6 +205,37 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Reflexo vencido:** permanente. 5 s depois de cada habilidade do herói, repete com 40% da força. A repetição não começa dueto, não conta como solo, não é copiada e não gasta relógio.
 - **O minuto:** com as seis conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
 
+### 6.10 A pauta e os concertos
+- **Abre** com os seis instrumentos recuperados (andar 600). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
+- **Pauta:** 8 compassos de 3 s, 25% mais rápidos contra chefes. Cada um tem uma frase ou uma pausa. São 3 pautas guardadas, ou a que o grupo escreve sozinho, que é o padrão. Uma mudança vale a partir da volta seguinte.
+- **Pausa:** dobra a frase seguinte. **Repetição:** a frase que aparece mais de uma vez vale metade. **Afinação:** cada ponto soma 25% da força, até 5. Quem está em viagem não toca.
+
+| Herói | Frase | De onde vem | Efeito sem afinação | Onde rende |
+|---|---|---|---|---|
+| Tomé | Amém curto | Vem com a pauta | O relógio do chefe anda na metade da velocidade. O grupo causa +200% de dano. | Com 2 pausas na pauta, o relógio para de vez. |
+| Tomé | Oração baixa | A madrugada | +400% de dano para cada pausa da pauta. | Quanto mais silêncio em volta, melhor. Vale até quatro pausas. |
+| Bruna | Marcha torta | Vem com a pauta | +700% de dano do grupo. | Depois de uma pausa vale o triplo, e não o dobro. |
+| Bruna | Passo dobrado | As crianças | +250% de dano para cada compasso seguido sem pausa até ela, contando o dela. | No fim de uma sequência longa. Uma pausa zera a conta. |
+| Ícaro | Alvorada baixa | Vem com a pauta | As habilidades recarregam 2,5 vezes mais depressa. O grupo causa +200% de dano. | No último compasso, a pressa das habilidades dobra. |
+| Ícaro | Toque de reunir | Os sineiros | +160% de dano para cada herói diferente na pauta. | Com os seis na música, em qualquer compasso. |
+| Ravi | Assobio longo | Vem com a pauta | +600% de dano do grupo. | Dobra com outra frase de Ravi do lado oposto, quatro compassos depois. |
+| Ravi | Refrão da janela | A madrugada | +300% de dano, e mais +120% a cada volta da mesma música, até 5 voltas. | Em uma pauta que você não pretende mudar. |
+| Kira | Troco errado | Vem com a pauta | Cada monstro paga 2 vezes o ouro. O grupo leva metade do dano a mais da frase anterior. | Logo depois da frase mais forte da pauta. |
+| Kira | Dedo no trinco | As crianças | +800% de dano. Um golpe que o chefe anunciar enquanto ela soa é cortado na hora. | Contra quem bate muito. Não faz barulho nem quando o golpe pede silêncio. |
+| Lúcia | Meia nota | Vem com a pauta | O relógio do chefe anda 2 vezes mais devagar. O grupo causa +200% de dano. | No último compasso, ela continua soando no primeiro da volta seguinte. |
+| Lúcia | Vidro fino | Os sineiros | +300% de dano neste compasso e nos dois seguintes. | Antes de uma pausa: a nota continua soando dentro dela. |
+
+- **Concertos:** andares 650, 700 e 750, e depois a cada 50, repetindo a ordem. A barra é de aplauso. Fora do pedido, ela cresce 8 vezes mais devagar.
+
+| Andar | Plateia | Pedido | Ensina |
+|---|---|---|---|
+| 650 | A madrugada | Duas pausas ou mais, e nenhum tambor no último compasso | Oração baixa, Refrão da janela |
+| 700 | As crianças | Nenhuma frase repetida e no máximo uma pausa | Passo dobrado, Dedo no trinco |
+| 750 | Os sineiros | Três heróis seguidos, do grave ao agudo (Tomé, Bruna, Ícaro, Ravi, Kira, Lúcia) | Toque de reunir, Vidro fino |
+
+- Vencer de novo afina um ponto da frase mais desafinada da pauta. **Adaptar** muda o mínimo da pauta para atender o pedido, e dá para desfazer.
+- **Conversas:** quatro, em ordem, a partir dos andares 610, 650, 700 e 750, depois das do Avesso.
+
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|
@@ -336,6 +367,9 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
+### 10.1.1 Entrada direta
+Com os seis instrumentos e recorde acima de 600, a confirmação do Sino oferece começar na metade do recorde (um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele e as afinações dos instrumentos. Vem desligada e não vale em desafios.
+
 ### 10.2 Expedições
 - Abrem no andar 26, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
 - Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
@@ -358,16 +392,16 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 | Liga forte | 2, e +1 a cada nível | +20% de dano por nível, sem limite |
 
 ## 11. Missões e conquistas
-- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
+- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 64 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 66 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
 - Usar `number` do JavaScript (até ~1e308 é suficiente para este jogo).
 
 ## 13. Telas (barra inferior com 5 abas)
-1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**.
+1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. No topo, a estante de **relíquias**.

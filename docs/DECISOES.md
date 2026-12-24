@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -289,3 +289,16 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Ritmo do começo**, medido em quatro partidas simuladas: o andar 20 chega entre 4 e 6 minutos, e o 25 entre 7 e 14. Com expedições no 10, refrão no 18 e dueto no 20, três sistemas caíam nos primeiros seis minutos. Agora ficam em 18, 22 e 26, antes do Sino no 30.
 - Os nomes seguem uma regra: o monstro é um som perdido que vestiu o que achou, então tem ofício, mania ou defeito, e não só espécie.
 - Save versão 21: campo `falasDoSino` e a cena `abertura`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v21`.
+
+## Versão 4.0 — Uma que ela não conheça
+- **O jogo é sobre música e ninguém escrevia nenhuma.** Depois do andar 600 nada novo abria e os números só cresciam. A pauta usa o que a pessoa já juntou, os seis instrumentos, e troca "ter mais" por "arrumar melhor".
+- **Oito compassos de 3 s, 25% mais rápidos contra chefes.** A volta inteira cabe em um chefe pelo menos duas vezes, então dá para ver a pauta funcionar.
+- **Lugar vale mais que frase.** Cada frase rende em um ponto diferente da pauta, e a pausa dobra a seguinte. As constantes foram acertadas até nenhuma frase aparecer em todas as melhores pautas.
+- **O grupo escreve sozinho por padrão.** Quem não quer mexer não perde a subida: a pauta do grupo é simples, correta, e muda para agradar cada plateia.
+- **Concerto fora do pedido não é proibido, é 8 vezes mais lento.** Assim a pessoa entende o que aconteceu e conserta na hora, com o Adaptar, em vez de bater em uma parede.
+- **Adaptar troca um compasso por vez**, sempre o que mais aproxima do pedido e menos custa em dano, e guarda a pauta de antes para desfazer.
+- **A plateia fica no lugar do chefe, mas não apanha.** A barra enche em vez de esvaziar, ela não parte ao meio e o grupo se curva no fim.
+- **A faixa da música tem lugar próprio.** Em celular baixo ela substitui os preços embaixo dos retratos, e no celular deitado divide a linha com a Melhor compra, para a luta não perder altura.
+- **Entrada direta desligada de início.** Os primeiros andares de uma subida longa são só passagem, mas quem gosta de passar por eles continua passando. O ritmo por hora simulado é o mesmo com e sem ela.
+- **Ritmo**, em três partidas simuladas: a pauta abre por volta de 24 h de jogo, o primeiro concerto vem entre 25 e 26 h e as 12 frases até 30 h. O andar por hora segue o da 3.7 (893 e 895 em 34 h, contra 839 a 888).
+- Save versão 22: campo `musica`. Cópia do anterior em `torre-dos-ecos-save-antes-da-v22`.
