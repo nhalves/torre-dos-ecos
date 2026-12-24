@@ -132,3 +132,7 @@ Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são des
 ## Problemas e ideias
 
 Achou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/nhalves/torre-dos-ecos/issues) contando o que aconteceu, em qual aparelho e navegador. A versão do jogo aparece no fim das Configurações.
+
+## Licença
+
+O projeto é livre, sob a [licença MIT](LICENSE): pode usar, copiar, modificar e distribuir o código, a arte e os textos, desde que mantenha o aviso de autoria. As fontes Alegreya Sans e Grenze Gotisch seguem a licença própria delas, a SIL Open Font License.
