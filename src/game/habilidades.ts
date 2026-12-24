@@ -16,6 +16,16 @@ import {
   MULT_RUFAR,
   PREMIO_SILENCIO,
   NIVEL_HABILIDADE,
+  REFRAO_CERCO_MULT,
+  REFRAO_ECO_FORCA,
+  REFRAO_FINAL_A_CADA,
+  REFRAO_FINAL_S,
+  REFRAO_IMPROVISO_S,
+  REFRAO_PALCO_MULT,
+  REFRAO_PALMAS,
+  REFRAO_PASSA_VEZ_S,
+  REFRAO_PLATEIA_MULT,
+  RONDA_ESPERA_S,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
   SENTINELA_RUFAR_S,
@@ -26,14 +36,15 @@ import { CLASSE_POR_ID } from './data/classes';
 import { DUETO_POR_ID } from './data/duetos';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
-import { afinacao, duetoDoHeroi, esperandoResposta, tocarDueto } from './duetos';
+import { afinacao, deixaPara, duetoDoHeroi, esperandoResposta, tocarDueto } from './duetos';
 import { dpsDoEco } from './ecoAnterior';
 import { calcularDPS, chanceCritico, lutando } from './herois';
 import { regiaoCompleta } from './memorias';
-import { rondando } from './partitura';
+import { rondando, sequenciaMax } from './partitura';
+import { despertou, temRefrao } from './refroes';
 import { bonusVila } from './vila';
 import { aliviarCalor, comecarCopia, multRegra } from './regras';
-import type { EventoJogo, GameState, HeroiId } from './types';
+import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel >= NIVEL_HABILIDADE;
@@ -49,7 +60,7 @@ export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
   if (s.desafio === 'silencio') return false;
   if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   // fora de chefe, o Coro só serve para completar um dueto
-  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id)) return false;
+  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id) && !temRefrao(s, 'duetoAberto')) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
 
@@ -65,7 +76,36 @@ export function dpsEfetivo(s: GameState): number {
   const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
-  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1);
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s);
+}
+
+/** Refrões que mudam o dano do grupo conforme o que está acontecendo na luta. */
+function multRefroes(s: GameState): number {
+  const c = s.combate;
+  let m = 1;
+  if (temRefrao(s, 'palmas')) m *= 1 + REFRAO_PALMAS * Math.min(c.sequencia, sequenciaMax(s));
+  if (temRefrao(s, 'palcoAceso') && (c.rufar > 0 || c.certeira > 0 || c.estilhaco > 0 || c.roda > 0)) m *= REFRAO_PALCO_MULT;
+  if (temRefrao(s, 'semPlateia') && c.quieto >= RONDA_ESPERA_S) m *= REFRAO_PLATEIA_MULT;
+  if (temRefrao(s, 'cerco') && cercado(s)) m *= REFRAO_CERCO_MULT;
+  return m;
+}
+
+/** O inimigo já perdeu metade da vida. */
+export function cercado(s: GameState): boolean {
+  return s.combate.hp <= (s.combate.hpMax / 2) * (1 + 1e-9);
+}
+
+/** Um golpe que vale `segundos` do dano do grupo (rascunho mutável). Quem chama confere se a vida chegou a zero. */
+export function golpeDoGrupo(s: GameState, segundos: number, id: RefraoId | EstiloId, eventos: EventoJogo[]): number {
+  const dano = dpsEfetivo(s) * segundos;
+  s.combate.hp = Math.max(0, s.combate.hp - dano);
+  eventos.push({ tipo: 'golpeDeRefrao', id, dano });
+  return dano;
+}
+
+/** Tira segundos da espera das habilidades, menos a de `fora` (rascunho mutável). */
+export function adiantarHabilidades(s: GameState, segundos: number, fora?: HeroiId): void {
+  for (const id of IDS_HEROIS) if (id !== fora) s.recargas[id] = Math.max(0, s.recargas[id] - segundos);
 }
 
 /** Corta o golpe anunciado do chefe e o deixa atordoado (rascunho mutável). */
@@ -88,7 +128,9 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   const c = s.combate;
   const def = HABILIDADES[id];
   let dano = 0;
+  if (temRefrao(s, 'ecoNoPalco')) forca *= 1 + REFRAO_ECO_FORCA;
   s.recargas[id] = recargaDaHabilidade(s, id);
+  if (temRefrao(s, 'passaVez')) adiantarHabilidades(s, REFRAO_PASSA_VEZ_S, id);
   aliviarCalor(c, 'habilidade');
   s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);
@@ -121,6 +163,8 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   }
   eventos.push({ tipo: 'habilidade', id, dano });
   responderDueto(s, id, forca, eventos);
+  s.refroes.solos++;
+  if (despertou(s, 'solo') && s.refroes.solos % REFRAO_FINAL_A_CADA === 0) golpeDoGrupo(s, REFRAO_FINAL_S, 'solo', eventos);
   comecarCopia(s, id, eventos);
 }
 
@@ -134,18 +178,18 @@ export function rufarDaSentinela(s: GameState, eventos: EventoJogo[]): void {
 /** Se o parceiro acabou de tocar, sai o dueto; se não, a habilidade fica como deixa para ele. */
 function responderDueto(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[]): void {
   const c = s.combate;
-  const d = duetoDoHeroi(s, id);
-  if (!d) return;
-  if (c.deixas[d.parceiro] <= 0) {
-    c.deixas[id] = DEIXA_S;
+  const deixa = deixaPara(s, id);
+  if (!deixa) {
+    if (duetoDoHeroi(s, id) || temRefrao(s, 'duetoAberto')) c.deixas[id] = DEIXA_S;
     return;
   }
-  c.deixas[id] = c.deixas[d.parceiro] = 0;
-  const antes = afinacao(s, d.dueto.id);
-  const segundos = tocarDueto(s, d.dueto.id, forca);
+  c.deixas[id] = c.deixas[deixa.de] = 0;
+  const antes = deixa.dueto ? afinacao(s, deixa.dueto.id) : 0;
+  const segundos = deixa.dueto ? tocarDueto(s, deixa.dueto.id, forca) : REFRAO_IMPROVISO_S * forca;
   const dano = calcularDPS(s, c.chefeTempoRestante !== null) * segundos * multAlvo(s);
   c.hp = Math.max(0, c.hp - dano);
-  eventos.push({ tipo: 'dueto', id: d.dueto.id, dano, afinou: afinacao(s, d.dueto.id) > antes });
+  if (deixa.dueto) eventos.push({ tipo: 'dueto', id: deixa.dueto.id, dano, afinou: afinacao(s, deixa.dueto.id) > antes });
+  else eventos.push({ tipo: 'improviso', par: [deixa.de, id], dano });
 }
 
 /**
@@ -159,7 +203,7 @@ export function escolherAutomatica(s: GameState): HeroiId | null {
   const resposta = prontas.find((id) => esperandoResposta(s, id));
   if (resposta) return resposta;
   // com os dois prontos, começa o dueto
-  const par = s.duetos.map((d) => DUETO_POR_ID[d].par).find((p) => p.every((id) => prontas.includes(id)));
+  const par = s.duetos.map((d) => DUETO_POR_ID[d].par).find((p) => p.every((id) => prontas.includes(id))) ?? (temRefrao(s, 'duetoAberto') && prontas.length > 1 ? prontas : undefined);
   if (par && s.combate.chefeTempoRestante !== null) return par[0];
   if (s.combate.chefeTempoRestante !== null) return s.combate.aviso > 0 || prontas.length > 1 ? prontas[0] : null;
   if (s.combate.aviso > 0) return prontas[0]; // cópia em andamento

@@ -9,6 +9,12 @@ export type NoEcoId =
   | 'sorte' | 'bagagem' | 'passoLeve' | 'caravana';
 export type DuetoId = 'avancar' | 'roda' | 'vidro' | 'missa' | 'oferenda' | 'porta';
 export type DesafioId = 'tres' | 'silencio' | 'pressa' | 'maos' | 'longe' | 'primeira';
+export type EstiloId = 'compasso' | 'solo' | 'coro' | 'feira';
+export type RefraoId =
+  | 'doisTempos' | 'folegoPreso' | 'bis' | 'contratempo' | 'ultimaNota' | 'palmas'
+  | 'ecoNoPalco' | 'duetoAberto' | 'passaVez' | 'abertura' | 'semEnsaio' | 'palcoAceso'
+  | 'maosTrocadas' | 'unissono' | 'semPausa' | 'semPlateia' | 'cerco' | 'ecoFiel'
+  | 'chuva' | 'doisDegraus' | 'caixinha' | 'pechincha' | 'moedaNoAnel' | 'precoAlto';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -109,6 +115,23 @@ export interface EcoAnterior {
   herois: HeroiId[];
 }
 
+/** Cartas que valem até o próximo Sino. */
+export interface Refroes {
+  meus: RefraoId[]; // escolhidos nesta subida, na ordem
+  oferta: RefraoId[]; // três cartas esperando a escolha (vazia = nenhuma)
+  trocou: boolean; // a troca das três cartas, uma por subida
+  recorde: number; // recorde no começo da subida: decide em que andares as cartas chegam
+  estreia: boolean; // primeira subida da vida
+  sozinho: EstiloId | ''; // o jogo escolhe sozinho, preferindo este estilo
+  // contadores desta subida
+  andares: number; // vencidos desde a última derrota para um chefe
+  solos: number; // habilidades usadas
+  unissono: number; // segundos até o próximo ataque em conjunto
+  // para sempre
+  conhecidos: RefraoId[];
+  despertos: EstiloId[];
+}
+
 export interface Combate {
   hp: number;
   hpMax: number;
@@ -128,6 +151,7 @@ export interface Combate {
   deixas: Record<HeroiId, number>; // segundos que o parceiro ainda tem para responder
   roda: number; // segundos de dano aumentado (Roda de viola)
   oferenda: number; // inimigos que ainda dão ouro a mais
+  dourado: boolean; // este monstro paga mais (Feira)
   // golpe do chefe
   golpeEm: number; // segundos até o próximo anúncio
   aviso: number; // segundos que restam para interromper (0 = nada anunciado)
@@ -226,6 +250,7 @@ export interface GameState {
   camaras: Camaras;
   mercador: Mercador;
   classes: Classes;
+  refroes: Refroes;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -267,6 +292,12 @@ export type EventoJogo =
   | { tipo: 'expedicaoVoltou'; heroi: HeroiId; destino: DestinoId }
   | { tipo: 'expedicaoRecebida'; heroi: HeroiId; destino: DestinoId; fragmentos: number; lembranca: string | null; chave: boolean }
   | { tipo: 'classe'; id: ClasseId }
+  | { tipo: 'refraoChegou'; sozinho: boolean }
+  | { tipo: 'refrao'; id: RefraoId }
+  | { tipo: 'despertou'; id: EstiloId }
+  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId; dano: number }
+  | { tipo: 'improviso'; par: [HeroiId, HeroiId]; dano: number }
+  | { tipo: 'moedaNoAnel'; ouro: number }
   | { tipo: 'mercadorChegou' }
   | { tipo: 'mercadorVendeu' }
   | { tipo: 'conquista'; id: string }

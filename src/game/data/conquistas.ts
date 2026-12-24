@@ -2,6 +2,7 @@ import { DESAFIOS } from './desafios';
 import type { NomeIcone } from './icones';
 import { IDS_CONSTRUCOES } from './construcoes';
 import { COLECOES } from './memorias';
+import { ESTILOS, REFROES } from './refroes';
 import { LEMBRANCAS } from './viagens';
 import { IDS_HEROIS } from './herois';
 import { regiaoCompleta } from '../memorias';
@@ -69,6 +70,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'vozes', nome: 'A Praça Ouviu', descricao: 'Traga as seis vozes de volta', icone: 'som', condicao: (s) => s.vozes >= 6 },
   { id: 'desafio1', nome: 'A Pedidos', descricao: 'Cumpra uma meta dos desafios da praça', icone: 'medalha', condicao: (s) => Object.values(s.desafiosFeitos).some((n) => n > 0) },
   { id: 'desafiosTodos', nome: 'Bis', descricao: 'Cumpra todas as metas dos desafios', icone: 'trofeu', condicao: (s) => DESAFIOS.every((d) => s.desafiosFeitos[d.id] >= d.metas.length) },
+  { id: 'refrao1', nome: 'Ficou na Cabeça', descricao: 'Escolha um refrão', icone: 'nota', condicao: (s) => s.refroes.conhecidos.length >= 1 },
+  { id: 'despertos', nome: 'Repertório', descricao: 'Desperte os quatro estilos de refrão', icone: 'estrela', condicao: (s) => ESTILOS.every((x) => s.refroes.despertos.includes(x.id)) },
+  { id: 'refroesTodos', nome: 'De Cor', descricao: 'Escolha cada um dos 24 refrões', icone: 'livro', condicao: (s) => s.refroes.conhecidos.length >= REFROES.length },
   { id: 'expedicao1', nome: 'Pé na Estrada', descricao: 'Complete uma expedição', icone: 'bussola', condicao: (s) => e(s).expedicoes >= 1 },
   { id: 'expedicao25', nome: 'Gente do Caminho', descricao: 'Complete 25 expedições', icone: 'mochila', condicao: (s) => e(s).expedicoes >= 25 },
   { id: 'lembrancas', nome: 'Notícias de Casa', descricao: 'Ache todas as lembranças dos heróis', icone: 'presente', condicao: (s) => LEMBRANCAS.every((l) => s.lembrancas.includes(l.id)) },

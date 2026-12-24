@@ -1,10 +1,10 @@
-import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, OURO_INICIAL, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, VERSAO_SAVE } from './config';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, NoEcoId, Refroes } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -55,6 +55,10 @@ export function classesIniciais(): Classes {
   return r;
 }
 
+export function refroesIniciais(): Refroes {
+  return { meus: [], oferta: [], trocou: false, recorde: 1, estreia: true, sozinho: '', andares: 0, solos: 0, unissono: REFRAO_UNISSONO_A_CADA_S, conhecidos: [], despertos: [] };
+}
+
 export function combateInicial(): Combate {
   return {
     hp: HP_BASE_MONSTRO,
@@ -72,6 +76,7 @@ export function combateInicial(): Combate {
     deixas: recargasIniciais(),
     roda: 0,
     oferenda: 0,
+    dourado: false,
     golpeEm: 0,
     aviso: 0,
     escudo: 0,
@@ -118,6 +123,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     camaras: { chaves: 0, niveis: { arma: 0, armadura: 0, amuleto: 0 }, semLendario: 0, luta: null },
     mercador: { volta: 0, visitas: 0, visita: null },
     classes: classesIniciais(),
+    refroes: refroesIniciais(),
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,

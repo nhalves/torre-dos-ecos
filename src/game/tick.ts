@@ -4,6 +4,7 @@ import { PASSO_MAX_TICK_S } from './config';
 import { passarExpedicoes } from './expedicoes';
 import { passarMercador } from './mercador';
 import { ganharOuro } from './ouro';
+import { prepararOferta } from './refroes';
 import { atualizarProgressoRascunho } from './progresso';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
@@ -30,6 +31,7 @@ export function tick(estado: GameState, dtSegundos: number, rng: Rng = Math.rand
     passo(s, dt, rng, eventos, lutaParada);
     restante -= dt;
   }
+  prepararOferta(s, rng, eventos);
   atualizarProgressoRascunho(s, rng, eventos);
   return { estado: s, eventos };
 }

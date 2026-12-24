@@ -24,12 +24,14 @@ import {
   OURO_HERANCA_BASE,
   OURO_INICIAL,
   PULSO_TOQUES,
+  REFRAO_BIS_ACERTOS,
   RONDA_ESPERA_S,
   SEGUNDOS_NOTA_CHEIA,
   SEQUENCIA_MAX,
 } from './config';
 import { NO_POR_ID, NOS_ECO, type CaminhoId } from './data/arvore';
 import { arvoreInicial, clonarEstado } from './estado';
+import { temRefrao } from './refroes';
 import type { GameState, NoEcoId } from './types';
 
 /** Custo do próximo nível: custoBase × 2^nível. */
@@ -103,8 +105,9 @@ export function refazerPartitura(estado: GameState): GameState {
 
 export const janelaDoCompasso = (s: GameState) => JANELA_PERFEITO_S + JANELA_OUVIDO_S * s.arvoreEcos.ouvido;
 export const multAcerto = (s: GameState) => MULT_PERFEITO + PULSO_TOQUES * s.arvoreEcos.pulso;
-export const sequenciaMax = (s: GameState) => SEQUENCIA_MAX + EMBALO_ACERTOS * s.arvoreEcos.embalo;
-export const forcaAutomatica = (s: GameState) => FORCA_AUTOMATICA + BONUS_MAO_FIRME * s.arvoreEcos.maoFirme;
+export const sequenciaMax = (s: GameState) => SEQUENCIA_MAX + EMBALO_ACERTOS * s.arvoreEcos.embalo + (temRefrao(s, 'bis') ? REFRAO_BIS_ACERTOS : 0);
+export const forcaAutomatica = (s: GameState) => (temRefrao(s, 'semEnsaio') ? Math.max(1, forcaDoAuto(s)) : forcaDoAuto(s));
+const forcaDoAuto = (s: GameState) => FORCA_AUTOMATICA + BONUS_MAO_FIRME * s.arvoreEcos.maoFirme;
 export const rondando = (s: GameState) => s.arvoreEcos.ronda > 0 && s.combate.quieto >= RONDA_ESPERA_S;
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;

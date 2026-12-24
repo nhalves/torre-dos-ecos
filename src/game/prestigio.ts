@@ -16,6 +16,7 @@ import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } f
 import { ehAndarChefe } from './monstros';
 import { receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
+import { recomecarRefroes } from './refroes';
 import { regiaoCompleta } from './memorias';
 import { finalVisto, proximaMeta } from './desafios';
 import type { DesafioId, EventoJogo, GameState } from './types';
@@ -87,6 +88,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   s.desafio = desafio;
+  recomecarRefroes(s);
   s.combate = combateInicial();
   iniciarInimigo(s);
   return s;

@@ -3,7 +3,7 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, MONSTROS_POR_ANDAR, SEGUNDOS_CORO } from '../game/config';
+import { AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
@@ -20,6 +20,7 @@ import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
+import { monstrosPorAndar } from '../game/refroes';
 import { golpeAtual, regraAtual } from '../game/regras';
 import type { GameState, GolpeId, HeroiId } from '../game/types';
 import { ouvir } from '../store/eventos';
@@ -518,6 +519,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const { andarAtual, andarMax, combate, monstrosNoAndar } = estado;
   const vida = combate.hpMax > 0 ? combate.hp / combate.hpMax : 0;
   const tempo = combate.chefeTempoRestante ?? 0;
+  const porAndar = monstrosPorAndar(estado);
   const { luta } = estado.camaras;
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
@@ -575,8 +577,8 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
             <span>{Math.ceil(tempo)} s</span>
           </div>
         ) : (
-          <div className="passos" role="img" aria-label={`${monstrosNoAndar} de ${MONSTROS_POR_ANDAR} monstros`}>
-            {Array.from({ length: MONSTROS_POR_ANDAR }, (_, i) => (
+          <div className="passos" role="img" aria-label={`${monstrosNoAndar} de ${porAndar} monstros`}>
+            {Array.from({ length: porAndar }, (_, i) => (
               <span key={i} className={i < monstrosNoAndar ? 'feito' : ''} />
             ))}
           </div>

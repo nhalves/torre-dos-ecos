@@ -1,4 +1,4 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
@@ -11,7 +11,8 @@ import { IDS_HEROIS } from './data/herois';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
-import type { DuetoId, Expedicao, GameState, Item, VisitaMercador } from './types';
+import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
+import type { DuetoId, Expedicao, GameState, Item, RefraoId, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -60,6 +61,11 @@ function duetosValidos(fonte: unknown[]): DuetoId[] {
   return r;
 }
 
+/** Sem repetir e sem refrão que não existe, na ordem em que estavam. */
+function refroesValidos(fonte: unknown[]): RefraoId[] {
+  return [...new Set(fonte)].filter((id): id is RefraoId => typeof id === 'string' && Object.hasOwn(REFRAO_POR_ID, id));
+}
+
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
@@ -92,6 +98,10 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
     if (chave === 'duetos') return duetosValidos(fonte);
+    if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA);
+    if (chave === 'oferta') return refroesValidos(fonte).slice(0, 3);
+    if (chave === 'conhecidos') return refroesValidos(fonte);
+    if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
@@ -146,6 +156,11 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   11: (s) => s,
   // v13: classes dos heróis e a peça reservada da mercadora (só campos novos)
   12: (s) => s,
+  // v14: refrões. Quem está no meio de uma subida recebe as cartas dos andares que já venceu nela.
+  13: (s) => {
+    const e = ehObjeto(s.estatisticas) ? s.estatisticas : {};
+    return { ...s, refroes: { recorde: Number(e.andarMaxHistorico) || 1, estreia: !Number(e.prestigios) } };
+  },
 };
 
 export function migrar(dados: Obj): Obj {
@@ -208,6 +223,9 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     cam.semLendario = Math.floor(cam.semLendario);
     for (const p of ['arma', 'armadura', 'amuleto'] as const) cam.niveis[p] = Math.floor(cam.niveis[p]);
     for (const id of IDS_HEROIS) if (!caminhosDe(id).some((c) => c.id === estado.classes.caminho[id])) estado.classes.caminho[id] = '';
+    const ref = estado.refroes;
+    if (!ESTILOS.some((x) => x.id === ref.sozinho)) ref.sozinho = '';
+    ref.oferta = ref.oferta.filter((id) => !ref.meus.includes(id));
     estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
     estado.mercador.visitas = Math.floor(estado.mercador.visitas);
     estado.andarAtual = Math.floor(estado.andarAtual);

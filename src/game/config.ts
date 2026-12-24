@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 13;
+export const VERSAO_SAVE = 14;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -95,6 +95,50 @@ export const MULT_OFERENDA = 2;
 export const SEGUNDOS_PORTA = 20;
 export const RECARGA_PORTA = 0.5;
 
+// ---- Refrões ----
+export const REFROES_POR_SUBIDA = 6;
+export const ANDARES_REFRAO_ESTREIA = [18, 30, 35, 40, 45, 50]; // na primeira subida da vida
+export const FRACOES_REFRAO = [0.1, 0.2, 0.35, 0.5, 0.65, 0.8]; // do recorde com que a subida começou
+export const RECORDE_MINIMO_REFRAO = 40; // recorde baixo não faz os refrões chegarem todos juntos
+export const REFROES_PARA_DESPERTAR = 3;
+export const PESO_ESTILO_COMECADO = 2; // chance maior de vir um estilo que a pessoa já escolheu nesta subida
+// Compasso
+export const REFRAO_DOBRO_BATIDAS = 3;
+export const REFRAO_FOLEGO_ESPERA_S = 15;
+export const REFRAO_FOLEGO_S = 20;
+export const REFRAO_BIS_ACERTOS = 20;
+export const REFRAO_CONTRATEMPO_S = 1.5;
+export const REFRAO_ULTIMA = 0.25;
+export const REFRAO_ULTIMA_CHEFE = 0.15;
+export const REFRAO_PALMAS = 0.03;
+export const REFRAO_REGENCIA_A_CADA = 5;
+export const REFRAO_REGENCIA_S = 15;
+// Solo
+export const REFRAO_ECO_FORCA = 0.5;
+export const REFRAO_IMPROVISO_S = 15;
+export const REFRAO_PASSA_VEZ_S = 3;
+export const REFRAO_ENSAIO_MANUAL = 1.4;
+export const REFRAO_PALCO_MULT = 1.5;
+export const REFRAO_FINAL_A_CADA = 5;
+export const REFRAO_FINAL_S = 15;
+// Coro
+export const REFRAO_UNISSONO_A_CADA_S = 10;
+export const REFRAO_UNISSONO_S = 6;
+export const REFRAO_SUBIDA_POR_ANDAR = 0.02;
+export const REFRAO_SUBIDA_MAX = 1;
+export const REFRAO_PLATEIA_MULT = 2;
+export const REFRAO_CERCO_MULT = 2.5;
+export const REFRAO_RELOGIO = 0.5; // velocidade do relógio dos chefes com o Coro desperto
+// Feira
+export const REFRAO_DOURADO_CHANCE = 1 / 6;
+export const REFRAO_DOURADO_CHEIO = 0.6;
+export const REFRAO_DOURADO_OURO = 12;
+export const REFRAO_MONSTROS_POR_ANDAR = 5;
+export const REFRAO_CAIXINHA_OURO = 20;
+export const REFRAO_PECHINCHA = 0.3; // fração do preço que sobra
+export const REFRAO_PRECO_VIDA = 1.5;
+export const REFRAO_PRECO_OURO = 5;
+
 // ---- Golpes dos chefes ----
 export const PRIMEIRO_GOLPE_S = 6;
 export const INTERVALO_GOLPE_S = 10;
@@ -169,6 +213,8 @@ export const MULT_HP_CHEFE = 10;
 export const MULT_OURO_CHEFE = 5;
 export const TEMPO_CHEFE_S = 30;
 export const TEMPO_ENTRE_MONSTROS_S = 0.25; // pausa entre um monstro e o próximo
+export const TEMPO_APOS_CHEFE_S = 1.6; // o golpe final do chefe tem tempo de aparecer
+export const CHEFE_DE_VERDADE_S = 3; // chefe que cai antes disso não segura a subida
 export const MAX_ABATES_POR_PASSO = 50;
 
 // ---- Equipamentos (GDD §8) ----

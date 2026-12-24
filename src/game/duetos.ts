@@ -15,7 +15,9 @@ import {
   SEGUNDOS_VIDRO,
 } from './config';
 import { DUETO_POR_ID, DUETOS, type DuetoDef } from './data/duetos';
+import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
+import { temRefrao } from './refroes';
 import type { DuetoId, GameState, HeroiId } from './types';
 
 /** Quantos duetos podem estar escolhidos ao mesmo tempo. */
@@ -66,8 +68,17 @@ export function forcaDoDueto(s: GameState, id: DuetoId): number {
 
 /** Alguém deixou a deixa, e este herói pode completar o dueto agora. */
 export function esperandoResposta(s: GameState, id: HeroiId): boolean {
+  return deixaPara(s, id) !== null;
+}
+
+/** Quem abriu a deixa que este herói pode responder: o par do dueto ou, com Dueto aberto, qualquer um. */
+export function deixaPara(s: GameState, id: HeroiId): { de: HeroiId; resta: number; dueto: DuetoDef | null } | null {
+  const { deixas } = s.combate;
   const d = duetoDoHeroi(s, id);
-  return d !== null && s.combate.deixas[d.parceiro] > 0;
+  if (d && deixas[d.parceiro] > 0) return { de: d.parceiro, resta: deixas[d.parceiro], dueto: d.dueto };
+  if (!temRefrao(s, 'duetoAberto')) return null;
+  const de = IDS_HEROIS.filter((h) => h !== id && deixas[h] > 0).sort((a, b) => deixas[b] - deixas[a])[0];
+  return de ? { de, resta: deixas[de], dueto: null } : null;
 }
 
 /** O que o dueto faz, já com a afinação. */

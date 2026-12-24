@@ -22,6 +22,7 @@ import {
   PASSIVA_TOME_DANO,
   PREMIO_PRESSA,
   PREMIO_TRES,
+  REFRAO_PECHINCHA,
   TEMPO_CHEFE_S,
   TEMPO_DESAFIO_PRESSA,
 } from './config';
@@ -34,6 +35,7 @@ import { clonarEstado } from './estado';
 import { multDanoEquipamento, reforcoItens } from './itens';
 import { emExpedicao, multLembrancas } from './expedicoes';
 import { regiaoCompleta } from './memorias';
+import { multSemPausa, temRefrao } from './refroes';
 import { multEcos } from './multiplicadores';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
@@ -60,7 +62,7 @@ export function ofertaHeroi(s: GameState, id: HeroiId, modo: ModoCompra): Oferta
   const nivel = s.herois[id].nivel;
   // recrutar compra sempre exatamente 1 nível
   const m: ModoCompra = nivel === 0 ? 1 : modo;
-  const o = oferta(m, def.custoBase, FATOR_CUSTO_HEROI, nivel, s.ouro);
+  const o = oferta(m, def.custoBase * (temRefrao(s, 'pechincha') ? REFRAO_PECHINCHA : 1), FATOR_CUSTO_HEROI, nivel, s.ouro);
   return foraDoDesafio(s, id) ? { ...o, podeComprar: false } : o;
 }
 
@@ -100,11 +102,12 @@ export function multDanoGlobal(s: GameState): number {
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
 export function calcularDPS(s: GameState, contraChefe = false): number {
-  let soma = 0;
-  for (const h of HEROIS) if (lutando(s, h.id)) soma += danoHeroi(s, h.id);
+  const danos = HEROIS.filter((h) => lutando(s, h.id)).map((h) => danoHeroi(s, h.id));
+  let soma = danos.reduce((t, d) => t + d, 0);
+  if (danos.length > 1 && temRefrao(s, 'maosTrocadas')) soma += Math.max(...danos) - Math.min(...danos);
   const crit = 1 + chanceCritico(s) * (MULT_CRITICO - 1);
   const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + (temClasse(s, 'arcanista') ? ARCANISTA_CHEFE : PASSIVA_LUCIA_CHEFE) : 1;
-  return finito(soma * multDanoGlobal(s) * crit * chefe);
+  return finito(soma * multDanoGlobal(s) * crit * chefe * multSemPausa(s));
 }
 
 /** Dano de um toque: 1 + 5% do DPS do grupo. */

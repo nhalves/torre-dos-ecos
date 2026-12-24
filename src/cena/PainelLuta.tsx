@@ -1,6 +1,6 @@
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { BONUS_RONDA, MONSTROS_POR_ANDAR } from '../game/config';
+import { BONUS_RONDA } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { foraDoDesafio } from '../game/desafios';
@@ -9,6 +9,7 @@ import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
 import { ehAndarChefe } from '../game/monstros';
+import { monstrosPorAndar } from '../game/refroes';
 import { rondando } from '../game/partitura';
 import { melhorCompra } from '../game/sugestao';
 import type { ModoCompra } from '../game/types';
@@ -44,7 +45,7 @@ export function PainelLuta() {
 
   const { combate, andarAtual, monstrosNoAndar } = estado;
   const chefe = combate.chefeTempoRestante !== null;
-  const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= MONSTROS_POR_ANDAR;
+  const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= monstrosPorAndar(estado);
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
   const sug = melhorCompra(estado, modo);
 
