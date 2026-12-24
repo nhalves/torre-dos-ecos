@@ -23,8 +23,9 @@ import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
+import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
-import { feiticoAtual, golpeAtual, naMare, temRegra } from '../game/regras';
+import { feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId } from '../game/types';
 import { ouvir } from '../store/eventos';
@@ -62,6 +63,7 @@ function dica(s: GameState): string | null {
     return 'Ele descansa: ataque no anel';
   }
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
+  if (pedeSilencio(s)) return s.reflexos.length < 2 ? 'Tire a mão da tela: ele só falha no silêncio' : null;
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
@@ -77,6 +79,7 @@ const VOADORES = new Set(['fantasma', 'traca', 'pena', 'livro', 'morcego', 'fais
 function situacao(s: GameState): string {
   const c = s.combate;
   if (c.sumido > 0) return 'sumido';
+  if (pedeSilencio(s)) return 'anunciando quieto';
   if (c.aviso > 0) return c.copiando ? 'anunciando copiando' : 'anunciando';
   if (c.atordoado > 0) return 'atordoado';
   if (c.escudo > 0) return 'protegido';
@@ -139,6 +142,8 @@ export function Cena() {
   const surgindo = useJogo((s) => s.estado.combate.espera > 0);
   const chefe = useJogo((s) => s.estado.combate.chefeTempoRestante !== null);
   const presentes = useJogo((s) => IDS_HEROIS.filter((id) => lutando(s.estado, id)).join(' '));
+  const comReflexos = useJogo((s) => reflexosSoltos(s.estado));
+  const reflexos = useJogo((s) => s.estado.reflexos);
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const ensinar = useJogo((s) => dica(s.estado));
   const alvoEstado = useJogo((s) => situacao(s.estado));
@@ -154,7 +159,7 @@ export function Cena() {
   const sala = useJogo((s) => portaAtual(s.estado));
   const feitico = useJogo((s) => feiticoAtual(s.estado));
   const camara = porta ? CAMARA_POR_PORTA[porta] : null;
-  const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados, chefe);
+  const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados, chefe, comReflexos);
   const tema = temaDoAndar(andar);
   const { palco, esc } = m;
 
@@ -288,6 +293,27 @@ export function Cena() {
         c3.correr(grupo());
       } else if (e.tipo === 'chefeFalhou') {
         caixa.current?.animate([{ filter: 'none' }, { filter: 'saturate(.25) brightness(.45)' }, { filter: 'none' }], { duration: 900 });
+      } else if (e.tipo === 'habilidade' && e.reflexo) {
+        const h = c3.heroi(e.id);
+        const { esc: k, palco: q, w } = medidas.current;
+        // o reflexo se levanta do chão, repete o gesto e volta
+        const el = caixa.current?.querySelector(`[data-reflexo="${e.id}"]`);
+        const cheio = 'linear-gradient(#000, #000)';
+        // a figura já está virada pelo CSS: aqui, para baixo é para cima
+        if (!leveRef.current) el?.animate([{ transform: 'none', opacity: 0.85 }, { transform: 'translate(-30%, 100%) scale(1.2, -1.2)', opacity: 0.95, maskImage: cheio, offset: 0.28 }, { transform: 'translate(-42%, 150%) scale(1.35, -1.35)', opacity: 0.95, maskImage: cheio, offset: 0.68 }, { transform: 'none', opacity: 0.85 }], { duration: 1150, easing: 'ease-in-out' });
+        p.explosao(h.x, h.y - 20, '#d9c6ff', 16, 1.1);
+        flutuarRef.current(`Reflexo: ${HABILIDADES[e.id].nome}`, Math.min(w - 120, Math.max(120, h.x)), h.y - q.tamHeroi * 0.55 * k, 'grito do-reflexo');
+        if (e.dano > 0) {
+          const c = centro();
+          flutuarRef.current(fmtRef.current(e.dano), c.x, c.y, 'critico');
+          p.explosao(c.x, c.y, '#d9c6ff', 26, 1.6);
+          c3.levar(10);
+        }
+      } else if (e.tipo === 'reflexo') {
+        const h = c3.heroi(e.id);
+        clarear(0, 0.5);
+        p.explosao(h.x, h.y + 20, '#d9c6ff', 60, 2);
+        p.onda(h.x, h.y + 20, 180, '#d9c6ff', 0.8);
       } else if (e.tipo === 'habilidade') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         const x = x0 + q.herois[e.id] * k;
@@ -337,7 +363,7 @@ export function Cena() {
         p.onda(c.x, c.y, 120, '#9ff0c8', 0.35);
         c3.levar(16);
         c3.impacto(1.2);
-        flutuarRef.current('Interrompido!', c.x, c.y - 10, 'grito');
+        flutuarRef.current(e.porque === 'quieto' ? 'Passou batido!' : e.porque === 'silencio' ? 'O Silêncio segurou' : 'Interrompido!', c.x, c.y - 10, `grito ${e.porque ? 'do-reflexo' : ''}`);
       } else if (e.tipo === 'defesa') {
         const { palco: q, esc: k, y0, w } = medidas.current;
         const c = centro();
@@ -572,6 +598,7 @@ export function Cena() {
             className={`heroi-cena ${daMare.includes(id) ? 'na-mare' : ''}`}
             style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi / 2), top: u(palco.chao - palco.tamHeroi * 0.953) }}
           >
+            {reflexos.includes(id) && <Figura className="reflexo-chao" data-reflexo={id} heroi={id} decoding="sync" draggable={false} />}
             <Ator heroi={id} />
           </div>
         ))}
@@ -720,9 +747,9 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         )}
       </div>
       {combate.aviso > 0 && (
-        <div className="golpe" role="status">
-          <strong>{golpeAtual(estado).nome}</strong>
-          {EFEITO_GOLPE[golpeAtual(estado).golpe]}
+        <div className={`golpe ${golpeAtual(estado).quieto ? 'pede-silencio' : ''}`} role="status">
+          <strong>{golpeAtual(estado).quieto ? 'Não toque em nada' : golpeAtual(estado).nome}</strong>
+          {golpeAtual(estado).quieto ? 'Qualquer barulho faz o golpe sair' : EFEITO_GOLPE[golpeAtual(estado).golpe]}
           <span className="golpe-tempo" style={{ transform: `scaleX(${combate.aviso / AVISO_GOLPE_S})` }} />
         </div>
       )}

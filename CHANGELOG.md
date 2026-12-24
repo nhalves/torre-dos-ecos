@@ -2,6 +2,16 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.6 · O minuto
+- A história continua depois do final da Regente. A cidade recuperou o som e ninguém mais consegue dormir. Seis conversas novas esperam nos chefes do Avesso, do andar 310 ao 480.
+- Seis chefes novos: o reflexo de cada herói, do andar 320 ao 440. Eles têm golpes que pedem silêncio, e só falham se você não tocar em nada até o aviso passar.
+- O reflexo vencido sobe junto para sempre. Ele aparece no chão, aos pés do herói, e 5 segundos depois de cada habilidade repete o gesto com 40% da força.
+- Um segundo final, que se joga de um jeito diferente de todo o resto. Ele dá dois prêmios permanentes: o primeiro golpe de cada chefe falha sozinho, e o jogo fechado junta ouro por mais 4 horas.
+- Depois dele, a praça fica de noite quando é noite para você.
+- O Diário guarda as conversas novas e mostra qual é a próxima. São três conquistas novas.
+- Uma revisão da história acertou pontos que se contradiziam, como a palavra que Tomé esqueceu e quando foi a primeira subida.
+- Com uma conversa aberta, os atalhos do teclado não mexem mais na luta por trás.
+
 ## 3.5 · Encruzilhadas e instrumentos
 - Depois do andar 300, a cada 25 andares o grupo para diante de duas portas e você escolhe uma. A regra dela vale até a próxima encruzilhada, e no fim do trecho sai um prêmio. São 12 portas, de quatro tipos: Briga, Fartura, Ritmo e Sossego.
 - Sem escolha, o grupo entra sozinho em 20 segundos. Dá para dizer que tipo ele prefere, ou pedir para nunca parar.

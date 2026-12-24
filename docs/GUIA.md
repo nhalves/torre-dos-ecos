@@ -44,6 +44,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 100 | Promoção dos heróis |
 | Andar 250, depois do final | Refundir o Sino |
 | Andar 301 | Encruzilhadas |
+| Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
@@ -155,6 +156,16 @@ Cada herói procura o instrumento dele desde o começo. Do andar 350 em diante, 
 O instrumento muda a habilidade do herói e fica com ele para sempre, em qualquer recomeço. Vencer o mesmo chefe em outra subida afina mais um ponto, até cinco. A ficha do herói mostra o que ele faz e o que a próxima afinação dá.
 
 Esses chefes têm golpes próprios. Interrompa como os outros: acerte o anel ou use uma habilidade enquanto o aviso está na tela.
+
+### Os reflexos
+
+Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes do Avesso: Bruna no 320, Ravi no 340, Lúcia no 360, Tomé no 380, Ícaro no 420 e Kira no 440.
+
+<p align="center"><img src="imagens/reflexo.webp" width="260" alt="Bruna do Avesso prepara um golpe que pede silêncio: o aviso diz para não tocar em nada"></p>
+
+**O golpe que pede silêncio.** Quando o aviso roxo diz "Não toque em nada", tire a mão da tela. Não toque no chefe nem use habilidades até a barra acabar: o golpe falha sozinho e o chefe fica atordoado. Qualquer barulho faz o golpe sair na hora. O outro golpe deles se interrompe como sempre.
+
+**O que você ganha.** O reflexo vencido sobe junto para sempre, em qualquer recomeço. Cinco segundos depois de cada habilidade do herói, ele se levanta do chão e repete com 40% da força.
 
 ## Equipamentos
 
@@ -306,7 +317,7 @@ O caminho pode ser trocado de graça uma vez por subida.
 
 ## Com o jogo fechado
 
-A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência). O ouro da luta entra pela metade, e o grupo não sobe de andar nem acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência, e mais 4 depois do segundo final). O ouro da luta entra pela metade, e o grupo não sobe de andar nem acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
 
 ## Diário, missões e conquistas
 
@@ -326,6 +337,12 @@ O botão de pergaminho, no topo, abre o Diário:
 <br>
 
 A Regente é a chefe dos andares 150, 200, 250 e 300. Cada vitória devolve a voz de um herói e dá +10% de dano, para sempre. Cada andar dela vale uma vez por subida. A sexta voz abre o final, e o jogo continua depois.
+
+A história segue no Avesso. Seis conversas esperam nos chefes dos andares 310, 330, 370, 410, 460 e 480, sempre em ordem. Com todas elas e os seis reflexos, o Diário mostra **Guardar o minuto**: sessenta segundos de verdade sem tocar em nada. Se você fizer barulho, a contagem espera um pouco e continua de onde estava. Dá para sair e voltar outra hora, mas aí o minuto recomeça.
+
+<p align="center"><img src="imagens/minuto.webp" width="260" alt="O grupo, a Regente e o Silêncio sentados enquanto a lua atravessa o céu"></p>
+
+Depois disso o Silêncio segura o primeiro golpe de cada chefe da torre, e o jogo fechado junta ouro por mais 4 horas.
 
 Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, escolhidas na hora de tocar o Sino. Cada um tem três metas de andar, com prêmios permanentes.
 

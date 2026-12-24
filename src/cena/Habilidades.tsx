@@ -6,6 +6,7 @@ import { marcaAtual } from '../game/camaras';
 import { deixaPara } from '../game/duetos';
 import { lutando } from '../game/herois';
 import { descricaoDaHabilidade, habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade, semHabilidades } from '../game/habilidades';
+import { pedeSilencio } from '../game/regras';
 import type { GameState, HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_HABILIDADE } from '../useAtalhos';
@@ -20,7 +21,7 @@ export function Habilidades({ colunas = false }: { colunas?: boolean }) {
   const estado = useJogo((s) => s.estado);
   const usar = useJogo((s) => s.usarHabilidade);
   const calados = semHabilidades(estado);
-  const urgente = estado.combate.aviso > 0 || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
+  const urgente = (estado.combate.aviso > 0 && !pedeSilencio(estado)) || (marcaAtual(estado.camaras.luta) === 'golpe' && !estado.camaras.luta!.guarda && !estado.camaras.luta!.respondida);
   const botao = (id: HeroiId) => {
     if (!lutando(estado, id)) return colunas ? null : <span key={id} />;
     const def = HABILIDADES[id];

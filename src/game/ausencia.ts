@@ -1,7 +1,9 @@
 // O que o grupo tem para contar quando a pessoa volta.
 import { VOLTA_COM_JANELA_S } from './config';
 import { AUSENCIAS, type AusenciaDef } from './data/ausencias';
+import { VOZES } from './data/regente';
 import { finalVisto } from './desafios';
+import { minutoGuardado } from './reflexos';
 import { emExpedicao } from './expedicoes';
 import { temaDoAndar } from './monstros';
 import { velocidadeViagem } from './vila';
@@ -14,6 +16,8 @@ function aindaLonge(s: GameState, id: HeroiId, segundos: number): boolean {
 
 function cabe(s: GameState, a: AusenciaDef, segundos: number): boolean {
   const naTorre = (id: HeroiId) => s.herois[id].nivel > 0 && !emExpedicao(s, id);
+  if (a.minuto && !minutoGuardado(s)) return false;
+  if (a.comVoz && VOZES.findIndex((v) => v.heroi === a.quem) >= s.vozes) return false;
   if (a.final !== undefined && a.final !== finalVisto(s)) return false;
   if (a.regiao !== undefined && a.regiao !== temaDoAndar(s.andarAtual).indice) return false;
   if (segundos < (a.horasMin ?? 0) * 3600) return false;

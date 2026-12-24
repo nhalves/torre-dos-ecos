@@ -60,7 +60,7 @@ export const COLECOES: ColecaoDef[] = [
     icone: 'eco',
     memorias: [
       { id: 'ceu1', andar: 105, titulo: 'A cidade vista de cima', texto: 'Daqui dá para ver a praça. As pessoas ainda conversam, mexendo a boca, esperando que um dia saia alguma coisa.' },
-      { id: 'ceu2', andar: 118, titulo: 'A primeira subida', texto: 'Na primeira vez, os seis chegaram ao topo sem perder ninguém. Tocaram o Sino para chamar a cidade de volta. Desceram contentes, sem reparar que tinham deixado alguma coisa lá em cima.' },
+      { id: 'ceu2', andar: 118, titulo: 'A primeira subida', texto: 'Na primeira vez, os seis chegaram ao topo sem perder ninguém. A cidade ainda tinha som, e o Sino era novo. Tocaram para estrear. Quando a badalada acabou já estavam lá embaixo, contentes, sem reparar que tinham deixado alguma coisa lá em cima.' },
       { id: 'ceu3', andar: 134, titulo: 'O que o Sino guarda', texto: 'Cada badalada deixa no topo uma cópia de quem tocou. A primeira cópia ficou muito tempo sozinha. Para não esquecer quem era, repetia seis nomes em voz alta.' },
       { id: 'ceu4', andar: 146, titulo: 'A coroa', texto: 'Ela fez a coroa com lascas do Sino e a batuta com o que sobrou do badalo. Não tem rosto porque seis rostos não cabem em um. Rege cada subida esperando a que termine de outro jeito.' },
     ],

@@ -5,8 +5,10 @@ import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from './data/herois';
 import { INSTRUMENTOS } from './data/instrumentos';
+import { REFLEXOS } from './data/reflexos';
 import type { NomeIcone } from './data/icones';
 import { NOME_MERCADORA } from './data/mercadora';
+import { finalVisto } from './desafios';
 import { podeEscolherDueto } from './duetos';
 import { andarDoInstrumento } from './instrumentos';
 import { equiparMelhores } from './equipar';
@@ -14,11 +16,12 @@ import { temMetalParaComprar } from './metal';
 import { podeComprarNo } from './partitura';
 import { ecosAoPrestigiar, prestigioLiberado } from './prestigio';
 import { escolhasPendentes } from './refroes';
+import { minutoLiberado } from './reflexos';
 import { podeRefundir } from './refundir';
 import { nomeDaTorre, semanaAtual, semanaDe, semanaLiberada, torreDaSemana } from './semana';
 import type { GameState } from './types';
 
-export type AfazerId = 'refrao' | 'viagem' | 'mercadora' | 'promocao' | 'dueto' | 'pecas' | 'reliquia' | 'partitura' | 'metal' | 'chaves' | 'sino' | 'fornalha' | 'semana';
+export type AfazerId = 'minuto' | 'refrao' | 'viagem' | 'mercadora' | 'promocao' | 'dueto' | 'pecas' | 'reliquia' | 'partitura' | 'metal' | 'chaves' | 'sino' | 'fornalha' | 'semana';
 
 export interface Afazer {
   id: AfazerId;
@@ -38,6 +41,7 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   const r: Afazer[] = [];
   const por = (id: AfazerId, icone: NomeIcone, titulo: string, texto: string, conta = true) => r.push({ id, icone, titulo, texto, conta });
 
+  if (minutoLiberado(s)) por('minuto', 'lua', 'Guardar o minuto', 'O Silêncio espera no alto da escada. Leva um minuto, sem tocar em nada.');
   if (escolhasPendentes(s) > 0) por('refrao', 'nota', 'Escolha um refrão', 'Três cartas esperam na mesa.');
   const voltaram = s.expedicoes.filter((e) => e.resta <= 0);
   if (voltaram.length > 0) por('viagem', 'bussola', voltaram.length === 1 ? `Receba ${HEROI_POR_ID[voltaram[0].heroi].nome}` : `Receba ${voltaram.length} viajantes`, 'Quem está de volta não luta até ser recebido.');
@@ -68,10 +72,12 @@ export interface Abertura {
   texto: string;
   /** Onde fica, para o aviso na hora em que abre. Vazio quando outro aviso já conta. */
   onde: string;
+  /** Só existe para quem já viu o final da Regente. */
+  depoisDoFinal?: boolean;
 }
 
-/** O que cada recorde abre, em ordem. */
-export const ABERTURAS: Abertura[] = [
+
+const TODAS: Abertura[] = [
   { andar: EXPEDICAO_ANDAR, icone: 'bussola', nome: 'Expedições', texto: 'Um herói viaja e volta com fragmentos.', onde: 'na Vila' },
   { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'nota', nome: 'Refrões', texto: 'Cartas que mudam as regras da subida.', onde: '' },
   { andar: ANDARES_DUETO[0], icone: 'nota', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
@@ -86,13 +92,17 @@ export const ABERTURAS: Abertura[] = [
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
+  ...REFLEXOS.map((r) => ({ andar: r.andar, icone: 'eco' as const, nome: r.chefe.nome, texto: 'Alguém do outro lado, com o mesmo rosto.', onde: '', depoisDoFinal: true })),
 ];
+
+/** O que cada recorde abre, em ordem. */
+export const ABERTURAS = TODAS.sort((a, b) => a.andar - b.andar);
 
 export const recordeDe = (s: GameState): number => Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
 
 /** A próxima novidade pela frente, ou null quando tudo já abriu. */
 export function proximaAbertura(s: GameState): Abertura | null {
-  return ABERTURAS.find((a) => a.andar > recordeDe(s)) ?? null;
+  return ABERTURAS.find((a) => a.andar > recordeDe(s) && (!a.depoisDoFinal || finalVisto(s))) ?? null;
 }
 
 /** As novidades que este avanço abriu e que ninguém mais anuncia. */

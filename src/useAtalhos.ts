@@ -40,7 +40,7 @@ export function useAtalhos(): void {
         useJogo.getState().fecharLeitura();
         return;
       }
-      if (document.querySelector('.modal-fundo')) return;
+      if (useJogo.getState().leitura || document.querySelector('.modal-fundo')) return;
       const alvo = e.target as HTMLElement;
       if (alvo.matches('textarea, input:not([type=range])')) return;
       if (e.key === 'Escape') {

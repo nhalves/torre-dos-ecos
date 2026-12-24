@@ -67,7 +67,7 @@ describe('regra de cada região', () => {
     let s = luta(30 + 1);
     s = usarHabilidade(s, 'lucia', () => 0.5).estado;
     expect(s.combate.copiando).toBe('lucia');
-    expect(golpeAtual(s)).toEqual({ golpe: 'escudo', nome: 'Copiando Estilhaço' });
+    expect(golpeAtual(s)).toEqual({ golpe: 'escudo', nome: 'Copiando Estilhaço', quieto: false });
     const impedido = usarHabilidade(s, 'bruna', () => 0.5).estado;
     expect(impedido.combate).toMatchObject({ copiando: '', aviso: 0 });
     expect(impedido.combate.atordoado).toBeGreaterThan(0);

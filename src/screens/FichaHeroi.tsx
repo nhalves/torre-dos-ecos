@@ -19,6 +19,7 @@ import { useJogo } from '../store/jogo';
 import { CaminhosDoHeroi, mostraClasses, Promocao } from './Classe';
 import { Diferenca, efeitoCurto, PainelItem, SLOTS } from './itemUi';
 import { InstrumentoDaFicha } from '../components/Instrumento';
+import { ReflexoDaFicha } from '../components/Reflexo';
 import { recordeDe } from '../game/agora';
 import { Figura } from '../components/Retrato';
 
@@ -130,6 +131,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
       )}
 
       {recordeDe(estado) > ANDAR_PORTAS && <InstrumentoDaFicha id={id} />}
+      {recordeDe(estado) > ANDAR_PORTAS && <ReflexoDaFicha id={id} />}
 
       {mostraClasses(estado, id) && <CaminhosDoHeroi key={id} id={id} />}
 

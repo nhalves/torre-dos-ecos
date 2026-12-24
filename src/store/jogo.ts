@@ -9,11 +9,13 @@ import { escolherRefrao, escolherSozinho, trocarOferta } from '../game/refroes';
 import { INSTRUMENTO_POR_HEROI } from '../game/data/instrumentos';
 import { PORTA_POR_ID } from '../game/data/portas';
 import { esperarDeNovo, preferirPorta } from '../game/portas';
+import { REFLEXO_POR_HEROI } from '../game/data/reflexos';
+import { guardarMinuto, minutoLiberado } from '../game/reflexos';
 import { ICONE_PREMIO } from '../game/premios';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { levarReliquia, verReliquia } from '../game/reliquias';
-import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
+import { achadasNaRegiao, CENA_POR_ID, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { alternarDueto } from '../game/duetos';
@@ -58,7 +60,7 @@ export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refr
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento';
+  tipo: 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto';
   id: string;
 }
 
@@ -127,6 +129,8 @@ interface StoreJogo {
   lerDepois: (l: Leitura) => void;
   fecharLeitura: () => void;
   /** Entra por uma das duas portas da encruzilhada. */
+  /** O minuto inteiro passou. */
+  guardarMinuto: () => void;
   atravessar: (id: PortaId) => void;
   preferirPorta: (tipo: TipoPorta | '', direto: boolean) => void;
   recolherMemoria: () => void;
@@ -313,6 +317,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
     set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'final'] } }));
     get().salvar();
     if (podeRefundir(get().estado)) avisarFornalha();
+  },
+  guardarMinuto: () => {
+    const antes = get().estado;
+    const depois = guardarMinuto(antes);
+    if (depois === antes) return;
+    aplicar(depois);
+    get().salvar();
   },
   atravessar: (id) => {
     const r = escolherPorta(get().estado, id);
@@ -694,6 +705,7 @@ function avisarFornalha(): void {
 
 /** O que vira de um instante para o outro e a pessoa precisa saber. */
 function avisarViradas(antes: GameState, depois: GameState): void {
+  if (minutoLiberado(depois) && !minutoLiberado(antes)) useJogo.getState().avisar('O Silêncio espera por vocês: veja em Agora, no Diário', 'raro', { icone: 'lua' });
   for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
@@ -740,6 +752,10 @@ function processarEventos(eventos: EventoJogo[]): void {
       }
       // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
       if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
+      else {
+        avisar(`Conversa no Diário: ${CENA_POR_ID[e.id].titulo}`, 'bom', { icone: 'pergaminho' });
+        novidade = true;
+      }
       continue;
     }
     if (e.tipo === 'voz') {
@@ -763,6 +779,18 @@ function processarEventos(eventos: EventoJogo[]): void {
       // espera o guardião terminar de cair
       if (e.nivel === 1) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'instrumento', id: e.id }), useJogo.getState().estado.combate.espera * 1000 + 100);
       else avisar(`${nome}: afinação ${e.nivel}`, 'raro', { icone: 'nota' });
+      useJogo.getState().salvar();
+      continue;
+    }
+    if (e.tipo === 'reflexo') {
+      vibrarSeLigado([40, 60, 40, 60, 160]);
+      window.setTimeout(() => {
+        const jogo = useJogo.getState();
+        // quem passa correndo pelos andares não ganha uma pilha de conversas: elas esperam no Diário
+        if (jogo.leitura) jogo.avisar(`${REFLEXO_POR_HEROI[e.id].chefe.nome} veio junto: conversa no Diário`, 'raro', { icone: 'eco' });
+        else jogo.ler({ tipo: 'reflexo', id: e.id });
+      }, useJogo.getState().estado.combate.espera * 1000 + 100);
+      novidade = true;
       useJogo.getState().salvar();
       continue;
     }
@@ -852,7 +880,8 @@ function processarEventos(eventos: EventoJogo[]): void {
 }
 
 function vibrarSeLigado(padrao: number | number[]): void {
-  if (!useJogo.getState().estado.configuracoes.vibracao) return;
+  // durante o minuto de silêncio, nem isso
+  if (!useJogo.getState().estado.configuracoes.vibracao || useJogo.getState().leitura?.tipo === 'minuto') return;
   try {
     navigator.vibrate?.(padrao);
   } catch {

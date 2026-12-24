@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -270,3 +270,13 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - As portas ficam fora da torre da semana, para todo mundo subir a mesma torre.
 - A Regente saiu do 350 em diante para dar lugar aos guardiões. As seis vozes continuam possíveis em duas subidas.
 - Save versão 19, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v19`. Quem já está acima do 300 encontra a primeira porta na próxima encruzilhada.
+
+## Versão 3.6 — O minuto
+- **Depois do 300 havia sistema novo, mas não história.** O final da Regente resolvia tudo no andar 300 e o Silêncio, que começou a história, nunca tinha dito por que veio. Agora ele diz.
+- **O vilão não é mau, é educado.** Pediram um minuto de silêncio, ninguém avisou que acabou, e ele ficou. Isso explica a cidade muda sem desfazer o que a Regente contou.
+- **Ficar parado como jogada.** O resto da luta pede toque. O golpe que pede silêncio inverte o hábito, e o final leva a mesma ideia até o fim: a última coisa que o jogo pede é não jogar por um minuto.
+- **O minuto é de verdade.** Encurtar para dez segundos tiraria o sentido. Em troca, um barulho só pausa, a tela não apaga e dá para sair quando quiser.
+- **Quem deixa o jogo sozinho não perde nada:** sem toque, o golpe que pede silêncio falha, e as habilidades automáticas esperam por ele.
+- **Força medida** em 24 h simuladas com três sementes: o grupo termina no andar 608 a 623, contra 607 a 624 na 3.5. O prêmio dos reflexos é presença e história, não um salto de força. Os seis reflexos e todas as conversas chegam entre a hora 15 e a 20.
+- Save versão 20, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v20`. Quem já passou do 440 encontra os reflexos na próxima subida, ou volta ao andar deles pelo mapa.
+- **Consertos na história, para as duas pontas fecharem:** a primeira subida dos seis foi anos antes da festa, quando a cidade ainda tinha som; o reflexo de Ravi fala de chegar perto, já que responder ao assobio ele já respondeu; o Silêncio só aparece ouvindo a viola depois do minuto; a palavra que Tomé esqueceu é a mesma na viagem e na voz; os soldados de Ícaro já tinham voltado; a coroa conserta o Sino por uma badalada só; e Lúcia só canta nas histórias da fogueira depois de receber a voz.

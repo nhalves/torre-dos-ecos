@@ -2,9 +2,13 @@ import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
 import { COLECOES, MEMORIAS } from '../../game/data/memorias';
 import { HistoriaDaVolta } from '../../components/BemVindo';
+import { ANDAR_PORTAS } from '../../game/config';
 import { AUSENCIAS } from '../../game/data/ausencias';
 import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
+import { CENAS_DO_AVESSO } from '../../game/data/minuto';
+import { REFLEXOS } from '../../game/data/reflexos';
+import { minutoGuardado, minutoLiberado } from '../../game/reflexos';
 import { TEMAS } from '../../game/data/temas';
 import { achadasNaRegiao, regiaoCompleta } from '../../game/memorias';
 import { useJogo } from '../../store/jogo';
@@ -19,6 +23,8 @@ export function Memorias() {
   const contadas = AUSENCIAS.filter((a) => estado.historias.includes(a.id));
   const vozes = VOZES.slice(0, estado.vozes);
   const final = estado.cenas.includes('final');
+  const noAvesso = CENAS_DO_AVESSO.filter((c) => estado.cenas.includes(c.id));
+  const guardado = minutoGuardado(estado);
   const vistas = CENAS.filter((c) => estado.cenas.includes(c.id));
   return (
     <>
@@ -128,6 +134,61 @@ export function Memorias() {
                   <Icone nome="direita" tam={18} />
                 </button>
               </li>
+            )}
+          </ul>
+        </section>
+      )}
+      {recorde > ANDAR_PORTAS && (
+        <section className="colecao">
+          <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('praca-noite')})` }}>
+            <div>
+              <strong>O minuto de silêncio</strong>
+              <span>{guardado ? 'A cidade dorme de novo' : !final ? 'Começa depois do final da Regente' : noAvesso.length < CENAS_DO_AVESSO.length ? `A conversa segue no chefe do andar ${CENAS_DO_AVESSO[noAvesso.length].andar}` : minutoLiberado(estado) ? 'O Silêncio espera por vocês' : 'Faltam reflexos para sentar com ele'}</span>
+            </div>
+            <b>
+              {noAvesso.length + estado.reflexos.length}/{CENAS_DO_AVESSO.length + REFLEXOS.length}
+            </b>
+          </header>
+          <ul>
+            {(guardado || minutoLiberado(estado)) && (
+              <li>
+                <button onClick={() => ler({ tipo: 'minuto', id: 'minuto' })}>
+                  <Icone nome="lua" tam={22} classe="ouro" /> {guardado ? 'Guardar o minuto de novo' : 'Guardar o minuto'}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            )}
+            {noAvesso.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => ler({ tipo: 'cena', id: c.id })}>
+                  <Icone nome="pergaminho" tam={22} classe="eco" /> {c.titulo}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            ))}
+            {REFLEXOS.map((r) =>
+              estado.reflexos.includes(r.heroi) ? (
+                <li key={r.heroi}>
+                  <button onClick={() => ler({ tipo: 'reflexo', id: r.heroi })}>
+                    <Icone nome="eco" tam={22} classe="eco" /> {r.titulo}
+                    <Icone nome="direita" tam={18} />
+                  </button>
+                </li>
+              ) : (
+                <li key={r.heroi}>
+                  <button
+                    className="falta"
+                    disabled={!final || r.andar > estado.andarMax}
+                    onClick={() => {
+                      ir(r.andar);
+                      fechar();
+                    }}
+                  >
+                    <Icone nome={!final || r.andar > estado.andarMax ? 'cadeado' : 'brilho'} tam={22} /> {r.chefe.nome}, andar {r.andar}
+                    {final && r.andar <= estado.andarMax && <span className="ir">Ir</span>}
+                  </button>
+                </li>
+              ),
             )}
           </ul>
         </section>

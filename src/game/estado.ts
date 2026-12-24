@@ -107,6 +107,8 @@ export function combateInicial(): Combate {
     rachaduras: 0,
     atordoado: 0,
     golpesDados: 0,
+    barulho: false,
+    reflexos: recargasIniciais(),
     copiando: '',
     sumirEm: PRIMEIRO_SUMICO_S,
     sumido: 0,
@@ -160,6 +162,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     reliquias: reliquiasIniciais(),
     portas: portasIniciais(),
     instrumentos: instrumentosIniciais(),
+    reflexos: [],
     praca: pracaInicial(),
     tentativa: null,
     estatisticas: {

@@ -19,6 +19,7 @@ import { instrumentoDoAndar } from './instrumentos';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
 import { trechoDoAndar } from './portas';
+import { reflexoDoAndar } from './reflexos';
 import { bonusVila } from './vila';
 import type { GameState } from './types';
 
@@ -73,19 +74,22 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
   return { nome: volta > 1 ? `${tema.nome}, ${volta}ª volta` : tema.nome, indice };
 }
 
-export function chefeDoAndar(andar: number): ChefeDef {
+/** `comReflexos`: quem já viu o final encontra os reflexos no lugar dos chefes comuns. */
+export function chefeDoAndar(andar: number, comReflexos = false): ChefeDef {
   const instrumento = instrumentoDoAndar(andar);
   if (instrumento) return instrumento.guardiao;
+  const reflexo = comReflexos ? reflexoDoAndar(andar) : null;
+  if (reflexo) return reflexo.chefe;
   if (andar >= ANDAR_REGENTE && andar % INTERVALO_REGENTE === 0) return REGENTE;
   const { chefes } = TEMAS[temaDoAndar(andar).indice];
   return chefes[Math.floor(andar / INTERVALO_CHEFE) % chefes.length];
 }
 
 /** Aparência do inimigo (figura + nome), determinística por andar e posição. */
-export function aparenciaInimigo(andar: number, posicao: number, chefe = ehAndarChefe(andar)): { arte: string; nome: string } {
+export function aparenciaInimigo(andar: number, posicao: number, chefe = ehAndarChefe(andar), comReflexos = false): { arte: string; nome: string } {
   const tema = TEMAS[temaDoAndar(andar).indice];
   if (chefe) {
-    const c = chefeDoAndar(andar);
+    const c = chefeDoAndar(andar, comReflexos);
     return { arte: c.arte, nome: c.nome };
   }
   const i = (andar * 7 + posicao * 3) % tema.nomes.length;

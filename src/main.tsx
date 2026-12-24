@@ -13,6 +13,7 @@ import './cena/cena.css';
 import './screens/telas.css';
 import './screens/reliquias.css';
 import './screens/praca.css';
+import './screens/minuto.css';
 
 iniciarPwa();
 iniciarSom();

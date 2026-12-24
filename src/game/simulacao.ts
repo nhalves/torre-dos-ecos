@@ -9,6 +9,7 @@ import { desmontarRaridade, diferencaAoEquipar, equipar } from './itens';
 import { escolherRefrao } from './refroes';
 import { recolherMemoria } from './memorias';
 import { naEncruzilhada, portaPreferida } from './portas';
+import { pedeSilencio } from './regras';
 import { prestigiar } from './prestigio';
 import { melhorCompra } from './sugestao';
 import { tick } from './tick';
@@ -91,12 +92,12 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     s = r.estado;
     if (s.refroes.oferta.length > 0) s = escolherRefrao(s, s.refroes.oferta[0], rng).estado;
     if (naEncruzilhada(s)) s = escolherPorta(s, portaPreferida(s), rng).estado;
-    for (let i = 0; i < op.toquesPorSegundo; i++) s = tocarInimigo(s, rng).estado;
-    if (op.compassoS && t % op.compassoS === 0 && compassoAtivo(s)) s = tocarInimigo(s, rng, 'perfeito').estado;
+    for (let i = 0; i < op.toquesPorSegundo && !pedeSilencio(s); i++) s = tocarInimigo(s, rng).estado;
+    if (op.compassoS && t % op.compassoS === 0 && compassoAtivo(s) && !pedeSilencio(s)) s = tocarInimigo(s, rng, 'perfeito').estado;
     if (op.explora) {
       s = recolherMemoria(s).estado;
       const nota = s.combate.melodia[s.combate.melodiaFeitas];
-      if (nota !== undefined) s = tocarSino(s, nota, rng).estado;
+      if (nota !== undefined && !pedeSilencio(s)) s = tocarSino(s, nota, rng).estado;
     }
     if (r.eventos.some((e) => e.tipo === 'chefeFalhou')) {
       falhouEm = t;

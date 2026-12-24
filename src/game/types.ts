@@ -217,6 +217,8 @@ export interface Combate {
   rachaduras: number; // que a Harmônica já abriu neste chefe
   atordoado: number;
   golpesDados: number; // quantos golpes este chefe já anunciou
+  barulho: boolean; // alguém tocou durante um golpe que pedia silêncio
+  reflexos: Record<HeroiId, number>; // segundos até o reflexo repetir a habilidade (0 = nada)
   // regras das regiões
   copiando: HeroiId | ''; // habilidade que o inimigo está copiando (usa o mesmo aviso)
   sumirEm: number;
@@ -373,6 +375,7 @@ export interface GameState {
   reliquias: Reliquias;
   portas: Portas;
   instrumentos: Instrumentos;
+  reflexos: HeroiId[]; // os do Avesso que já andam com o grupo, na ordem em que vieram
   praca: Praca;
   tentativa: Tentativa | null;
   estatisticas: Estatisticas;
@@ -389,10 +392,10 @@ export type EventoJogo =
   | { tipo: 'abate'; chefe: boolean; ouro: number }
   | { tipo: 'drop'; item: Item; desmontadoAuto: boolean }
   | { tipo: 'chefeFalhou'; andar: number }
-  | { tipo: 'habilidade'; id: HeroiId; dano: number }
+  | { tipo: 'habilidade'; id: HeroiId; dano: number; reflexo?: boolean }
   | { tipo: 'dueto'; id: DuetoId; dano: number; afinou: boolean }
   | { tipo: 'golpeAnunciado' }
-  | { tipo: 'golpeInterrompido' }
+  | { tipo: 'golpeInterrompido'; porque?: 'quieto' | 'silencio' } // ninguém fez barulho, ou O Silêncio segurou
   | { tipo: 'golpeAcertou'; golpe: GolpeId }
   | { tipo: 'novoAndar'; andar: number }
   | { tipo: 'sumiu' }
@@ -436,6 +439,7 @@ export type EventoJogo =
   | { tipo: 'porta'; id: PortaId; repetida: boolean }
   | { tipo: 'premioDaPorta'; porta: PortaId; valor: number; dobrado: boolean }
   | { tipo: 'instrumento'; id: HeroiId; nivel: number }
+  | { tipo: 'reflexo'; id: HeroiId }
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }

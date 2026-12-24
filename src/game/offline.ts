@@ -1,12 +1,13 @@
 import { calcularOuroPorSegundo } from './acampamento';
 import { sortearHistorias } from './ausencia';
-import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
+import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, MINUTO_HORAS, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
 import { clonarEstado } from './estado';
 import { passarExpedicoes } from './expedicoes';
 import { calcularDPS } from './herois';
 import { mercadorConhecido, passarMercador } from './mercador';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
+import { minutoGuardado } from './reflexos';
 import { bonusVila } from './vila';
 import type { Expedicao, GameState } from './types';
 
@@ -22,7 +23,7 @@ export interface GanhosOffline {
 }
 
 export function limiteOfflineS(s: GameState): number {
-  return (OFFLINE_MAX_HORAS + HORAS_PACIENCIA * s.arvoreEcos.paciencia) * 3600;
+  return (OFFLINE_MAX_HORAS + HORAS_PACIENCIA * s.arvoreEcos.paciencia + (minutoGuardado(s) ? MINUTO_HORAS : 0)) * 3600;
 }
 
 /** Tempo fora em segundos. Se o relógio voltou, não há ganho. */

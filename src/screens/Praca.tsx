@@ -15,6 +15,7 @@ import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { REFRAO_POR_ID } from '../game/data/refroes';
 import { TEMAS } from '../game/data/temas';
 import { finalVisto } from '../game/desafios';
+import { minutoGuardado } from '../game/reflexos';
 import { condicoesDaSemana, fragmentosDaSemana, grupoDaSemana, nomeDaTorre, semanaAtual, semanaDe, semanaLiberada, torreDaSemana, type TorreDaSemana } from '../game/semana';
 import type { Amigo, GameState } from '../game/types';
 import { arquivoDoCartao, desenharCartao, type TipoCartao } from '../praca/cartao';
@@ -294,6 +295,9 @@ function Amigos() {
   useEffect(() => {
     if (mostrar) campo.current?.select();
   }, [mostrar]);
+  // depois do minuto, a praça também dorme quando é noite para quem joga
+  const hora = new Date().getHours();
+  const deNoite = useJogo((s) => minutoGuardado(s.estado)) && (hora >= 19 || hora < 6);
 
   const colar = () => {
     const r = receber(colado);
@@ -303,7 +307,7 @@ function Amigos() {
 
   return (
     <>
-      <div className="praca-cena" style={{ backgroundImage: `url(${arte('praca')})` }} aria-hidden="true">
+      <div className="praca-cena" style={{ backgroundImage: `url(${arte(deNoite ? 'praca-noite' : 'praca')})` }} aria-hidden="true">
         {naPraca.map((a, i) => (
           <span key={a.id} className={`praca-amigo ${a.id === junto ? 'junto' : ''}`} style={{ left: `${NA_PRACA[i][0]}%`, bottom: `${100 - NA_PRACA[i][1]}%`, zIndex: 10 - i }}>
             <em>{a.nome}</em>

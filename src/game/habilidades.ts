@@ -2,6 +2,7 @@ import {
   ARAUTO_MULT,
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
+  AVISO_GOLPE_S,
   BONUS_RONDA,
   CAIXA_RUFAR,
   CAPITA_RUFAR,
@@ -23,6 +24,7 @@ import {
   PORTA_TAMBOR_RECARGA,
   PORTA_TAMBOR_RELOGIO_S,
   PREMIO_SILENCIO,
+  QUIETO_FOLGA_S,
   REALEJO_OURO,
   NIVEL_HABILIDADE,
   REFRAO_CERCO_MULT,
@@ -34,6 +36,7 @@ import {
   REFRAO_PALMAS,
   REFRAO_PASSA_VEZ_S,
   REFRAO_PLATEIA_MULT,
+  REFLEXO_ESPERA_S,
   RELIQUIA_AMPULHETA_MULT,
   RELIQUIA_APITO_DANO,
   RELIQUIA_APITO_MAX,
@@ -71,8 +74,9 @@ import { naEncruzilhada, naPorta, portaAtual } from './portas';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
+import { temReflexo } from './reflexos';
 import { bonusVila } from './vila';
-import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, naMare, temRegra, tempoCorre } from './regras';
+import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
@@ -181,12 +185,26 @@ export function adiantarHabilidades(s: GameState, segundos: number, fora?: Heroi
 /** Corta o golpe anunciado do chefe e o deixa atordoado (rascunho mutável). */
 export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
   if (s.combate.aviso <= 0) return;
+  if (pedeSilencio(s)) return fazerBarulho(s);
+  cortarGolpe(s, eventos);
+}
+
+/** Um golpe que pedia silêncio ouviu alguma coisa: ele sai na hora (rascunho mutável). */
+export function fazerBarulho(s: GameState): void {
+  const c = s.combate;
+  if (c.aviso > AVISO_GOLPE_S - QUIETO_FOLGA_S) return;
+  c.barulho = true;
+  c.aviso = Math.min(c.aviso, 1e-3);
+}
+
+/** O golpe não acontece e o chefe fica atordoado (rascunho mutável). */
+export function cortarGolpe(s: GameState, eventos: EventoJogo[], porque?: 'quieto' | 'silencio'): void {
   s.combate.aviso = 0;
   s.combate.copiando = '';
   s.combate.atordoado = Math.max(s.combate.atordoado, ATORDOADO_S * (temReliquia(s, 'ampulheta') ? RELIQUIA_AMPULHETA_MULT : 1));
   if (temReliquia(s, 'apito') && s.combate.chefeTempoRestante !== null) s.combate.provocado++;
   s.estatisticas.golpesInterrompidos++;
-  eventos.push({ tipo: 'golpeInterrompido' });
+  eventos.push({ tipo: 'golpeInterrompido', ...(porque && { porque }) });
   if (temReliquia(s, 'fivela')) golpeDoGrupo(s, RELIQUIA_FIVELA_S, 'fivela', eventos);
 }
 
@@ -195,19 +213,20 @@ export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
   return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1);
 }
 
-/** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. */
-export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[], noCompasso = false): void {
+/** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. `reflexo`: é o do Avesso repetindo. */
+export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[], noCompasso = false, reflexo = false): void {
   const c = s.combate;
   const def = HABILIDADES[id];
   let dano = 0;
   if (temRefrao(s, 'ecoNoPalco')) forca *= 1 + REFRAO_ECO_FORCA;
   if (naMare(s, id)) forca *= MARE_HABILIDADE;
   s.recargas[id] = recargaDaHabilidade(s, id);
-  if (temRefrao(s, 'passaVez')) adiantarHabilidades(s, REFRAO_PASSA_VEZ_S, id);
+  if (!reflexo && temReflexo(s, id)) c.reflexos[id] = REFLEXO_ESPERA_S;
+  if (!reflexo && temRefrao(s, 'passaVez')) adiantarHabilidades(s, REFRAO_PASSA_VEZ_S, id);
   aliviarCalor(c, 'habilidade');
-  s.estatisticas.habilidadesUsadas++;
+  if (!reflexo) s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);
-  if (c.chefeTempoRestante !== null && naPorta(s, 'tambores')) c.chefeTempoRestante = Math.max(0.1, c.chefeTempoRestante - PORTA_TAMBOR_RELOGIO_S);
+  if (!reflexo && c.chefeTempoRestante !== null && naPorta(s, 'tambores')) c.chefeTempoRestante = Math.max(0.1, c.chefeTempoRestante - PORTA_TAMBOR_RELOGIO_S);
   switch (id) {
     case 'bruna':
       c.rufar += def.duracaoS * forca; // soma ao da Sentinela
@@ -244,8 +263,10 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       if (c.hp <= 0 && c.chefeTempoRestante !== null && instrumento(s, 'icaro') > 0) s.recargas.icaro /= 2;
       break;
   }
-  eventos.push({ tipo: 'habilidade', id, dano });
+  eventos.push({ tipo: 'habilidade', id, dano, ...(reflexo && { reflexo }) });
   if (id !== 'lucia' && c.estilhaco > 0 && temReliquia(s, 'caco')) golpeDoGrupo(s, RELIQUIA_CACO_S, 'caco', eventos);
+  // o reflexo não começa dueto, não conta como solo e não é copiado
+  if (reflexo) return;
   responderDueto(s, id, forca, eventos);
   s.refroes.solos++;
   if (despertou(s, 'solo') && s.refroes.solos % REFRAO_FINAL_A_CADA === 0) golpeDoGrupo(s, REFRAO_FINAL_S, 'solo', eventos);
@@ -281,7 +302,7 @@ function responderDueto(s: GameState, id: HeroiId, forca: number, eventos: Event
  * em monstros comuns só gasta as de dano, e só se a luta for demorada.
  */
 export function escolherAutomatica(s: GameState): HeroiId | null {
-  if (!s.configuracoes.habilidadesAuto) return null;
+  if (!s.configuracoes.habilidadesAuto || pedeSilencio(s)) return null;
   const { chefeTempoRestante: relogio } = s.combate;
   // com o Bocal, a Alvorada espera o fim do relógio
   const prontas = IDS_HEROIS.filter((id) => podeUsarHabilidade(s, id) && !(id === 'icaro' && relogio !== null && relogio > RELIQUIA_BOCAL_S && temReliquia(s, 'bocal')));

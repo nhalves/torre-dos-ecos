@@ -1,19 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
-import { CENA_POR_ID, VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
+import { CENAS_DO_AVESSO } from '../game/data/minuto';
+import { VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
 import type { HeroiId, ReliquiaId } from '../game/types';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { LEMBRANCA_POR_ID } from '../game/data/viagens';
 import { BONUS_LEMBRANCAS, BONUS_POR_VOZ } from '../game/config';
 import { proximaLembranca } from '../game/expedicoes';
 import { TEMAS } from '../game/data/temas';
-import { achadasNaRegiao, regiaoCompleta } from '../game/memorias';
+import { achadasNaRegiao, CENA_POR_ID, regiaoCompleta } from '../game/memorias';
 import { useJogo } from '../store/jogo';
 import { ReliquiaAchada } from '../screens/Reliquias';
 import { Final } from './Final';
 import { Icone } from './Icone';
 import { InstrumentoGanho } from './Instrumento';
+import { Minuto } from './Minuto';
+import { efeitoDoReflexo, REFLEXO_POR_HEROI } from '../game/data/reflexos';
+import { minutoLiberado } from '../game/reflexos';
 import { useVoltarFecha } from './voltar';
 import { Figura, Rosto } from './Retrato';
 
@@ -24,9 +28,10 @@ export function Historia() {
   if (!leitura || !livre) return null;
   if (leitura.tipo === 'lembranca') return <Lembranca key={leitura.id} id={leitura.id} />;
   if (leitura.tipo === 'final') return <Final />;
+  if (leitura.tipo === 'minuto') return <Minuto />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
   if (leitura.tipo === 'instrumento') return <InstrumentoGanho key={leitura.id} id={leitura.id as HeroiId} />;
-  return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} voz={leitura.tipo === 'voz'} />;
+  return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} tipo={leitura.tipo} />;
 }
 
 function useFocoInicial() {
@@ -122,44 +127,63 @@ export function Vozes({ ate }: { ate: number }) {
   );
 }
 
-function Conversa({ id, voz }: { id: string; voz: boolean }) {
-  const def = voz ? VOZ_POR_HEROI[id as HeroiId] : CENA_POR_ID[id];
+const DE_FORA = { regente: 'A Regente', silencio: 'O Silêncio' };
+
+function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }) {
+  const heroi = id as HeroiId;
+  const def = tipo === 'voz' ? VOZ_POR_HEROI[heroi] : tipo === 'reflexo' ? REFLEXO_POR_HEROI[heroi] : CENA_POR_ID[id];
   const fechar = useJogo((s) => s.fecharLeitura);
+  const ler = useJogo((s) => s.ler);
   const herois = useJogo((s) => s.estado.herois);
+  const chamaMinuto = useJogo((s) => id === 'combinado' && minutoLiberado(s.estado));
+  const ehHeroi = (q: Fala['quem']): q is HeroiId => q in HEROI_POR_ID;
   // o elenco é o de quando a conversa começou
-  const [falas] = useState<Fala[]>(() => def.falas.filter((f) => voz || f.quem === 'regente' || herois[f.quem].nivel > 0));
+  const [falas] = useState<Fala[]>(() => def.falas.filter((f) => tipo !== 'cena' || !ehHeroi(f.quem) || herois[f.quem].nivel > 0));
   const [i, setI] = useState(0);
   const foco = useFocoInicial();
   useVoltarFecha(true, fechar);
   const fala = falas[i];
+  const { quem } = fala;
   const ultima = i >= falas.length - 1;
-  const avancar = () => (ultima ? fechar() : setI(i + 1));
-  const dela = fala.quem === 'regente';
+  const avancar = () => {
+    if (!ultima) return setI(i + 1);
+    fechar();
+    if (chamaMinuto) ler({ tipo: 'minuto', id: 'minuto' });
+  };
+  // quem não é do grupo aparece grande: o último que falou, ou o primeiro que vai falar
+  const deFora = falas.slice(0, i + 1).findLast((f) => !ehHeroi(f.quem)) ?? falas.find((f) => !ehHeroi(f.quem));
+  const figura = tipo === 'reflexo' ? REFLEXO_POR_HEROI[heroi].chefe.arte : deFora?.quem === 'silencio' ? 'chefe-silencio' : 'chefe-regente';
+  const revelada = tipo !== 'cena' || id === 'verdade' || def.falas.some((f) => f.quem === 'silencio') || (tipo === 'cena' && CENAS_DO_AVESSO.some((c) => c.id === id));
   return (
-    <div className="modal-fundo conversa" role="dialog" aria-modal="true" aria-label={def.titulo}>
+    <div className={`modal-fundo conversa ${figura === 'chefe-regente' ? '' : 'do-avesso'}`} role="dialog" aria-modal="true" aria-label={def.titulo}>
       <h2 className="conversa-titulo">{def.titulo}</h2>
-      {voz && (
+      {tipo === 'voz' && (
         <p className="conversa-voz">
-          A voz de {HEROI_POR_ID[id as HeroiId].nome} voltou. <span className="eco">+{BONUS_POR_VOZ * 100}% de dano</span>
+          A voz de {HEROI_POR_ID[heroi].nome} voltou. <span className="eco">+{BONUS_POR_VOZ * 100}% de dano</span>
           <Vozes ate={VOZES.findIndex((v) => v.heroi === id) + 1} />
         </p>
       )}
-      <img className={`conversa-regente ${dela ? 'falando' : ''} ${voz || id === 'verdade' ? 'revelada' : ''}`} src={arte('chefe-regente')} alt="" />
-      <button ref={foco} className="conversa-caixa" onClick={avancar}>
-        <span key={i} className={`fala ${dela ? 'dela' : ''}`} aria-live="polite">
-          {fala.quem !== 'regente' && <Rosto heroi={fala.quem} />}
+      {tipo === 'reflexo' && (
+        <p className="conversa-voz conversa-reflexo">
+          <strong>O reflexo agora sobe junto.</strong> {efeitoDoReflexo(heroi)}
+        </p>
+      )}
+      <img key={figura} className={`conversa-regente ${ehHeroi(quem) ? '' : 'falando'} ${revelada ? 'revelada' : ''}`} src={arte(figura)} alt="" />
+      <button ref={foco} className={`conversa-caixa ${quem === 'silencio' ? 'cartao' : ''}`} onClick={avancar}>
+        <span key={i} className={`fala ${quem === 'regente' ? 'dela' : ''} ${quem === 'reflexo' ? 'do-reflexo' : ''}`} aria-live="polite">
+          {ehHeroi(quem) && <Rosto heroi={quem} />}
           <span>
-            <strong>{fala.quem === 'regente' ? 'A Regente' : HEROI_POR_ID[fala.quem].nome}</strong>
+            <strong>{ehHeroi(quem) ? HEROI_POR_ID[quem].nome : quem === 'reflexo' ? REFLEXO_POR_HEROI[heroi].chefe.nome : DE_FORA[quem]}</strong>
             {fala.texto}
           </span>
         </span>
         <span className="conversa-seguir">
-          {ultima ? 'Voltar para a luta' : 'Continuar'} <Icone nome={ultima ? 'espadas' : 'direita'} tam={18} />
+          {!ultima ? 'Continuar' : chamaMinuto ? 'Sentar com ele' : 'Voltar para a luta'} <Icone nome={!ultima ? 'direita' : chamaMinuto ? 'lua' : 'espadas'} tam={18} />
         </span>
       </button>
-      {!ultima && (
+      {(!ultima || chamaMinuto) && (
         <button className="conversa-pular" onClick={fechar}>
-          Pular
+          {ultima ? 'Agora não' : 'Pular'}
         </button>
       )}
     </div>

@@ -6,7 +6,7 @@ export interface ChefeDef {
   nome: string;
   golpe: GolpeId;
   golpeNome: string;
-  golpes?: { golpe: GolpeId; golpeNome: string }[]; // se houver, usa um de cada vez
+  golpes?: { golpe: GolpeId; golpeNome: string; quieto?: boolean }[]; // se houver, usa um de cada vez. `quieto`: só falha se ninguém fizer barulho
 }
 
 /** Regra própria da região (a lógica está em regras.ts). */

@@ -20,7 +20,8 @@ export function useAfazeres(): Afazer[] {
 function ir(id: AfazerId): void {
   const jogo = useJogo.getState();
   jogo.fecharPainel();
-  if (id === 'refrao') jogo.abrirPainel('refroes');
+  if (id === 'minuto') jogo.ler({ tipo: 'minuto', id: 'minuto' });
+  else if (id === 'refrao') jogo.abrirPainel('refroes');
   else if (id === 'viagem') jogo.abrirPainel('expedicoes');
   else if (id === 'mercadora') jogo.abrirMercador();
   else if (id === 'promocao' || id === 'dueto') jogo.setAba('herois');

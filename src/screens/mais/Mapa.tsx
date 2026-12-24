@@ -8,6 +8,7 @@ import { COLECOES } from '../../game/data/memorias';
 import { achadasNaRegiao, memoriaPendente } from '../../game/memorias';
 import { ANDAR_PORTAS } from '../../game/config';
 import { instrumentoDoAndar, proximoInstrumento } from '../../game/instrumentos';
+import { proximoReflexo, reflexoDoAndar, reflexosSoltos } from '../../game/reflexos';
 import { haChefe, temaDoAndar } from '../../game/monstros';
 import { useJogo } from '../../store/jogo';
 
@@ -20,6 +21,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const memorias = useJogo((s) => s.estado.memorias);
   const amigos = useJogo((s) => s.estado.praca.amigos);
   const proximo = proximoInstrumento(useJogo.getState().estado);
+  const reflexo = proximoReflexo(useJogo.getState().estado);
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
 
@@ -56,6 +58,11 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
               {!resumo && !Number.isFinite(t.ate) && recorde >= ANDAR_PORTAS && proximo && (
                 <span className="faixa-instrumento">
                   <img src={arte(`instrumento-${proximo.def.heroi}`)} alt="" /> {proximo.def.nome}, andar {proximo.andar}
+                </span>
+              )}
+              {!resumo && !Number.isFinite(t.ate) && recorde >= ANDAR_PORTAS && reflexo && (
+                <span className="faixa-instrumento">
+                  <img src={arte(reflexo.chefe.arte)} alt="" /> {reflexo.chefe.nome}, andar {reflexo.andar}
                 </span>
               )}
             </div>
@@ -99,7 +106,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
                     key={c}
                     className={`chefe-no ${c < max ? 'vencido' : ''} ${c === andar ? 'aqui' : ''}`}
                     disabled={c > max}
-                    aria-label={`Chefe do andar ${c}${instrumentoDoAndar(c) ? `, que guarda ${instrumentoDoAndar(c)!.oNome}` : ''}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
+                    aria-label={`Chefe do andar ${c}${instrumentoDoAndar(c) ? `, que guarda ${instrumentoDoAndar(c)!.oNome}` : ''}${reflexosSoltos(useJogo.getState().estado) && reflexoDoAndar(c) ? `, ${reflexoDoAndar(c)!.chefe.nome}` : ''}${c < max ? ', vencido' : c > max ? ', ainda não alcançado' : ''}`}
                     onClick={() => {
                       ir(c);
                       aoViajar?.();

@@ -56,6 +56,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
 | **Encruzilhadas** | Depois do andar 300, duas portas a cada 25 andares. São 12, e cada uma muda a regra do trecho e paga um prêmio |
+| **Seis reflexos** | Depois do final, cada herói encontra no Avesso o que calou. O golpe deles só falha se você não tocar em nada |
 | **Seis instrumentos** | Chefes a partir do andar 350 guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
 | **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
 | **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
@@ -125,6 +126,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Encruzilhada</td>
 <td align="center">Guardião de instrumento</td>
 <td align="center">O instrumento do herói</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/reflexo.webp" alt="Bruna do Avesso prepara um golpe que pede silêncio"></td>
+<td><img src="docs/imagens/cartao-do-silencio.webp" alt="O Silêncio responde por escrito, em um cartão"></td>
+<td><img src="docs/imagens/minuto.webp" alt="O grupo sentado enquanto a lua atravessa o céu"></td>
+</tr>
+<tr>
+<td align="center">Golpe que pede silêncio</td>
+<td align="center">Conversa no Avesso</td>
+<td align="center">O segundo final</td>
 </tr>
 </table>
 

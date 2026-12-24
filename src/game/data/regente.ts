@@ -2,7 +2,7 @@ import type { HeroiId } from '../types';
 
 export interface Fala {
   /** Fala de herói só aparece se ele estiver no grupo. */
-  quem: 'regente' | HeroiId;
+  quem: 'regente' | 'silencio' | 'reflexo' | HeroiId;
   texto: string;
 }
 
@@ -89,8 +89,6 @@ export const CENAS: CenaDef[] = [
   },
 ];
 
-export const CENA_POR_ID = Object.fromEntries(CENAS.map((c) => [c.id, c])) as Record<string, CenaDef>;
-
 export interface VozDef {
   heroi: HeroiId;
   titulo: string;
@@ -132,7 +130,7 @@ export const VOZES: VozDef[] = [
     falas: [
       { quem: 'regente', texto: 'Quarenta tentativas na margem do livro, Tomé. E a palavra era curta.' },
       { quem: 'tome', texto: 'Qual era?' },
-      { quem: 'regente', texto: 'Juntos.' },
+      { quem: 'regente', texto: 'Obrigado.' },
       { quem: 'tome', texto: 'Claro que era. Que vergonha.' },
     ],
   },
@@ -142,7 +140,7 @@ export const VOZES: VozDef[] = [
     falas: [
       { quem: 'regente', texto: 'O toque que você não deu. Nunca soou, Ícaro. Só ficou quente aqui dentro.' },
       { quem: 'icaro', texto: 'Se eu tivesse tocado, eles teriam voltado.' },
-      { quem: 'regente', texto: 'Toque agora. Ainda tem gente lá fora esperando a ordem.' },
+      { quem: 'regente', texto: 'Toque agora. Eles já voltaram, Ícaro. Quem falta é você.' },
     ],
   },
   {
@@ -162,7 +160,7 @@ export const VOZ_POR_HEROI = Object.fromEntries(VOZES.map((v) => [v.heroi, v])) 
 
 /** O final, quadro a quadro. */
 export const FINAL_TEXTOS = {
-  coroa: 'A Regente tirou a coroa e encostou na rachadura do Sino. Serviu. Era dali que as lascas tinham saído.',
+  coroa: 'A Regente tirou a coroa e encostou na rachadura do Sino. Serviu. Não ia durar, mas uma badalada bastava. Era dali que as lascas tinham saído.',
   badalada: 'Tocaram os sete. Desta vez ninguém ficou para trás no topo, e o som também não. Desceu a escada, andar por andar, abrindo as portas.',
   panela: 'Na praça, alguém deixou cair uma panela. Todo mundo virou para olhar. Fazia anos que uma panela não fazia barulho.',
 };
@@ -173,6 +171,6 @@ export const DEPOIS: { heroi: HeroiId; texto: string }[] = [
   { heroi: 'ravi', texto: 'Assobiou da estrada. A janela respondeu antes de ele dobrar a esquina.' },
   { heroi: 'lucia', texto: 'Cantou até o fim. Depois do fim, inventou mais um pedaço.' },
   { heroi: 'tome', texto: 'Terminou a oração da noite. Ninguém se levantou para ir embora.' },
-  { heroi: 'icaro', texto: 'Tocou a retirada. Demorou, mas chegou todo mundo.' },
+  { heroi: 'icaro', texto: 'Tocou a retirada no campo de trigo. Todo mundo já estava em casa. Faltava ele.' },
   { heroi: 'kira', texto: 'Disse o nome de verdade uma vez só, para quem perguntou direito.' },
 ];

@@ -151,6 +151,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'caminho') return fonte.map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
     if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
     if (chave === 'conhecidas') return PORTAS.map((p) => p.id).filter((id) => fonte.includes(id));
+    if (chave === 'reflexos') return IDS_HEROIS.filter((id) => fonte.includes(id));
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
@@ -225,6 +226,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   17: (s) => s,
   // v19: encruzilhadas e instrumentos (só campos novos). Quem já está acima do andar 300 encontra a primeira porta na próxima.
   18: (s) => s,
+  // v20: reflexos e o minuto de silêncio (só campos novos). Os reflexos esperam nos andares deles, mesmo para quem já passou.
+  19: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

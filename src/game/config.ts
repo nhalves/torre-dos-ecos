@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 19;
+export const VERSAO_SAVE = 20;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -289,6 +289,14 @@ export const ORGAO_MAX_S = 6;
 export const ORGAO_MAX_NIVEL_S = 4;
 export const TROMBETA_DANO = 0.8; // por nível
 export const REALEJO_OURO = 10; // por nível, somado ao ×10
+// ---- Reflexos e o minuto de silêncio ----
+export const REFLEXO_ESPERA_S = 5; // depois da habilidade do herói
+/** No primeiro encontro o reflexo já chega pedindo silêncio, para um grupo forte não vencer sem ver o golpe. */
+export const REFLEXO_PRIMEIRO_GOLPE_S = 1.5;
+export const REFLEXO_FORCA = 0.4;
+export const QUIETO_FOLGA_S = 0.7; // no começo do aviso, um toque já a caminho não conta como barulho
+export const MINUTO_S = 60;
+export const MINUTO_HORAS = 4; // a mais de ganhos com o jogo fechado, depois do segundo final
 // golpes que só os guardiões dos instrumentos têm
 export const FEITICO_S = { marcha: 6, vidro: 4, acorde: 8, noite: 8 };
 export const MARCHA_RELOGIO = 2;

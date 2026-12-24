@@ -3,7 +3,7 @@ import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
 import type { GameState, HeroiId } from '../game/types';
 import { TEMPO_ANDAMENTO } from '../game/config';
-import { tempoArrasta, tempoCorre } from '../game/regras';
+import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
@@ -25,6 +25,7 @@ let passo = 0;
 let proximo = 0;
 let musical: EstadoMusical = { regiao: 0, chefe: false };
 let silencioAte = 0;
+let calado = false;
 const ultimoSom: Record<string, number> = {};
 
 /** Eco de caverna, criado na hora (sem arquivo). */
@@ -79,6 +80,12 @@ function musicaDaLuta(s: GameState): EstadoMusical {
   return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null, andamento };
 }
 
+/** O minuto de silêncio vale para o jogo inteiro: música e efeitos somem devagar e voltam devagar. */
+export function calar(sim: boolean): void {
+  calado = sim;
+  acompanharJogo(useJogo.getState().estado);
+}
+
 /** Cada herói novo entra na música com calma. */
 function acompanharJogo(s: GameState): void {
   if (!mesa) return;
@@ -87,8 +94,10 @@ function acompanharJogo(s: GameState): void {
   // o andamento só vira quando o anel fecha, para ele nunca dar um salto
   musical = { ...musicaDaLuta(s), andamento: musical.andamento };
   const c = s.configuracoes;
-  musica.gain.setTargetAtTime(t < silencioAte ? 0 : c.volumeMusica * 0.55, t, t < silencioAte ? 0.05 : 0.25);
-  efeitos.gain.setTargetAtTime(c.volumeEfeitos * 0.7, t, 0.05);
+  // um golpe que pede silêncio abaixa a música: dá para ouvir que é hora de parar
+  const quieto = pedeSilencio(s) ? 0.2 : 1;
+  musica.gain.setTargetAtTime(calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
+  efeitos.gain.setTargetAtTime(calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
   for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(lutando(s, id) ? 1 : 0, t, 0.8);
 }
 
@@ -175,6 +184,10 @@ function tocarEfeito(e: EventoCena): void {
       }
       break;
     case 'habilidade':
+      if (e.reflexo) {
+        [74, 69, 65, 62].forEach((n, i) => vidro(ctx, d, n, t + i * 0.07, 0.7, 0.9));
+        break;
+      }
       apresentar(ctx, d, e.id, t, 0.07);
       if (e.id === 'icaro') badalada(ctx, d, t + 0.2, 147, 0.7, 3);
       if (e.id === 'bruna') for (let i = 0; i < 6; i++) tambor(ctx, d, t + i * 0.07, 0.4 + i * 0.12, 70);
@@ -229,6 +242,11 @@ function tocarEfeito(e: EventoCena): void {
       apresentar(ctx, d, e.id, t + 0.9, 0.13);
       badalada(ctx, d, t + 0.9, 294, 0.6, 3);
       break;
+    case 'reflexo':
+      // a mesma frase, de trás para a frente
+      [81, 74, 69, 66, 62].forEach((n, i) => vidro(ctx, d, n, t + 0.3 + i * 0.13, 1.3, 2.4));
+      apresentar(ctx, d, e.id, t + 1.1, 0.16);
+      break;
     case 'rachadura':
       sopro(ctx, d, t, 0.4, 0.3, 5000, 1200);
       [93, 88, 96].forEach((n, i) => vidro(ctx, d, n, t + i * 0.03, 1.2, 0.8));
@@ -261,6 +279,12 @@ function tocarEfeito(e: EventoCena): void {
       if (podeTocar('moeda', 0.1)) vidro(ctx, d, 93, t, 0.7, 0.3);
       break;
     case 'golpeAnunciado':
+      if (pedeSilencio(useJogo.getState().estado)) {
+        // um "psiu" comprido no lugar da trombeta
+        sopro(ctx, d, t, 0.34, 1.1, 5200, 2600);
+        vidro(ctx, d, 57, t, 0.9, 2.4);
+        break;
+      }
       trombeta(ctx, d, 41, t, 0.5, 1.5);
       trombeta(ctx, d, 42, t + 0.02, 0.5, 1.2);
       tambor(ctx, d, t, 0.9, 48);

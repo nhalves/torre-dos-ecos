@@ -27,6 +27,8 @@ import {
   PORTA_ESPELHO_S,
   PORTA_RIVAIS_PRESSA,
   PRIMEIRO_GOLPE_S,
+  REFLEXO_PRIMEIRO_GOLPE_S,
+  REFLEXO_FORCA,
   REFRAO_CONTRATEMPO_S,
   REFRAO_DOBRO_BATIDAS,
   REFRAO_ENSAIO_MANUAL,
@@ -72,7 +74,7 @@ import { temCondicao } from './condicoes';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, recargasIniciais } from './estado';
-import { adiantarHabilidades, aplicarHabilidade, cercado, dpsEfetivo, ferir, golpeDoGrupo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade, rufarDaSentinela } from './habilidades';
+import { adiantarHabilidades, aplicarHabilidade, cercado, cortarGolpe, dpsEfetivo, fazerBarulho, ferir, golpeDoGrupo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade, rufarDaSentinela } from './habilidades';
 import { calcularDPS, chanceCritico, danoToque, lutando, multCritico, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, haChefe, hpInimigo, ouroInimigo } from './monstros';
@@ -83,10 +85,11 @@ import { chanceDourado, despertou, monstrosPorAndar, multOuroRefroes, temRefrao 
 import { ganharOuro } from './ouro';
 import { reliquiaDoChefe, temReliquia } from './reliquias';
 import { forcaDoEco } from './ecoAnterior';
-import { aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMelodia, passarRegra, prepararRegra, tempoArrasta, temRegra, tocarNota } from './regras';
+import { aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMelodia, passarRegra, pedeSilencio, prepararRegra, tempoArrasta, temRegra, tocarNota } from './regras';
 import { cobrirGrupo, perderCamara, pisoDaVida, responderAoGolpe, segurarVida, vencerCamara } from './camaras';
 import { ganharInstrumento, instrumento, limiteDoOrgao } from './instrumentos';
 import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, portaPreferida, prepararEncruzilhada } from './portas';
+import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
 import { pagarPorta } from './premios';
 import type { EventoJogo, GameState, HeroiId, PortaId, Ritmo } from './types';
 
@@ -102,7 +105,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   s.combate.chefeTempoRestante = chefe ? tempoChefe(s) : null;
   const chance = chefe ? 0 : chanceDourado(s);
   s.combate.dourado = chance > 0 && rng() < chance;
-  s.combate.golpeEm = PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
+  s.combate.golpeEm = chefe && encontraReflexo(s) ? REFLEXO_PRIMEIRO_GOLPE_S : PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
   s.combate.luta = 0;
   s.combate.provocado = 0;
   s.combate.velaAcesa = false;
@@ -113,6 +116,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   s.combate.rachaduras = 0;
   s.combate.atordoado = 0;
   s.combate.golpesDados = 0;
+  s.combate.barulho = false;
   if (chefe) {
     rufarDaSentinela(s, eventos);
     if (temRefrao(s, 'abertura')) s.recargas = recargasIniciais();
@@ -209,6 +213,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
       eventos.push({ tipo: 'voz', id: voz.heroi });
     }
     ganharInstrumento(s, s.andarAtual, eventos);
+    ganharReflexo(s, s.andarAtual, eventos);
     subirAndar(s, rng, eventos);
   } else {
     s.monstrosNoAndar = Math.min(monstrosPorAndar(s), s.monstrosNoAndar + 1);
@@ -353,6 +358,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     }
   }
 
+  repetirReflexos(s, dt, rng, eventos);
   if (temReliquia(s, 'musica') && s.combate.espera <= 0 && s.combate.sumido <= 0) tocarCaixa(s, dt, rng, eventos);
 
   let t = dt;
@@ -411,14 +417,20 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (chefe) c.chefeTempoRestante = gastar(c.chefeTempoRestante as number, trecho * relogio);
     if (c.aviso > 0) {
       c.aviso = gastar(c.aviso, trecho);
-      if (c.aviso <= 0) acertarGolpe(s, eventos);
+      if (c.aviso <= 0) {
+        // passou inteiro sem ninguém tocar em nada
+        if (golpeAtual(s).quieto && !c.barulho) cortarGolpe(s, eventos, 'quieto');
+        else acertarGolpe(s, eventos);
+        c.barulho = false;
+      }
     } else if (chefe && !s.camaras.luta && !parado) {
       c.golpeEm = gastar(c.golpeEm, trecho);
       if (c.golpeEm <= 0 && c.sumido <= 0) {
         c.golpeEm = (INTERVALO_GOLPE_S - AVISO_GOLPE_S) * pressaDosGolpes(s);
         c.aviso = AVISO_GOLPE_S;
         c.golpesDados++;
-        eventos.push({ tipo: 'golpeAnunciado' });
+        if (c.golpesDados === 1 && minutoGuardado(s) && !s.tentativa) cortarGolpe(s, eventos, 'silencio');
+        else eventos.push({ tipo: 'golpeAnunciado' });
       }
     }
     if (chefe && (c.chefeTempoRestante as number) <= 0 && !acenderVela(s, eventos)) falharChefe(s, eventos);
@@ -450,7 +462,7 @@ function acenderVela(s: GameState, eventos: EventoJogo[]): boolean {
 /** Caixa de música: de tempos em tempos toca a habilidade de alguém, sem gastar a recarga (rascunho mutável). */
 function tocarCaixa(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
   s.reliquias.musica -= dt;
-  if (s.reliquias.musica > 0 || s.desafio === 'silencio') return;
+  if (s.reliquias.musica > 0 || s.desafio === 'silencio' || pedeSilencio(s)) return;
   const chefe = s.combate.chefeTempoRestante !== null;
   const podem = IDS_HEROIS.filter((id) => habilidadeAprendida(s, id) && lutando(s, id) && !(id === 'kira' && s.combate.dedoLeve > 0) && (chefe || !HABILIDADES[id].soChefe));
   if (podem.length === 0) return;
@@ -462,6 +474,24 @@ function tocarCaixa(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): 
   s.recargas[id] = recarga;
   segurarVida(s);
   if (s.combate.hp <= 0) derrotarInimigo(s, rng, eventos);
+}
+
+/** O reflexo repete, mais fraco, a habilidade que o herói acabou de usar (rascunho mutável). */
+function repetirReflexos(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
+  for (const id of s.reflexos) {
+    const c = s.combate;
+    if (c.reflexos[id] <= 0) continue;
+    c.reflexos[id] = Math.max(0.001, c.reflexos[id] - dt);
+    if (c.reflexos[id] > 0.001 || c.espera > 0 || c.sumido > 0 || pedeSilencio(s)) continue;
+    // o Coro só vale contra chefes, e o Dedo leve espera o anterior pagar
+    if (!lutando(s, id) || naEncruzilhada(s) || (id === 'tome' && c.chefeTempoRestante === null) || (id === 'kira' && c.dedoLeve > 0)) continue;
+    c.reflexos[id] = 0;
+    const recarga = s.recargas[id];
+    aplicarHabilidade(s, id, REFLEXO_FORCA, eventos, false, true);
+    s.recargas[id] = recarga;
+    segurarVida(s);
+    if (c.hp <= 0) derrotarInimigo(s, rng, eventos);
+  }
 }
 
 /** Subtrai sem deixar sobras de arredondamento, que virariam passos minúsculos. */
@@ -490,6 +520,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   }
   const folego = temRefrao(s, 'folegoPreso') && c.quieto >= REFRAO_FOLEGO_ESPERA_S;
   c.quieto = 0;
+  if (pedeSilencio(s)) fazerBarulho(s);
   if (ritmo === 'perfeito' && !responderAoGolpe(s, eventos)) return { estado: s, dano: 0, critico: false, ritmo, eventos };
   const critico = ritmo === 'perfeito' || c.certeira > 0 || rng() < chanceCritico(s);
   let mult = critico ? multCritico(s) : 1;

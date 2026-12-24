@@ -20,8 +20,9 @@ import {
   TEMPO_FASE_S,
 } from './config';
 import { HABILIDADES } from './data/habilidades';
-import { GOLPES_DE_RIVAL, PARES_DO_AVESSO, TEMAS, type RegraId } from './data/temas';
+import { GOLPES_DE_RIVAL, PARES_DO_AVESSO, TEMAS, type ChefeDef, type RegraId } from './data/temas';
 import { chefeDoAndar, temaDoAndar } from './monstros';
+import { reflexosSoltos } from './reflexos';
 import { naEncruzilhada, naPorta } from './portas';
 import type { Combate, EventoJogo, GameState, GolpeId, HeroiId } from './types';
 
@@ -160,19 +161,22 @@ function golpeDeRival(andar: number, deles: { golpe: GolpeId }[]) {
 
 /** O golpe próprio de um guardião que está em andamento, ou null. */
 export function feiticoAtual(s: GameState): GolpeId | null {
-  return s.combate.feitico > 0 && !s.camaras.luta ? chefeDoAndar(s.andarAtual).golpe : null;
+  return s.combate.feitico > 0 && !s.camaras.luta ? chefeDoAndar(s.andarAtual, reflexosSoltos(s)).golpe : null;
 }
 
 /** O golpe que está anunciado agora: do chefe ou uma cópia. */
-export function golpeAtual(s: GameState): { golpe: GolpeId; nome: string } {
+export function golpeAtual(s: GameState): { golpe: GolpeId; nome: string; quieto: boolean } {
   const id = s.combate.copiando;
-  if (id) return { golpe: COPIA[id], nome: `Copiando ${HABILIDADES[id].nome}` };
-  const def = chefeDoAndar(s.andarAtual);
-  const deles = def.golpes ?? [{ golpe: def.golpe, golpeNome: def.golpeNome }];
-  const lista = naPorta(s, 'rivais') ? [...deles, golpeDeRival(s.andarAtual, deles)] : deles;
+  if (id) return { golpe: COPIA[id], nome: `Copiando ${HABILIDADES[id].nome}`, quieto: false };
+  const def = chefeDoAndar(s.andarAtual, reflexosSoltos(s));
+  const deles = def.golpes ?? [{ golpe: def.golpe, golpeNome: def.golpeNome, quieto: false }];
+  const lista: NonNullable<ChefeDef['golpes']> = naPorta(s, 'rivais') ? [...deles, golpeDeRival(s.andarAtual, deles)] : deles;
   const g = lista[s.combate.golpesDados % lista.length];
-  return { golpe: g.golpe, nome: g.golpeNome };
+  return { golpe: g.golpe, nome: g.golpeNome, quieto: g.quieto === true };
 }
+
+/** O golpe anunciado pede o contrário de sempre: não tocar em nada até ele passar. */
+export const pedeSilencio = (s: GameState): boolean => s.combate.aviso > 0 && golpeAtual(s).quieto;
 
 export function novaMelodia(rng: () => number): number[] {
   return Array.from({ length: MELODIA_NOTAS }, () => Math.min(SINOS_MELODIA - 1, Math.floor(rng() * SINOS_MELODIA)));

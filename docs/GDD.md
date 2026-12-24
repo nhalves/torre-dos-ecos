@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.5. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.6. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -192,6 +192,14 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | 550 | Galo de Bronze | Por 8 s, grupo -40% e anel escondido | Ícaro, Trombeta da alvorada | Alvorada +80% por ponto; meia recarga se derrubar um chefe |
 | 600 | Macaco de Corda | Leva 15% do ouro | Kira, Realejo | Dedo leve +10 por ponto; usado em um chefe, dobra o prêmio da porta |
 
+### 6.9 Reflexos e o minuto de silêncio
+- Só para quem já viu o final da Regente: antes dele, esses andares têm os chefes comuns do Avesso. Os dados estão em [`reflexos.ts`](../src/game/data/reflexos.ts) e [`minuto.ts`](../src/game/data/minuto.ts).
+- **Conversas no Avesso:** seis, em ordem, uma por chefe vencido, a partir dos andares 310, 330, 370, 410, 460 e 480.
+- **Reflexos:** chefes dos andares 320 (Bruna), 340 (Ravi), 360 (Lúcia), 380 (Tomé), 420 (Ícaro) e 440 (Kira). Cada um alterna um golpe comum e um que **pede silêncio**, a começar por este.
+- **Golpe que pede silêncio:** toque, acerto no anel ou habilidade usada por quem joga fazem o golpe sair na hora. Os primeiros 0,7 s perdoam, para quem já estava tocando. Sem barulho, ele falha e o chefe fica atordoado como em qualquer interrupção. As habilidades automáticas e o grupo esperam sozinhos.
+- **Reflexo vencido:** permanente. 5 s depois de cada habilidade do herói, repete com 40% da força. A repetição não começa dueto, não conta como solo, não é copiada e não gasta relógio.
+- **O minuto:** com as seis conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
+
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|
@@ -297,7 +305,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 **Cartão da subida.** Imagem de 1080 × 1350 com o andar, o grupo, os refrões e as relíquias.
 
 ## 9. Ganhos offline
-- Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência).
+- Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência, e mais 4 depois do minuto de silêncio).
 - Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
 - Até 10 minutos fora: o ouro entra sozinho, com um aviso.
 - Depois disso, a janela "Enquanto você esteve fora" mostra o ouro, quem voltou de viagem e de uma a três histórias do grupo. Um toque recebe tudo; outro botão também manda os viajantes de novo.
@@ -346,7 +354,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 61 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 64 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).

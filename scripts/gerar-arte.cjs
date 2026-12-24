@@ -194,6 +194,9 @@ for(const n of ['',...DE[k]]){const xf=n?CLASSES[n][0]:PE[k]||146,[dx,dy,s]=COST
 const leva=()=>`<g transform="translate(${xf+dx} ${206+dy}) scale(${s})">${contornoSolto(I[k]())}</g>`;
 S['leva-'+fim]=[300,300,.86,leva];
 S['heroi-'+fim+'-i']=[300,300,.9,()=>contorno(parte(f,n||k,false),HC[k],xf,pe,esc,'#eaffdf')+leva()+contorno(parte(f,n||k,true),HC[k],xf,pe,esc,'#eaffdf')];}}}
+// ---------- os reflexos do Avesso e a praça de noite ----------
+{const R=require('./arte-reflexos.cjs')({figura:k=>`<g transform="translate(${{icaro:9,bruna:-12,ravi:9}[k]||0} 0)">${hero[k](HC[k])}</g>`});for(const k in R)S['chefe-reflexo-'+k]=[720,620,.86,()=>`<g transform="translate(360 556)">${R[k]()}</g>`];
+S['praca-noite']=[1400,1100,.84,()=>require('./arte-final.cjs')({grad,rad,rr,fog,grain,noite:true})];}
 (async()=>{const dir=path.join(__dirname,'../src/assets/arte');fs.mkdirSync(dir,{recursive:true});const so=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage();let i=0;
 for(const [k,[w,h,q,f]] of Object.entries(S)){i++;if(so.length&&!so.includes(k))continue;sd=101+i*37;const svg=wrap(w,h,f());const esc=/^(monstro|eco)/.test(k)?.8:/^(heroi|corpo|arma|leva|porta-(?!arma))/.test(k)?.8:/^vila-/.test(k)?.85:1;
 const url=await p.evaluate(async([svg,w,h,q])=>{const im=new Image();im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/webp',q)},[svg,Math.round(w*esc),Math.round(h*esc),q]);
