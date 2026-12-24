@@ -16,9 +16,14 @@ import {
   REFRAO_SUBIDA_POR_ANDAR,
   REFROES_PARA_DESPERTAR,
   RELIQUIA_SAPATO_MONSTROS,
+  SEMANA_DOURADO,
+  SEMANA_MONSTROS,
 } from './config';
+import { temCondicao } from './condicoes';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { clonarEstado, refroesIniciais } from './estado';
+import { refroesDaTentativa } from './semana';
+import { sorteioDe } from './sorteio';
 import { andarDoSapato, chanceDoVagalume } from './reliquias';
 import type { EstiloId, EventoJogo, GameState, RefraoId } from './types';
 
@@ -37,6 +42,7 @@ export const despertou = (s: GameState, estilo: EstiloId): boolean => quantosDoE
 
 /** Andares desta subida que trazem uma escolha. */
 export function andaresDosRefroes(s: GameState): number[] {
+  if (s.tentativa) return refroesDaTentativa(s);
   if (s.refroes.estreia) return ANDARES_REFRAO_ESTREIA;
   const base = Math.max(RECORDE_MINIMO_REFRAO, s.refroes.recorde);
   const fracoes = s.metal.compras.refrao > 0 ? [...FRACOES_REFRAO, FRACAO_SETIMO_REFRAO].sort((a, b) => a - b) : FRACOES_REFRAO;
@@ -72,6 +78,8 @@ function disponiveis(s: GameState, fora: RefraoId[] = []): RefraoId[] {
  * e a escolha automática sempre encontra uma do estilo preferido.
  */
 export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): RefraoId[] {
+  // na torre da semana as cartas são as mesmas para todo mundo que escolheu igual até aqui
+  if (s.tentativa) rng = sorteioDe(`refroes-${s.tentativa.semana}-${s.refroes.meus.join('-')}-${fora.length}`);
   const r: RefraoId[] = [];
   const estilo = (id: RefraoId) => REFRAO_POR_ID[id].estilo;
   while (r.length < 3) {
@@ -155,10 +163,10 @@ export function recomecarRefroes(s: GameState): void {
 
 // ---------- O que mudam na conta ----------
 
-export const monstrosPorAndar = (s: GameState): number => (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : MONSTROS_POR_ANDAR);
+export const monstrosPorAndar = (s: GameState): number => (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : MONSTROS_POR_ANDAR);
 
 export function chanceDourado(s: GameState): number {
-  return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + chanceDoVagalume(s);
+  return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + (temCondicao(s, 'feira') ? SEMANA_DOURADO : 0) + chanceDoVagalume(s);
 }
 
 export function multOuroRefroes(s: GameState, chefe: boolean): number {

@@ -5,6 +5,7 @@ import { passarExpedicoes } from './expedicoes';
 import { passarMercador } from './mercador';
 import { ganharOuro } from './ouro';
 import { prepararOferta } from './refroes';
+import { passarTentativa } from './semana';
 import { atualizarProgressoRascunho } from './progresso';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
@@ -15,9 +16,18 @@ export type { Rng };
 function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], lutaParada: boolean): void {
   s.estatisticas.tempoJogadoS += dt;
   ganharOuro(s, calcularOuroPorSegundo(s) * dt);
+  if (s.tentativa) return passoTentativa(s, dt, rng, eventos, lutaParada);
   if (!lutaParada) passoCombate(s, dt, rng, eventos);
   passarExpedicoes(s, dt, eventos);
   passarMercador(s, dt, rng, eventos);
+}
+
+/** Na torre da semana só a luta anda, e só enquanto o relógio dela durar. */
+function passoTentativa(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], parada: boolean): void {
+  const uso = Math.min(dt, s.tentativa?.resta ?? 0);
+  if (parada || uso <= 0) return;
+  passoCombate(s, uso, rng, eventos);
+  passarTentativa(s, uso, eventos);
 }
 
 /** Avança o jogo `dtSegundos`, em passos de no máximo 1 s. Função pura. Com `lutaParada`, só a vila e as viagens andam. */

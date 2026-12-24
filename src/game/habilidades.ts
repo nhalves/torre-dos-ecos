@@ -41,10 +41,13 @@ import {
   RONDA_ESPERA_S,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
+  SEMANA_FOLEGO,
+  SEMANA_GARGANTA,
   SENTINELA_RUFAR_S,
   TEMPO_CORRE_DANO,
   VIDREIRA_ESTILHACO,
 } from './config';
+import { temCondicao } from './condicoes';
 import { classeDe, temClasse } from './classes';
 import { CLASSE_POR_ID } from './data/classes';
 import { DUETO_POR_ID } from './data/duetos';
@@ -171,7 +174,7 @@ export function interromperGolpe(s: GameState, eventos: EventoJogo[]): void {
 
 /** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
 export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
-  return (HABILIDADES[id].recargaS * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio);
+  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio);
 }
 
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. */

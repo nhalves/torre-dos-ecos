@@ -6,14 +6,17 @@ import '@fontsource/grenze-gotisch/latin-600.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
 import '@fontsource/alegreya-sans/latin-800.css';
+import { iniciarConvites } from './praca/mandar';
 import { iniciarSom } from './audio/som';
 import './styles.css';
 import './cena/cena.css';
 import './screens/telas.css';
 import './screens/reliquias.css';
+import './screens/praca.css';
 
 iniciarPwa();
 iniciarSom();
+iniciarConvites();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

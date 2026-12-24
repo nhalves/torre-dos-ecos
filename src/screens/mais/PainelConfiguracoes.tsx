@@ -7,7 +7,7 @@ import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } 
 import { useJogo } from '../../store/jogo';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '3.2';
+export const VERSAO_JOGO = '3.3';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (

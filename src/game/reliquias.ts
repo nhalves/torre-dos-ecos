@@ -74,7 +74,7 @@ export function procurarReliquia(s: GameState, lugar: LugarId, rng: Rng, eventos
 
 /** Um chefe da torre caiu. Cada um conta uma vez por subida, mesmo que a pessoa volte lá (rascunho mutável). */
 export function reliquiaDoChefe(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
-  if (!reliquiasAbertas(s) || s.reliquias.chefes.includes(s.andarAtual)) return;
+  if (s.tentativa || !reliquiasAbertas(s) || s.reliquias.chefes.includes(s.andarAtual)) return;
   s.reliquias.chefes.push(s.andarAtual);
   procurarReliquia(s, `regiao${temaDoAndar(s.andarAtual).indice}`, rng, eventos);
 }
@@ -82,7 +82,7 @@ export function reliquiaDoChefe(s: GameState, rng: Rng, eventos: EventoJogo[]): 
 // ---------- Levar ----------
 
 /** No meio de uma luta de chefe ou de câmara ninguém mexe na mochila. */
-export const podeTrocarReliquias = (s: GameState): boolean => s.combate.chefeTempoRestante === null;
+export const podeTrocarReliquias = (s: GameState): boolean => s.combate.chefeTempoRestante === null && !s.tentativa;
 
 /** Põe ou tira uma relíquia. Com as três vagas cheias, é preciso dizer qual sai. */
 export function levarReliquia(estado: GameState, id: ReliquiaId, sai?: ReliquiaId): GameState {

@@ -2,6 +2,13 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 3.3 · Praça viva
+- Torre da semana: uma subida de 10 minutos com um grupo emprestado, igual para todo mundo. Toda segunda mudam a região, as classes, as relíquias, um aperto e uma ajuda. São três metas com prêmio, e dá para tentar quantas vezes quiser.
+- Eco de um amigo: mande uma mensagem com o seu código e o seu grupo aparece como fantasma na torre de quem receber, somando 15% de dano até o andar aonde você chegou. O mapa mostra onde cada amigo parou, e o jogo avisa quando você passa dele.
+- Placar da semana entre os amigos que trocaram código.
+- Cartão da subida: uma imagem com o andar, o grupo e as relíquias, pronta para mandar.
+- A praça abre no andar 80, pela Vila. No computador, também pela tecla F. Nada disso usa servidor nem conta.
+
 ## 3.2 · Relíquias
 - São 24 objetos perdidos na torre, cada um com desenho, história e um efeito que muda uma regra do jogo, como uma vela que salva a luta quando o relógio do chefe zera.
 - O grupo leva três por vez, e trocar é de graça. A coleção não se perde no Sino nem na fornalha.

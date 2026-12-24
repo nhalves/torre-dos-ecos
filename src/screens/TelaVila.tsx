@@ -13,6 +13,7 @@ import { multOuroGlobal } from '../game/multiplicadores';
 import { nivelVila, textoUtilidade } from '../game/vila';
 import type { ConstrucaoId } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { EntradaPraca } from './Praca';
 
 /** Onde cada construção pisa no desenho da vila (medidas de scripts/gerar-arte.cjs), de trás para a frente. */
 const LUGARES: [ConstrucaoId, number, number][] = [
@@ -69,24 +70,27 @@ export function TelaVila() {
             <strong className="numero-forte">+{fmt(total)}</strong> por segundo
           </span>
         </div>
-        {expedicoesLiberadas(estado) && (
-          <button className={`vila-expedicoes ${voltaram > 0 ? 'voltou' : ''}`} onClick={() => abrirPainel('expedicoes')}>
-            <Icone nome="bussola" tam={24} />
-            <span>
-              Expedições
-              <small>{voltaram > 0 ? `${voltaram === 1 ? 'Alguém voltou' : `${voltaram} voltaram`}` : estado.expedicoes.length > 0 ? `${estado.expedicoes.length} em viagem` : 'Ninguém viajando'}</small>
-            </span>
-          </button>
-        )}
-        {estado.mercador.visita && (
-          <button className="vila-expedicoes vila-banca" onClick={abrirMercador}>
-            <Icone nome="presente" tam={24} />
-            <span>
-              {NOME_MERCADORA}
-              <small>Mercadora na vila</small>
-            </span>
-          </button>
-        )}
+        <div className="vila-atalhos">
+          <EntradaPraca classe="vila-expedicoes vila-praca" />
+          {expedicoesLiberadas(estado) && (
+            <button className={`vila-expedicoes ${voltaram > 0 ? 'voltou' : ''}`} onClick={() => abrirPainel('expedicoes')}>
+              <Icone nome="bussola" tam={24} />
+              <span>
+                Expedições
+                <small>{voltaram > 0 ? `${voltaram === 1 ? 'Alguém voltou' : `${voltaram} voltaram`}` : estado.expedicoes.length > 0 ? `${estado.expedicoes.length} em viagem` : 'Ninguém viajando'}</small>
+              </span>
+            </button>
+          )}
+          {estado.mercador.visita && (
+            <button className="vila-expedicoes vila-banca" onClick={abrirMercador}>
+              <Icone nome="presente" tam={24} />
+              <span>
+                {NOME_MERCADORA}
+                <small>Mercadora na vila</small>
+              </span>
+            </button>
+          )}
+        </div>
         <div ref={cena} className="vila-cena" style={{ backgroundImage: `url(${arte('vila')})` }}>
           {LUGARES.map(([id, x, y]) => {
             const n = estado.construcoes[id];

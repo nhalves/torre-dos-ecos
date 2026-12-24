@@ -4,6 +4,7 @@ import { Camaras, EntradaCamaras } from '../Camaras';
 import { Mercador } from '../Mercador';
 import { Desafios } from '../Desafios';
 import { Fundicao } from '../Fundicao';
+import { Praca, RodapePraca } from '../Praca';
 import { Refroes } from '../Refroes';
 import { Reliquias } from '../Reliquias';
 import { Expedicoes } from './Expedicoes';
@@ -12,12 +13,13 @@ import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias'>, string> = { camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias'>, string> = { praca: 'Praça', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {
   const painel = useJogo((s) => s.painel);
   const fechar = useJogo((s) => s.fecharPainel);
+  const naSemana = useJogo((s) => s.abaPraca === 'semana');
   if (!painel) return null;
   if (painel === 'metal') return <Fundicao aoFechar={fechar} />;
   if (painel === 'reliquias') return <Reliquias aoFechar={fechar} />;
@@ -27,11 +29,12 @@ export function Paineis() {
           <EntradaCamaras />
           <Viagem aoViajar={fechar} />
         </div>
-      ) : undefined}>
+      ) : painel === 'praca' && naSemana ? <RodapePraca /> : undefined}>
       {painel === 'camaras' && <Camaras />}
       {painel === 'mercador' && <Mercador />}
       {painel === 'desafios' && <Desafios />}
       {painel === 'refroes' && <Refroes />}
+      {painel === 'praca' && <Praca />}
       {painel === 'expedicoes' && <Expedicoes />}
       {painel === 'diario' && <PainelDiario />}
       {painel === 'mapa' && <Mapa aoViajar={fechar} />}

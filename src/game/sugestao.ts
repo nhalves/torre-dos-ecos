@@ -1,5 +1,6 @@
 import { construcaoRevelada, ofertaAteMarco, ofertaConstrucao, producaoBase } from './acampamento';
 import { TEMPO_ENTRE_MONSTROS_S } from './config';
+import { vilaParada } from './condicoes';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
@@ -66,7 +67,7 @@ export function melhorCompra(s: GameState, modo: ModoCompra = 1): Sugestao | nul
     avaliar({ tipo: 'heroi', id: h.id, ...o }, ofertaHeroi(s, h.id, 1).custo, renda * ganhoRelativo * PESO_DANO);
   }
   for (const c of CONSTRUCOES) {
-    if (s.desafio === 'longe') break;
+    if (vilaParada(s)) break;
     if (!construcaoRevelada(s, c.id)) continue;
     const q = s.construcoes[c.id];
     const ganho = (producaoBase(c.id, q + 1) - producaoBase(c.id, q)) * multOuroGlobal(s);

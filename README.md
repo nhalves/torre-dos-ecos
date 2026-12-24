@@ -56,6 +56,8 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 | **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
 | **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
+| **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
+| **Ecos de amigos** | Mande um código e o seu grupo luta como fantasma na torre de outra pessoa. Sem conta |
 | **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
 | **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
 | **Fundição** | Depois do final, derreta o Sino inteiro e troque os Ecos por melhorias que nenhum recomeço apaga |
@@ -101,6 +103,16 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 <td align="center">Relíquias</td>
 <td align="center">Mercadora</td>
 <td align="center">Mapa da torre</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/praca.webp" alt="A torre da semana, com a região, o grupo emprestado e as metas"></td>
+<td><img src="docs/imagens/amigos.webp" alt="Os ecos dos amigos reunidos na praça"></td>
+<td><img src="docs/imagens/cartao.webp" alt="O cartão da subida, com o andar e o grupo"></td>
+</tr>
+<tr>
+<td align="center">Torre da semana</td>
+<td align="center">Ecos de amigos</td>
+<td align="center">Cartão da subida</td>
 </tr>
 </table>
 

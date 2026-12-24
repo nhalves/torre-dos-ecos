@@ -16,6 +16,8 @@ import { HABILIDADES } from '../game/data/habilidades';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
 import { esperandoResposta } from '../game/duetos';
+import { amigoJunto } from '../game/amigos';
+import { torreDaSemana } from '../game/semana';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
@@ -141,6 +143,8 @@ export function Cena() {
   const forcaEco = useJogo((s) => Math.ceil(forcaDoEco(s.estado) * 4) / 4);
   const grupoEco = useJogo((s) => s.estado.ecoAnterior.herois.join(' '));
   const ateEco = useJogo((s) => limiteDoEco(s.estado));
+  const idDoAmigo = useJogo((s) => amigoJunto(s.estado)?.id ?? '');
+  const amigo = idDoAmigo ? useJogo.getState().estado.praca.amigos.find((a) => a.id === idDoAmigo) : undefined;
   const porta = useJogo((s) => s.estado.camaras.luta?.porta ?? null);
   const nivelCamara = useJogo((s) => s.estado.camaras.luta?.nivel ?? 0);
   const camara = porta ? CAMARA_POR_PORTA[porta] : null;
@@ -528,6 +532,12 @@ export function Cena() {
               <Figura data-eco={id} heroi={id} decoding="sync" draggable={false} />
             </div>
           ))}
+        {amigo && (
+          <div className="heroi-cena eco-amigo" style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(Math.min(palco.largura - palco.tamHeroi, palco.largura / 2 + palco.tamHeroi * 1.9)), top: u(palco.chao - palco.tamHeroi * 1.62) }}>
+            <Figura heroi={amigo.herois[amigo.herois.length - 1]} classe={amigo.classes[amigo.classes.length - 1]} decoding="sync" draggable={false} />
+            <em>{amigo.nome}</em>
+          </div>
+        )}
         {IDS_HEROIS.filter((id) => presentes.split(' ').includes(id)).map((id) => (
           <div
             key={id}
@@ -599,6 +609,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const vida = combate.hpMax > 0 ? combate.hp / combate.hpMax : 0;
   const tempo = combate.chefeTempoRestante ?? 0;
   const porAndar = monstrosPorAndar(estado);
+  const metaDaSemana = estado.tentativa ? torreDaSemana(estado.tentativa.semana).metas.find((x) => x > andarMax) : undefined;
   const { luta } = estado.camaras;
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
@@ -613,7 +624,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         </div>
       ) : (
       <div className="andar-linha">
-        <button className="seta" aria-label="Andar anterior" disabled={andarAtual <= 1} onClick={() => mudarAndar(-1)}>
+        <button className="seta" aria-label="Andar anterior" disabled={andarAtual <= (estado.tentativa?.de ?? 1)} onClick={() => mudarAndar(-1)}>
           <Icone nome="esquerda" tam={24} />
         </button>
         <button className="andar-info" aria-label={`Andar ${andarAtual}. Abrir o mapa da torre${chaves > 0 ? `. Chaves das câmaras: ${chaves}` : ''}`} onClick={() => abrirPainel('mapa')}>
@@ -626,6 +637,12 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
               </span>
             )}
           </span>
+          {estado.tentativa && (
+            <span className="andar-desafio">
+              <Icone nome="bandeira" tam={15} />
+              {metaDaSemana === undefined ? 'Três metas cumpridas' : `Meta: andar ${metaDaSemana}`}
+            </span>
+          )}
           {estado.desafio !== '' && (
             <span className="andar-desafio">
               <Icone nome={DESAFIO_POR_ID[estado.desafio].icone} tam={15} /> {DESAFIO_POR_ID[estado.desafio].nome}

@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -240,3 +240,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - No automático, Ícaro guarda a Alvorada para os últimos segundos quando leva o Bocal.
 - Só uma descoberta abre na tela por vez. Se outra vier junto, ela aparece como aviso e espera na estante.
 - Save versão 16, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v16`.
+
+## Versão 3.3 — Praça viva
+- **Sem servidor e sem conta.** A torre da semana sai de um sorteio com semente na data, e o eco de um amigo cabe em um código dentro de uma mensagem. O preço é não haver ranking mundial, e o placar só andar quando alguém manda o código de novo.
+- **Grupo emprestado, igual para todos.** Se valesse o grupo de cada um, a semana seria só mais uma medida de quem joga há mais tempo.
+- **Dez minutos com relógio que para.** Uma janela aberta ou o jogo em segundo plano não gastam a tentativa, porque escolher um refrão é parte do jogo.
+- **Sem cobrança:** nada de prêmio diário, sequência de semanas ou aviso toda segunda. Perder uma semana não tira nada, e a bolinha só aparece antes da primeira tentativa.
+- **Ritmo medido** em 28 semanas simuladas: quem toca sobe cerca de 30 andares, quem toca pouco 21 e quem só olha 20. Todos chegam à primeira meta, e a terceira pede jogar com atenção. Couro grosso, trio e Biblioteca seguravam mais o grupo, por isso as metas delas são mais baixas.
+- **Já ensaiado** começou tomando o lugar das duas primeiras escolhas e quase não ajudava. Agora os dois refrões contam no primeiro andar e as escolhas seguintes chegam cedo.
+- **A ajuda do amigo é uma fração do grupo de quem joga,** não a força do amigo. Um código de alguém muito à frente não encurta o jogo de ninguém.
+- O código tem soma de verificação só contra cópia cortada. Dá para forjar um, e tudo bem: o máximo que ele dá são 15% de dano.
+- Fechar o jogo no meio de uma tentativa guarda o andar e os prêmios já alcançados. A tentativa em si não vai para o save.
+- Save versão 17, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v17`.

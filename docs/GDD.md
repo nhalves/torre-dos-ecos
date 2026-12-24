@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -233,6 +233,29 @@ São 24, abertas a partir do recorde 40. O grupo leva três por vez e troca de g
 | Mala vazia | Banca da Quitéria | Cada herói em viagem deixa o grupo 40% mais forte. |
 | Bola de gude | Banca da Quitéria | O dano que sobra de um golpe passa para o próximo inimigo e pode derrubar vários em fila. Em chefes, tira até 25% da vida. |
 
+### 8.5 Praça
+Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a parte dos amigos.
+
+**Torre da semana.** Vira na segunda-feira, à meia-noite de Brasília. O número da semana sorteia tudo, então dois aparelhos na mesma semana recebem a mesma torre:
+- Região, da Biblioteca Viva ao Avesso. Nunca a mesma por duas semanas seguidas.
+- Os heróis emprestados, cada um com uma classe, três relíquias, até dois duetos e as cartas de refrão.
+- Um aperto: chefes com metade do tempo, chefes 1,5 vez mais rápidos, monstros com o dobro da vida, só três heróis ou habilidades 50% mais lentas.
+- Uma ajuda: 20% de monstros dourados, habilidades duas vezes mais rápidas, acertos no anel duas vezes mais fortes, 6 monstros por andar ou dois refrões do mesmo estilo já no começo.
+
+| Regra | Valor |
+|---|---|
+| Duração | 10 minutos. O relógio para com um painel aberto ou o jogo em segundo plano |
+| Tentativas | Sem limite. Vale o andar mais alto, mesmo saindo no meio |
+| Metas | 12, 20 e 30 andares acima do começo. Vezes 0,8 com vida em dobro ou trio, e vezes 0,65 na Biblioteca |
+| Prêmios, uma vez por semana | 3 viagens de fragmentos, 2 chaves, 1 peça Lendária |
+| Refrões | 1, 5, 9, 14, 20 e 27 andares acima do começo |
+
+Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor andar e dos prêmios. Enquanto isso, o grupo de verdade rende como no jogo fechado. Perder uma semana não tira nada.
+
+**Eco de um amigo.** O código leva nome (até 14 letras), recorde, heróis, classes e o resultado da semana. Cabem 20 amigos, e um sobe junto: **+15% de dano** até o andar aonde ele chegou, fora de desafio, câmara e torre da semana.
+
+**Cartão da subida.** Imagem de 1080 × 1350 com o andar, o grupo, os refrões e as relíquias.
+
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência).
 - Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
@@ -291,7 +314,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
-3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições e a mercadora.
+3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 

@@ -10,6 +10,7 @@ import {
   INTERVALO_GOLPE_S,
   MAX_ABATES_POR_PASSO,
   MEMORIA_BONUS_ACERTO,
+  MULT_CHEFES_BRAVOS,
   MULT_OFERENDA,
   NOTA_CHEIA_A_CADA,
   PRIMEIRO_GOLPE_S,
@@ -40,6 +41,7 @@ import {
   RELIQUIA_VELA_S,
   RONDA_ESPERA_S,
   SEGUNDOS_NOTA_CHEIA,
+  SEMANA_COURO,
   SILENCIO_S,
   SOLISTA_ACERTO,
   SOLISTA_POR_ACERTO_S,
@@ -48,7 +50,9 @@ import {
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
 } from './config';
+import { conferirAmigos } from './amigos';
 import { temClasse } from './classes';
+import { temCondicao } from './condicoes';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, recargasIniciais } from './estado';
@@ -72,13 +76,13 @@ export type Rng = () => number;
 /** Prepara o inimigo do andar atual com HP cheio. */
 export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: EventoJogo[] = []): void {
   const chefe = ehAndarChefe(s.andarAtual);
-  const hp = hpInimigo(s.andarAtual) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1);
+  const hp = hpInimigo(s.andarAtual) * (!chefe && temRefrao(s, 'precoAlto') ? REFRAO_PRECO_VIDA : 1) * (!chefe && temCondicao(s, 'couro') ? SEMANA_COURO : 1);
   s.combate.hpMax = hp;
   s.combate.hp = hp;
   s.combate.chefeTempoRestante = chefe ? tempoChefe(s) : null;
   const chance = chefe ? 0 : chanceDourado(s);
   s.combate.dourado = chance > 0 && rng() < chance;
-  s.combate.golpeEm = PRIMEIRO_GOLPE_S * (temReliquia(s, 'apito') ? RELIQUIA_APITO_GOLPE : 1);
+  s.combate.golpeEm = PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
   s.combate.luta = 0;
   s.combate.provocado = 0;
   s.combate.velaAcesa = false;
@@ -104,6 +108,9 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   if (temRegra(s, 'melodia') && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
 
+/** Fração do intervalo normal entre os golpes de um chefe. */
+const pressaDosGolpes = (s: GameState) => (temReliquia(s, 'apito') ? RELIQUIA_APITO_GOLPE : 1) * (temCondicao(s, 'bravos') ? MULT_CHEFES_BRAVOS : 1);
+
 /** O chefe aguenta mais que uns segundos: a vitória tem peso. */
 const ehDeVerdade = (s: GameState) => s.combate.hpMax > dpsEfetivo(s) * CHEFE_DE_VERDADE_S;
 
@@ -116,11 +123,12 @@ function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
     s.andarMax = s.andarAtual;
     eventos.push({ tipo: 'novoAndar', andar: s.andarAtual });
     conferirDesafio(s, eventos);
+    conferirAmigos(s, eventos);
   }
   s.metal.recorde = Math.max(s.metal.recorde, s.andarAtual);
   const recorde = s.estatisticas.andarMaxHistorico;
   if (s.andarAtual > recorde) s.estatisticas.andarMaxHistorico = s.andarAtual;
-  if (recorde < ANDAR_CAMARAS && s.andarAtual >= ANDAR_CAMARAS) eventos.push({ tipo: 'camarasAbertas' });
+  if (recorde < ANDAR_CAMARAS && !s.tentativa && s.andarAtual >= ANDAR_CAMARAS) eventos.push({ tipo: 'camarasAbertas' });
 }
 
 /** Andar vencido lutando: conta para a Subida sem pausa. */
@@ -152,7 +160,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   if (chefe && temRefrao(s, 'caixinha')) aoDerrotarInimigo(s, true, rng, eventos);
   if (chefe) {
     s.estatisticas.chefesDerrotados++;
-    if (s.andarAtual >= s.estatisticas.andarMaxHistorico) {
+    if (s.andarAtual >= s.estatisticas.andarMaxHistorico && !s.tentativa) {
       // chefe vencido pela primeira vez na vida
       s.camaras.chaves++;
       eventos.push({ tipo: 'chave' });
@@ -324,7 +332,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     } else if (chefe && !s.camaras.luta && !parado) {
       c.golpeEm = gastar(c.golpeEm, trecho);
       if (c.golpeEm <= 0 && c.sumido <= 0) {
-        c.golpeEm = (INTERVALO_GOLPE_S - AVISO_GOLPE_S) * (temReliquia(s, 'apito') ? RELIQUIA_APITO_GOLPE : 1);
+        c.golpeEm = (INTERVALO_GOLPE_S - AVISO_GOLPE_S) * pressaDosGolpes(s);
         c.aviso = AVISO_GOLPE_S;
         c.golpesDados++;
         eventos.push({ tipo: 'golpeAnunciado' });
@@ -493,7 +501,7 @@ export function desafiarChefe(estado: GameState): GameState {
 /** Navega entre andares já alcançados. Descer desliga o auto-subir. */
 export function mudarAndar(estado: GameState, delta: number): GameState {
   const alvo = Math.min(estado.andarMax, Math.max(1, estado.andarAtual + delta));
-  if (alvo === estado.andarAtual || estado.camaras.luta) return estado;
+  if (alvo === estado.andarAtual || alvo < (estado.tentativa?.de ?? 1) || estado.camaras.luta) return estado;
   const s = clonarEstado(estado);
   s.andarAtual = alvo;
   s.monstrosNoAndar = alvo < s.andarMax ? monstrosPorAndar(s) : 0;

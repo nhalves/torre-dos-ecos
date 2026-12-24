@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 16;
+export const VERSAO_SAVE = 17;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -381,6 +381,31 @@ export const BRONZE_ANDAR_DESCONTO = 200;
 export const BRONZE_DIVISOR = 10; // 1 Bronze a cada 10 andares acima do desconto
 export const BONUS_ECOS_BRONZE = 0.05; // Ecos a mais por Bronze já ganho, gasto ou não
 export const BONUS_LIGA = 0.2; // dano por nível
+
+// ---- Praça: torre da semana ----
+export const SEMANA_ANDAR = 80; // recorde que abre a praça
+export const SEMANA_TENTATIVA_S = 600;
+export const SEMANA_SEGUNDOS_POR_MONSTRO = 0.6; // com que folga o grupo emprestado começa
+export const SEMANA_CUSTO_EM_MONSTROS = 12; // níveis emprestados: até o próximo custar o ouro de tantos monstros
+export const SEMANA_REFROES = [1, 5, 9, 14, 20, 27]; // andares acima do começo
+export const SEMANA_METAS = [12, 20, 30]; // andares acima do começo
+export const SEMANA_METAS_APERTO = 0.8; // com Couro grosso ou Só três vozes, que seguram mais o grupo
+export const SEMANA_METAS_BIBLIOTECA = 0.65; // onde a vida dos monstros ainda cresce mais rápido
+export const SEMANA_VIAGENS = 3; // fragmentos da primeira meta, em viagens às Vilas mudas
+export const SEMANA_CHAVES = 2; // segunda meta; a terceira é uma peça Lendária
+export const SEMANA_HISTORICO = 12; // semanas guardadas
+export const MULT_CHEFES_BRAVOS = 0.5; // do intervalo entre golpes
+export const SEMANA_COURO = 2; // vida dos monstros comuns
+export const SEMANA_FOLEGO = 1.5; // tempo das habilidades
+export const SEMANA_GARGANTA = 0.5; // tempo das habilidades
+export const SEMANA_DOURADO = 0.2; // chance de monstro dourado
+export const SEMANA_ACERTO = 2; // força do acerto no anel
+export const SEMANA_MONSTROS = 6; // por andar
+
+// ---- Praça: eco de amigo ----
+export const AMIGO_BONUS = 0.15; // dano, até o andar do amigo
+export const AMIGOS_MAX = 20;
+export const NOME_MAX = 14;
 
 // ---- Conquistas (GDD §11) ----
 export const BONUS_POR_CONQUISTA = 0.01;

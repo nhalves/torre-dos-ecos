@@ -24,7 +24,7 @@ import { finalVisto, proximaMeta } from './desafios';
 import type { DesafioId, EventoJogo, GameState } from './types';
 
 export function prestigioLiberado(s: GameState): boolean {
-  return s.andarMax >= ANDAR_PRESTIGIO;
+  return s.andarMax >= ANDAR_PRESTIGIO && !s.tentativa;
 }
 
 /** Ecos ganhos: piso(((andarMáx − 20) / 5) ^ 1,5), só a partir do andar 30. */

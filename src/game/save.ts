@@ -1,4 +1,5 @@
-import { ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE } from './config';
+import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
@@ -15,7 +16,7 @@ import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { DuetoId, Expedicao, GameState, Item, RefraoId, ReliquiaId, VisitaMercador } from './types';
+import type { Amigo, DuetoId, Expedicao, GameState, HeroiId, Item, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -75,6 +76,35 @@ function reliquiasValidas(fonte: unknown[]): ReliquiaId[] {
   return [...new Set(fonte)].filter((id): id is ReliquiaId => typeof id === 'string' && Object.hasOwn(RELIQUIA_POR_ID, id));
 }
 
+const inteiro = (v: unknown, max = Infinity): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0);
+
+function jogadaValida(v: unknown): SemanaJogada {
+  const o = ehObjeto(v) ? v : {};
+  return { semana: inteiro(o.semana), melhor: inteiro(o.melhor), metas: inteiro(o.metas, SEMANA_METAS.length), tentativas: inteiro(o.tentativas) };
+}
+
+function pracaValida(fonte: unknown): Praca {
+  const o = ehObjeto(fonte) ? fonte : {};
+  const amigos: Amigo[] = [];
+  for (const a of Array.isArray(o.amigos) ? o.amigos : []) {
+    if (!ehObjeto(a) || typeof a.id !== 'string' || typeof a.nome !== 'string' || !Array.isArray(a.herois) || amigos.length >= AMIGOS_MAX) continue;
+    const nome = limparNome(a.nome);
+    const { herois, classes } = a as { herois: unknown[]; classes?: unknown };
+    const deles = IDS_HEROIS.filter((id) => herois.includes(id));
+    if (!nome || deles.length === 0 || amigos.some((x) => x.id === a.id)) continue;
+    const classeDe = (id: HeroiId) => caminhosDe(id).find((c) => Array.isArray(classes) && classes.includes(c.id))?.id ?? '';
+    amigos.push({ id: a.id, nome, andar: Math.max(1, inteiro(a.andar)), herois: deles, classes: deles.map(classeDe), semana: inteiro(a.semana), melhor: inteiro(a.melhor), passou: a.passou === true });
+  }
+  return {
+    id: typeof o.id === 'string' && /^[0-9a-f]{6}$/.test(o.id) ? o.id : '',
+    nome: typeof o.nome === 'string' ? limparNome(o.nome) : '',
+    amigos,
+    junto: amigos.some((a) => a.id === o.junto) ? (o.junto as string) : '',
+    semana: jogadaValida(o.semana),
+    historico: (Array.isArray(o.historico) ? o.historico : []).map(jogadaValida).filter((j) => j.tentativas > 0).slice(0, SEMANA_HISTORICO),
+  };
+}
+
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
@@ -86,6 +116,7 @@ function visitaValida(v: unknown): VisitaMercador | null {
  * Números inválidos (NaN, Infinity, negativos) ficam com o valor padrão.
  */
 function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
+  if (chave === 'tentativa') return null; // uma tentativa nunca vai para o save
   if (padrao === null) {
     // campos que podem ser nulos: equipamento e chefeTempoRestante
     if (fonte === null || fonte === undefined) return null;
@@ -124,6 +155,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     }
     return fonte;
   }
+  if (chave === 'praca') return pracaValida(fonte);
   if (chave === 'azar') return ehObjeto(fonte) ? Object.fromEntries(LUGARES.map((l) => [l.id, fonte[l.id]]).filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n > 0)) : {};
   if (ehObjeto(padrao)) {
     const fonteObj = ehObjeto(fonte) ? fonte : {};
@@ -180,6 +212,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   },
   // v16: relíquias (só campos novos)
   15: (s) => s,
+  // v17: praça, com a torre da semana e os ecos de amigos (só campos novos)
+  16: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

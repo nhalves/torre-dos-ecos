@@ -124,6 +124,7 @@ export function gerarMissao(s: GameState, rng: Rng): Missao {
  * Missão concluída paga a recompensa e é trocada por uma nova.
  */
 export function atualizarProgressoRascunho(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
+  if (s.tentativa) return;
   for (const c of CONQUISTAS) {
     if (!s.conquistas.includes(c.id) && c.condicao(s)) {
       s.conquistas.push(c.id);

@@ -31,6 +31,7 @@ import type { EventoJogo, GameState, LutaCamara, MarcaCamara, Slot } from './typ
 type Rng = () => number;
 
 export function camarasAbertas(s: GameState): boolean {
+  if (s.tentativa) return false;
   return Math.max(s.andarMax, s.estatisticas.andarMaxHistorico) >= ANDAR_CAMARAS;
 }
 

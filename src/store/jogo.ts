@@ -22,7 +22,7 @@ import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE } from '../game/data/itens';
-import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../game/config';
+import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
@@ -31,6 +31,8 @@ import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
+import { chamarAmigo, limparNome, novoIdDePraca, receberAmigo, tirarAmigo, type ResultadoDeAmigo } from '../game/amigos';
+import { criarTentativa, guardarTentativa, semanaAtual, semanaDe, semanaLiberada } from '../game/semana';
 import { comprarMetal } from '../game/metal';
 import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
@@ -47,7 +49,7 @@ import { gravarSave, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'reliquias' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
+export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -76,8 +78,36 @@ const DURACAO_AVISO_MS = 2600;
 
 export type ResultadoDeCamara = Extract<EventoJogo, { tipo: 'camaraVencida' | 'camaraPerdida' }>;
 
+/** O que uma tentativa na torre da semana deixou, para a tela do fim. */
+export interface FimDeTentativa {
+  semana: number;
+  segundos: number; // que a subida durou
+  andar: number;
+  melhorAntes: number;
+  recorde: boolean;
+  metas: number; // cumpridas ao todo
+  metasNovas: number;
+  fragmentos: number;
+  peca: Item | null;
+  ouro: number; // que o grupo de verdade juntou enquanto isso
+}
+
+export type AbaPraca = 'semana' | 'amigos' | 'cartao';
+
 interface StoreJogo {
   estado: GameState;
+  /** O jogo de verdade, guardado enquanto uma tentativa da torre da semana ocupa `estado`. */
+  guardado: GameState | null;
+  abaPraca: AbaPraca;
+  abrirPraca: (aba?: AbaPraca) => void;
+  entrarNaSemana: () => void;
+  sairDaSemana: () => void;
+  fimDeTentativa: FimDeTentativa | null;
+  fecharFim: () => void;
+  mudarNome: (nome: string) => void;
+  receberAmigo: (texto: string) => ResultadoDeAmigo;
+  tirarAmigo: (id: string) => void;
+  chamarAmigo: (id: string) => void;
   aba: Aba;
   toasts: Toast[];
   novidadesDiario: boolean;
@@ -191,11 +221,77 @@ export const useJogo = create<StoreJogo>((set, get) => {
   };
   return {
   estado: inicial.estado,
+  guardado: null,
+  abaPraca: 'semana',
+  abrirPraca: (abaPraca = 'semana') => {
+    set({ abaPraca, fimDeTentativa: null });
+    get().abrirPainel('praca');
+  },
+  entrarNaSemana: () => {
+    const principal = get().guardado ?? get().estado;
+    if (!semanaLiberada(principal)) return;
+    get().salvar();
+    const guardado = get().guardado ?? sairDaCamara(get().estado);
+    set({ guardado, estado: criarTentativa(guardado, semanaDe(Date.now())), painel: null, fimDeTentativa: null, resultadoCamara: null, aba: 'torre', toasts: [] });
+    emitir({ tipo: 'chefeEntrou' });
+  },
+  sairDaSemana: () => {
+    const { guardado, estado: tentativa } = get();
+    if (!guardado || !tentativa.tentativa) return;
+    const { semana } = tentativa.tentativa;
+    const melhorAntes = semanaAtual(guardado, semana).melhor;
+    const r = guardarTentativa(guardado, tentativa);
+    const fragmentos = r.estado.fragmentos - guardado.fragmentos;
+    const drop = r.eventos.find((e) => e.tipo === 'drop');
+    // o grupo de verdade seguiu como quando o jogo está fechado
+    const g = calcularGanhosOffline(r.estado, tempoFora(Date.now(), guardado.ultimoSave));
+    const estado = aplicarGanhosOffline(r.estado, g);
+    set({
+      estado,
+      guardado: null,
+      aba: 'torre',
+      painel: null,
+      toasts: [],
+      fimDeTentativa: { semana, segundos: SEMANA_TENTATIVA_S - tentativa.tentativa.resta, andar: tentativa.andarMax, melhorAntes, recorde: r.recorde, metas: semanaAtual(estado, semana).metas, metasNovas: r.metasNovas, fragmentos, peca: drop?.item ?? null, ouro: g.total },
+    });
+    get().salvar();
+    vibrarSeLigado(r.metasNovas > 0 ? [40, 40, 40, 40, 160] : 120);
+    if (r.recorde || r.metasNovas > 0) emitir({ tipo: 'melodia', dano: 0 });
+  },
+  fimDeTentativa: null,
+  fecharFim: () => set({ fimDeTentativa: null }),
+  mudarNome: (nome) => {
+    set((s) => ({ estado: { ...s.estado, praca: { ...s.estado.praca, nome: limparNome(nome), id: s.estado.praca.id || novoIdDePraca() } } }));
+    get().salvar();
+  },
+  receberAmigo: (texto) => {
+    const { guardado } = get();
+    const r = receberAmigo(guardado ?? get().estado, texto);
+    if (r.resultado !== 'novo' && r.resultado !== 'atualizado') return r.resultado;
+    if (guardado) set({ guardado: r.estado });
+    else aplicar(r.estado);
+    get().salvar();
+    emitir({ tipo: 'compra' });
+    get().avisar(r.resultado === 'novo' ? `O eco de ${r.nome} chegou à praça` : `O eco de ${r.nome} está em dia`, 'bom', { icone: 'amigos' });
+    return r.resultado;
+  },
+  tirarAmigo: (id) => {
+    aplicar(tirarAmigo(get().estado, id));
+    get().salvar();
+  },
+  chamarAmigo: (id) => {
+    aplicar(chamarAmigo(get().estado, id));
+    get().salvar();
+  },
   aba: 'torre',
   toasts: [],
   novidadesDiario: false,
   painel: null,
-  abrirPainel: (painel) => set(painel === 'diario' ? { painel, novidadesDiario: false, resultadoCamara: null } : { painel, resultadoCamara: null }),
+  abrirPainel: (painel) => {
+    // na torre da semana só cabe o que é dela
+    if (get().guardado && !['refroes', 'configuracoes', 'dev'].includes(painel)) return;
+    set(painel === 'diario' ? { painel, novidadesDiario: false, resultadoCamara: null } : { painel, resultadoCamara: null });
+  },
   fecharPainel: () => set({ painel: null }),
   // quem fechou o jogo no meio do final volta para ele
   leitura: finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
@@ -247,6 +343,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   reliquiaAberta: null,
   olharReliquia: (reliquiaAberta) => {
+    if (get().guardado) return;
     set({ reliquiaAberta });
     if (get().painel !== 'reliquias') get().abrirPainel('reliquias');
   },
@@ -395,6 +492,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   voltarDeAusencia: (segundos) => {
+    if (get().guardado) return; // o relógio da tentativa espera a pessoa voltar
     if (segundos < OFFLINE_MIN_S_JANELA) {
       get().avancar(segundos, true);
       return;
@@ -465,6 +563,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   melhorar: (itemId) => aplicar(melhorar(get().estado, itemId)),
   marcarItensVistos: () => aplicar(marcarItensVistos(get().estado)),
   setAba: (aba) => {
+    if (get().guardado && aba !== 'torre' && aba !== 'herois') return;
     // ao sair da Mochila, os itens deixam de ser "novos"
     if (get().aba === 'mochila' && aba !== 'mochila') get().marcarItensVistos();
     set({ aba });
@@ -472,11 +571,15 @@ export const useJogo = create<StoreJogo>((set, get) => {
   velocidade: 1,
   setVelocidade: (velocidade) => set({ velocidade }),
   devAplicar: (fn) => aplicar(fn(get().estado)),
-  setConfig: (c) => set((s) => ({ estado: { ...s.estado, configuracoes: { ...s.estado.configuracoes, ...c } } })),
+  setConfig: (c) =>
+    set((s) => {
+      const mudar = (e: GameState): GameState => ({ ...e, configuracoes: { ...e.configuracoes, ...c } });
+      return { estado: mudar(s.estado), guardado: s.guardado && mudar(s.guardado) };
+    }),
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, reliquiaAberta: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    set({ estado: r.estado, guardado: null, fimDeTentativa: null, reliquiaAberta: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },
@@ -508,18 +611,25 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   apagarProgresso: () => {
-    set({ estado: criarEstadoInicial(), ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
+    set({ estado: criarEstadoInicial(), guardado: null, fimDeTentativa: null, ganhosOffline: null, painel: null, aba: 'torre', toasts: [] });
     get().salvar();
   },
   avancar: (dt, saiu = false) => {
     const antes = get().estado;
-    const naCamara = antes.camaras.luta !== null;
-    const r = tick(antes, dt * (naCamara ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
+    // nas duas, uma janela aberta para o relógio
+    const naCamara = antes.camaras.luta !== null || antes.tentativa !== null;
+    const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
     set({ estado: r.estado });
     processarEventos(r.eventos);
     avisarViradas(antes, r.estado);
   },
   salvar: () => {
+    const { guardado } = get();
+    if (guardado) {
+      // fechar o jogo no meio não perde o que a tentativa já alcançou
+      gravarSave(guardarTentativa(guardado, get().estado).estado);
+      return;
+    }
     const agora = Date.now();
     const estado = { ...get().estado, ultimoSave: agora };
     set({ estado });
@@ -624,6 +734,15 @@ function processarEventos(eventos: EventoJogo[]): void {
       vibrarSeLigado([40, 40, 40, 40, 120]);
       const d = DESAFIO_POR_ID[e.id];
       avisar(`${d.nome}, andar ${e.meta}: ${d.premio(useJogo.getState().estado.desafiosFeitos[e.id])}, para sempre`, 'raro', { icone: 'trofeu' });
+      continue;
+    }
+    if (e.tipo === 'tentativaAcabou') {
+      useJogo.getState().sairDaSemana();
+      return;
+    }
+    if (e.tipo === 'passouAmigo') {
+      vibrarSeLigado([40, 40, 120]);
+      avisar(`Você passou de ${e.nome}, que parou no andar ${e.andar}`, 'raro', { icone: 'amigos' });
       continue;
     }
     if (e.tipo === 'chave') {

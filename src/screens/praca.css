@@ -1,0 +1,571 @@
+/* Praça: torre da semana, ecos de amigos e cartão da subida */
+.painel-praca .painel-corpo,
+.painel-resultado .painel-corpo {
+  scrollbar-gutter: stable;
+}
+
+.semana-capa {
+  position: relative;
+  flex: none;
+  height: 232px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background-size: cover;
+  background-position: 50% 78%;
+}
+
+.semana-capa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(6, 18, 21, 0.88), rgba(6, 18, 21, 0.45) 45%, rgba(6, 18, 21, 0) 70%, rgba(6, 18, 21, 0.75));
+}
+
+.semana-nome {
+  position: relative;
+  padding: 12px 14px;
+}
+
+.semana-nome h3 {
+  margin: 0;
+  font: 600 32px/1.05 var(--titulo);
+}
+
+.semana-nome span {
+  font-weight: 700;
+}
+
+.semana-grupo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+.semana-grupo img {
+  width: 104px;
+  height: 104px;
+  margin: 0 -21px -3px;
+  filter: drop-shadow(0 0 7px rgba(159, 240, 200, 0.6));
+}
+
+.semana-regras,
+.semana-grupo-lista ul,
+.semana-metas,
+.semana-placar,
+.praca-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semana-regras {
+  display: grid;
+  gap: 10px;
+}
+
+.semana-regras li,
+.semana-grupo-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.semana-icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fundo-3);
+  color: var(--texto);
+}
+
+.aperto .semana-icone {
+  background: #4a1f1a;
+  color: #ffb3a0;
+}
+
+.ajuda .semana-icone {
+  background: #17483d;
+  color: var(--eco);
+}
+
+.semana-titulo {
+  margin-bottom: 8px;
+}
+
+.semana-titulo h3 {
+  margin: 0;
+}
+
+.semana-metas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  align-items: end;
+}
+
+/* três degraus */
+.semana-metas li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 8px 6px 10px;
+  min-height: 104px;
+  border-radius: var(--raio) var(--raio) 4px 4px;
+  background: var(--fundo-3);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.semana-metas li:nth-child(2) {
+  min-height: 122px;
+}
+
+.semana-metas li:nth-child(3) {
+  min-height: 140px;
+}
+
+.semana-meta-andar {
+  font: 600 32px/1 var(--titulo);
+}
+
+.semana-metas li.feita {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
+.semana-placar li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+}
+
+.semana-placar li:nth-child(odd) {
+  background: var(--fundo-3);
+}
+
+.semana-placar li.voce {
+  color: var(--eco);
+}
+
+.semana-chamar {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+  text-align: left;
+  font-weight: 700;
+}
+
+.semana-grupo-lista summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.semana-grupo-lista summary::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin: 0 4px;
+  border: solid var(--eco);
+  border-width: 0 3px 3px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.semana-grupo-lista[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.semana-grupo-lista ul {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+
+.semana-grupo-lista li > :first-child {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.semana-grupo-lista li > svg:first-child {
+  padding: 9px;
+}
+
+.semana-fechada {
+  margin: 0;
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* fim da tentativa */
+.semana-capa.fim {
+  height: 210px;
+  justify-content: center;
+}
+
+.semana-capa.fim::before {
+  background: radial-gradient(60% 80% at 50% 50%, rgba(6, 18, 21, 0.86), rgba(6, 18, 21, 0.4));
+}
+
+.fim-andar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  font-weight: 700;
+}
+
+.fim-andar strong {
+  font: 600 112px/0.9 var(--titulo);
+  color: #d8ffec;
+  text-shadow: 0 0 34px rgba(159, 240, 200, 0.7);
+  animation: fim-andar 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes fim-andar {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* amigos */
+.praca-cena {
+  position: relative;
+  flex: none;
+  height: 250px;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background-size: cover;
+  background-position: 50% 100%;
+}
+
+.praca-amigo {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+}
+
+.praca-amigo img {
+  width: 92px;
+  height: 92px;
+  opacity: 0.72;
+  filter: grayscale(1) invert(0.82) brightness(1.15) sepia(1) saturate(2.6) hue-rotate(148deg) drop-shadow(0 0 8px rgba(159, 240, 200, 0.8));
+}
+
+.praca-amigo.junto img {
+  width: 112px;
+  height: 112px;
+  opacity: 0.95;
+}
+
+.praca-amigo em {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: rgba(8, 24, 27, 0.85);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.praca-mandar {
+  display: grid;
+  gap: 6px;
+}
+
+.praca-mandar label {
+  font-weight: 800;
+}
+
+.praca-mandar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.praca-mandar input {
+  flex: 1 1 150px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #4b6f70;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.praca-mandar input::placeholder {
+  color: #93a8a0;
+}
+
+.praca-mandar small {
+  font-size: 15px;
+}
+
+.praca-mandar small:empty {
+  display: none;
+}
+
+.praca-copiar {
+  display: grid;
+  gap: 6px;
+}
+
+.praca-copiar textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--raio);
+  border: 1px solid #4b6f70;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.praca-lista {
+  display: grid;
+  gap: 6px;
+}
+
+.praca-lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px 8px 8px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.praca-lista li > img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+}
+
+.praca-lista strong,
+.praca-lista small {
+  display: block;
+  line-height: 1.2;
+}
+
+.praca-lista strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.praca-lista small {
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.praca-lista .botao {
+  flex: none;
+  padding-inline: 12px;
+}
+
+.praca-tirar {
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--texto-2);
+  font-weight: 800;
+}
+
+.praca-tirar.certeza {
+  color: var(--vermelho);
+}
+
+/* cartão */
+.cartao-moldura {
+  flex: none;
+  align-self: center;
+  width: min(100%, 380px);
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--fundo);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+}
+
+.cartao-moldura img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+}
+
+.cartao-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.cartao-acoes a {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+/* entrada na Vila e na coluna do computador */
+.vila-atalhos {
+  display: contents;
+}
+
+.vila-praca {
+  right: auto;
+  left: 12px;
+}
+
+/* tela baixa: tudo em uma fileira, só com os nomes, para não cobrir as construções */
+@media (max-height: 620px) {
+  .vila-atalhos {
+    position: absolute;
+    z-index: 2;
+    inset: 58px 8px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .vila-atalhos .vila-expedicoes {
+    position: relative;
+    inset: auto;
+    min-height: 48px;
+    padding: 0 12px;
+  }
+
+  .vila-atalhos small,
+  .vila-atalhos svg {
+    display: none;
+  }
+}
+
+.coluna-praca {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo-2);
+  font-weight: 800;
+  text-align: left;
+}
+
+.coluna-praca small {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+/* durante a tentativa */
+.topo-relogio.acabando .topo-valor {
+  color: var(--vermelho);
+}
+
+.app .abas.abas:has(.aba-sair) {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.abas .aba-sair {
+  color: #ffb3a0;
+}
+
+/* o eco de quem mandou o código */
+.eco-amigo {
+  z-index: 2;
+  opacity: 0.8;
+}
+
+.eco-amigo img {
+  filter: grayscale(1) invert(0.82) brightness(1.1) sepia(1) saturate(3) hue-rotate(330deg);
+  mask-image: linear-gradient(#000 55%, transparent 98%);
+}
+
+.eco-amigo em {
+  position: absolute;
+  left: 50%;
+  bottom: 96%;
+  transform: translateX(-50%);
+  padding: 0 7px;
+  border-radius: 99px;
+  background: rgba(8, 24, 27, 0.8);
+  color: #ffd9b8;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.faixa-amigos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd9b8;
+}
+
+.faixa-amigos span {
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: rgba(8, 24, 27, 0.88);
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .semana-capa,
+  .praca-cena {
+    height: 190px;
+  }
+
+  .cartao-moldura {
+    width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fim-andar strong {
+    animation: none;
+  }
+}

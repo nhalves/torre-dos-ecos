@@ -30,8 +30,10 @@ import {
   TEMPO_CHEFE_S,
   TEMPO_DESAFIO_PRESSA,
 } from './config';
+import { multAmigo } from './amigos';
 import { marcosAtingidos } from './acampamento';
 import { temClasse } from './classes';
+import { temCondicao } from './condicoes';
 import { oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
@@ -108,7 +110,7 @@ export function multDanoGlobal(s: GameState): number {
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
   const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
   const mala = temReliquia(s, 'mala') ? 1 + RELIQUIA_MALA_DANO * s.expedicoes.filter((e) => e.resta > 0).length : 1;
-  return mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  return (s.tentativa?.forca ?? 1) * multAmigo(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
@@ -129,5 +131,5 @@ export function danoToque(s: GameState): number {
 export function tempoChefe(s: GameState): number {
   const icaro = recrutado(s, 'icaro') ? (temClasse(s, 'estandarte') ? ESTANDARTE_TEMPO_CHEFE : PASSIVA_ICARO_TEMPO_CHEFE) : 0;
   const total = TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa;
-  return s.desafio === 'pressa' ? total * TEMPO_DESAFIO_PRESSA : total;
+  return s.desafio === 'pressa' || temCondicao(s, 'pressa') ? total * TEMPO_DESAFIO_PRESSA : total;
 }

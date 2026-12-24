@@ -16,6 +16,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
   const recorde = useJogo((s) => Math.max(s.estado.estatisticas.andarMaxHistorico, s.estado.andarMax));
   const ir = useJogo((s) => s.irParaAndar);
   const memorias = useJogo((s) => s.estado.memorias);
+  const amigos = useJogo((s) => s.estado.praca.amigos);
   const aqui = useRef<HTMLDivElement>(null);
   const atual = temaDoAndar(andar).indice;
 
@@ -53,6 +54,15 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
             {!resumo && recorde >= de && (
               <div className="faixa-memorias">
                 <Icone nome="pergaminho" tam={18} /> {achadasNaRegiao(useJogo.getState().estado, i)} de {COLECOES[i].memorias.length}
+              </div>
+            )}
+            {amigos.some((a) => a.andar >= de && (a.andar <= t.ate)) && !resumo && (
+              <div className="faixa-amigos">
+                {amigos.filter((a) => a.andar >= de && a.andar <= t.ate).map((a) => (
+                  <span key={a.id}>
+                    {a.nome}, andar {a.andar}
+                  </span>
+                ))}
               </div>
             )}
             {i === atual && (

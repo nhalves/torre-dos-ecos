@@ -1,4 +1,5 @@
 // Desafios da praça: subidas com uma regra a mais, abertas pelo final da história.
+import { temCondicao } from './condicoes';
 import { DESAFIO_POR_ID } from './data/desafios';
 import { VOZES } from './data/regente';
 import { clonarEstado } from './estado';
@@ -16,8 +17,9 @@ export function proximaMeta(s: GameState, id: DesafioId): number | null {
 
 const TRIO: HeroiId[] = ['bruna', 'ravi', 'lucia'];
 
-/** Em Três vozes, os outros três não podem ser recrutados. */
+/** Em Três vozes e em Só três vozes, os outros três não podem ser recrutados. */
 export function foraDoDesafio(s: GameState, id: HeroiId): boolean {
+  if (temCondicao(s, 'trio')) return s.herois[id].nivel <= 0;
   return s.desafio === 'tres' && !TRIO.includes(id);
 }
 

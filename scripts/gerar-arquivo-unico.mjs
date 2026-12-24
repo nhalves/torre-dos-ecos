@@ -13,7 +13,7 @@ const js = juntar('.js').replaceAll('</script', '<\\/script');
 const html = readFileSync('dist-unico/index.html', 'utf8')
   .replace(/\s*<link[^>]*rel="(icon|apple-touch-icon|manifest|stylesheet)"[^>]*>/g, '')
   .replace(/\s*<script[^>]*src=[^>]*><\/script>/g, '')
-  .replace('</title>', '</title>\n    <meta name=\"claude:search\" content=\"Torre dos Ecos, jogo idle (incremental) em português: um grupo de heróis sobe uma torre, luta sozinho contra monstros e chefes, e a pessoa toca para ajudar, compra níveis e recomeça mais forte. Cenário subterrâneo verde e escuro com um Rei Sapo gigante. Versão de teste, com câmaras de equipamento guardadas por três guardiões, uma mercadora que visita a vila, doze classes para os heróis, refrões, cartas que mudam as regras de cada subida, oito regiões, a fundição do Sino e vinte e quatro relíquias para colecionar.\">')
+  .replace('</title>', '</title>\n    <meta name=\"claude:search\" content=\"Torre dos Ecos, jogo idle (incremental) em português: um grupo de heróis sobe uma torre, luta sozinho contra monstros e chefes, e a pessoa toca para ajudar, compra níveis e recomeça mais forte. Cenário subterrâneo verde e escuro com um Rei Sapo gigante. Versão de teste, com câmaras de equipamento guardadas por três guardiões, uma mercadora que visita a vila, doze classes para os heróis, refrões, cartas que mudam as regras de cada subida, oito regiões, a fundição do Sino, vinte e quatro relíquias para colecionar e a praça, com torre da semana, ecos de amigos e cartão da subida.\">')
   .replace('</head>', () => `<style>${juntar('.css')}</style></head>`)
   .replace('</body>', () => `<script type="module">${js}</script></body>`);
 writeFileSync(saida, html);

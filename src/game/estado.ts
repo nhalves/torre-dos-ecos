@@ -4,7 +4,7 @@ import { IDS_DESAFIOS } from './data/desafios';
 import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Refroes, Reliquias } from './types';
+import type { Classes, Combate, ConstrucaoId, DesafioId, DuetoId, GameState, HeroiEstado, HeroiId, Metal, NoEcoId, Praca, Refroes, Reliquias } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -65,6 +65,10 @@ export function metalInicial(): Metal {
 
 export function reliquiasIniciais(): Reliquias {
   return { achadas: [], novas: [], usando: [], azar: {}, chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
+}
+
+export function pracaInicial(): Praca {
+  return { id: '', nome: '', amigos: [], junto: '', semana: { semana: 0, melhor: 0, metas: 0, tentativas: 0 }, historico: [] };
 }
 
 export function combateInicial(): Combate {
@@ -142,6 +146,8 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     refroes: refroesIniciais(),
     metal: metalInicial(),
     reliquias: reliquiasIniciais(),
+    praca: pracaInicial(),
+    tentativa: null,
     estatisticas: {
       monstrosDerrotados: 0,
       chefesDerrotados: 0,

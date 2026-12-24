@@ -8,6 +8,7 @@ import { voltarAoPe } from './prestigio';
 import type { EventoJogo, GameState } from './types';
 
 export function podeRefundir(s: GameState): boolean {
+  if (s.tentativa) return false;
   return finalVisto(s) && s.metal.recorde >= ANDAR_REFUNDIR;
 }
 

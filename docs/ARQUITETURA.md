@@ -37,7 +37,8 @@ flowchart LR
 | `src/game/data/` | Conteúdo: heróis, classes, monstros, textos da história, conquistas |
 | `src/store/` | Store do Zustand, loop, gravação do save e eventos |
 | `src/cena/` | A luta: cenário, anel, habilidades, regras das regiões, câmaras e partículas |
-| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, mapa, Diário |
+| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, praça, mapa, Diário |
+| `src/praca/` | O que sai da praça: mensagem com o código, link de amigo, datas da semana e desenho do cartão |
 | `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
 | `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
 | `src/assets/arte/` | Imagens geradas pelos scripts. Não editar à mão |
@@ -54,6 +55,12 @@ flowchart LR
 Ausências de 60 segundos ou mais passam por `calcularGanhosOffline`, em vez de simular segundo por segundo.
 
 O anel do compasso segue `src/audio/relogio.ts`. A trilha acerta esse relógio enquanto toca, e sem som ele continua sozinho no mesmo andamento.
+
+## Torre da semana
+
+Uma tentativa é um `GameState` inteiro e separado, criado por `criarTentativa`. Enquanto ela dura, a store troca `estado` por ele e deixa o jogo de verdade em `guardado`. Assim nenhuma regra precisa saber de onde vieram os heróis, e nada da tentativa vaza para o progresso: `guardarTentativa` leva só o melhor andar e os prêmios das metas.
+
+O que é sorteado na semana sai de `sorteioDe(texto)`, com semente no número da semana. Mudar a ordem de listas usadas nesse sorteio (condições, relíquias, refrões, classes) muda as semanas. Item novo entra no fim da lista.
 
 ## Save
 

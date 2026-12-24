@@ -20,6 +20,8 @@ export type ReliquiaId =
   | 'baqueta' | 'pedra' | 'fivela' | 'no' | 'dado' | 'apito'
   | 'caco' | 'palheta' | 'terco' | 'talabarte' | 'luva' | 'bocal'
   | 'porquinho' | 'musica' | 'mala' | 'gude';
+/** O que cada torre da semana tem de diferente: um aperto e uma ajuda. */
+export type CondicaoId = 'pressa' | 'bravos' | 'couro' | 'trio' | 'folego' | 'feira' | 'garganta' | 'ouvido' | 'degraus' | 'ensaiado';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -264,6 +266,44 @@ export interface Metal {
   compras: Record<MetalId, number>;
 }
 
+/** Resultado em uma torre da semana. */
+export interface SemanaJogada {
+  semana: number;
+  melhor: number; // andar (0 = ainda não tentou)
+  metas: number; // já pagas
+  tentativas: number;
+}
+
+/** Quem mandou um código: o eco dessa pessoa pode subir junto. */
+export interface Amigo {
+  id: string;
+  nome: string;
+  andar: number; // recorde quando mandou o código
+  herois: HeroiId[];
+  classes: (ClasseId | '')[]; // na ordem de `herois`
+  semana: number; // semana do resultado abaixo
+  melhor: number;
+  passou: boolean; // o recorde dela já ficou para trás
+}
+
+export interface Praca {
+  id: string; // sorteado no primeiro código, só para reconhecer quem manda de novo
+  nome: string;
+  amigos: Amigo[];
+  junto: string; // id de quem sobe junto ('' = ninguém)
+  semana: SemanaJogada;
+  historico: SemanaJogada[]; // da mais nova para a mais antiga
+}
+
+/** Subida curta com grupo emprestado. É um estado à parte e nunca vai para o save. */
+export interface Tentativa {
+  semana: number;
+  resta: number; // segundos
+  forca: number; // o que falta ao grupo emprestado para a luta começar justa
+  condicoes: CondicaoId[];
+  de: number; // andar em que começou
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -296,6 +336,8 @@ export interface GameState {
   refroes: Refroes;
   metal: Metal;
   reliquias: Reliquias;
+  praca: Praca;
+  tentativa: Tentativa | null;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
   combate: Combate;
@@ -351,5 +393,7 @@ export type EventoJogo =
   | { tipo: 'moedaNoAnel'; ouro: number }
   | { tipo: 'mercadorChegou' }
   | { tipo: 'mercadorVendeu' }
+  | { tipo: 'tentativaAcabou' }
+  | { tipo: 'passouAmigo'; nome: string; andar: number }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

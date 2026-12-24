@@ -9,6 +9,7 @@ export function Topo({ sobreposto }: { sobreposto: boolean }) {
   const ouro = useEstado((s) => s.ouro);
   const ecos = useEstado((s) => s.ecos);
   const ouroPorSegundo = useEstado(calcularOuroPorSegundo);
+  const resta = useEstado((s) => (s.tentativa ? Math.ceil(s.tentativa.resta) : null));
   const velocidade = useJogo((s) => s.velocidade);
   const novidades = useJogo((s) => s.novidadesDiario);
   const abrirPainel = useJogo((s) => s.abrirPainel);
@@ -18,22 +19,34 @@ export function Topo({ sobreposto }: { sobreposto: boolean }) {
         <Icone nome="ouro" tam={26} classe="ouro" />
         <div>
           <div className="topo-valor">{fmt(ouro)}</div>
-          <div className="topo-rotulo">+{fmt(ouroPorSegundo)}/s</div>
+          <div className="topo-rotulo">{resta === null ? `+${fmt(ouroPorSegundo)}/s` : 'Ouro'}</div>
         </div>
       </div>
-      <div className="topo-item">
-        <Icone nome="eco" tam={26} classe="eco" />
-        <div>
-          <div className="topo-valor">{fmt(ecos)}</div>
-          <div className="topo-rotulo">{ecos === 1 ? 'Eco' : 'Ecos'}</div>
+      {resta === null ? (
+        <div className="topo-item">
+          <Icone nome="eco" tam={26} classe="eco" />
+          <div>
+            <div className="topo-valor">{fmt(ecos)}</div>
+            <div className="topo-rotulo">{ecos === 1 ? 'Eco' : 'Ecos'}</div>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className={`topo-item topo-relogio ${resta <= 30 ? 'acabando' : ''}`} role="timer">
+          <Icone nome="relogio" tam={26} classe="eco" />
+          <div>
+            <div className="topo-valor">
+              {Math.floor(resta / 60)}:{String(resta % 60).padStart(2, '0')}
+            </div>
+            <div className="topo-rotulo">Torre da semana</div>
+          </div>
+        </div>
+      )}
       <div className="topo-botoes">
         {velocidade !== 1 && <span className="selo-velocidade">×{velocidade}</span>}
-        <button aria-label={novidades ? 'Diário: há novidades' : 'Diário: missões e conquistas'} onClick={() => abrirPainel('diario')}>
+        {resta === null && <button aria-label={novidades ? 'Diário: há novidades' : 'Diário: missões e conquistas'} onClick={() => abrirPainel('diario')}>
           <Icone nome="pergaminho" tam={25} />
           {novidades && <span className="bolinha" />}
-        </button>
+        </button>}
         <button aria-label="Configurações" onClick={() => abrirPainel('configuracoes')}>
           <Icone nome="engrenagem" tam={25} />
         </button>

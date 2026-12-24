@@ -40,6 +40,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
+| Andar 80 | Praça: torre da semana, amigos e cartão |
 | Andar 100 | Promoção dos heróis |
 | Andar 250, depois do final | Refundir o Sino |
 
@@ -212,6 +213,33 @@ Cada herói tem duas lembranças. Com as duas ele causa 25% mais dano, para semp
 
 A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras por ouro. Às vezes traz também uma [relíquia](#relíquias).
 
+## A praça
+
+<p align="center"><img src="imagens/praca.webp" width="260" alt="A torre da semana, com a região, o grupo emprestado e as metas"></p>
+
+Abre no andar 80, por um botão na Vila. No computador ela também fica na coluna da esquerda.
+
+### Torre da semana
+
+Uma subida de 10 minutos com um grupo emprestado, igual para todo mundo. Quem começou ontem e quem joga há meses sobem com a mesma força. Toda segunda-feira mudam a região, as classes, as relíquias, um aperto e uma ajuda.
+
+- Tente quantas vezes quiser. Vale o andar mais alto, mesmo se você sair no meio.
+- As três metas dão fragmentos, chaves das câmaras e uma peça Lendária, uma vez por semana.
+- O relógio para enquanto você escolhe um refrão ou deixa o jogo de lado.
+- O seu grupo continua juntando ouro enquanto isso.
+
+### Eco de um amigo
+
+Escreva seu nome, toque em **Mandar meu eco** e envie a mensagem. Quem abrir o link, ou colar a mensagem na praça, vê o seu grupo como fantasma na torre. Ele soma 15% de dano até o andar aonde você chegou.
+
+- O mapa mostra onde cada amigo parou.
+- Mande o código de novo quando avançar: ele atualiza o anterior.
+- O placar da semana junta você e os amigos que mandaram código nela.
+
+### Cartão da subida
+
+Uma imagem com o seu andar, o grupo e as relíquias, para mandar ou baixar.
+
 ## O Grande Sino
 
 A partir do andar 30, tocar o Sino recomeça a subida em troca de **Ecos**.
@@ -308,6 +336,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | N | Mercadora |
 | R | Refrões |
 | G | Relíquias |
+| F | Praça |
 | D | Diário |
 | Esc | Fechar painel |
 

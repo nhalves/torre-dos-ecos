@@ -4,6 +4,7 @@ import { IDS_HEROIS } from './game/data/herois';
 import type { HeroiId } from './game/types';
 import { refroesConhecidos } from './game/refroes';
 import { reliquiasAbertas } from './game/reliquias';
+import { pracaAberta } from './screens/Praca';
 import { useJogo } from './store/jogo';
 
 export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
@@ -23,6 +24,7 @@ export const ATALHOS: [string, string][] = [
   ['N', 'Negociar com a mercadora'],
   ['R', 'Abrir os refrões'],
   ['G', 'Abrir a estante de relíquias'],
+  ['F', 'Ir à praça'],
   ['D', 'Abrir o diário'],
   ['Esc', 'Fechar painel'],
 ];
@@ -76,6 +78,8 @@ export function useAtalhos(): void {
         if (refroesConhecidos(jogo.estado)) jogo.abrirPainel('refroes');
       } else if (tecla === 'G') {
         if (reliquiasAbertas(jogo.estado)) jogo.olharReliquia(null);
+      } else if (tecla === 'F') {
+        if (pracaAberta(jogo.estado)) jogo.abrirPraca();
       } else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);

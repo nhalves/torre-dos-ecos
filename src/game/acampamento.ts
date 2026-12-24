@@ -1,4 +1,5 @@
 import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO } from './config';
+import { vilaParada } from './condicoes';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
 import { custoN, oferta, type Oferta } from './custos';
 import { clonarEstado } from './estado';
@@ -36,7 +37,7 @@ export function calcularOuroPorSegundo(s: GameState): number {
 export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {
   const def = CONSTRUCAO_POR_ID[id];
   const o = oferta(modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
-  return s.desafio === 'longe' ? { ...o, podeComprar: false } : o;
+  return vilaParada(s) ? { ...o, podeComprar: false } : o;
 }
 
 /** Construção aparece como "???" até o jogador ter 50% do custo (ou já ter comprado alguma vez). */
@@ -57,7 +58,7 @@ export function ofertaAteMarco(s: GameState, id: ConstrucaoId): Oferta | null {
   if (marco === null) return null;
   const quantidade = marco - atual;
   const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, atual, quantidade);
-  return { quantidade, custo, podeComprar: custo <= s.ouro && s.desafio !== 'longe' };
+  return { quantidade, custo, podeComprar: custo <= s.ouro && !vilaParada(s) };
 }
 
 export function comprarAteMarco(estado: GameState, id: ConstrucaoId): GameState {

@@ -35,3 +35,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **3.0 — Refrões e luta com impacto.** Seis escolhas por subida, entre 24 cartas de quatro estilos, mudam as regras até o próximo Sino. Na luta, os heróis avançam com a arma na mão, o monstro sente cada golpe e as habilidades saíram de cima da cena.
 - [x] **3.1 — Além do Céu.** Três regiões até o andar 300 e além, cada uma com regra, música, monstros, chefes e memórias, e a refundição do Sino, um segundo recomeço que troca os Ecos por Bronze.
 - [x] **3.2 — Relíquias.** 24 objetos com história, que mudam uma regra do jogo. O grupo leva três por vez, e a coleção sobrevive a todo recomeço.
+- [x] **3.3 — Praça viva.** Torre da semana igual para todo mundo, eco de um amigo por código e cartão da subida. Sem servidor e sem conta.

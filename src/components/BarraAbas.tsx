@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { NomeIcone } from '../game/data/icones';
 import { NOS_ECO } from '../game/data/arvore';
 import { podePromover } from '../game/classes';
@@ -18,6 +19,9 @@ export const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; tecla: string }[
 ];
 
 export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
+  const naSemana = useJogo((s) => s.guardado !== null);
+  const sair = useJogo((s) => s.sairDaSemana);
+  const [certeza, setCerteza] = useState(false);
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
   const reliquiaNova = useEstado((s) => s.reliquias.novas.length > 0);
@@ -29,7 +33,7 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: sinoPronto && aba !== 'sino' };
   return (
     <nav className="abas" aria-label="Navegação">
-      {ABAS.filter((a) => !(semTorre && a.id === 'torre')).map((a) => (
+      {ABAS.filter((a) => !(semTorre && a.id === 'torre') && !(naSemana && a.id !== 'torre' && a.id !== 'herois')).map((a) => (
         <button
           key={a.id}
           className={`aba ${aba === a.id ? 'ativa' : ''}`}
@@ -42,6 +46,12 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
           {bolinhas[a.id] && <span className="bolinha" />}
         </button>
       ))}
+      {naSemana && (
+        <button className="aba aba-sair" onBlur={() => setCerteza(false)} onClick={() => (certeza ? sair() : setCerteza(true))}>
+          <Icone nome={certeza ? 'ok' : 'fechar'} tam={24} />
+          <span className="aba-rotulo">{certeza ? 'Encerrar mesmo' : 'Encerrar'}</span>
+        </button>
+      )}
     </nav>
   );
 }
