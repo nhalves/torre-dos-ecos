@@ -102,6 +102,7 @@ export interface Configuracoes {
   volumeMusica: number; // 0 a 1
   volumeEfeitos: number; // 0 a 1
   habilidadesAuto: boolean;
+  voltarSozinho: boolean; // o grupo desafia de novo o chefe que resistiu
   efeitos: Efeitos; // quantidade de partículas e animações
   desmontarAuto: DesmontarAuto;
 }
@@ -161,6 +162,8 @@ export interface Combate {
   chefeTempoRestante: number | null; // null = não é chefe
   espera: number; // tempo até o próximo monstro aparecer
   autoSubir: boolean;
+  voltaDano: number; // dano/s com que o grupo volta sozinho ao chefe que resistiu (0 = não está esperando)
+  voltaEm: number; // segundos até tentar de novo mesmo sem chegar lá
   // compasso
   sequencia: number; // acertos seguidos
   sequenciaTempo: number; // segundos até a sequência se perder

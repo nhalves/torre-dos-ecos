@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -252,3 +252,9 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - O código tem soma de verificação só contra cópia cortada. Dá para forjar um, e tudo bem: o máximo que ele dá são 15% de dano.
 - Fechar o jogo no meio de uma tentativa guarda o andar e os prêmios já alcançados. A tentativa em si não vai para o save.
 - Save versão 17, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v17`.
+
+## Versão 3.4 — O que fazer agora
+- **O grupo parado para sempre.** Jogando do zero sem apertar Desafiar, o grupo ficava no andar 20 depois de perder do chefe, com dano de sobra. A simulação não mostrava isso porque ela sempre desafiava de novo. Em 4 horas simuladas só gastando ouro, com duas sementes, o grupo passou do andar 20 para o 60.
+- A conta usa a fração da vida que o chefe perdeu, para não gastar tentativas sem chance. O prazo de 2 minutos cobre o que a conta não vê, como habilidades e sorte.
+- **Uma lista só** no lugar de procurar bolinhas em cinco abas. O número conta o que já é da pessoa e está parado. Sugestões ficam na lista, mas não acendem o número, para o jogo não virar cobrança.
+- Save versão 18, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v18`.

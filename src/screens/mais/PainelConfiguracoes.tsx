@@ -7,7 +7,7 @@ import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } 
 import { useJogo } from '../../store/jogo';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '3.3';
+export const VERSAO_JOGO = '3.4';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -124,6 +124,7 @@ export function PainelConfiguracoes() {
         </div>
       </div>
       <Alternar rotulo="Habilidades automáticas" descricao="O grupo usa sozinho, com 70% da força" ligado={c.habilidadesAuto} aoMudar={() => alternar('habilidadesAuto')} />
+      <Alternar rotulo="Voltar ao chefe sozinho" descricao="O grupo tenta de novo quando fica forte o bastante, ou a cada 2 minutos" ligado={c.voltarSozinho} aoMudar={() => alternar('voltarSozinho')} />
       <Alternar rotulo="Vibração" descricao="Vibra ao tocar, vencer chefes e achar Lendários" ligado={c.vibracao} aoMudar={() => alternar('vibracao')} />
       <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
       <Alternar rotulo="Confirmar antes de tocar o Sino" descricao="Pede um segundo toque antes de recomeçar a subida" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />

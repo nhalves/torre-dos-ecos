@@ -49,6 +49,9 @@ import {
   TEMPO_ARRASTA_RELOGIO,
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
+  VOLTA_CHEFE_S,
+  VOLTA_FOLGA,
+  VOLTA_PISO,
 } from './config';
 import { conferirAmigos } from './amigos';
 import { temClasse } from './classes';
@@ -57,7 +60,7 @@ import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, recargasIniciais } from './estado';
 import { adiantarHabilidades, aplicarHabilidade, cercado, dpsEfetivo, ferir, golpeDoGrupo, escolherAutomatica, habilidadeAprendida, interromperGolpe, multAlvo, podeUsarHabilidade, rufarDaSentinela } from './habilidades';
-import { chanceCritico, danoToque, lutando, multCritico, tempoChefe } from './herois';
+import { calcularDPS, chanceCritico, danoToque, lutando, multCritico, tempoChefe } from './herois';
 import { aoDerrotarInimigo } from './drops';
 import { ehAndarChefe, hpInimigo, ouroInimigo } from './monstros';
 import { forcaAutomatica, multAcerto, sequenciaMax } from './partitura';
@@ -218,6 +221,10 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
   if (s.camaras.luta) return perderCamara(s, 'tempo', eventos);
   const andar = s.andarAtual;
   s.estatisticas.chefesFalhados++;
+  // o que faltou de vida diz quanto mais forte o grupo precisa voltar
+  const feito = Math.max(VOLTA_PISO, 1 - s.combate.hp / s.combate.hpMax);
+  s.combate.voltaDano = (calcularDPS(s) / feito) * VOLTA_FOLGA;
+  s.combate.voltaEm = VOLTA_CHEFE_S;
   if (temReliquia(s, 'concha')) {
     s.reliquias.feridaAndar = andar;
     s.reliquias.ferida = Math.max(0, 1 - s.combate.hp / s.combate.hpMax) * RELIQUIA_CONCHA;
@@ -229,6 +236,28 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
   s.combate.espera = TEMPO_ENTRE_MONSTROS_S;
   iniciarInimigo(s);
   eventos.push({ tipo: 'chefeFalhou', andar });
+}
+
+/** O grupo volta sozinho ao chefe que resistiu quando ficou forte o bastante, ou depois de um tempo (rascunho mutável). */
+function voltarAoChefe(s: GameState, dt: number, rng: Rng): void {
+  const c = s.combate;
+  if (c.voltaDano <= 0 || !s.configuracoes.voltarSozinho || s.camaras.luta) return;
+  if (!esperandoChefe(s)) {
+    c.voltaDano = 0;
+    return;
+  }
+  c.voltaEm -= dt;
+  if (c.voltaEm > 0 && calcularDPS(s) < c.voltaDano) return;
+  c.voltaDano = 0;
+  c.autoSubir = true;
+  irParaAndar(s, s.andarAtual + 1, []);
+  c.espera = TEMPO_ENTRE_MONSTROS_S;
+  iniciarInimigo(s, rng);
+}
+
+/** Parado no andar logo abaixo de um chefe, que já pode ser desafiado. */
+export function esperandoChefe(s: GameState): boolean {
+  return !s.combate.autoSubir && s.combate.chefeTempoRestante === null && ehAndarChefe(s.andarAtual + 1) && andarLimpo(s);
 }
 
 /** O golpe anunciado acontece. */
@@ -259,6 +288,7 @@ const DURACOES = ['rufar', 'certeira', 'estilhaco', 'roda', 'escudo', 'atordoado
 
 /** Avança o combate automático `dt` segundos (rascunho mutável). */
 export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
+  voltarAoChefe(s, dt, rng);
   const talabarte = s.combate.rufar > 0 && temReliquia(s, 'talabarte');
   for (const id of IDS_HEROIS) s.recargas[id] = Math.max(0, s.recargas[id] - dt * (talabarte && id !== 'bruna' ? RELIQUIA_TALABARTE_MULT : 1));
   for (const id of IDS_HEROIS) s.combate.deixas[id] = Math.max(0, s.combate.deixas[id] - dt);
@@ -478,6 +508,7 @@ export function alternarAutoSubir(estado: GameState): GameState {
   if (estado.camaras.luta) return estado;
   const s = clonarEstado(estado);
   s.combate.autoSubir = !s.combate.autoSubir;
+  s.combate.voltaDano = 0;
   if (s.combate.autoSubir && andarLimpo(s) && !ehAndarChefe(s.andarAtual)) {
     irParaAndar(s, s.andarAtual + 1, []);
     iniciarInimigo(s);
@@ -490,6 +521,7 @@ export function desafiarChefe(estado: GameState): GameState {
   if (estado.camaras.luta) return estado;
   const s = clonarEstado(estado);
   s.combate.autoSubir = true;
+  s.combate.voltaDano = 0;
   if (andarLimpo(s) && !ehAndarChefe(s.andarAtual)) {
     irParaAndar(s, s.andarAtual + 1, []);
   }
@@ -505,6 +537,8 @@ export function mudarAndar(estado: GameState, delta: number): GameState {
   const s = clonarEstado(estado);
   s.andarAtual = alvo;
   s.monstrosNoAndar = alvo < s.andarMax ? monstrosPorAndar(s) : 0;
+  // escolher o andar com a mão cancela a volta ao chefe
+  s.combate.voltaDano = 0;
   if (delta < 0) s.combate.autoSubir = false;
   s.combate.espera = 0;
   iniciarInimigo(s);

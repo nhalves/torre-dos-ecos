@@ -11,6 +11,7 @@ import { ConviteInstalar } from './components/ConviteInstalar';
 import { Historia } from './components/Historia';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
+import { Agora, ProximaAbertura } from './screens/mais/Agora';
 import { Mapa } from './screens/mais/Mapa';
 import { Paineis } from './screens/mais/Paineis';
 import { Missoes } from './screens/mais/PainelDiario';
@@ -42,6 +43,8 @@ export default function App() {
     <div className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
       {enorme && !naSemana && (
         <aside className="coluna">
+          <Agora maximo={2} />
+          <ProximaAbertura />
           <h2 className="titulo-tela">Missões</h2>
           <Missoes />
           <div className="linha-entre">

@@ -1,5 +1,6 @@
 import { calcularOuroPorSegundo } from '../game/acampamento';
 import { useEstado, useJogo } from '../store/jogo';
+import { useAfazeres } from '../screens/mais/Agora';
 import { Icone } from './Icone';
 import { useFormato } from './useFormato';
 
@@ -9,6 +10,7 @@ export function Topo({ sobreposto }: { sobreposto: boolean }) {
   const ouro = useEstado((s) => s.ouro);
   const ecos = useEstado((s) => s.ecos);
   const ouroPorSegundo = useEstado(calcularOuroPorSegundo);
+  const esperando = useAfazeres().filter((a) => a.conta).length;
   const resta = useEstado((s) => (s.tentativa ? Math.ceil(s.tentativa.resta) : null));
   const velocidade = useJogo((s) => s.velocidade);
   const novidades = useJogo((s) => s.novidadesDiario);
@@ -43,9 +45,9 @@ export function Topo({ sobreposto }: { sobreposto: boolean }) {
       )}
       <div className="topo-botoes">
         {velocidade !== 1 && <span className="selo-velocidade">×{velocidade}</span>}
-        {resta === null && <button aria-label={novidades ? 'Diário: há novidades' : 'Diário: missões e conquistas'} onClick={() => abrirPainel('diario')}>
+        {resta === null && <button aria-label={esperando > 0 ? `Diário: ${esperando} ${esperando === 1 ? 'coisa espera' : 'coisas esperam'} por você` : novidades ? 'Diário: há novidades' : 'Diário: missões e conquistas'} onClick={() => abrirPainel('diario')}>
           <Icone nome="pergaminho" tam={25} />
-          {novidades && <span className="bolinha" />}
+          {esperando > 0 ? <span className="topo-numero">{esperando}</span> : novidades && <span className="bolinha" />}
         </button>}
         <button aria-label="Configurações" onClick={() => abrirPainel('configuracoes')}>
           <Icone nome="engrenagem" tam={25} />

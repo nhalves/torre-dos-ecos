@@ -1,15 +1,14 @@
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
-import { BONUS_RONDA } from '../game/config';
+import { BONUS_RONDA, VOLTA_CHEFE_S } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { foraDoDesafio } from '../game/desafios';
 import { habilidadeAprendida } from '../game/habilidades';
+import { esperandoChefe } from '../game/combate';
 import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
-import { ehAndarChefe } from '../game/monstros';
-import { monstrosPorAndar } from '../game/refroes';
 import { rondando } from '../game/partitura';
 import { melhorCompra } from '../game/sugestao';
 import type { ModoCompra } from '../game/types';
@@ -43,9 +42,9 @@ export function PainelLuta() {
   const setConfig = useJogo((s) => s.setConfig);
   const automatico = estado.configuracoes.habilidadesAuto;
 
-  const { combate, andarAtual, monstrosNoAndar } = estado;
-  const chefe = combate.chefeTempoRestante !== null;
-  const chefeEspera = !combate.autoSubir && !chefe && ehAndarChefe(andarAtual + 1) && monstrosNoAndar >= monstrosPorAndar(estado);
+  const { combate } = estado;
+  const chefeEspera = esperandoChefe(estado);
+  const volta = chefeEspera && combate.voltaDano > 0 && estado.configuracoes.voltarSozinho;
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
   const sug = melhorCompra(estado, modo);
 
@@ -77,7 +76,8 @@ export function PainelLuta() {
           {modo === 'max' ? 'Máx' : `×${modo}`}
         </button>
         {chefeEspera ? (
-          <button className="ficha desafio" aria-label="Desafiar chefe" {...aoAcionar(desafiar)}>
+          <button className="ficha desafio" aria-label={volta ? `Desafiar chefe. O grupo volta sozinho em até ${Math.ceil(combate.voltaEm)} segundos` : 'Desafiar chefe'} {...aoAcionar(desafiar)}>
+            {volta && <span className="desafio-volta" style={{ transform: `scaleX(${Math.min(1, Math.max(1 - combate.voltaEm / VOLTA_CHEFE_S, calcularDPS(estado) / combate.voltaDano))})` }} />}
             <Icone nome="coroa" tam={18} /> Desafiar
           </button>
         ) : (

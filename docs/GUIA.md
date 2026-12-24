@@ -24,7 +24,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 1. Bruna luta sozinha. Toque no monstro para ajudar.
 2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
 3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
-4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar e fica juntando ouro até você tocar em **Desafiar**.
+4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar e junta ouro e tenta de novo sozinho quando fica mais forte.
 5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe.
 
 ## Quando cada coisa abre
@@ -59,6 +59,8 @@ Bater sem parar também funciona, só não monta sequência.
 **Os golpes dos chefes.** O chefe avisa 3 segundos antes. Acertar o anel ou usar qualquer habilidade interrompe o golpe e deixa o chefe atordoado, recebendo 50% mais dano. Sem reação, ele tira tempo do relógio, se protege, se cura ou atrasa suas habilidades.
 
 **Subindo ou Parado.** O botão mostra se o grupo avança sozinho. As setas ao lado do nome do andar voltam para andares já vencidos.
+
+Perdeu de um chefe? O grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte. O botão **Desafiar** adianta a tentativa.
 
 ## Refrões
 
@@ -284,6 +286,7 @@ A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência
 
 O botão de pergaminho, no topo, abre o Diário:
 
+- **Agora:** o que espera por você neste momento e a próxima novidade da torre. Toque em um item para ir até ele. O número no botão conta quantos são.
 - **Missões:** sempre três ativas. O prêmio entra sozinho ao concluir.
 - **Memórias:** o que você já achou da história, com as lembranças, as conversas e as histórias da fogueira.
 - **Conquistas:** cada uma dá +1% de dano, para sempre.

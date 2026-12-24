@@ -214,6 +214,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   15: (s) => s,
   // v17: praça, com a torre da semana e os ecos de amigos (só campos novos)
   16: (s) => s,
+  // v18: volta ao chefe sozinho (só campos novos)
+  17: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

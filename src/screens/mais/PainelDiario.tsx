@@ -7,6 +7,7 @@ import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
 import { formatarTempo } from '../../game/format';
 import { descricaoMissao, progressoMissao } from '../../game/progresso';
 import { useJogo } from '../../store/jogo';
+import { Agora, ProximaAbertura } from './Agora';
 import { Memorias } from './Memorias';
 
 type Parte = 'missoes' | 'memorias' | 'conquistas' | 'numeros';
@@ -18,7 +19,7 @@ export function PainelDiario() {
       <Segmentos
         rotulo="Parte do diário"
         opcoes={[
-          { valor: 'missoes', rotulo: 'Missões' },
+          { valor: 'missoes', rotulo: 'Agora' },
           { valor: 'memorias', rotulo: 'Memórias' },
           { valor: 'conquistas', rotulo: 'Conquistas' },
           { valor: 'numeros', rotulo: 'Números' },
@@ -28,6 +29,9 @@ export function PainelDiario() {
       />
       {parte === 'missoes' && (
         <>
+          <Agora />
+          <ProximaAbertura />
+          <h3 className="subtitulo">Missões</h3>
           <Missoes />
           <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
         </>

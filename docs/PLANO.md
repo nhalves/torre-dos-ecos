@@ -36,3 +36,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **3.1 — Além do Céu.** Três regiões até o andar 300 e além, cada uma com regra, música, monstros, chefes e memórias, e a refundição do Sino, um segundo recomeço que troca os Ecos por Bronze.
 - [x] **3.2 — Relíquias.** 24 objetos com história, que mudam uma regra do jogo. O grupo leva três por vez, e a coleção sobrevive a todo recomeço.
 - [x] **3.3 — Praça viva.** Torre da semana igual para todo mundo, eco de um amigo por código e cartão da subida. Sem servidor e sem conta.
+- [x] **3.4 — O que fazer agora.** O grupo volta sozinho ao chefe que resistiu, e o Diário reúne o que espera pela pessoa e a próxima novidade.

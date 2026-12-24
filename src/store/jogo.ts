@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
+import { abriram } from '../game/agora';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { agoraS, desvioDoAnel } from '../audio/relogio';
 import { promover, trocarCaminho } from '../game/classes';
@@ -677,6 +678,7 @@ function avisarFornalha(): void {
 
 /** O que vira de um instante para o outro e a pessoa precisa saber. */
 function avisarViradas(antes: GameState, depois: GameState): void {
+  for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
 }
@@ -800,7 +802,7 @@ function processarEventos(eventos: EventoJogo[]): void {
       useJogo.getState().salvar();
       continue;
     }
-    if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. Fique mais forte e volte.`, 'ruim', { icone: 'relogio' });
+    if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. ${useJogo.getState().estado.configuracoes.voltarSozinho ? 'O grupo tenta de novo já já.' : 'Fique mais forte e volte.'}`, 'ruim', { icone: 'relogio' });
     else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
       // o aviso do prêmio espera o chefe terminar de cair
       const { item } = e;

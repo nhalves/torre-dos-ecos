@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 17;
+export const VERSAO_SAVE = 18;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -237,6 +237,9 @@ export const ECO_ALCANCE = 0.9; // luta junto até 90% do andar em que a última
 export const ECO_CANSACO = 0.3; // nos últimos 30% desse caminho a força vai caindo
 
 // ---- Expedições ----
+export const VOLTA_CHEFE_S = 120; // o grupo tenta de novo o chefe que resistiu depois disto
+export const VOLTA_FOLGA = 1.1; // ou antes, com este tanto a mais do que a conta diz que basta
+export const VOLTA_PISO = 0.05; // fração mínima da vida que a conta considera tirada
 export const EXPEDICAO_ANDAR = 10; // andar que libera
 export const EXPEDICAO_BONUS_COMPLETO = 0.5; // mais fragmentos quando não há lembrança a achar
 export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças

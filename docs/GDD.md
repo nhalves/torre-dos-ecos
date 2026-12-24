@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 3.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 3.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -151,6 +151,9 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 | Feira | quer ouro | Dia de festa: 60% dos monstros aparecem dourados e pagam 12 vezes mais |
 
 As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](../src/game/data/refroes.ts).
+
+### 6.6 Volta ao chefe
+Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo sozinho quando o dano/s passa de `dano/s da derrota ÷ fração da vida tirada × 1,1`, ou depois de 120 s. Mudar de andar, parar a subida ou desligar a opção cancela.
 
 ## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
@@ -304,6 +307,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 | Liga forte | 2, e +1 a cada nível | +20% de dano por nível, sem limite |
 
 ## 11. Missões e conquistas
+- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
 - **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 56 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
