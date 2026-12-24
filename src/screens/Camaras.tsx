@@ -5,7 +5,7 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_CAMARAS, CAMARA_FOLEGO } from '../game/config';
-import { andarDaCamara, andarDaPeca, camarasAbertas, fragmentosDaCamara, podeEntrar, vitoriasAteGarantia } from '../game/camaras';
+import { andarDaCamara, andarDaPeca, camarasAbertas, fragmentosDaCamara, nivelMaximo, nivelSugerido, podeEntrar, vitoriasAteGarantia } from '../game/camaras';
 import { CAMARA_POR_PORTA, CAMARAS } from '../game/data/camaras';
 import { HEROIS } from '../game/data/herois';
 import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
@@ -38,7 +38,10 @@ export function Camaras() {
   const { chaves, niveis } = estado.camaras;
   const def = CAMARA_POR_PORTA[porta];
   const vencido = niveis[porta];
-  const nivel = vencido + 1;
+  const maximo = nivelMaximo(estado, porta);
+  const [pedido, pedir] = useState<number | null>(null);
+  const nivel = Math.min(maximo, pedido ?? nivelSugerido(estado, porta));
+  const jaVencido = nivel <= vencido;
   const faltam = vitoriasAteGarantia(estado);
   const emDesafio = estado.desafio !== '';
 
@@ -63,12 +66,17 @@ export function Camaras() {
         <span className="com-icone chaveiro">
           <Icone nome="chave" tam={24} classe="eco" /> <strong>{chavesEscritas(chaves)}</strong>
         </span>
-        <span className="t-lendario">{faltam === 1 ? 'A próxima peça é Lendária' : `Lendário garantido em ${faltam} vitórias`}</span>
+        <span className="t-lendario">{faltam === 1 ? 'A próxima peça é Lendária' : `Lendário certo em ${faltam} vitórias`}</span>
       </div>
 
       <div className="portas" role="group" aria-label="Escolher a porta">
         {CAMARAS.map((c) => (
-          <button key={c.porta} className={`porta ${porta === c.porta ? 'escolhida' : ''}`} aria-pressed={porta === c.porta} onClick={() => escolher(c.porta)}>
+          <button key={c.porta} className={`porta ${porta === c.porta ? 'escolhida' : ''}`} aria-pressed={porta === c.porta}
+            onClick={() => {
+              escolher(c.porta);
+              pedir(null);
+            }}
+          >
             <img src={arte(`porta-${c.porta}`)} alt="" />
             <strong>{NOMES_PORTA[c.porta]}</strong>
             <small>{niveis[c.porta] === 0 ? 'Nunca vencida' : `Nível ${niveis[c.porta]} vencido`}</small>
@@ -81,19 +89,28 @@ export function Camaras() {
           <img src={arte(def.arte)} alt="" />
           <div>
             <strong>{def.guardiao}</strong>
-            <span>
-              Nível {nivel}, forte como o chefe do andar {andarDaCamara(nivel)}
-            </span>
+            <span>{def.regra}</span>
           </div>
         </div>
-        <p>{def.regra}</p>
-        <LegendaMarcas porta={porta} />
+        <div className="escolha-nivel">
+          <button className="seta" aria-label="Nível anterior" disabled={nivel <= 1} onClick={() => pedir(nivel - 1)}>
+            <Icone nome="esquerda" tam={24} />
+          </button>
+          <div aria-live="polite">
+            <strong>Nível {nivel}</strong>
+            <span>{jaVencido ? 'Já vencido: a peça sai na hora' : `Forte como o chefe do andar ${andarDaCamara(nivel)}`}</span>
+          </div>
+          <button className="seta" aria-label="Próximo nível" disabled={nivel >= maximo} onClick={() => pedir(nivel + 1)}>
+            <Icone nome="direita" tam={24} />
+          </button>
+        </div>
+        {!jaVencido && <LegendaMarcas porta={porta} />}
         <dl className="premio-camara">
           <div>
             <dt>
               <Icone nome={porta} tam={20} /> 1 {def.premio} de nível {andarDaPeca(nivel)}
             </dt>
-            <dd>Rara, Épica ou Lendária</dd>
+            <dd>{porta === 'amuleto' ? 'Raro, Épico ou Lendário' : 'Rara, Épica ou Lendária'}</dd>
           </div>
           <div>
             <dt>
@@ -103,24 +120,18 @@ export function Camaras() {
         </dl>
       </section>
 
-      {emDesafio ? (
-        <p className="aviso-camara">Durante um desafio da praça as portas ficam fechadas. Suas chaves esperam.</p>
-      ) : chaves < 1 ? (
-        <p className="aviso-camara">Sem chaves. Cada chefe vencido pela primeira vez deixa uma, e a viagem às Vilas mudas também traz.</p>
-      ) : (
-        <p className="texto-2">A chave só é gasta quando você vence.</p>
-      )}
-      <button className="botao botao-eco botao-largo" disabled={!podeEntrar(estado, porta, nivel)} onClick={() => entrar(porta, nivel)}>
-        Enfrentar o nível {nivel}
-      </button>
-      {vencido > 0 && (
-        <button className="botao botao-sec botao-largo" disabled={!podeEntrar(estado, porta, vencido)} onClick={() => repetir(porta, vencido)}>
-          <span>Pegar uma peça do nível {vencido} sem lutar</span>
-          <small className="preco">
-            <Icone nome="chave" tam={16} /> gasta 1 chave
-          </small>
+      <div className="acao-camara">
+        {emDesafio ? (
+          <p className="aviso-camara">Durante um desafio da praça as portas ficam fechadas. Suas chaves esperam.</p>
+        ) : chaves < 1 ? (
+          <p className="aviso-camara">Sem chaves. Cada chefe vencido pela primeira vez deixa uma, e a viagem às Vilas mudas também traz.</p>
+        ) : (
+          <p className="texto-2">{jaVencido ? 'Gasta 1 chave.' : 'A chave só é gasta quando você vence.'}</p>
+        )}
+        <button className="botao botao-eco botao-largo" disabled={!podeEntrar(estado, porta, nivel)} onClick={() => (jaVencido ? repetir : entrar)(porta, nivel)}>
+          {jaVencido ? 'Pegar a peça sem lutar' : `Enfrentar o nível ${nivel}`}
         </button>
-      )}
+      </div>
     </>
   );
 }
@@ -130,16 +141,16 @@ export function LegendaMarcas({ porta }: { porta: Slot }) {
   return (
     <ul className="legenda-marcas">
       <li>
-        <i className="marca golpe" aria-hidden="true" /> Golpe: toque quando o anel fechar
+        <i className="marca mq-golpe" aria-hidden="true" /> Golpe: toque quando o anel fechar
       </li>
       {porta === 'armadura' && (
         <li>
-          <i className="marca pausa" aria-hidden="true" /> Pausa: nada acontece
+          <i className="marca mq-pausa" aria-hidden="true" /> Pausa: nada acontece
         </li>
       )}
       {porta === 'amuleto' && (
         <li>
-          <i className="marca finta" aria-hidden="true" /> Golpe falso: não toque
+          <i className="marca mq-finta" aria-hidden="true" /> Golpe falso: não toque
         </li>
       )}
     </ul>
@@ -186,7 +197,6 @@ function Vitoria({ r, aoFechar }: { r: Extract<Resultado, { tipo: 'camaraVencida
   const entrar = useJogo((s) => s.entrarNaCamara);
   const repetir = useJogo((s) => s.repetirCamara);
   const abrir = useJogo((s) => s.abrirPainel);
-  const def = CAMARA_POR_PORTA[r.porta];
   const local = acharItem(estado, r.item.id);
   const melhor = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
     .map((h) => ({ h, dif: diferencaAoEquipar(estado, r.item, h.id) }))
@@ -233,7 +243,6 @@ function Vitoria({ r, aoFechar }: { r: Extract<Resultado, { tipo: 'camaraVencida
         <span className="com-icone">
           <Icone nome="fragmento" tam={20} classe="eco" /> +{fmt(r.fragmentos)} fragmentos
         </span>
-        {r.lutou && r.novoNivel && <span className="texto-2">{def.nome}: novo recorde</span>}
       </div>
       {usando ? (
         <p className="com-icone eco">

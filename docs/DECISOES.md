@@ -166,3 +166,15 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Uma história entre 10 min e 2 h, duas até 8 h, três daí em diante. Elas não dão prêmio além da conquista "Boa Companhia" (15 histórias).
 - Quem terminou a viagem é recebido no mesmo toque, e dá para mandar todos de volta ao mesmo destino.
 - Save versão 10. Cópia do anterior em `torre-dos-ecos-save-antes-da-v10`.
+
+## Versão 2.6 — Câmaras de equipamento
+- Equipamento virou modo próprio porque Lendário era o prêmio que mais ajudava e o mais raro (0 a 2 em 10 h simuladas). Com as câmaras saem de 7 a 9 em 12 h, e o ritmo da subida continua no plano (andar 240 a 250 na hora 12).
+- A vida do guardião tem 5 partes e cada sequência derruba no máximo uma. Sem isso a luta durava 2 s ou era impossível, porque a vida cresce 20 vezes por nível.
+- Seis de fôlego, um de volta a cada sequência toda defendida. Com cinco, quem erra um pouco perdia quase sempre.
+- Perder ou sair não gasta a chave. Fechar o jogo no meio devolve a torre como estava e a chave.
+- Uma chave por chefe vencido pela primeira vez na vida, e uma na viagem às Vilas mudas. Saves antigos começam com até 5, conforme os chefes já vencidos.
+- O jogo sugere o nível que combina com a subida atual. Dá para escolher outro, até o que equivale ao último chefe vencido.
+- Nível já vencido entrega a peça na hora por 1 chave: a luta é para avançar, não para repetir.
+- A peça da câmara entra mesmo com a mochila cheia.
+- Durante um desafio da praça as portas ficam fechadas, para a regra do desafio continuar valendo.
+- Save versão 11. Cópia do anterior em `torre-dos-ecos-save-antes-da-v11`.

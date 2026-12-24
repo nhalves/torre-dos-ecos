@@ -2552,9 +2552,39 @@
 }
 
 /* ---------- Câmaras de equipamento ---------- */
-.painel-camaras {
-  height: 92dvh;
-  max-height: 92dvh;
+@media (max-width: 899px) {
+  .painel-camaras {
+    max-height: 96dvh;
+  }
+}
+
+/* o botão fica sempre à vista, mesmo em tela baixa */
+.acao-camara {
+  position: sticky;
+  bottom: -16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 -16px -16px;
+  padding: 8px 16px 16px;
+  background: var(--fundo-2);
+}
+
+.coluna .entrada-camaras {
+  flex: none;
+  min-height: 64px;
+}
+
+.coluna .entrada-portas {
+  height: 40px;
+}
+
+.coluna .entrada-portas img {
+  height: 46px;
+}
+
+.coluna .entrada-camaras strong {
+  font-size: 16px;
 }
 
 .camaras-topo {
@@ -2791,5 +2821,41 @@
 @media (prefers-reduced-motion: reduce) {
   .peca-ganha .figura-item {
     animation: none;
+  }
+}
+
+.escolha-nivel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.escolha-nivel strong {
+  display: block;
+  font: 600 29px/1.05 var(--titulo);
+}
+
+.escolha-nivel span {
+  color: var(--texto-2);
+}
+
+.camaras-topo > span {
+  white-space: nowrap;
+}
+
+/* celular pequeno: o nível e o prêmio têm que caber acima do botão */
+@media (max-width: 899px) and (max-height: 700px) {
+  .porta img {
+    max-width: 72px;
+  }
+
+  .guardiao-capa {
+    min-height: 96px;
+  }
+
+  .guardiao-capa img {
+    width: 128px;
   }
 }

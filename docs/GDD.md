@@ -138,6 +138,13 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 - Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +10.
 - **Equipamento NÃO reseta no prestígio.**
 
+### 8.1 Câmaras de equipamento
+Abrem no recorde 50, pelo mapa da torre. Três portas: armas (O Amolador), armaduras (A Couraça Oca) e amuletos (O Penhorista). O nível N tem a força do chefe do andar 50 + 10 × (N − 1) e dá uma peça 10 andares acima disso, com fragmentos.
+
+O guardião mostra uma sequência de 3 a 5 marcas. Tocar quando o anel fecha defende o golpe, e qualquer habilidade cobre o próximo. Sequência toda defendida abre a guarda (+50% de dano por 5 s) e devolve 1 de fôlego. Sem fôlego ou sem tempo, a luta acaba e a chave fica.
+
+Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário garante um.
+
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
 - Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.

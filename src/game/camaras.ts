@@ -12,6 +12,7 @@ import {
   CAMARA_TEMPO_EXTRA_S,
   CHANCES_RARIDADE_CAMARA,
   ENTRADA_CAMARA_S,
+  INTERVALO_CHEFE,
   MULT_HP_CAMARA,
   RESPIRO_CAMARA,
   VANTAGEM_PECA_CAMARA,
@@ -62,8 +63,23 @@ function podeUsarChave(s: GameState): boolean {
   return camarasAbertas(s) && s.desafio === '' && s.camaras.luta === null && s.camaras.chaves >= 1;
 }
 
+/** Maior nível que dá para tentar: o seguinte ao vencido, ou o que equivale ao último chefe vencido na vida. */
+export function nivelMaximo(s: GameState, porta: Slot): number {
+  return Math.max(s.camaras.niveis[porta] + 1, nivelDoAndar(s.estatisticas.andarMaxHistorico));
+}
+
+/** Nível equivalente ao último chefe abaixo deste andar. */
+function nivelDoAndar(andar: number): number {
+  return Math.max(1, Math.floor((Math.floor((andar - 1) / INTERVALO_CHEFE) * INTERVALO_CHEFE - ANDAR_CAMARAS) / ANDARES_CAMARA_POR_NIVEL) + 1);
+}
+
+/** Nível que combina com a força do grupo nesta subida: um novo, se ele aguenta; senão o melhor já vencido. */
+export function nivelSugerido(s: GameState, porta: Slot): number {
+  return Math.min(nivelMaximo(s, porta), Math.max(1, s.camaras.niveis[porta], nivelDoAndar(s.andarMax)));
+}
+
 export function podeEntrar(s: GameState, porta: Slot, nivel: number): boolean {
-  return podeUsarChave(s) && Number.isInteger(nivel) && nivel >= 1 && nivel <= s.camaras.niveis[porta] + 1;
+  return podeUsarChave(s) && Number.isInteger(nivel) && nivel >= 1 && nivel <= nivelMaximo(s, porta);
 }
 
 /** Nível já vencido entrega a peça na hora, sem luta. */

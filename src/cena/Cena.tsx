@@ -318,7 +318,8 @@ export function Cena() {
         const c = centro();
         investir();
         p.explosao(c.x, y0 + (q.chao - q.tamHeroi * 1.05) * k, '#9ff0c8', 26, 1.5);
-        flutuarRef.current('Defendeu', w / 2, y0 + (q.chao - q.tamHeroi * 1.25) * k, 'defesa');
+        // aos pés do grupo: em cima dele sai o nome da habilidade
+        flutuarRef.current('Defendeu', w / 2, y0 + (q.chao - q.tamHeroi * 0.3) * k, 'defesa');
       } else if (e.tipo === 'golpeCamara') {
         const { palco: q, esc: k, x0, y0, w } = medidas.current;
         investir();

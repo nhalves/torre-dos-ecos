@@ -5,6 +5,8 @@ import {
   entrarNaCamara,
   hpGuardiao,
   marcaAtual,
+  nivelMaximo,
+  nivelSugerido,
   novaSequencia,
   pisoDaVida,
   podeEntrar,
@@ -54,7 +56,9 @@ describe('portas e chaves', () => {
     expect(podeEntrar(pronto(49), 'arma', 1)).toBe(false);
     expect(podeEntrar(pronto(85, 0), 'arma', 1)).toBe(false);
     expect(podeEntrar({ ...pronto(), desafio: 'tres' }, 'arma', 1)).toBe(false);
-    expect(podeEntrar(pronto(), 'arma', 2)).toBe(false);
+    // recorde 85: o último chefe vencido é o do andar 80, que equivale ao nível 4
+    expect(podeEntrar(pronto(), 'arma', 4)).toBe(true);
+    expect(podeEntrar(pronto(), 'arma', 5)).toBe(false);
   });
 
   it('chefe dá chave só na primeira vitória da vida', () => {
@@ -89,6 +93,21 @@ describe('portas e chaves', () => {
     expect(receberExpedicao(vai, 'vilas', meio).estado.camaras.chaves).toBe(0);
     passarExpedicoes(vai, 9 * 3600, []);
     expect(receberExpedicao(vai, 'vilas', meio).estado.camaras.chaves).toBe(1);
+  });
+});
+
+describe('nível sugerido', () => {
+  it('acompanha a força da subida e volta ao já vencido quando o grupo recomeça', () => {
+    const s = pronto(125);
+    expect(nivelSugerido(s, 'arma')).toBe(8);
+    s.camaras.niveis.arma = 3;
+    s.andarMax = 20;
+    expect(nivelSugerido(s, 'arma')).toBe(3);
+    s.camaras.niveis.arma = 0;
+    expect(nivelSugerido(s, 'arma')).toBe(1);
+    expect(nivelMaximo(s, 'arma')).toBe(8);
+    s.camaras.niveis.arma = 8;
+    expect(nivelMaximo(s, 'arma')).toBe(9);
   });
 });
 
@@ -180,7 +199,7 @@ describe('a luta', () => {
     }
     expect(ev.find((e) => e.tipo === 'camaraPerdida')).toMatchObject({ motivo: 'folego', nivel: 1 });
     expect(s.camaras.chaves).toBe(5);
-    const r = tick(dentro('arma', 40), 200, meio);
+    const r = tick(dentro('arma', 45), 200, meio);
     expect(r.eventos.find((e) => e.tipo === 'camaraPerdida')).toMatchObject({ motivo: 'tempo' });
     expect(r.estado.camaras.chaves).toBe(5);
     expect(r.estado.estatisticas.chefesFalhados).toBe(0);

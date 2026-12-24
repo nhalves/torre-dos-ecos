@@ -44,7 +44,7 @@ export function Sequencia({ x, y }: { x: number; y: number }) {
   return (
     <div className={`sequencia-golpes ${posicao < 0 ? 'chegando' : ''}`} style={{ left: x, top: y }} role="img" aria-label={`Sequência: ${sequencia.map((m) => NOMES_MARCA[m]).join(', ')}`}>
       {sequencia.map((m, i) => (
-        <i key={i} className={`marca ${m} ${i === posicao ? 'agora' : ''} ${i < respostas.length ? (respostas[i] ? 'boa' : 'ruim') : ''}`} />
+        <i key={i} className={`marca mq-${m} ${i === posicao ? 'agora' : ''} ${i < respostas.length ? (respostas[i] ? 'boa' : 'ruim') : ''}`} />
       ))}
     </div>
   );
