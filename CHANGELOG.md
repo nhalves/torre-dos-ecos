@@ -1,0 +1,48 @@
+# Novidades
+
+O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
+
+## 2.8 · Classes dos heróis
+- Cada herói pode ser promovido uma vez, para sempre, e segue um de dois caminhos: um para quem toca, outro para quem deixa o grupo lutar.
+- São doze classes, cada uma com roupa própria em todas as telas.
+- O caminho pode ser trocado de graça uma vez por subida.
+
+## 2.7 · Mercadora
+- Quitéria passa a visitar a Vila a partir do recorde 70, com três ofertas por visita: uma peça à vista, a troca de três Épicas por uma peça e uma chave das câmaras.
+
+## 2.6 · Câmaras de equipamento
+- Três portas no mapa da torre, para armas, armaduras e amuletos, cada uma com um guardião que ataca em sequência no ritmo da música.
+- Toda vitória dá uma peça, e a quinta sem Lendário garante um.
+- Nível já vencido entrega a peça na hora, por uma chave.
+
+## 2.5 · A volta ao jogo
+- Ao voltar, o grupo conta o que aconteceu enquanto você esteve fora. São 40 histórias, guardadas no Diário.
+- Um toque recebe o ouro e quem voltou de viagem. Outro botão já manda os viajantes de novo.
+
+## 2.4 · O final da Regente
+- A história ganhou final.
+- Depois dele, a praça pede seis desafios com regras próprias e prêmios permanentes.
+
+## 2.3 · Duetos
+- Seis pares de heróis tocam golpes combinados. Quanto mais você toca um dueto, mais afinado ele fica.
+
+## 2.2 · Partitura do Sino e Vila útil
+- Os Ecos agora compram notas em quatro caminhos, três deles com um solo no final.
+- Eco gasto continua valendo como bônus, e dá para refazer a partitura uma vez por subida.
+- Cada construção da Vila também ajuda o grupo, além de render ouro.
+
+## 2.1 · Consertos e Sino justo
+- O Sino mostra o efeito real de cada compra.
+- A mochila cheia não perde mais Épicos nem Lendários.
+- Cópia do progresso em arquivo, convite para instalar e ajustes de tela para notebook e celular.
+
+## 2.0 · A torre ganha vida
+- Luta nova, com cenário, monstros, chefes e os seis heróis desenhados para o jogo.
+- Interface refeita por inteiro, com mapa da torre, Diário, Vila desenhada e três colunas no computador.
+- Toque no compasso da música, uma habilidade por herói e chefes que anunciam o golpe.
+- Cinco regiões com regra, clima e trilha próprias, 20 memórias e a história da Regente.
+- O grupo da última subida volta como eco, e os heróis podem sair em expedição.
+
+## Primeira versão
+- Combate automático com seis heróis, acampamento, equipamentos, ganhos com o jogo fechado, prestígio, missões e conquistas.
+- Instalável no celular e jogável sem internet.

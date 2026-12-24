@@ -1,6 +1,10 @@
-# GDD — Torre dos Ecos (documento de referência)
+# Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo. Em caso de dúvida, este documento manda.
+> Fonte da verdade das regras do jogo, conferida com a versão 2.8. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+>
+> Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
+
+**Seções:** [Visão geral](#1-visão-geral) · [Loop](#2-loop-principal) · [Moedas](#3-moedas) · [Heróis](#4-heróis-6) · [Toque](#5-toque-ataque-manual) · [Andares](#6-andares-e-monstros) · [Vila](#7-vila-geração-passiva-de-ouro) · [Equipamentos](#8-equipamentos) · [Offline](#9-ganhos-offline) · [Prestígio](#10-prestígio-eco) · [Missões](#11-missões-e-conquistas) · [Números](#12-números-grandes) · [Telas](#13-telas-barra-inferior-com-5-abas) · [Visual](#14-estilo-visual)
 
 ## 1. Visão geral
 - **Gênero:** idle / incremental com combate automático.
@@ -14,15 +18,16 @@
 2. Monstro derrotado → ganha **Ouro** (e às vezes um **Equipamento**).
 3. A cada 10 monstros derrotados no andar → sobe 1 andar (monstros mais fortes, mais ouro).
 4. A cada 10 andares tem um **Chefe** com tempo limite de 30 s. Se falhar, volta 1 andar e fica "farmando" até ficar forte.
-5. Ouro compra: níveis dos heróis, construções do acampamento, recrutamento de novos heróis.
+5. Ouro compra: níveis dos heróis, construções da Vila, recrutamento de novos heróis.
 6. Quando travar, faz **Prestígio (Eco)**: reseta andar, ouro, heróis e construções; ganha **Ecos** permanentes.
 
 ## 3. Moedas
 | Moeda | Como ganha | Reseta no prestígio? | Uso |
 |---|---|---|---|
-| Ouro | Monstros + acampamento | Sim | Níveis, construções, recrutar |
-| Ecos | Prestígio | Não | Árvore de Ecos (bônus permanentes) |
-| Fragmentos | Desmontar equipamento | Não | Melhorar equipamento |
+| Ouro | Monstros, Vila e missões | Sim | Níveis, construções, recrutar, chave da mercadora |
+| Ecos | Prestígio | Não | Partitura do Sino (bônus permanentes) |
+| Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, peças da mercadora |
+| Chaves | Chefe vencido pela primeira vez, viagem às Vilas mudas e mercadora | Não | Câmaras de equipamento |
 
 ## 4. Heróis (6)
 | Herói | Função | Dano base | Custo de recrutar | Habilidade passiva |
@@ -40,7 +45,7 @@
 - **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
 
 ## 5. Toque (ataque manual)
-- Tocar no monstro causa `1 + 5% do DPS do grupo` de dano.
+- Tocar no monstro causa `1 + 5% do DPS do grupo` de dano. O crítico causa ×3.
 - Mostrar número de dano flutuando e um leve tremor no monstro.
 
 ### 5.1 Compasso
@@ -83,7 +88,17 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 - **Ouro por monstro:** `HP / 15` (mínimo 1).
 - **Chefe:** HP ×10, ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
 - Monstros normais não têm tempo limite.
-- Nomes/temas por faixa: 1–10 Porão Úmido, 11–25 Salões Esquecidos, 26–50 Biblioteca Viva, 51–100 Forja Rubra, 101+ Céu Partido (sufixos genéricos depois disso).
+- Andar de chefe tem só o chefe. Entre um inimigo e outro há 0,25 s de pausa.
+
+| Região | Andares | Monstros | Chefes (golpe) |
+|---|---|---|---|
+| Porão Úmido | 1–10 | Rato do Porão, Aranha Gosmenta, Morcego Faminto, Lesma Gigante, Barata Blindada | Rei Sapo (engolir) |
+| Salões Esquecidos | 11–25 | Esqueleto Guarda, Fantasma Choroso, Servo Morto-Vivo, Ossada Andante, Tecelã Sombria | Conde Esquecido (escudo), Senhor dos Ossos (cura) |
+| Biblioteca Viva | 26–50 | Livro Mordedor, Coruja Arcana, Traça Devoradora, Pena Enfeitiçada, Pergaminho Vivo | Arquivista Louco (silêncio), Dragão de Papel (escudo) |
+| Forja Rubra | 51–100 | Elemental de Brasa, Salamandra, Demônio Ferreiro, Golem de Magma, Pedra Ardente | Mestre da Forja (cura), Wyrm Rubro (engolir) |
+| Céu Partido | 101 em diante | Faísca Errante, Vórtice, Grifo Celeste, Olho do Vazio, Tempestade Viva | Anjo Caído (silêncio), Eco do Vazio (engolir), A Regente (todos) |
+
+Acima do andar 200 o nome da região ganha um sufixo a cada 100 andares (Antigo, Ancestral, Primordial, Eterno, Infinito).
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -112,7 +127,7 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 | Longe de casa | A vila não constrói | 230, 260, 290 | +10% de ouro |
 | Primeira vez | Ecos não multiplicam nada | 80, 150, 220 | +5% de Ecos |
 
-## 7. Acampamento (geração passiva de ouro)
+## 7. Vila (geração passiva de ouro)
 | Construção | Ouro/s base | Custo base |
 |---|---|---|
 | Fogueira | 0,5 | 15 |
@@ -134,8 +149,8 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 - Raridades e bônus de dano: Comum +10%, Incomum +25%, Raro +60%, Épico +150%, Lendário +400%.
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
-- Inventário máximo 40 itens. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
-- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +10.
+- Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +10. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias.
 - **Equipamento NÃO reseta no prestígio.**
 
 ### 8.1 Câmaras de equipamento
@@ -161,18 +176,18 @@ Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, rec
 | Ícaro | Arauto: Alvorada ×3 se usada no compasso | Estandarte: relógio do chefe de 5 s para 15 s |
 
 ## 9. Ganhos offline
-- Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
-- Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
+- Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência).
+- Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
 - Até 10 minutos fora: o ouro entra sozinho, com um aviso.
 - Depois disso, a janela "Enquanto você esteve fora" mostra o ouro, quem voltou de viagem e de uma a três histórias do grupo. Um toque recebe tudo; outro botão também manda os viajantes de novo.
 - As histórias já contadas ficam no Diário, em "Em volta da fogueira".
 
 ## 10. Prestígio (Eco)
 - Liberado ao alcançar o **andar 30**.
-- **Ecos ganhos:** `piso( ((andarMáx − 25) / 5) ^ 1,5 )`.
+- **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
 - Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
-- Reseta: ouro, andar, heróis (volta só Bruna nível 1), acampamento.
-- Mantém: Ecos, árvore de Ecos, equipamentos, fragmentos, conquistas, estatísticas.
+- Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem estava em expedição é chamado de volta.
+- Mantém: Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
 - **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
 
 | Caminho | Notas (custo base, máximo) | Solo (12 Ecos) |
@@ -195,7 +210,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 
 ## 11. Missões e conquistas
 - **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
-- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados.
+- **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 47 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
@@ -203,10 +218,10 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. O nome do andar abre o **mapa**.
-2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história e equipamento.
-3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades.
+2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
+3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições e a mercadora.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar.
-5. **Sino** — bônus permanentes (Árvore dos Ecos) e o prestígio.
+5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 

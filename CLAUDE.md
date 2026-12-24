@@ -1,6 +1,6 @@
 # Torre dos Ecos — instruções do projeto
 
-Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da verdade). O plano de construção está em `docs/PLANO.md`.
+Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da verdade). `docs/ARQUITETURA.md` explica o código, o save, a arte e a publicação. As etapas já construídas estão em `docs/PLANO.md`.
 
 ## Stack
 - Vite + React 18 + TypeScript (strict)
@@ -14,7 +14,11 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - `src/game/` — lógica pura: tipos, `config.ts` (todas as constantes), fórmulas, `tick`, save/load, migrações. **Nenhum import de React aqui.**
 - `src/game/data/` — heróis, construções, conquistas, nomes de itens
 - `src/store/` — store Zustand que chama a lógica de `src/game`
+- `src/cena/` — a luta: cenário, anel, habilidades, partículas
 - `src/components/` e `src/screens/` — interface
+- `src/audio/` — trilha e efeitos sintetizados, relógio do compasso
+- `src/assets/arte/` — imagens geradas por `scripts/gerar-arte.cjs`; não editar à mão
+- `docs/GUIA.md`, `CHANGELOG.md` e `README.md` — documentação de quem joga e visita
 - Testes ao lado dos arquivos de `src/game` (`*.test.ts`)
 
 ## Regras de código
@@ -27,9 +31,10 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - Save no `localStorage` com `versaoSave` e migração; save corrompido nunca trava o jogo.
 
 ## Fluxo de trabalho
-- Seguir as fases de `docs/PLANO.md` em ordem, uma por vez.
-- Ao terminar cada fase: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`fase N: descrição`) e marcar a fase como concluída no PLANO.md.
-- Antes de começar uma fase, reler as seções do GDD que ela cita.
+- As fases e versões de `docs/PLANO.md` até a 2.8 estão concluídas. Uma versão nova entra lá como mais uma linha.
+- Ao terminar cada versão: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`Versão X.Y: descrição`), marcar no PLANO.md e atualizar `VERSAO_JOGO`, `CHANGELOG.md`, `docs/GDD.md` e `docs/GUIA.md`.
+- Antes de começar, reler as seções do GDD que a mudança toca.
+- Push na `main` publica o jogo.
 - Se uma regra do GDD estiver ambígua, escolher a opção mais simples, seguir em frente e anotar a decisão em `docs/DECISOES.md`.
 
 ## Comandos

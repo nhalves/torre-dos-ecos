@@ -24,7 +24,7 @@ export function prestigioLiberado(s: GameState): boolean {
   return s.andarMax >= ANDAR_PRESTIGIO;
 }
 
-/** Ecos ganhos: piso(((andarMáx − 25) / 5) ^ 1,5), só a partir do andar 30. */
+/** Ecos ganhos: piso(((andarMáx − 20) / 5) ^ 1,5), só a partir do andar 30. */
 export function ecosPorAndar(andarMax: number): number {
   if (!(andarMax >= ANDAR_PRESTIGIO)) return 0;
   const r = Math.floor(((andarMax - PRESTIGIO_ANDAR_DESCONTO) / PRESTIGIO_DIVISOR) ** PRESTIGIO_EXPOENTE);

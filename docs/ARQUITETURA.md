@@ -1,0 +1,123 @@
+# Arquitetura
+
+Como o código do Torre dos Ecos está organizado e como mexer nele sem quebrar o progresso de quem joga. As regras do jogo estão em [GDD.md](GDD.md), e o motivo de cada escolha em [DECISOES.md](DECISOES.md).
+
+## Visão geral
+
+O jogo é um site estático. Não há servidor, conta nem chamada de rede durante a partida, só os arquivos do próprio jogo.
+
+| Peça | Uso |
+|---|---|
+| React 18 e TypeScript (`strict`) | Interface |
+| Zustand | Estado e ações |
+| Vite e vite-plugin-pwa | Build, instalação e funcionamento sem internet |
+| Vitest | Testes das regras |
+| Web Audio | Trilha e efeitos, sintetizados na hora |
+
+A ideia central é separar as regras da tela. Tudo que decide alguma coisa no jogo é função pura em `src/game`, sem React. A interface só mostra o estado e dispara ações.
+
+```mermaid
+flowchart LR
+    Toque[Toque ou tecla] --> Store[src/store]
+    Relogio[useLoop, a cada 100 ms] --> Store
+    Store --> Regras[src/game]
+    Regras -- estado novo --> Store
+    Store --> Tela[src/screens, src/cena, src/components]
+    Regras -- eventos --> Store
+    Store -- eventos --> Efeitos[Som, partículas e avisos]
+    Store <--> Save[(localStorage)]
+```
+
+## Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `src/game/` | Regras: combate, economia, save e simulação. **Nunca importa React.** Os testes ficam ao lado (`*.test.ts`) |
+| `src/game/config.ts` | Todas as constantes de balanceamento |
+| `src/game/data/` | Conteúdo: heróis, classes, monstros, textos da história, conquistas |
+| `src/store/` | Store do Zustand, loop, gravação do save e eventos |
+| `src/cena/` | A luta: cenário, anel, habilidades, regras das regiões, câmaras e partículas |
+| `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, Sino, câmaras, mercadora, mapa, Diário |
+| `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
+| `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
+| `src/assets/arte/` | Imagens geradas pelos scripts. Não editar à mão |
+| `scripts/` | Geradores de arte, de ícones e da versão em um arquivo só |
+| `docs/imagens/` | Capturas usadas na documentação. Não entram no jogo |
+
+## O ciclo do jogo
+
+1. `useLoop` roda em `requestAnimationFrame`, junta o tempo real e chama a simulação a cada 100 ms, no máximo.
+2. `tick` recebe o estado e o tempo passado, anda em passos de até 1 s e devolve `{ estado, eventos }`. Ele não altera o estado recebido.
+3. A store guarda o estado novo e distribui os eventos: chefe vencido, peça achada, golpe anunciado.
+4. Som, partículas e avisos escutam os eventos. As regras não sabem que eles existem.
+
+Ausências de 60 segundos ou mais passam por `calcularGanhosOffline`, em vez de simular segundo por segundo.
+
+O anel do compasso segue `src/audio/relogio.ts`. A trilha acerta esse relógio enquanto toca, e sem som ele continua sozinho no mesmo andamento.
+
+## Save
+
+Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar.
+
+| Chave | Conteúdo |
+|---|---|
+| `torre-dos-ecos-save` | O save atual |
+| `torre-dos-ecos-save-reserva` | Cópia recente, usada se o principal estragar |
+| `torre-dos-ecos-save-antes-da-vN` | O save intacto, guardado antes de converter para o formato N |
+| `torre-dos-ecos-save-corrompido` | Um save que não deu para ler |
+
+Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.
+
+**Para guardar algo novo no save:**
+
+1. Acrescente o campo em `types.ts` e o valor inicial em `estado.ts`.
+2. Some 1 em `VERSAO_SAVE` e crie a entrada correspondente em `MIGRACOES`, no `save.ts`. Se for só campo novo, ela devolve o save como está.
+3. Se o campo for lista ou objeto que pode ser nulo, ensine `mesclar` a validar.
+4. Escreva um teste que carrega um save da versão anterior.
+
+**Nunca troque um `id`** de herói, nota, classe, dueto, memória, conquista ou desafio. Eles estão gravados no save de quem joga.
+
+## Rodar e testar
+
+Use o Node.js 22, o mesmo da publicação.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173/
+npm test
+npm run build      # confere os tipos e gera dist/
+npm run preview    # serve dist/ em http://localhost:4173/torre-dos-ecos/
+```
+
+Abrir os arquivos do repositório direto em um servidor comum mostra uma página em branco, porque o navegador não lê TypeScript. Use sempre `npm run dev` ou a versão gerada em `dist/`.
+
+**Ritmo do jogo.** `src/game/simulacao.ts` joga sozinho, sem tela, comprando o que o botão "Melhor compra" sugere. O teste `simulacao.test.ts` falha se a primeira subida sair da meta de 30 a 50 minutos até o andar 30. Rode depois de mexer em `config.ts`.
+
+**Painel dev.** Sete toques no número da versão, no fim das Configurações, abrem um painel com ouro, andares, Ecos, itens, velocidade do tempo e simulação de ausência. Ele altera o save de verdade, então baixe uma cópia antes.
+
+## Arte e ícones
+
+Cenários, monstros e heróis são SVG escritos nos scripts e exportados em WebP pelo Chromium do [Playwright](https://playwright.dev/).
+
+| Comando | O que gera |
+|---|---|
+| `node scripts/gerar-arte.cjs [nome ...]` | Tudo em `src/assets/arte/`, ou só as figuras citadas. Pede o Playwright instalado globalmente |
+| `node scripts/gerar-icones.cjs` | Os PNGs de `public/`, a partir dos SVGs. Pede o Playwright acessível ao Node |
+| `node scripts/gerar-arquivo-unico.mjs saida.html` | O jogo inteiro em um HTML, para testar por link antes de publicar |
+
+Os arquivos `scripts/arte-*.cjs` guardam os desenhos de cada parte e são usados pelo `gerar-arte.cjs`. Para mudar um personagem, edite o desenho e gere de novo.
+
+## Publicação
+
+Cada push na `main` roda [`pages.yml`](../.github/workflows/pages.yml): instala, testa, gera o build e publica `dist/` no GitHub Pages. Se um teste falhar, nada vai ao ar.
+
+Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub Actions**. O caminho do site vem do nome do repositório, pela variável `BASE_PATH`.
+
+Ao lançar uma versão, atualize também `VERSAO_JOGO` em `src/screens/mais/PainelConfiguracoes.tsx`, o [CHANGELOG](../CHANGELOG.md) e, se alguma regra mudou, o [GDD](GDD.md).
+
+## Convenções
+
+- Interface, nomes no código e documentos em português do Brasil.
+- Fórmulas nunca devolvem `NaN`, infinito ou negativo.
+- Celular primeiro, em tela vertical de 360 a 430 px, com alvos de toque de 48 px ou mais e nada que dependa de passar o mouse.
+- O dourado é só para ouro e para o que dá para comprar agora.

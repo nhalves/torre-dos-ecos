@@ -1,6 +1,10 @@
-# Plano de construção — Torre dos Ecos (web)
+# Plano de construção — Torre dos Ecos
 
-Marcar cada fase com [x] ao concluir (build + testes passando + commit).
+As etapas em que o jogo foi construído, da primeira fase até a versão atual. Todas estão concluídas. Cada linha descreve o que foi feito na época; as regras de hoje estão no [GDD](GDD.md) e o resumo para quem joga, nas [novidades](../CHANGELOG.md).
+
+Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
+
+## Primeira versão
 
 - [x] **Fase 1 — Base técnica.** Projeto Vite + React + TS + Zustand + Vitest. Tipos do `GameState` com todos os campos previstos (ouro, ecos, andarAtual, andarMax, monstrosNoAndar, herois, construcoes, inventario, fragmentos, arvoreEcos, conquistas, missoes, estatisticas, configuracoes, ultimoSave, versaoSave). Loop com rAF + delta real (passos de no máx. 1 s). Save no localStorage a cada 10 s, no `visibilitychange` e no `pagehide`. `formatarNumero` (GDD §12). Layout: topo fixo (Ouro, Ecos, ouro/s), conteúdo rolável, barra inferior com 5 abas (GDD §13). Tema escuro (GDD §14).
 - [x] **Fase 2 — Economia e Acampamento** (GDD §7). 6 construções, custo geométrico, compra ×1/×10/×Máx com soma fechada, marcos 25/50/100, `calcularOuroPorSegundo` único com ponto para multiplicadores globais. Construções "???" até ter 50% do custo. Começa com 15 de ouro.
@@ -13,7 +17,7 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Fase 9 — Balanceamento e dev.** Painel dev escondido (7 toques na versão): ouro, andar, ecos, gerar item, simular offline, velocidade ×10/×100. Simulação headless em teste que estima tempo até andar 10/30/50 na 1ª e 2ª run; meta: andar 30 em 45–60 min na 1ª run e ~20 min na 2ª. Ajustar `config.ts` e registrar em DECISOES.md.
 - [x] **Fase 10 — Publicação.** Workflow do GitHub Actions que publica no GitHub Pages a cada push na `main` (configurar `base` do Vite com o nome do repositório). README curto em português explicando como jogar e instalar no celular.
 
-## Versão 2.0 — a torre ganha vida
+## Versão 2 — a torre ganha vida
 
 - [x] **Etapa 1 — Nova luta.** Cenário, monstros próprios do Porão Úmido, Rei Sapo e os seis heróis em cena; ícones próprios no lugar de emojis; um aviso discreto por vez; "melhor compra"; primeiros sons e música que cresce com o grupo; volume e modo leve; save versão 2 com cópia do save antigo; tela larga com a luta sempre à vista. As regiões 2 a 5 usam "ecos sem forma" provisórios.
 - [x] **Etapa 2 — Interface inteira.** Heróis em linhas com ficha e equipamento, Mochila com filtros e "Equipar melhores", Vila desenhada que cresce, Sino com aba própria, mapa da torre, Diário (missões, conquistas, números), três colunas no computador e atalhos de teclado.

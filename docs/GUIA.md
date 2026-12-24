@@ -1,0 +1,282 @@
+# Guia do jogador
+
+Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e as fórmulas estão nas [regras do jogo](GDD.md).
+
+**[▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)** · [Voltar ao início](../README.md)
+
+- [Primeiros minutos](#primeiros-minutos)
+- [Quando cada coisa abre](#quando-cada-coisa-abre)
+- [A luta](#a-luta)
+- [Os heróis](#os-heróis)
+- [As regiões](#as-regiões)
+- [Equipamentos](#equipamentos)
+- [A Vila](#a-vila)
+- [O Grande Sino](#o-grande-sino)
+- [Classes](#classes)
+- [Com o jogo fechado](#com-o-jogo-fechado)
+- [Diário, missões e conquistas](#diário-missões-e-conquistas)
+- [Depois do final](#depois-do-final)
+- [Controles e configurações](#controles-e-configurações)
+- [Perguntas comuns](#perguntas-comuns)
+
+## Primeiros minutos
+
+1. Bruna luta sozinha. Toque no monstro para ajudar.
+2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
+3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
+4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar e fica juntando ouro até você tocar em **Desafiar**.
+5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe.
+
+## Quando cada coisa abre
+
+| Recorde | O que abre |
+|---|---|
+| Nível 10 de um herói | A habilidade dele |
+| Andar 10 | Expedições, na Vila |
+| Andar 20 | Primeiro dueto |
+| Andar 30 | Grande Sino |
+| Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
+| Andar 60 | Segundo dueto |
+| Andar 70 | Visitas da mercadora |
+| Andar 100 | Promoção dos heróis |
+
+Recorde é o andar mais alto que você já alcançou, em qualquer subida.
+
+## A luta
+
+<p align="center"><img src="imagens/chefe.webp" width="260" alt="Luta contra o Wyrm Rubro: anel do compasso no centro, habilidades dos lados"></p>
+
+**O compasso.** Quando o inimigo aguenta mais que um instante, um anel se fecha sobre ele no tempo da música. Tocar na hora em que ele fecha vale 6 toques. Acertos seguidos montam uma sequência, que aumenta o dano até o dobro. Tocar cedo demais gasta aquele anel e zera a sequência.
+
+Bater sem parar também funciona, só não monta sequência.
+
+**As habilidades.** São os botões dos lados. Com o **Auto** ligado o grupo usa sozinho, com 70% da força, e guarda uma para interromper o chefe.
+
+**Os golpes dos chefes.** O chefe avisa 3 segundos antes. Acertar o anel ou usar qualquer habilidade interrompe o golpe e deixa o chefe atordoado, recebendo 50% mais dano. Sem reação, ele tira tempo do relógio, se protege, se cura ou atrasa suas habilidades.
+
+**Subindo ou Parado.** O botão mostra se o grupo avança sozinho. As setas ao lado do nome do andar voltam para andares já vencidos.
+
+## Os heróis
+
+Na aba Heróis você sobe os níveis. Tocar em um herói abre a ficha dele, com história, equipamento e classe.
+
+| Herói | Bônus fixo | Habilidade | O que ela faz |
+|---|---|---|---|
+| **Bruna**, a Guerreira | nenhum | Rufar | O grupo ataca duas vezes mais rápido por 8 s |
+| **Ravi**, o Arqueiro | +5% de crítico para o grupo | Nota certeira | 5 s de golpes críticos |
+| **Lúcia**, a Maga | +25% de dano contra chefes | Estilhaço | O alvo recebe 50% mais dano por 10 s |
+| **Tomé**, o Clérigo | +15% de dano para o grupo | Coro | Mais 8 s no relógio do chefe |
+| **Kira**, a Ladina | +20% de ouro por monstro | Dedo leve | O próximo monstro dá 10 vezes mais ouro |
+| **Ícaro**, o Paladino | +5 s no relógio do chefe | Alvorada | Um golpe que vale 30 s de dano |
+
+O dano de cada herói **dobra** nos níveis 25, 50 e 100, e a cada 25 níveis depois disso. A barrinha na lista mostra quanto falta.
+
+### Duetos
+
+<p align="center"><img src="imagens/herois.webp" width="260" alt="Aba Heróis, com os duetos escolhidos no topo e um herói por linha"></p>
+
+Escolha os pares na aba Heróis. Use a habilidade de um e, em até 8 segundos, a do outro: sai um terceiro golpe. Cada herói toca em um dueto só, e o arco branco no botão mostra o tempo que resta.
+
+| Dueto | Par | Efeito |
+|---|---|---|
+| Toque de avançar | Bruna e Ícaro | Golpe de 40 s de dano |
+| Roda de viola | Bruna e Ravi | +50% de dano por 10 s |
+| Chuva de vidro | Ravi e Lúcia | Atordoa por 15 s |
+| Missa de cristal | Lúcia e Tomé | +15 s no relógio do chefe |
+| Oferenda | Tomé e Kira | Os próximos 12 inimigos dão o dobro de ouro |
+| Pela porta da frente | Kira e Ícaro | Golpe de 20 s, e a espera das outras habilidades cai pela metade |
+
+O dueto afina com o uso, até ficar 60% mais forte.
+
+## As regiões
+
+| Região | Andares | Regra | O que fazer |
+|---|---|---|---|
+| Porão Úmido | 1 a 10 | Nenhuma | Aprender o compasso |
+| Salões Esquecidos | 11 a 25 | O inimigo some e volta desprevenido | Guardar as habilidades para a volta, quando ele recebe o dobro de dano |
+| Biblioteca Viva | 26 a 50 | O inimigo copia sua última habilidade | Acertar o anel ou usar outra habilidade para impedir |
+| Forja Rubra | 51 a 100 | O calor sobe e tira até 40% do dano | Acertar o anel e usar habilidades para esfriar |
+| Céu Partido | 101 em diante | Três sinos soltos | Tocar os sinos na ordem mostrada para dar um golpe forte |
+
+Em cada região há quatro **memórias** brilhando em andares fixos. Toque para recolher. Completar uma região dá um bônus permanente, e o mapa mostra as que ficaram para trás.
+
+O **mapa** abre pelo nome do andar, no topo da luta.
+
+<p align="center"><img src="imagens/mapa.webp" width="260" alt="Mapa da torre, com as regiões, os chefes vencidos e as memórias achadas"></p>
+
+## Equipamentos
+
+<p align="center"><img src="imagens/mochila.webp" width="260" alt="Mochila com peças Lendárias, Épicas e Raras e o botão Equipar melhores"></p>
+
+Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
+
+- **Arma:** aumenta o dano dele.
+- **Armadura:** também aumenta o dano dele, com metade da força da arma.
+- **Amuleto:** aumenta o ouro por monstro.
+
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +10.
+
+Equipamentos e fragmentos continuam com você depois do Sino.
+
+### Câmaras de equipamento
+
+<p align="center"><img src="imagens/camara.webp" width="260" alt="O Amolador na Câmara das armas, com a sequência de golpes à mostra"></p>
+
+Abrem no recorde 50, pelo mapa. São três portas, e você escolhe o tipo de peça que quer.
+
+| Porta | Guardião | Como ele luta |
+|---|---|---|
+| Armas | O Amolador | Bate em sequência, sem descanso |
+| Armaduras | A Couraça Oca | Recebe metade do dano até você defender uma sequência inteira |
+| Amuletos | O Penhorista | Mistura golpes falsos: na marca riscada, não toque |
+
+O guardião mostra os golpes antes de bater. Toque quando o anel fechar para defender. Usar uma habilidade cobre o golpe seguinte. O grupo começa com 6 de fôlego e perde 1 a cada golpe que passa.
+
+- Entrar pede uma **chave**, que só é gasta quando você vence.
+- Ganha-se uma chave por chefe vencido pela primeira vez, uma por viagem às Vilas mudas, e a mercadora vende outra.
+- A peça é Rara, Épica ou Lendária. A quinta vitória sem Lendário garante um.
+- Nível já vencido entrega a peça na hora, sem luta.
+
+## A Vila
+
+<p align="center"><img src="imagens/vila.webp" width="260" alt="A Vila, com as construções e a mercadora"></p>
+
+As seis construções rendem ouro o tempo todo. A primeira de cada tipo, e cada marco (25, 50, 100 e a cada 50), também ajuda o grupo:
+
+| Construção | Ajuda com |
+|---|---|
+| Fogueira | Ouro ganho enquanto você está fora |
+| Horta | Viagens mais rápidas |
+| Mina | Mais fragmentos |
+| Ferraria | Equipamentos mais fortes |
+| Mercado | Ouro por monstro |
+| Biblioteca | Habilidades que voltam mais rápido |
+
+### Expedições
+
+Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta com fragmentos e, às vezes, uma **lembrança**.
+
+| Destino | Duração | Chance de lembrança |
+|---|---|---|
+| Rio parado | 1 h | 15% |
+| Estrada dos sineiros | 4 h | 50% |
+| Vilas mudas | 8 h | Certa |
+
+Cada herói tem duas lembranças. Com as duas ele causa 25% mais dano, para sempre, e fica mais perto da promoção. O tempo passa com o jogo fechado, e quem volta espera por você sem prazo.
+
+### A mercadora
+
+<p align="center"><img src="imagens/mercadora.webp" width="260" alt="Quitéria e as ofertas da visita"></p>
+
+A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras por ouro.
+
+## O Grande Sino
+
+A partir do andar 30, tocar o Sino recomeça a subida em troca de **Ecos**.
+
+| Volta ao começo | Fica com você |
+|---|---|
+| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, classes, duetos e conquistas |
+
+Cada Eco já ganho aumenta dano e ouro, **mesmo depois de gasto**. Pode gastar sem medo.
+
+Os Ecos compram notas na **Partitura**, em quatro caminhos:
+
+- **Voz da torre:** dano, ouro e uma largada melhor. Ajuda qualquer jeito de jogar.
+- **Compasso:** para quem toca junto.
+- **Vigília:** para quem deixa o grupo lutar sozinho e fica muito tempo fora.
+- **Estrada:** viagens, fragmentos e itens.
+
+Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
+
+**O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
+
+## Classes
+
+Cada herói pode ser promovido uma vez, para sempre. A promoção pede as duas lembranças dele, recorde no andar 100 e 2.500 fragmentos.
+
+| Herói | Para quem toca | Para quem deixa lutando |
+|---|---|---|
+| Bruna | **Capitã:** o Rufar triplica o ritmo, e cada acerto o estica | **Sentinela:** o Rufar começa sozinho em toda luta de chefe |
+| Ravi | **Solista:** na Nota certeira, os acertos valem o dobro e a esticam | **Batedor:** o crítico do grupo sobe de 5% para 20% |
+| Lúcia | **Vidreira:** o Estilhaço dobra o dano e passa para o próximo inimigo | **Arcanista:** o bônus contra chefes sobe de 25% para 60% |
+| Tomé | **Mestre de coro:** o Coro também atordoa o chefe por 12 s | **Capelão:** o bônus de dano do grupo sobe de 15% para 45% |
+| Kira | **Gatuna:** o Dedo leve usado em um chefe rouba uma peça | **Negociante:** o ouro extra sobe de 20% para 50%, e Quitéria reserva uma peça a mais |
+| Ícaro | **Arauto:** a Alvorada vale o triplo se usada no compasso | **Estandarte:** o tempo extra contra chefes sobe de 5 s para 15 s |
+
+O caminho pode ser trocado de graça uma vez por subida.
+
+## Com o jogo fechado
+
+A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência). O ouro da luta entra pela metade, e o grupo não sobe de andar nem acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+
+## Diário, missões e conquistas
+
+O botão de pergaminho, no topo, abre o Diário:
+
+- **Missões:** sempre três ativas. O prêmio entra sozinho ao concluir.
+- **Memórias:** o que você já achou da história, com as lembranças, as conversas e as histórias da fogueira.
+- **Conquistas:** cada uma dá +1% de dano, para sempre.
+- **Números:** suas estatísticas.
+
+## Depois do final
+
+<details>
+<summary><strong>Contém spoiler da história.</strong> Toque para abrir.</summary>
+
+<br>
+
+A Regente é a chefe do andar 150 e de cada 50 andares depois dele. Cada vitória devolve a voz de um herói e dá +10% de dano, para sempre. Cada andar dela vale uma vez por subida. A sexta voz abre o final, e o jogo continua depois.
+
+Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, escolhidas na hora de tocar o Sino. Cada um tem três metas de andar, com prêmios permanentes.
+
+| Desafio | Regra | Prêmio por meta |
+|---|---|---|
+| Três vozes | Só Bruna, Ravi e Lúcia sobem | +10% de dano |
+| Sem solos | Ninguém usa habilidades nem duetos | Habilidades 5% mais rápidas |
+| Dobrado | Os chefes dão metade do tempo | +1 s contra chefes |
+| Mãos vazias | Equipamentos não valem | Equipamentos 10% mais fortes |
+| Longe de casa | A vila não constrói | +10% de ouro |
+| Primeira vez | Os Ecos não aumentam dano nem ouro | +5% de Ecos |
+
+</details>
+
+## Controles e configurações
+
+No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
+
+| Tecla | Ação |
+|---|---|
+| Espaço | Atacar |
+| Q, W, E, Z, X, C | Habilidades |
+| J, K, L | Sinos do Céu Partido |
+| 1 a 6 | Subir nível do herói |
+| B | Melhor compra |
+| H, V, M, S | Heróis, Vila, Mochila, Sino |
+| A | Mapa |
+| P | Câmaras de equipamento |
+| N | Mercadora |
+| D | Diário |
+| Esc | Fechar painel |
+
+Na engrenagem ficam o volume da música e dos efeitos, o nível dos efeitos visuais, a vibração, os números de dano, a notação dos números grandes e a cópia do progresso.
+
+## Perguntas comuns
+
+**Travei em um chefe. E agora?**
+Suba os heróis, equipe os melhores itens e guarde uma habilidade para interromper o golpe dele. Se já passou do andar 30 e o avanço ficou lento, é hora de tocar o Sino.
+
+**Dá para jogar sem som?**
+Dá. O anel segue no mesmo andamento com a música desligada.
+
+**O jogo está pesado ou esquentando o celular.**
+Em Configurações, mude os efeitos visuais para **Leve**.
+
+**Como levo o progresso para outro aparelho?**
+Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído.
+
+**Instalei no iPhone e o progresso sumiu.**
+No iPhone, o jogo instalado e o Safari guardam progressos separados. Abra o jogo no Safari, baixe a cópia e importe no jogo instalado.
+
+**Perdi tudo ao limpar o navegador.**
+O progresso fica só no aparelho, então a única volta é uma cópia baixada antes. Por isso vale guardar uma de vez em quando.

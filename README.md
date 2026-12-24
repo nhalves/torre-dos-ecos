@@ -1,29 +1,134 @@
-# 🗼 Torre dos Ecos
+<div align="center">
 
-Jogo idle/incremental de fantasia para o navegador, feito para o celular (tela vertical) e também jogável no PC. Funciona sem internet e pode ser instalado como app. Sem login, sem anúncios.
+<img src="public/icon.svg" width="96" alt="Ícone do Torre dos Ecos">
 
-**Jogar:** https://nhalves.github.io/torre-dos-ecos/
+# Torre dos Ecos
 
-## Como jogar
-- Seus heróis atacam sozinhos. **Toque no monstro** para causar dano extra.
-- Cada monstro derrotado dá **ouro**. A cada 10 monstros você sobe um andar; a cada 10 andares aparece um **chefe** com 30 s de tempo limite.
-- Gaste o ouro em **Heróis** (níveis e novos recrutas) e no **Acampamento** (ouro por segundo, mesmo parado).
-- Monstros deixam **equipamentos**: equipe na **Mochila**, desmonte os fracos em fragmentos e melhore os bons.
-- Ao chegar no andar 30, faça o **Prestígio (Eco)** na aba **Mais**: você recomeça mais forte, com Ecos permanentes.
-- Fechou o jogo? Ao voltar, você recebe os **ganhos offline** (até 8 h).
+**Um jogo idle de fantasia em que a música é a arma.**
+Seis heróis sobem a torre lutando sozinhos. Você toca no compasso, escolhe os caminhos e badala o Grande Sino para recomeçar mais forte.
 
-## Instalar no celular
-- **Android (Chrome):** abra o link acima, vá em **Mais → Instalar o jogo** (ou no menu ⋮ → *Instalar app* / *Adicionar à tela inicial*).
-- **iPhone (Safari):** toque em **Compartilhar** → *Adicionar à Tela de Início*.
+### [▶ Jogar agora no navegador](https://nhalves.github.io/torre-dos-ecos/)
 
-Depois da primeira abertura, o jogo funciona offline. O progresso fica salvo no próprio aparelho. Para levar o save para outro aparelho, use **Configurações → Baixar cópia** e, no outro, **Importar save**.
+Grátis, sem cadastro, sem anúncios. Funciona no celular e no computador, até sem internet.
 
-## Desenvolvimento
+[Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)
+
+</div>
+
+![Tela do computador: o grupo enfrenta o Wyrm Rubro no andar 90, com missões e mapa à esquerda e a lista de heróis à direita](docs/imagens/computador.webp)
+
+## A história
+
+Na noite em que o Grande Sino rachou, os sons da cidade foram embora. A marcha dos soldados, o assobio na janela, a canção no meio da nota: tudo ficou preso no alto da torre. Os ecos que sobraram vestiram o que acharam pelo caminho e viraram monstros.
+
+Bruna sobe primeiro. Lá em cima, alguém já sabe o nome dela.
+
+## Como é jogar
+
+<p align="center"><img width="300" src="docs/imagens/luta.webp" alt="Animação de uma luta: Lúcia e Ravi usam suas habilidades, tocam o dueto Chuva de vidro e derrubam o Wyrm Rubro"></p>
+
+**O grupo luta sozinho.** Cada monstro vencido dá ouro, e o ouro compra níveis, heróis novos e construções na vila.
+
+**Você entra no ritmo.** Um anel se fecha sobre o inimigo no tempo da música. Tocar na hora certa vale 6 toques, monta sequência e interrompe os golpes dos chefes.
+
+**Os heróis combinam.** Cada um tem uma habilidade, e certos pares tocam duetos: dois golpes que viram um terceiro.
+
+**O Sino recomeça tudo.** A partir do andar 30, tocar o Sino troca a subida por Ecos, um bônus permanente. O grupo que você deixou para trás volta como eco e luta ao seu lado.
+
+**Fechou? Continua rendendo.** A vila e o grupo juntam ouro por até 8 horas, e quem voltou de viagem tem história para contar.
+
+### Comece em três passos
+
+1. [Abra o jogo](https://nhalves.github.io/torre-dos-ecos/) e toque no monstro para ajudar a Bruna.
+2. Gaste o ouro no botão dourado **Melhor compra**, que sempre aponta o que rende mais.
+3. No andar 10, vença o Rei Sapo antes de o tempo acabar. No 30, toque o Sino.
+
+O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs/GUIA.md) explica cada sistema.
+
+## O que tem na torre
+
+| O quê | Como é |
+|---|---|
+| **5 regiões** | Do Porão Úmido ao Céu Partido, cada uma com cenário, trilha, monstros e uma regra própria de luta |
+| **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
+| **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
+| **25 monstros e 10 chefes** | Os chefes anunciam o golpe, e dá para interromper |
+| **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
+| **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
+| **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
+| **História com final** | 20 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
+
+<table>
+<tr>
+<td><img src="docs/imagens/biblioteca.webp" alt="Luta na Biblioteca Viva contra o Pergaminho Vivo"></td>
+<td><img src="docs/imagens/ceu.webp" alt="Luta no Céu Partido, com os três sinos para tocar"></td>
+<td><img src="docs/imagens/camara.webp" alt="Câmara das armas: O Amolador mostra a sequência de golpes"></td>
+</tr>
+<tr>
+<td align="center">Biblioteca Viva</td>
+<td align="center">Céu Partido</td>
+<td align="center">Câmara das armas</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/vila.webp" alt="A Vila à noite, com as seis construções e a carroça da mercadora"></td>
+<td><img src="docs/imagens/classe.webp" alt="Promoção da Kira: Gatuna ou Negociante"></td>
+<td><img src="docs/imagens/sino.webp" alt="O Grande Sino e a partitura com os caminhos de bônus"></td>
+</tr>
+<tr>
+<td align="center">Vila</td>
+<td align="center">Classes</td>
+<td align="center">Grande Sino</td>
+</tr>
+</table>
+
+## Instalar como app
+
+O jogo abre direto no navegador, mas instalado ele roda em tela cheia e protege melhor o progresso. Depois da primeira abertura, funciona sem internet.
+
+- **Android (Chrome):** menu ⋮, depois *Instalar app* ou *Adicionar à tela inicial*.
+- **iPhone (Safari):** botão Compartilhar, depois *Adicionar à Tela de Início*.
+- **Computador (Chrome ou Edge):** ícone de instalar na barra de endereço.
+
+> [!IMPORTANT]
+> No iPhone, o jogo instalado tem um progresso separado do Safari. Se você já começou a jogar, baixe a cópia antes e importe no jogo instalado.
+
+## Seu progresso
+
+O progresso fica salvo no próprio aparelho, sozinho, a cada 10 segundos. Não existe conta nem servidor: limpar os dados do navegador apaga o jogo.
+
+Em **Configurações** (a engrenagem no topo) dá para **Baixar cópia** e, em outro aparelho ou navegador, **Importar save**. Vale baixar uma cópia de vez em quando.
+
+## Rodar no seu computador
+
+Precisa do [Node.js](https://nodejs.org/) 22.
+
 ```bash
+git clone https://github.com/nhalves/torre-dos-ecos.git
+cd torre-dos-ecos
 npm install
-npm run dev      # servidor local (use: npm run dev -- --host para abrir no celular pela rede Wi-Fi)
-npm test         # testes da lógica (inclui a simulação de balanceamento)
-npm run build    # build de produção em dist/
+npm run dev
 ```
 
-Regras do jogo em [`docs/GDD.md`](docs/GDD.md), plano em [`docs/PLANO.md`](docs/PLANO.md) e decisões em [`docs/DECISOES.md`](docs/DECISOES.md).
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Abre o jogo em modo de desenvolvimento (`npm run dev -- --host` para testar no celular pela rede Wi-Fi) |
+| `npm test` | Roda os testes das regras, incluindo a simulação de ritmo |
+| `npm run build` | Confere os tipos e gera a versão final em `dist/` |
+| `npm run preview` | Serve a versão final para conferir |
+
+Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são desenhados por código, e a trilha é tocada na hora pelo navegador, sem nenhum arquivo de áudio.
+
+## Documentação
+
+| Documento | Para quem |
+|---|---|
+| [Guia do jogador](docs/GUIA.md) | Quem está jogando e quer entender cada sistema |
+| [Novidades](CHANGELOG.md) | O que mudou em cada versão |
+| [Regras do jogo](docs/GDD.md) | Todos os números e fórmulas |
+| [Arquitetura](docs/ARQUITETURA.md) | Quem vai mexer no código |
+| [Decisões](docs/DECISOES.md) | Por que cada coisa ficou do jeito que está |
+| [Plano](docs/PLANO.md) | As etapas da construção, da primeira fase até hoje |
+
+## Problemas e ideias
+
+Achou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/nhalves/torre-dos-ecos/issues) contando o que aconteceu, em qual aparelho e navegador. A versão do jogo aparece no fim das Configurações.
