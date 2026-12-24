@@ -307,10 +307,10 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **As frases novas mexem no lugar, e não só no número.** Cada uma pede uma vizinhança diferente. As constantes foram acertadas até pautas com pausa e sem pausa empatarem no topo, sem nenhuma frase presente em todas.
 - **O Passo dobrado ganhou teto de seis compassos.** Com o Tinido, uma pauta de sete Passos seria a melhor do jogo.
 - **Do 950 em diante, duplas em vez de sorteio.** Cada concerto junta duas plateias conhecidas, com o primeiro pedido de cada uma. A pessoa reconhece quem é e já sabe o que quer. Ficaram de fora só as duas duplas com pedidos que não cabem na mesma pauta.
-- **Uma frase por dupla, em seis andares.** Espalhar as últimas seis entre o 950 e o 1200 leva a novidade até perto da hora 47 de jogo.
+- **Uma frase por dupla, em seis andares.** Espalhar as últimas seis entre o 950 e o 1200 leva a novidade até perto da hora 45 de jogo.
 - **O final usa a pauta que venceu o andar 900.** É a música da pessoa, tocada inteira. Vencer a cidade outra vez troca a música.
 - **O prêmio do final é ritmo de afinação.** Com 24 frases há 96 pontos de afinação a ganhar, e um por bis seria pouco.
 - **A cena da praça conta pelo relógio, e não pelo som.** Com a música desligada ela anda igual.
 - **Código de amigo versão 2:** um byte por compasso logo depois da parte fixa. Quem ainda não escreve continua mandando a versão 1, e as duas são lidas.
-- **Ritmo**, em duas partidas simuladas: andar 900 por volta de 34 h, 950 na 36ª e 1000 entre 38 e 39 h. O andar por hora segue o da 4.0.
+- **Ritmo**, em duas partidas simuladas: andar 900 por volta de 34 h, 950 na 36ª, 1000 entre 38 e 39 h e 1200 por volta de 45 h. O andar por hora segue o da 4.0.
 - Save versão 23: campos `daCidade`, as 12 frases e a música dos amigos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v23`.
