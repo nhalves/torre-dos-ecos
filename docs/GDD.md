@@ -60,6 +60,20 @@
 
 No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda uma para interromper o golpe.
 
+### 5.2.1 Duetos
+Abrem no recorde 20 (uma vaga) e 60 (duas). Usar as habilidades dos dois heróis do par em até 8 s soma um golpe. Cada herói toca em um dueto só.
+
+| Dueto | Par | Efeito |
+|---|---|---|
+| Toque de avançar | Bruna e Ícaro | Golpe de 40 s de dano |
+| Roda de viola | Bruna e Ravi | +50% de dano por 10 s |
+| Chuva de vidro | Ravi e Lúcia | Atordoa por 15 s (+50% de dano) |
+| Missa de cristal | Lúcia e Tomé | +15 s no relógio do chefe; fora de chefe, golpe de 15 s |
+| Oferenda | Tomé e Kira | Próximos 12 inimigos dão 2× o ouro |
+| Pela porta da frente | Kira e Ícaro | Golpe de 20 s; recargas dos outros caem pela metade |
+
+A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
+
 ### 5.3 Golpes dos chefes
 - Aos 6 s, e depois a cada 10 s, o chefe anuncia um golpe por 3 s. Um acerto no compasso ou qualquer habilidade interrompe e atordoa o chefe por 3 s (+50% de dano).
 - Sem reação: engolir (−3 s no relógio), escudo (metade do dano por 4 s), cura (6% da vida) ou silêncio (+8 s em todas as recargas).

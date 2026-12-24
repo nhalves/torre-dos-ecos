@@ -6,8 +6,10 @@ import { useFormato } from '../components/useFormato';
 import { AVISO_GOLPE_S, MONSTROS_POR_ANDAR, SEGUNDOS_CORO } from '../game/config';
 import { compassoAtivo } from '../game/compasso';
 import { IDS_HEROIS } from '../game/data/herois';
+import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
+import { esperandoResposta } from '../game/duetos';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
 import { podeUsarHabilidade } from '../game/habilidades';
@@ -36,6 +38,7 @@ function dica(s: GameState): string | null {
   if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão ao lado';
+  if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && regraDoAndar(s.andarAtual) === 'melodia') return 'Toque os sinos na ordem das notas';
   if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
@@ -259,6 +262,24 @@ export function Cena() {
             luz.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.15 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => luz.remove();
           }
         }
+      } else if (e.tipo === 'dueto') {
+        const { palco: q, esc: k, x0, y0, w, placar } = medidas.current;
+        const c = centro();
+        const { nome, par } = DUETO_POR_ID[e.id];
+        const y = y0 + (q.chao - q.tamHeroi * 0.7) * k;
+        for (const id of par) {
+          const x = x0 + q.herois[id] * k;
+          p.explosao(x, y, COR_HEROI[id], 26, 1.4);
+          for (let i = 0; i < 5; i++) p.golpe(x, y, c.x + (i - 2) * 16, c.y + (i % 2) * 22, COR_HEROI[id], () => p.explosao(c.x, c.y, COR_HEROI[id], 9, 1.5));
+          caixa.current
+            ?.querySelector(`[data-heroi="${id}"]`)
+            ?.animate([{ transform: 'none' }, { transform: 'translateY(-34%) scale(1.22)', offset: 0.4, filter: 'brightness(2)' }, { transform: 'none' }], { duration: 760, easing: 'ease-out' });
+        }
+        // em tela baixa, sem subir por cima do placar
+        const alto = Math.max(placar + 62, c.y - 74);
+        flutuarRef.current(nome, w / 2, alto, 'grito nome-dueto');
+        if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, Math.max(c.y, alto + 48), 'perfeito grito');
+        if (!leveRef.current) sacudir(13);
       } else if (e.tipo === 'golpeInterrompido') {
         const c = centro();
         p.explosao(c.x, c.y, '#9ff0c8', 40, 1.8);

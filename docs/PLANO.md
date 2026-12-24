@@ -22,3 +22,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **Etapa 5 — Longo prazo.** O grupo da última subida volta como eco e luta junto até perto de onde parou; expedições de 1, 4 e 8 horas com fragmentos e 12 lembranças dos heróis.
 - [x] **2.1 — Consertos e Sino justo.** Efeito real das compras do Sino, telas de notebook e celular, mochila que não perde Épico nem Lendário, cópia do save em arquivo, convite para instalar e acessibilidade dos painéis.
 - [x] **2.2 — Partitura do Sino e Vila útil.** Quatro caminhos de bônus com solos, Eco gasto que continua valendo, refazer uma vez por subida e construções que ajudam o grupo.
+- [x] **2.3 — Duetos.** Seis pares de heróis com golpe combinado, escolha na aba Heróis e afinação permanente.

@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 7;
+export const VERSAO_SAVE = 8;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -61,6 +61,21 @@ export const MULT_DEDO_LEVE = 10;
 export const SEGUNDOS_ALVORADA = 30;
 export const SEGUNDOS_CORO = 8;
 export const AUTO_TEMPO_MONSTRO_S = 3; // no automático, só gasta em monstro que aguenta mais que isso
+
+// ---- Duetos ----
+export const ANDARES_DUETO = [20, 60]; // recorde que abre cada vaga
+export const DEIXA_S = 8; // tempo para o parceiro responder
+export const AFINACAO_VEZES = [10, 40, 120, 300]; // vezes tocadas para cada nível
+export const BONUS_AFINACAO = 0.15;
+export const SEGUNDOS_AVANCAR = 40;
+export const SEGUNDOS_RODA = 10;
+export const MULT_RODA = 1.5;
+export const SEGUNDOS_VIDRO = 15;
+export const SEGUNDOS_MISSA = 15;
+export const MONSTROS_OFERENDA = 12;
+export const MULT_OFERENDA = 2;
+export const SEGUNDOS_PORTA = 20;
+export const RECARGA_PORTA = 0.5;
 
 // ---- Golpes dos chefes ----
 export const PRIMEIRO_GOLPE_S = 6;

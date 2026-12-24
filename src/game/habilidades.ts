@@ -2,19 +2,23 @@ import {
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
   BONUS_RONDA,
+  DEIXA_S,
   MEMORIA_BONUS_RECARGA,
   MULT_ATORDOADO,
   MULT_CRITICO,
   MULT_DEDO_LEVE,
   MULT_ESCUDO,
   MULT_ESTILHACO,
+  MULT_RODA,
   MULT_RUFAR,
   NIVEL_HABILIDADE,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
 } from './config';
+import { DUETO_POR_ID } from './data/duetos';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
+import { afinacao, duetoDoHeroi, esperandoResposta, tocarDueto } from './duetos';
 import { dpsDoEco } from './ecoAnterior';
 import { calcularDPS, chanceCritico, lutando } from './herois';
 import { regiaoCompleta } from './memorias';
@@ -29,7 +33,8 @@ export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
   if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
-  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null) return false;
+  // fora de chefe, o Coro só serve para completar um dueto
+  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id)) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
 
@@ -42,7 +47,7 @@ export function multAlvo(s: GameState): number {
 /** Dano por segundo do grupo neste instante, com habilidades e golpes do chefe. */
 export function dpsEfetivo(s: GameState): number {
   const c = s.combate;
-  const rufar = c.rufar > 0 ? MULT_RUFAR : 1;
+  const rufar = (c.rufar > 0 ? MULT_RUFAR : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? MULT_CRITICO / (1 + chanceCritico(s) * (MULT_CRITICO - 1)) : 1;
   return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1);
@@ -94,19 +99,42 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       break;
   }
   eventos.push({ tipo: 'habilidade', id, dano });
+  responderDueto(s, id, forca, eventos);
   comecarCopia(s, id, eventos);
 }
 
+/** Se o parceiro acabou de tocar, sai o dueto; se não, a habilidade fica como deixa para ele. */
+function responderDueto(s: GameState, id: HeroiId, forca: number, eventos: EventoJogo[]): void {
+  const c = s.combate;
+  const d = duetoDoHeroi(s, id);
+  if (!d) return;
+  if (c.deixas[d.parceiro] <= 0) {
+    c.deixas[id] = DEIXA_S;
+    return;
+  }
+  c.deixas[id] = c.deixas[d.parceiro] = 0;
+  const antes = afinacao(s, d.dueto.id);
+  const segundos = tocarDueto(s, d.dueto.id, forca);
+  const dano = calcularDPS(s, c.chefeTempoRestante !== null) * segundos * multAlvo(s);
+  c.hp = Math.max(0, c.hp - dano);
+  eventos.push({ tipo: 'dueto', id: d.dueto.id, dano, afinou: afinacao(s, d.dueto.id) > antes });
+}
+
 /**
- * Escolha do modo automático. Contra chefes guarda sempre uma para interromper o golpe;
+ * Escolha do modo automático. Responde à deixa de um dueto antes de tudo. Contra chefes guarda sempre uma para interromper o golpe;
  * em monstros comuns só gasta as de dano, e só se a luta for demorada.
  */
 export function escolherAutomatica(s: GameState): HeroiId | null {
   if (!s.configuracoes.habilidadesAuto) return null;
   const prontas = IDS_HEROIS.filter((id) => podeUsarHabilidade(s, id));
   if (prontas.length === 0) return null;
+  const resposta = prontas.find((id) => esperandoResposta(s, id));
+  if (resposta) return resposta;
+  // com os dois prontos, começa o dueto
+  const par = s.duetos.map((d) => DUETO_POR_ID[d].par).find((p) => p.every((id) => prontas.includes(id)));
+  if (par && s.combate.chefeTempoRestante !== null) return par[0];
   if (s.combate.chefeTempoRestante !== null) return s.combate.aviso > 0 || prontas.length > 1 ? prontas[0] : null;
   if (s.combate.aviso > 0) return prontas[0]; // cópia em andamento
   if (s.combate.hpMax < (calcularDPS(s) + dpsDoEco(s)) * AUTO_TEMPO_MONSTRO_S) return null;
-  return prontas.find((id) => HABILIDADES[id].duracaoS > 0) ?? null;
+  return par?.[0] ?? prontas.find((id) => HABILIDADES[id].duracaoS > 0) ?? null;
 }

@@ -1698,3 +1698,123 @@
   opacity: 0;
   cursor: pointer;
 }
+
+/* ---------- Duetos ---------- */
+.faixa-duetos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--raio);
+  background: var(--fundo-2);
+  text-align: left;
+}
+
+.faixa-duetos.falta {
+  box-shadow: inset 0 0 0 2px var(--eco);
+}
+
+.faixa-dueto {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.faixa-duetos strong,
+.faixa-duetos small {
+  display: block;
+  line-height: 1.2;
+}
+
+.faixa-duetos small {
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.par {
+  display: flex;
+  flex: none;
+}
+
+.par img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--fundo-3);
+  box-shadow: 0 0 0 2px var(--fundo-2);
+}
+
+.par img + img {
+  margin-left: -11px;
+}
+
+.par.grande img {
+  width: 50px;
+  height: 50px;
+}
+
+.dueto {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--raio);
+  background: var(--fundo-3);
+}
+
+.dueto.escolhido {
+  box-shadow: inset 0 0 0 2px var(--eco);
+}
+
+.dueto.ausente .par {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.dueto p {
+  margin: 0;
+}
+
+.dueto h3 {
+  margin: 0;
+  font: 600 23px/1.05 var(--titulo);
+}
+
+.dueto-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dueto-topo .botao {
+  flex: none;
+}
+
+.dueto-efeito {
+  font-weight: 700;
+}
+
+.dueto-afinacao {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.afinacao-notas {
+  display: flex;
+  gap: 4px;
+}
+
+.afinacao-notas i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--texto-2);
+}
+
+.afinacao-notas i.acesa {
+  background: var(--eco);
+  box-shadow: none;
+}

@@ -8,8 +8,10 @@ import { MARCOS_HEROI } from '../game/config';
 import { HEROIS } from '../game/data/herois';
 import { calcularDPS, danoHeroi, lutando, multDanoGlobal, ofertaHeroi } from '../game/herois';
 import { formatarTempo } from '../game/format';
+import { velocidadeViagem } from '../game/vila';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { FaixaDuetos } from './Duetos';
 import { FichaHeroi } from './FichaHeroi';
 
 export function TelaHerois() {
@@ -30,6 +32,7 @@ export function TelaHerois() {
           <strong className="numero-forte">{fmt(calcularDPS(estado))}</strong> <span className="texto-2">de dano/s</span>
         </span>
       </div>
+      <FaixaDuetos />
       <SeletorCompra />
       <div className="lista-herois">
         {HEROIS.map((h) => {
@@ -60,7 +63,7 @@ export function TelaHerois() {
                   </span>
                   <span className="heroi-dano">
                     {viagem ? (
-                      <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta))}` : 'Voltou para a Vila'}</span>
+                      <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado)))}` : 'Voltou para a Vila'}</span>
                     ) : nivel > 0 ? (
                       <>
                         {fmt(danoHeroi(estado, h.id) * mult)}/s <em>{Math.round(parte * 100)}%</em>

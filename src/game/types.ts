@@ -7,6 +7,7 @@ export type NoEcoId =
   | 'pulso' | 'embalo' | 'ouvido' | 'notaCheia'
   | 'paciencia' | 'sonho' | 'maoFirme' | 'ronda'
   | 'sorte' | 'bagagem' | 'passoLeve' | 'caravana';
+export type DuetoId = 'avancar' | 'roda' | 'vidro' | 'missa' | 'oferenda' | 'porta';
 export type DestinoId = 'rio' | 'estrada' | 'vilas';
 export type Raridade = (typeof RARIDADES)[number];
 export type Slot = 'arma' | 'armadura' | 'amuleto';
@@ -120,6 +121,10 @@ export interface Combate {
   certeira: number;
   estilhaco: number;
   dedoLeve: number; // multiplicador de ouro do próximo monstro (0 = nada)
+  // duetos
+  deixas: Record<HeroiId, number>; // segundos que o parceiro ainda tem para responder
+  roda: number; // segundos de dano aumentado (Roda de viola)
+  oferenda: number; // inimigos que ainda dão ouro a mais
   // golpe do chefe
   golpeEm: number; // segundos até o próximo anúncio
   aviso: number; // segundos que restam para interromper (0 = nada anunciado)
@@ -155,6 +160,8 @@ export interface GameState {
   memorias: string[]; // fragmentos de história achados
   cenas: string[]; // encontros com a Regente já vistos
   expedicoes: Expedicao[];
+  duetos: DuetoId[]; // escolhidos, do mais antigo ao mais novo
+  duetosTocados: Record<DuetoId, number>;
   lembrancas: string[]; // o que os heróis acharam fora da torre
   ecoAnterior: EcoAnterior;
   estatisticas: Estatisticas;
@@ -172,6 +179,7 @@ export type EventoJogo =
   | { tipo: 'drop'; item: Item; desmontadoAuto: boolean }
   | { tipo: 'chefeFalhou'; andar: number }
   | { tipo: 'habilidade'; id: HeroiId; dano: number }
+  | { tipo: 'dueto'; id: DuetoId; dano: number; afinou: boolean }
   | { tipo: 'golpeAnunciado' }
   | { tipo: 'golpeInterrompido' }
   | { tipo: 'golpeAcertou'; golpe: GolpeId }

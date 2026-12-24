@@ -8,6 +8,7 @@ import {
   MAX_ABATES_POR_PASSO,
   MONSTROS_POR_ANDAR,
   MULT_CRITICO,
+  MULT_OFERENDA,
   NOTA_CHEIA_A_CADA,
   PRIMEIRO_GOLPE_S,
   RONDA_ESPERA_S,
@@ -60,8 +61,9 @@ function irParaAndar(s: GameState, andar: number, eventos: EventoJogo[]): void {
 
 function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   const chefe = s.combate.chefeTempoRestante !== null;
-  const ouro = ouroInimigo(s, s.andarAtual, chefe) * Math.max(1, s.combate.dedoLeve);
+  const ouro = ouroInimigo(s, s.andarAtual, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1);
   s.combate.dedoLeve = 0;
+  if (s.combate.oferenda > 0) s.combate.oferenda--;
   ganharOuro(s, ouro);
   s.estatisticas.monstrosDerrotados++;
   eventos.push({ tipo: 'abate', chefe, ouro });
@@ -117,11 +119,12 @@ function acertarGolpe(s: GameState, eventos: EventoJogo[]): void {
 }
 
 /** Contadores que mudam o dano: a simulação nunca passa por cima do fim de um deles. */
-const DURACOES = ['rufar', 'certeira', 'estilhaco', 'escudo', 'atordoado'] as const;
+const DURACOES = ['rufar', 'certeira', 'estilhaco', 'roda', 'escudo', 'atordoado'] as const;
 
 /** Avança o combate automático `dt` segundos (rascunho mutável). */
 export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[]): void {
   for (const id of IDS_HEROIS) s.recargas[id] = Math.max(0, s.recargas[id] - dt);
+  for (const id of IDS_HEROIS) s.combate.deixas[id] = Math.max(0, s.combate.deixas[id] - dt);
   s.combate.sequenciaTempo = Math.max(0, s.combate.sequenciaTempo - dt);
   if (s.combate.sequenciaTempo <= 0) s.combate.sequencia = 0;
 

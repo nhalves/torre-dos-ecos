@@ -4,6 +4,8 @@ import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, 
 import { compassoAtivo } from '../game/compasso';
 import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
+import { DUETO_POR_ID } from '../game/data/duetos';
+import { alternarDueto } from '../game/duetos';
 import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { HEROI_POR_ID } from '../game/data/herois';
@@ -20,7 +22,7 @@ import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, DestinoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import type { ConstrucaoId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -76,6 +78,7 @@ interface StoreJogo {
   animandoPrestigio: boolean;
   prestigiar: () => void;
   comprarNo: (id: NoEcoId) => void;
+  alternarDueto: (id: DuetoId) => void;
   refazerPartitura: () => void;
   ganhosOffline: GanhosOffline | null;
   coletarOffline: () => void;
@@ -187,6 +190,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const depois = comprarNo(antes, id);
     if (depois !== antes) emitir({ tipo: 'compra' });
     aplicar(depois);
+  },
+  alternarDueto: (id) => {
+    aplicar(alternarDueto(get().estado, id));
+    get().salvar();
   },
   refazerPartitura: () => aplicar(refazerPartitura(get().estado)),
   ganhosOffline: ganhosIniciais && ganhosIniciais.segundosFora >= OFFLINE_MIN_S_JANELA ? ganhosIniciais : null,
@@ -358,6 +365,10 @@ function processarEventos(eventos: EventoJogo[]): void {
     emitir(e);
     if (e.tipo === 'abate' && e.chefe) vibrarSeLigado([40, 40, 80]);
     if (e.tipo === 'golpeAnunciado') vibrarSeLigado([30, 50, 30]);
+    if (e.tipo === 'dueto') {
+      vibrarSeLigado([25, 40, 90]);
+      if (e.afinou) avisar(`${DUETO_POR_ID[e.id].nome} ficou mais afinado: efeito mais forte`, 'bom', { icone: 'nota' });
+    }
     if (e.tipo === 'golpeInterrompido') vibrarSeLigado(60);
     if (e.tipo === 'drop' && e.item.raridade === 'lendario') vibrarSeLigado([80, 60, 160]);
     if (e.tipo === 'memoria' || e.tipo === 'cena') {

@@ -1,4 +1,5 @@
 import { IDS_HEROIS } from '../game/data/herois';
+import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
 import type { GameState, HeroiId } from '../game/types';
 import { temaDoAndar } from '../game/monstros';
@@ -159,6 +160,15 @@ function tocarEfeito(e: EventoCena): void {
       if (e.id === 'icaro') badalada(ctx, d, t + 0.2, 147, 0.7, 3);
       if (e.id === 'bruna') for (let i = 0; i < 6; i++) tambor(ctx, d, t + i * 0.07, 0.4 + i * 0.12, 70);
       break;
+    case 'dueto': {
+      // primeiro um, depois os dois juntos
+      const [a, b] = DUETO_POR_ID[e.id].par;
+      apresentar(ctx, d, b, t + 0.12, 0.09);
+      apresentar(ctx, d, a, t + 0.48, 0.07);
+      apresentar(ctx, d, b, t + 0.48, 0.07);
+      badalada(ctx, d, t + 0.8, 220, 0.5, 2.5);
+      break;
+    }
     case 'golpeAnunciado':
       trombeta(ctx, d, 41, t, 0.5, 1.5);
       trombeta(ctx, d, 42, t + 0.02, 0.5, 1.2);

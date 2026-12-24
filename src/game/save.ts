@@ -1,11 +1,12 @@
-import { MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
+import { ANDARES_DUETO, MELODIA_NOTAS, SINOS_MELODIA, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { RARIDADES } from './config';
+import { DUETO_POR_ID, DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { NOS_ECO } from './data/arvore';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { hpInimigo } from './monstros';
-import type { Expedicao, GameState, Item } from './types';
+import type { DuetoId, Expedicao, GameState, Item } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -44,6 +45,16 @@ function expedicoesValidas(fonte: unknown[]): Expedicao[] {
   return r;
 }
 
+/** No máximo dois, sem herói repetido. */
+function duetosValidos(fonte: unknown[]): DuetoId[] {
+  const r: DuetoId[] = [];
+  for (const d of DUETOS) {
+    const ocupado = r.some((x) => DUETO_POR_ID[x].par.some((h) => d.par.includes(h)));
+    if (fonte.includes(d.id) && !ocupado && r.length < ANDARES_DUETO.length) r.push(d.id);
+  }
+  return r;
+}
+
 /**
  * Copia de `fonte` apenas os campos que existem no `padrao` com o mesmo tipo.
  * Números inválidos (NaN, Infinity, negativos) ficam com o valor padrão.
@@ -67,6 +78,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
     if (chave === 'lembrancas') return LEMBRANCAS.map((l) => l.id).filter((id) => fonte.includes(id));
     if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
+    if (chave === 'duetos') return duetosValidos(fonte);
     if (chave === 'expedicoes') return expedicoesValidas(fonte);
     if (chave === 'herois') return IDS_HEROIS.filter((id) => fonte.includes(id)); // grupo do eco anterior
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
@@ -101,6 +113,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   5: (s) => s,
   // v7: Partitura do Sino (as seis notas antigas mantêm id, nível e custo; as novas começam em 0)
   6: (s) => s,
+  // v8: duetos (só campos novos)
+  7: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

@@ -1597,3 +1597,37 @@ body:has(.painel) .app .toasts {
 .modal:focus {
   outline: none;
 }
+
+/* ---------- Duetos ---------- */
+/* o arco em volta do botão mostra quanto tempo o par ainda tem para responder */
+.deixa {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: conic-gradient(#fff var(--resta), rgba(255, 255, 255, 0.18) 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  pointer-events: none;
+}
+
+.habilidade.com-deixa {
+  z-index: 1;
+  animation: deixa-pulsa 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes deixa-pulsa {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.dano.nome-dueto {
+  max-width: calc(100% - 24px);
+  font-size: 34px;
+  color: #ffe9a3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habilidade.com-deixa {
+    animation: none;
+  }
+}

@@ -141,3 +141,12 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - Horta e Passo leve mudam a velocidade do tempo de viagem, não a duração gravada, para o save continuar igual.
 - "Melhor compra" pode sugerir ir direto ao próximo marco de uma construção. A simulação passou a usar essa mesma sugestão; com ela, a 1ª subida leva uns 36 min até o andar 30 (a 2.1, medida do mesmo jeito, 35 min), e a meta do teste virou 30–50 min.
 - Save versão 7: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v7`.
+
+## Versão 2.3 — Duetos
+- Seis pares fixos, cada herói em dois deles. Com duas vagas (recorde 20 e 60) e cada herói tocando em um só, escolher um par sempre tira outro.
+- Não há botão novo: o dueto sai ao usar a habilidade do segundo herói em até 8 s. O arco branco no botão mostra o tempo que resta.
+- Força medida em 20 min de luta: os golpes somam de 5% a 29% de dano em monstro comum. A Oferenda começou com 15 inimigos a 3× o ouro e passava longe dos outros nas 10 subidas simuladas; ficou em 12 inimigos a 2×.
+- Com dueto escolhido, Tomé pode usar o Coro fora de chefe para completar o par.
+- No Auto, quem tem o par esperando responde primeiro, com a mesma força reduzida das habilidades automáticas.
+- Afinação: 10, 40, 120 e 300 vezes tocado, +15% de efeito em cada nível, para sempre.
+- Save versão 8: só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v8`.
