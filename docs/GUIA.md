@@ -24,7 +24,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 1. Bruna luta sozinha. Toque no monstro para ajudar.
 2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
 3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
-4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar e junta ouro e tenta de novo sozinho quando fica mais forte.
+4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte.
 5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe.
 
 ## Quando cada coisa abre
