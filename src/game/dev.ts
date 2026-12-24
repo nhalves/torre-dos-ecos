@@ -1,6 +1,9 @@
 // Ferramentas do painel dev (escondido: 7 toques na versão, em Configurações).
 import { sairDaCamara } from './camaras';
 import { iniciarInimigo } from './combate';
+import { ANDAR_PROMOCAO, FRAGMENTOS_PROMOCAO } from './config';
+import { IDS_HEROIS } from './data/herois';
+import { LEMBRANCAS } from './data/viagens';
 import { clonarEstado } from './estado';
 import { gerarItem, receberItem, type Rng } from './itens';
 import { chegarMercador } from './mercador';
@@ -38,6 +41,16 @@ export function devFragmentos(estado: GameState, n: number): GameState {
 export function devChaves(estado: GameState, n: number): GameState {
   const s = clonarEstado(estado);
   s.camaras.chaves += n;
+  return s;
+}
+
+/** Tudo que as promoções pedem. */
+export function devPromocoes(estado: GameState): GameState {
+  const s = clonarEstado(estado);
+  s.lembrancas = LEMBRANCAS.map((l) => l.id);
+  s.fragmentos += FRAGMENTOS_PROMOCAO * 6;
+  s.estatisticas.andarMaxHistorico = Math.max(s.estatisticas.andarMaxHistorico, ANDAR_PROMOCAO);
+  for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   return s;
 }
 

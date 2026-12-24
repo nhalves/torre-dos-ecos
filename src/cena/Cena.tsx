@@ -10,6 +10,7 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { CAMARA_POR_PORTA } from '../game/data/camaras';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
 import { proximaMeta } from '../game/desafios';
+import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
 import { EFEITO_GOLPE, TEMAS } from '../game/data/temas';
@@ -31,6 +32,7 @@ import { useModoLeve } from './hooks';
 import { Particulas } from './particulas';
 import { AnuncioRegiao, BrilhoMemoria, Clima, Sinos, SituacaoRegra } from './Regra';
 import { ALTURA_FIGURA, BASE_FIGURA, LARGURA_FIGURA, PAISAGEM, RETRATO, type Palco } from './posicoes';
+import { Figura } from '../components/Retrato';
 
 const COR_HEROI: Record<HeroiId, string> = { bruna: '#ffb35c', ravi: '#b5e36a', lucia: '#7fe0ff', tome: '#ffe9a3', kira: '#d59bff', icaro: '#fff1c4' };
 const CADENCIA_S: Record<HeroiId, number> = { bruna: 1.1, ravi: 0.85, lucia: 1.5, tome: 1.9, kira: 0.65, icaro: 1.35 };
@@ -288,6 +290,14 @@ export function Cena() {
             luz.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.15 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => luz.remove();
           }
         }
+      } else if (e.tipo === 'classe') {
+        const { palco: q, esc: k, x0, y0, w } = medidas.current;
+        const { heroi } = CLASSE_POR_ID[e.id];
+        const x = Math.min(w - 138, Math.max(138, x0 + q.herois[heroi] * k));
+        const y = y0 + (q.chao - q.tamHeroi) * k;
+        if (e.id === 'arauto') flutuarRef.current('No compasso!', centro().x, centro().y + 54, 'grito');
+        else flutuarRef.current(e.id === 'sentinela' ? 'Rufar' : 'Uma peça a mais!', x, y - 8, 'grito');
+        p.explosao(x, y + q.tamHeroi * 0.5 * k, COR_HEROI[heroi], 26, 1.3);
       } else if (e.tipo === 'dueto') {
         const { palco: q, esc: k, x0, y0, w, placar } = medidas.current;
         const c = centro();
@@ -449,7 +459,7 @@ export function Cena() {
               className="heroi-cena heroi-eco"
               style={{ '--forca': 0.25 + forcaEco * 0.45, width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi * 0.12), top: u(palco.chao - palco.tamHeroi * 1.22) } as React.CSSProperties}
             >
-              <img data-eco={id} src={arte(`heroi-${id}`)} alt="" decoding="sync" draggable={false} />
+              <Figura data-eco={id} heroi={id} decoding="sync" draggable={false} />
             </div>
           ))}
         {IDS_HEROIS.filter((id) => presentes.split(' ').includes(id)).map((id) => (
@@ -458,7 +468,7 @@ export function Cena() {
             className="heroi-cena"
             style={{ width: u(palco.tamHeroi), height: u(palco.tamHeroi), left: u(palco.herois[id] - palco.tamHeroi / 2), top: u(palco.chao - palco.tamHeroi * 0.953) }}
           >
-            <img data-heroi={id} src={arte(`heroi-${id}`)} alt="" decoding="sync" draggable={false} />
+            <Figura data-heroi={id} heroi={id} decoding="sync" draggable={false} />
           </div>
         ))}
       </div>

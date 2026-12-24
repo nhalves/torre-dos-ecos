@@ -27,3 +27,4 @@ Marcar cada fase com [x] ao concluir (build + testes passando + commit).
 - [x] **2.5 — A volta ao jogo.** Histórias do grupo durante a ausência e viajantes recebidos num toque só.
 - [x] **2.6 — Câmaras de equipamento.** Três portas com guardião próprio, níveis, chaves e peça garantida; nível já vencido entrega a peça na hora.
 - [x] **2.7 — Mercadora.** Quitéria visita a Vila a cada 4 a 8 horas com três ofertas: uma peça à vista, a troca de três Épicas e uma chave das câmaras.
+- [x] **2.8 — Classes.** Cada herói é promovido uma vez e segue um de dois caminhos, um para quem toca e outro para quem deixa o grupo lutar, com roupa própria.

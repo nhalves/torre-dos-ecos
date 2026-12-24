@@ -1,4 +1,3 @@
-import { arte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { BONUS_RONDA, MONSTROS_POR_ANDAR } from '../game/config';
@@ -14,6 +13,7 @@ import { rondando } from '../game/partitura';
 import { melhorCompra } from '../game/sugestao';
 import type { ModoCompra } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { Rosto } from '../components/Retrato';
 
 const PROXIMO_MODO: Record<string, ModoCompra> = { '1': 10, '10': 'max', max: 1 };
 
@@ -108,7 +108,7 @@ export function PainelLuta() {
               {...aoAcionar(() => o.podeComprar && comprarHeroi(h.id))}
             >
               <span className="retrato-foto">
-                <img src={arte(`rosto-${h.id}`)} alt="" draggable={false} />
+                <Rosto heroi={h.id} draggable={false} />
                 {emExpedicao(estado, h.id) && <Icone nome="bussola" tam={26} classe="retrato-viagem" />}
                 <span className="retrato-nivel">{nivel === 0 ? '+' : nivel}</span>
               </span>

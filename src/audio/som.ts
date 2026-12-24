@@ -292,6 +292,14 @@ function tocarEfeito(e: EventoCena): void {
     case 'recrutou':
       apresentar(ctx, d, e.id, t, 0.13);
       break;
+    case 'promoveu':
+      [62, 69, 74, 78, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + i * 0.09, 1.2, 2));
+      apresentar(ctx, d, e.id, t + 0.5, 0.13);
+      badalada(ctx, d, t + 0.5, 294, 0.6, 3);
+      break;
+    case 'classe':
+      if (e.id === 'sentinela' && podeTocar('sentinela', 1)) [0, 0.09, 0.18, 0.36].forEach((q) => tambor(ctx, d, t + q, 0.8, 62));
+      break;
     case 'conquista':
       if (podeTocar('conquista', 1)) [74, 78, 81].forEach((n, i) => marimba(ctx, d, n, t + i * 0.08, 0.7));
       break;

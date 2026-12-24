@@ -148,6 +148,18 @@ Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário g
 ### 8.2 Mercadora
 Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras por cerca de 10 minutos de ouro.
 
+### 8.3 Classes
+Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, recorde no andar 100 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.
+
+| Herói | Para quem toca | Para quem deixa lutando |
+|---|---|---|
+| Bruna | Capitã: Rufar ×3, e cada acerto o estica em 1 s | Sentinela: Rufar sozinho por 16 s em todo chefe |
+| Ravi | Solista: na Nota certeira, acertos em dobro que a esticam em 1 s | Batedor: crítico do grupo de 5% para 20% |
+| Lúcia | Vidreira: Estilhaço em dobro, que passa inteiro para o próximo | Arcanista: contra chefes, de 25% para 60% |
+| Tomé | Mestre de coro: o Coro atordoa o chefe por 12 s | Capelão: dano do grupo de 15% para 45% |
+| Kira | Gatuna: Dedo leve em chefe rouba uma peça | Negociante: ouro de 20% para 50% e uma peça reservada pela Quitéria |
+| Ícaro | Arauto: Alvorada ×3 se usada no compasso | Estandarte: relógio do chefe de 5 s para 15 s |
+
 ## 9. Ganhos offline
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável pela árvore de Ecos).
 - Ganha: ouro do acampamento × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.

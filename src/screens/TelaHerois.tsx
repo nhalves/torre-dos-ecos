@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { arte } from '../arte';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { SeletorCompra } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
+import { Icone } from '../components/Icone';
+import { classeDe, podePromover } from '../game/classes';
+import { CLASSE_POR_ID } from '../game/data/classes';
 import { proximoMarco } from '../game/acampamento';
 import { MARCOS_HEROI } from '../game/config';
 import { HEROIS } from '../game/data/herois';
@@ -14,6 +16,7 @@ import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { FaixaDuetos } from './Duetos';
 import { FichaHeroi } from './FichaHeroi';
+import { Figura } from '../components/Retrato';
 
 export function TelaHerois() {
   const fmt = useFormato();
@@ -42,7 +45,7 @@ export function TelaHerois() {
             return (
               <div key={h.id} className="heroi-linha h-distante">
                 <span className="heroi-figura">
-                  <img src={arte(`heroi-${h.id}`)} alt="" />
+                  <Figura heroi={h.id} />
                 </span>
                 <span className="texto-2">{foraDoDesafio(estado, h.id) ? 'Ficou na praça, ouvindo' : 'Ainda perdido na torre'}</span>
               </div>
@@ -50,18 +53,20 @@ export function TelaHerois() {
           }
           const o = ofertaHeroi(estado, h.id, modo);
           const marco = proximoMarco(nivel, MARCOS_HEROI);
+          const classe = classeDe(estado, h.id);
           const viagem = estado.expedicoes.find((e) => e.heroi === h.id);
           const parte = somaDano > 0 ? danoHeroi(estado, h.id) / somaDano : 0;
           return (
             <div key={h.id} className={`heroi-linha h-${h.id} ${nivel === 0 ? 'h-novo' : ''}`}>
               <button className="heroi-abrir" onClick={() => setFicha(h.id)} aria-label={`Ver ficha de ${h.nome}`}>
                 <span className="heroi-figura">
-                  <img src={arte(`heroi-${h.id}`)} alt="" />
+                  <Figura heroi={h.id} />
                 </span>
                 <span className="heroi-dados">
                   <span className="heroi-nome">
                     {h.nome} {nivel > 0 && <small>{nivel}</small>}
                   </span>
+                  {classe && <span className="heroi-classe">{CLASSE_POR_ID[classe].nome}</span>}
                   <span className="heroi-dano">
                     {viagem ? (
                       <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado)))}` : 'Voltou para a Vila'}</span>
@@ -73,7 +78,11 @@ export function TelaHerois() {
                       h.passiva
                     )}
                   </span>
-                  {nivel > 0 && marco !== null && (
+                  {podePromover(estado, h.id) ? (
+                    <span className="heroi-promove">
+                      <Icone nome="medalha" tam={18} /> Promoção liberada
+                    </span>
+                  ) : nivel > 0 && marco !== null && (
                     <span className="heroi-marco">
                       <span className="barra-mini">
                         <span style={{ width: `${(nivel / marco) * 100}%` }} />

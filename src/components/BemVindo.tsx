@@ -15,6 +15,7 @@ import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
 import { useFormato } from './useFormato';
 import { useVoltarFecha } from './voltar';
+import { Figura, Rosto } from './Retrato';
 
 export function BemVindo() {
   const g = useJogo((s) => s.ganhosOffline);
@@ -63,11 +64,11 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
         <div className="volta-cena" style={{ backgroundImage: `url(${arte(`fundo${tema.indice}l`)})` }}>
           <div className="volta-roda" aria-hidden="true">
             {naTorre.slice(0, metade).map((id) => (
-              <img key={id} src={arte(`heroi-${id}`)} alt="" />
+              <Figura key={id} heroi={id} />
             ))}
             <img className="volta-fogo" src={arte('vila-fogueira-2')} alt="" />
             {naTorre.slice(metade).map((id) => (
-              <img key={id} src={arte(`heroi-${id}`)} alt="" />
+              <Figura key={id} heroi={id} />
             ))}
           </div>
           <h2 id="volta-titulo">
@@ -97,7 +98,7 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
             <div className="volta-chegadas">
               {chegaram.map((e) => (
                 <div key={e.destino}>
-                  <img src={arte(`rosto-${e.heroi}`)} alt="" />
+                  <Rosto heroi={e.heroi} />
                   <span>
                     <strong>{HEROI_POR_ID[e.heroi].nome} voltou</strong>
                     <small>{DESTINO_POR_ID[e.destino].nome}</small>
@@ -143,7 +144,7 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
 export function HistoriaDaVolta({ a, nova }: { a: AusenciaDef; nova?: boolean }) {
   return (
     <li>
-      <img className={a.quem === 'regente' ? 'da-regente' : ''} src={arte(a.quem === 'regente' ? 'regente-sem-coroa' : `rosto-${a.quem}`)} alt="" />
+      {a.quem === 'regente' ? <img className="da-regente" src={arte('regente-sem-coroa')} alt="" /> : <Rosto heroi={a.quem} />}
       <span>
         {a.texto} {nova && <em>nova</em>}
       </span>

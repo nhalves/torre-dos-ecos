@@ -48,7 +48,8 @@ tome:c=>`<path d="M-30 2C-32-44-26-70-18-80C-6-88 8-88 18-80C28-64 34-40 30 2C10
 kira:c=>`<path d="M-20 0C-30-30-24-60-16-72C-6-80 8-80 16-72C24-56 26-26 18 0L8 2L0-14L-10 2Z" fill="#0b1213"/><path d="M-14-74C-18-100-2-110 2-110C16-104 18-88 14-74C4-68-6-68-14-74Z" fill="#141f22"/><path d="M-14-72C0-64 12-66 16-74C34-70 48-58 58-62C48-46 26-52 10-60Z" fill="${c}"/><path d="M-22-30L-44-56L-26-38Z M24-28L48-50L29-36Z" fill="#e8f3ee"/>`,
 icaro:c=>`<path d="M-28 0C-34-44-30-76-20-90C-6-98 8-98 20-90C30-72 34-40 28 0L10 3L2-10L-10 3Z" fill="#131b1e"/><path d="M-18-88C-34-60-40-24-36 2C-14 8 14 8 36 2C40-24 34-60 18-88C6-82-6-82-18-88Z" fill="${c}"/><circle cy="-104" r="13" fill="#d9e2dc"/><path d="M-2-118C-2-136 14-138 22-126C12-128 6-122 4-114Z" fill="${c}"/><path d="M-66-74C-54-70-44-74-38-80C-32-74-22-70-10-74C-10-36-22-16-38-8C-54-16-66-36-66-74Z" fill="#c99a4b"/><path d="M-58-66C-50-64-43-68-38-72V-18C-50-26-58-40-58-66Z" fill="#f0d391"/>`};
 const HC={bruna:'#e2694a',ravi:'#8fc46b',lucia:'#76cfe0',tome:'#f1d491',kira:'#d879a8',icaro:'#7fa3c4'};
-const rimHero=(k,x,y,s,rim)=>`<g transform="translate(${x} ${y}) scale(${s})"><g filter="url(#b4)" opacity=".8"><g transform="translate(0 -3) scale(1.05)">${hero[k](rim).replace(/fill="#[0-9a-f]+"/g,`fill="${rim}"`)}</g></g>${hero[k](HC[k])}</g>`;
+const contorno=(f,c,x,y,s,rim)=>`<g transform="translate(${x} ${y}) scale(${s})"><g filter="url(#b4)" opacity=".8"><g transform="translate(0 -3) scale(1.05)">${f(rim).replace(/fill="#[0-9a-f]+"/g,`fill="${rim}"`)}</g></g>${f(c)}</g>`;
+const rimHero=(k,...r)=>contorno(hero[k],HC[k],...r);
 function cisterna(W,H,o){const cx=W/2,hz=o.hz;return `<defs>${grad('sk',[[0,'#0b3438'],[.35,'#4f9c93'],[.58,'#bfe3c6'],[.72,'#3f8580'],[1,'#071b1f']])}${grad('wt',[[0,'#8fcdb9'],[.12,'#2f7b78'],[.5,'#0f3c42'],[1,'#05161a']])}</defs>
 <rect width="${W}" height="${H}" fill="url(#sk)"/><ellipse cx="${cx}" cy="${hz-o.u*3.4}" rx="${o.u*2.6}" ry="${o.u*3.4}" fill="#f2ffe0" opacity=".85" filter="url(#b70)"/>
 ${arches(W,H,hz-o.u*4.6,hz,o.u*1.05,o.u*.35,cx-o.u*.52-o.u*1.4*6,'#6fb3a5',{ro:.5,rim:'#f3ffe6'})}${fog(W,H,'#d8f2da',.45)}
@@ -89,6 +90,11 @@ S['frente'+i+'l']=[...L,.82,()=>moldura(...L,{y:-60,aw:1360,pw:200},i)+(i==0?cha
 for(const k in HC)S['heroi-'+k]=[300,300,.9,()=>rimHero(k,k=='icaro'?168:k=='bruna'?126:k=='ravi'?166:146,286,1.95,'#eaffdf')];
 const PB={bruna:['#7e2d22','#f0a47a'],ravi:['#2f5130','#c8e08f'],lucia:['#1f5570','#aeeaf0'],tome:['#7a5a22','#ffe9b3'],kira:['#5c2348','#f3a9c8'],icaro:['#3a4c5e','#eef3ee']};
 for(const k in PB)S['rosto-'+k]=[200,200,.82,()=>`<defs>${rad('pb',[[0,PB[k][1]],[1,PB[k][0]]],'cx=".5" cy=".4" r=".7"')}</defs><rect width="200" height="200" fill="url(#pb)"/>${rimHero(k,k=='icaro'?112:k=='bruna'?82:k=='ravi'?112:96,214,1.6,PB[k][1])}`];
+// ---------- classes: a mesma pessoa com outra roupa ----------
+const CLASSES=require('./arte-classes.cjs');
+const DE={bruna:['capita','sentinela'],ravi:['solista','batedor'],lucia:['vidreira','arcanista'],tome:['mestre','capelao'],kira:['gatuna','negociante'],icaro:['arauto','estandarte']};
+for(const k in DE)for(const n of DE[k]){const [xf,xr,f]=CLASSES[n];S['heroi-'+k+'-'+n]=[300,300,.9,()=>contorno(f,HC[k],xf,288,1.8,'#eaffdf')];
+S['rosto-'+k+'-'+n]=[200,200,.82,()=>`<defs>${rad('pb',[[0,PB[k][1]],[1,PB[k][0]]],'cx=".5" cy=".4" r=".7"')}</defs><rect width="200" height="200" fill="url(#pb)"/>${contorno(f,HC[k],xr,226,1.5,PB[k][1])}`];}
 // ---------- monstros do Porão Úmido: origem no meio da base ----------
 const C={b:'#2f6a50',lo:'#0c2b2a',rim:'#d8ffc4',glow:'#b7f58a'};
 const luz=(x,y,rx,ry,c=C.glow)=>`<ellipse cx="${x}" cy="${y}" rx="${rx*1.7}" ry="${ry*1.7}" fill="${c}" opacity=".45" filter="url(#b30)"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#gu)"/>`;

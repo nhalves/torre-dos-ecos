@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
 import { alternarAutoSubir, desafiarChefe, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
-import { compassoAtivo } from '../game/compasso';
+import { agoraS, desvioDoAnel } from '../audio/relogio';
+import { promover, trocarCaminho } from '../game/classes';
+import { compassoAtivo, julgarToque } from '../game/compasso';
 import { achadasNaRegiao, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
@@ -18,7 +20,7 @@ import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, m
 import { NOMES_RARIDADE } from '../game/data/itens';
 import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
-import { comprarNo, refazerPartitura } from '../game/partitura';
+import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
 import { comprarChave, comprarPeca, trocarEpicas, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
@@ -27,7 +29,8 @@ import { atualizarProgresso, descricaoMissao } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
-import type { ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
+import { CLASSE_POR_ID } from '../game/data/classes';
+import type { ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EventoJogo, GameState, HeroiId, Item, ModoCompra, NoEcoId, Raridade, Ritmo, Slot } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import type { Configuracoes } from '../game/types';
@@ -98,7 +101,12 @@ interface StoreJogo {
   /** Peça que acabou de sair da banca, para mostrar e equipar. */
   pecaComprada: Item | null;
   abrirMercador: () => void;
-  comprarDoMercador: (oferta: 'peca' | 'chave' | Slot) => void;
+  comprarDoMercador: (oferta: 'peca' | 'reserva' | 'chave' | Slot) => void;
+  /** Quem acabou de ser promovido, para a cerimônia. */
+  promovido: ClasseId | null;
+  fecharPromocao: () => void;
+  promover: (classe: ClasseId) => void;
+  trocarCaminho: (classe: ClasseId) => void;
   animandoPrestigio: boolean;
   prestigiar: (desafio?: DesafioId) => void;
   desistirDoDesafio: () => void;
@@ -234,11 +242,31 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   comprarDoMercador: (oferta) => {
     const e = get().estado;
-    const r = oferta === 'peca' ? comprarPeca(e) : oferta === 'chave' ? comprarChave(e) : trocarEpicas(e, oferta);
+    const r = oferta === 'peca' || oferta === 'reserva' ? comprarPeca(e, oferta === 'reserva') : oferta === 'chave' ? comprarChave(e) : trocarEpicas(e, oferta);
     if (r.estado === e) return;
     if (r.item) set({ pecaComprada: r.item });
     // a peça aparece na própria banca: o aviso por cima seria repetido
     aplicar(r.estado, r.eventos.filter((x) => x.tipo !== 'drop'));
+    get().salvar();
+  },
+  promovido: null,
+  fecharPromocao: () => set({ promovido: null }),
+  promover: (classe) => {
+    const antes = get().estado;
+    const depois = promover(antes, classe);
+    if (depois === antes) return;
+    set({ promovido: classe });
+    emitir({ tipo: 'promoveu', id: CLASSE_POR_ID[classe].heroi });
+    vibrarSeLigado([40, 60, 160]);
+    aplicar(depois);
+    get().salvar();
+  },
+  trocarCaminho: (classe) => {
+    const antes = get().estado;
+    const depois = trocarCaminho(antes, classe);
+    if (depois === antes) return;
+    emitir({ tipo: 'recrutou', id: CLASSE_POR_ID[classe].heroi });
+    aplicar(depois);
     get().salvar();
   },
   animandoPrestigio: false,
@@ -331,7 +359,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
     return { dano: r.dano, critico: r.critico, ritmo };
   },
   usarHabilidade: (id) => {
-    const r = usarHabilidade(get().estado, id);
+    const e = get().estado;
+    const noCompasso = compassoAtivo(e) && julgarToque(desvioDoAnel(agoraS()), janelaDoCompasso(e)) === 'perfeito';
+    const r = usarHabilidade(e, id, Math.random, noCompasso);
     aplicar(r.estado, r.eventos);
   },
   alternarAutoSubir: () => aplicar(alternarAutoSubir(get().estado)),
@@ -371,7 +401,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, ganhosOffline: null, painel: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    set({ estado: r.estado, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
     get().salvar();
     return true;
   },

@@ -10,6 +10,7 @@ import { formatarTempo } from '../../game/format';
 import { velocidadeViagem } from '../../game/vila';
 import type { HeroiId } from '../../game/types';
 import { useJogo } from '../../store/jogo';
+import { Figura, Rosto } from '../../components/Retrato';
 
 export function Expedicoes() {
   const estado = useJogo((s) => s.estado);
@@ -27,7 +28,7 @@ export function Expedicoes() {
           const dele = LEMBRANCAS.filter((l) => l.heroi === h.id);
           return (
             <div key={h.id} className={`lembranca-heroi h-${h.id}`}>
-              <img src={arte(`rosto-${h.id}`)} alt="" />
+              <Rosto heroi={h.id} />
               <div>
                 <strong>
                   {h.nome}
@@ -73,7 +74,7 @@ function Destino({ d }: { d: DestinoDef }) {
           <span>{d.descricao}</span>
         </div>
         <b>{formatarTempo(total / velocidade)}</b>
-        {e && <img className="destino-viajante" style={{ left: `${8 + 74 * (1 - e.resta / total)}%` }} src={arte(`heroi-${e.heroi}`)} alt="" />}
+        {e && <Figura className="destino-viajante" style={{ left: `${8 + 74 * (1 - e.resta / total)}%` }} heroi={e.heroi} />}
       </header>
       {e ? (
         <div className="destino-corpo linha-entre">
@@ -112,7 +113,7 @@ function Destino({ d }: { d: DestinoDef }) {
                 disabled={!podeViajar(estado, h.id)}
                 onClick={() => setEscolhido(h.id)}
               >
-                <img src={arte(`rosto-${h.id}`)} alt="" />
+                <Rosto heroi={h.id} />
                 {proximaLembranca(estado, h.id) && <i aria-hidden="true" />}
               </button>
             ))}

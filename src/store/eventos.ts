@@ -7,6 +7,7 @@ export type EventoCena =
   | { tipo: 'chefeEntrou' }
   | { tipo: 'compra' }
   | { tipo: 'recrutou'; id: HeroiId }
+  | { tipo: 'promoveu'; id: HeroiId }
   | { tipo: 'sino' };
 
 const ouvintes = new Set<(e: EventoCena) => void>();

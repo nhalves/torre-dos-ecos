@@ -187,3 +187,14 @@ Registro das escolhas feitas quando o GDD estava ambíguo (ver `CLAUDE.md`).
 - A chave custa 10 minutos do ouro do momento, calculados no andar mais alto da subida: descer de andar não barateia.
 - Simulação de 12 h, duas sementes, com e sem ela: andar 248 e 249 contra 250 e 248. Em 12 h de jogo aberto são só duas ou três visitas.
 - A visita continua depois do Sino. Save versão 12, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v12`.
+
+## Versão 2.8 — Classes dos heróis
+- Promoção pede as duas lembranças do herói, recorde no andar 100 e 2.500 fragmentos. Vale para sempre e passa pelo Sino. O caminho troca de graça uma vez por subida.
+- Os dois caminhos aparecem na ficha a partir do recorde 50, com a roupa à vista, para dar um motivo às expedições.
+- Classe não é só "mais dano": Ícaro faz de 50 a 80% do dano do grupo, e só ele valeria a promoção.
+- Os números do plano somavam 1 ou 2 andares com as seis classes juntas. Ficaram mais fortes: Capitã com Rufar triplo, Sentinela com 16 s, Solista com acertos em dobro, Batedor 20%, Vidreira com Estilhaço em dobro, Mestre de coro 12 s, Capelão 45%, Negociante 50%, Arauto triplo, Estandarte 15 s.
+- Força medida em uma luta de chefe do andar 120: os seis caminhos de toque, jogando ativo, multiplicam o dano por 3,2; os seis soltos, por 2,4 em qualquer estilo. Ao longo de 12 h a diferença entre os dois some.
+- Simulação de 12 h, duas sementes, uma promoção por hora a partir do andar 100: andar 257 e 248 (toque), 256 e 250 (solto), 248 e 238 sem classes. O final chega na hora 11.
+- Rufar, Nota certeira e Estilhaço agora somam tempo se já estiverem valendo. Antes das classes isso nunca acontecia, porque a recarga é maior que a duração.
+- Atordoar nunca encurta um atordoamento maior que já está valendo.
+- Save versão 13, só campos novos. Cópia do anterior em `torre-dos-ecos-save-antes-da-v13`.

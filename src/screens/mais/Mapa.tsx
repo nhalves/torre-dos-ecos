@@ -1,3 +1,4 @@
+import { Rosto } from '../../components/Retrato';
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
@@ -52,7 +53,7 @@ export function Mapa({ resumo = false, aoViajar }: { resumo?: boolean; aoViajar?
             )}
             {i === atual && (
               <div className="faixa-aqui">
-                <img src={arte('rosto-bruna')} alt="" />
+                <Rosto heroi="bruna" />
                 Andar {andar}
               </div>
             )}

@@ -1,5 +1,4 @@
 import { createPortal } from 'react-dom';
-import { arte } from '../arte';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
@@ -11,6 +10,7 @@ import { formatarPercentual } from '../game/format';
 import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem } from '../game/itens';
 import type { Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { Rosto } from '../components/Retrato';
 
 export const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
 
@@ -47,7 +47,7 @@ export function QuemEquipa({ item }: { item: Item }) {
   if (!melhor || melhor.dif <= 0.0005) return <p className="texto-2">Foi para a mochila. O grupo já usa peças melhores: esta pode virar fragmentos.</p>;
   return (
     <button className="linha-item" onClick={() => equipar(item.id, melhor.h.id)}>
-      <img className="rosto pequeno" src={arte(`rosto-${melhor.h.id}`)} alt="" />
+      <Rosto className="rosto pequeno" heroi={melhor.h.id} />
       <strong className="cresce">Equipar em {melhor.h.nome}</strong>
       <Diferenca valor={melhor.dif} />
     </button>
@@ -139,7 +139,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
                   aoFechar();
                 }}
               >
-                <img className="rosto pequeno" src={arte(`rosto-${h.id}`)} alt="" />
+                <Rosto className="rosto pequeno" heroi={h.id} />
                 <span className="cresce">
                   <strong>{h.nome}</strong>
                   <br />

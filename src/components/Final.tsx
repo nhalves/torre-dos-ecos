@@ -9,6 +9,7 @@ import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
 import { useFormato } from './useFormato';
 import { useVoltarFecha } from './voltar';
+import { Figura, Rosto } from './Retrato';
 
 type Quadro = 'coroa' | 'badalada' | 'panela' | 'depois' | 'fim';
 const QUADROS: Quadro[] = ['coroa', 'badalada', 'panela', 'depois', 'fim'];
@@ -44,7 +45,7 @@ export function Final() {
       {quadro === 'panela' && (
         <div className="final-grupo" aria-hidden="true">
           {IDS_HEROIS.map((id, i) => (
-            <img key={id} src={arte(`heroi-${id}`)} alt="" style={{ '--i': i } as React.CSSProperties} />
+            <Figura key={id} heroi={id} style={{ '--i': i } as React.CSSProperties} />
           ))}
         </div>
       )}
@@ -63,7 +64,7 @@ export function Final() {
           <ul>
             {DEPOIS.map((d, i) => (
               <li key={d.heroi} style={{ '--i': i } as React.CSSProperties}>
-                <img src={arte(`rosto-${d.heroi}`)} alt="" />
+                <Rosto heroi={d.heroi} />
                 <span>
                   <strong>{HEROI_POR_ID[d.heroi].nome}</strong>
                   {d.texto}

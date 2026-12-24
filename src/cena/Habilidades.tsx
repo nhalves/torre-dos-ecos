@@ -5,7 +5,7 @@ import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { marcaAtual } from '../game/camaras';
 import { duetoDoHeroi } from '../game/duetos';
 import { lutando } from '../game/herois';
-import { habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
+import { descricaoDaHabilidade, habilidadeAprendida, podeUsarHabilidade, recargaDaHabilidade } from '../game/habilidades';
 import type { GameState, HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_HABILIDADE } from '../useAtalhos';
@@ -34,7 +34,7 @@ export function Habilidades() {
       <button
         key={id}
         className={`habilidade h-${id} ${pronta ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''}`}
-        aria-label={`${def.nome}, de ${HEROI_POR_ID[id].nome}: ${def.descricao}. ${situacao}`}
+        aria-label={`${def.nome}, de ${HEROI_POR_ID[id].nome}: ${descricaoDaHabilidade(estado, id)}. ${situacao}`}
         aria-disabled={!pronta}
         onPointerDown={(e) => {
           if (e.button === 0) usar(id);

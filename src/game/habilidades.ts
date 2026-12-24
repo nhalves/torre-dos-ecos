@@ -21,7 +21,8 @@ import {
   SENTINELA_RUFAR_S,
   VIDREIRA_ESTILHACO,
 } from './config';
-import { temClasse } from './classes';
+import { classeDe, temClasse } from './classes';
+import { CLASSE_POR_ID } from './data/classes';
 import { DUETO_POR_ID } from './data/duetos';
 import { HABILIDADES } from './data/habilidades';
 import { IDS_HEROIS } from './data/herois';
@@ -36,6 +37,12 @@ import type { EventoJogo, GameState, HeroiId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel >= NIVEL_HABILIDADE;
+}
+
+/** O que a habilidade faz hoje, com a classe de quem a usa. */
+export function descricaoDaHabilidade(s: GameState, id: HeroiId): string {
+  const classe = classeDe(s, id);
+  return (classe && CLASSE_POR_ID[classe].habilidade) || HABILIDADES[id].descricao;
 }
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {

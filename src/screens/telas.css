@@ -181,6 +181,11 @@
   z-index: 2;
 }
 
+.ficha-heroi .painel-fechar {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fundo) 72%, transparent);
+}
+
 .ficha-heroi .painel-corpo {
   padding-top: 0;
 }
@@ -3044,5 +3049,281 @@
     display: flex;
     right: auto;
     left: 12px;
+  }
+}
+
+/* ---------- Classes dos heróis ---------- */
+.classe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.classe p {
+  margin: 0;
+}
+
+.caminhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.caminho {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 12px 12px;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--fundo-3);
+  text-align: left;
+}
+
+.caminho:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.caminho-figura {
+  display: grid;
+  place-items: end center;
+  align-self: stretch;
+  height: 132px;
+  margin: 0 -12px 8px;
+  background: radial-gradient(90% 110% at 50% 20%, color-mix(in srgb, var(--cor) 62%, var(--fundo)) 0, color-mix(in srgb, var(--cor) 26%, var(--fundo)) 70%);
+}
+
+.caminho-figura img {
+  width: 128px;
+  transition: transform 0.25s ease-out;
+}
+
+.caminho.marcado::after,
+.caminho.atual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--eco);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.caminho.marcado .caminho-figura img {
+  transform: scale(1.07) translateY(-2px);
+  transform-origin: 50% 100%;
+}
+
+.caminho strong {
+  font: 600 25px/1 var(--titulo);
+}
+
+.caminho small {
+  margin: 3px 0 7px;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.caminho.atual small {
+  color: var(--eco);
+  font-weight: 700;
+}
+
+.caminho-efeito {
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+
+.requisitos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.requisitos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.requisitos .icone {
+  flex: none;
+  margin-top: 1px;
+  color: var(--texto-2);
+}
+
+.requisitos .cumprido .icone {
+  color: var(--eco);
+}
+
+.requisitos small {
+  display: block;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.heroi-classe {
+  font-size: 15px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--cor) 60%, #fff);
+}
+
+.heroi-promove {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--eco);
+}
+
+.oferta-reserva {
+  color: var(--eco);
+}
+
+/* A cerimônia da promoção */
+.promocao-fundo {
+  background: rgba(3, 11, 13, 0.96);
+}
+
+.promocao {
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  outline: none;
+}
+
+.promocao p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.promocao .promocao-efeito {
+  font-weight: 700;
+  color: var(--eco);
+}
+
+.promocao h2 {
+  margin: 0;
+  font: 600 46px/0.95 var(--titulo);
+  animation: aparecer 0.5s 0.9s ease-out backwards;
+}
+
+.promocao h2 small {
+  display: block;
+  font: 600 30px/1.1 var(--titulo);
+  color: color-mix(in srgb, var(--cor) 65%, #fff);
+}
+
+.promocao-cena {
+  position: relative;
+  flex: none;
+  height: min(290px, 42vh);
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cor) 80%, #fff), color-mix(in srgb, var(--cor) 45%, var(--fundo)) 75%);
+}
+
+.promocao-raios {
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(rgba(255, 246, 214, 0.28) 0 9deg, transparent 9deg 24deg);
+  animation: promocao-giro 40s linear infinite;
+}
+
+.promocao-cena img {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  height: 86%;
+  translate: -50% 0;
+}
+
+.promocao-antes {
+  opacity: 0;
+  animation: promocao-some 0.95s ease-in backwards;
+}
+
+.promocao-depois {
+  animation: promocao-chega 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes promocao-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes promocao-some {
+  from {
+    opacity: 1;
+    filter: none;
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(8);
+  }
+  to {
+    opacity: 0;
+    filter: brightness(8);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes promocao-chega {
+  from {
+    opacity: 0;
+    filter: brightness(8);
+    transform: scale(1.12);
+  }
+  30% {
+    opacity: 1;
+    filter: brightness(5);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promocao-raios,
+  .promocao-antes,
+  .promocao-depois,
+  .promocao h2 {
+    animation: none;
+  }
+}
+
+/* celular deitado: a figura vai para o lado e o botão fica à vista */
+@media (max-height: 480px) and (orientation: landscape) {
+  .promocao {
+    max-width: 700px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  .promocao-cena {
+    grid-row: 1 / span 5;
+    height: 280px;
+  }
+
+  .promocao h2,
+  .promocao-efeito {
+    align-self: end;
   }
 }

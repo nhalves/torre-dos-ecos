@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { arte } from '../arte';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
@@ -11,11 +10,15 @@ import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { ICONE_SLOT, NOMES_SLOT } from '../game/data/itens';
 import { danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
-import { recargaDaHabilidade } from '../game/habilidades';
+import { classeDe } from '../game/classes';
+import { CLASSE_POR_ID } from '../game/data/classes';
+import { descricaoDaHabilidade, recargaDaHabilidade } from '../game/habilidades';
 import { diferencaAoEquipar, efeitoItem } from '../game/itens';
 import type { HeroiId, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
+import { CaminhosDoHeroi, mostraClasses, Promocao } from './Classe';
 import { Diferenca, efeitoCurto, PainelItem, SLOTS } from './itemUi';
+import { Figura } from '../components/Retrato';
 
 interface Props {
   id: HeroiId;
@@ -29,10 +32,13 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
   const modo = useJogo((s) => s.modoCompra);
   const comprar = useJogo((s) => s.comprarHeroi);
   const equipar = useJogo((s) => s.equipar);
+  const promovido = useJogo((s) => s.promovido);
+  const fecharPromocao = useJogo((s) => s.fecharPromocao);
   const [escolhendo, setEscolhendo] = useState<Slot | null>(null);
   const [itemAberto, setItemAberto] = useState<string | null>(null);
 
   const h = HEROI_POR_ID[id];
+  const classe = classeDe(estado, id);
   const { nivel, equip } = estado.herois[id];
   const visiveis = HEROIS.filter((x, i) => estado.herois[x.id].nivel > 0 || i === HEROIS.findIndex((y) => estado.herois[y.id].nivel === 0));
   const pos = visiveis.findIndex((x) => x.id === id);
@@ -64,10 +70,10 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
       }
     >
       <div className={`ficha-capa h-${id}`}>
-        <img key={id} className="ficha-figura" src={arte(`heroi-${id}`)} alt="" />
+        <Figura key={`${id}${classe}`} className="ficha-figura" heroi={id} />
         <div className="ficha-titulo">
           <h2>{h.nome}</h2>
-          <span>{h.titulo}</span>
+          <span>{classe ? CLASSE_POR_ID[classe].nome : h.titulo}</span>
         </div>
         {visiveis.length > 1 && (
           <>
@@ -112,14 +118,16 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
         <div>
           <strong>{HABILIDADES[id].nome}</strong>
           <span className="texto-2">{nivel >= NIVEL_HABILIDADE ? `Volta em ${Math.round(recargaDaHabilidade(estado, id))} s` : `Aprende no nível ${NIVEL_HABILIDADE}`}</span>
-          <p>{HABILIDADES[id].descricao}</p>
+          <p>{descricaoDaHabilidade(estado, id)}</p>
         </div>
       </div>
       {h.passiva && (
         <p className="ficha-passiva">
-          <Icone nome="brilho" /> {h.passiva}
+          <Icone nome="brilho" /> {(classe && CLASSE_POR_ID[classe].passiva) || h.passiva}
         </p>
       )}
+
+      {mostraClasses(estado, id) && <CaminhosDoHeroi key={id} id={id} />}
 
       {nivel > 0 && (
         <>
@@ -166,6 +174,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
           )}
         </>
       )}
+      {promovido && <Promocao classe={promovido} aoFechar={fecharPromocao} />}
       {itemAberto && <PainelItem itemId={itemAberto} aoFechar={() => setItemAberto(null)} />}
     </Painel>
   );

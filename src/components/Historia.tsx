@@ -13,6 +13,7 @@ import { useJogo } from '../store/jogo';
 import { Final } from './Final';
 import { Icone } from './Icone';
 import { useVoltarFecha } from './voltar';
+import { Figura, Rosto } from './Retrato';
 
 /** Memória recolhida ou conversa com a Regente, por cima do jogo. A luta continua atrás. */
 export function Historia() {
@@ -83,7 +84,7 @@ function Lembranca({ id }: { id: string }) {
       <div className="memoria-carta" role="dialog" aria-modal="true" aria-labelledby="memoria-titulo" onClick={(e) => e.stopPropagation()}>
         <div className="memoria-imagem lembranca" style={{ backgroundImage: `url(${arte('viagem-vilas')})` }}>
           <span>Lembrança de {nome}</span>
-          <img src={arte(`heroi-${l.heroi}`)} alt="" />
+          <Figura heroi={l.heroi} />
         </div>
         <div className="memoria-corpo">
           <h2 id="memoria-titulo">{l.titulo}</h2>
@@ -105,7 +106,7 @@ export function Vozes({ ate }: { ate: number }) {
   return (
     <span className="vozes" role="img" aria-label={`${ate} de ${VOZES.length} vozes devolvidas`}>
       {VOZES.map((v, i) => (
-        <img key={v.heroi} className={i < ate ? 'voltou' : ''} src={arte(`rosto-${v.heroi}`)} alt="" />
+        <Rosto key={v.heroi} className={i < ate ? 'voltou' : ''} heroi={v.heroi} />
       ))}
     </span>
   );
@@ -136,7 +137,7 @@ function Conversa({ id, voz }: { id: string; voz: boolean }) {
       <img className={`conversa-regente ${dela ? 'falando' : ''} ${voz || id === 'verdade' ? 'revelada' : ''}`} src={arte('chefe-regente')} alt="" />
       <button ref={foco} className="conversa-caixa" onClick={avancar}>
         <span key={i} className={`fala ${dela ? 'dela' : ''}`} aria-live="polite">
-          {fala.quem !== 'regente' && <img src={arte(`rosto-${fala.quem}`)} alt="" />}
+          {fala.quem !== 'regente' && <Rosto heroi={fala.quem} />}
           <span>
             <strong>{fala.quem === 'regente' ? 'A Regente' : HEROI_POR_ID[fala.quem].nome}</strong>
             {fala.texto}

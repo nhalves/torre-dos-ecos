@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { arte } from '../arte';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { AFINACAO_VEZES, ANDARES_DUETO, DEIXA_S, NIVEL_HABILIDADE } from '../game/config';
@@ -7,12 +6,13 @@ import { DUETO_POR_ID, DUETOS, type DuetoDef } from '../game/data/duetos';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { afinacao, efeitoDueto, forcaDoDueto, podeEscolherDueto, proximaAfinacao, vagasDeDueto } from '../game/duetos';
 import { useJogo } from '../store/jogo';
+import { Rosto } from '../components/Retrato';
 
 function Par({ d, tam }: { d: DuetoDef; tam?: 'grande' }) {
   return (
     <span className={`par ${tam ?? ''}`}>
       {d.par.map((h) => (
-        <img key={h} className={`h-${h}`} src={arte(`rosto-${h}`)} alt="" />
+        <Rosto key={h} className={`h-${h}`} heroi={h} />
       ))}
     </span>
   );
