@@ -179,7 +179,7 @@ O jogo abre direto no navegador, mas instalado ele roda em tela cheia e protege 
 
 O progresso fica salvo no próprio aparelho, sozinho, a cada 10 segundos. Não existe conta nem servidor: limpar os dados do navegador apaga o jogo.
 
-Em **Configurações** (a engrenagem no topo) dá para **Baixar cópia** e, em outro aparelho ou navegador, **Importar save**. Vale baixar uma cópia de vez em quando.
+Em **Configurações** (a engrenagem no topo) dá para **Baixar cópia** e, em outro aparelho ou navegador, **Importar save**. Vale baixar uma cópia de vez em quando. Se importar por engano, o mesmo lugar tem um botão para voltar ao progresso de antes.
 
 ## Rodar no seu computador
 
@@ -210,11 +210,20 @@ Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são des
 | [Regras do jogo](docs/GDD.md) | Todos os números e fórmulas |
 | [Arquitetura](docs/ARQUITETURA.md) | Quem vai mexer no código |
 | [Decisões](docs/DECISOES.md) | Por que cada coisa ficou do jeito que está |
+| [Segurança](SECURITY.md) | O que o jogo guarda, e como avisar sobre uma falha |
 | [Plano](docs/PLANO.md) | As etapas da construção, da primeira fase até hoje |
 
 ## Problemas e ideias
 
 Achou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/nhalves/torre-dos-ecos/issues) contando o que aconteceu, em qual aparelho e navegador. A versão do jogo aparece no fim das Configurações.
+
+## Fazer a sua cópia
+
+Pode copiar e publicar a sua versão. Três cuidados:
+
+1. Mantenha o arquivo [LICENSE](LICENSE), com o aviso de autoria.
+2. Troque `ENDERECO`, em `src/praca/mandar.ts`, pelo endereço da sua cópia. Sem isso os convites dela trazem os amigos para o jogo oficial.
+3. Deixe claro que é uma versão sua. O jogo oficial é só o de [nhalves.github.io/torre-dos-ecos](https://nhalves.github.io/torre-dos-ecos/).
 
 ## Licença
 

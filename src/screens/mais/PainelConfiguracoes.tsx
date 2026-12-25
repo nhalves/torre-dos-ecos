@@ -3,10 +3,11 @@ import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
 import { LICOES_PARA_REVER } from '../../game/licoes';
-import { exportarBase64 } from '../../game/save';
+import { CODIGO_SAVE_MAX, exportarBase64 } from '../../game/save';
 import type { Configuracoes, Efeitos } from '../../game/types';
 import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } from '../../pwa';
 import { useJogo } from '../../store/jogo';
+import { lerAntesDeImportar } from '../../store/persistencia';
 import { ATALHOS } from '../../useAtalhos';
 
 export const VERSAO_JOGO = '6.9';
@@ -84,6 +85,8 @@ export function PainelConfiguracoes() {
   const estado = useJogo((s) => s.estado);
   const setConfig = useJogo((s) => s.setConfig);
   const importarSave = useJogo((s) => s.importarSave);
+  const desfazer = useJogo((s) => s.desfazerImportacao);
+  const [temAnterior] = useState(() => lerAntesDeImportar() !== null);
   const apagar = useJogo((s) => s.apagarProgresso);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const avisar = useJogo((s) => s.avisar);
@@ -210,7 +213,9 @@ export function PainelConfiguracoes() {
               onChange={async (e) => {
                 const arquivo = e.target.files?.[0];
                 e.target.value = '';
-                if (arquivo) setImportando(await arquivo.text());
+                if (!arquivo) return;
+                if (arquivo.size > CODIGO_SAVE_MAX) avisar('Este arquivo não é uma cópia do jogo.', 'ruim');
+                else setImportando(await arquivo.text());
               }}
             />
           </label>
@@ -222,7 +227,7 @@ export function PainelConfiguracoes() {
             onChange={(e) => setImportando(e.target.value)}
             rows={4}
           />
-          <p className="texto-2">Atenção: o progresso atual será substituído.</p>
+          <p className="texto-2">Atenção: o progresso atual será substituído. Se mudar de ideia, volte a ele pelo botão que aparece aqui.</p>
           <button
             className="botao botao-largo"
             disabled={!importando.trim()}
@@ -234,6 +239,17 @@ export function PainelConfiguracoes() {
             Importar
           </button>
         </>
+      )}
+
+      {temAnterior && (
+        <button
+          className="botao botao-sec botao-largo"
+          onClick={() => {
+            if (desfazer()) avisar('Progresso anterior de volta!', 'bom');
+          }}
+        >
+          Voltar ao progresso de antes da importação
+        </button>
       )}
 
       <h3 className="subtitulo">Zona de perigo</h3>

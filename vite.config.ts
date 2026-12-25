@@ -1,7 +1,30 @@
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { idiomas } from './idiomas/vite.mjs';
+
+/** O que a página publicada pode carregar: só o que vem do próprio endereço. O GitHub Pages não deixa mandar cabeçalhos, então vai em <meta>. */
+const POLITICA = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'", // estilos no próprio elemento, usados em toda a interface
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+const politica = (): Plugin => ({
+  name: 'politica-de-seguranca',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: POLITICA }, injectTo: 'head-prepend' }],
+  },
+});
 
 export default defineConfig(({ command, isPreview }) => ({
   // No GitHub Pages o jogo fica em /<nome-do-repositório>/ (o workflow passa BASE_PATH).
@@ -11,6 +34,7 @@ export default defineConfig(({ command, isPreview }) => ({
     // nos testes o jogo fica em português, como está no código
     !process.env.VITEST && idiomas(),
     react(),
+    process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
     VitePWA({
       disable: process.env.VITE_ARQUIVO_UNICO === '1',
       registerType: 'autoUpdate',

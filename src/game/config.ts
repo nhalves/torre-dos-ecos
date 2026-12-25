@@ -6,6 +6,7 @@ export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
 export const CHAVE_SAVE_ANTIGO = 'torre-dos-ecos-save-antes-da-v'; // + versão nova: cópia intacta antes de converter
+export const CHAVE_SAVE_ANTES_DE_IMPORTAR = 'torre-dos-ecos-save-antes-de-importar'; // o progresso que um código colado substituiu
 export const INTERVALO_RESERVA_MS = 5 * 60_000;
 
 // ---- Loop / save ----

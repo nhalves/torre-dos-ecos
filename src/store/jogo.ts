@@ -58,7 +58,7 @@ import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
 import { PODE_VIRAR_APP } from '../pwa';
 import { emitir } from './eventos';
-import { gravarSave, lerSave } from './persistencia';
+import { esquecerAntesDeImportar, gravarSave, guardarAntesDeImportar, lerAntesDeImportar, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
@@ -234,6 +234,8 @@ interface StoreJogo {
   devAplicar: (fn: (e: GameState) => GameState) => void;
   setConfig: (c: Partial<Configuracoes>) => void;
   importarSave: (codigo: string) => boolean;
+  /** Volta ao progresso que a última importação substituiu. O de agora fica guardado no lugar dele. */
+  desfazerImportacao: () => boolean;
   baixarBackup: () => void;
   conviteVisto: () => void;
   apagarProgresso: () => void;
@@ -257,6 +259,12 @@ let relogioDoToque = 0;
 let aoTerminarToque: (() => void) | null = null;
 
 export const useJogo = create<StoreJogo>((set, get) => {
+  /** Põe outro progresso no lugar do atual, que fica guardado para a pessoa poder voltar. */
+  const trocarProgresso = (estado: GameState) => {
+    guardarAntesDeImportar(get().guardado ?? get().estado);
+    set({ estado, guardado: null, fimDeTentativa: null, reliquiaAberta: null, pautaAntes: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
+    get().salvar();
+  };
   /** Aplica um novo estado vindo de uma ação, conferindo conquistas e missões. */
   const aplicar = (novo: GameState, eventosExtras: EventoJogo[] = []) => {
     if (novo === get().estado && eventosExtras.length === 0) return;
@@ -716,8 +724,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
   importarSave: (codigo) => {
     const r = importarBase64(codigo);
     if (!r.ok) return false;
-    set({ estado: r.estado, guardado: null, fimDeTentativa: null, reliquiaAberta: null, pautaAntes: null, ganhosOffline: null, painel: null, promovido: null, resultadoCamara: null, leitura: null, filaLeitura: [], aba: 'torre' });
-    get().salvar();
+    trocarProgresso(r.estado);
+    return true;
+  },
+  desfazerImportacao: () => {
+    const antes = lerAntesDeImportar();
+    if (!antes) return false;
+    trocarProgresso(antes);
     return true;
   },
   baixarBackup: () => {
@@ -749,6 +762,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   apagarProgresso: () => {
     set({ estado: criarEstadoInicial(), guardado: null, fimDeTentativa: null, ganhosOffline: null, painel: null, aba: 'torre', toasts: [], leitura: ABERTURA, filaLeitura: [] });
+    esquecerAntesDeImportar();
     get().salvar();
   },
   avancar: (dt, saiu = false) => {
