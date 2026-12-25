@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.9.1 · Porta trancada
+- **Importar um save não apaga mais o progresso sem volta.** O de antes fica guardado, e um botão em Configurações traz ele de volta.
+- **Um código de save adulterado não trava mais o jogo.**
+- **O jogo só carrega o que vem do próprio endereço.** Quem quiser avisar de uma falha encontra o caminho em [SECURITY.md](SECURITY.md).
+- Inglês e espanhol relidos do começo ao fim, com mais de 500 frases corrigidas.
+
 ## 6.9 · Aprender jogando
 - **Dez lições curtas dentro da luta**, do primeiro toque ao primeiro Sino. Aparece uma por vez, com uma frase, e o botão certo acende.
 - **Peça nova se veste na própria luta**, com o botão Vestir, sem passar pela Mochila.

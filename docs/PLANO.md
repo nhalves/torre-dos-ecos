@@ -57,3 +57,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **6.7 — O dia inteiro.** O céu do Dia Seguinte muda com a hora, três conquistas marcam o dia até a meia-noite, e Outra Margem escreve no 1400. Fecha a revisão do jogo do primeiro andar ao último.
 - [x] **6.8 — Em três línguas.** Inglês e espanhol completos, escolha nas Configurações e na abertura, e um teste que recusa texto sem tradução.
 - [x] **6.9 — Aprender jogando.** Dez lições dentro da luta até o primeiro Sino, com o botão da vez aceso, a peça que se veste na hora e o que fazer depois de perder.
+- [x] **6.9.1 — Porta trancada.** Revisão de segurança: limites no save importado, volta ao progresso de antes, página que só carrega do próprio endereço, publicação com menos permissões. Inglês e espanhol relidos.
