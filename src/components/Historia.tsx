@@ -6,7 +6,7 @@ import { CENAS_DA_MANHA } from '../game/data/manha';
 import { CENAS_DO_TEATRO } from '../game/data/teatro';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../game/data/minuto';
 import { VOZ_POR_HEROI, VOZES, type Fala } from '../game/data/regente';
-import type { HeroiId, ReliquiaId } from '../game/types';
+import type { FraseId, HeroiId, ReliquiaId } from '../game/types';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { LEMBRANCA_POR_ID, NOTICIAS } from '../game/data/viagens';
 import { BONUS_LEMBRANCAS, BONUS_POR_VOZ } from '../game/config';
@@ -17,7 +17,7 @@ import { useJogo } from '../store/jogo';
 import { ReliquiaAchada } from '../screens/Reliquias';
 import { Final } from './Final';
 import { Icone } from './Icone';
-import { ConcertoGanho } from '../screens/Pauta';
+import { ConcertoGanho, SegundaFrase } from '../screens/Pauta';
 import { InstrumentoGanho } from './Instrumento';
 import { Minuto } from './Minuto';
 import { PracaToca } from './PracaToca';
@@ -41,6 +41,7 @@ export function Historia() {
   if (leitura.tipo === 'margem') return <MargemResponde />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
   if (leitura.tipo === 'concerto') return <ConcertoGanho key={leitura.id} andar={Number(leitura.id)} />;
+  if (leitura.tipo === 'segundaFrase') return <SegundaFrase key={leitura.id} id={leitura.id as FraseId} />;
   if (leitura.tipo === 'instrumento') return <InstrumentoGanho key={leitura.id} id={leitura.id as HeroiId} />;
   return leitura.tipo === 'memoria' ? <Memoria key={leitura.id} id={leitura.id} /> : <Conversa key={leitura.tipo + leitura.id} id={leitura.id} tipo={leitura.tipo} />;
 }

@@ -248,7 +248,7 @@ A cada 50 andares, do 650 em diante, quem espera é uma plateia. A barra é de *
 <p align="center"><img src="imagens/concerto.webp" width="260" alt="Concerto do andar 700: uma pilha de crianças ouve o grupo, e a barra em cima é de aplauso"></p>
 
 - **Adaptar** muda o mínimo da sua pauta para agradar. Se não gostar, dá para desfazer.
-- A primeira vez em cada plateia ensina duas frases. Depois disso, cada bis afina uma frase da sua pauta, até cinco.
+- A primeira vez em cada plateia ensina uma frase, e alguém dela alcança vocês uns 20 andares depois com outra. Depois disso, cada bis afina uma frase da sua pauta, até cinco.
 - Do andar 950 em diante elas vêm em dupla, cada uma com um pedido. As seis primeiras duplas ensinam uma frase cada.
 - No 900 é a cidade inteira. Quando ela aplaude, a praça toca a sua música do começo ao fim. Depois ela toca na Vila, e cada bis afina duas frases.
 - O código que você manda para um amigo, na Praça, leva a sua música. Quem recebe pode ouvir.

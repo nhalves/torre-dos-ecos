@@ -6,7 +6,7 @@ function abrir(id: NovidadeId): void {
   const jogo = useJogo.getState();
   if (id === 'mercadora') jogo.abrirMercador();
   else if (id === 'semana') jogo.abrirPraca('semana');
-  else if (id === 'expedicoes' || id === 'camaras') jogo.abrirPainel(id);
+  else if (id === 'expedicoes' || id === 'camaras' || id === 'estrada') jogo.abrirPainel(id);
   else jogo.setAba('herois');
 }
 

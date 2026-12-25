@@ -1,6 +1,6 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
 import { temCostume } from './costumes';
-import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, ANDARES_SEGUNDA_FRASE, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
@@ -70,7 +70,7 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   }
 
   const cidade = cidadeEsperando(s);
-  if (cidade) por('estrada', 'estrada', `Toque em ${cidade.nome}`, `A cidade mandou carta. ${cidade.jeito} Uma noite leva uns seis minutos.`);
+  if (cidade) por('estrada', 'estrada', `Vá tocar em ${cidade.nome}`, `A cidade mandou carta. ${cidade.jeito} Uma noite leva uns seis minutos.`);
 
   if (podeRefundir(s)) por('fornalha', 'bronze', 'Refundir o Sino', 'A fornalha está acesa.', false);
   const ecos = ecosAoPrestigiar(s);
@@ -113,7 +113,8 @@ const TODAS: Abertura[] = [
   { andar: ANDAR_TEATRO, icone: 'eco', nome: 'O pessoal do teatro', texto: 'Chefes que param a luta e esperam uma resposta.', onde: '' },
   { andar: ANDAR_MANHA + 1, icone: 'alvorada', nome: 'O Dia Seguinte', texto: 'Uma região nova, onde a noite da festa ainda não acabou.', onde: '' },
   ...INSTRUMENTOS.map((i) => ({ andar: andarDoInstrumento(i.heroi), icone: 'nota' as const, nome: i.nome, texto: `${i.guardiao.nome} guarda o instrumento de ${HEROI_POR_ID[i.heroi].nome}.`, onde: '' })),
-  ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: 'Uma plateia com um pedido, e duas frases para ensinar.', onde: '' })),
+  ...PLATEIAS.map((p, i) => ({ andar: ANDAR_CONCERTOS + i * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${p.nome}`, texto: `Uma plateia com um pedido, e uma frase nova: ${FRASE_POR_ID[p.ensina[0]].nome}.`, onde: '' })),
+  ...PLATEIAS.map((p, i) => ({ andar: ANDARES_SEGUNDA_FRASE[i], icone: 'nota' as const, nome: `Frase nova: ${FRASE_POR_ID[p.ensina[1]].nome}`, texto: 'Alguém do último concerto alcança o grupo para ensinar.', onde: '' })),
   ...FRASES_DAS_DUPLAS.map((f, i) => ({ andar: ANDAR_CONCERTOS + (PLATEIAS.length + i) * INTERVALO_REGENTE, icone: 'nota' as const, nome: `Concerto: ${plateiasJuntas(i).nome}`, texto: `Dois pedidos na mesma noite, e uma frase nova: ${FRASE_POR_ID[f].nome}.`, onde: '' })),
   { andar: ANDAR_ENTRADA_DIRETA + 1, icone: 'escada', nome: 'Entrada direta', texto: 'A subida pode pular o começo, com o ouro do caminho.', onde: 'na hora de tocar o Sino' },
   ...CIDADES.map((c, i) => ({ andar: andarDaCidade(c.id) + (i === 0 ? 1 : 0), icone: 'estrada' as const, nome: `A estrada: ${c.nome}`, texto: `${c.jeito} Três heróis tocam lá com uma música feita para a cidade.`, onde: '' })),
@@ -133,7 +134,7 @@ export function proximaAbertura(s: GameState): Abertura | null {
 /** Por quantos andares o botão da novidade espera por quem ainda não foi ver. */
 const NOVIDADE_ANDARES = 14;
 
-export type NovidadeId = 'duetos' | 'expedicoes' | 'camaras' | 'mercadora' | 'semana' | 'promocao';
+export type NovidadeId = 'duetos' | 'expedicoes' | 'camaras' | 'mercadora' | 'semana' | 'promocao' | 'estrada';
 
 export interface Novidade {
   id: NovidadeId;
@@ -149,6 +150,7 @@ const NOVIDADES: (Novidade & { andar: number; semPrazo?: boolean; usada: (s: Gam
   { id: 'semana', icone: 'bandeira', nome: 'Praça', andar: SEMANA_ANDAR, usada: (s) => s.praca.semana.tentativas > 0 || s.praca.historico.length > 0 },
   // as lembranças levam horas: o botão aparece quando a primeira promoção estiver pronta, em qualquer andar
   { id: 'promocao', icone: 'coroa', nome: 'Promoção', andar: ANDAR_PROMOCAO, semPrazo: true, usada: (s) => IDS_HEROIS.some((id) => s.classes.caminho[id]) || !IDS_HEROIS.some((id) => podePromover(s, id)) },
+  ...CIDADES.map((c) => ({ id: 'estrada' as const, icone: 'estrada' as const, nome: 'A estrada', andar: andarDaCidade(c.id), usada: (s: GameState) => cidadeEsperando(s)?.id !== c.id })),
 ];
 
 /** O que abriu há pouco e a pessoa ainda não experimentou: vira um botão na luta. A mais nova primeiro. */

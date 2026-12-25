@@ -533,6 +533,7 @@ export type EventoJogo =
   | { tipo: 'reflexo'; id: HeroiId }
   | { tipo: 'compasso'; casa: number } // a música passou para este compasso
   | { tipo: 'concerto'; andar: number; novas: FraseId[]; afinou: FraseId[] }
+  | { tipo: 'segundaFrase'; id: FraseId }
   | { tipo: 'entradaDireta'; andar: number; bis: number }
   | { tipo: 'boaHoraDoSino'; cheio: boolean }
   | { tipo: 'pergunta'; id: PerguntaId }

@@ -2,14 +2,14 @@
 import {
   ENTRADA_ATRAS_DO_RECORDE, MEMORIA_BONUS_ENTRADA, PREMIO_CONTRAMAO_ANDARES, PREMIO_OUTRA_MARGEM, PREMIO_TRES_PASSOS,
   BIS_DEPOIS_DA_PRACA, FRASE_BOLSO, FRASE_BUMBO, FRASE_CORRENTE, FRASE_DEGRAU, FRASE_FUNDOS, FRASE_MODA, FRASE_NAVE, FRASE_PROCISSAO, FRASE_REPETIDA_TINIDO, FRASE_RETRETA, FRASE_RODA, FRASE_RUFO, FRASE_TINIDO, PASSO_MAX,
-  AMEM_PAUSAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, ANDAR_REGENTE, COMPASSO_PRESSA_CHEFE, COMPASSO_S, FRACAO_ENTRADA_DIRETA, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA,
+  AMEM_PAUSAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, ANDARES_SEGUNDA_FRASE, ANDAR_REGENTE, COMPASSO_PRESSA_CHEFE, COMPASSO_S, FRACAO_ENTRADA_DIRETA, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA,
   FRASE_NIVEL_MAX, FRASE_ORACAO, FRASE_PASSO, FRASE_POR_NIVEL, FRASE_REPETIDA, FRASE_REUNIR, FRASE_TRINCO, FRASE_TROCO_COPIA, FRASE_VIDRO, INTERVALO_REGENTE, JANELA_VOLTAS_MAX, PAUSA_DOBRA, PAUSA_MARCHA,
   PAUTA_COMPASSOS, PAUTAS_GUARDADAS, VOLTA_CHEFE_S,
 } from './config';
 import { temCostume } from './costumes';
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID, FRASES } from './data/frases';
 import { IDS_HEROIS } from './data/herois';
-import { PLATEIAS, plateiasJuntas, type PlateiaDef } from './data/plateias';
+import { FRASES_DAS_DUPLAS, PLATEIAS, plateiasJuntas, type PlateiaDef } from './data/plateias';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
 import { emExpedicao } from './expedicoes';
@@ -351,18 +351,34 @@ export function afinarNoBis(s: GameState): FraseId[] {
   return afinou;
 }
 
-/** A plateia aplaudiu de pé: na primeira vez ela ensina duas frases; nas outras, as mais desafinadas da pauta sobem um ponto (rascunho mutável). */
+/** A plateia aplaudiu de pé: na primeira vez ela ensina uma frase; nas outras, as mais desafinadas da pauta sobem um ponto (rascunho mutável). */
 export function ganharConcerto(s: GameState, andar: number, eventos: EventoJogo[]): void {
   const plateia = concertoAtual(s);
   if (!plateia || andar < s.andarMax) return;
   const { musica } = s;
-  const novas = plateia.ensina.filter((id) => !sabe(s, id));
+  const novas = plateia.ensina.slice(0, 1).filter((id) => !sabe(s, id));
   for (const id of novas) musica.frases[id] = 1;
   if (!musica.concertos.includes(andar)) musica.concertos.push(andar);
   const afinou = novas.length === 0 ? afinarNoBis(s) : [];
   // a praça passa a cantar o que ouviu
   if (plateia.id === 'cidade') musica.daCidade = [...musica.tocando];
   eventos.push({ tipo: 'concerto', andar, novas, afinou });
+}
+
+/** Alguém da plateia alcança o grupo mais acima e ensina a segunda frase, uma por chefe (rascunho mutável). */
+export function ganharSegundaFrase(s: GameState, andar: number, eventos: EventoJogo[]): void {
+  if (!pautaAberta(s) || andar < s.andarMax || plateiaDoAndar(andar)) return;
+  const id = PLATEIAS.find((p, i) => andar >= ANDARES_SEGUNDA_FRASE[i] && sabe(s, p.ensina[0]) && !sabe(s, p.ensina[1]))?.ensina[1];
+  if (!id) return;
+  s.musica.frases[id] = 1;
+  eventos.push({ tipo: 'segundaFrase', id });
+}
+
+/** Andar em que cada frase chega. As primeiras de cada herói vêm com a pauta. */
+export function andarDaFrase(id: FraseId): number {
+  const i = PLATEIAS.findIndex((p) => p.ensina.includes(id));
+  if (i >= 0 && PLATEIAS[i].ensina[1] === id) return ANDARES_SEGUNDA_FRASE[i];
+  return ANDAR_CONCERTOS + (i >= 0 ? i : PLATEIAS.length + FRASES_DAS_DUPLAS.indexOf(id)) * INTERVALO_REGENTE;
 }
 
 // ---------- O que a pessoa muda ----------

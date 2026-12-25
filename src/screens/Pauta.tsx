@@ -6,12 +6,12 @@ import { Icone } from '../components/Icone';
 import { Afinacao } from '../components/Instrumento';
 import { Figura, Rosto } from '../components/Retrato';
 import { useVoltarFecha } from '../components/voltar';
-import { ANDAR_CONCERTOS, CONCERTO_VIDA, FRASE_NIVEL_MAX, FRASE_REPETIDA_TINIDO, FRASE_RUFO, INTERVALO_REGENTE, PAUTAS_GUARDADAS } from '../game/config';
+import { CONCERTO_VIDA, FRASE_NIVEL_MAX, FRASE_REPETIDA_TINIDO, FRASE_RUFO, PAUTAS_GUARDADAS } from '../game/config';
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID, FRASES, type FraseDef } from '../game/data/frases';
 import { HEROI_POR_ID } from '../game/data/herois';
-import { FRASES_DAS_DUPLAS, PLATEIAS, type PlateiaDef } from '../game/data/plateias';
+import { PLATEIAS, type PlateiaDef } from '../game/data/plateias';
 import { temCostume } from '../game/costumes';
-import { concertoAtual, compassoDaVez, efeitoNaTorre, forcaDaFrase, musicaToca, pautaDoGrupo, plateiaDoAndar, temPausaAntes, proximoConcerto, valorNaTorre } from '../game/pauta';
+import { andarDaFrase, concertoAtual, compassoDaVez, efeitoNaTorre, forcaDaFrase, musicaToca, pautaDoGrupo, plateiaDoAndar, temPausaAntes, proximoConcerto, valorNaTorre } from '../game/pauta';
 import type { Casa, FraseId, GameState } from '../game/types';
 import { useJogo } from '../store/jogo';
 import './pauta.css';
@@ -129,11 +129,6 @@ function Detalhe({ casas, i }: { casas: readonly Casa[]; i: number }) {
   );
 }
 
-const andarQueEnsina = (id: FraseId) => {
-  const i = PLATEIAS.findIndex((p) => p.ensina.includes(id));
-  return ANDAR_CONCERTOS + (i >= 0 ? i : PLATEIAS.length + FRASES_DAS_DUPLAS.indexOf(id)) * INTERVALO_REGENTE;
-};
-
 function Frase({ def, nivel, atual, parada, aoEscolher }: { def: FraseDef; nivel: number; atual: boolean; parada: boolean; aoEscolher: () => void }) {
   if (nivel === 0) {
     return (
@@ -142,7 +137,7 @@ function Frase({ def, nivel, atual, parada, aoEscolher }: { def: FraseDef; nivel
         <span>
           <strong>{def.nome}</strong>
           <small>
-            <Icone nome="cadeado" tam={14} /> Andar {andarQueEnsina(def.id)}
+            <Icone nome="cadeado" tam={14} /> Andar {andarDaFrase(def.id)}
           </small>
         </span>
       </div>
@@ -212,7 +207,7 @@ export function Pauta() {
             </span>
           </button>
           {/* as que faltam ficam no fim, na ordem em que as plateias ensinam */}
-          {[...FRASES.filter((f) => musica.frases[f.id] > 0), ...FRASES.filter((f) => musica.frases[f.id] === 0).sort((a, b) => andarQueEnsina(a.id) - andarQueEnsina(b.id))].map((f) => (
+          {[...FRASES.filter((f) => musica.frases[f.id] > 0), ...FRASES.filter((f) => musica.frases[f.id] === 0).sort((a, b) => andarDaFrase(a.id) - andarDaFrase(b.id))].map((f) => (
             <Frase key={f.id} def={f} nivel={musica.frases[f.id]} atual={casas[i] === f.id} parada={musica.sozinha} aoEscolher={() => trocar(f.id)} />
           ))}
         </div>
@@ -249,34 +244,43 @@ export function RodapePauta() {
   );
 }
 
-/** O primeiro concerto para cada plateia: ela ensina duas frases. */
+/** O primeiro concerto para cada plateia: ela ensina uma frase, e a outra vem depois. */
 export function ConcertoGanho({ andar }: { andar: number }) {
+  const plateia = plateiaDoAndar(andar);
+  const falta = useJogo((s) => plateia?.ensina[1] !== undefined && s.estado.musica.frases[plateia.ensina[1]] === 0);
+  if (!plateia) return null;
+  return <FraseNova plateia={plateia} id={plateia.ensina[0]} titulo="De pé!" texto="Uma frase nova, presente da plateia" depois={falta ? `Alguém daqui ainda alcança vocês no andar ${andarDaFrase(plateia.ensina[1])}, com mais uma.` : ''} />;
+}
+
+/** Alguém da plateia veio atrás do grupo com a frase que faltava. */
+export function SegundaFrase({ id }: { id: FraseId }) {
+  const plateia = PLATEIAS.find((p) => p.ensina.includes(id));
+  if (!plateia) return null;
+  return <FraseNova plateia={plateia} id={id} titulo="Esperem!" texto={`${plateia.nome}: faltou ensinar esta`} depois="" />;
+}
+
+function FraseNova({ plateia, id, titulo, texto, depois }: { plateia: PlateiaDef; id: FraseId; titulo: string; texto: string; depois: string }) {
   const fechar = useJogo((s) => s.fecharLeitura);
   const abrir = useJogo((s) => s.abrirPainel);
   useVoltarFecha(true, fechar);
-  const plateia = plateiaDoAndar(andar);
-  if (!plateia) return null;
+  const def = FRASE_POR_ID[id];
   return (
     <div className="modal-fundo achado" onClick={fechar}>
       <div className="achado-carta concerto-carta" role="dialog" aria-modal="true" aria-labelledby="concerto-titulo" onClick={(e) => e.stopPropagation()}>
         <span className="achado-luz" aria-hidden="true" />
         <img className="concerto-plateia" src={arte(plateia.chefe.arte)} alt="" />
-        <h2 id="concerto-titulo">De pé!</h2>
-        <p className="instrumento-dono">{plateia.ensina.length > 1 ? 'Duas frases novas' : 'Uma frase nova'}, presente da plateia</p>
+        <h2 id="concerto-titulo">{titulo}</h2>
+        <p className="instrumento-dono">{texto}</p>
         <div className="concerto-frases">
-          {plateia.ensina.map((f) => {
-            const def = FRASE_POR_ID[f];
-            return (
-              <div key={f} style={{ '--cor': COR_HEROI[def.heroi] } as React.CSSProperties}>
-                <Figura heroi={def.heroi} />
-                <div>
-                  <strong>{def.nome}</strong>
-                  <p>{def.efeito(1)}</p>
-                </div>
-              </div>
-            );
-          })}
+          <div style={{ '--cor': COR_HEROI[def.heroi] } as React.CSSProperties}>
+            <Figura heroi={def.heroi} />
+            <div>
+              <strong>{def.nome}</strong>
+              <p>{def.efeito(1)}</p>
+            </div>
+          </div>
         </div>
+        {depois && <p className="texto-2">{depois}</p>}
         <div className="achado-acoes">
           <button className="botao botao-sec" onClick={fechar}>
             Depois

@@ -66,7 +66,7 @@ export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refr
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'praca' | 'margem';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'segundaFrase' | 'praca' | 'margem';
   id: string;
 }
 
@@ -813,7 +813,7 @@ function avisarViradas(antes: GameState, depois: GameState): void {
   if (minutoLiberado(depois) && !minutoLiberado(antes)) useJogo.getState().avisar('O Silêncio espera por vocês: veja em Agora, no Diário', 'raro', { icone: 'lua' });
   if (pautaAberta(depois) && !pautaAberta(antes) && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar('Os seis instrumentos voltaram: escreva a música da luta', 'raro', { icone: 'nota' });
   const carta = CIDADES.find((c) => cidadeAberta(depois, c.id) && !cidadeAberta(antes, c.id));
-  if (carta && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar(`Chegou uma carta de ${carta.nome}: veja A estrada, na Vila`, 'raro', { icone: 'estrada' });
+  if (carta && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar(`Carta de ${carta.nome}: veja A estrada, na Vila`, 'raro', { icone: 'estrada' });
   for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
@@ -905,6 +905,12 @@ function processarEventos(eventos: EventoJogo[]): void {
       if (plateia?.id === 'cidade' && e.novas.length > 0) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'praca', id: 'praca' }), espera + 50);
       if (e.novas.length > 0) window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'concerto', id: String(e.andar) }), espera + 150);
       else if (e.afinou.length > 0) avisar(`Bis! ${e.afinou.map((id) => `${FRASE_POR_ID[id].nome}: afinação ${useJogo.getState().estado.musica.frases[id]}`).join('. ')}`, 'raro', { icone: 'nota' });
+      useJogo.getState().salvar();
+      continue;
+    }
+    if (e.tipo === 'segundaFrase') {
+      vibrarSeLigado([40, 40, 120]);
+      window.setTimeout(() => useJogo.getState().lerDepois({ tipo: 'segundaFrase', id: e.id }), useJogo.getState().estado.combate.espera * 1000 + 150);
       useJogo.getState().salvar();
       continue;
     }

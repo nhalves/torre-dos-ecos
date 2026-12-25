@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.6 · Mais uma antes de ir
+- **As frases novas chegam uma por vez.** Cada uma das seis primeiras plateias ensina uma frase no concerto, e alguém dela alcança o grupo uns 20 andares depois para ensinar a outra. Entre o 650 e o 920 aparece algo novo para pôr na pauta a cada 20 ou 30 andares, e não só de 50 em 50. Quem já sabe as frases continua com todas.
+- **A estrada ganhou o botão "Novo" na luta.** Quando chega a carta de uma cidade, um toque leva direto até lá.
+- Conserto: com a faixa da música na tela, os sinos soltos cobriam a barra de aplauso e a fala da plateia no celular, e saíam cortados em telas baixas de computador.
+- Conserto: o aviso da carta de uma cidade saía cortado no celular, e números compridos de dano também.
+
 ## 6.5 · O outro lado da torre
 - **O Avesso agora muda de lugar a cada 50 andares.** Depois do próprio Avesso, a subida passa pelo avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar, com as cores viradas do outro lado. Antes era o mesmo cenário do andar 301 ao 1300.
 - Os monstros de cada região aparecem no meio dos monstros do Avesso.

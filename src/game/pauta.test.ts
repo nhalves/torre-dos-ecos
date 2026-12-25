@@ -15,7 +15,7 @@ import { dpsEfetivo } from './habilidades';
 import { CENA_POR_ID, proximaCena } from './memorias';
 import { chefeDoAndar, hpInimigo } from './monstros';
 import { VOZES } from './data/regente';
-import { abrirPauta, adaptarPauta, andarDaEntrada, andarMusica, atende, compassoDaVez, concertoAtual, efeitoDoCompasso, escolherPauta, escreverPauta, musicaAgora, pautaAberta, pautaDoGrupo, plateiaDoAndar, valorDaPauta, type Pauta } from './pauta';
+import { abrirPauta, adaptarPauta, andarDaEntrada, andarDaFrase, andarMusica, atende, compassoDaVez, concertoAtual, efeitoDoCompasso, escolherPauta, escreverPauta, ganharSegundaFrase, musicaAgora, pautaAberta, pautaDoGrupo, plateiaDoAndar, valorDaPauta, type Pauta } from './pauta';
 import { prestigiar } from './prestigio';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
@@ -225,7 +225,7 @@ describe('concertos', () => {
     s.musica.tocando = p('- amem marcha alvorada troco assobio reunir meianota');
     expect(atendido / dpsEfetivo(s)).toBeCloseTo(CONCERTO_VIDA, 6);
   });
-  it('a primeira vitória ensina duas frases; as outras afinam uma; cada andar vale uma vez por subida', () => {
+  it('a primeira vitória ensina uma frase; as outras afinam uma; cada andar vale uma vez por subida', () => {
     let s = comPauta(650, false);
     const vencer = () => {
       s.combate.espera = 0;
@@ -234,7 +234,7 @@ describe('concertos', () => {
       s = r.estado;
       return r.eventos.find((e) => e.tipo === 'concerto');
     };
-    expect(vencer()).toMatchObject({ andar: 650, novas: ['oracao', 'janela'], afinou: [] });
+    expect(vencer()).toMatchObject({ andar: 650, novas: ['oracao'], afinou: [] });
     expect(s.andarMax).toBe(651);
     s.andarAtual = 650;
     iniciarInimigo(s, meio);
@@ -243,7 +243,34 @@ describe('concertos', () => {
     iniciarInimigo(s, meio);
     const bis = vencer();
     expect(bis).toMatchObject({ novas: [] });
-    expect(Object.values(s.musica.frases).reduce((a, b) => a + b, 0)).toBe(9);
+    expect(Object.values(s.musica.frases).reduce((a, b) => a + b, 0)).toBe(8);
+  });
+  it('a segunda frase chega num chefe mais acima, uma vez só, e só para quem ganhou o concerto', () => {
+    const vencer = (de: GameState, andar: number) => {
+      const s = structuredClone(de);
+      s.andarAtual = s.andarMax = andar;
+      const eventos: EventoJogo[] = [];
+      ganharSegundaFrase(s, andar, eventos);
+      return { s, eventos };
+    };
+    const sem = comPauta(650, false);
+    expect(vencer(sem, 670).eventos).toEqual([]);
+    const s = structuredClone(sem);
+    s.musica.frases.oracao = 1;
+    expect(vencer(s, 660).eventos).toEqual([]);
+    const r = vencer(s, 670);
+    expect(r.eventos).toEqual([{ tipo: 'segundaFrase', id: 'janela' }]);
+    expect(r.s.musica.frases.janela).toBe(1);
+    expect(vencer(r.s, 670).eventos).toEqual([]);
+    // quem passou direto pelo 670 aprende no chefe seguinte, mas nunca no meio de um concerto
+    expect(vencer(s, 690).eventos).toHaveLength(1);
+    expect(vencer(s, 700).eventos).toEqual([]);
+    // as duas ficam antes do concerto seguinte, longe das conversas do teatro
+    PLATEIAS.forEach((p, i) => {
+      expect(andarDaFrase(p.ensina[0])).toBe(650 + i * 50);
+      expect(andarDaFrase(p.ensina[1])).toBeLessThan(700 + i * 50);
+      expect(CENAS_DO_TEATRO.map((c) => c.andar)).not.toContain(andarDaFrase(p.ensina[1]));
+    });
   });
   it('mudar a pauta chama o grupo de volta ao concerto', () => {
     const s = comPauta(649);
@@ -328,7 +355,8 @@ describe('a cidade', () => {
       s = r.estado;
       return r.eventos.find((e) => e.tipo === 'concerto');
     };
-    expect(vencer(900)).toMatchObject({ novas: ['procissao', 'degrau'] });
+    expect(vencer(900)).toMatchObject({ novas: ['procissao'] });
+    s.musica.frases.degrau = 1;
     expect(s.musica.daCidade).toHaveLength(8);
     expect(vencer(650)).toMatchObject({ novas: [], afinou: [expect.any(String), expect.any(String)] });
   });

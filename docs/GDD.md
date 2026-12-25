@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.5. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.6. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -265,6 +265,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | 850 | Os vizinhos de baixo | Sem trombeta e sem órgão | Moda a dois, Água corrente |
 | 900 | A cidade | Os seis heróis na mesma música, e uma pausa | Procissão, Degrau |
 
+- **Uma frase por vez:** a primeira vitória ensina a primeira frase da linha. A segunda chega no primeiro chefe vencido a partir do 670, 720, 770, 820, 880 e 920, na ordem das plateias, com o grupo na frente da subida (`ANDARES_SEGUNDA_FRASE`).
 - **Duplas:** do 950 em diante, duas plateias por concerto, com o primeiro pedido de cada uma. São 13, e depois recomeçam. 950: a madrugada e os vizinhos; 1000: as crianças e os sineiros; 1050: a madrugada e a companhia; 1100: os sineiros e a cidade; 1150: a companhia e os vizinhos; 1200: a madrugada e as crianças; 1250: os sineiros e os vizinhos; 1300: a madrugada e a cidade; 1350: a companhia e as crianças; 1400: a madrugada e os sineiros; 1450: as crianças e os vizinhos; 1500: a companhia e os sineiros; 1550: as crianças e a cidade.
 - **O final da turnê:** na primeira vitória do 900 a praça toca a pauta que venceu. Ela passa a tocar na Vila fora dos chefes, e cada bis afina duas frases em vez de uma. Vencer a cidade de novo troca a música.
 - Vencer de novo afina um ponto da frase mais desafinada da pauta. **Adaptar** muda o mínimo da pauta para atender o pedido, e dá para desfazer.

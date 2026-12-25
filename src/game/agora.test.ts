@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ABERTURAS, abriram, afazeres, novidadeNaTela, proximaAbertura } from './agora';
 import { alternarAutoSubir, esperandoChefe, mudarAndar } from './combate';
 import { ANDAR_PRESTIGIO, EXPEDICAO_ANDAR, VOLTA_CHEFE_S } from './config';
+import { IDS_HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
@@ -52,6 +53,13 @@ describe('botão da novidade', () => {
 
   it('não persegue quem já passou longe', () => {
     expect(novidadeNaTela(em(400))).toBeNull();
+    // a primeira carta da estrada também vira botão, até o grupo vencer uma noite
+    const carta = em(901);
+    for (const id of IDS_HEROIS) carta.instrumentos.niveis[id] = 1;
+    carta.musica.daCidade = ['marcha'];
+    expect(novidadeNaTela(carta)?.id).toBe('estrada');
+    carta.estrada.noites.falatorio = 1;
+    expect(novidadeNaTela(carta)).toBeNull();
   });
 });
 

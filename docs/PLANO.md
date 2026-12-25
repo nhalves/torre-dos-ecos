@@ -53,3 +53,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **6.3 — Viagem sem pressa.** As expedições continuam depois do Sino, um botão na luta leva ao que acabou de abrir, e a promoção abre no andar 90.
 - [x] **6.4 — No meio da subida.** Promoção com uma lembrança, entrada direta a partir do recorde 226 e as regiões na lista de próximas novidades.
 - [x] **6.5 — O outro lado da torre.** O Avesso muda de lugar a cada 50 andares, do avesso do Porão ao avesso do Mar, com cenário, moradores e nome próprios.
+- [x] **6.6 — Mais uma antes de ir.** As plateias ensinam uma frase no concerto e outra uns 20 andares depois, a carta da estrada vira botão na luta, e os sinos soltos não cobrem mais o placar.

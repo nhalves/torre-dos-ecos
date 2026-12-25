@@ -91,7 +91,7 @@ import { acordar, aliviarCalor, ateMudarRegra, feiticoAtual, golpeAtual, novaMel
 import { cobrirGrupo, perderCamara, pisoDaVida, responderAoGolpe, segurarVida, vencerCamara } from './camaras';
 import { ganharInstrumento, instrumento, limiteDoOrgao } from './instrumentos';
 import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, portaPreferida, prepararEncruzilhada } from './portas';
-import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
+import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, ganharSegundaFrase, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
 import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
 import { janelasAbertas } from './manha';
 import { aplaudirElenco, ateResponder, cantando, cantarDeVolta, habilidadeNaPergunta, passarPergunta, pedePsiu, perguntaAgora, perguntar, prepararTeatro, tocarNaPergunta, tropecar, vidaDoTeatro } from './teatro';
@@ -221,6 +221,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
       eventos.push({ tipo: 'voz', id: voz.heroi });
     }
     ganharConcerto(s, s.andarAtual, eventos);
+    ganharSegundaFrase(s, s.andarAtual, eventos);
     ganharInstrumento(s, s.andarAtual, eventos);
     aplaudirElenco(s, eventos);
     if (abrirPauta(s)) comecarMusica(s, eventos);

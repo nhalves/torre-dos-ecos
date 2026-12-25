@@ -369,6 +369,8 @@ export const FRASE_CORRENTE = 5; // dobra numa pauta sem pausa
 export const FRASE_TINIDO = 5;
 export const FRASE_REPETIDA_TINIDO = 0.7; // com o Tinido na pauta, repetir custa menos
 export const ANDAR_CONCERTOS = 650;
+/** Cada uma das seis primeiras plateias ensina uma frase no concerto e a outra no primeiro chefe a partir destes andares. */
+export const ANDARES_SEGUNDA_FRASE = [670, 720, 770, 820, 880, 920];
 export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
 export const ANDAR_ENTRADA_DIRETA = 225; // recorde que libera

@@ -20,6 +20,7 @@ export interface PlateiaDef {
   pedidos: Pedido[];
   /** O que ela diz quando o concerto começa. */
   fala: string;
+  /** A primeira no concerto; a segunda, alguns andares depois. */
   ensina: FraseId[];
 }
 
