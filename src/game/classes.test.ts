@@ -46,8 +46,9 @@ describe('promoção', () => {
     const s = grupo();
     expect(podePromover(s, 'bruna')).toBe(true);
     expect(podePromover({ ...s, fragmentos: FRAGMENTOS_PROMOCAO - 1 }, 'bruna')).toBe(false);
-    expect(podePromover({ ...s, lembrancas: ['bruna1'] }, 'bruna')).toBe(false);
-    expect(requisitosDaPromocao({ ...s, lembrancas: ['bruna1'] }, 'bruna').lembrancas).toEqual({ tem: 1, precisa: 2 });
+    expect(podePromover({ ...s, lembrancas: ['bruna1'] }, 'bruna')).toBe(true);
+    expect(podePromover({ ...s, lembrancas: ['ravi1'] }, 'bruna')).toBe(false);
+    expect(requisitosDaPromocao({ ...s, lembrancas: ['bruna1'] }, 'bruna').lembrancas).toEqual({ tem: 1, precisa: 1 });
     const baixo = structuredClone(s);
     baixo.andarMax = baixo.estatisticas.andarMaxHistorico = ANDAR_PROMOCAO - 1;
     expect(promover(baixo, 'capita')).toBe(baixo);

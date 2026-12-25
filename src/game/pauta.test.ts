@@ -352,8 +352,9 @@ describe('as melodias', () => {
 
 describe('entrada direta', () => {
   const comVozes = (andar: number): GameState => ({ ...comPauta(andar), vozes: VOZES.length });
-  it('abre com recorde acima de 300 e leva para perto dele, nunca em um chefe', () => {
-    expect(andarDaEntrada(comVozes(300))).toBeNull();
+  it('abre com recorde acima de 225 e leva para perto dele, nunca em um chefe', () => {
+    expect(andarDaEntrada(comVozes(225))).toBeNull();
+    expect(andarDaEntrada(comVozes(226))).toBe(113);
     expect(andarDaEntrada(comVozes(420))).toBe(210 - 1);
     expect(andarDaEntrada(comVozes(660))).toBe(410 - 1);
     expect(andarDaEntrada(comVozes(655))).toBe(405);

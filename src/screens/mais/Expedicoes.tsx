@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { arte } from '../../arte';
 import { Icone } from '../../components/Icone';
+import { classeDe } from '../../game/classes';
 import { useFormato } from '../../components/useFormato';
 import { BONUS_LEMBRANCAS } from '../../game/config';
 import { HEROIS, HEROI_POR_ID } from '../../game/data/herois';
@@ -37,14 +38,14 @@ export function Expedicoes() {
                   {h.nome}
                   {!proximaLembranca(estado, h.id) && <span className="eco"> +{BONUS_LEMBRANCAS * 100}% de dano</span>}
                 </strong>
-                {dele.map((l) =>
+                {dele.map((l, i) =>
                   estado.lembrancas.includes(l.id) ? (
                     <button key={l.id} onClick={() => ler({ tipo: 'lembranca', id: l.id })}>
                       {l.titulo} <Icone nome="direita" tam={17} />
                     </button>
                   ) : (
                     <span key={l.id} className="texto-2">
-                      {NOTICIAS.includes(l) ? 'Falta uma notícia de casa' : 'Ainda não achou'}
+                      {NOTICIAS.includes(l) ? 'Falta uma notícia de casa' : i === 0 && !classeDe(estado, h.id) ? 'A primeira libera a promoção' : 'Ainda não achou'}
                     </span>
                   ),
                 )}

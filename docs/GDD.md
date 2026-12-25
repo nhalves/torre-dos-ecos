@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -331,7 +331,7 @@ Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário g
 Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras por cerca de 10 minutos de ouro.
 
 ### 8.3 Classes
-Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, recorde no andar 90 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.
+Cada herói é promovido uma vez, para sempre, com uma lembrança dele, recorde no andar 90 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.
 
 | Herói | Para quem toca | Para quem deixa lutando |
 |---|---|---|
@@ -430,7 +430,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
 ### 10.1.1 Entrada direta
-Com recorde acima de 300, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
+Com recorde acima de 225, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
 
 ### 10.2 Expedições
 - Abrem no andar 32, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.

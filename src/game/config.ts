@@ -42,6 +42,7 @@ export const PASSIVA_ICARO_TEMPO_CHEFE = 5;
 // Classes dos heróis
 export const ANDAR_PROMOCAO = 90; // recorde
 export const FRAGMENTOS_PROMOCAO = 2500;
+export const LEMBRANCAS_PROMOCAO = 1; // das duas do herói
 export const ANDAR_MOSTRAR_CLASSES = 50; // recorde que revela os dois caminhos na ficha
 export const CAPITA_POR_ACERTO_S = 1; // no Rufar
 export const CAPITA_RUFAR = 3; // no lugar do ×2
@@ -370,7 +371,7 @@ export const FRASE_REPETIDA_TINIDO = 0.7; // com o Tinido na pauta, repetir cust
 export const ANDAR_CONCERTOS = 650;
 export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
-export const ANDAR_ENTRADA_DIRETA = 300; // recorde que libera
+export const ANDAR_ENTRADA_DIRETA = 225; // recorde que libera
 export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde, ou
 export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for mais alto
 export const OURO_MAXIMO = 1e300;

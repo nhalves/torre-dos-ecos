@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.4 · No meio da subida
+- **A promoção de cada herói agora pede uma lembrança de viagem, em vez de duas.** A primeira costuma sair perto do andar 160, e não mais perto do 300. As duas lembranças continuam dando 25% de dano ao herói.
+- **A entrada direta abre no recorde 226**, em vez do 301. Na hora de tocar o Sino, dá para começar na metade do recorde com o ouro e os refrões do caminho.
+- O Diário também conta as regiões novas como próxima novidade, para ter sempre algo à vista até o andar 300.
+- A lista de lembranças avisa qual delas libera a promoção.
+
 ## 6.3 · Viagem sem pressa
 - **O Sino não traz mais ninguém de volta.** Quem está em expedição segue viagem e entra na subida nova quando voltar. Antes, quem tocava o Sino na boa hora nunca via uma viagem terminar, e por isso não ganhava lembranças nem promovia ninguém.
 - Se Bruna estiver viajando, outro herói começa a subida no lugar dela.

@@ -8,6 +8,7 @@ import { HEROI_POR_ID, IDS_HEROIS } from './data/herois';
 import { INSTRUMENTOS } from './data/instrumentos';
 import { CIDADES } from './data/cidades';
 import { andarDaCidade, cidadeEsperando } from './estrada';
+import { TEMAS } from './data/temas';
 import { FRASE_POR_ID } from './data/frases';
 import { FRASES_DAS_DUPLAS, PLATEIAS, plateiasJuntas } from './data/plateias';
 import { REFLEXOS } from './data/reflexos';
@@ -104,8 +105,9 @@ const TODAS: Abertura[] = [
   { andar: ANDARES_DUETO[1], icone: 'nota', nome: 'Segundo dueto', texto: 'Mais um par toca junto.', onde: 'na aba Heróis' },
   { andar: ANDAR_MERCADOR, icone: 'presente', nome: NOME_MERCADORA, texto: 'Uma mercadora passa a visitar a Vila.', onde: '' },
   { andar: SEMANA_ANDAR, icone: 'bandeira', nome: 'Praça', texto: 'Torre da semana, amigos e cartão da subida.', onde: 'na Vila' },
-  { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Com duas lembranças de viagem, cada um escolhe uma classe.', onde: 'na aba Heróis' },
+  { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Com uma lembrança de viagem, o herói escolhe uma classe.', onde: 'na aba Heróis' },
   { andar: ANDAR_REGENTE, icone: 'eco', nome: 'A Regente', texto: 'Alguém espera lá em cima.', onde: '' },
+  ...[4, 5, 6].map((i) => ({ andar: TEMAS[i - 1].ate + 1, icone: 'escada' as const, nome: TEMAS[i].nome, texto: `Uma região nova. ${TEMAS[i].regra?.nome ?? ''}.`, onde: '' })),
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
   { andar: ANDAR_TEATRO, icone: 'eco', nome: 'O pessoal do teatro', texto: 'Chefes que param a luta e esperam uma resposta.', onde: '' },

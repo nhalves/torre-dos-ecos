@@ -51,3 +51,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **6.1 — A manhã na praça.** A torre da semana passa também pelo Dia Seguinte, com uma pergunta por chefe, e a praça mostra a região da próxima segunda.
 - [x] **6.2 — Um começo com mais calma.** O primeiro Sino chega em uns 18 minutos, cada novidade abre longe da outra e a tela mostra uma coisa por vez.
 - [x] **6.3 — Viagem sem pressa.** As expedições continuam depois do Sino, um botão na luta leva ao que acabou de abrir, e a promoção abre no andar 90.
+- [x] **6.4 — No meio da subida.** Promoção com uma lembrança, entrada direta a partir do recorde 226 e as regiões na lista de próximas novidades.

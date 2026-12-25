@@ -42,9 +42,10 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
 | Andar 80 | Praça: torre da semana, amigos e cartão |
-| Andar 90 | Promoção dos heróis, para quem já tem duas lembranças de viagem |
+| Andar 90 | Promoção dos heróis, para quem já trouxe uma lembrança de viagem |
+| Andar 226 | Entrada direta, na hora de tocar o Sino |
 | Andar 250, depois do final | Refundir o Sino |
-| Andar 301 | Encruzilhadas, e a entrada direta na hora de tocar o Sino |
+| Andar 301 | Encruzilhadas |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 | Andar 510 em diante | O pessoal do teatro |
@@ -355,7 +356,7 @@ Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta co
 | Estrada dos sineiros | 4 h | 50% |
 | Vilas mudas | 8 h | Certa |
 
-Cada herói tem duas lembranças. Com as duas ele causa 25% mais dano, para sempre, e fica mais perto da promoção. O tempo passa com o jogo fechado, e quem volta espera por você sem prazo.
+Cada herói tem duas lembranças. A primeira libera a promoção dele, e com as duas ele causa 25% mais dano, para sempre. O tempo passa com o jogo fechado, e quem volta espera por você sem prazo.
 
 Depois do final, quem já achou as duas ainda traz uma notícia de casa.
 
@@ -423,7 +424,7 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 ## Classes
 
-Cada herói pode ser promovido uma vez, para sempre. A promoção pede as duas lembranças dele, recorde no andar 90 e 2.500 fragmentos.
+Cada herói pode ser promovido uma vez, para sempre. A promoção pede uma lembrança dele, recorde no andar 90 e 2.500 fragmentos.
 
 | Herói | Para quem toca | Para quem deixa lutando |
 |---|---|---|

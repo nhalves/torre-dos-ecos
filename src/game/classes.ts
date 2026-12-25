@@ -1,5 +1,5 @@
 // Classes: cada herói é promovido uma vez, para sempre, e segue um de dois caminhos.
-import { ANDAR_PROMOCAO, FRAGMENTOS_PROMOCAO } from './config';
+import { ANDAR_PROMOCAO, FRAGMENTOS_PROMOCAO, LEMBRANCAS_PROMOCAO } from './config';
 import { CLASSE_POR_ID } from './data/classes';
 import { LEMBRANCAS } from './data/viagens';
 import { clonarEstado } from './estado';
@@ -26,7 +26,7 @@ export interface Requisitos {
 /** O que falta para a promoção deste herói. */
 export function requisitosDaPromocao(s: GameState, id: HeroiId): Requisitos {
   const dele = LEMBRANCAS.filter((l) => l.heroi === id);
-  const lembrancas = { tem: dele.filter((l) => s.lembrancas.includes(l.id)).length, precisa: dele.length };
+  const lembrancas = { tem: dele.filter((l) => s.lembrancas.includes(l.id)).length, precisa: LEMBRANCAS_PROMOCAO };
   const andar = { tem: Math.max(s.andarMax, s.estatisticas.andarMaxHistorico), precisa: ANDAR_PROMOCAO };
   const fragmentos = { tem: Math.floor(s.fragmentos), precisa: FRAGMENTOS_PROMOCAO };
   return { lembrancas, andar, fragmentos, cumpridos: [lembrancas, andar, fragmentos].every((r) => r.tem >= r.precisa) };

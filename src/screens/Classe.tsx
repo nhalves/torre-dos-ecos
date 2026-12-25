@@ -71,7 +71,7 @@ export function CaminhosDoHeroi({ id }: { id: HeroiId }) {
         <>
           <ul className="requisitos">
             <Requisito ok={r.lembrancas.tem >= r.lembrancas.precisa}>
-              Lembranças de {nome}: {r.lembrancas.tem} de {r.lembrancas.precisa}
+              Uma lembrança de {nome}
               {r.lembrancas.tem < r.lembrancas.precisa && <small>Mande {nome} em expedições, na Vila</small>}
             </Requisito>
             <Requisito ok={r.andar.tem >= r.andar.precisa}>
