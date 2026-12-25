@@ -22,6 +22,7 @@ import './screens/abertura.css';
 
 tomarVez();
 iniciarPwa();
+if (import.meta.env.VITE_ITCH === '1') document.documentElement.dataset.itch = '';
 iniciarSom();
 iniciarConvites();
 

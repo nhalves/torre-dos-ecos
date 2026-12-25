@@ -80,6 +80,11 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* O itch.io põe o botão de tela cheia por cima deste canto */
+[data-itch] .app.larga .abas {
+  padding-right: 46px;
+}
+
 .app.larga .toasts {
   right: calc(clamp(300px, 38vw, 440px) + 12px);
   top: 138px;
