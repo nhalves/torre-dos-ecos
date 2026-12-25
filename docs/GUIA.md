@@ -33,6 +33,8 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Recorde | O que abre |
 |---|---|
 | Nível 10 de um herói | A habilidade dele |
+| Andar 3 | Monstros com manias |
+| Andar 8 | Primeira proeza |
 | Andar 18 | Primeiro refrão |
 | Andar 26 | Primeiro dueto |
 | Andar 30 | Grande Sino |
@@ -82,6 +84,25 @@ Bater sem parar também funciona, só não monta sequência.
 **Subindo ou Parado.** O botão mostra se o grupo avança sozinho. As setas ao lado do nome do andar voltam para andares já vencidos.
 
 Perdeu de um chefe? O grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte. O botão **Desafiar** adianta a tentativa.
+
+### Monstros com manias
+
+Entre os andares 3 e 50, de vez em quando aparece um monstro diferente. A etiqueta embaixo da vida diz o que fazer, e a barra dela mostra quanto tempo resta.
+
+| Mania | Como reconhecer | O que fazer |
+|---|---|---|
+| Fujão | Um saco de ouro nas costas | Ataque sem parar. O grupo sozinho não dá conta, e ele paga quatro vezes mais |
+| Casca dura | Placas de pedra pelo corpo | Acerte o anel uma vez ou use uma habilidade. Ele ainda fica atordoado |
+| Ouvido fino | Ondas de som dos lados | Toque só na hora do anel, ou deixe o grupo bater. Toque errado cura ele |
+| Alarme | Um sino balançando | Use qualquer habilidade antes de o tempo acabar, senão ele se cura |
+
+Responder certo dá o dobro de ouro. Errar só deixa a luta mais longa.
+
+### Proezas
+
+Em alguns andares, do 8 ao 100, o nome da região dá lugar a um desafio com uma medalha: vencer o chefe sem levar golpe, montar uma sequência, usar três habilidades. Cumpriu, ganha ouro na hora e **+1% de dano para sempre**.
+
+São opcionais e só valem na primeira vez que você passa por aquele andar. Perdeu do chefe? A proeza recomeça na próxima tentativa.
 
 ## Refrões
 
@@ -446,7 +467,7 @@ A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência
 
 O botão de pergaminho, no topo, abre o Diário:
 
-- **Agora:** o que espera por você neste momento e a próxima novidade da torre. Toque em um item para ir até ele. O número no botão conta quantos são.
+- **Agora:** o que espera por você neste momento a próxima novidade da torre e as suas proezas. Toque em um item para ir até ele. O número no botão conta quantos são.
 - **Missões:** sempre três ativas. O prêmio entra sozinho ao concluir.
 - **Memórias:** o que você já achou da história, com a abertura, as lembranças, as conversas, as falas do Sino e as histórias da fogueira.
 - **Conquistas:** cada uma dá +1% de dano, para sempre.

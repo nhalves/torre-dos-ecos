@@ -50,6 +50,7 @@ import { naPorta, portaAtual } from './portas';
 import { multSemPausa, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
 import { multEcos } from './multiplicadores';
+import { multProezas } from './proezas';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
 function finito(n: number): number {
@@ -116,7 +117,7 @@ export function multDanoGlobal(s: GameState): number {
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
   const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
   const mala = temReliquia(s, 'mala') ? 1 + RELIQUIA_MALA_DANO * s.expedicoes.filter((e) => e.resta > 0).length : 1;
-  return (s.tentativa?.forca ?? 1) * multAmigo(s) * multEstrada(s) * multJanelas(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  return (s.tentativa?.forca ?? 1) * multProezas(s) * multAmigo(s) * multEstrada(s) * multJanelas(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */

@@ -43,6 +43,10 @@ import { TEATRO_POR_PERGUNTA } from '../game/data/teatro';
 import { TECLAS_SINO } from '../useAtalhos';
 import { elencoDoAndar, habilidadeChamada, notaCantada, metaDaPergunta, noEmbalo, pedePsiu, perguntaAgora, perguntasDaLuta, prazoDaPergunta } from '../game/teatro';
 import type { PlateiaDef } from '../game/data/plateias';
+import { MANIA_POR_ID } from '../game/data/manias';
+import { maniaViva } from '../game/manias';
+import { proezaAtual } from '../game/proezas';
+import { Mania, useLicaoDaMania } from './Mania';
 import { Anel } from './Anel';
 import { BotaoNovidade } from './BotaoNovidade';
 import { BotaoRefroes } from './BotaoRefroes';
@@ -105,6 +109,8 @@ function situacao(s: GameState): string {
   if (c.escudo > 0) return 'protegido';
   if (c.exposto > 0) return 'exposto';
   if (cochilando(s)) return c.estilhaco > 0 ? 'cochilando estilhacado' : 'cochilando';
+  const mania = maniaViva(c);
+  if (mania === 'fujao' || mania === 'alarme') return mania;
   return c.estilhaco > 0 ? 'estilhacado' : '';
 }
 
@@ -169,6 +175,8 @@ export function Cena() {
   const reflexos = useJogo((s) => s.estado.reflexos);
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const licao = useJogo((s) => licaoAtual(s.estado));
+  const licaoDaMania = useLicaoDaMania();
+  const vez = useJogo((s) => s.estado.combate.maniaEm); // quem entra no lugar de um fujão não muda a contagem de vencidos
   const ensinar = useJogo((s) => dica(s.estado));
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
@@ -445,6 +453,36 @@ export function Cena() {
         const { palco: q, esc: k, y0, w } = medidas.current;
         for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, '#ffe9a3', 14, 1.3);
         flutuarRef.current('De cor! Metade dos monstros', w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito refrao', '#ffe9a3');
+      } else if (e.tipo === 'mania') {
+        if (e.fim === 'comecou') return;
+        const c = centro();
+        const { nome, bem, mal } = MANIA_POR_ID[e.id];
+        const alto = Math.max(medidas.current.placar + 40, c.y - 84);
+        if (e.fim === 'bem') {
+          golpeForte.current = performance.now() + 300;
+          p.explosao(c.x, c.y, e.id === 'casca' ? '#c3cfc4' : e.id === 'fujao' ? '#ffd27a' : '#9ff0c8', 40, 1.9);
+          if (e.id === 'casca') for (const a of [0.5, 2.2, 3.9]) p.corte(c.x, c.y, a, 110, '#eef3e2');
+          c3.levar(14);
+          c3.impacto(1);
+          // quem responde a estas duas atordoa, e a etiqueta de atordoado ocupa o alto
+          const y = e.id === 'casca' ? c.y + 80 : e.id === 'alarme' ? c.y + 26 : alto; // no alarme, o nome da habilidade sobe logo abaixo
+          flutuarRef.current(bem, medidas.current.w / 2, y, 'grito refrao', '#ffe9a3');
+          return;
+        }
+        if (e.id === 'fujao' && !leveRef.current) {
+          // sai correndo para o lado, enquanto o próximo já entra
+          const el = monstroRef.current;
+          const vulto = el?.cloneNode(true) as HTMLElement | undefined;
+          if (el && vulto) {
+            el.parentElement?.append(vulto);
+            vulto.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(12%, -6%) rotate(5deg)', offset: 0.25 }, { transform: 'translateX(150%) rotate(9deg)', opacity: 0 }], { duration: 520, easing: 'ease-in' }).onfinish = () => vulto.remove();
+          }
+        }
+        flutuarRef.current(mal || nome, medidas.current.w / 2, alto, e.id === 'casca' ? 'aviso-curto' : 'grito');
+      } else if (e.tipo === 'proeza') {
+        const { palco: q, esc: k, y0, w } = medidas.current;
+        for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, '#ffe9a3', 16, 1.4);
+        flutuarRef.current('Proeza!', w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito refrao', '#ffe9a3');
       } else if (e.tipo === 'ecoPartiu') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         for (const id of IDS_HEROIS) p.explosao(x0 + (q.herois[id] + q.tamHeroi * 0.4) * k, y0 + (q.chao - q.tamHeroi * 0.7) * k, '#a8ecff', 12, 0.9);
@@ -641,7 +679,7 @@ export function Cena() {
         <img key={`f${porta ?? cenario}${palco.sufixo}`} className={`camada fundo ${doAvesso !== null && !porta ? 'avessado' : ''}`} src={arte(porta ? `camara-${porta}-${palco.sufixo}` : `fundo${cenario}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
         {!porta && <Clima regiao={tema.indice} />}
         <div
-          key={porta ? `${porta}${nivelCamara}` : `${andar}-${chefe ? 'chefe' : derrotados}`}
+          key={porta ? `${porta}${nivelCamara}` : `${andar}-${chefe ? 'chefe' : `${derrotados}-${vez}`}`}
           ref={monstroRef}
           className={`monstro ${surgindo ? 'surgindo' : 'entrando'} ${chefe ? 'chefe' : ''} ${dourado ? 'dourado' : ''} ${VOADORES.has(inimigo.arte) ? 'voa' : ''} ${alvoEstado}`}
           style={{
@@ -653,6 +691,7 @@ export function Cena() {
           }}
         >
           <img src={arte(inimigo.arte)} alt="" decoding="sync" draggable={false} />
+          {!porta && <Mania />}
         </div>
         {!porta && <img key={`p${tema.indice}${palco.sufixo}`} className="camada frente" src={arte(`frente${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />}
         {forcaEco > 0 &&
@@ -704,7 +743,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {encruzilhada ? null : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
+      {encruzilhada ? null : licaoDaMania ? <div className="ensinar">{licaoDaMania}</div> : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
       <Encruzilhada />
       <Pergunta />
       <Placar nome={inimigo.nome} chefe={chefe} />
@@ -839,6 +878,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const perguntas = perguntasDaLuta(estado).length;
   const perguntando = perguntaAgora(estado) !== '';
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
+  const proeza = proezaAtual(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
   return (
     <div className="placar">
@@ -864,6 +904,16 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
               </span>
             )}
           </span>
+          {proeza && (
+            <span className="andar-desafio andar-proeza">
+              <Icone nome="medalha" tam={16} /> {proeza.texto}
+              {proeza.alvo > 0 && proeza.conta !== 'tempo' && (
+                <b>
+                  {Math.min(proeza.alvo, estado.proeza.feito)}/{proeza.alvo}
+                </b>
+              )}
+            </span>
+          )}
           {estado.tentativa && (
             <span className="andar-desafio">
               <Icone nome="bandeira" tam={15} />

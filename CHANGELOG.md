@@ -2,6 +2,17 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.3 · Cada um com sua mania
+O começo da torre ganha monstros que mudam o jeito de lutar e um desafio curto a cada poucos andares. Veio de quem testou e achou a luta repetitiva.
+
+- **Monstros com manias**, do andar 3 ao 50. Mais ou menos um em cada cinco pede outra resposta, e quem acerta leva o dobro de ouro:
+  - **Fujão** foge com o ouro. Derrubar antes vale quatro vezes mais.
+  - **Casca dura** segura o dano do grupo até você acertar o anel ou usar uma habilidade.
+  - **Ouvido fino** se cura quando você toca fora do anel.
+  - **Alarme** se cura se ninguém calar com uma habilidade.
+- **Proezas:** 20 desafios opcionais entre os andares 8 e 100, como vencer o Rei Sapo sem levar golpe. Cada uma dá ouro na hora e **+1% de dano para sempre**. Não conseguiu? Ela volta quando você tentar aquele andar de novo sem ter passado dele, e nada se perde.
+- O Diário mostra quantas proezas você fez e qual é a próxima.
+
 ## 7.2 · Um nome em cada língua
 - **O nome do jogo acompanha o idioma:** Torre dos Ecos em português, **Belfry of Echoes** em inglês e **Torre de los Ecos** em espanhol. Vale na primeira tela, na aba do navegador, no cartão da subida, no convite para amigos e no app que se instala a partir de agora.
 - O endereço do jogo e o progresso continuam os mesmos.

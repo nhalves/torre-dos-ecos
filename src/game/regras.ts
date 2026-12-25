@@ -23,6 +23,7 @@ import {
 } from './config';
 import { HABILIDADES } from './data/habilidades';
 import { GOLPES_DE_RIVAL, PARES_DO_AVESSO, TEMAS, type ChefeDef, type RegraId } from './data/temas';
+import { multMania } from './manias';
 import { chefeDoAndar, temaDoAndar } from './monstros';
 import { musicaToca } from './pauta';
 import { reflexosSoltos } from './reflexos';
@@ -40,9 +41,9 @@ export function regrasDoAndar(andar: number): readonly RegraId[] {
   return PARES_DO_AVESSO[par % PARES_DO_AVESSO.length];
 }
 
-/** As que valem na luta de agora: nenhuma dentro de uma câmara, no Poço das vozes, com um chefe do teatro que pergunta ou diante de uma encruzilhada. */
+/** As que valem na luta de agora: nenhuma dentro de uma câmara, no Poço das vozes, com um monstro de mania, com um chefe do teatro que pergunta ou diante de uma encruzilhada. */
 export function regrasDeAgora(s: GameState): readonly RegraId[] {
-  return s.camaras.luta || naPorta(s, 'poco') || naEncruzilhada(s) || perguntasDaLuta(s).length > 0 ? [] : regrasDoAndar(s.andarAtual);
+  return s.camaras.luta || s.combate.mania !== '' || naPorta(s, 'poco') || naEncruzilhada(s) || perguntasDaLuta(s).length > 0 ? [] : regrasDoAndar(s.andarAtual);
 }
 
 export function temRegra(s: GameState, regra: RegraId): boolean {
@@ -98,7 +99,7 @@ export function acordar(s: GameState, eventos: EventoJogo[]): void {
 /** Quanto a regra da região muda o dano recebido pelo inimigo. */
 export function multRegra(c: Combate): number {
   if (c.sumido > 0) return 0;
-  return (c.exposto > 0 ? MULT_EXPOSTO : 1) * (1 - CALOR_PENALIDADE * nivelCalor(c));
+  return multMania(c) * (c.exposto > 0 ? MULT_EXPOSTO : 1) * (1 - CALOR_PENALIDADE * nivelCalor(c));
 }
 
 export function nivelCalor(c: Combate): number {
@@ -108,7 +109,7 @@ export function nivelCalor(c: Combate): number {
 /** Segundos até a regra mudar o dano: a simulação para exatamente ali. */
 export function ateMudarRegra(s: GameState): number {
   const c = s.combate;
-  let t = Infinity;
+  let t = c.maniaResta > 0 ? c.maniaResta : Infinity;
   for (const regra of regrasDeAgora(s)) {
     if (regra === 'sumir') t = Math.min(t, c.sumido > 0 ? c.sumido : c.exposto > 0 ? c.exposto : c.aviso > 0 ? Infinity : c.sumirEm);
     else if (regra === 'calor' && nivelCalor(c) < CALOR_MAX) t = Math.min(t, Math.max(1e-6, (nivelCalor(c) + 1 - c.calor) / CALOR_POR_S));

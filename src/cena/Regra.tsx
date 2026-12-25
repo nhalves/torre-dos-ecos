@@ -4,6 +4,8 @@ import { Rosto } from '../components/Retrato';
 import { ACORDADO_S, CALOR_MAX, CALOR_PENALIDADE, HORA_DA_MANHA, MARE_FASE_S, MELODIA_ESPERA_S, SONO_MULT, TEMPO_FASE_S } from '../game/config';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { REGRA_CURTA, TEMAS, type RegraId } from '../game/data/temas';
+import { MANIA_POR_ID } from '../game/data/manias';
+import { maniaViva } from '../game/manias';
 import { memoriaAqui } from '../game/memorias';
 import { naEncruzilhada, naPorta } from '../game/portas';
 import { cochilando, mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
@@ -121,7 +123,13 @@ export function SituacaoRegra() {
   const estado = useJogo((s) => s.estado);
   const c = estado.combate;
   if (c.aviso > 0 || c.atordoado > 0 || c.escudo > 0) return null;
+  const mania = maniaViva(c);
   const etiquetas = [
+    mania !== '' && (
+      <Etiqueta key="mania" tom={`mania-${mania}`} passou={1 - c.maniaResta / c.maniaTotal}>
+        <Icone nome={MANIA_POR_ID[mania].icone} tam={18} /> {MANIA_POR_ID[mania].nome}: {MANIA_POR_ID[mania].pede}
+      </Etiqueta>
+    ),
     c.sumido > 0 && <Etiqueta key="sumir" tom="ruim">Sumiu! Espere ele voltar</Etiqueta>,
     c.exposto > 0 && <Etiqueta key="sumir" tom="bom">Desprevenido: dano em dobro</Etiqueta>,
     temRegra(estado, 'tempo') && <Tempo key="tempo" corre={tempoCorre(estado)} passou={(c.tempo % TEMPO_FASE_S) / TEMPO_FASE_S} chefe={c.chefeTempoRestante !== null} />,

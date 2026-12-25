@@ -31,6 +31,8 @@ export type GolpeId = 'engolir' | 'escudo' | 'cura' | 'silencio' | GolpeDeGuardi
 export type GolpeDeGuardiao = 'marcha' | 'cortar' | 'vidro' | 'acorde' | 'noite' | 'furto';
 export type TipoPorta = 'briga' | 'fartura' | 'ritmo' | 'sossego';
 export type PortaId = 'sinos' | 'rivais' | 'selada' | 'torta' | 'cofre' | 'pedagio' | 'escura' | 'espelhos' | 'tambores' | 'semeco' | 'sonolenta' | 'poco';
+/** O jeito próprio de um monstro do começo da torre. */
+export type ManiaId = 'fujao' | 'casca' | 'ouvido' | 'alarme';
 /** Como o toque caiu em relação ao anel do compasso. */
 export type Ritmo = 'normal' | 'perfeito' | 'cedo';
 export type Efeitos = 'auto' | 'completo' | 'leve';
@@ -321,6 +323,12 @@ export interface Combate {
   areia: number; // segundos que o relógio do chefe já ficou parado (Ampulheta)
   sobra: number; // dano que passou da vida do último inimigo
   teatro: Teatro;
+  // manias
+  mania: ManiaId | ''; // a deste inimigo, mesmo depois de respondida
+  maniaResta: number; // segundos do prazo dela (0 = já não vale)
+  maniaTotal: number;
+  maniaBem: boolean; // até aqui a pessoa respondeu direito
+  maniaEm: number; // inimigos até a próxima
 }
 
 /** golpe = defenda no anel; pausa = nada acontece; finta = golpe falso, não toque. */
@@ -429,6 +437,13 @@ export interface Tentativa {
   de: number; // andar em que começou
 }
 
+/** O andamento da proeza do andar. */
+export interface Proeza {
+  andar: number;
+  feito: number;
+  falhou: boolean;
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -469,6 +484,9 @@ export interface GameState {
   estrada: Estrada;
   reflexos: HeroiId[]; // os do Avesso que já andam com o grupo, na ordem em que vieram
   praca: Praca;
+  proeza: Proeza;
+  proezasFeitas: number[]; // andares
+  manias: Record<ManiaId, number>; // quantas vezes cada uma já apareceu
   tentativa: Tentativa | null;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
@@ -547,5 +565,8 @@ export type EventoJogo =
   | { tipo: 'rachadura'; dano: number }
   | { tipo: 'espelho'; dano: number }
   | { tipo: 'furto'; ouro: number }
+  | { tipo: 'mania'; id: ManiaId; fim: 'comecou' | 'bem' | 'mal' }
+  | { tipo: 'proeza'; andar: number; ouro: number }
+  | { tipo: 'proezaPerdida' }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

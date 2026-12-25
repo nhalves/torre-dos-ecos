@@ -12,6 +12,7 @@ import { PORTA_POR_ID } from '../game/data/portas';
 import { esperarDeNovo, preferirPorta } from '../game/portas';
 import { REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { guardarMinuto, minutoLiberado } from '../game/reflexos';
+import { proezaAtual } from '../game/proezas';
 import { ICONE_PREMIO } from '../game/premios';
 import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, pautaAberta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
 import { cidadeAberta, prepararCidade } from '../game/estrada';
@@ -34,7 +35,7 @@ import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
-import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
+import { BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
@@ -831,6 +832,9 @@ function avisarViradas(antes: GameState, depois: GameState): void {
   if (carta && !antes.tentativa && !depois.tentativa) useJogo.getState().avisar(`Carta de ${carta.nome}: veja A estrada, na Vila`, 'raro', { icone: 'estrada' });
   for (const a of abriram(antes, depois)) useJogo.getState().avisar(`Novidade: ${a.nome}, ${a.onde}`, 'raro', { icone: a.icone });
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
+  const proeza = proezaAtual(depois);
+  // contra chefes ela já aparece no placar, e o nome dele fala primeiro
+  if (proeza && antes.andarMax !== depois.andarMax && depois.combate.chefeTempoRestante === null) useJogo.getState().avisar(`Proeza deste andar: ${proeza.texto}`, 'info', { icone: 'medalha' });
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
 }
 
@@ -978,6 +982,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'camarasAbertas') {
       vibrarSeLigado([40, 60, 140]);
       avisar('Três câmaras se abriram na torre', 'raro', { icone: 'chave' });
+      continue;
+    }
+    if (e.tipo === 'mania' && e.fim === 'bem') vibrarSeLigado(50);
+    if (e.tipo === 'proeza') {
+      vibrarSeLigado([40, 40, 100]);
+      avisar(`Proeza feita: +${fmt(e.ouro)} de ouro e +${BONUS_PROEZA * 100}% de dano para sempre`, 'bom', { icone: 'medalha' });
       continue;
     }
     if (e.tipo === 'golpeCamara') vibrarSeLigado(120);

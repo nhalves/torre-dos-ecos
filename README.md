@@ -54,6 +54,7 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 | O quê | Como é |
 |---|---|
 | **9 regiões** | Do Porão Úmido à primeira manhã da torre, passando por uma relojoaria parada e um mar lá dentro, cada uma com cenário, trilha, monstros e uma regra própria de luta |
+| **4 manias e 20 proezas** | Monstros que pedem outra resposta e desafios curtos nos primeiros andares |
 | **24 refrões** | Seis vezes por subida você escolhe uma carta entre três, e ela muda uma regra até o próximo recomeço |
 | **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |

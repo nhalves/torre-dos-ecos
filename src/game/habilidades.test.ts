@@ -32,6 +32,7 @@ describe('compasso', () => {
   });
   it('acerto vale 6 toques e a sequência aumenta até o dobro', () => {
     let s = luta();
+    s.estatisticas.andarMaxHistorico = 999; // sem proeza neste andar
     const base = danoToque(s);
     const r = tocarInimigo(s, semSorte, 'perfeito');
     expect(r.critico).toBe(true);

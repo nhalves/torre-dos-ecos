@@ -1,4 +1,4 @@
-import { HP_BASE_MONSTRO, OURO_INICIAL, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, MANIA_A_CADA, OURO_INICIAL, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
 import { CIDADES } from './data/cidades';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_DESAFIOS } from './data/desafios';
@@ -148,6 +148,11 @@ export function combateInicial(): Combate {
     areia: 0,
     sobra: 0,
     teatro: { pergunta: '', heroi: '', canto: [], feito: 0, tempo: 0, folga: 0, errou: false, respondidas: 0, limpas: 0, tropecos: 0, tropecoAndar: 0, embaloAte: 0 },
+    mania: '',
+    maniaResta: 0,
+    maniaTotal: 0,
+    maniaBem: false,
+    maniaEm: MANIA_A_CADA,
   };
 }
 
@@ -192,6 +197,9 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     estrada: estradaInicial(),
     reflexos: [],
     praca: pracaInicial(),
+    proeza: { andar: 0, feito: 0, falhou: false },
+    proezasFeitas: [],
+    manias: { fujao: 0, casca: 0, ouvido: 0, alarme: 0 },
     tentativa: null,
     estatisticas: {
       monstrosDerrotados: 0,

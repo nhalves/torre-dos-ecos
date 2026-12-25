@@ -1,0 +1,139 @@
+/* Monstros com manias: cada uma tem um sinal no corpo, para se ler sem texto. */
+.mania {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mania.m-casca {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+  animation: mania-fecha 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes mania-fecha {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.mania.m-fujao {
+  transform-origin: 72% 60%;
+  animation: mania-saco 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes mania-saco {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg) translateY(-2%);
+  }
+}
+
+.monstro.fujao > img {
+  filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 210, 122, 0.7));
+  animation: mania-pressa 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes mania-pressa {
+  from {
+    transform: translateX(-2.2%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateX(2.2%) rotate(1.5deg);
+  }
+}
+
+.mania .onda path {
+  stroke: #a8ecff;
+  stroke-width: 5;
+}
+
+.mania .onda {
+  animation: mania-onda 1.5s linear infinite;
+}
+
+.mania .o1 {
+  animation-delay: 0.22s;
+}
+
+.mania .o2 {
+  animation-delay: 0.44s;
+}
+
+@keyframes mania-onda {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+.mania .sininho {
+  transform-origin: 0 -34px;
+  animation: mania-sino 0.3s ease-in-out infinite alternate;
+}
+
+.mania .toque-esq,
+.mania .toque-dir {
+  fill: none;
+  stroke: #ff9a80;
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: mania-onda 0.6s linear infinite;
+}
+
+@keyframes mania-sino {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+.monstro.alarme > img {
+  filter: drop-shadow(0 0 14px rgba(255, 122, 92, 0.85));
+}
+
+.estado-regra.mania-fujao {
+  color: #ffd9a0;
+}
+
+.estado-regra.mania-casca {
+  color: #d5dfd2;
+}
+
+.estado-regra.mania-ouvido {
+  color: #a8ecff;
+}
+
+.estado-regra.mania-alarme {
+  color: #ff9a80;
+}
+
+/* ---------- Proeza do andar ---------- */
+.andar-desafio.andar-proeza {
+  color: #ffe9a3;
+}
+
+.andar-proeza b {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cena.leve :is(.mania, .mania *),
+.cena.leve .monstro > img {
+  animation: none;
+}
+
+@media (max-width: 400px) {
+  .andar-desafio.andar-proeza {
+    font-size: 14px;
+  }
+}

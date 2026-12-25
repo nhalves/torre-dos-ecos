@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 7.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 7.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -116,6 +116,27 @@ A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a c
 - **Mar de Dentro:** a maré vira a cada 10 s. Na cheia, Ravi, Lúcia e Ícaro causam o dobro; na vazante, Bruna, Tomé e Kira. A habilidade usada por quem está na vez é 50% mais forte.
 - **O Avesso:** duas das regras acima ao mesmo tempo. O par muda a cada 10 andares, em uma volta de seis pares.
 - **O Dia Seguinte:** o inimigo cochila e recebe o dobro de dano do grupo. Um toque fora do anel acorda ele por 4 s; acerto no anel e habilidade não acordam. A regra para enquanto o chefe pergunta.
+
+### 6.1.1 Monstros com manias
+Do andar 3 ao 50, um monstro normal em cada cinco tem uma mania: um sinal no corpo, uma etiqueta com o que fazer e um prazo. Nas duas primeiras vezes de cada uma, uma frase explica.
+
+| Mania | A partir do andar | O que faz | Resposta |
+|---|---|---|---|
+| Fujão | 3 | Foge com o ouro em 75% do tempo que o grupo levaria sozinho (de 2 a 10 s). Fugir não conta como vencido | Derrubar antes: ouro ×4 |
+| Casca dura | 6 | O grupo causa 40% do dano por até 6 s | Acerto no anel ou habilidade quebra e atordoa |
+| Ouvido fino | 13 | Cada toque fora do anel cura 4% da vida, por 10 s | Tocar só no anel, ou esperar |
+| Alarme | 22, com alguma habilidade aprendida | Cura 40% da vida no fim do prazo (de 2 a 6 s) | Uma habilidade cala e atordoa; derrubar antes também vale |
+
+- Resposta certa paga ouro ×2, fora o Fujão. Errar não tira nada além do que a mania faz.
+- Uma mania nova para a pessoa vem primeiro; depois elas se alternam.
+- Não aparecem em chefes, na torre da semana, nos desafios da praça nem em monstro que cairia em menos de 2 s. Enquanto a mania vale, a regra da região espera.
+
+### 6.1.2 Proezas
+Vinte desafios opcionais, nos andares 8, 10, 15, 20 e daí a cada cinco até o 100. Nos terminados em 0 é contra o chefe; nos outros, conta no andar inteiro.
+- Só valem em andar que a pessoa nunca passou. Perder do chefe e tentar de novo recomeça a proeza.
+- Prêmio: o ouro de 12 monstros do andar e **+1% de dano para sempre**, somado entre as proezas. Não fazer não custa nada.
+- Pedidos: acertos ou sequência no anel, vencer com tempo de sobra, sem levar golpe, interromper golpes, usar habilidades, vencer um monstro com mania. A lista está em [`proezas.ts`](../src/game/data/proezas.ts).
+- O pedido fica embaixo do número do andar, no lugar do nome da região. O Diário mostra o total e a próxima.
 
 ### 6.2 Memórias e a Regente
 - 4 memórias por região, em andares fixos. Região completa, bônus permanente: +10% de dano, +2 s contra chefes, habilidades 10% mais rápidas, +15% de ouro, +10% de Ecos, golpes no anel 25% mais fortes, duetos 25% mais fortes, +2 de Bronze ao refundir e entrada direta 50 andares mais perto do recorde.

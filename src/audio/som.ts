@@ -467,6 +467,21 @@ function tocarEfeito(e: EventoCena): void {
     case 'deCor':
       [67, 71, 74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + 0.3 + i * 0.07, 1.3, 1.1));
       break;
+    case 'mania':
+      if (e.fim === 'comecou') {
+        if (e.id === 'fujao') [76, 79, 83].forEach((n, i) => viola(ctx, d, n, t + i * 0.06, 0.35));
+        else if (e.id === 'casca') bigorna(ctx, d, t, 0.4, 420);
+        else if (e.id === 'ouvido') sopro(ctx, d, t, 0.16, 0.4, 900, 3200);
+        else [0, 0.12, 0.24].forEach((q) => badalada(ctx, d, t + q, 880, 0.2, 0.3));
+      } else if (e.fim === 'bem') {
+        tambor(ctx, d, t, 1, 62);
+        if (e.id === 'casca') sopro(ctx, d, t, 0.35, 0.25, 2600, 300);
+        [76, 81, 85].forEach((n, i) => vidro(ctx, d, n, t + i * 0.045, 1.5, 0.8));
+      } else if (e.id !== 'casca') [62, 57].forEach((n, i) => viola(ctx, d, n, t + i * 0.13, 0.6));
+      break;
+    case 'proeza':
+      [67, 71, 74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + i * 0.08, 1.4, 1.2));
+      break;
     case 'golpeInterrompido':
       tambor(ctx, d, t, 1.1, 60);
       [81, 85, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.035, 1.6, 0.8));

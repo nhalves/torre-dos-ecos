@@ -6,7 +6,9 @@ import { CONQUISTAS } from '../../game/data/conquistas';
 import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
 import { formatarTempo } from '../../game/format';
 import { descricaoMissao, progressoMissao } from '../../game/progresso';
-import { useJogo } from '../../store/jogo';
+import { BONUS_PROEZA } from '../../game/config';
+import { proximaProeza } from '../../game/proezas';
+import { useEstado, useJogo } from '../../store/jogo';
 import { Agora, ProximaAbertura } from './Agora';
 import { Memorias } from './Memorias';
 
@@ -31,6 +33,7 @@ export function PainelDiario() {
         <>
           <Agora />
           <ProximaAbertura />
+          <Proezas />
           <h3 className="subtitulo">Missões</h3>
           <Missoes />
           <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
@@ -40,6 +43,27 @@ export function PainelDiario() {
       {parte === 'conquistas' && <Conquistas />}
       {parte === 'numeros' && <Numeros />}
     </>
+  );
+}
+
+/** Quantas já saíram e onde está a próxima. As que passaram não aparecem: nada fica faltando. */
+function Proezas() {
+  const feitas = useJogo((s) => s.estado.proezasFeitas.length);
+  const proxima = useEstado(proximaProeza);
+  if (feitas === 0 && !proxima) return null;
+  return (
+    <div className="abertura">
+      <span className="agora-icone">
+        <Icone nome="medalha" tam={24} />
+      </span>
+      <div className="cresce">
+        <div className="linha-entre">
+          <strong>Proezas: {feitas}</strong>
+          <span className="texto-2">+{Math.round(feitas * BONUS_PROEZA * 100)}% de dano</span>
+        </div>
+        <small>{proxima ? `Andar ${proxima.andar}: ${proxima.texto}` : 'Você passou por todas.'}</small>
+      </div>
+    </div>
   );
 }
 

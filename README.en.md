@@ -40,7 +40,7 @@ Free, no sign-up, no ads. English, Português and Español. Works on phones and 
 <img width="190" src="docs/imagens/en/bell.webp" alt="The Great Bell and its score">
 </p>
 
-There are 9 regions, 24 refrains that change a rule of each climb, 6 duets, 24 relics, 12 hero classes, a weekly tower, a road with six cities, and a story with an ending. After floor 600 you write the music of the fight yourself.
+There are 9 regions, early monsters with quirks that ask for a different answer, 20 optional feats, 24 refrains that change a rule of each climb, 6 duets, 24 relics, 12 hero classes, a weekly tower, a road with six cities, and a story with an ending. After floor 600 you write the music of the fight yourself.
 
 ## Your progress
 

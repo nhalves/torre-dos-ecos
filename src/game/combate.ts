@@ -94,6 +94,8 @@ import { entrarNaPorta, multOuroPorta, naEncruzilhada, naPorta, portaAtual, port
 import { abrirPauta, andarMusica, ateOCompasso, comecarMusica, concertoAtual, ganharConcerto, ganharSegundaFrase, musicaAgora, musicaToca, plateiaDoAndar } from './pauta';
 import { encontraReflexo, ganharReflexo, minutoGuardado } from './reflexos';
 import { janelasAbertas } from './manha';
+import { ouroDaMania, ouvirToque, passarMania, responderMania, sortearMania } from './manias';
+import { anotarProeza, prepararProeza, proezaDoChefe } from './proezas';
 import { aplaudirElenco, ateResponder, cantando, cantarDeVolta, habilidadeNaPergunta, passarPergunta, pedePsiu, perguntaAgora, perguntar, prepararTeatro, tocarNaPergunta, tropecar, vidaDoTeatro } from './teatro';
 import { pagarPorta } from './premios';
 import type { EventoJogo, GameState, HeroiId, PortaId, Ritmo } from './types';
@@ -141,6 +143,8 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
     }
   }
   if (concertoAtual(s)) comecarMusica(s, eventos);
+  sortearMania(s, chefe, eventos);
+  prepararProeza(s, chefe);
   prepararRegra(s);
   if (temRegra(s, 'melodia') && s.combate.melodia.length === 0) s.combate.melodia = novaMelodia(rng);
 }
@@ -183,7 +187,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   const deVerdade = chefe && ehDeVerdade(s);
   const { sobra } = s.combate;
   s.combate.sobra = 0;
-  const ouro = ouroInimigo(s, s.andarAtual, chefe) * multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1) * musicaAgora(s).ouro;
+  const ouro = ouroInimigo(s, s.andarAtual, chefe) * multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1) * musicaAgora(s).ouro * ouroDaMania(s, eventos);
   if (chefe && s.combate.dedoLeve > 0 && temClasse(s, 'gatuna')) {
     eventos.push({ tipo: 'classe', id: 'gatuna' });
     aoDerrotarInimigo(s, true, rng, eventos);
@@ -226,6 +230,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
     aplaudirElenco(s, eventos);
     if (abrirPauta(s)) comecarMusica(s, eventos);
     ganharReflexo(s, s.andarAtual, eventos);
+    proezaDoChefe(s, eventos);
     subirAndar(s, rng, eventos);
   } else {
     s.monstrosNoAndar = Math.min(monstrosPorAndar(s), s.monstrosNoAndar + 1);
@@ -337,6 +342,7 @@ function acertarGolpe(s: GameState, eventos: EventoJogo[]): void {
     default:
       c.feitico = FEITICO_S[golpe];
   }
+  anotarProeza(s, 'golpe', eventos);
   eventos.push({ tipo: 'golpeAcertou', golpe });
 }
 
@@ -440,6 +446,12 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
       continue;
     }
     c.hp = Math.min(c.hpMax, Math.max(piso, c.hp - dps * trecho));
+    if (passarMania(s, trecho, eventos)) {
+      // fugiu: entra outro no lugar, sem contar para o andar
+      c.espera = TEMPO_ENTRE_MONSTROS_S;
+      iniciarInimigo(s, rng, eventos);
+      continue;
+    }
     passarRegra(s, trecho, eventos);
     passarPergunta(s, trecho, eventos);
     if (chefe) c.chefeTempoRestante = gastar(c.chefeTempoRestante as number, trecho * relogio);
@@ -568,11 +580,17 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
     s.estatisticas.perfeitos++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
     interromperGolpe(s, eventos);
+    responderMania(s, 'anel', eventos);
+    anotarProeza(s, 'anel', eventos);
+    anotarProeza(s, 'sequencia', eventos, c.sequencia);
     aliviarCalor(c, 'perfeito');
   } else if (ritmo === 'cedo') {
     c.sequencia = temRefrao(s, 'bis') ? Math.floor(c.sequencia / 2) : 0;
   }
-  if (ritmo !== 'perfeito') acordar(s, eventos);
+  if (ritmo !== 'perfeito') {
+    acordar(s, eventos);
+    ouvirToque(s, eventos);
+  }
   const antes = estado.combate.sequencia;
   /** A sequência passou por um múltiplo de `n` (com Dois tempos ela anda de dois em dois). */
   const completou = (n: number) => ritmo === 'perfeito' && Math.floor(c.sequencia / n) > Math.floor(antes / n);

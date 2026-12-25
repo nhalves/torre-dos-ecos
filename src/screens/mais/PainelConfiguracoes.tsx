@@ -11,7 +11,7 @@ import { useJogo } from '../../store/jogo';
 import { lerAntesDeImportar } from '../../store/persistencia';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '7.2';
+export const VERSAO_JOGO = '7.3';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (

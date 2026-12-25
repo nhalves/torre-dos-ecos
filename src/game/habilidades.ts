@@ -80,6 +80,8 @@ import { temReliquia } from './reliquias';
 import { temReflexo } from './reflexos';
 import { bonusVila } from './vila';
 import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, multSono, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
+import { responderMania } from './manias';
+import { anotarProeza } from './proezas';
 import { perguntaAgora } from './teatro';
 import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
 
@@ -214,6 +216,7 @@ export function cortarGolpe(s: GameState, eventos: EventoJogo[], porque?: 'quiet
   s.combate.atordoado = Math.max(s.combate.atordoado, ATORDOADO_S * (temReliquia(s, 'ampulheta') ? RELIQUIA_AMPULHETA_MULT : 1));
   if (temReliquia(s, 'apito') && s.combate.chefeTempoRestante !== null) s.combate.provocado++;
   s.estatisticas.golpesInterrompidos++;
+  anotarProeza(s, 'corte', eventos);
   eventos.push({ tipo: 'golpeInterrompido', ...(porque && { porque }) });
   if (!porque && temCostume(s, 'vidraca')) saltarParaOForte(s, eventos);
   if (temReliquia(s, 'fivela')) golpeDoGrupo(s, RELIQUIA_FIVELA_S, 'fivela', eventos);
@@ -237,6 +240,8 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   aliviarCalor(c, 'habilidade');
   if (!reflexo) s.estatisticas.habilidadesUsadas++;
   interromperGolpe(s, eventos);
+  responderMania(s, 'habilidade', eventos);
+  if (!reflexo) anotarProeza(s, 'habilidade', eventos);
   if (!reflexo && c.chefeTempoRestante !== null && naPorta(s, 'tambores')) c.chefeTempoRestante = Math.max(0.1, c.chefeTempoRestante - PORTA_TAMBOR_RELOGIO_S);
   switch (id) {
     case 'bruna':

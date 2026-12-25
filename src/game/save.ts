@@ -1,9 +1,11 @@
-import { MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
+import { MANIA_A_CADA, MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
 import { TEATRO_POR_PERGUNTA } from './data/teatro';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
 import { criarEstadoInicial, estradaInicial } from './estado';
 import { RARIDADES } from './config';
+import { MANIA_POR_ID } from './data/manias';
+import { PROEZAS } from './data/proezas';
 import { AUSENCIAS } from './data/ausencias';
 import { CIDADES } from './data/cidades';
 import { caminhosDe } from './data/classes';
@@ -212,6 +214,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'pautas') return (padrao as Casa[][]).map((p, i) => pautaValida(fonte[i]) ?? p);
     if (chave === 'tocando' || chave === 'daCidade') return pautaValida(fonte) ?? [];
     if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= ANDAR_SAVE_MAX).slice(0, LISTA_SAVE_MAX);
+    if (chave === 'proezasFeitas') return PROEZAS.map((p) => p.andar).filter((a) => fonte.includes(a));
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'caminho') return fonte.slice(0, LISTA_SAVE_MAX).map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
     if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
@@ -308,6 +311,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   26: (s) => s,
   // v28: a região depois do 1300 (só campos novos)
   27: (s) => s,
+  // v29: manias e proezas (só campos novos)
+  28: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -356,6 +361,9 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (typeof dados.versaoSave !== 'number' || dados.versaoSave < 3) ajustarVida(estado);
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
     if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
+    if (!Object.hasOwn(MANIA_POR_ID, estado.combate.mania)) estado.combate.mania = '';
+    if (estado.combate.mania === '') estado.combate.maniaResta = 0;
+    estado.combate.maniaEm = Math.min(MANIA_A_CADA, Math.floor(estado.combate.maniaEm));
     const t = estado.combate.teatro;
     // pergunta que não existe ou sem o herói chamado: a luta pergunta de novo
     if (!Object.hasOwn(TEATRO_POR_PERGUNTA, t.pergunta) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi)) || (t.pergunta === 'canto' && t.canto.length === 0)) t.pergunta = t.heroi = '';

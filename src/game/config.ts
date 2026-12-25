@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 28;
+export const VERSAO_SAVE = 29;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -223,6 +223,27 @@ export const MARE_DANO = 2;
 export const MARE_HABILIDADE = 1.5;
 // O Avesso: a cada tantos andares, outro par de regras
 export const ANDARES_POR_PAR = 10;
+
+// ---- Manias: monstros do começo que pedem um jeito diferente de lutar ----
+export const MANIA_ATE = 50; // último andar delas: dali em diante as regras das regiões bastam
+export const MANIA_A_CADA = 5; // uma a cada tantos monstros
+export const MANIA_LUTA_MINIMA_S = 2; // monstro que cai antes disso não mostra mania
+export const MANIA_MIN_S = 2; // o menor prazo
+export const MANIA_OURO = 2; // para quem responde direito
+export const FUJAO_OURO = 4;
+export const FUJAO_FRACAO = 0.75; // do tempo que o grupo levaria sozinho: sem ajuda, ele escapa
+export const FUJAO_MAX_S = 10;
+export const CASCA_DANO = 0.4;
+export const CASCA_S = 6; // depois disto ela cai sozinha
+export const OUVIDO_CURA = 0.04; // da vida, por toque fora do anel
+export const OUVIDO_S = 10; // depois disto ele se cansa de escutar
+export const ALARME_FRACAO = 0.6;
+export const ALARME_MAX_S = 6;
+export const ALARME_CURA = 0.4; // da vida
+
+// ---- Proezas ----
+export const BONUS_PROEZA = 0.01; // de dano, para sempre
+export const PROEZA_MONSTROS = 12; // o ouro na hora vale tantos monstros do andar
 
 // ---- Memórias (bônus de região completa) ----
 export const MEMORIA_BONUS_DANO = 0.1; // Porão
