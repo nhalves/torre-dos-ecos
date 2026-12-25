@@ -104,7 +104,7 @@ const TODAS: Abertura[] = [
   { andar: ANDARES_DUETO[1], icone: 'nota', nome: 'Segundo dueto', texto: 'Mais um par toca junto.', onde: 'na aba Heróis' },
   { andar: ANDAR_MERCADOR, icone: 'presente', nome: NOME_MERCADORA, texto: 'Uma mercadora passa a visitar a Vila.', onde: '' },
   { andar: SEMANA_ANDAR, icone: 'bandeira', nome: 'Praça', texto: 'Torre da semana, amigos e cartão da subida.', onde: 'na Vila' },
-  { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Cada um escolhe uma de duas classes.', onde: 'na ficha de cada herói' },
+  { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Com duas lembranças de viagem, cada um escolhe uma classe.', onde: 'na aba Heróis' },
   { andar: ANDAR_REGENTE, icone: 'eco', nome: 'A Regente', texto: 'Alguém espera lá em cima.', onde: '' },
   { andar: ANDAR_REFUNDIR, icone: 'bronze', nome: 'Refundir o Sino', texto: 'Depois do final, um segundo recomeço.', onde: '' },
   { andar: ANDAR_PORTAS + 1, icone: 'escada', nome: 'Encruzilhadas', texto: 'Duas portas, e cada uma muda as regras.', onde: '' },
@@ -126,6 +126,35 @@ export const recordeDe = (s: GameState): number => Math.max(s.andarMax, s.estati
 /** A próxima novidade pela frente, ou null quando tudo já abriu. */
 export function proximaAbertura(s: GameState): Abertura | null {
   return ABERTURAS.find((a) => a.andar > recordeDe(s) && (!a.depoisDoFinal || finalVisto(s))) ?? null;
+}
+
+/** Por quantos andares o botão da novidade espera por quem ainda não foi ver. */
+const NOVIDADE_ANDARES = 14;
+
+export type NovidadeId = 'duetos' | 'expedicoes' | 'camaras' | 'mercadora' | 'semana' | 'promocao';
+
+export interface Novidade {
+  id: NovidadeId;
+  icone: NomeIcone;
+  nome: string;
+}
+
+const NOVIDADES: (Novidade & { andar: number; semPrazo?: boolean; usada: (s: GameState) => boolean })[] = [
+  { id: 'duetos', icone: 'nota', nome: 'Duetos', andar: ANDARES_DUETO[0], usada: (s) => !podeEscolherDueto(s) },
+  { id: 'expedicoes', icone: 'bussola', nome: 'Viagens', andar: EXPEDICAO_ANDAR, usada: (s) => s.expedicoes.length > 0 || s.estatisticas.expedicoes > 0 },
+  { id: 'camaras', icone: 'chave', nome: 'Câmaras', andar: ANDAR_CAMARAS, usada: (s) => s.estatisticas.camaras > 0 || s.camaras.chaves === 0 },
+  { id: 'mercadora', icone: 'presente', nome: NOME_MERCADORA, andar: ANDAR_MERCADOR, usada: (s) => !s.mercador.visita || s.mercador.visita.vista },
+  { id: 'semana', icone: 'bandeira', nome: 'Praça', andar: SEMANA_ANDAR, usada: (s) => s.praca.semana.tentativas > 0 || s.praca.historico.length > 0 },
+  // as lembranças levam horas: o botão aparece quando a primeira promoção estiver pronta, em qualquer andar
+  { id: 'promocao', icone: 'coroa', nome: 'Promoção', andar: ANDAR_PROMOCAO, semPrazo: true, usada: (s) => IDS_HEROIS.some((id) => s.classes.caminho[id]) || !IDS_HEROIS.some((id) => podePromover(s, id)) },
+];
+
+/** O que abriu há pouco e a pessoa ainda não experimentou: vira um botão na luta. A mais nova primeiro. */
+export function novidadeNaTela(s: GameState): Novidade | null {
+  if (s.tentativa || s.camaras.luta) return null;
+  const recorde = recordeDe(s);
+  const cabem = NOVIDADES.filter((n) => recorde >= n.andar && (n.semPrazo || recorde - n.andar <= NOVIDADE_ANDARES) && !n.usada(s));
+  return cabem.at(-1) ?? null;
 }
 
 /** As novidades que este avanço abriu e que ninguém mais anuncia. */

@@ -40,7 +40,7 @@ export const PASSIVA_KIRA_OURO = 0.2;
 export const PASSIVA_ICARO_TEMPO_CHEFE = 5;
 
 // Classes dos heróis
-export const ANDAR_PROMOCAO = 100; // recorde
+export const ANDAR_PROMOCAO = 90; // recorde
 export const FRAGMENTOS_PROMOCAO = 2500;
 export const ANDAR_MOSTRAR_CLASSES = 50; // recorde que revela os dois caminhos na ficha
 export const CAPITA_POR_ACERTO_S = 1; // no Rufar

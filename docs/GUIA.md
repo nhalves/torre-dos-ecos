@@ -42,7 +42,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
 | Andar 80 | Praça: torre da semana, amigos e cartão |
-| Andar 100 | Promoção dos heróis |
+| Andar 90 | Promoção dos heróis, para quem já tem duas lembranças de viagem |
 | Andar 250, depois do final | Refundir o Sino |
 | Andar 301 | Encruzilhadas, e a entrada direta na hora de tocar o Sino |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
@@ -60,6 +60,8 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 1301 | O Dia Seguinte |
 
 Na primeira subida, a linha embaixo do grupo mostra a próxima novidade e o andar dela.
+
+Quando algo abre, um botão "Novo" aparece na luta e leva direto até lá. Ele some quando você experimenta.
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 
@@ -345,7 +347,7 @@ As seis construções rendem ouro o tempo todo. A primeira de cada tipo, e cada 
 
 ### Expedições
 
-Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta com fragmentos e, às vezes, uma **lembrança**.
+Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta com fragmentos e, às vezes, uma **lembrança**. O Sino não interrompe a viagem: quem está longe segue na estrada e entra na subida nova quando voltar.
 
 | Destino | Duração | Chance de lembrança |
 |---|---|---|
@@ -421,7 +423,7 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 ## Classes
 
-Cada herói pode ser promovido uma vez, para sempre. A promoção pede as duas lembranças dele, recorde no andar 100 e 2.500 fragmentos.
+Cada herói pode ser promovido uma vez, para sempre. A promoção pede as duas lembranças dele, recorde no andar 90 e 2.500 fragmentos.
 
 | Herói | Para quem toca | Para quem deixa lutando |
 |---|---|---|

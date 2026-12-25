@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ABERTURAS, abriram, afazeres, proximaAbertura } from './agora';
+import { ABERTURAS, abriram, afazeres, novidadeNaTela, proximaAbertura } from './agora';
 import { alternarAutoSubir, esperandoChefe, mudarAndar } from './combate';
 import { ANDAR_PRESTIGIO, EXPEDICAO_ANDAR, VOLTA_CHEFE_S } from './config';
 import { criarEstadoInicial } from './estado';
@@ -32,6 +32,26 @@ describe('novidades do começo', () => {
 
   it('ninguém viaja antes do primeiro Sino', () => {
     expect(EXPEDICAO_ANDAR).toBeGreaterThan(ANDAR_PRESTIGIO);
+  });
+});
+
+describe('botão da novidade', () => {
+  const em = (andar: number) => {
+    const s = criarEstadoInicial(0);
+    s.andarMax = s.estatisticas.andarMaxHistorico = andar;
+    return s;
+  };
+
+  it('aparece quando algo abre e some quando a pessoa usa', () => {
+    expect(novidadeNaTela(em(EXPEDICAO_ANDAR - 1))).toBeNull();
+    const s = em(EXPEDICAO_ANDAR);
+    expect(novidadeNaTela(s)?.id).toBe('expedicoes');
+    s.expedicoes.push({ destino: 'rio', heroi: 'ravi', resta: 60 });
+    expect(novidadeNaTela(s)).toBeNull();
+  });
+
+  it('não persegue quem já passou longe', () => {
+    expect(novidadeNaTela(em(400))).toBeNull();
   });
 });
 

@@ -151,7 +151,7 @@ export function TelaSino() {
               </span>
             </label>
           )}
-          {estado.expedicoes.length > 0 && <p>Quem está em viagem volta antes da badalada, com os fragmentos que já juntou.</p>}
+          {estado.expedicoes.some((e) => e.resta > 0) && <p>Quem está em viagem segue na estrada e só luta quando voltar.</p>}
           <p className="texto-2">
             A próxima subida começa no andar {direto ?? andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro{direto !== null && ', mais o do trecho pulado'}.
           </p>

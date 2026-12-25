@@ -956,7 +956,7 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'camarasAbertas') {
       vibrarSeLigado([40, 60, 140]);
-      avisar('Três câmaras se abriram na torre: veja no mapa', 'raro', { icone: 'chave' });
+      avisar('Três câmaras se abriram na torre', 'raro', { icone: 'chave' });
       continue;
     }
     if (e.tipo === 'golpeCamara') vibrarSeLigado(120);

@@ -74,12 +74,25 @@ describe('expedições', () => {
     expect(multLembrancas(s, 'ravi')).toBe(1.25);
   });
 
-  it('o Sino chama todos de volta e guarda as lembranças', () => {
+  it('quem está longe segue viagem depois do Sino, e alguém sempre fica para lutar', () => {
+    const s = enviarExpedicao(pronto(), 'rio', 'bruna');
+    passarExpedicoes(s, 1800, []);
+    const n = prestigiar(s, 0);
+    expect(n.expedicoes).toEqual(s.expedicoes);
+    expect(calcularDPS(n)).toBeGreaterThan(0);
+    // a segunda metade passa na subida nova, e a viagem termina inteira
+    passarExpedicoes(n, 1800, []);
+    const r = receberExpedicao(n, 'rio', () => 0).estado;
+    expect(r.lembrancas).toHaveLength(1);
+    expect(r.estatisticas.expedicoes).toBe(1);
+  });
+
+  it('quem já voltou é recebido na hora do Sino, e as lembranças ficam', () => {
     const s = enviarExpedicao(pronto(), 'rio', 'ravi');
     s.lembrancas = ['bruna1'];
-    passarExpedicoes(s, 1800, []);
+    passarExpedicoes(s, 3600, []);
     const ev: EventoJogo[] = [];
-    const n = prestigiar(s, 0, ev);
+    const n = prestigiar(s, 0, ev, () => 0.999);
     expect(n.expedicoes).toEqual([]);
     expect(n.lembrancas).toEqual(['bruna1']);
     expect(n.fragmentos).toBeGreaterThan(s.fragmentos);

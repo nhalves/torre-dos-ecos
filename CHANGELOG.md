@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.3 · Viagem sem pressa
+- **O Sino não traz mais ninguém de volta.** Quem está em expedição segue viagem e entra na subida nova quando voltar. Antes, quem tocava o Sino na boa hora nunca via uma viagem terminar, e por isso não ganhava lembranças nem promovia ninguém.
+- Se Bruna estiver viajando, outro herói começa a subida no lugar dela.
+- **Um botão "Novo" na luta** leva direto ao que acabou de abrir: duetos, viagens, câmaras, Quitéria, praça e a primeira promoção. Ele some quando você experimenta.
+- A promoção dos heróis abre no andar 90, em vez do 100, longe da região nova.
+
 ## 6.2 · Um começo com mais calma
 - **O primeiro Sino chega mais cedo:** uns 18 minutos de jogo, em vez de 24. As expedições agora abrem no andar 32, depois dele, porque antes tiravam gente da luta bem na hora mais difícil.
 - **Uma coisa por vez na tela.** Conversa, nome da região e avisos esperam a vez, em vez de aparecerem um em cima do outro. O convite para instalar vem só no andar 14.

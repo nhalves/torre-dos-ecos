@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -331,7 +331,7 @@ Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário g
 Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras por cerca de 10 minutos de ouro.
 
 ### 8.3 Classes
-Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, recorde no andar 100 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.
+Cada herói é promovido uma vez, para sempre, com as duas lembranças dele, recorde no andar 90 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.
 
 | Herói | Para quem toca | Para quem deixa lutando |
 |---|---|---|
@@ -410,7 +410,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 - Liberado ao alcançar o **andar 30**.
 - **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
 - Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
-- Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem estava em expedição é chamado de volta.
+- Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem está em expedição segue viagem e entra quando voltar; quem já tinha chegado é recebido. Com Bruna fora, o primeiro herói da fila que ficou também começa no nível 1.
 - Mantém: Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
 - **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
 

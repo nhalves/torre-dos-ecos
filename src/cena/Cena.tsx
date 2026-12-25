@@ -41,6 +41,7 @@ import { TECLAS_SINO } from '../useAtalhos';
 import { elencoDoAndar, habilidadeChamada, notaCantada, metaDaPergunta, noEmbalo, pedePsiu, perguntaAgora, perguntasDaLuta, prazoDaPergunta } from '../game/teatro';
 import type { PlateiaDef } from '../game/data/plateias';
 import { Anel } from './Anel';
+import { BotaoNovidade } from './BotaoNovidade';
 import { BotaoRefroes } from './BotaoRefroes';
 import { COR_ESTILO, COR_HEROI, COR_RELIQUIA, Coreografia, figuraDaLuta } from './coreografia';
 import { Sequencia } from './Camara';
@@ -712,6 +713,7 @@ export function Cena() {
       {!porta && <BrilhoMemoria topo={m.placar + 34} />}
       <Sinos />
       {!porta && <BotaoRefroes />}
+      {!porta && !encruzilhada && <BotaoNovidade />}
       {baixa && <Habilidades colunas />}
     </div>
   );

@@ -18,7 +18,7 @@ import { entrarDireto } from './entrada';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
 import { ehAndarChefe } from './monstros';
-import { receberNoRascunho } from './expedicoes';
+import { emExpedicao, receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { multEcosDoBronze } from './metal';
 import { recomecarPortas } from './portas';
@@ -89,7 +89,8 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   const fala = falaDoSino(estado, agora);
   const s = clonarEstado(sairDaCamara(estado));
   if (!s.falasDoSino.includes(fala.id)) s.falasDoSino.push(fala.id);
-  for (const e of [...s.expedicoes]) receberNoRascunho(s, e.destino, rng, eventos);
+  // quem já voltou é recebido; quem está longe não ouve o Sino e segue viagem
+  for (const e of s.expedicoes.filter((x) => x.resta <= 0)) receberNoRascunho(s, e.destino, rng, eventos);
   // um desafio deixa o grupo mais fraco: só vira eco se foi mais longe que o eco guardado
   if (s.desafio === '' || s.andarMax > s.ecoAnterior.andar) s.ecoAnterior = { dps: calcularDPS(s), andar: s.andarMax, herois: IDS_HEROIS.filter((id) => s.herois[id].nivel > 0) };
   s.ecos += ganho;
@@ -111,7 +112,9 @@ export function voltarAoPe(s: GameState, agora: number): void {
   s.andarAtual = andarInicialRun(s);
   s.andarMax = s.andarAtual;
   s.monstrosNoAndar = 0;
-  for (const id of IDS_HEROIS) s.herois[id].nivel = id === 'bruna' ? 1 : 0; // equipamento fica
+  // com Bruna na estrada, o primeiro da fila que ficou começa junto
+  const primeiro = IDS_HEROIS.find((id) => !emExpedicao(s, id));
+  for (const id of IDS_HEROIS) s.herois[id].nivel = id === 'bruna' || id === primeiro ? 1 : 0; // equipamento fica
   s.construcoes = construcoesIniciais();
   s.recargas = recargasIniciais();
   s.partituraRefeita = false;
