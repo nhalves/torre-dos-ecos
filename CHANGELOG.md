@@ -2,6 +2,10 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.0.1 · Mesma língua na volta
+- **Quem começa em inglês ou espanhol continua nessa língua** quando abre o jogo de novo. Antes, a segunda visita podia voltar em português.
+- O jogo agora também tem um pacote para o itch.io.
+
 ## 7.0 · Portas abertas
 A versão que se prepara para receber gente nova. Quatro revisões do jogo inteiro (telas, código, inglês e espanhol) viraram estes consertos.
 

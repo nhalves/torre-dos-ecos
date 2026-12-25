@@ -36,7 +36,7 @@ export default defineConfig(({ command, isPreview }) => ({
     react(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
     VitePWA({
-      disable: process.env.VITE_ARQUIVO_UNICO === '1',
+      disable: process.env.VITE_ARQUIVO_UNICO === '1' || process.env.VITE_ITCH === '1',
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {

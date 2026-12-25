@@ -130,6 +130,7 @@ Cenários, monstros e heróis são SVG escritos nos scripts e exportados em WebP
 | `node scripts/gerar-arte.cjs [nome ...]` | Tudo em `src/assets/arte/`, ou só as figuras citadas. Pede o Playwright instalado globalmente |
 | `node scripts/gerar-icones.cjs` | Os PNGs de `public/`, a partir dos SVGs. Pede o Playwright acessível ao Node |
 | `node scripts/gerar-arquivo-unico.mjs saida.html` | O jogo inteiro em um HTML, para testar por link antes de publicar |
+| `node scripts/gerar-itch.mjs saida.zip` | O pacote que se envia à página do itch.io |
 
 Os arquivos `scripts/arte-*.cjs` guardam os desenhos de cada parte e são usados pelo `gerar-arte.cjs`. Para mudar um personagem, edite o desenho e gere de novo.
 
@@ -163,3 +164,5 @@ O código fica em português, e a frase em português é a chave da tradução.
 - Fórmulas nunca devolvem `NaN`, infinito ou negativo.
 - Celular primeiro, em tela vertical de 360 a 430 px, com alvos de toque de 48 px ou mais e nada que dependa de passar o mouse.
 - O dourado é só para ouro e para o que dá para comprar agora.
+
+**itch.io.** O jogo também sai no itch.io, que não acompanha a `main`: a cada versão, gere o pacote com `node scripts/gerar-itch.mjs saida.zip` e troque o arquivo na página de lá. Esse pacote usa caminhos relativos e não tem a parte de instalar nem de abrir sem internet, porque o jogo roda dentro da página do itch.io. O progresso de lá é separado do progresso do endereço oficial.

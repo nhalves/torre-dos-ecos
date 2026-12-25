@@ -56,7 +56,7 @@ import { exportarBase64, importarBase64 } from '../game/save';
 import { CENA_DA_VOLTA } from '../game/data/cenas-estrada';
 import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
-import { PODE_VIRAR_APP } from '../pwa';
+import { PODE_BAIXAR } from '../pwa';
 import { emitir } from './eventos';
 import { baixarTexto, esquecerAntesDeImportar, gravarSave, guardarAntesDeImportar, lerAntesDeImportar, lerSave } from './persistencia';
 
@@ -739,7 +739,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   baixarBackup: () => {
     const agora = Date.now();
-    if (!PODE_VIRAR_APP) {
+    if (!PODE_BAIXAR) {
       // a página de teste por link não pode baixar arquivos: copia o mesmo código
       navigator.clipboard.writeText(exportarBase64(get().estado)).then(
         () => {

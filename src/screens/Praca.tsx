@@ -27,7 +27,7 @@ import type { Amigo, Casa, GameState, NoiteDeAmigo } from '../game/types';
 import { arquivoDoCartao, desenharCartao, type TipoCartao } from '../praca/cartao';
 import { datasDaSemana, faltaParaVirar } from '../praca/datas';
 import { mandarTexto, mensagemDoEco } from '../praca/mandar';
-import { PODE_VIRAR_APP } from '../pwa';
+import { PODE_BAIXAR } from '../pwa';
 import { useEstado, useJogo, type AbaPraca, type FimDeTentativa } from '../store/jogo';
 import { useNoite } from '../store/noite';
 import { EntradaDesafios } from './Desafios';
@@ -492,7 +492,7 @@ function Cartao() {
   useEffect(() => {
     if (imagem) void arquivoDoCartao(imagem).then(setArquivo);
   }, [imagem]);
-  const podeMandar = arquivo !== null && PODE_VIRAR_APP && navigator.canShare?.({ files: [arquivo] });
+  const podeMandar = arquivo !== null && PODE_BAIXAR && navigator.canShare?.({ files: [arquivo] });
 
   const mandar = async () => {
     if (!arquivo) return;
@@ -519,7 +519,7 @@ function Cartao() {
         {falhou ? <p>Não deu para desenhar o cartão neste navegador.</p> : imagem ? <img src={imagem} alt="Cartão da subida, com o andar, o grupo e as relíquias" /> : <span className="texto-2">Desenhando</span>}
       </div>
       {!nome && <p className="texto-2">Escreva seu nome na aba Amigos e ele aparece no cartão.</p>}
-      {PODE_VIRAR_APP ? (
+      {PODE_BAIXAR ? (
         <div className="cartao-acoes">
           {podeMandar && (
             <button className="botao botao-eco cresce" onClick={() => void mandar()}>

@@ -7,8 +7,11 @@ export interface EventoInstalar extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-/** A versão em um arquivo só (para testar por link) não pode ser instalada. */
-export const PODE_VIRAR_APP = import.meta.env.VITE_ARQUIVO_UNICO !== '1';
+/** A versão em um arquivo só (para testar por link) não baixa arquivos. */
+export const PODE_BAIXAR = import.meta.env.VITE_ARQUIVO_UNICO !== '1';
+
+/** Só o endereço oficial se instala: nem o teste por link, nem o pacote do itch.io, que roda dentro da página de lá. */
+export const PODE_VIRAR_APP = PODE_BAIXAR && import.meta.env.VITE_ITCH !== '1';
 
 let eventoInstalar: EventoInstalar | null = null;
 let trocar: ((recarregar?: boolean) => Promise<void>) | null = null;
@@ -33,7 +36,7 @@ function guardarArteJaVista(): void {
 }
 
 export function iniciarPwa(): void {
-  if (import.meta.env.PROD) {
+  if (import.meta.env.PROD && PODE_VIRAR_APP) {
     trocar = registerSW({
       immediate: true,
       onNeedRefresh: () => {

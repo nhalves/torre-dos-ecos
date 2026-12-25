@@ -35,7 +35,16 @@ export function idiomaDoAparelho(chaveDoSave: string): Idioma {
   } catch {
     // sem armazenamento, vale a língua do aparelho
   }
-  return decidirIdioma(new URLSearchParams(location.search).get('lang'), guardado, jaJogava, navigator.languages ?? []);
+  const id = decidirIdioma(new URLSearchParams(location.search).get('lang'), guardado, jaJogava, navigator.languages ?? []);
+  // sem guardar, a segunda visita acharia um save e abriria em português, como se a pessoa já jogasse antes dos idiomas
+  if (!valido(guardado)) {
+    try {
+      localStorage.setItem(CHAVE, id);
+    } catch {
+      // segue pelo link ou pela língua do aparelho
+    }
+  }
+  return id;
 }
 
 export function usarIdioma(id: Idioma, textos: Record<string, string>): void {

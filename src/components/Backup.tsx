@@ -1,5 +1,5 @@
 import { useJogo } from '../store/jogo';
-import { PODE_VIRAR_APP } from '../pwa';
+import { PODE_BAIXAR } from '../pwa';
 import { Icone } from './Icone';
 
 function desde(quando: number): string {
@@ -17,7 +17,7 @@ export function BaixarBackup() {
     <div className="backup">
       <span className="texto-2">{desde(quando)}</span>
       <button className="botao botao-sec" onClick={baixar}>
-        <span className="com-icone"><Icone nome="baixar" /> {PODE_VIRAR_APP ? 'Baixar cópia' : 'Copiar progresso'}</span>
+        <span className="com-icone"><Icone nome="baixar" /> {PODE_BAIXAR ? 'Baixar cópia' : 'Copiar progresso'}</span>
       </button>
     </div>
   );

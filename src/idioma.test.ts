@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ler, textosDoJogo } from '../idiomas/extrair.mjs';
 import { marcar } from '../idiomas/marcar.mjs';
 import { formatarNumero, formatarVezes } from './game/format';
 import { BASES_ITEM, nomeDaPeca, SUFIXOS_ITEM } from './game/data/itens';
-import { decidirIdioma, IDIOMAS, usarIdioma } from './idioma';
+import { decidirIdioma, idiomaDoAparelho, IDIOMAS, usarIdioma } from './idioma';
 import { r } from './idioma-jsx';
 
 afterEach(() => usarIdioma('pt', {}));
@@ -72,5 +72,18 @@ describe('idioma na tela', () => {
     expect(decidirIdioma(null, null, false, ['es-AR', 'en'])).toBe('es');
     expect(decidirIdioma(null, null, false, ['fr-FR'])).toBe('en');
     expect(decidirIdioma('xx', null, false, ['pt-PT'])).toBe('pt');
+  });
+  it('a segunda visita abre no mesmo idioma da primeira', () => {
+    const guardados = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => guardados.get(k) ?? null, setItem: (k: string, v: string) => void guardados.set(k, v) });
+    vi.stubGlobal('location', { search: '' });
+    vi.stubGlobal('navigator', { languages: ['en-US'] });
+    try {
+      expect(idiomaDoAparelho('save')).toBe('en');
+      guardados.set('save', '{}');
+      expect(idiomaDoAparelho('save')).toBe('en');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
