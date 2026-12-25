@@ -226,27 +226,3 @@
     display: none;
   }
 }
-
-/* ---------- Idioma, no primeiro quadro ---------- */
-.abertura-idiomas {
-  position: absolute;
-  top: calc(12px + env(safe-area-inset-top));
-  left: 12px;
-  padding: 2px;
-  border-color: transparent;
-  background: rgba(11, 8, 32, 0.72);
-}
-
-.abertura-idiomas button {
-  min-width: 80px;
-  padding-inline: 8px;
-  color: #cfc8f0;
-}
-
-@media (max-width: 360px) {
-  .abertura-idiomas button {
-    min-width: 0;
-    padding-inline: 3px;
-    font-size: 13px;
-  }
-}

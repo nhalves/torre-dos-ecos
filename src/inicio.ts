@@ -2,6 +2,7 @@
 import './tradutor';
 import { CHAVE_SAVE } from './game/config';
 import { idiomaDoAparelho, usarIdioma, type Idioma } from './idioma';
+import { perguntarIdioma } from './idioma-escolha';
 
 const DICIONARIOS: Record<Exclude<Idioma, 'pt'>, () => Promise<{ default: Record<string, string> }>> = {
   en: () => import('../idiomas/en.json'),
@@ -9,7 +10,8 @@ const DICIONARIOS: Record<Exclude<Idioma, 'pt'>, () => Promise<{ default: Record
 };
 
 async function iniciar(): Promise<void> {
-  const id = idiomaDoAparelho(CHAVE_SAVE);
+  const visita = idiomaDoAparelho(CHAVE_SAVE);
+  const id = visita.perguntar ? await perguntarIdioma(visita.id) : visita.id;
   if (id !== 'pt') {
     try {
       usarIdioma(id, (await DICIONARIOS[id]()).default);

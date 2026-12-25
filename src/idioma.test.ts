@@ -5,7 +5,7 @@ import { ler, textosDoJogo } from '../idiomas/extrair.mjs';
 import { marcar } from '../idiomas/marcar.mjs';
 import { formatarNumero, formatarVezes } from './game/format';
 import { BASES_ITEM, nomeDaPeca, SUFIXOS_ITEM } from './game/data/itens';
-import { decidirIdioma, idiomaDoAparelho, IDIOMAS, usarIdioma } from './idioma';
+import { decidirIdioma, guardarIdioma, idiomaDoAparelho, IDIOMAS, usarIdioma } from './idioma';
 import { r } from './idioma-jsx';
 
 afterEach(() => usarIdioma('pt', {}));
@@ -73,17 +73,33 @@ describe('idioma na tela', () => {
     expect(decidirIdioma(null, null, false, ['fr-FR'])).toBe('en');
     expect(decidirIdioma('xx', null, false, ['pt-PT'])).toBe('pt');
   });
-  it('a segunda visita abre no mesmo idioma da primeira', () => {
+  describe('na entrada', () => {
     const guardados = new Map<string, string>();
-    vi.stubGlobal('localStorage', { getItem: (k: string) => guardados.get(k) ?? null, setItem: (k: string, v: string) => void guardados.set(k, v) });
-    vi.stubGlobal('location', { search: '' });
-    vi.stubGlobal('navigator', { languages: ['en-US'] });
-    try {
-      expect(idiomaDoAparelho('save')).toBe('en');
-      guardados.set('save', '{}');
-      expect(idiomaDoAparelho('save')).toBe('en');
-    } finally {
+    const abrir = (link = '') => {
+      vi.stubGlobal('localStorage', { getItem: (k: string) => guardados.get(k) ?? null, setItem: (k: string, v: string) => void guardados.set(k, v) });
+      vi.stubGlobal('location', { search: link, href: `https://exemplo.test/${link}` });
+      vi.stubGlobal('history', { state: null, replaceState: () => {} });
+      vi.stubGlobal('navigator', { languages: ['en-US'] });
+      return idiomaDoAparelho('save');
+    };
+    afterEach(() => {
       vi.unstubAllGlobals();
-    }
+      guardados.clear();
+    });
+    it('jogo novo pergunta, e pergunta de novo se a pessoa sair sem responder', () => {
+      expect(abrir()).toEqual({ id: 'en', perguntar: true });
+      expect(abrir('?lang=es')).toEqual({ id: 'es', perguntar: true });
+    });
+    it('depois da escolha não pergunta mais, com ou sem jogo salvo', () => {
+      abrir();
+      guardarIdioma('es');
+      expect(abrir()).toEqual({ id: 'es', perguntar: false });
+      guardados.set('save', '{}');
+      expect(abrir()).toEqual({ id: 'es', perguntar: false });
+    });
+    it('quem já tem jogo salvo nunca vê a pergunta', () => {
+      guardados.set('save', '{}');
+      expect(abrir()).toEqual({ id: 'pt', perguntar: false });
+    });
   });
 });

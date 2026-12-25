@@ -26,7 +26,8 @@ export function decidirIdioma(link: string | null, guardado: string | null, jaJo
   return aparelho.length > 0 ? 'en' : 'pt';
 }
 
-export function idiomaDoAparelho(chaveDoSave: string): Idioma {
+/** O idioma desta visita. `perguntar` diz que ninguém escolheu ainda e não há jogo salvo: `id` é só a sugestão. */
+export function idiomaDoAparelho(chaveDoSave: string): { id: Idioma; perguntar: boolean } {
   let guardado: string | null = null;
   let jaJogava = false;
   try {
@@ -36,15 +37,26 @@ export function idiomaDoAparelho(chaveDoSave: string): Idioma {
     // sem armazenamento, vale a língua do aparelho
   }
   const id = decidirIdioma(new URLSearchParams(location.search).get('lang'), guardado, jaJogava, navigator.languages ?? []);
-  // sem guardar, a segunda visita acharia um save e abriria em português, como se a pessoa já jogasse antes dos idiomas
-  if (!valido(guardado)) {
-    try {
-      localStorage.setItem(CHAVE, id);
-    } catch {
-      // segue pelo link ou pela língua do aparelho
-    }
+  if (valido(guardado)) return { id, perguntar: false };
+  if (jaJogava) guardar(id);
+  return { id, perguntar: !jaJogava };
+}
+
+function guardar(id: Idioma): void {
+  try {
+    localStorage.setItem(CHAVE, id);
+  } catch {
+    // sem armazenamento, a escolha vale só para esta visita
   }
-  return id;
+}
+
+/** Guarda a escolha da pessoa e tira o ?lang= do link, que valeria mais que ela. */
+export function guardarIdioma(id: Idioma): void {
+  guardar(id);
+  const url = new URL(location.href);
+  if (!url.searchParams.has('lang')) return;
+  url.searchParams.delete('lang');
+  history.replaceState(history.state, '', url);
 }
 
 export function usarIdioma(id: Idioma, textos: Record<string, string>): void {
@@ -59,16 +71,7 @@ export const localDoIdioma = (): string => IDIOMAS.find((i) => i.id === atual)!.
 /** Guarda a escolha e abre o jogo de novo: os textos são lidos uma vez só, na entrada. */
 export function trocarIdioma(id: Idioma): void {
   if (id === atual) return;
-  try {
-    localStorage.setItem(CHAVE, id);
-  } catch {
-    // segue só pelo link
-  }
-  const url = new URL(location.href);
-  if (url.searchParams.has('lang')) {
-    url.searchParams.delete('lang');
-    history.replaceState(history.state, '', url);
-  }
+  guardarIdioma(id);
   location.reload();
 }
 

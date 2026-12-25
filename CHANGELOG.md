@@ -2,6 +2,10 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.1 · Em que língua?
+- **O jogo pergunta a língua antes de começar.** A primeira tela mostra português, inglês e espanhol, com a do aparelho em destaque. A história e a luta só começam depois da escolha.
+- Quem já tem progresso ou já escolheu não vê a pergunta. A troca continua em **Configurações, Idioma**.
+
 ## 7.0.1 · Mesma língua na volta
 - **Quem começa em inglês ou espanhol continua nessa língua** quando abre o jogo de novo. Antes, a segunda visita podia voltar em português.
 - O jogo agora também tem um pacote para o itch.io.
