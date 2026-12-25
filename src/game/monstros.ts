@@ -17,7 +17,7 @@ import {
   OURO_MAXIMO,
 } from './config';
 import { temClasse } from './classes';
-import { REGENTE, TEMAS, type ChefeDef } from './data/temas';
+import { REGENTE, ANDARES_POR_LUGAR, LUGARES_DO_AVESSO, TEMAS, type ChefeDef } from './data/temas';
 import { instrumentoDoAndar } from './instrumentos';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
@@ -79,9 +79,19 @@ export function temaDoAndar(andar: number): { nome: string; indice: number } {
   const indice = TEMAS.findIndex((t) => andar <= t.ate);
   const tema = TEMAS[indice];
   if (andar > ANDAR_MANHA) return { nome: `${tema.nome}, ${horaDaManha(andar) % 24} h`, indice };
-  // a cada cem andares o Avesso começa de novo
-  const volta = tema.regra?.id === 'pares' ? Math.floor((andar - TEMAS[indice - 1].ate - 1) / 100) + 1 : 1;
-  return { nome: volta > 1 ? `${tema.nome}, ${volta}ª volta` : tema.nome, indice };
+  return { nome: lugarDoAvesso(andar)?.nome ?? tema.nome, indice };
+}
+
+const REGIAO_AVESSO = TEMAS.findIndex((t) => t.regra?.id === 'pares');
+
+/** Em que lugar do Avesso este andar fica, ou null fora dele. Depois do último, o primeiro volta. */
+export function lugarDoAvesso(andar: number): { regiao: number | null; nome: string } | null {
+  const comeco = TEMAS[REGIAO_AVESSO - 1].ate;
+  if (andar <= comeco || andar > TEMAS[REGIAO_AVESSO].ate) return null;
+  const n = Math.floor((andar - comeco - 1) / ANDARES_POR_LUGAR);
+  const lugar = LUGARES_DO_AVESSO[n % LUGARES_DO_AVESSO.length];
+  const volta = Math.floor(n / LUGARES_DO_AVESSO.length) + 1;
+  return volta > 1 ? { ...lugar, nome: `${lugar.nome}, ${volta}ª volta` } : lugar;
 }
 
 /** `comReflexos`: quem já viu o final encontra os reflexos no lugar dos chefes comuns. `comMusica`: quem tem a pauta encontra plateias. */
@@ -106,6 +116,9 @@ export function aparenciaInimigo(andar: number, posicao: number, chefe = ehAndar
     const c = chefeDoAndar(andar, comReflexos, comMusica);
     return { arte: c.arte, nome: c.nome };
   }
-  const i = (andar * 7 + posicao * 3) % tema.nomes.length;
-  return { arte: tema.arte[i % tema.arte.length], nome: tema.nomes[i] };
+  // no avesso de uma região, quem morava lá aparece no meio dos de casa
+  const regiao = lugarDoAvesso(andar)?.regiao ?? null;
+  const daqui = regiao !== null && posicao % 2 === 1 ? TEMAS[regiao] : tema;
+  const i = (andar * 7 + posicao * 3) % daqui.nomes.length;
+  return { arte: daqui.arte[i % daqui.arte.length], nome: daqui.nomes[i] };
 }

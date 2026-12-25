@@ -123,6 +123,21 @@ export const TEMAS: Tema[] = [
   },
 ];
 
+/** O Avesso mostra o outro lado de cada região da torre, um lugar a cada tantos andares. */
+export const ANDARES_POR_LUGAR = 50;
+
+/** Os lugares do Avesso, na ordem. O primeiro é ele mesmo; os outros são o avesso de uma região. */
+export const LUGARES_DO_AVESSO: { regiao: number | null; nome: string }[] = [
+  { regiao: null, nome: 'O Avesso' },
+  { regiao: 0, nome: 'O Avesso do Porão' },
+  { regiao: 1, nome: 'O Avesso dos Salões' },
+  { regiao: 2, nome: 'O Avesso da Biblioteca' },
+  { regiao: 3, nome: 'O Avesso da Forja' },
+  { regiao: 4, nome: 'O Avesso do Céu' },
+  { regiao: 5, nome: 'O Avesso da Relojoaria' },
+  { regiao: 6, nome: 'O Avesso do Mar' },
+];
+
 /** Os pares de regras do Avesso, um a cada dez andares. */
 export const PARES_DO_AVESSO: [RegraId, RegraId][] = [
   ['sumir', 'calor'],

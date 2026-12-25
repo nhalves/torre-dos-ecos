@@ -15,7 +15,7 @@ import { CLASSE_POR_ID } from '../game/data/classes';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { HABILIDADES } from '../game/data/habilidades';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
-import { EFEITO_GOLPE, EFEITO_NO_CONCERTO, TEMAS } from '../game/data/temas';
+import { EFEITO_GOLPE, EFEITO_NO_CONCERTO, ANDARES_POR_LUGAR, TEMAS } from '../game/data/temas';
 import { esperandoResposta } from '../game/duetos';
 import { amigoJunto } from '../game/amigos';
 import { torreDaSemana } from '../game/semana';
@@ -23,7 +23,7 @@ import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
 import { habilidadeAprendida, podeUsarHabilidade, semHabilidades } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
-import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
+import { aparenciaInimigo, lugarDoAvesso, temaDoAndar } from '../game/monstros';
 import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
 import { cochilando, feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
@@ -196,6 +196,8 @@ export function Cena() {
   });
   const inimigo = camara ? { arte: camara.arte, nome: camara.guardiao } : aparenciaInimigo(andar, derrotados, chefe, comReflexos, comMusica);
   const tema = temaDoAndar(andar);
+  const doAvesso = lugarDoAvesso(andar)?.regiao ?? null;
+  const cenario = doAvesso ?? tema.indice;
   const { palco, esc } = m;
 
   useLayoutEffect(() => {
@@ -216,11 +218,11 @@ export function Cena() {
 
   useEffect(() => {
     // esta região e a seguinte, que começa logo depois do chefe
-    for (const i of [tema.indice, tema.indice + 1]) {
+    for (const i of new Set([cenario, tema.indice, lugarDoAvesso(andar + ANDARES_POR_LUGAR)?.regiao ?? tema.indice + 1])) {
       const t = TEMAS[i];
       if (t) prepararArte([`fundo${i}${palco.sufixo}`, `frente${i}${palco.sufixo}`, ...t.arte, ...t.chefes.map((c) => c.arte)]);
     }
-  }, [tema.indice, palco.sufixo]);
+  }, [cenario, tema.indice, palco.sufixo]);
 
   // Ataques dos heróis, partículas e detecção de aparelho lento, tudo em um só laço.
   useEffect(() => {
@@ -632,7 +634,7 @@ export function Cena() {
   return (
     <div ref={caixa} className={`cena ${leve ? 'leve' : ''} ${chefe ? 'com-chefe' : ''} ${porta ? `na-camara c-${porta}` : ''} ${encruzilhada ? 'na-encruzilhada' : ''} ${plateia ? 'no-concerto' : ''} ${sala ? `sala-${sala}` : ''} ${feitico ? `feitico-${feitico}` : ''}`}>
       <div ref={palcoRef} className="palco" style={{ left: m.x0, top: m.y0, width: u(palco.largura), height: u(palco.altura) }}>
-        <img key={`f${porta ?? tema.indice}${palco.sufixo}`} className="camada fundo" src={arte(porta ? `camara-${porta}-${palco.sufixo}` : `fundo${tema.indice}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
+        <img key={`f${porta ?? cenario}${palco.sufixo}`} className={`camada fundo ${doAvesso !== null && !porta ? 'avessado' : ''}`} src={arte(porta ? `camara-${porta}-${palco.sufixo}` : `fundo${cenario}${palco.sufixo}`)} alt="" decoding="sync" draggable={false} />
         {!porta && <Clima regiao={tema.indice} />}
         <div
           key={porta ? `${porta}${nivelCamara}` : `${andar}-${chefe ? 'chefe' : derrotados}`}

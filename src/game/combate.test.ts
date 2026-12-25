@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { desafiarChefe, iniciarInimigo, mudarAndar, tocarInimigo } from './combate';
 import { criarEstadoInicial } from './estado';
-import { aparenciaInimigo, ehAndarChefe, hpInimigo, hpMonstro, ouroBaseInimigo, temaDoAndar } from './monstros';
+import { TEMAS } from './data/temas';
+import { aparenciaInimigo, ehAndarChefe, hpInimigo, hpMonstro, lugarDoAvesso, ouroBaseInimigo, temaDoAndar } from './monstros';
 import { tick } from './tick';
 import type { GameState } from './types';
 
@@ -33,9 +34,20 @@ describe('monstros', () => {
     expect(temaDoAndar(100).nome).toBe('Forja Rubra');
     expect(temaDoAndar(150).nome).toBe('Céu Partido');
     expect([151, 201, 301].map((a) => temaDoAndar(a).nome)).toEqual(['Relojoaria Parada', 'Mar de Dentro', 'O Avesso']);
-    expect(temaDoAndar(400).nome).toBe('O Avesso');
-    expect(temaDoAndar(401).nome).toBe('O Avesso, 2ª volta');
+    expect(temaDoAndar(400).nome).toBe('O Avesso do Porão');
+    expect(temaDoAndar(401).nome).toBe('O Avesso dos Salões');
     expect(aparenciaInimigo(10, 0).nome).toBe('Rei Sapo');
+  });
+  it('cada 50 andares do Avesso são o avesso de uma região, e depois do último o primeiro volta', () => {
+    expect([300, 301, 350, 351, 650, 651, 700].map((a) => lugarDoAvesso(a)?.regiao)).toEqual([undefined, null, null, 0, 5, 6, 6]);
+    expect(lugarDoAvesso(701)).toEqual({ regiao: null, nome: 'O Avesso, 2ª volta' });
+    expect(lugarDoAvesso(1300)?.nome).toBe('O Avesso da Biblioteca, 3ª volta');
+    expect(lugarDoAvesso(1301)).toBeNull();
+    // a região das regras continua a mesma, e os moradores se misturam
+    expect(temaDoAndar(351).indice).toBe(temaDoAndar(301).indice);
+    expect(TEMAS[0].nomes).toContain(aparenciaInimigo(351, 1).nome);
+    expect(TEMAS[7].nomes).toContain(aparenciaInimigo(351, 2).nome);
+    expect(TEMAS[7].nomes).toContain(aparenciaInimigo(301, 1).nome);
   });
 });
 

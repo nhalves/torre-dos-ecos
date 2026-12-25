@@ -8,7 +8,7 @@ import { memoriaAqui } from '../game/memorias';
 import { naEncruzilhada, naPorta } from '../game/portas';
 import { cochilando, mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
 import { janelasAbertas } from '../game/manha';
-import { horaDaManha } from '../game/monstros';
+import { horaDaManha, lugarDoAvesso } from '../game/monstros';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_SINO } from '../useAtalhos';
@@ -19,6 +19,9 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
   const calado = useJogo((s) => naPorta(s.estado, 'poco') || naEncruzilhada(s.estado));
   const lendo = useJogo((s) => s.leitura !== null);
   const anunciar = useJogo((s) => s.anunciar);
+  // no Avesso, cada lugar novo se apresenta pelo nome, com as regras embaixo
+  const nome = useJogo((s) => lugarDoAvesso(s.estado.andarAtual)?.nome ?? '');
+  const nomeDito = useRef(nome);
   const lugar = `${regiao} ${regras}`;
   const anterior = useRef(lugar);
   const [mostrar, setMostrar] = useState('');
@@ -35,6 +38,7 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
     const entra = window.setTimeout(() => setMostrar(lugar), espera);
     const sai = window.setTimeout(() => {
       anterior.current = lugar;
+      nomeDito.current = nome;
       setMostrar('');
       anunciar(false);
     }, espera + 5200);
@@ -43,14 +47,16 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
       window.clearTimeout(entra);
       window.clearTimeout(sai);
     };
-  }, [lugar, calado, lendo, anunciar]);
+  }, [lugar, nome, calado, lendo, anunciar]);
   if (!mostrar || chefe) return null;
   const [indice, ...ids] = mostrar.split(' ');
   const t = TEMAS[Number(indice)];
+  const par = ids.length > 1 ? ids.map((id) => REGRA_CURTA[id as RegraId]).join(' e ').replace(/ e (.)/, (_, l: string) => ` e ${l.toLowerCase()}`) : '';
+  const chegou = nome !== '' && nome !== nomeDito.current;
   return (
     <div className={`anuncio-regiao ${ids.length > 1 ? 'dupla' : ''}`} role="status">
-      <strong>{ids.length > 1 ? ids.map((id) => REGRA_CURTA[id as RegraId]).join(' e ').replace(/ e (.)/, (_, l: string) => ` e ${l.toLowerCase()}`) : t.nome}</strong>
-      {t.regra && <span>{t.regra.texto}</span>}
+      <strong>{chegou ? nome : par || t.nome}</strong>
+      {t.regra && <span>{chegou && par ? par : t.regra.texto}</span>}
     </div>
   );
 }

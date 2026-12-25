@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.5. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -104,7 +104,7 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 | O Avesso | 301–1300 | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
 | O Dia Seguinte | 1301 em diante | Despertador sem Dó, Gato de Telhado, Vassoura Cantora, Pantufa Fugida, Travesseiro Brigão | Galo Atrasado (silêncio), Dona Chaleira (cura), Vizinha do Corredor (escudo), Carteiro Adiantado (engolir) |
 
-A Regente é a chefe dos andares 150, 200, 250 e 300. A partir do andar 401 o nome do Avesso ganha a volta (2ª volta, 3ª volta...). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares.
+A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a cada 50 andares: ele mesmo (301 a 350) e depois o avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar. O fundo é o da região, espelhado e com o claro virado escuro, e metade dos monstros vem dela; vida, regras e chefes não mudam. Depois do avesso do Mar a lista recomeça no 701, e o nome ganha a volta (2ª volta, 3ª volta). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares.
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.

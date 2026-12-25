@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.5 · O outro lado da torre
+- **O Avesso agora muda de lugar a cada 50 andares.** Depois do próprio Avesso, a subida passa pelo avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar, com as cores viradas do outro lado. Antes era o mesmo cenário do andar 301 ao 1300.
+- Os monstros de cada região aparecem no meio dos monstros do Avesso.
+- Cada lugar se apresenta pelo nome na chegada, com as duas regras do trecho embaixo.
+- As regras, os chefes e a força dos monstros continuam iguais.
+
 ## 6.4 · No meio da subida
 - **A promoção de cada herói agora pede uma lembrança de viagem, em vez de duas.** A primeira costuma sair perto do andar 160, e não mais perto do 300. As duas lembranças continuam dando 25% de dano ao herói.
 - **A entrada direta abre no recorde 226**, em vez do 301. Na hora de tocar o Sino, dá para começar na metade do recorde com o ouro e os refrões do caminho.

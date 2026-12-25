@@ -47,6 +47,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 250, depois do final | Refundir o Sino |
 | Andar 301 | Encruzilhadas |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
+| Andar 351 em diante, a cada 50 | Um lugar novo do Avesso |
 | Andares 350 a 600, a cada 50 | O instrumento de cada herói |
 | Andar 510 em diante | O pessoal do teatro |
 | Os seis instrumentos | A sua música |
@@ -142,7 +143,7 @@ O dueto afina com o uso, até ficar 60% mais forte.
 | Céu Partido | 101 a 150 | Três sinos soltos | Tocar os sinos na ordem mostrada para dar um golpe forte |
 | Relojoaria Parada | 151 a 200 | O tempo corre e se arrasta | Gastar as habilidades quando corre: o grupo bate 50% mais. Quando se arrasta, o relógio do chefe anda pela metade |
 | Mar de Dentro | 201 a 300 | A maré vira a cada 10 segundos | Usar a habilidade de quem está na vez: Ravi, Lúcia e Ícaro na cheia; Bruna, Tomé e Kira na vazante |
-| O Avesso | 301 a 1300 | Duas regras de uma vez | Ler o par novo a cada dez andares |
+| O Avesso | 301 a 1300 | Duas regras de uma vez | Ler o par novo a cada dez andares. O cenário muda a cada 50: o avesso do Porão, dos Salões e das outras regiões |
 | O Dia Seguinte | 1301 em diante | O inimigo cochila e leva o dobro de dano | Tocar só quando o anel fecha. Um toque fora dele acorda o inimigo por 4 segundos |
 
 Em cada região há quatro **memórias** brilhando em andares fixos. Toque para recolher. Completar uma região dá um bônus permanente, e o mapa mostra as que ficaram para trás.

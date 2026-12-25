@@ -131,6 +131,18 @@ body:has(.painel) .app .toasts {
   z-index: 0;
 }
 
+/* o outro lado de uma região: o claro vira escuro, as cores ficam e tudo troca de lado */
+.camada.avessado {
+  filter: invert(1) hue-rotate(180deg) saturate(1.15) brightness(0.86);
+  transform: scaleX(-1);
+}
+
+.na-encruzilhada .camada.fundo.avessado,
+.sala-escura .camada.fundo.avessado,
+.feitico-noite .camada.fundo.avessado {
+  filter: invert(1) hue-rotate(180deg) saturate(0.8) brightness(0.42);
+}
+
 .monstro {
   position: absolute;
   z-index: 1;
