@@ -16,8 +16,68 @@
 .claridade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(126, 190, 232, 0.8), rgba(255, 236, 200, 0.55) 62%, transparent 84%);
+  background: linear-gradient(rgba(126, 190, 232, 0.9) 34%, rgba(255, 236, 200, 0.55) 66%, transparent 84%);
   transition: opacity 3s;
+}
+
+.claridade.ceu-dia {
+  background: linear-gradient(rgba(74, 166, 226, 0.95), rgba(190, 232, 250, 0.82) 60%, transparent 86%);
+}
+
+.claridade.ceu-tarde {
+  background: linear-gradient(rgba(108, 170, 206, 0.92), rgba(255, 205, 120, 0.8) 58%, transparent 86%);
+}
+
+.claridade.ceu-poente {
+  background: linear-gradient(rgba(74, 50, 122, 0.95), rgba(232, 96, 92, 0.86) 42%, rgba(255, 176, 92, 0.7) 64%, transparent 88%);
+}
+
+.claridade.ceu-noite {
+  background:
+    radial-gradient(circle at 34% 30%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 46% 44%, #dfe8ff 0 1px, transparent 2px), radial-gradient(circle at 70% 36%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 58% 24%, #dfe8ff 0 1px, transparent 2px), radial-gradient(circle at 39% 52%, #fff 0 1px, transparent 2px), linear-gradient(rgba(12, 18, 58, 0.97), rgba(38, 52, 112, 0.9) 60%, rgba(20, 22, 60, 0.5));
+}
+
+.clima .lua-da-rua {
+  inset: auto;
+  position: absolute;
+  left: 28%;
+  top: 41%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset -9px 5px 0 #fff3c8;
+}
+
+/* em pé, o alto do céu é da vida do monstro */
+@media (orientation: portrait) {
+  .clima .lua-da-rua {
+    left: 26%;
+    top: 57%;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.rua-predio.luz-dia {
+  filter: brightness(1.28) saturate(0.9);
+}
+
+.rua-predio.luz-tarde {
+  filter: brightness(1.12) sepia(0.2);
+}
+
+.rua-predio.luz-poente {
+  filter: brightness(0.86) saturate(1.25);
+}
+
+/* de noite quem brilha são as janelas */
+.rua-predio.esq.luz-noite {
+  --parede: #37325f;
+}
+
+.rua-predio.dir.luz-noite {
+  --parede: #423a68;
 }
 
 .rua-predio {

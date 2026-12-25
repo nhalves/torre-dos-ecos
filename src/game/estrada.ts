@@ -19,7 +19,8 @@ export const estradaAberta = (s: GameState): boolean => pautaAberta(s) && s.musi
 
 export const andarDaCidade = (id: CidadeId): number => ANDARES_ESTRADA[CIDADES.findIndex((c) => c.id === id)];
 
-export const cidadeAberta = (s: GameState, id: CidadeId): boolean => estradaAberta(s) && s.estatisticas.andarMaxHistorico >= andarDaCidade(id);
+/** Quem já venceu uma noite na cidade nunca perde o caminho até ela. */
+export const cidadeAberta = (s: GameState, id: CidadeId): boolean => estradaAberta(s) && (s.estatisticas.andarMaxHistorico >= andarDaCidade(id) || s.estrada.noites[id] > 0);
 
 /** A primeira cidade do caminho em que o grupo ainda não venceu nenhuma noite. */
 export const cidadeEsperando = (s: GameState): CidadeDef | null => CIDADES.find((c) => cidadeAberta(s, c.id) && s.estrada.noites[c.id] === 0) ?? null;

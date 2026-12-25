@@ -58,7 +58,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 1100 | Contramão |
 | Andar 1200 | Três Passos |
 | Andar 1250 | Vira-Folha |
-| Andar 1300 | Outra Margem, o fim da estrada |
+| Andar 1400 | Outra Margem, o fim da estrada |
 | Andar 1301 | O Dia Seguinte |
 
 Na primeira subida, a linha embaixo do grupo mostra a próxima novidade e o andar dela.
@@ -264,7 +264,7 @@ Quando a praça já sabe a sua música e o recorde passa do 900, as cidades de f
 | Contramão | 1100 | Lê do fim para o começo, e a segunda metade vale três vezes a primeira. O melhor vai nos quatro primeiros compassos | A entrada direta começa 100 andares mais perto do recorde |
 | Três Passos | 1200 | Dança de três em três: o 1º, o 4º e o 7º compasso soam com o dobro da força, e os outros, com 25% | O 1º, o 4º e o 7º compasso da sua pauta soam 50% mais fortes |
 | Vira-Folha | 1250 | Você escreve duas folhas, e a cidade vira a cada volta. Frase que está nas duas perde força: divida | No concerto, se a sua pauta não agrada e outra das guardadas agrada, o grupo troca sozinho |
-| Outra Margem | 1300 | Você escreve quatro compassos, e a rua responde com quatro. Grave pede resposta aguda, e agudo pede grave. A resposta muda em cada rua | As pausas da sua pauta ganham uma voz, com +100% de dano |
+| Outra Margem | 1400 | Você escreve quatro compassos, e a rua responde com quatro. Grave pede resposta aguda, e agudo pede grave. A resposta muda em cada rua | As pausas da sua pauta ganham uma voz, com +100% de dano |
 
 <p align="center"><img src="imagens/estrada.webp" width="260" alt="O mapa da estrada"> <img src="imagens/noite.webp" width="260" alt="Uma noite em Vidraça: o trio toca, a plateia de vidro ouve e o botão de palma espera embaixo"> <img src="imagens/virafolha.webp" width="260" alt="Vira-Folha: as abas Frente e Verso em cima da pauta"></p>
 

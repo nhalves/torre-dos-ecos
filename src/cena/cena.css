@@ -497,6 +497,12 @@ body:has(.painel) .app .toasts {
   min-width: 0;
 }
 
+@media (min-height: 701px) {
+  .app:not(.larga) .luta-dano .texto-2 {
+    display: block;
+  }
+}
+
 /* com número comprido, a unidade desce para a linha de baixo em vez de sair cortada */
 .luta-dano strong,
 .luta-dano .texto-2 {

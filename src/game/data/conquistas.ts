@@ -13,6 +13,7 @@ import { RELIQUIAS } from './reliquias';
 import { LEMBRANCAS } from './viagens';
 import { IDS_HEROIS } from './herois';
 import { regiaoCompleta } from '../memorias';
+import { horaDaManha } from '../monstros';
 import type { GameState, Slot } from '../types';
 
 export interface ConquistaDef {
@@ -113,6 +114,9 @@ export const CONQUISTAS: ConquistaDef[] = [
   { id: 'manha1', nome: 'Bom Dia', descricao: 'Chegue ao Dia Seguinte, acima do andar 1300', icone: 'alvorada', condicao: (s) => e(s).andarMaxHistorico > ANDAR_MANHA },
   { id: 'manha10', nome: 'Rua Acordada', descricao: 'Abra dez janelas no Dia Seguinte', icone: 'medalha', condicao: (s) => janelasAbertas(e(s).andarMaxHistorico) >= 10 },
   { id: 'manhaHoje', nome: 'Um Dia Comum', descricao: 'Acompanhe a manhã até o café', icone: 'trofeu', condicao: (s) => s.cenas.includes('manha-hoje') },
+  { id: 'manhaMeioDia', nome: 'Almoço na Rua', descricao: 'Chegue ao meio-dia no Dia Seguinte, no andar 2001', icone: 'medalha', condicao: (s) => horaDaManha(e(s).andarMaxHistorico) >= 12 },
+  { id: 'manhaPoente', nome: 'Cadeira na Calçada', descricao: 'Veja o pôr do sol no Dia Seguinte, no andar 2601', icone: 'medalha', condicao: (s) => horaDaManha(e(s).andarMaxHistorico) >= 18 },
+  { id: 'manhaVolta', nome: 'Boa Noite', descricao: 'Chegue à meia-noite no Dia Seguinte, no andar 3201', icone: 'trofeu', condicao: (s) => horaDaManha(e(s).andarMaxHistorico) >= 24 },
   { id: 'estrada1', nome: 'Pé de Fora', descricao: 'Vença uma noite em outra cidade', icone: 'estrada', condicao: (s) => noitesVencidas(s) >= 1 },
   { id: 'costumes3', nome: 'Costume da Casa', descricao: 'Traga o costume de três cidades', icone: 'presente', condicao: (s) => CIDADES.filter((c) => temCostume(s, c.id)).length >= 3 },
   { id: 'noites9', nome: 'Mais Uma, Mais Uma', descricao: 'Vença as três noites de três cidades', icone: 'trofeu', condicao: (s) => noitesVencidas(s) >= 9 },

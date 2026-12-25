@@ -2,6 +2,11 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.7 · O dia inteiro
+- **O céu do Dia Seguinte acompanha o relógio.** A manhã clareia, o meio-dia fica azul, a tarde doura, o sol se põe às 18 h e a noite chega com lua e estrelas. Depois amanhece de novo.
+- **Três conquistas para quem sobe longe:** o meio-dia no andar 2001, o pôr do sol no 2601 e a meia-noite no 3201.
+- **Outra Margem escreve no recorde 1400**, e não mais no 1300, onde chegava junto com a região nova e com as noites de Vira-Folha. Quem já venceu uma noite lá continua com a cidade aberta.
+
 ## 6.6 · Mais uma antes de ir
 - **As frases novas chegam uma por vez.** Cada uma das seis primeiras plateias ensina uma frase no concerto, e alguém dela alcança o grupo uns 20 andares depois para ensinar a outra. Entre o 650 e o 920 aparece algo novo para pôr na pauta a cada 20 ou 30 andares, e não só de 50 em 50. Quem já sabe as frases continua com todas.
 - **A estrada ganhou o botão "Novo" na luta.** Quando chega a carta de uma cidade, um toque leva direto até lá.

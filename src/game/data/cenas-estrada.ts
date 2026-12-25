@@ -78,7 +78,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-outramargem',
-    andar: 1300,
+    andar: 1400,
     titulo: 'Agora é a vez deles',
     falas: [
       { quem: 'silencio', texto: 'Não vão embora ainda. Eles pediram para vocês ficarem na beira do rio.' },
@@ -90,7 +90,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-volta',
-    andar: 1300,
+    andar: 1400,
     titulo: 'O caminho de volta',
     falas: [
       { quem: 'regente', texto: 'Vocês voltaram com uma música que não é nossa.' },

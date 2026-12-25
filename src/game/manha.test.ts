@@ -12,7 +12,7 @@ import { criarEstadoInicial } from './estado';
 import { multDanoGlobal } from './herois';
 import { janelasAbertas, multJanelas } from './manha';
 import { proximaCena } from './memorias';
-import { chefeDoAndar, temaDoAndar } from './monstros';
+import { chefeDoAndar, horaDaManha, momentoDoDia, temaDoAndar } from './monstros';
 import { andarDaEntrada } from './pauta';
 import { cochilando, multSono, regrasDeAgora, regrasDoAndar } from './regras';
 import { desserializar, serializar } from './save';
@@ -45,6 +45,7 @@ describe('a região', () => {
     expect(temaDoAndar(1301).nome).toBe('O Dia Seguinte, 5 h');
     expect(temaDoAndar(1401).nome).toBe('O Dia Seguinte, 6 h');
     expect(temaDoAndar(1301 + 1900).nome).toBe('O Dia Seguinte, 0 h');
+    expect([1301, 2001, 2301, 2601, 2801, 3201, 3701].map((a) => momentoDoDia(horaDaManha(a)))).toEqual(['manha', 'dia', 'tarde', 'poente', 'noite', 'noite', 'manha']);
     expect(regrasDoAndar(1301)).toEqual(['sono']);
     expect(COLECOES).toHaveLength(TEMAS.length);
   });

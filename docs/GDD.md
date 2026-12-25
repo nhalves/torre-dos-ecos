@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.6. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.7. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -104,7 +104,7 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 | O Avesso | 301–1300 | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
 | O Dia Seguinte | 1301 em diante | Despertador sem Dó, Gato de Telhado, Vassoura Cantora, Pantufa Fugida, Travesseiro Brigão | Galo Atrasado (silêncio), Dona Chaleira (cura), Vizinha do Corredor (escudo), Carteiro Adiantado (engolir) |
 
-A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a cada 50 andares: ele mesmo (301 a 350) e depois o avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar. O fundo é o da região, espelhado e com o claro virado escuro, e metade dos monstros vem dela; vida, regras e chefes não mudam. Depois do avesso do Mar a lista recomeça no 701, e o nome ganha a volta (2ª volta, 3ª volta). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares.
+A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a cada 50 andares: ele mesmo (301 a 350) e depois o avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar. O fundo é o da região, espelhado e com o claro virado escuro, e metade dos monstros vem dela; vida, regras e chefes não mudam. Depois do avesso do Mar a lista recomeça no 701, e o nome ganha a volta (2ª volta, 3ª volta). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares. O céu acompanha: manhã até as 10 h, dia até as 14 h, tarde até as 17 h, pôr do sol às 18 h e 19 h, noite das 20 h às 4 h.
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -272,7 +272,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Conversas:** sete, em ordem, a partir dos andares 610, 650, 700, 750, 800, 850 e 900, depois das do Avesso.
 
 ### 6.11 A estrada
-- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100, Três Passos 1200, Vira-Folha 1250 e Outra Margem 1300.
+- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100, Três Passos 1200, Vira-Folha 1250 e Outra Margem 1400. Uma cidade com noite vencida fica aberta em qualquer recorde.
 - A pessoa escolhe **três heróis** e escreve a música só com as frases deles: oito compassos, 16 em Vira-Folha e quatro em Outra Margem. Os três não lutam na torre até a noite acabar; ela continua por trás.
 - **O que viaja:** as frases, todas no nível 1. Nível, ouro, equipamento e afinação ficam. Cada herói promovido dá +10% de aplauso, e cada relíquia em uso, +3%.
 - **Como cada cidade escuta:**

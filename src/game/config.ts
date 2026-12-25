@@ -379,7 +379,7 @@ export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for ma
 export const OURO_MAXIMO = 1e300;
 
 // ---- A estrada ----
-export const ANDARES_ESTRADA = [900, 1000, 1100, 1200, 1250, 1300]; // recorde que abre cada parada
+export const ANDARES_ESTRADA = [900, 1000, 1100, 1200, 1250, 1400]; // recorde que abre cada parada
 export const NOITES_POR_CIDADE = 3;
 export const TRIO = 3;
 export const RUAS_POR_NOITE = 5; // a última é a praça

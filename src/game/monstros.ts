@@ -75,6 +75,15 @@ export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(an
 /** No Dia Seguinte cada cem andares valem uma hora. */
 export const horaDaManha = (andar: number): number => HORA_DA_MANHA + Math.floor((andar - ANDAR_MANHA - 1) / 100);
 
+export type Momento = 'manha' | 'dia' | 'tarde' | 'poente' | 'noite';
+
+/** Como o céu do Dia Seguinte está nesta hora. */
+export function momentoDoDia(hora: number): Momento {
+  const h = hora % 24;
+  if (h < 5 || h >= 20) return 'noite';
+  return h < 11 ? 'manha' : h < 15 ? 'dia' : h < 18 ? 'tarde' : 'poente';
+}
+
 export function temaDoAndar(andar: number): { nome: string; indice: number } {
   const indice = TEMAS.findIndex((t) => andar <= t.ate);
   const tema = TEMAS[indice];

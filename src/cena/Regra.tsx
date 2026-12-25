@@ -8,7 +8,7 @@ import { memoriaAqui } from '../game/memorias';
 import { naEncruzilhada, naPorta } from '../game/portas';
 import { cochilando, mareCheia, naMare, nivelCalor, regrasDoAndar, temRegra, tempoArrasta, tempoCorre } from '../game/regras';
 import { janelasAbertas } from '../game/manha';
-import { horaDaManha, lugarDoAvesso } from '../game/monstros';
+import { horaDaManha, lugarDoAvesso, momentoDoDia } from '../game/monstros';
 import type { HeroiId } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { TECLAS_SINO } from '../useAtalhos';
@@ -221,6 +221,7 @@ const ORDEM_JANELAS = [4, 15, 1, 12, 8, 11, 7, 18, 0, 13, 3, 16, 6, 19, 9, 10, 2
 function Rua() {
   const abertas = useJogo((s) => janelasAbertas(s.estado.estatisticas.andarMaxHistorico));
   const hora = useJogo((s) => horaDaManha(s.estado.andarAtual));
+  const momento = momentoDoDia(hora);
   // quando a rua inteira acordou, a próxima começa
   const total = ORDEM_JANELAS.length;
   const nesta = abertas === 0 ? 0 : ((abertas - 1) % total) + 1;
@@ -230,9 +231,10 @@ function Rua() {
   };
   return (
     <>
-      <b className="claridade" style={{ opacity: Math.min(1, (hora - HORA_DA_MANHA) / 5) }} />
+      <b className={`claridade ceu-${momento}`} style={{ opacity: momento === 'manha' ? Math.min(1, ((hora % 24) - HORA_DA_MANHA) / 5) : 1 }} />
+      {momento === 'noite' && <b className="lua-da-rua" />}
       {['esq', 'dir'].map((lado, l) => (
-        <span key={lado} className={`rua-predio ${lado}`}>
+        <span key={lado} className={`rua-predio ${lado} luz-${momento}`}>
           {Array.from({ length: total / 2 }, (_, i) => janela(l * 10 + i))}
         </span>
       ))}
