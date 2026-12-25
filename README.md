@@ -9,6 +9,8 @@ Seis heróis sobem a torre lutando sozinhos. Você toca no compasso, escolhe os 
 
 ### [▶ Jogar agora no navegador](https://nhalves.github.io/torre-dos-ecos/)
 
+Também no [itch.io](https://nhalves.itch.io/belfry-of-echoes), com progresso separado.
+
 Grátis, sem cadastro, sem anúncios. Em português, inglês e espanhol. Funciona no celular e no computador.
 
 [English](README.en.md) · [Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)

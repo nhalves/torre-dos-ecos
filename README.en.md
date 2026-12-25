@@ -11,6 +11,8 @@ Six heroes climb a tower and fight on their own. You tap on the beat, pick the p
 
 ### [▶ Play now in your browser](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+Also on [itch.io](https://nhalves.itch.io/belfry-of-echoes), with separate progress.
+
 Free, no sign-up, no ads. English, Português and Español. Works on phones and computers.
 
 [Português](README.md) · [Report a problem](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Security](SECURITY.md)
