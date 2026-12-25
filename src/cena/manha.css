@@ -20,7 +20,7 @@
   transition: opacity 3s;
 }
 
-.predio {
+.rua-predio {
   --parede: #75587c;
   position: absolute;
   bottom: 14%;
@@ -34,12 +34,12 @@
   background: linear-gradient(90deg, rgba(43, 27, 58, 0.35), transparent 60%), var(--parede);
 }
 
-.predio.esq {
+.rua-predio.esq {
   left: 0;
   clip-path: polygon(0 0, 88% 5%, 88% 8%, 100% 8%, 100% 11%, 94% 11%, 94% 100%, 0 100%);
 }
 
-.predio.dir {
+.rua-predio.dir {
   --parede: #8a5d6e;
   right: 0;
   padding: 9% 5.5% 0 3.6%;

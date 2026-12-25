@@ -398,4 +398,5 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Avisos esperam a conversa e o nome da região.** Na chegada ao andar 11 apareciam cinco coisas em cinco segundos: conversa, região, regra, conquista e convite para instalar.
 - **O convite para instalar foi para o andar 14**, e só entra com a tela livre.
 - **A linha das dicas mostra a próxima novidade só até o primeiro Sino.** Depois disso o Diário já faz esse papel, e a linha volta a ser do eco.
+- **Conserto da Vila.** Os prédios da rua, da 6.0, usavam a mesma classe de estilo das construções e cobriam a Vila de roxo. Um teste agora recusa nome de classe repetido entre arquivos de estilo.
 - Sem campo novo no save. Quem já viajou ou já tocou um dueto continua com o que abriu.

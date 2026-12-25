@@ -10,6 +10,7 @@ O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. 
 - Depois do primeiro Sino, os refrões chegam um pouco mais espaçados.
 - Uma missão cumprida agora diz "Missão feita", e a dica da primeira habilidade parou de piscar.
 - Conserto: um andar vencido bem na hora em que o Sino tocava podia anunciar uma novidade que ainda não estava aberta.
+- Conserto: na Vila, retângulos roxos cobriam o desenho das construções desde a 6.0.
 
 ## 6.1 · A manhã na praça
 - **A torre da semana passa pelo Dia Seguinte.** Quem ainda está longe do andar 1300 já pode conhecer a região com o grupo emprestado. Ela estreia na segunda-feira, 28 de dezembro.

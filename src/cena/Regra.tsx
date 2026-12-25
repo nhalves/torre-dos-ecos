@@ -226,7 +226,7 @@ function Rua() {
     <>
       <b className="claridade" style={{ opacity: Math.min(1, (hora - HORA_DA_MANHA) / 5) }} />
       {['esq', 'dir'].map((lado, l) => (
-        <span key={lado} className={`predio ${lado}`}>
+        <span key={lado} className={`rua-predio ${lado}`}>
           {Array.from({ length: total / 2 }, (_, i) => janela(l * 10 + i))}
         </span>
       ))}
