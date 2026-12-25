@@ -1,3 +1,4 @@
+import { localDoIdioma } from '../idioma';
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { compassoDoEnsaio, ensaiar } from '../audio/som';
@@ -80,7 +81,7 @@ function MapaDaEstrada({ aoEntrar }: { aoEntrar: (id: CidadeId) => void }) {
       <p className="estrada-forca">
         <Icone nome="espadas" tam={22} />
         <span>
-          {venceu === 0 ? `Cada noite vencida deixa o grupo ${PREMIO_NOITE} vezes mais forte na torre.` : <><strong>×{multEstrada(estado).toLocaleString('pt-BR')} de dano na torre</strong> por {venceu} {venceu === 1 ? 'noite vencida' : 'noites vencidas'}. Cada noite nova multiplica por {PREMIO_NOITE}.</>}
+          {venceu === 0 ? `Cada noite vencida deixa o grupo ${PREMIO_NOITE} vezes mais forte na torre.` : <><strong>×{multEstrada(estado).toLocaleString(localDoIdioma())} de dano na torre</strong> por {venceu} {venceu === 1 ? 'noite vencida' : 'noites vencidas'}. Cada noite nova multiplica por {PREMIO_NOITE}.</>}
         </span>
       </p>
       <ol ref={lista} className="mapa-estrada">

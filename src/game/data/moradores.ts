@@ -1,4 +1,5 @@
 // Gente da estrada: quem segue o grupo de rua em rua e oferece ajuda entre uma e outra.
+import { decimal } from '../format';
 import { MORADOR_ALTURA, MORADOR_CACHORRO, MORADOR_CARTEIRO, MORADOR_CORO, MORADOR_PADEIRA, MORADOR_RELOJOEIRO, MORADOR_VIZINHA } from '../config';
 import type { MoradorId } from '../types';
 
@@ -9,7 +10,7 @@ export interface MoradorDef {
   efeito: string;
 }
 
-const vezes = (v: number) => (v === 2 ? 'vale o dobro' : `vale ${String(v).replace('.', ',')} vezes`);
+const vezes = (v: number) => (v === 2 ? 'vale o dobro' : `vale ${decimal(v)} vezes`);
 
 export const MORADORES: MoradorDef[] = [
   { id: 'padeira', nome: 'A padeira', fala: 'O primeiro pão é o que chama a rua.', efeito: `A primeira frase da volta ${vezes(MORADOR_PADEIRA)}.` },

@@ -1,3 +1,4 @@
+import { decimal } from '../format';
 import {
   REFRAO_BIS_ACERTOS, REFRAO_CAIXINHA_OURO, REFRAO_CERCO_MULT, REFRAO_CONTRATEMPO_S, REFRAO_DOBRO_BATIDAS, REFRAO_DOURADO_CHANCE, REFRAO_DOURADO_CHEIO, REFRAO_DOURADO_OURO,
   REFRAO_ENSAIO_MANUAL, REFRAO_FINAL_A_CADA, REFRAO_FINAL_S, REFRAO_FOLEGO_ESPERA_S, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFRAO_MONSTROS_POR_ANDAR, REFRAO_PALCO_MULT, REFRAO_PALMAS,
@@ -39,7 +40,7 @@ export const REFROES: RefraoDef[] = [
   { id: 'doisTempos', estilo: 'compasso', nome: 'Dois tempos', icone: 'nota', efeito: `Cada acerto no anel bate ${REFRAO_DOBRO_BATIDAS} vezes e conta por dois na sequência.` },
   { id: 'folegoPreso', estilo: 'compasso', nome: 'Fôlego preso', icone: 'folego', efeito: `Fique ${REFRAO_FOLEGO_ESPERA_S} s sem tocar no inimigo. O toque seguinte vale ${REFRAO_FOLEGO_S} s de dano.` },
   { id: 'bis', estilo: 'compasso', nome: 'Bis', icone: 'infinito', efeito: `Errar corta a sequência só pela metade, ela dura três vezes mais e cresce por mais ${REFRAO_BIS_ACERTOS} acertos.` },
-  { id: 'contratempo', estilo: 'compasso', nome: 'Contratempo', icone: 'rapido', efeito: `Cada acerto no anel adianta todas as habilidades em ${String(REFRAO_CONTRATEMPO_S).replace('.', ',')} s.` },
+  { id: 'contratempo', estilo: 'compasso', nome: 'Contratempo', icone: 'rapido', efeito: `Cada acerto no anel adianta todas as habilidades em ${decimal(REFRAO_CONTRATEMPO_S)} s.` },
   { id: 'ultimaNota', estilo: 'compasso', nome: 'Última nota', icone: 'caveira', efeito: `Um acerto no anel derruba na hora o monstro com menos de ${pct(REFRAO_ULTIMA)} da vida, ou o chefe com menos de ${pct(REFRAO_ULTIMA_CHEFE)}.` },
   { id: 'palmas', estilo: 'compasso', nome: 'Palmas', icone: 'toque', efeito: `Enquanto a sequência dura, o grupo bate ${pct(REFRAO_PALMAS)} mais forte por acerto.` },
 
@@ -54,7 +55,7 @@ export const REFROES: RefraoDef[] = [
   { id: 'unissono', estilo: 'coro', nome: 'Uníssono', icone: 'espadas', efeito: `A cada ${REFRAO_UNISSONO_A_CADA_S} s, os seis atacam juntos: ${REFRAO_UNISSONO_S} s de dano de uma vez.` },
   { id: 'semPausa', estilo: 'coro', nome: 'Subida sem pausa', icone: 'escada', efeito: `Cada andar vencido soma ${pct(REFRAO_SUBIDA_POR_ANDAR)} de dano, até ${pct(REFRAO_SUBIDA_MAX)}. Perder para um chefe zera.` },
   { id: 'semPlateia', estilo: 'coro', nome: 'Sem plateia', icone: 'lua', efeito: `Depois de 15 s sem você tocar no inimigo, o grupo bate ${REFRAO_PLATEIA_MULT} vezes mais forte.` },
-  { id: 'cerco', estilo: 'coro', nome: 'Cerco', icone: 'estilhaco', efeito: `Abaixo de metade da vida, o inimigo recebe ${String(REFRAO_CERCO_MULT).replace('.', ',')} vezes o dano do grupo.` },
+  { id: 'cerco', estilo: 'coro', nome: 'Cerco', icone: 'estilhaco', efeito: `Abaixo de metade da vida, o inimigo recebe ${decimal(REFRAO_CERCO_MULT)} vezes o dano do grupo.` },
   { id: 'ecoFiel', estilo: 'coro', nome: 'Eco fiel', icone: 'som', efeito: 'O eco da última subida luta com a força toda até o fim, sem se despedir.' },
 
   { id: 'chuva', estilo: 'feira', nome: 'Chuva de moedas', icone: 'ouro', efeito: `Um em cada ${Math.round(1 / REFRAO_DOURADO_CHANCE)} monstros aparece dourado e paga ${REFRAO_DOURADO_OURO} vezes mais.` },

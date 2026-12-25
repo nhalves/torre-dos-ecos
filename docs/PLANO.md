@@ -55,3 +55,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **6.5 — O outro lado da torre.** O Avesso muda de lugar a cada 50 andares, do avesso do Porão ao avesso do Mar, com cenário, moradores e nome próprios.
 - [x] **6.6 — Mais uma antes de ir.** As plateias ensinam uma frase no concerto e outra uns 20 andares depois, a carta da estrada vira botão na luta, e os sinos soltos não cobrem mais o placar.
 - [x] **6.7 — O dia inteiro.** O céu do Dia Seguinte muda com a hora, três conquistas marcam o dia até a meia-noite, e Outra Margem escreve no 1400. Fecha a revisão do jogo do primeiro andar ao último.
+- [x] **6.8 — Em três línguas.** Inglês e espanhol completos, escolha nas Configurações e na abertura, e um teste que recusa texto sem tradução.

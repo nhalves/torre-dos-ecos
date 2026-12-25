@@ -1,4 +1,5 @@
 // As frases que cada herói sabe tocar e o que elas fazem na luta enquanto soam.
+import { decimal } from '../format';
 import {
   AMEM_PAUSAS, FRASE_ALVORADA_RECARGA, FRASE_ASSOBIO, FRASE_BOLSO, FRASE_BUMBO, FRASE_CORRENTE, FRASE_DEGRAU, FRASE_FUNDOS, FRASE_MODA, FRASE_NAVE, FRASE_PROCISSAO, FRASE_RETRETA, FRASE_RODA, FRASE_RUFO, FRASE_REPETIDA_TINIDO, FRASE_TINIDO, FRASE_JANELA, FRASE_JANELA_VOLTA, FRASE_LEVE, FRASE_MARCHA, FRASE_ORACAO, FRASE_PASSO, FRASE_REUNIR, FRASE_TRINCO, FRASE_VIDRO, JANELA_VOLTAS_MAX, PASSO_MAX,
 } from '../config';
@@ -19,7 +20,7 @@ export interface FraseDef {
 }
 
 const mais = (v: number) => `+${Math.round(v * 100)}%`;
-const vezes = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',');
+const vezes = (v: number) => decimal(Math.round(v * 10) / 10);
 
 /** Na ordem dos instrumentos, do mais grave ao mais agudo. */
 export const DO_GRAVE_AO_AGUDO: readonly HeroiId[] = ['tome', 'bruna', 'icaro', 'ravi', 'kira', 'lucia'];

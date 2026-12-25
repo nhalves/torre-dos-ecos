@@ -2,6 +2,12 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.8 · Em três línguas
+- **O jogo fala português, inglês e espanhol**, com a história, os menus, os avisos e os nomes de monstros e peças. Quem joga em inglês vê os números no formato de lá (1,234.5).
+- **A troca fica em Configurações, Idioma**, e também na primeira tela de quem começa agora. O jogo abre de novo no idioma escolhido, do ponto em que você estava.
+- Quem já jogava continua em português. Jogo novo abre na língua do aparelho, ou em inglês quando ela ainda não existe no jogo.
+- Um link terminado em `?lang=en` ou `?lang=es` já abre naquele idioma, para mandar a um amigo.
+
 ## 6.7 · O dia inteiro
 - **O céu do Dia Seguinte acompanha o relógio.** A manhã clareia, o meio-dia fica azul, a tarde doura, o sol se põe às 18 h e a noite chega com lua e estrelas. Depois amanhece de novo.
 - **Três conquistas para quem sobe longe:** o meio-dia no andar 2001, o pôr do sol no 2601 e a meia-noite no 3201.

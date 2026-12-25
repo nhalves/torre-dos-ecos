@@ -1,3 +1,4 @@
+import { decimal } from '../game/format';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
@@ -436,7 +437,7 @@ export function Cena() {
         p.onda(c.x, c.y, 90, '#fff1c4', 0.3);
       } else if (e.tipo === 'janela') {
         const { palco: q, esc: k, y0, w } = medidas.current;
-        window.setTimeout(() => flutuarRef.current(`Janela aberta: ×${String(JANELA_DANO).replace('.', ',')}`, w / 2, y0 + (q.chao - q.tamHeroi * 1.7) * k, 'grito refrao', '#ffd9a0'), 900);
+        window.setTimeout(() => flutuarRef.current(`Janela aberta: ×${decimal(JANELA_DANO)}`, w / 2, y0 + (q.chao - q.tamHeroi * 1.7) * k, 'grito refrao', '#ffd9a0'), 900);
       } else if (e.tipo === 'deCor') {
         const { palco: q, esc: k, y0, w } = medidas.current;
         for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, '#ffe9a3', 14, 1.3);

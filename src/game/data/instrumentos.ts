@@ -1,4 +1,5 @@
 // Os seis instrumentos definitivos, cada um com o guardião que não quer devolvê-lo.
+import { decimal } from '../format';
 import {
   CAIXA_RUFAR, HARMONICA_ATORDOA_S, HARMONICA_VIDA, HARMONICA_VIDA_NIVEL, HARPA_ADIANTA_NIVEL_S, HARPA_ADIANTA_S, HARPA_CRITICO, MULT_CRITICO, MULT_DEDO_LEVE, MULT_RUFAR,
   ORGAO_MAX_NIVEL_S, ORGAO_MAX_S, REALEJO_OURO, TROMBETA_DANO,
@@ -17,7 +18,7 @@ export interface InstrumentoDef {
   historia: string;
 }
 
-const num = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',');
+const num = (v: number) => decimal(Math.round(v * 10) / 10);
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** Na ordem dos andares: um a cada 50, e depois do sexto a volta recomeça. */

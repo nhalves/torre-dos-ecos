@@ -128,9 +128,21 @@ Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub 
 
 Ao lançar uma versão, atualize também `VERSAO_JOGO` em `src/screens/mais/PainelConfiguracoes.tsx`, o [CHANGELOG](../CHANGELOG.md) e, se alguma regra mudou, o [GDD](GDD.md).
 
+## Idiomas
+
+O código fica em português, e a frase em português é a chave da tradução.
+
+- **Dicionários:** `idiomas/en.json` e `idiomas/es.json`, um por idioma. `{0}` é um valor e `<1>…</1>` é um trecho com estilo; a tradução pode mudar a ordem, mas não o conjunto. `idiomas/nao-traduzir.json` lista o que parece texto e não é.
+- **Montagem:** `idiomas/vite.mjs` passa cada arquivo por `idiomas/marcar.mjs`, que troca os textos conhecidos por consultas ao dicionário. Nos testes isso fica desligado e tudo sai em português.
+- **Entrada:** `src/inicio.ts` escolhe o idioma e carrega o dicionário **antes** do resto do jogo, porque as listas de textos são lidas uma vez só, quando os arquivos abrem. Por isso trocar de idioma recarrega a página. Na versão em um arquivo só, `src/inicio-unico.ts` faz o mesmo com os dicionários embutidos.
+- **Escolha:** guardada fora do save, em `torre-dos-ecos:idioma`. `?lang=en` no link vale mais que ela, só naquela visita.
+- **Save sempre em português:** os nomes das peças são guardados em português e traduzidos ao mostrar, com `nomeDaPeca`. Texto traduzido nunca vai para o save.
+- **Números e datas:** `decimal`, `formatarNumero` e `localDoIdioma`, nunca vírgula escrita à mão.
+- **Texto novo:** escreva em português, rode `node idiomas/extrair.mjs en` e `es`, e acrescente as traduções. Um idioma novo é um dicionário completo, uma linha em `IDIOMAS` (`src/idioma.ts`) e uma em `inicio.ts` e `idioma-embutido.ts`.
+
 ## Convenções
 
-- Interface, nomes no código e documentos em português do Brasil.
+- Texto do jogo, nomes no código e documentos em português do Brasil.
 - Fórmulas nunca devolvem `NaN`, infinito ou negativo.
 - Celular primeiro, em tela vertical de 360 a 430 px, com alvos de toque de 48 px ou mais e nada que dependa de passar o mouse.
 - O dourado é só para ouro e para o que dá para comprar agora.

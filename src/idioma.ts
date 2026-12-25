@@ -1,0 +1,73 @@
+// Idioma do jogo. O código fica em português; `idiomas/marcar.mjs` troca cada texto por `t(...)` na hora de montar.
+// Quem importa este arquivo não pode vir antes do dicionário: por isso a entrada é `inicio.ts`.
+export type Idioma = 'pt' | 'en' | 'es';
+
+export const IDIOMAS: { id: Idioma; nome: string; local: string }[] = [
+  { id: 'pt', nome: 'Português', local: 'pt-BR' },
+  { id: 'en', nome: 'English', local: 'en-US' },
+  { id: 'es', nome: 'Español', local: 'es-419' },
+];
+
+const CHAVE = 'torre-dos-ecos:idioma';
+let atual: Idioma = 'pt';
+let dicionario: Record<string, string> = {};
+
+const valido = (x: string | null | undefined): Idioma | null => IDIOMAS.find((i) => i.id === x)?.id ?? null;
+
+/** Link com ?lang=, escolha guardada, quem já jogava (português) ou a língua do aparelho, nesta ordem. */
+export function decidirIdioma(link: string | null, guardado: string | null, jaJogava: boolean, aparelho: readonly string[]): Idioma {
+  const escolhido = valido(link) ?? valido(guardado);
+  if (escolhido) return escolhido;
+  if (jaJogava) return 'pt';
+  for (const l of aparelho) {
+    const id = valido(l.slice(0, 2).toLowerCase());
+    if (id) return id;
+  }
+  return aparelho.length > 0 ? 'en' : 'pt';
+}
+
+export function idiomaDoAparelho(chaveDoSave: string): Idioma {
+  let guardado: string | null = null;
+  let jaJogava = false;
+  try {
+    guardado = localStorage.getItem(CHAVE);
+    jaJogava = localStorage.getItem(chaveDoSave) !== null;
+  } catch {
+    // sem armazenamento, vale a língua do aparelho
+  }
+  return decidirIdioma(new URLSearchParams(location.search).get('lang'), guardado, jaJogava, navigator.languages ?? []);
+}
+
+export function usarIdioma(id: Idioma, textos: Record<string, string>): void {
+  atual = id;
+  dicionario = textos;
+  if (typeof document !== 'undefined') document.documentElement.lang = localDoIdioma();
+}
+
+export const idiomaAtual = (): Idioma => atual;
+export const localDoIdioma = (): string => IDIOMAS.find((i) => i.id === atual)!.local;
+
+/** Guarda a escolha e abre o jogo de novo: os textos são lidos uma vez só, na entrada. */
+export function trocarIdioma(id: Idioma): void {
+  if (id === atual) return;
+  try {
+    localStorage.setItem(CHAVE, id);
+  } catch {
+    // segue só pelo link
+  }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+  }
+  location.reload();
+}
+
+/** Texto no idioma atual, com os valores no lugar de {0}, {1}… Sem tradução, fica o português. */
+export function t(chave: string, valores?: readonly unknown[]): string {
+  const texto = dicionario[chave] ?? chave;
+  return valores ? texto.replace(/\{(\d+)\}/g, (_, n) => String(valores[Number(n)])) : texto;
+}
+
+/** A frase no idioma atual, para quem monta com elementos no meio. */
+export const fraseCrua = (chave: string): string => dicionario[chave] ?? chave;

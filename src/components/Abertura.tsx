@@ -4,6 +4,7 @@ import { calar } from '../audio/som';
 import { ABERTURA_TEXTOS } from '../game/data/abertura';
 import { emitir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
+import { EscolherIdioma } from './EscolherIdioma';
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
 import { Figura } from './Retrato';
@@ -66,6 +67,7 @@ export function Abertura() {
           {BOTAO[quadro]} <Icone nome={quadro === 'festa' ? 'sino' : quadro === 'porta' ? 'escada' : 'direita'} tam={20} />
         </button>
       </div>
+      {quadro === 'festa' && <EscolherIdioma classe="abertura-idiomas" />}
       <button className="conversa-pular" onClick={fechar}>
         Pular
       </button>

@@ -6,7 +6,7 @@ import { Segmentos } from '../components/Segmentos';
 import { useFormato } from '../components/useFormato';
 import { INVENTARIO_MAX, RARIDADES } from '../game/config';
 import { HEROIS } from '../game/data/herois';
-import { NOMES_RARIDADE } from '../game/data/itens';
+import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
 import { equiparMelhores } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
 import { calcularDPS } from '../game/herois';
@@ -86,7 +86,7 @@ export function TelaMochila() {
           {itens.map((i) => {
             const melhora = usaveis.some((h) => diferencaAoEquipar(estado, i, h.id) > 0.0005);
             return (
-              <button key={i.id} className={`item r-${i.raridade}`} onClick={() => setAberto(i.id)} aria-label={`${i.nome}, ${NOMES_RARIDADE[i.raridade]}, ${efeitoCurto(i)}`}>
+              <button key={i.id} className={`item r-${i.raridade}`} onClick={() => setAberto(i.id)} aria-label={`${nomeDaPeca(i.nome)}, ${NOMES_RARIDADE[i.raridade]}, ${efeitoCurto(i)}`}>
                 <FiguraItem item={i} />
                 <span className="item-valor">+{formatarPercentual(efeitoItem(i))}</span>
                 {i.melhoria > 0 && <span className="item-melhoria">+{i.melhoria}</span>}

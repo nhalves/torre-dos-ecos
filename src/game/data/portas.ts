@@ -1,4 +1,5 @@
 // Encruzilhadas: do andar 300 em diante a escada se divide, e cada porta muda os 25 andares seguintes.
+import { decimal } from '../format';
 import {
   PORTA_COFRE_OURO, PORTA_COFRE_VIDA, PORTA_ESCURA_ACERTO, PORTA_ESPELHO_DANO, PORTA_ESPELHO_S, PORTA_PEDAGIO_CUSTO, PORTA_PEDAGIO_PRECO,
   PORTA_POCO_TEMPO, PORTA_SELADA_TEMPO, PORTA_SONO_MULT, PORTA_TAMBOR_RELOGIO_S, PORTA_TORTA_OURO,
@@ -35,7 +36,7 @@ export const TIPOS_PORTA: TipoPortaDef[] = [
 ];
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
-const num = (v: number) => String(v).replace('.', ',');
+const num = (v: number) => decimal(v);
 
 /** Nunca trocar um id: eles vão no save. */
 export const PORTAS: PortaDef[] = [

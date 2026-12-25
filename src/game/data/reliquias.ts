@@ -1,4 +1,5 @@
 // Relíquias: objetos de quem viveu na torre e no vale antes do silêncio. Cada um muda uma regra do jogo.
+import { decimal } from '../format';
 import {
   RELIQUIA_AMPULHETA_S, RELIQUIA_BOCAL_MULT,
   RELIQUIA_APITO_DANO, RELIQUIA_APITO_MAX, RELIQUIA_BAQUETA_TOQUES, RELIQUIA_BOCAL_S, RELIQUIA_BRASA_MAX, RELIQUIA_BRASA_POR_S, RELIQUIA_CACO_S, RELIQUIA_CADERNETA_S, RELIQUIA_CONCHA, RELIQUIA_DADO_MULT,
@@ -26,7 +27,7 @@ export interface ReliquiaDef {
 }
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
-const num = (v: number) => String(v).replace('.', ',');
+const num = (v: number) => decimal(v);
 
 /** Na ordem da estante. */
 export const LUGARES: LugarDef[] = [

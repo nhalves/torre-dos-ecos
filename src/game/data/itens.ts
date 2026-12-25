@@ -1,3 +1,4 @@
+import { t } from '../../idioma';
 import type { NomeIcone } from './icones';
 import type { Raridade, Slot } from '../types';
 
@@ -26,6 +27,12 @@ export const BASES_ITEM: Record<Slot, string[]> = {
   armadura: ['Cota de Malha', 'Couraça', 'Manto', 'Gibão', 'Peitoral', 'Túnica', 'Escudo'],
   amuleto: ['Amuleto', 'Anel', 'Talismã', 'Pingente', 'Medalhão', 'Relicário'],
 };
+
+/** O save guarda o nome em português; aqui ele sai no idioma da tela. */
+export function nomeDaPeca(nome: string): string {
+  const base = Object.values(BASES_ITEM).flat().find((b) => nome.startsWith(`${b} `));
+  return base ? `${t(base)} ${t(nome.slice(base.length + 1))}` : nome;
+}
 
 // sufixos por raridade (concordam com nomes masculinos e femininos usando "de/do/da")
 export const SUFIXOS_ITEM: Record<Raridade, string[]> = {

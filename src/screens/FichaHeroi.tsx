@@ -8,7 +8,7 @@ import { proximoMarco } from '../game/acampamento';
 import { ANDAR_PORTAS, MARCOS_HEROI, NIVEL_HABILIDADE } from '../game/config';
 import { HABILIDADES } from '../game/data/habilidades';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
-import { ICONE_SLOT, NOMES_SLOT } from '../game/data/itens';
+import { ICONE_SLOT, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { danoHeroi, multDanoGlobal, ofertaHeroi } from '../game/herois';
 import { classeDe } from '../game/classes';
 import { CLASSE_POR_ID } from '../game/data/classes';
@@ -157,7 +157,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
                 <button className="linha-item" onClick={() => setItemAberto(equip[escolhendo]!.id)}>
                   <FiguraItem item={equip[escolhendo]!} tam={30} />
                   <span className="cresce">
-                    <strong>{equip[escolhendo]!.nome}</strong>
+                    <strong>{nomeDaPeca(equip[escolhendo]!.nome)}</strong>
                     <br />
                     <span className="texto-2">Em uso. Toque para melhorar ou tirar</span>
                   </span>
@@ -169,7 +169,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
                 <button key={i.id} className="linha-item" onClick={() => equipar(i.id, id)}>
                   <FiguraItem item={i} tam={30} />
                   <span className="cresce">
-                    <strong>{i.nome}</strong>
+                    <strong>{nomeDaPeca(i.nome)}</strong>
                     <br />
                     <span className="texto-2">{efeitoCurto(i)}</span>
                   </span>

@@ -25,13 +25,13 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - Toda regra de jogo fica em `src/game` como função pura e testável. Componentes só exibem e disparam ações.
 - Todas as constantes de balanceamento vêm de `src/game/config.ts`.
 - Fórmulas nunca podem retornar NaN, Infinity ou negativo — proteger e testar.
-- Interface 100% em português do Brasil.
+- O texto do jogo se escreve em português do Brasil, no próprio código, e sai em português, inglês e espanhol. Texto novo ou mudado precisa das traduções em `idiomas/en.json` e `idiomas/es.json`: `node idiomas/extrair.mjs en` mostra o que falta, e os testes recusam a falta. Como funciona: `docs/ARQUITETURA.md`, seção Idiomas.
 - Mobile-first (360–430 px), tela vertical, alvos de toque ≥ 48 px, usar `onPointerDown` para ações rápidas, nada dependente de hover. Respeitar `env(safe-area-inset-*)`.
 - O loop usa `requestAnimationFrame` com delta real; a interface atualiza no máximo ~10x por segundo.
 - Save no `localStorage` com `versaoSave` e migração; save corrompido nunca trava o jogo.
 
 ## Fluxo de trabalho
-- As fases e versões de `docs/PLANO.md` até a 6.7 estão concluídas. Uma versão nova entra lá como mais uma linha.
+- As fases e versões de `docs/PLANO.md` até a 6.8 estão concluídas. Uma versão nova entra lá como mais uma linha.
 - Ao terminar cada versão: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`Versão X.Y: descrição`), marcar no PLANO.md e atualizar `VERSAO_JOGO`, `CHANGELOG.md`, `docs/GDD.md` e `docs/GUIA.md`.
 - Antes de começar, reler as seções do GDD que a mudança toca.
 - Push na `main` publica o jogo.

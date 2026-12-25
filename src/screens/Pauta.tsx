@@ -1,3 +1,4 @@
+import { decimal } from '../game/format';
 import { useEffect, useState } from 'react';
 import { arte } from '../arte';
 import { compassoDoEnsaio, ensaiar } from '../audio/som';
@@ -16,7 +17,7 @@ import type { Casa, FraseId, GameState } from '../game/types';
 import { useJogo } from '../store/jogo';
 import './pauta.css';
 
-const vezes = (v: number) => `×${v >= 10 ? Math.round(v) : v.toFixed(1).replace('.', ',')}`;
+const vezes = (v: number) => `×${v >= 10 ? Math.round(v) : decimal(v.toFixed(1))}`;
 
 /** A pauta que está na tela: a escolhida, ou a que o grupo escreveria para o próximo concerto. */
 function pautaNaTela(s: GameState): readonly Casa[] {

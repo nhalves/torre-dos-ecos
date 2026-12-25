@@ -5,7 +5,7 @@ import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { MELHORIA_MAX, MELHORIAS_POR_FAIXA } from '../game/config';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
-import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { formatarPercentual } from '../game/format';
 import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
 import type { Item, Slot } from '../game/types';
@@ -74,7 +74,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
   // fora do painel de origem, para abrir por cima dele
   return createPortal(
     <Painel
-      titulo={item.nome}
+      titulo={nomeDaPeca(item.nome)}
       aoFechar={aoFechar}
       rodape={
         <>
@@ -155,7 +155,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
                 <span className="cresce">
                   <strong>{h.nome}</strong>
                   <br />
-                  <span className="texto-2">{atual ? `Troca ${atual.nome} (${efeitoCurto(atual)})` : 'Espaço vazio'}</span>
+                  <span className="texto-2">{atual ? `Troca ${nomeDaPeca(atual.nome)} (${efeitoCurto(atual)})` : 'Espaço vazio'}</span>
                 </span>
                 <Diferenca valor={dif} />
               </button>

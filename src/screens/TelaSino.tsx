@@ -7,7 +7,7 @@ import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
-import { formatarVezes } from '../game/format';
+import { formatarVezes, decimal } from '../game/format';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
@@ -18,7 +18,7 @@ import { EntradaFundicao } from './Fundicao';
 import type { NoEcoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
-const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? v.toFixed(2).replace('.', ',') : fmt(v));
+const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? decimal(v.toFixed(2)) : fmt(v));
 
 function textoTrava(t: Trava): string {
   if (t.tipo === 'outroSolo') {

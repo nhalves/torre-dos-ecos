@@ -51,7 +51,7 @@ export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolea
   if (!mostrar || chefe) return null;
   const [indice, ...ids] = mostrar.split(' ');
   const t = TEMAS[Number(indice)];
-  const par = ids.length > 1 ? ids.map((id) => REGRA_CURTA[id as RegraId]).join(' e ').replace(/ e (.)/, (_, l: string) => ` e ${l.toLowerCase()}`) : '';
+  const par = ids.length > 1 ? ids.map((id, i) => (i === 0 ? REGRA_CURTA[id as RegraId] : REGRA_CURTA[id as RegraId].charAt(0).toLowerCase() + REGRA_CURTA[id as RegraId].slice(1))).join(' e ') : '';
   const chegou = nome !== '' && nome !== nomeDito.current;
   return (
     <div className={`anuncio-regiao ${ids.length > 1 ? 'dupla' : ''}`} role="status">

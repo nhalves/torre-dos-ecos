@@ -4,7 +4,7 @@ import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { CHANCE_LENDARIA_TROCA, EPICAS_NA_TROCA } from '../game/config';
-import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { falaDaVisita, NOME_MERCADORA } from '../game/data/mercadora';
 import { HEROIS } from '../game/data/herois';
 import { formatarTempo } from '../game/format';
@@ -30,7 +30,7 @@ function PecaAVenda({ peca, reservada = false, aoComprar }: { peca: Item; reserv
       <div className="oferta-peca">
         <FiguraItem item={peca} tam={56} />
         <div>
-          <strong>{peca.nome}</strong>
+          <strong>{nomeDaPeca(peca.nome)}</strong>
           <span className="item-raridade">
             {NOMES_RARIDADE[peca.raridade]}, {NOMES_SLOT[peca.slot].toLowerCase()} de nível {peca.andar}
           </span>

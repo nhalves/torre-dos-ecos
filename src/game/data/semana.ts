@@ -1,3 +1,4 @@
+import { decimal } from '../format';
 import { MULT_CHEFES_BRAVOS, SEMANA_ACERTO, SEMANA_COURO, SEMANA_DOURADO, SEMANA_FOLEGO, SEMANA_GARGANTA, SEMANA_MONSTROS, TEMPO_DESAFIO_PRESSA } from '../config';
 import type { CondicaoId } from '../types';
 import type { NomeIcone } from './icones';
@@ -10,7 +11,7 @@ export interface CondicaoDef {
   icone: NomeIcone;
 }
 
-const x = (n: number) => String(n).replace('.', ',');
+const x = (n: number) => decimal(n);
 
 /** Cada semana sorteia um aperto e uma ajuda. Mudar a ordem muda as semanas: ao criar outra, pôr no fim. */
 export const CONDICOES: CondicaoDef[] = [

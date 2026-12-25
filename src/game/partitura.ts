@@ -1,4 +1,5 @@
 // Partitura do Sino: onde os Ecos viram bônus permanentes. Eco gasto continua multiplicando dano e ouro.
+import { decimal } from './format';
 import {
   ANDARES_SALTO,
   BONUS_BAGAGEM,
@@ -116,7 +117,7 @@ const forcaDoAuto = (s: GameState) => FORCA_AUTOMATICA + BONUS_MAO_FIRME * s.arv
 export const rondando = (s: GameState) => s.arvoreEcos.ronda > 0 && s.combate.quieto >= RONDA_ESPERA_S;
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
-const seg = (n: number) => `${n.toFixed(2).replace('.', ',')} s`;
+const seg = (n: number) => `${decimal(n.toFixed(2))} s`;
 
 /** O que o nó dá em um certo nível, para mostrar o antes e o depois da compra. */
 export function efeitoNo(id: NoEcoId, nivel: number, fmt: (n: number) => string = String): string {

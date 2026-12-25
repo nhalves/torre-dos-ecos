@@ -1,11 +1,15 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { idiomas } from './idiomas/vite.mjs';
 
 export default defineConfig(({ command, isPreview }) => ({
   // No GitHub Pages o jogo fica em /<nome-do-repositório>/ (o workflow passa BASE_PATH).
   base: command === 'build' || isPreview ? (process.env.BASE_PATH ?? '/torre-dos-ecos/') : '/',
+  json: { namedExports: false, stringify: true }, // os dicionários entram inteiros, sem uma variável por texto
   plugins: [
+    // nos testes o jogo fica em português, como está no código
+    !process.env.VITEST && idiomas(),
     react(),
     VitePWA({
       disable: process.env.VITE_ARQUIVO_UNICO === '1',

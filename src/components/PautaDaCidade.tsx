@@ -1,3 +1,4 @@
+import { decimal } from '../game/format';
 import { useEffect, useState } from 'react';
 import '../screens/estrada.css';
 import { COR_HEROI } from '../cena/coreografia';
@@ -12,7 +13,7 @@ import { useJogo } from '../store/jogo';
 import { Icone } from './Icone';
 import { Rosto } from './Retrato';
 
-export const vezes = (v: number) => `×${v >= 10 ? Math.round(v) : v.toFixed(1).replace('.', ',')}`;
+export const vezes = (v: number) => `×${v >= 10 ? Math.round(v) : decimal(v.toFixed(1))}`;
 
 interface TiraProps {
   lugar: Lugar;

@@ -1,4 +1,5 @@
 import { BaixarBackup } from '../../components/Backup';
+import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
 import { exportarBase64 } from '../../game/save';
@@ -7,7 +8,7 @@ import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } 
 import { useJogo } from '../../store/jogo';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '6.7';
+export const VERSAO_JOGO = '6.8';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -105,6 +106,12 @@ export function PainelConfiguracoes() {
 
   return (
     <>
+      <h3 className="subtitulo">Idioma</h3>
+      <div className="cartao">
+        <div className="texto-2">O jogo abre de novo no idioma escolhido, do ponto em que você está.</div>
+        <EscolherIdioma classe="com-folga" />
+      </div>
+
       <h3 className="subtitulo">Som</h3>
       <div className="cartao volumes">
         <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />

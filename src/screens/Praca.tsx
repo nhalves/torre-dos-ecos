@@ -1,3 +1,4 @@
+import { nomeDaPeca } from '../game/data/itens';
 import { useEffect, useRef, useState } from 'react';
 import { arte } from '../arte';
 import { chaveDaPauta, compassoDoEnsaio, ensaiar, pautaDaChave } from '../audio/som';
@@ -592,7 +593,7 @@ function Fim({ fim }: { fim: FimDeTentativa }) {
       {fim.peca && (
         <div className={`peca-ganha r-${fim.peca.raridade}`}>
           <FiguraItem item={fim.peca} tam={96} />
-          <strong>{fim.peca.nome}</strong>
+          <strong>{nomeDaPeca(fim.peca.nome)}</strong>
         </div>
       )}
       <p>

@@ -7,7 +7,7 @@ import { useFormato } from '../components/useFormato';
 import { ANDAR_CAMARAS, CAMARA_FOLEGO } from '../game/config';
 import { andarDaCamara, andarDaPeca, camarasAbertas, fragmentosDaCamara, nivelMaximo, nivelSugerido, podeEntrar, vitoriasAteGarantia } from '../game/camaras';
 import { CAMARA_POR_PORTA, CAMARAS } from '../game/data/camaras';
-import { NOMES_RARIDADE, NOMES_SLOT } from '../game/data/itens';
+import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { chanceDaReliquia } from '../game/reliquias';
 import type { GameState, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
@@ -234,7 +234,7 @@ function Vitoria({ r, aoFechar }: { r: Extract<Resultado, { tipo: 'camaraVencida
     >
       <div className={`peca-ganha r-${r.item.raridade}`}>
         <FiguraItem item={r.item} tam={132} />
-        <strong>{r.item.nome}</strong>
+        <strong>{nomeDaPeca(r.item.nome)}</strong>
         <span className="item-raridade">
           {NOMES_RARIDADE[r.item.raridade]}, {NOMES_SLOT[r.item.slot].toLowerCase()} de nível {r.item.andar}
         </span>

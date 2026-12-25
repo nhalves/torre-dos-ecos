@@ -33,7 +33,7 @@ import { equiparMelhores } from '../game/equipar';
 import { comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
-import { NOMES_RARIDADE } from '../game/data/itens';
+import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
 import { INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
@@ -1010,12 +1010,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     else if (e.tipo === 'drop' && (e.item.raridade === 'epico' || e.item.raridade === 'lendario')) {
       // o aviso do prêmio espera o chefe terminar de cair
       const { item } = e;
-      window.setTimeout(() => avisar(`${NOMES_RARIDADE[item.raridade]}: ${item.nome}`, 'raro', { icone: 'estrela', grupo: 'item' }), useJogo.getState().estado.combate.espera * 1000);
+      window.setTimeout(() => avisar(`${NOMES_RARIDADE[item.raridade]}: ${nomeDaPeca(item.nome)}`, 'raro', { icone: 'estrela', grupo: 'item' }), useJogo.getState().estado.combate.espera * 1000);
     } else if (e.tipo === 'drop' && e.desmontadoAuto && e.item.raridade !== 'comum' && useJogo.getState().estado.inventario.length >= INVENTARIO_MAX) {
       // com a mochila cheia isto acontece a toda hora: um aviso por minuto basta
       if (Date.now() - avisouMochila < 60_000) continue;
       avisouMochila = Date.now();
-      avisar(`Mochila cheia: ${e.item.nome} virou fragmentos.`, 'info', { icone: 'mochila' });
+      avisar(`Mochila cheia: ${nomeDaPeca(e.item.nome)} virou fragmentos.`, 'info', { icone: 'mochila' });
     }
   }
   if (novidade && useJogo.getState().painel !== 'diario') useJogo.setState({ novidadesDiario: true });

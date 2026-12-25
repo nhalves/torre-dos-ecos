@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.7. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.8. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -9,7 +9,7 @@
 ## 1. Visão geral
 - **Gênero:** idle / incremental com combate automático.
 - **Plataforma:** jogo web (navegador), mobile-first em tela vertical, instalável como PWA; também jogável no PC.
-- **Idioma da interface:** português do Brasil.
+- **Idiomas da interface:** português do Brasil, inglês e espanhol da América Latina. Jogo novo abre na língua do aparelho, ou em inglês se ela não existir no jogo; quem já jogava continua em português. A escolha fica nas Configurações e na abertura. Os nomes Torre dos Ecos, Bruna, Ravi, Lúcia, Tomé, Kira, Ícaro e Quitéria não mudam.
 - **Offline:** o jogo inteiro roda sem internet. Sem login, sem servidor, sem anúncios.
 - **Sessão típica:** abrir, coletar ganhos offline, gastar ouro em melhorias, subir alguns andares, fechar.
 
