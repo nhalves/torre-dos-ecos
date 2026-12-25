@@ -1,15 +1,14 @@
-name: Publicar no GitHub Pages
+name: Prova das ações (não publica)
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [prova-acoes]
 
 # Nada por padrão: cada etapa pede só o que usa.
 permissions: {}
 
 concurrency:
-  group: pages
+  group: prova
   cancel-in-progress: true
 
 # As ações ficam presas ao código exato (o Dependabot avisa quando sair versão nova).
@@ -35,16 +34,3 @@ jobs:
         with:
           path: dist
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
