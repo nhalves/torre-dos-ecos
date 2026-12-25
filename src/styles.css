@@ -848,3 +848,22 @@ textarea {
 .seletor.com-folga {
   margin-top: 10px;
 }
+
+.licoes-rever summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.licoes-rever ol {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.licoes-rever li > * {
+  display: block;
+}

@@ -110,6 +110,7 @@ export interface Configuracoes {
   voltarSozinho: boolean; // o grupo desafia de novo o chefe que resistiu
   efeitos: Efeitos; // quantidade de partículas e animações
   desmontarAuto: DesmontarAuto;
+  licoes: boolean; // as lições da primeira subida
 }
 
 /** Até que raridade as peças que não melhoram ninguém viram fragmentos sozinhas. */

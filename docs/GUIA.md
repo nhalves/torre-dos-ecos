@@ -490,6 +490,8 @@ Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesm
 
 ## Controles e configurações
 
+As lições do começo ficam em **Configurações, Como jogar**: dá para rever todas e, antes do primeiro Sino, ligar ou desligar.
+
 O jogo está em português, inglês e espanhol. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
 
 No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:

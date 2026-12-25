@@ -2,6 +2,14 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.9 · Aprender jogando
+- **Dez lições curtas dentro da luta**, do primeiro toque ao primeiro Sino. Aparece uma por vez, com uma frase, e o botão certo acende.
+- **Peça nova se veste na própria luta**, com o botão Vestir, sem passar pela Mochila.
+- **Quem perde para um chefe vê o que fazer:** a peça que ficou guardada, o refrão sem escolher, a habilidade ou os níveis.
+- Quem já conhece o jogo toca em **Já sei jogar**. As lições ficam em Configurações, Como jogar, para ligar, desligar ou rever.
+- O convite para instalar o jogo agora vem depois do primeiro Sino, e a linha com a próxima novidade espera a primeira peça vestida.
+- Quem já tocou o Sino não vê nada disso.
+
 ## 6.8 · Em três línguas
 - **O jogo fala português, inglês e espanhol**, com a história, os menus, os avisos e os nomes de monstros e peças. Quem joga em inglês vê os números no formato de lá (1,234.5).
 - **A troca fica em Configurações, Idioma**, e também na primeira tela de quem começa agora. O jogo abre de novo no idioma escolhido, do ponto em que você estava.

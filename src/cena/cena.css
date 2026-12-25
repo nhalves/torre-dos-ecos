@@ -2890,3 +2890,89 @@ body:has(.painel) .app .toasts {
     margin-right: 258px;
   }
 }
+
+/* ---------- Lições da primeira subida ---------- */
+.licao {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  min-height: 40px;
+  padding: 6px 14px;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: rgba(6, 19, 21, 0.92);
+  box-shadow: 0 0 0 2px #fff6dc;
+  color: #fff6dc;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  animation: licao-chega 0.35s ease-out;
+}
+
+.licao.com-acao {
+  padding: 5px 5px 5px 14px;
+  text-align: left;
+}
+
+.licao button {
+  flex: none;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  pointer-events: auto;
+  font-weight: 800;
+}
+
+.licao-vestir {
+  background: var(--eco);
+  color: var(--fundo);
+}
+
+.licao-pular {
+  background: var(--fundo-3);
+  color: var(--texto-2);
+}
+
+@keyframes licao-chega {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+/* o botão que a lição pede */
+[data-luz='melhor'] .painel-luta .melhor.pode,
+[data-luz='ravi'] .retrato[data-heroi='ravi'] .retrato-foto,
+[data-luz='habilidade'] .habilidade.pronta,
+[data-luz='refroes'] .botao-refroes,
+[data-luz='sino'] .aba[data-aba='sino']:not(.ativa),
+[data-luz='sino'] .sino-pe .melhor {
+  outline: 3px solid #fff6dc;
+  outline-offset: 2px;
+  animation: licao-luz 1.1s ease-in-out infinite;
+}
+
+[data-luz='ravi'] .retrato[data-heroi='ravi'] .retrato-foto {
+  border-radius: 50%;
+}
+
+[data-luz='sino'] .aba[data-aba='sino']:not(.ativa) {
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+@keyframes licao-luz {
+  50% {
+    outline-color: rgba(255, 246, 220, 0.25);
+  }
+}

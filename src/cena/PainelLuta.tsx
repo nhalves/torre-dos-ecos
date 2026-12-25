@@ -103,6 +103,7 @@ export function PainelLuta() {
           return (
             <button
               key={h.id}
+              data-heroi={h.id}
               className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${nivel > 0 && !lutando(estado, h.id) ? 'viajando' : ''}`}
               aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
               aria-disabled={!o.podeComprar}

@@ -5,6 +5,7 @@ import { podePromover } from '../game/classes';
 import { IDS_HEROIS } from '../game/data/herois';
 import { podeEscolherDueto } from '../game/duetos';
 import { podeComprarNo } from '../game/partitura';
+import { alguemVestido, licoesLigadas } from '../game/licoes';
 import { temMetalParaComprar } from '../game/metal';
 import { boaHoraDoSino } from '../game/horaDoSino';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
@@ -24,6 +25,8 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const [certeza, setCerteza] = useState(false);
   const setAba = useJogo((s) => s.setAba);
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
+  // na primeira subida, a lição já traz a peça para a luta
+  const semVestir = useEstado((s) => licoesLigadas(s) && !alguemVestido(s));
   const reliquiaNova = useEstado((s) => s.reliquias.novas.length > 0);
   const sinoPronto = useEstado((s) => temMetalParaComprar(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
   const boaHora = useEstado(boaHoraDoSino);
@@ -31,12 +34,13 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const alguemPromove = useEstado((s) => IDS_HEROIS.some((id) => podePromover(s, id)));
   const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));
   const mercadoraNova = useEstado((s) => s.mercador.visita !== null && !s.mercador.visita.vista);
-  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: (sinoPronto || boaHora) && aba !== 'sino' };
+  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos && !semVestir || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: (sinoPronto || boaHora) && aba !== 'sino' };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.filter((a) => !(semTorre && a.id === 'torre') && !(naSemana && a.id !== 'torre' && a.id !== 'herois')).map((a) => (
         <button
           key={a.id}
+          data-aba={a.id}
           className={`aba ${aba === a.id ? 'ativa' : ''} ${a.id === 'sino' && boaHora ? 'boa-hora' : ''}`}
           onPointerDown={() => setAba(a.id)}
           onClick={() => setAba(a.id)}

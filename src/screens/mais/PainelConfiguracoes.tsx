@@ -2,13 +2,14 @@ import { BaixarBackup } from '../../components/Backup';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
+import { LICOES_PARA_REVER } from '../../game/licoes';
 import { exportarBase64 } from '../../game/save';
 import type { Configuracoes, Efeitos } from '../../game/types';
 import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } from '../../pwa';
 import { useJogo } from '../../store/jogo';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '6.8';
+export const VERSAO_JOGO = '6.9';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -146,6 +147,20 @@ export function PainelConfiguracoes() {
           </button>
         </div>
       </div>
+
+      <h3 className="subtitulo">Como jogar</h3>
+      {estado.estatisticas.prestigios === 0 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até o primeiro Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}
+      <details className="cartao licoes-rever">
+        <summary>Ver as lições de novo</summary>
+        <ol>
+          {LICOES_PARA_REVER.map((l) => (
+            <li key={l.nome}>
+              <strong>{l.nome}</strong>
+              <span className="texto-2">{l.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
 
       {window.matchMedia('(pointer: fine)').matches && (
         <>

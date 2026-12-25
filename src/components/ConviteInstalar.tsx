@@ -8,14 +8,14 @@ import { Painel } from './Painel';
 
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** Longe do primeiro chefe: ali já tem conversa, região nova e regra nova. */
-const ANDAR_CONVITE = 14;
+/** Depois do primeiro Sino, para não disputar com as lições. Quem não toca o Sino recebe mais adiante. */
+const ANDAR_CONVITE = 45;
 
 /** Aparece uma vez, e só quando mais nada pede atenção. */
 export function ConviteInstalar() {
   const hora = useJogo(
     (s) =>
-      !s.estado.conviteInstalar && recordeDe(s.estado) >= ANDAR_CONVITE && s.estado.combate.chefeTempoRestante === null &&
+      !s.estado.conviteInstalar && (s.estado.estatisticas.prestigios > 0 || recordeDe(s.estado) >= ANDAR_CONVITE) && s.estado.combate.chefeTempoRestante === null &&
       !s.leitura && !s.anunciando && s.toasts.length === 0 && !s.ganhosOffline && !s.painel && !s.animandoPrestigio && s.aba === 'torre',
   );
   const visto = useJogo((s) => s.conviteVisto);

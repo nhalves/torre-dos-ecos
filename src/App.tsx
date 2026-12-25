@@ -19,6 +19,7 @@ import { Missoes } from './screens/mais/PainelDiario';
 import { EntradaCamaras, ResultadoCamara } from './screens/Camaras';
 import { EntradaPraca, FimDaSemana } from './screens/Praca';
 import { NoiteNaCidade } from './screens/Noite';
+import { luzDaLicao } from './game/licoes';
 import { TelaHerois } from './screens/TelaHerois';
 import { TelaMochila } from './screens/TelaMochila';
 import { TelaSino } from './screens/TelaSino';
@@ -44,8 +45,9 @@ export default function App() {
   // no celular a câmara ocupa a tela toda
   const aba = larga ? (abaEscolhida === 'torre' ? 'herois' : abaEscolhida) : naCamara ? 'torre' : abaEscolhida;
   const luta = larga || aba === 'torre';
+  const luz = useJogo((s) => luzDaLicao(s.estado));
   return (
-    <div className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
+    <div data-luz={luz} className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
       {enorme && !naSemana && (
         <aside className="coluna">
           <Agora maximo={2} />

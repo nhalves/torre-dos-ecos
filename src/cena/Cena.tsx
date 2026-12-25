@@ -1,3 +1,5 @@
+import { alguemVestido, licaoAtual } from '../game/licoes';
+import { Licao } from './Licao';
 import { decimal } from '../game/format';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { agoraS, tentar } from '../audio/relogio';
@@ -76,16 +78,16 @@ function dica(s: GameState): string | null {
     if (luta.sequencia.length > 0) return 'Ele vai atacar: olhe as marcas';
     return 'Ele descansa: ataque no anel';
   }
-  if (e.toques < 3 && s.andarMax < 5) return 'Toque no monstro para ajudar o grupo';
   if (perguntaAgora(s) !== '') return e.decor === 0 ? 'Sem resposta, o grupo se vira sozinho, mais devagar' : null;
   if (pedeSilencio(s)) return s.reflexos.length < 2 ? 'Tire a mão da tela: ele só falha no silêncio' : null;
   if (s.andarMax < ANDAR_MANHA + 12 && temRegra(s, 'sono')) return 'Ele cochila: toque só quando o anel fechar';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
-  if (primeiraHabilidade(s)) return 'Habilidade pronta: toque no botão colorido';
+  const basico = s.configuracoes.licoes || e.prestigios > 0; // quem disse que já sabe jogar não recebe o básico
+  if (basico && primeiraHabilidade(s)) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && temRegra(s, 'melodia')) return 'Toque os sinos na ordem das notas';
   if (musicaToca(s) && s.musica.sozinha && s.musica.concertos.length === 0) return 'Toque na faixa da música para escrever a sua';
-  if (e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
+  if (basico && e.perfeitos < 3 && compassoAtivo(s)) return 'Toque quando o anel fechar no círculo';
   return null;
 }
 
@@ -166,10 +168,11 @@ export function Cena() {
   const comReflexos = useJogo((s) => reflexosSoltos(s.estado));
   const reflexos = useJogo((s) => s.estado.reflexos);
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
+  const licao = useJogo((s) => licaoAtual(s.estado));
   const ensinar = useJogo((s) => dica(s.estado));
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
-    const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta ? proximaAbertura(s.estado) : null;
+    const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta && (alguemVestido(s.estado) || s.estado.andarMax > 14) ? proximaAbertura(s.estado) : null;
     return a ? `Novidade no andar ${a.andar}: ${a.nome}` : '';
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
@@ -701,7 +704,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {encruzilhada ? null : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
+      {encruzilhada ? null : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
       <Encruzilhada />
       <Pergunta />
       <Placar nome={inimigo.nome} chefe={chefe} />

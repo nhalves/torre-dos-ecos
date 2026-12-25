@@ -232,6 +232,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       voltarSozinho: true,
       efeitos: 'auto',
       desmontarAuto: 'nao',
+      licoes: true,
     },
     combate: combateInicial(),
     proximoId: 1,
