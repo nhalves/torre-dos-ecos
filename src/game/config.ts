@@ -81,7 +81,7 @@ export const SEGUNDOS_CORO = 8;
 export const AUTO_TEMPO_MONSTRO_S = 3; // no automático, só gasta em monstro que aguenta mais que isso
 
 // ---- Duetos ----
-export const ANDARES_DUETO = [22, 60]; // recorde que abre cada vaga
+export const ANDARES_DUETO = [26, 60]; // recorde que abre cada vaga
 export const DEIXA_S = 8; // tempo para o parceiro responder
 export const AFINACAO_VEZES = [10, 40, 120, 300]; // vezes tocadas para cada nível
 export const BONUS_AFINACAO = 0.15;
@@ -100,7 +100,7 @@ export const REFROES_POR_SUBIDA = 6;
 export const ANDARES_REFRAO_ESTREIA = [18, 30, 35, 40, 45, 50]; // na primeira subida da vida
 export const FRACAO_SETIMO_REFRAO = 0.7;
 export const FRACOES_REFRAO = [0.1, 0.2, 0.35, 0.5, 0.65, 0.8]; // do recorde com que a subida começou
-export const RECORDE_MINIMO_REFRAO = 40; // recorde baixo não faz os refrões chegarem todos juntos
+export const RECORDE_MINIMO_REFRAO = 50; // recorde baixo não faz os refrões chegarem todos juntos
 export const REFROES_PARA_DESPERTAR = 3;
 export const PESO_ESTILO_COMECADO = 2; // chance maior de vir um estilo que a pessoa já escolheu nesta subida
 // Compasso
@@ -240,7 +240,7 @@ export const ECO_CANSACO = 0.3; // nos últimos 30% desse caminho a força vai c
 export const VOLTA_CHEFE_S = 120; // o grupo tenta de novo o chefe que resistiu depois disto
 export const VOLTA_FOLGA = 1.1; // ou antes, com este tanto a mais do que a conta diz que basta
 export const VOLTA_PISO = 0.05; // fração mínima da vida que a conta considera tirada
-export const EXPEDICAO_ANDAR = 26; // andar que libera
+export const EXPEDICAO_ANDAR = 32; // andar que libera: depois do primeiro Sino, para ninguém viajar na hora em que o grupo mais precisa de gente
 export const EXPEDICAO_BONUS_COMPLETO = 0.5; // mais fragmentos quando não há lembrança a achar
 export const BONUS_LEMBRANCAS = 0.25; // dano do herói com todas as lembranças
 

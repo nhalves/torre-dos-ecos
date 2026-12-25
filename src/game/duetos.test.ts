@@ -37,7 +37,7 @@ describe('duetos', () => {
     const s = luta([]);
     s.andarMax = s.estatisticas.andarMaxHistorico = 21;
     expect(alternarDueto(s, 'roda')).toBe(s);
-    s.estatisticas.andarMaxHistorico = 22;
+    s.estatisticas.andarMaxHistorico = 26;
     expect(vagasDeDueto(s)).toBe(1);
     expect(alternarDueto(alternarDueto(s, 'roda'), 'missa').duetos).toEqual(['missa']);
     s.estatisticas.andarMaxHistorico = 60;

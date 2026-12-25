@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ABERTURAS, abriram, afazeres, proximaAbertura } from './agora';
 import { alternarAutoSubir, esperandoChefe, mudarAndar } from './combate';
-import { VOLTA_CHEFE_S } from './config';
+import { ANDAR_PRESTIGIO, EXPEDICAO_ANDAR, VOLTA_CHEFE_S } from './config';
 import { criarEstadoInicial } from './estado';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
@@ -23,6 +23,17 @@ const passar = (s: GameState, segundos: number) => {
   for (let i = 0; i < segundos; i++) s = tick(s, 1, meio).estado;
   return s;
 };
+
+describe('novidades do começo', () => {
+  it('chegam uma de cada vez, com pelo menos dois andares entre elas', () => {
+    const cedo = ABERTURAS.filter((a) => a.andar <= 60).map((a) => a.andar);
+    for (let i = 1; i < cedo.length; i++) expect(cedo[i] - cedo[i - 1]).toBeGreaterThanOrEqual(2);
+  });
+
+  it('ninguém viaja antes do primeiro Sino', () => {
+    expect(EXPEDICAO_ANDAR).toBeGreaterThan(ANDAR_PRESTIGIO);
+  });
+});
 
 describe('volta ao chefe', () => {
   it('espera um pouco e tenta de novo sozinho', () => {

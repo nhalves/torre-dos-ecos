@@ -3,6 +3,7 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
+import { proximaAbertura } from '../game/agora';
 import { ANDAR_MANHA, JANELA_DANO, AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
@@ -20,7 +21,7 @@ import { amigoJunto } from '../game/amigos';
 import { torreDaSemana } from '../game/semana';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
-import { podeUsarHabilidade } from '../game/habilidades';
+import { habilidadeAprendida, podeUsarHabilidade, semHabilidades } from '../game/habilidades';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, temaDoAndar } from '../game/monstros';
 import { reflexosSoltos } from '../game/reflexos';
@@ -57,6 +58,10 @@ const COR_ECO = ['#9ff0c8', '#a8c8ff', '#ffe08a', '#ff9a5c', '#c9b6ff', '#9fe8d4
 const TEXTO_GOLPE: Record<GolpeId, string> = { engolir: '-3 s', escudo: 'Protegido', cura: 'Recuperou vida', silencio: 'Habilidades +8 s', marcha: 'Relógio em dobro', cortar: 'Tudo cortado', vidro: 'Só o anel fere', acorde: 'Recuperando vida', noite: 'Escureceu', furto: 'Levou ouro' };
 const TEXTO_NO_CONCERTO: Partial<Record<GolpeId, string>> = { escudo: 'De braços cruzados', cura: 'O aplauso esfriou' };
 
+/** Ninguém usou habilidade ainda e uma já espera o toque. Não pisca entre um monstro e outro. */
+const primeiraHabilidade = (s: GameState): boolean =>
+  s.estatisticas.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && !semHabilidades(s) && IDS_HEROIS.some((id) => habilidadeAprendida(s, id) && lutando(s, id) && !HABILIDADES[id].soChefe);
+
 /** Uma dica por vez, só enquanto a pessoa ainda não fez aquilo. */
 function dica(s: GameState): string | null {
   const e = s.estatisticas;
@@ -74,7 +79,7 @@ function dica(s: GameState): string | null {
   if (pedeSilencio(s)) return s.reflexos.length < 2 ? 'Tire a mão da tela: ele só falha no silêncio' : null;
   if (s.andarMax < ANDAR_MANHA + 12 && temRegra(s, 'sono')) return 'Ele cochila: toque só quando o anel fechar';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
-  if (e.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && IDS_HEROIS.some((id) => podeUsarHabilidade(s, id))) return 'Habilidade pronta: toque no botão colorido';
+  if (primeiraHabilidade(s)) return 'Habilidade pronta: toque no botão colorido';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && temRegra(s, 'melodia')) return 'Toque os sinos na ordem das notas';
   if (musicaToca(s) && s.musica.sozinha && s.musica.concertos.length === 0) return 'Toque na faixa da música para escrever a sua';
@@ -160,6 +165,11 @@ export function Cena() {
   const reflexos = useJogo((s) => s.estado.reflexos);
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const ensinar = useJogo((s) => dica(s.estado));
+  // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
+  const aSeguir = useJogo((s) => {
+    const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta ? proximaAbertura(s.estado) : null;
+    return a ? `Novidade no andar ${a.andar}: ${a.nome}` : '';
+  });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
   const forcaEco = useJogo((s) => Math.ceil(forcaDoEco(s.estado) * 4) / 4);
@@ -687,7 +697,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {encruzilhada ? null : ensinar ? <div className="ensinar">{ensinar}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
+      {encruzilhada ? null : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
       <Encruzilhada />
       <Pergunta />
       <Placar nome={inimigo.nome} chefe={chefe} />

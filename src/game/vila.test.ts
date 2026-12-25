@@ -37,7 +37,7 @@ describe('vila útil', () => {
 
   it('Horta apressa quem já está viajando', () => {
     const s = criarEstadoInicial(0);
-    s.andarMax = 30;
+    s.andarMax = 32;
     s.herois.ravi.nivel = 5;
     const v = enviarExpedicao(s, 'rio', 'ravi');
     v.construcoes.horta = 25;

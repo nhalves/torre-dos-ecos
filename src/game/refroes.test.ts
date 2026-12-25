@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { tocarInimigo, usarHabilidade } from './combate';
-import { ANDARES_REFRAO_ESTREIA, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFROES_POR_SUBIDA } from './config';
+import { ANDARES_REFRAO_ESTREIA, RECORDE_MINIMO_REFRAO, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFROES_POR_SUBIDA } from './config';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { dpsDoEco, forcaDoEco } from './ecoAnterior';
 import { criarEstadoInicial } from './estado';
@@ -48,7 +48,7 @@ describe('refrões: quando chegam', () => {
       const a = andaresDosRefroes(s);
       expect(a).toHaveLength(REFROES_POR_SUBIDA);
       expect([...new Set(a)].sort((x, y) => x - y)).toEqual(a);
-      expect(a[5]).toBeLessThanOrEqual(Math.max(40, recorde));
+      expect(a[5]).toBeLessThanOrEqual(Math.max(RECORDE_MINIMO_REFRAO, recorde));
     }
   });
 

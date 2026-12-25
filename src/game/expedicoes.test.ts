@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EXPEDICAO_ANDAR } from './config';
 import { DESTINOS, LEMBRANCAS } from './data/viagens';
 import { IDS_HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
@@ -11,13 +12,13 @@ import type { EventoJogo, GameState } from './types';
 
 function pronto(): GameState {
   const s = criarEstadoInicial(0);
-  s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = 30;
+  s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = EXPEDICAO_ANDAR;
   for (const id of IDS_HEROIS) s.herois[id].nivel = 20;
   return s;
 }
 
 describe('expedições', () => {
-  it('abrem no andar 10 e sempre deixam alguém lutando', () => {
+  it('abrem no andar certo e sempre deixam alguém lutando', () => {
     const novo = criarEstadoInicial(0);
     expect(expedicoesLiberadas(novo)).toBe(false);
     expect(enviarExpedicao(novo, 'rio', 'bruna')).toBe(novo);

@@ -1,18 +1,22 @@
 import { useState } from 'react';
 import { jaInstalado, PODE_VIRAR_APP } from '../pwa';
 import { SecaoInstalar } from '../screens/mais/PainelConfiguracoes';
+import { recordeDe } from '../game/agora';
 import { useJogo } from '../store/jogo';
 import { BaixarBackup } from './Backup';
 import { Painel } from './Painel';
 
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** Aparece uma vez, depois do primeiro chefe, e só entre uma luta de chefe e outra. */
+/** Longe do primeiro chefe: ali já tem conversa, região nova e regra nova. */
+const ANDAR_CONVITE = 14;
+
+/** Aparece uma vez, e só quando mais nada pede atenção. */
 export function ConviteInstalar() {
   const hora = useJogo(
     (s) =>
-      !s.estado.conviteInstalar && s.estado.estatisticas.chefesDerrotados > 0 && s.estado.combate.chefeTempoRestante === null &&
-      !s.leitura && !s.ganhosOffline && !s.painel && !s.animandoPrestigio && s.aba === 'torre',
+      !s.estado.conviteInstalar && recordeDe(s.estado) >= ANDAR_CONVITE && s.estado.combate.chefeTempoRestante === null &&
+      !s.leitura && !s.anunciando && s.toasts.length === 0 && !s.ganhosOffline && !s.painel && !s.animandoPrestigio && s.aba === 'torre',
   );
   const visto = useJogo((s) => s.conviteVisto);
   const [cabe] = useState(() => PODE_VIRAR_APP && !jaInstalado());

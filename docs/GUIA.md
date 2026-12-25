@@ -34,9 +34,9 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 |---|---|
 | Nível 10 de um herói | A habilidade dele |
 | Andar 18 | Primeiro refrão |
-| Andar 22 | Primeiro dueto |
-| Andar 26 | Expedições, na Vila |
+| Andar 26 | Primeiro dueto |
 | Andar 30 | Grande Sino |
+| Andar 32 | Expedições, na Vila |
 | Andar 40 | Relíquias, com os chefes |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
 | Andar 60 | Segundo dueto |
@@ -58,6 +58,8 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 1250 | Vira-Folha |
 | Andar 1300 | Outra Margem, o fim da estrada |
 | Andar 1301 | O Dia Seguinte |
+
+Na primeira subida, a linha embaixo do grupo mostra a próxima novidade e o andar dela.
 
 Recorde é o andar mais alto que você já alcançou, em qualquer subida.
 

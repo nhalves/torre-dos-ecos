@@ -17,26 +17,33 @@ import { TECLAS_SINO } from '../useAtalhos';
 export function AnuncioRegiao({ regiao, chefe }: { regiao: number; chefe: boolean }) {
   const regras = useJogo((s) => regrasDoAndar(s.estado.andarAtual).join(' '));
   const calado = useJogo((s) => naPorta(s.estado, 'poco') || naEncruzilhada(s.estado));
+  const lendo = useJogo((s) => s.leitura !== null);
+  const anunciar = useJogo((s) => s.anunciar);
   const lugar = `${regiao} ${regras}`;
   const anterior = useRef(lugar);
   const [mostrar, setMostrar] = useState('');
   useEffect(() => {
     // no Poço das vozes as regras não valem, e na encruzilhada quem fala são as portas
-    if (calado) {
+    // com uma conversa aberta o nome espera, e aparece inteiro quando ela fecha
+    if (calado || lendo || anterior.current === lugar) {
       setMostrar('');
       return;
     }
-    if (anterior.current === lugar) return;
-    anterior.current = lugar;
     // depois que o chefe terminar de cair, ou a plateia de aplaudir
     const espera = Math.max(0, useJogo.getState().estado.combate.espera) * 1000;
+    anunciar(true);
     const entra = window.setTimeout(() => setMostrar(lugar), espera);
-    const sai = window.setTimeout(() => setMostrar(''), espera + 5200);
+    const sai = window.setTimeout(() => {
+      anterior.current = lugar;
+      setMostrar('');
+      anunciar(false);
+    }, espera + 5200);
     return () => {
+      anunciar(false);
       window.clearTimeout(entra);
       window.clearTimeout(sai);
     };
-  }, [lugar, calado]);
+  }, [lugar, calado, lendo, anunciar]);
   if (!mostrar || chefe) return null;
   const [indice, ...ids] = mostrar.split(' ');
   const t = TEMAS[Number(indice)];

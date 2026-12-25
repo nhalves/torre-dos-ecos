@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 6.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -67,7 +67,7 @@
 No automático o grupo usa sozinho com 70% da força e, contra chefes, guarda uma para interromper o golpe.
 
 ### 5.2.1 Duetos
-Abrem no recorde 22 (uma vaga) e 60 (duas). Quem já tocou um dueto fica com a primeira vaga, mesmo abaixo do 22. Usar as habilidades dos dois heróis do par em até 8 s soma um golpe. Cada herói toca em um dueto só.
+Abrem no recorde 26 (uma vaga) e 60 (duas). Quem já tocou um dueto fica com a primeira vaga, mesmo abaixo do 26. Usar as habilidades dos dois heróis do par em até 8 s soma um golpe. Cada herói toca em um dueto só.
 
 | Dueto | Par | Efeito |
 |---|---|---|
@@ -433,7 +433,7 @@ Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcança
 Com recorde acima de 300, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
 
 ### 10.2 Expedições
-- Abrem no andar 26, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
+- Abrem no andar 32, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
 - Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
 - Trazem fragmentos (crescem com o recorde) e talvez uma lembrança (15%, 50% e 100%). Cada herói tem duas; com as duas causa +25% de dano, para sempre, e passa a trazer 50% mais fragmentos.
 - Depois do final, quem já tem as duas lembranças ainda traz uma notícia de casa, uma por herói. Não dá bônus nem conta para a promoção.

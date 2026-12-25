@@ -109,7 +109,7 @@ describe('partitura do Sino', () => {
 
   it('Caravana mantém quem viaja na luta', () => {
     const s = comEcos(0);
-    s.andarMax = s.estatisticas.andarMaxHistorico = 30;
+    s.andarMax = s.estatisticas.andarMaxHistorico = 32;
     const sem = enviarExpedicao(s, 'rio', 'icaro');
     expect(calcularDPS(sem)).toBeLessThan(calcularDPS(s));
     s.arvoreEcos.caravana = 1;

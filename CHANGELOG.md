@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 6.2 · Um começo com mais calma
+- **O primeiro Sino chega mais cedo:** uns 18 minutos de jogo, em vez de 24. As expedições agora abrem no andar 32, depois dele, porque antes tiravam gente da luta bem na hora mais difícil.
+- **Uma coisa por vez na tela.** Conversa, nome da região e avisos esperam a vez, em vez de aparecerem um em cima do outro. O convite para instalar vem só no andar 14.
+- **A próxima novidade fica à vista:** na primeira subida, a linha embaixo do grupo diz o que abre e em que andar.
+- O primeiro dueto abre no andar 26, longe dos refrões. Quem já tocou um continua com ele.
+- Depois do primeiro Sino, os refrões chegam um pouco mais espaçados.
+- Uma missão cumprida agora diz "Missão feita", e a dica da primeira habilidade parou de piscar.
+- Conserto: um andar vencido bem na hora em que o Sino tocava podia anunciar uma novidade que ainda não estava aberta.
+
 ## 6.1 · A manhã na praça
 - **A torre da semana passa pelo Dia Seguinte.** Quem ainda está longe do andar 1300 já pode conhecer a região com o grupo emprestado. Ela estreia na segunda-feira, 28 de dezembro.
 - Nessa semana cada chefe faz uma pergunta. Quem acerta de primeira enfrenta metade dos monstros até o próximo.

@@ -41,7 +41,7 @@ import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCam
 import { comprarChave, comprarPeca, comprarReliquia, trocarEpicas, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
-import { atualizarProgresso, descricaoMissao } from '../game/progresso';
+import { atualizarProgresso } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { chamarAmigo, limparNome, novoIdDePraca, receberAmigo, tirarAmigo, type ResultadoDeAmigo } from '../game/amigos';
 import { criarTentativa, guardarTentativa, semanaAtual, semanaDe, semanaLiberada } from '../game/semana';
@@ -87,7 +87,7 @@ const RESUMO: Record<GrupoAviso, (n: number) => string> = {
   missao: (n) => `${n} missões concluídas`,
   item: (n) => `${n} itens especiais encontrados`,
 };
-const DURACAO_AVISO_MS = 2600;
+export const DURACAO_AVISO_MS = 2600;
 
 export type ResultadoDeCamara = Extract<EventoJogo, { tipo: 'camaraVencida' | 'camaraPerdida' }>;
 
@@ -241,6 +241,9 @@ interface StoreJogo {
   salvar: () => void;
   avisar: (texto: string, tipo?: Toast['tipo'], extra?: { icone?: NomeIcone; grupo?: GrupoAviso }) => void;
   removerToast: (id: number) => void;
+  /** O nome de uma região nova está na tela: os avisos esperam ele sair. */
+  anunciando: boolean;
+  anunciar: (anunciando: boolean) => void;
 }
 
 let proximoToast = 1;
@@ -340,6 +343,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
   // quem fechou o jogo no meio do final volta para ele
   leitura: !inicial.estado.cenas.includes('abertura') ? ABERTURA : finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
   filaLeitura: [],
+  anunciando: false,
+  anunciar: (anunciando) => set({ anunciando }),
   ler: (leitura) => set({ leitura }),
   lerDepois: (l) => (get().leitura ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
   fecharLeitura: () => {
@@ -750,6 +755,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     // a primeira luta espera a abertura terminar
     if (get().leitura?.tipo === 'abertura' && !antes.cenas.includes('abertura')) return;
+    // o Sino já calculou a subida nova: o que o grupo vencesse até ela entrar se perderia
+    if (get().animandoPrestigio && !aoTerminarToque) return;
     // nas duas, uma janela aberta para o relógio
     const naCamara = antes.camaras.luta !== null || antes.tentativa !== null;
     const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
@@ -783,13 +790,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
     }
     const novo: Toast = { id: proximoToast++, texto, tipo, quantos: 1, ...extra };
     set({ toasts: [...fila, novo].slice(0, 5) });
-    if (fila.length === 0) agendarSaida(novo.id);
   },
   removerToast: (id) => {
-    const toasts = get().toasts.filter((t) => t.id !== id);
-    const mudouOPrimeiro = toasts[0]?.id !== get().toasts[0]?.id;
-    set({ toasts });
-    if (mudouOPrimeiro && toasts[0]) agendarSaida(toasts[0].id);
+    set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
   },
   };
 });
@@ -799,10 +802,6 @@ if (ganhosIniciais && ganhosIniciais.segundosFora < VOLTA_COM_JANELA_S) useJogo.
 /** A câmara espera quando algo cobre a luta. */
 export function camaraParada(): boolean {
   return useJogo.getState().leitura !== null || document.querySelector('.painel-fundo, .modal-fundo') !== null;
-}
-
-function agendarSaida(id: number): void {
-  setTimeout(() => useJogo.getState().removerToast(id), DURACAO_AVISO_MS);
 }
 
 function avisarFornalha(): void {
@@ -984,7 +983,7 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'missao') {
       const r = e.missao.recompensa;
-      avisar(`${descricaoMissao(e.missao, fmt)}: +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom', { icone: 'pergaminho', grupo: 'missao' });
+      avisar(`Missão feita: +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom', { icone: 'pergaminho', grupo: 'missao' });
       novidade = true;
       continue;
     }
