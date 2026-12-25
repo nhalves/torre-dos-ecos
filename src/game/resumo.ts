@@ -1,5 +1,5 @@
 // O resumo que a pessoa copia para contar como foi o teste. Sem nome, sem código de save.
-import { idiomaAtual } from '../idioma';
+import { idiomaAtual, nomeDoJogo } from '../idioma';
 import { recordeDe } from './agora';
 import type { GameState } from './types';
 
@@ -22,7 +22,7 @@ export function navegadorCurto(ua: string): string {
 export function resumoDoTeste(s: GameState, versao: string, a: Aparelho): string {
   const min = Math.round(Math.max(0, s.estatisticas.tempoJogadoS) / 60);
   return [
-    `Torre dos Ecos ${versao} (${idiomaAtual()})`,
+    `${nomeDoJogo()} ${versao} (${idiomaAtual()})`,
     `Floor ${s.andarAtual}, best ${recordeDe(s)}, Bells ${s.estatisticas.prestigios}`,
     `Played ${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}, taps ${s.estatisticas.toques}, bosses lost ${s.estatisticas.chefesFalhados}`,
     `${a.largura}x${a.altura}, ${navegadorCurto(a.navegador)}`,

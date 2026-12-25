@@ -73,6 +73,9 @@ describe('idioma na tela', () => {
     expect(decidirIdioma(null, null, false, ['fr-FR'])).toBe('en');
     expect(decidirIdioma('xx', null, false, ['pt-PT'])).toBe('pt');
   });
+  it('o nome do jogo é o mesmo na página e nos textos', () => {
+    for (const { id, jogo } of IDIOMAS) if (id !== 'pt') expect(ler(id)['Torre dos Ecos']).toBe(jogo);
+  });
   describe('na entrada', () => {
     const guardados = new Map<string, string>();
     const abrir = (link = '') => {

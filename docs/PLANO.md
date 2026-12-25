@@ -61,3 +61,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **7.0 — Portas abertas.** Consertos de quatro revisões antes de chamar gente para testar: progresso protegido com duas abas, aba escondida e atualização, tela de erro, primeira visita leve, som sem estouro, atalhos, celular deitado, resumo do teste e README em inglês.
 - [x] **7.0.1 — Mesma língua na volta.** O idioma da primeira visita fica guardado, e o jogo ganha um pacote para o itch.io.
 - [x] **7.1 — Em que língua?** Jogo novo pergunta o idioma em uma tela própria, antes da história.
+- [x] **7.2 — Um nome em cada língua.** Belfry of Echoes em inglês e Torre de los Ecos em espanhol, na tela, na aba, no cartão, no convite e no app instalado.

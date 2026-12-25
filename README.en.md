@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="public/icon.svg" width="96" alt="Torre dos Ecos icon">
+<img src="public/icon.svg" width="96" alt="Belfry of Echoes icon">
 
-# Torre dos Ecos
+# Belfry of Echoes
+
+*Torre dos Ecos in Portuguese, Torre de los Ecos in Spanish.*
 
 **An idle RPG where music is the weapon.**
 Six heroes climb a tower and fight on their own. You tap on the beat, pick the paths and ring the Great Bell to start over stronger.

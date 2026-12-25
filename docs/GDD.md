@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 7.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 7.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -9,7 +9,7 @@
 ## 1. Visão geral
 - **Gênero:** idle / incremental com combate automático.
 - **Plataforma:** jogo web (navegador), mobile-first em tela vertical, instalável como PWA; também jogável no PC.
-- **Idiomas da interface:** português do Brasil, inglês e espanhol da América Latina. Jogo novo pergunta a língua antes da história, com a do link ou a do aparelho em destaque, ou o inglês se ela não existir no jogo. Quem já tem progresso ou já escolheu não vê a pergunta. A troca fica nas Configurações. Os nomes Torre dos Ecos, Bruna, Ravi, Lúcia, Tomé, Kira, Ícaro e Quitéria não mudam.
+- **Idiomas da interface:** português do Brasil, inglês e espanhol da América Latina. Jogo novo pergunta a língua antes da história, com a do link ou a do aparelho em destaque, ou o inglês se ela não existir no jogo. Quem já tem progresso ou já escolheu não vê a pergunta. A troca fica nas Configurações. O nome do jogo muda com a língua: Torre dos Ecos, Belfry of Echoes e Torre de los Ecos. Os nomes Bruna, Ravi, Lúcia, Tomé, Kira, Ícaro e Quitéria não mudam.
 - **Offline:** o jogo instalado roda inteiro sem internet; no navegador, com a arte das regiões já vistas. Sem login, sem servidor, sem anúncios.
 - **Sessão típica:** abrir, coletar ganhos offline, gastar ouro em melhorias, subir alguns andares, fechar.
 

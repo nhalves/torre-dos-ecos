@@ -2,10 +2,11 @@
 // Quem importa este arquivo não pode vir antes do dicionário: por isso a entrada é `inicio.ts`.
 export type Idioma = 'pt' | 'en' | 'es';
 
-export const IDIOMAS: { id: Idioma; nome: string; local: string }[] = [
-  { id: 'pt', nome: 'Português', local: 'pt-BR' },
-  { id: 'en', nome: 'English', local: 'en-US' },
-  { id: 'es', nome: 'Español', local: 'es-419' },
+/** `jogo` é o nome do jogo em cada língua. */
+export const IDIOMAS: { id: Idioma; nome: string; local: string; jogo: string }[] = [
+  { id: 'pt', nome: 'Português', local: 'pt-BR', jogo: 'Torre dos Ecos' },
+  { id: 'en', nome: 'English', local: 'en-US', jogo: 'Belfry of Echoes' },
+  { id: 'es', nome: 'Español', local: 'es-419', jogo: 'Torre de los Ecos' },
 ];
 
 const CHAVE = 'torre-dos-ecos:idioma';
@@ -62,10 +63,19 @@ export function guardarIdioma(id: Idioma): void {
 export function usarIdioma(id: Idioma, textos: Record<string, string>): void {
   atual = id;
   dicionario = textos;
-  if (typeof document !== 'undefined') document.documentElement.lang = localDoIdioma();
+  if (typeof document !== 'undefined') vestirPagina();
+}
+
+/** O nome na aba do navegador e o do app instalado também seguem o idioma. */
+function vestirPagina(): void {
+  document.documentElement.lang = localDoIdioma();
+  document.title = nomeDoJogo();
+  const manifesto = document.querySelector<HTMLLinkElement>('link[rel=manifest]');
+  if (manifesto && atual !== 'pt') manifesto.href = manifesto.href.replace(/[^/]*$/, `${atual}.webmanifest`);
 }
 
 export const idiomaAtual = (): Idioma => atual;
+export const nomeDoJogo = (): string => IDIOMAS.find((i) => i.id === atual)!.jogo;
 export const localDoIdioma = (): string => IDIOMAS.find((i) => i.id === atual)!.local;
 
 /** Guarda a escolha e abre o jogo de novo: os textos são lidos uma vez só, na entrada. */

@@ -26,17 +26,18 @@ export function perguntarIdioma(sugerido: Idioma): Promise<Idioma> {
     figura.src = sino;
     figura.alt = '';
     const titulo = document.createElement('h1');
-    titulo.textContent = 'Torre dos Ecos';
     const opcoes = document.createElement('div');
     opcoes.className = 'escolha-opcoes';
     opcoes.setAttribute('role', 'group');
     opcoes.setAttribute('aria-label', 'Idioma / Language');
     const depois = document.createElement('p');
-    const mostrarDepois = (id: Idioma) => {
+    const falarEm = (id: Idioma) => {
+      const { local, jogo } = IDIOMAS.find((i) => i.id === id)!;
+      titulo.textContent = document.title = jogo;
       depois.textContent = TEXTOS[id].depois;
-      depois.lang = IDIOMAS.find((i) => i.id === id)!.local;
+      titulo.lang = depois.lang = local;
     };
-    mostrarDepois(sugerido);
+    falarEm(sugerido);
 
     let respondido = false;
     for (const { id, local } of IDIOMAS) {
@@ -50,7 +51,7 @@ export function perguntarIdioma(sugerido: Idioma): Promise<Idioma> {
         respondido = true;
         botao.classList.add('escolhido');
         tela.setAttribute('aria-busy', 'true');
-        mostrarDepois(id);
+        falarEm(id);
         guardarIdioma(id);
         responder(id);
       });

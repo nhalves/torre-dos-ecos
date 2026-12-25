@@ -1,8 +1,9 @@
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
+import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
 import { idiomas } from './idiomas/vite.mjs';
+import { IDIOMAS } from './src/idioma';
 
 /** O que a página publicada pode carregar: só o que vem do próprio endereço. O GitHub Pages não deixa mandar cabeçalhos, então vai em <meta>. */
 const POLITICA = [
@@ -26,6 +27,42 @@ const politica = (): Plugin => ({
   },
 });
 
+const MANIFESTO: Partial<ManifestOptions> = {
+  name: 'Torre dos Ecos',
+  short_name: 'Torre dos Ecos',
+  description: 'Jogo idle de fantasia: suba a torre, reúna o grupo e toque o Grande Sino.',
+  lang: 'pt-BR',
+  start_url: '.',
+  scope: '.',
+  display: 'standalone',
+  orientation: 'any',
+  background_color: '#0a1a1d',
+  theme_color: '#0a1a1d',
+  categories: ['games'],
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
+  ],
+};
+
+/** O app instalado leva o nome da língua: a página troca o manifesto por um destes (ver vestirPagina em src/idioma.ts). */
+const manifestosTraduzidos = (): Plugin => ({
+  name: 'manifestos-traduzidos',
+  apply: 'build',
+  generateBundle() {
+    const textos = {
+      en: { lang: 'en-US', description: 'An idle RPG where music is the weapon: climb the tower, gather your party and ring the Great Bell.' },
+      es: { lang: 'es-419', description: 'Un RPG idle donde la música es el arma: sube la torre, reúne al grupo y toca la Gran Campana.' },
+    };
+    for (const { id, jogo } of IDIOMAS) {
+      if (id === 'pt') continue;
+      this.emitFile({ type: 'asset', fileName: `${id}.webmanifest`, source: JSON.stringify({ ...MANIFESTO, ...textos[id], name: jogo, short_name: jogo }) });
+    }
+  },
+});
+
 export default defineConfig(({ command, isPreview }) => ({
   // No GitHub Pages o jogo fica em /<nome-do-repositório>/ (o workflow passa BASE_PATH).
   base: command === 'build' || isPreview ? (process.env.BASE_PATH ?? '/torre-dos-ecos/') : '/',
@@ -35,29 +72,12 @@ export default defineConfig(({ command, isPreview }) => ({
     !process.env.VITEST && idiomas(),
     react(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
+    process.env.VITE_ARQUIVO_UNICO !== '1' && process.env.VITE_ITCH !== '1' && manifestosTraduzidos(),
     VitePWA({
       disable: process.env.VITE_ARQUIVO_UNICO === '1' || process.env.VITE_ITCH === '1',
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
-      manifest: {
-        name: 'Torre dos Ecos',
-        short_name: 'Torre dos Ecos',
-        description: 'Jogo idle de fantasia: suba a torre, reúna o grupo e toque o Grande Sino.',
-        lang: 'pt-BR',
-        start_url: '.',
-        scope: '.',
-        display: 'standalone',
-        orientation: 'any',
-        background_color: '#0a1a1d',
-        theme_color: '#0a1a1d',
-        categories: ['games'],
-        icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
-        ],
-      },
+      manifest: MANIFESTO,
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         navigateFallback: 'index.html',

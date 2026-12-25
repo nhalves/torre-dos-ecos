@@ -492,7 +492,7 @@ Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesm
 
 As lições do começo ficam em **Configurações, Como jogar**: dá para rever todas e, antes do primeiro Sino, ligar ou desligar.
 
-O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
+O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. O nome acompanha: Belfry of Echoes em inglês e Torre de los Ecos em espanhol. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
 
 No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 
