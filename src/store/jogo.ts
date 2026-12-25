@@ -58,7 +58,7 @@ import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
 import { PODE_VIRAR_APP } from '../pwa';
 import { emitir } from './eventos';
-import { esquecerAntesDeImportar, gravarSave, guardarAntesDeImportar, lerAntesDeImportar, lerSave } from './persistencia';
+import { baixarTexto, esquecerAntesDeImportar, gravarSave, guardarAntesDeImportar, lerAntesDeImportar, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
@@ -704,7 +704,11 @@ export const useJogo = create<StoreJogo>((set, get) => {
     aplicar(depois);
   },
   desmontar: (itemId) => aplicar(desmontar(get().estado, itemId)),
-  desmontarRaridade: (r) => aplicar(desmontarRaridade(get().estado, r)),
+  desmontarRaridade: (r) => {
+    const antes = get().estado.fragmentos;
+    aplicar(desmontarRaridade(get().estado, r));
+    get().avisar(`Peças desmontadas: +${formatarNumero(get().estado.fragmentos - antes, get().estado.configuracoes.notacao)} fragmentos`, 'bom', { icone: 'fragmento' });
+  },
   melhorar: (itemId, tudo) => aplicar(melhorar(get().estado, itemId, tudo)),
   marcarItensVistos: () => aplicar(marcarItensVistos(get().estado)),
   setAba: (aba) => {
@@ -748,13 +752,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     }
     set((s) => ({ estado: { ...s.estado, ultimoBackup: agora } }));
     get().salvar();
-    const dia = new Date(agora).toLocaleDateString('sv'); // aaaa-mm-dd, no fuso do aparelho
-    const url = URL.createObjectURL(new Blob([exportarBase64(get().estado)], { type: 'text/plain' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `torre-dos-ecos-${dia}.txt`;
-    a.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    baixarTexto(exportarBase64(get().estado));
   },
   conviteVisto: () => {
     set((s) => ({ estado: { ...s.estado, conviteInstalar: true } }));
@@ -803,7 +801,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
       return;
     }
     const novo: Toast = { id: proximoToast++, texto, tipo, quantos: 1, ...extra };
-    set({ toasts: [...fila, novo].slice(0, 5) });
+    // fila cheia: sai o recado comum mais antigo que ainda não apareceu, e nunca o que acabou de chegar
+    const cheia = fila.length >= 5;
+    const comum = fila.findIndex((t, i) => i > 0 && t.tipo === 'info');
+    set({ toasts: [...(cheia ? fila.filter((_, i) => i !== (comum > 0 ? comum : 1)) : fila), novo] });
   },
   removerToast: (id) => {
     set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));

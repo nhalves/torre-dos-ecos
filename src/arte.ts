@@ -17,3 +17,15 @@ export function prepararArte(nomes: string[]): void {
 export function arte(nome: string): string {
   return ARQUIVOS[`./assets/arte/${nome}.webp`] ?? '';
 }
+
+/** Busca uma imagem por vez, sem pressa, para o jogo instalado abrir sem internet em qualquer região. */
+export async function guardarTodaArte(): Promise<void> {
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  for (const url of Object.values(ARQUIVOS)) {
+    try {
+      await fetch(url);
+    } catch {
+      return; // sem internet agora: tenta na próxima vez que abrir
+    }
+  }
+}

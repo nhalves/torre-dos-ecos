@@ -530,6 +530,12 @@ Dá. O anel segue no mesmo andamento com a música desligada.
 **O jogo está pesado ou esquentando o celular.**
 Em Configurações, mude os efeitos visuais para **Leve**.
 
+**O jogo diz que está aberto em outra aba.**
+Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **Continuar aqui** para trazer o jogo de volta.
+
+**Quero contar um problema ou dar uma opinião.**
+Em Configurações, **Copiar resumo do teste** junta a versão, o andar, o tempo de jogo, a tela e o navegador. Cole no seu comentário ou em uma [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
+
 **Como levo o progresso para outro aparelho?**
 Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, volte às Configurações e toque em **Voltar ao progresso de antes da importação**.
 

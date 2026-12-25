@@ -37,7 +37,7 @@ export default defineConfig(({ command, isPreview }) => ({
     process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
     VitePWA({
       disable: process.env.VITE_ARQUIVO_UNICO === '1',
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Torre dos Ecos',
@@ -59,8 +59,11 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         navigateFallback: 'index.html',
+        clientsClaim: true, // já na primeira visita a arte passa a ser guardada
+        // a arte (10 MB) fica guardada conforme aparece, para a primeira visita não gastar os dados do celular
+        runtimeCaching: [{ urlPattern: /\/assets\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'arte', expiration: { maxEntries: 600 }, cacheableResponse: { statuses: [200] } } }],
       },
     }),
   ],

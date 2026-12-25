@@ -2,15 +2,16 @@ import { BaixarBackup } from '../../components/Backup';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
+import { resumoDoTeste } from '../../game/resumo';
 import { LICOES_PARA_REVER } from '../../game/licoes';
 import { CODIGO_SAVE_MAX, exportarBase64 } from '../../game/save';
 import type { Configuracoes, Efeitos } from '../../game/types';
-import { instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar } from '../../pwa';
+import { atualizarJogo, instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar, versaoNovaPronta } from '../../pwa';
 import { useJogo } from '../../store/jogo';
 import { lerAntesDeImportar } from '../../store/persistencia';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '6.9.1';
+export const VERSAO_JOGO = '7.0';
 
 function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: string; descricao?: string; ligado: boolean; aoMudar: () => void }) {
   return (
@@ -78,6 +79,47 @@ export function SecaoInstalar() {
         </div>
       )}
     </>
+  );
+}
+
+/** Quem testa cola este resumo no comentário. Nada é enviado sozinho. */
+function AjudarNoTeste() {
+  const avisar = useJogo((s) => s.avisar);
+  const copiar = () => {
+    const resumo = resumoDoTeste(useJogo.getState().estado, VERSAO_JOGO, { largura: innerWidth, altura: innerHeight, navegador: navigator.userAgent });
+    navigator.clipboard.writeText(resumo).then(
+      () => avisar('Resumo copiado. Cole junto com a sua opinião.', 'bom'),
+      () => avisar('Não deu para copiar aqui.', 'ruim'),
+    );
+  };
+  return (
+    <>
+      <h3 className="subtitulo">Ajudar no teste</h3>
+      <p className="texto-2">Algo travou, confundiu ou agradou? Conte. O resumo leva a versão, o andar, o tempo de jogo, a tela e o navegador, e nada é enviado sozinho.</p>
+      <button className="botao botao-sec botao-largo" onClick={copiar}>
+        <span className="com-icone"><Icone nome="pergaminho" /> Copiar resumo do teste</span>
+      </button>
+      <a className="botao botao-sec botao-largo" href="https://github.com/nhalves/torre-dos-ecos/issues/new/choose" target="_blank" rel="noopener noreferrer">
+        Contar no GitHub
+      </a>
+    </>
+  );
+}
+
+function VersaoNova() {
+  const [pronta, setPronta] = useState(versaoNovaPronta);
+  useEffect(() => ouvirInstalacao(() => setPronta(versaoNovaPronta())), []);
+  if (!pronta) return null;
+  return (
+    <button
+      className="botao botao-ouro botao-largo"
+      onClick={() => {
+        useJogo.getState().salvar();
+        void atualizarJogo();
+      }}
+    >
+      Atualizar para a versão nova
+    </button>
   );
 }
 
@@ -186,6 +228,8 @@ export function PainelConfiguracoes() {
         </>
       )}
 
+      <AjudarNoTeste />
+
       <h3 className="subtitulo">Save</h3>
       <p className="texto-2">O progresso fica salvo neste navegador. Guarde uma cópia de vez em quando: ela também leva o jogo para outro aparelho.</p>
       <BaixarBackup />
@@ -293,6 +337,7 @@ export function PainelConfiguracoes() {
         </div>
       )}
 
+      <VersaoNova />
       <button
         className="versao"
         onClick={() => {

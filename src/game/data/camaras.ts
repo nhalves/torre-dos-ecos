@@ -4,7 +4,6 @@ import type { Slot } from '../types';
 export interface CamaraDef {
   porta: Slot;
   nome: string;
-  premio: string; // a peça, no singular
   guardiao: string;
   arte: string;
   /** Uma frase para a porta e para a luta. */
@@ -19,7 +18,6 @@ export const CAMARAS: CamaraDef[] = [
   {
     porta: 'arma',
     nome: 'Câmara das armas',
-    premio: 'arma',
     guardiao: 'O Amolador',
     arte: 'guardiao-arma',
     regra: 'Bate em sequência, sem descanso no meio.',
@@ -30,7 +28,6 @@ export const CAMARAS: CamaraDef[] = [
   {
     porta: 'armadura',
     nome: 'Câmara das armaduras',
-    premio: 'armadura',
     guardiao: 'A Couraça Oca',
     arte: 'guardiao-armadura',
     regra: 'Recebe metade do dano até você defender uma sequência inteira.',
@@ -41,7 +38,6 @@ export const CAMARAS: CamaraDef[] = [
   {
     porta: 'amuleto',
     nome: 'Câmara dos amuletos',
-    premio: 'amuleto',
     guardiao: 'O Penhorista',
     arte: 'guardiao-amuleto',
     regra: 'Mistura golpes falsos. Na marca riscada, não toque.',

@@ -1,6 +1,7 @@
 import { CHAVE_SAVE, CHAVE_SAVE_ANTES_DE_IMPORTAR, CHAVE_SAVE_ANTIGO, CHAVE_SAVE_CORROMPIDO, CHAVE_SAVE_RESERVA, INTERVALO_RESERVA_MS, VERSAO_SAVE } from '../game/config';
 import { criarEstadoInicial } from '../game/estado';
-import { desserializar, serializar, versaoDoTexto } from '../game/save';
+import { codificar, desserializar, serializar, versaoDoTexto } from '../game/save';
+import { parado, parar, useGuarda } from './guarda';
 import type { GameState } from '../game/types';
 
 function ler(chave: string): string | null {
@@ -36,6 +37,10 @@ export function lerSave(agora = Date.now()): SaveLido {
     if (texto && versao !== null && versao < VERSAO_SAVE) gravar(`${CHAVE_SAVE_ANTIGO}${VERSAO_SAVE}`, texto);
     return { estado: r.estado, novo: false, recuperado: false };
   }
+  if (r.motivo === 'versaoNova') {
+    parar('versaoNova'); // o save fica onde está, para a versão certa abrir
+    return { estado: criarEstadoInicial(agora), novo: true, recuperado: false };
+  }
   if (texto) gravar(CHAVE_SAVE_CORROMPIDO, texto);
   if (r.motivo === 'corrompido') {
     const reserva = desserializar(ler(CHAVE_SAVE_RESERVA), agora);
@@ -66,10 +71,29 @@ export function esquecerAntesDeImportar(): void {
 let ultimaReserva = 0;
 
 export function gravarSave(estado: GameState): boolean {
+  if (parado()) return false;
   const agora = Date.now();
   if (agora - ultimaReserva >= INTERVALO_RESERVA_MS) {
     const atual = ler(CHAVE_SAVE);
     if (atual && desserializar(atual, agora).ok && gravar(CHAVE_SAVE_RESERVA, atual)) ultimaReserva = agora;
   }
-  return gravar(CHAVE_SAVE, serializar(estado));
+  const gravou = gravar(CHAVE_SAVE, serializar(estado));
+  if (gravou === useGuarda.getState().semGravar) useGuarda.setState({ semGravar: !gravou });
+  return gravou;
+}
+
+export function baixarTexto(texto: string): void {
+  const dia = new Date().toLocaleDateString('sv'); // aaaa-mm-dd, no fuso do aparelho
+  const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `torre-dos-ecos-${dia}.txt`;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/** O save como está no navegador, sem passar pelo jogo: serve quando o jogo não abre. */
+export function baixarSaveGuardado(): void {
+  const texto = ler(CHAVE_SAVE);
+  if (texto) baixarTexto(codificar(texto));
 }

@@ -867,3 +867,36 @@ textarea {
 .licoes-rever li > * {
   display: block;
 }
+
+/* ---------- Jogo parado e tela de erro ---------- */
+.parado {
+  z-index: 100;
+}
+
+.tela-de-erro {
+  min-height: 100dvh;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.tela-de-erro h1,
+.tela-de-erro p {
+  margin: 0;
+}
+
+.tela-de-erro a {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--eco);
+}
+
+a.botao {
+  text-decoration: none;
+}

@@ -2,6 +2,29 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.0 · Portas abertas
+A versão que se prepara para receber gente nova. Quatro revisões do jogo inteiro (telas, código, inglês e espanhol) viraram estes consertos.
+
+**Seu progresso**
+- **Deixar a aba escondida não apaga mais o ganho da ausência.** Antes, se o navegador fechasse a aba no fundo, o ouro daquelas horas sumia.
+- **Duas abas abertas não brigam mais.** A última aberta fica com o jogo; a outra avisa e para.
+- **Se o navegador não deixar salvar**, o jogo avisa na hora e oferece a cópia.
+- **Uma versão nova espera a sua vez.** Ela entra quando você sai da aba, e nunca no meio de uma câmara, da torre da semana ou de uma noite. Também há um botão em Configurações.
+- **Um erro não deixa mais a tela vazia:** aparece um aviso com botão para abrir de novo e baixar a cópia. O tradutor automático do navegador também não derruba mais o jogo.
+
+**Na luta e nas telas**
+- **A primeira visita baixa 2,4 MB em vez de 12.** O resto da arte chega conforme você sobe, e o jogo instalado guarda tudo para jogar sem internet.
+- **O som não chia mais** quando muita coisa acontece junto. Ficou um pouco mais baixo.
+- **Espaço volta a atacar** depois de clicar em um botão com o mouse, **T** abre a sua música e **Esc** recebe o ouro da volta.
+- **Celular deitado:** o botão do primeiro Sino fica à vista, os avisos não cobrem mais a lição e Ravi entra por um botão na própria frase.
+- **Desmontar todas as peças Raras pede um segundo toque**, e o aviso diz quantos fragmentos vieram.
+- A memória que brilha no andar não fica mais atrás do botão dos refrões.
+- No fim do jogo, com o grupo todo viajando, ele volta a tentar o chefe quando alguém chega.
+
+**Para quem testa**
+- Em Configurações, **Copiar resumo do teste** junta versão, andar, tempo de jogo, tela e navegador para colar com a sua opinião. Nada é enviado sozinho.
+- O link do jogo agora mostra uma imagem quando é compartilhado.
+
 ## 6.9.1 · Porta trancada
 - **Importar um save não apaga mais o progresso sem volta.** O de antes fica guardado, e um botão em Configurações traz ele de volta.
 - **Um código de save adulterado não trava mais o jogo.**

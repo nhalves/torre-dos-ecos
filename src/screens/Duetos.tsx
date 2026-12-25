@@ -5,6 +5,7 @@ import { AFINACAO_VEZES, ANDARES_DUETO, DEIXA_S, NIVEL_HABILIDADE } from '../gam
 import { DUETO_POR_ID, DUETOS, type DuetoDef } from '../game/data/duetos';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { afinacao, efeitoDueto, forcaDoDueto, podeEscolherDueto, proximaAfinacao, vagasDeDueto } from '../game/duetos';
+import { listar } from '../idioma';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
 
@@ -18,7 +19,7 @@ function Par({ d, tam }: { d: DuetoDef; tam?: 'grande' }) {
   );
 }
 
-const nomes = (d: DuetoDef) => d.par.map((h) => HEROI_POR_ID[h].nome).join(' e ');
+const nomes = (d: DuetoDef) => listar(d.par.map((h) => HEROI_POR_ID[h].nome));
 
 /** Faixa na aba Heróis: os duetos escolhidos e a entrada para trocar. */
 export function FaixaDuetos() {
@@ -29,7 +30,7 @@ export function FaixaDuetos() {
   const falta = podeEscolherDueto(estado);
   return (
     <>
-      <button className={`faixa-duetos ${falta ? 'falta' : ''} ${estado.duetos.length > 2 ? 'tres' : ''}`} aria-label={estado.duetos.length > 0 ? `Trocar duetos. Escolhidos: ${estado.duetos.map((id) => DUETO_POR_ID[id].nome).join(' e ')}` : undefined} onClick={() => setAberto(true)}>
+      <button className={`faixa-duetos ${falta ? 'falta' : ''} ${estado.duetos.length > 2 ? 'tres' : ''}`} aria-label={estado.duetos.length > 0 ? `Trocar duetos. Escolhidos: ${listar(estado.duetos.map((id) => DUETO_POR_ID[id].nome))}` : undefined} onClick={() => setAberto(true)}>
         {estado.duetos.map((id) => (
           <span key={id} className="faixa-dueto">
             <Par d={DUETO_POR_ID[id]} />
@@ -85,9 +86,9 @@ function CartaoDueto({ d }: { d: DuetoDef }) {
       <p className="dueto-efeito">{efeitoDueto(d.id, forcaDoDueto(estado, d.id))}</p>
       <p className="texto-2">{d.historia}</p>
       {ausentes.length > 0 ? (
-        <p className="texto-2">Falta recrutar {ausentes.map((h) => HEROI_POR_ID[h].nome).join(' e ')}.</p>
+        <p className="texto-2">Falta recrutar {listar(ausentes.map((h) => HEROI_POR_ID[h].nome))}.</p>
       ) : verdes.length > 0 ? (
-        <p className="texto-2">{verdes.map((h) => HEROI_POR_ID[h].nome).join(' e ')}: habilidade no nível {NIVEL_HABILIDADE}.</p>
+        <p className="texto-2">{listar(verdes.map((h) => HEROI_POR_ID[h].nome))}: habilidade no nível {NIVEL_HABILIDADE}.</p>
       ) : (
         <div className="dueto-afinacao">
           <span className="afinacao-notas" aria-label={`Afinação ${nivel} de ${AFINACAO_VEZES.length}`} role="img">

@@ -70,7 +70,7 @@ Para uma cidade nova: acrescente em `data/cidades.ts` (ordem de leitura, regra, 
 
 ## Save
 
-Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar.
+Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar. Com a aba escondida nada grava, para a ausência contar inteira. `src/store/guarda.ts` decide quem pode gravar: só a última aba aberta, e nunca por cima de um save de versão mais nova.
 
 | Chave | Conteúdo |
 |---|---|
@@ -78,6 +78,7 @@ Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar.
 | `torre-dos-ecos-save-reserva` | Cópia recente, usada se o principal estragar |
 | `torre-dos-ecos-save-antes-da-vN` | O save intacto, guardado antes de converter para o formato N |
 | `torre-dos-ecos-save-corrompido` | Um save que não deu para ler |
+| `torre-dos-ecos:aba` | Qual aba está com o jogo |
 | `torre-dos-ecos-save-antes-de-importar` | O progresso que a última importação substituiu |
 
 Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.
@@ -137,6 +138,10 @@ Os arquivos `scripts/arte-*.cjs` guardam os desenhos de cada parte e são usados
 Cada push na `main` roda [`pages.yml`](../.github/workflows/pages.yml): instala, testa, gera o build e publica `dist/` no GitHub Pages. Se um teste falhar, nada vai ao ar.
 
 Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub Actions**. O caminho do site vem do nome do repositório, pela variável `BASE_PATH`.
+
+**Atualização de quem já joga.** O service worker novo fica esperando. `src/store/atualizar.ts` troca a versão quando a pessoa esconde a aba e nada está no meio; o botão em Configurações troca na hora. O código, os estilos e as fontes entram no cache da instalação; a arte entra quando aparece (`runtimeCaching` no `vite.config.ts`).
+
+**Imagem do link.** `public/capa.jpg` (1200 × 630) aparece quando o endereço é compartilhado. As etiquetas ficam no `index.html`.
 
 Ao lançar uma versão, atualize também `VERSAO_JOGO` em `src/screens/mais/PainelConfiguracoes.tsx`, o [CHANGELOG](../CHANGELOG.md) e, se alguma regra mudou, o [GDD](GDD.md).
 

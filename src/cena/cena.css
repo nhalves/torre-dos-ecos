@@ -762,6 +762,12 @@ body:has(.painel) .app .toasts {
     top: auto;
     bottom: 122px;
   }
+
+  /* a lição fica embaixo: o aviso sobe para não cobrir a frase */
+  .app.larga .luta:has(.licao) ~ .toasts {
+    top: 58px;
+    bottom: auto;
+  }
 }
 
 /* ---------- Compasso ---------- */
@@ -1112,6 +1118,13 @@ body:has(.painel) .app .toasts {
 
   .luta-dano .texto-2 {
     display: none;
+  }
+
+  .luta-dano strong::after {
+    content: '/s';
+    margin-left: 1px;
+    font-size: 0.7em;
+    opacity: 0.75;
   }
 
   .golpe {
@@ -2974,5 +2987,17 @@ body:has(.painel) .app .toasts {
 @keyframes licao-luz {
   50% {
     outline-color: rgba(255, 246, 220, 0.25);
+  }
+}
+
+/* o botão dos refrões mora na esquerda: a memória que brilha troca de lado */
+.cena:has(.botao-refroes) .brilho-memoria.esq {
+  left: auto;
+  right: max(10px, calc(50% - 230px));
+}
+
+@media (max-height: 700px) {
+  .cena:has(.botao-refroes) .brilho-memoria.esq {
+    right: max(66px, calc(50% - 270px));
   }
 }

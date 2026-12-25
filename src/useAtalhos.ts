@@ -8,6 +8,7 @@ import { refroesConhecidos } from './game/refroes';
 import { reliquiasAbertas } from './game/reliquias';
 import { pracaAberta } from './screens/Praca';
 import { estradaAberta } from './game/estrada';
+import { parado } from './store/guarda';
 import { useJogo } from './store/jogo';
 import { useNoite } from './store/noite';
 
@@ -40,13 +41,23 @@ export const ATALHOS: [string, string][] = [
 
 export function useAtalhos(): void {
   useEffect(() => {
+    // espaço aciona um botão só para quem chegou nele pelo teclado
+    let peloTeclado = false;
+    const aoTocar = () => {
+      peloTeclado = false;
+    };
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Tab') peloTeclado = true;
       if (e.key === 'Escape' && useJogo.getState().leitura) {
         useJogo.getState().fecharLeitura();
         return;
       }
-      if (useNoite.getState().noite) return;
+      if (useNoite.getState().noite || parado()) return;
+      if (e.key === 'Escape' && useJogo.getState().ganhosOffline) {
+        useJogo.getState().coletarOffline();
+        return;
+      }
       if (useJogo.getState().leitura || document.querySelector('.modal-fundo')) return;
       const alvo = e.target as HTMLElement;
       if (alvo.matches('textarea, input:not([type=range])')) return;
@@ -59,16 +70,17 @@ export function useAtalhos(): void {
       if (document.querySelector('.painel')) return;
       const jogo = useJogo.getState();
       if (e.code === 'Space') {
-        // com um botão em foco, espaço aciona o botão
-        if (alvo !== document.body || e.repeat) return;
+        if (peloTeclado && alvo !== document.body) return;
         e.preventDefault();
+        if (e.repeat) return;
         document.getElementById('alvo-monstro')?.dispatchEvent(new CustomEvent('atacar'));
         return;
       }
       const tecla = e.key.toUpperCase();
       const heroi = IDS_HEROIS[Number(tecla) - 1];
       const habilidade = IDS_HEROIS.find((id) => TECLAS_HABILIDADE[id] === tecla);
-      const aba = ABAS.find((a) => a.tecla === tecla);
+      // com a música aberta, T é dela: no computador a luta já está sempre à vista
+      const aba = ABAS.find((a) => a.tecla === tecla && !(a.id === 'torre' && pautaAberta(jogo.estado)));
       const sino = TECLAS_SINO.indexOf(tecla);
       if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && naEncruzilhada(jogo.estado)) {
         if (!e.repeat) jogo.atravessar(jogo.estado.portas.oferta[e.key === 'ArrowLeft' ? 0 : 1]);
@@ -101,6 +113,10 @@ export function useAtalhos(): void {
       } else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);
-    return () => window.removeEventListener('keydown', aoTeclar);
+    window.addEventListener('pointerdown', aoTocar, true);
+    return () => {
+      window.removeEventListener('keydown', aoTeclar);
+      window.removeEventListener('pointerdown', aoTocar, true);
+    };
   }, []);
 }

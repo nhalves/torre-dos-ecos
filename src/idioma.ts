@@ -71,3 +71,8 @@ export function t(chave: string, valores?: readonly unknown[]): string {
 
 /** A frase no idioma atual, para quem monta com elementos no meio. */
 export const fraseCrua = (chave: string): string => dicionario[chave] ?? chave;
+
+/** Junta nomes com "e". Em espanhol, "y" vira "e" antes do som de i: Bruna e Ícaro. */
+export function listar(nomes: readonly string[]): string {
+  return nomes.reduce((texto, nome) => (texto === '' ? nome : `${texto}${atual === 'es' && /^[ií]/i.test(nome) ? ' e ' : fraseCrua(' e ')}${nome}`), '');
+}

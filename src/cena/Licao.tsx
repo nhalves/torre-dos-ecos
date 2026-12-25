@@ -4,6 +4,7 @@ import { useJogo } from '../store/jogo';
 /** A frase da vez, embaixo do palco. O botão que ela pede acende pelo `data-luz` do App. */
 export function Licao({ id }: { id: LicaoId }) {
   const vestir = useJogo((s) => s.equiparMelhores);
+  const chamar = useJogo((s) => s.comprarHeroi);
   const setConfig = useJogo((s) => s.setConfig);
   const avisar = useJogo((s) => s.avisar);
   const { texto, acao } = LICOES[id];
@@ -19,6 +20,11 @@ export function Licao({ id }: { id: LicaoId }) {
           }}
         >
           Vestir
+        </button>
+      )}
+      {acao === 'chamar' && (
+        <button className="licao-vestir" onClick={() => chamar('ravi')}>
+          Recrutar
         </button>
       )}
       {acao === 'pular' && (

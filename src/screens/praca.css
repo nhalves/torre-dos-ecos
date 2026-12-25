@@ -452,6 +452,10 @@
   left: 12px;
 }
 
+.vila-praca .bolinha {
+  right: 8px;
+}
+
 /* tela baixa: tudo em uma fileira, só com os nomes, para não cobrir as construções */
 @media (max-height: 620px) {
   .vila-atalhos {

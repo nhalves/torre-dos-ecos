@@ -246,7 +246,7 @@
 @media (max-width: 360px) {
   .abertura-idiomas button {
     min-width: 0;
-    padding-inline: 6px;
-    font-size: 14px;
+    padding-inline: 3px;
+    font-size: 13px;
   }
 }

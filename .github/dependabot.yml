@@ -7,6 +7,16 @@ updates:
     groups:
       pequenas:
         update-types: [minor, patch]
+    ignore:
+      # O jogo usa o React 18. Subir de versão grande é decisão à parte, com react e react-dom juntos.
+      - dependency-name: react
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react-dom'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

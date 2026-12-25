@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 6.9. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 7.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -10,7 +10,7 @@
 - **Gênero:** idle / incremental com combate automático.
 - **Plataforma:** jogo web (navegador), mobile-first em tela vertical, instalável como PWA; também jogável no PC.
 - **Idiomas da interface:** português do Brasil, inglês e espanhol da América Latina. Jogo novo abre na língua do aparelho, ou em inglês se ela não existir no jogo; quem já jogava continua em português. A escolha fica nas Configurações e na abertura. Os nomes Torre dos Ecos, Bruna, Ravi, Lúcia, Tomé, Kira, Ícaro e Quitéria não mudam.
-- **Offline:** o jogo inteiro roda sem internet. Sem login, sem servidor, sem anúncios.
+- **Offline:** o jogo instalado roda inteiro sem internet; no navegador, com a arte das regiões já vistas. Sem login, sem servidor, sem anúncios.
 - **Sessão típica:** abrir, coletar ganhos offline, gastar ouro em melhorias, subir alguns andares, fechar.
 
 ## 2. Loop principal
@@ -401,6 +401,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 **Cartão da subida.** Imagem de 1080 × 1350 com o andar, o grupo, os refrões e as relíquias.
 
 ## 9. Ganhos offline
+- Vale o tempo com o jogo fechado ou com a aba escondida. Só uma aba joga por vez: a última aberta.
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência, e mais 4 depois do minuto de silêncio).
 - Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
 - Até 10 minutos fora: o ouro entra sozinho, com um aviso.

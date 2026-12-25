@@ -107,7 +107,7 @@ export function Camaras() {
         <dl className="premio-camara">
           <div>
             <dt>
-              <Icone nome={porta} tam={20} /> 1 {def.premio} de nível {andarDaPeca(nivel)}
+              <Icone nome={porta} tam={20} /> 1 {NOMES_SLOT[porta].toLowerCase()} de nível {andarDaPeca(nivel)}
             </dt>
             <dd>{porta === 'amuleto' ? 'Raro, Épico ou Lendário' : 'Rara, Épica ou Lendária'}</dd>
           </div>

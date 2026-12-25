@@ -10,6 +10,7 @@ import { BarraAbas } from './components/BarraAbas';
 import { BemVindo } from './components/BemVindo';
 import { ConviteInstalar } from './components/ConviteInstalar';
 import { Historia } from './components/Historia';
+import { Parado, SemGravar } from './components/Parado';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
 import { Agora, ProximaAbertura } from './screens/mais/Agora';
@@ -100,6 +101,8 @@ export default function App() {
       )}
       <AnimacaoPrestigio />
       <AnimacaoFundicao />
+      <SemGravar />
+      <Parado />
     </div>
   );
 }

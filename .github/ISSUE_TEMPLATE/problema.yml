@@ -1,0 +1,16 @@
+name: Something broke / Algo deu errado
+description: A bug, a frozen screen, a text that makes no sense / Um erro, uma tela travada, um texto sem sentido
+labels: [bug]
+body:
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: What happened? / O que aconteceu?
+      description: What you did, what you expected and what you saw. Write in any language. / O que você fez, o que esperava e o que viu. Em qualquer idioma.
+    validations:
+      required: true
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Test summary / Resumo do teste
+      description: In the game, Settings, "Copy test summary", and paste it here. / No jogo, Configurações, "Copiar resumo do teste", e cole aqui.

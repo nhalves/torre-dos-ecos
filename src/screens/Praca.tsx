@@ -198,7 +198,7 @@ export function RodapePraca() {
   const { tentativas } = semanaAtual(estado, semanaDe(Date.now()));
   return (
     <button className="botao botao-eco cresce" onClick={entrar}>
-      {tentativas > 0 ? 'Subir de novo' : 'Subir'} ({MINUTOS} minutos)
+      {tentativas > 0 ? 'Subir de novo' : 'Subir a torre'} ({MINUTOS} minutos)
     </button>
   );
 }

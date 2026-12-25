@@ -1,0 +1,60 @@
+<div align="center">
+
+<img src="public/icon.svg" width="96" alt="Torre dos Ecos icon">
+
+# Torre dos Ecos
+
+**An idle RPG where music is the weapon.**
+Six heroes climb a tower and fight on their own. You tap on the beat, pick the paths and ring the Great Bell to start over stronger.
+
+### [▶ Play now in your browser](https://nhalves.github.io/torre-dos-ecos/?lang=en)
+
+Free, no sign-up, no ads. English, Português and Español. Works on phones and computers.
+
+[Português](README.md) · [Report a problem](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Security](SECURITY.md)
+
+</div>
+
+![Desktop screen: the party fights in the Inner Sea, on floor 214, with quests and the map on the left and the heroes on the right](docs/imagens/en/desktop.webp)
+
+## How it plays
+
+**Your party fights by itself.** Every monster beaten gives gold, and gold buys levels, new heroes and buildings in the village.
+
+**You join in on the beat.** A ring closes over the enemy in time with the music. A tap at the right moment is worth 6 taps, builds a streak and interrupts boss attacks.
+
+**Heroes play together.** Each one has a skill, and some pairs turn two skills into a duet.
+
+**The Bell starts it all over.** From floor 30 on, ringing the Bell trades your climb for Echoes, a permanent bonus. The party you left behind comes back as an echo and fights beside you.
+
+**Closed the game? It keeps earning.** The village and the party gather gold for up to 8 hours.
+
+<p align="center">
+<img width="190" src="docs/imagens/en/fight.webp" alt="A fight in the Crimson Forge">
+<img width="190" src="docs/imagens/en/heroes.webp" alt="The six heroes">
+<img width="190" src="docs/imagens/en/village.webp" alt="The village at night">
+<img width="190" src="docs/imagens/en/bell.webp" alt="The Great Bell and its score">
+</p>
+
+There are 9 regions, 24 refrains that change a rule of each climb, 6 duets, 24 relics, 12 hero classes, a weekly tower, a road with six cities, and a story with an ending. After floor 600 you write the music of the fight yourself.
+
+## Your progress
+
+It is saved only in your browser. Clearing the site data deletes it, so use **Settings, Save backup** now and then. The game sends nothing anywhere: there is no account, server or tracking.
+
+## Help test it
+
+Tell us where you got confused and where you stopped. **Settings, Copy test summary** gives you a few lines (version, floor, play time, screen, browser) to paste with your comment or in a [new issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org/) 22.
+
+```bash
+git clone https://github.com/nhalves/torre-dos-ecos.git
+cd torre-dos-ecos
+npm install
+npm run dev
+```
+
+The game, its art and its music are made of code: the pictures are drawn by scripts and the browser plays the soundtrack live, with no audio files. It is built with the help of AI (Claude). The rest of the documentation is in Portuguese. License: [MIT](LICENSE).

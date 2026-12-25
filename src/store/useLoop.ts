@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { INTERVALO_SAVE_MS, INTERVALO_UI_MS, OFFLINE_MIN_S_JANELA } from '../game/config';
+import { atualizarSemAtrapalhar } from './atualizar';
+import { parado } from './guarda';
 import { useJogo } from './jogo';
 import { passarNoite, useNoite } from './noite';
 
@@ -9,9 +11,10 @@ export function useLoop(): void {
     let raf = 0;
     let ultimo = performance.now();
     let acumulado = 0;
-    let horaOculto: number | null = null;
+    // uma atualização pode reabrir o jogo com a aba já escondida
+    let horaOculto: number | null = document.visibilityState === 'hidden' ? Date.now() : null;
 
-    const quadro = (agora: number) => {
+    const passar = (agora: number) => {
       const delta = Math.max(0, agora - ultimo);
       ultimo = agora;
       if (delta / 1000 >= OFFLINE_MIN_S_JANELA) {
@@ -26,17 +29,32 @@ export function useLoop(): void {
           acumulado = 0;
         }
       }
+    };
+    const quadro = (agora: number) => {
+      if (parado()) return;
+      // o próximo quadro é pedido antes: um erro em um deles não congela o jogo
       raf = requestAnimationFrame(quadro);
+      try {
+        passar(agora);
+      } catch (erro) {
+        acumulado = 0;
+        console.error(erro);
+      }
     };
     raf = requestAnimationFrame(quadro);
 
-    const salvar = () => useJogo.getState().salvar();
+    // escondido, o jogo não roda: gravar agora mudaria a hora do save e apagaria o ganho da ausência
+    const salvar = () => {
+      if (horaOculto === null) useJogo.getState().salvar();
+    };
     const intervalo = window.setInterval(salvar, INTERVALO_SAVE_MS);
     const aoMudarVisibilidade = () => {
       if (document.visibilityState === 'hidden') {
-        horaOculto = Date.now();
+        if (horaOculto !== null) return;
         useNoite.getState().pausar(true); // a rua espera a pessoa voltar
         salvar();
+        horaOculto = Date.now();
+        atualizarSemAtrapalhar();
       } else if (horaOculto !== null) {
         const segundos = Math.max(0, (Date.now() - horaOculto) / 1000);
         horaOculto = null;

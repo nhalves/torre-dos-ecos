@@ -9,9 +9,9 @@ Seis heróis sobem a torre lutando sozinhos. Você toca no compasso, escolhe os 
 
 ### [▶ Jogar agora no navegador](https://nhalves.github.io/torre-dos-ecos/)
 
-Grátis, sem cadastro, sem anúncios. Funciona no celular e no computador, até sem internet.
+Grátis, sem cadastro, sem anúncios. Em português, inglês e espanhol. Funciona no celular e no computador.
 
-[Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)
+[English](README.en.md) · [Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Bruna sobe primeiro. Lá em cima, alguém já sabe o nome dela.
 2. Gaste o ouro no botão dourado **Melhor compra**, que sempre aponta o que rende mais.
 3. No andar 10, vença o Rei Sapo antes de o tempo acabar. No 30, toque o Sino.
 
-O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs/GUIA.md) explica cada sistema.
+Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já conhece o gênero toca em **Já sei jogar**. Se quiser saber mais, o [guia do jogador](docs/GUIA.md) explica cada sistema.
 
 ## O que tem na torre
 
@@ -166,7 +166,7 @@ O resto o jogo mostra aos poucos. Se quiser saber mais, o [guia do jogador](docs
 
 ## Instalar como app
 
-O jogo abre direto no navegador, mas instalado ele roda em tela cheia e protege melhor o progresso. Depois da primeira abertura, funciona sem internet.
+O jogo abre direto no navegador, mas instalado ele roda em tela cheia e protege melhor o progresso. Instalado, funciona inteiro sem internet; no navegador, funciona nas regiões que você já viu.
 
 - **Android (Chrome):** menu ⋮, depois *Instalar app* ou *Adicionar à tela inicial*.
 - **iPhone (Safari):** botão Compartilhar, depois *Adicionar à Tela de Início*.
@@ -199,7 +199,7 @@ npm run dev
 | `npm run build` | Confere os tipos e gera a versão final em `dist/` |
 | `npm run preview` | Serve a versão final para conferir |
 
-Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são desenhados por código, e a trilha é tocada na hora pelo navegador, sem nenhum arquivo de áudio.
+Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são desenhados por código, e a trilha é tocada na hora pelo navegador, sem nenhum arquivo de áudio. O jogo é feito com ajuda de IA (Claude).
 
 ## Documentação
 
@@ -215,7 +215,7 @@ Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são des
 
 ## Problemas e ideias
 
-Achou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/nhalves/torre-dos-ecos/issues) contando o que aconteceu, em qual aparelho e navegador. A versão do jogo aparece no fim das Configurações.
+Achou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) contando o que aconteceu. Em Configurações, **Copiar resumo do teste** já junta a versão, o andar, a tela e o navegador para colar lá.
 
 ## Fazer a sua cópia
 

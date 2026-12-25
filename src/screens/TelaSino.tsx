@@ -16,16 +16,17 @@ import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, p
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
 import type { NoEcoId } from '../game/types';
+import { listar } from '../idioma';
 import { useJogo } from '../store/jogo';
 
 const vezesEcos = (v: number, fmt: (n: number) => string) => (v < 10 ? decimal(v.toFixed(2)) : fmt(v));
 
 function textoTrava(t: Trava): string {
   if (t.tipo === 'outroSolo') {
-    const nomes = t.ids.map((id) => NO_POR_ID[id].nome).join(' e ');
+    const nomes = listar(t.ids.map((id) => NO_POR_ID[id].nome));
     return `${t.ids.length > 1 ? `Só dois solos soam por vez. Hoje são ${nomes}` : `Só um solo soa por vez. Hoje é ${nomes}`}: refaça a partitura para trocar.`;
   }
-  return `Abre com ${NIVEIS_PARA_SOLO} níveis nesta pauta. ${t.faltam === 1 ? 'Falta 1.' : `Faltam ${t.faltam}.`}`;
+  return `Abre com ${NIVEIS_PARA_SOLO} níveis neste caminho. ${t.faltam === 1 ? 'Falta 1.' : `Faltam ${t.faltam}.`}`;
 }
 
 export function TelaSino() {

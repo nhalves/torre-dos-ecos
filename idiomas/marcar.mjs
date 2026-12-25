@@ -197,4 +197,4 @@ export function marcar(codigo, arquivo, conhecidos, modulo) {
 }
 
 /** Arquivos que não têm texto para quem joga. */
-export const SEM_TEXTO = /(\.test\.tsx?|\.d\.ts|src\/(idioma[^/]*|inicio[^/]*)\.tsx?|simulacao\.ts|game\/dev\.ts|PainelDev\.tsx|data\/icones\.ts)$/;
+export const SEM_TEXTO = /(\.test\.tsx?|\.d\.ts|src\/(idioma[^/]*|inicio[^/]*)\.tsx?|simulacao\.ts|game\/resumo\.ts|game\/dev\.ts|PainelDev\.tsx|data\/icones\.ts)$/;

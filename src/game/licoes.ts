@@ -20,14 +20,14 @@ export interface Licao {
   /** O botão que acende: ver `data-luz` em cena.css. */
   luz?: 'melhor' | 'ravi' | 'habilidade' | 'refroes' | 'sino';
   /** Botão dentro da própria lição. */
-  acao?: 'vestir' | 'pular';
+  acao?: 'vestir' | 'pular' | 'chamar';
 }
 
 export const LICOES: Record<LicaoId, Licao> = {
   toque: { texto: 'Toque no monstro para ajudar Bruna', acao: 'pular' },
   nivel: { texto: 'Gaste o ouro aqui: Bruna fica mais forte', luz: 'melhor' },
   anel: { texto: 'Toque quando o anel fechar no círculo' },
-  ravi: { texto: 'Ravi quer subir com você: toque no rosto dele', luz: 'ravi' },
+  ravi: { texto: 'Ravi quer subir com você', luz: 'ravi', acao: 'chamar' },
   habilidade: { texto: 'Habilidade pronta: toque no botão colorido', luz: 'habilidade' },
   chefe: { texto: 'Chefe tem relógio: vença antes que ele acabe' },
   peca: { texto: 'Você ganhou uma peça. Vista para bater mais forte', acao: 'vestir' },

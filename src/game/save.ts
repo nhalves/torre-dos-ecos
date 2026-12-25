@@ -428,8 +428,10 @@ export function versaoDoTexto(texto: string | null): number | null {
 }
 
 /** Exporta o save em Base64 (com suporte a acentos). */
-export function exportarBase64(estado: GameState): string {
-  const bytes = new TextEncoder().encode(serializar(estado));
+export const exportarBase64 = (estado: GameState): string => codificar(serializar(estado));
+
+export function codificar(texto: string): string {
+  const bytes = new TextEncoder().encode(texto);
   let bin = '';
   for (const b of bytes) bin += String.fromCharCode(b);
   return btoa(bin);

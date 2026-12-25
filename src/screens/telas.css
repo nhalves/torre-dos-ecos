@@ -1726,6 +1726,15 @@
     display: contents;
   }
 
+  /* antes do primeiro Sino o botão é a única coisa a fazer: fica sempre à vista */
+  .sino-estreia ~ .sino-pe {
+    display: grid;
+  }
+
+  .sino-estreia .sino-parado {
+    width: 72px;
+  }
+
   .no-ficha {
     position: sticky;
     bottom: -16px;

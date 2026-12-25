@@ -46,12 +46,31 @@ function criarEco(ctx: AudioContext): ConvolverNode {
   return conv;
 }
 
+/** Último degrau da mesa: abaixa um pouco o som e arredonda os picos, para nunca passar do limite e chiar. */
+function criarTeto(ctx: AudioContext): GainNode {
+  const folga = ctx.createGain();
+  folga.gain.value = 0.35; // a curva vai de -2 a 2, então o volume fica em 0,7
+  const teto = ctx.createWaveShaper();
+  const n = 4097;
+  const curva = new Float32Array(n);
+  const joelho = 0.7;
+  const maximo = 0.98;
+  for (let i = 0; i < n; i++) {
+    const x = ((i / (n - 1)) * 2 - 1) * 2;
+    const a = Math.abs(x);
+    curva[i] = Math.sign(x) * (a <= joelho ? a : joelho + (maximo - joelho) * Math.tanh((a - joelho) / (maximo - joelho)));
+  }
+  teto.curve = curva;
+  folga.connect(teto).connect(ctx.destination);
+  return folga;
+}
+
 function montar(): Mesa {
   const ctx = new AudioContext({ latencyHint: 'interactive' });
   const saida = ctx.createDynamicsCompressor();
   saida.threshold.value = -14;
   saida.ratio.value = 5;
-  saida.connect(ctx.destination);
+  saida.connect(criarTeto(ctx));
   const musica = ctx.createGain();
   const efeitos = ctx.createGain();
   musica.connect(saida);

@@ -1,4 +1,5 @@
 import { registerSW } from 'virtual:pwa-register';
+import { guardarTodaArte } from './arte';
 
 /** Evento beforeinstallprompt (não tipado no DOM padrão). */
 export interface EventoInstalar extends Event {
@@ -10,14 +11,40 @@ export interface EventoInstalar extends Event {
 export const PODE_VIRAR_APP = import.meta.env.VITE_ARQUIVO_UNICO !== '1';
 
 let eventoInstalar: EventoInstalar | null = null;
+let trocar: ((recarregar?: boolean) => Promise<void>) | null = null;
+let versaoNova = false;
 const ouvintes = new Set<() => void>();
 
 function avisarOuvintes() {
   for (const o of ouvintes) o();
 }
 
+/** Na primeira visita, as imagens da abertura chegam antes de existir quem as guarde: pede de novo, e elas vêm do cache do navegador. */
+function guardarArteJaVista(): void {
+  const sw = navigator.serviceWorker;
+  if (!sw || sw.controller) return;
+  sw.addEventListener(
+    'controllerchange',
+    () => {
+      for (const { name } of performance.getEntriesByType('resource')) if (name.endsWith('.webp')) fetch(name).catch(() => {});
+    },
+    { once: true },
+  );
+}
+
 export function iniciarPwa(): void {
-  if (import.meta.env.PROD) registerSW({ immediate: true });
+  if (import.meta.env.PROD) {
+    trocar = registerSW({
+      immediate: true,
+      onNeedRefresh: () => {
+        versaoNova = true;
+        avisarOuvintes();
+      },
+    });
+  }
+  guardarArteJaVista();
+  // instalado, o jogo promete abrir sem internet: guarda aos poucos também a arte que a pessoa ainda não viu
+  if (jaInstalado()) window.setTimeout(() => void guardarTodaArte(), 60_000);
   // pede ao navegador para não apagar o save quando faltar espaço (o Firefox perguntaria à pessoa, então fica de fora)
   if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -29,6 +56,19 @@ export function iniciarPwa(): void {
     eventoInstalar = null;
     avisarOuvintes();
   });
+}
+
+export const versaoNovaPronta = (): boolean => versaoNova;
+
+/** Abre o jogo de novo na versão mais nova que houver. */
+export async function atualizarJogo(): Promise<void> {
+  if (versaoNova && trocar) {
+    window.setTimeout(() => location.reload(), 2_000); // se o navegador não reabrir sozinho
+    await trocar(true);
+    return;
+  }
+  await navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
+  location.reload();
 }
 
 export function podeInstalar(): boolean {

@@ -38,6 +38,7 @@ export function TelaMochila() {
   const setConfig = useJogo((s) => s.setConfig);
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [aberto, setAberto] = useState<string | null>(null);
+  const [certeza, setCerteza] = useState(false);
   const [limpando, setLimpando] = useState(false);
   const { inventario, herois, conquistas, ecos } = estado;
 
@@ -114,10 +115,18 @@ export function TelaMochila() {
             const lista = inventario.filter((i) => i.raridade === r);
             const total = lista.reduce((t, i) => t + fragmentosDoItem(estado, i), 0);
             return (
-              <button key={r} className="linha-item" disabled={lista.length === 0} onClick={() => desmontarRaridade(r)}>
+              <button key={r} className="linha-item" disabled={lista.length === 0}
+                onBlur={() => setCerteza(false)}
+                onClick={() => {
+                  // Raras custam a aparecer: a primeira vez só pergunta
+                  if (r === 'raro' && !certeza) return setCerteza(true);
+                  setCerteza(false);
+                  desmontarRaridade(r);
+                }}
+              >
                 <span className={`cresce t-${r}`}>
                   <strong>
-                    {NOMES_RARIDADE[r]} ({lista.length})
+                    {r === 'raro' && certeza ? `Desmontar mesmo ${lista.length}?` : `${NOMES_RARIDADE[r]} (${lista.length})`}
                   </strong>
                 </span>
                 <span className="com-icone">

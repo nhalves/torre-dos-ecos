@@ -1,0 +1,16 @@
+name: Feedback / Opinião
+description: What you liked, what bored you, where you stopped / O que agradou, o que cansou, onde você parou
+labels: [enhancement]
+body:
+  - type: textarea
+    id: opiniao
+    attributes:
+      label: How was it? / Como foi?
+      description: Where did you get confused, and what made you stop or keep playing? / Onde você se confundiu, e o que fez você parar ou continuar?
+    validations:
+      required: true
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Test summary / Resumo do teste
+      description: Settings, "Copy test summary" / Configurações, "Copiar resumo do teste"

@@ -1,4 +1,5 @@
 // Escolhe o idioma antes de carregar o jogo: os textos das listas são lidos uma vez só, quando os arquivos abrem.
+import './tradutor';
 import { CHAVE_SAVE } from './game/config';
 import { idiomaDoAparelho, usarIdioma, type Idioma } from './idioma';
 
@@ -16,6 +17,17 @@ async function iniciar(): Promise<void> {
       // sem o arquivo do idioma o jogo abre em português
     }
   }
-  await import('./main');
+  try {
+    await import('./main');
+  } catch {
+    // o jogo mudou no servidor ou a internet caiu no meio: tenta mais uma vez e depois explica
+    if (new URLSearchParams(location.search).has('de-novo')) {
+      document.getElementById('root')!.textContent = 'Não deu para abrir o jogo. Confira a internet e recarregue a página. / Could not load the game. Check your connection and reload.';
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('de-novo', '1');
+    location.replace(url);
+  }
 }
 void iniciar();

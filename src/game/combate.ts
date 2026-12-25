@@ -269,7 +269,7 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
   tropecar(s);
   // o que faltou de vida diz quanto mais forte o grupo precisa voltar
   const feito = Math.max(VOLTA_PISO, 1 - s.combate.hp / s.combate.hpMax);
-  s.combate.voltaDano = (calcularDPS(s) / feito) * VOLTA_FOLGA;
+  s.combate.voltaDano = Math.max(Number.MIN_VALUE, (calcularDPS(s) / feito) * VOLTA_FOLGA); // zero desligaria a volta de quem está sem ninguém na luta
   s.combate.voltaEm = VOLTA_CHEFE_S;
   if (temReliquia(s, 'concha')) {
     s.reliquias.feridaAndar = andar;
