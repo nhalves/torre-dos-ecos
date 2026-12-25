@@ -1,4 +1,4 @@
-import { CHAVE_SAVE, CHAVE_SAVE_ANTIGO, CHAVE_SAVE_CORROMPIDO, CHAVE_SAVE_RESERVA, INTERVALO_RESERVA_MS, VERSAO_SAVE } from '../game/config';
+import { CHAVE_SAVE, CHAVE_SAVE_ANTES_DE_IMPORTAR, CHAVE_SAVE_ANTIGO, CHAVE_SAVE_CORROMPIDO, CHAVE_SAVE_RESERVA, INTERVALO_RESERVA_MS, VERSAO_SAVE } from '../game/config';
 import { criarEstadoInicial } from '../game/estado';
 import { desserializar, serializar, versaoDoTexto } from '../game/save';
 import type { GameState } from '../game/types';
@@ -42,6 +42,25 @@ export function lerSave(agora = Date.now()): SaveLido {
     if (reserva.ok) return { estado: reserva.estado, novo: false, recuperado: true };
   }
   return { estado: criarEstadoInicial(agora), novo: true, recuperado: false };
+}
+
+/** Guarda o progresso que um código colado vai substituir. */
+export function guardarAntesDeImportar(estado: GameState): boolean {
+  return gravar(CHAVE_SAVE_ANTES_DE_IMPORTAR, serializar(estado));
+}
+
+/** O progresso de antes da última importação, ou null se não houver ou não der para ler. */
+export function lerAntesDeImportar(): GameState | null {
+  const r = desserializar(ler(CHAVE_SAVE_ANTES_DE_IMPORTAR));
+  return r.ok ? r.estado : null;
+}
+
+export function esquecerAntesDeImportar(): void {
+  try {
+    localStorage.removeItem(CHAVE_SAVE_ANTES_DE_IMPORTAR);
+  } catch {
+    // sem armazenamento não há o que apagar
+  }
 }
 
 let ultimaReserva = 0;

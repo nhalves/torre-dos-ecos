@@ -531,7 +531,7 @@ Dá. O anel segue no mesmo andamento com a música desligada.
 Em Configurações, mude os efeitos visuais para **Leve**.
 
 **Como levo o progresso para outro aparelho?**
-Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído.
+Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, volte às Configurações e toque em **Voltar ao progresso de antes da importação**.
 
 **Instalei no iPhone e o progresso sumiu.**
 No iPhone, o jogo instalado e o Safari guardam progressos separados. Abra o jogo no Safari, baixe a cópia e importe no jogo instalado.

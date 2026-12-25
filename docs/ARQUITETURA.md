@@ -78,6 +78,7 @@ Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar.
 | `torre-dos-ecos-save-reserva` | Cópia recente, usada se o principal estragar |
 | `torre-dos-ecos-save-antes-da-vN` | O save intacto, guardado antes de converter para o formato N |
 | `torre-dos-ecos-save-corrompido` | Um save que não deu para ler |
+| `torre-dos-ecos-save-antes-de-importar` | O progresso que a última importação substituiu |
 
 Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.
 
@@ -89,6 +90,17 @@ Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. 
 4. Escreva um teste que carrega um save da versão anterior.
 
 **Nunca troque um `id`** de herói, nota, classe, dueto, memória, conquista ou desafio. Eles estão gravados no save de quem joga.
+
+## Segurança
+
+O [SECURITY.md](../SECURITY.md) diz o que é falha e como avisar. No código:
+
+- **Todo save é tratado como texto de um desconhecido.** `save.ts` limita andar (`ANDAR_SAVE_MAX`), melhoria, listas e textos. Os limites ficam bem acima do que se alcança jogando: há save de verdade com mais de 800 peças na mochila. Número novo que entre em um laço ou no tamanho de uma lista precisa de limite ali e de um caso em `save-hostil.test.ts`.
+- **Para saber se um `id` existe, use `Object.hasOwn`,** nunca `in`: `'constructor' in TABELA` dá verdadeiro.
+- **Nada que venha de um save ou código vai para `dangerouslySetInnerHTML`.** Só o `Icone` usa isso, com desenhos fixos do código.
+- **Política de conteúdo.** O `vite.config.ts` põe na página publicada uma regra que só deixa carregar arquivos do próprio endereço. Script de fora, medição de uso ou fonte externa são bloqueados até a regra mudar. Ela não vale em `npm run dev` nem na versão em um arquivo só.
+- **O `localStorage` é do domínio, não da pasta.** Todo projeto publicado em `nhalves.github.io` lê e apaga o save deste jogo. Não publique ali código em que você não confia.
+- **Publicação.** Cada etapa do `pages.yml` tem só a permissão que usa, as ações ficam presas ao código exato e os pacotes instalam sem rodar scripts próprios. O `overrides` do `package.json` troca o `glob`, usado só na montagem, por uma versão sem falhas conhecidas; pode sair quando o `workbox-build` atualizar.
 
 ## Rodar e testar
 

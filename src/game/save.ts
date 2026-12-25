@@ -1,4 +1,4 @@
-import { FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
+import { MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
 import { TEATRO_POR_PERGUNTA } from './data/teatro';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
@@ -16,6 +16,7 @@ import { PORTA_POR_ID, PORTAS, TIPOS_PORTA } from './data/portas';
 import { limiteDoOrgao } from './instrumentos';
 import { vagasDeDueto } from './duetos';
 import { NOS_ECO } from './data/arvore';
+import { CONSTRUCAO_POR_ID } from './data/construcoes';
 import { DESTINOS, LEMBRANCAS, NOTICIAS } from './data/viagens';
 import { FRASE_POR_ID } from './data/frases';
 import { hpInimigo } from './monstros';
@@ -23,7 +24,7 @@ import { tamanhoDaMusica } from './estrada';
 import { abrirPauta } from './pauta';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
 import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, NoiteDeAmigo, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import type { Missao, TipoMissao, Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, NoiteDeAmigo, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -34,18 +35,43 @@ function ehObjeto(v: unknown): v is Obj {
 /** Teto de segurança para notas sem limite: 2^60 Ecos é inalcançável jogando. */
 const NIVEL_NOTA_MAX = 60;
 const NIVEL_LIGA_MAX = 1000;
+/** Um andar ou uma melhoria sem limite num código colado faria o jogo contar até travar a página. */
+export const ANDAR_SAVE_MAX = 20_000;
+/** Bem acima do que se junta jogando: Lendários entram mesmo com a mochila cheia, e há save de verdade com mais de 800 peças. */
+const PECAS_SAVE_MAX = 5_000;
+const LISTA_SAVE_MAX = 2_000;
+const TEXTO_SAVE_MAX = 80;
+/** Maior código aceito. O save mais longo já medido tem 0,14 MB. */
+export const CODIGO_SAVE_MAX = 4_000_000;
 
 const SLOTS = ['arma', 'armadura', 'amuleto'];
 
 function itemValido(v: unknown): v is Item {
   if (!ehObjeto(v)) return false;
   return (
-    typeof v.id === 'string' &&
-    typeof v.nome === 'string' &&
+    typeof v.id === 'string' && v.id.length <= TEXTO_SAVE_MAX &&
+    typeof v.nome === 'string' && v.nome.length <= TEXTO_SAVE_MAX &&
     SLOTS.includes(v.slot as string) &&
     (RARIDADES as readonly string[]).includes(v.raridade as string) &&
     typeof v.andar === 'number' && Number.isFinite(v.andar) && v.andar >= 1 &&
     typeof v.melhoria === 'number' && Number.isFinite(v.melhoria) && v.melhoria >= 0
+  );
+}
+
+const itemSeguro = (i: Item): Item => ({ ...i, andar: Math.min(ANDAR_SAVE_MAX, i.andar), melhoria: Math.min(MELHORIA_MAX, Math.floor(i.melhoria)) });
+
+const TIPOS_MISSAO: TipoMissao[] = ['derrotarMonstros', 'derrotarChefes', 'alcancarAndar', 'comprarConstrucao', 'subirNiveis', 'ganharOuro', 'tocar'];
+
+function missaoValida(v: unknown): v is Missao {
+  if (!ehObjeto(v) || !ehObjeto(v.recompensa)) return false;
+  const { recompensa } = v;
+  return (
+    typeof v.id === 'string' &&
+    TIPOS_MISSAO.includes(v.tipo as TipoMissao) &&
+    Number.isFinite(v.alvo) && Number.isFinite(v.inicio) &&
+    (recompensa.tipo === 'ouro' || recompensa.tipo === 'fragmentos') &&
+    Number.isFinite(recompensa.valor) && (recompensa.valor as number) >= 0 &&
+    (v.tipo !== 'comprarConstrucao' || (typeof v.construcao === 'string' && Object.hasOwn(CONSTRUCAO_POR_ID, v.construcao)))
   );
 }
 
@@ -124,13 +150,13 @@ function noiteDeAmigoValida(v: unknown): NoiteDeAmigo | null {
 
 /** Compassos com frases que existem, ou nada. */
 function pautaValida(v: unknown, tamanho = PAUTA_COMPASSOS): Casa[] | null {
-  return Array.isArray(v) && v.length === tamanho && v.every((c) => c === '' || (typeof c === 'string' && c in FRASE_POR_ID)) ? (v as Casa[]) : null;
+  return Array.isArray(v) && v.length === tamanho && v.every((c) => c === '' || (typeof c === 'string' && Object.hasOwn(FRASE_POR_ID, c))) ? (v as Casa[]) : null;
 }
 
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
-  return { peca: { ...v.peca, novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...v.reserva, novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true };
+  return { peca: { ...itemSeguro(v.peca), novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...itemSeguro(v.reserva), novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true };
 }
 
 /** Noites, músicas e trios de cada cidade. Quem estava na estrada volta para a torre. */
@@ -164,7 +190,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
       return typeof fonte === 'number' && Number.isFinite(fonte) && fonte >= 0 ? fonte : null;
     }
     if (chave === 'visita') return visitaValida(fonte);
-    return itemValido(fonte) ? { ...fonte, novo: Boolean(fonte.novo) } : null;
+    return itemValido(fonte) ? { ...itemSeguro(fonte), novo: Boolean(fonte.novo) } : null;
   }
   if (typeof padrao === 'number') {
     return typeof fonte === 'number' && Number.isFinite(fonte) && fonte >= 0 ? fonte : padrao;
@@ -173,21 +199,21 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   if (typeof padrao === 'string') return typeof fonte === 'string' ? fonte : padrao;
   if (Array.isArray(padrao)) {
     if (!Array.isArray(fonte)) return padrao;
-    if (chave === 'inventario') return fonte.filter(itemValido).map((i) => ({ ...i, novo: Boolean(i.novo) }));
+    if (chave === 'inventario') return fonte.filter(itemValido).slice(0, PECAS_SAVE_MAX).map((i) => ({ ...itemSeguro(i), novo: Boolean(i.novo) }));
     if (chave === 'lembrancas') return [...LEMBRANCAS, ...NOTICIAS].map((l) => l.id).filter((id) => fonte.includes(id));
     if (chave === 'historias') return AUSENCIAS.map((a) => a.id).filter((id) => fonte.includes(id));
-    if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas' || chave === 'falasDoSino') return [...new Set(fonte.filter((x) => typeof x === 'string'))];
+    if (chave === 'conquistas' || chave === 'memorias' || chave === 'cenas' || chave === 'falasDoSino') return [...new Set(fonte.filter((x) => typeof x === 'string' && x.length <= TEXTO_SAVE_MAX))].slice(0, LISTA_SAVE_MAX);
     if (chave === 'duetos') return duetosValidos(fonte);
     if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1 + PORTA_REFROES_MAX);
     if (chave === 'oferta' && !fonte.some(portaValida)) return refroesValidos(fonte).slice(0, 3);
     if (chave === 'conhecidos') return refroesValidos(fonte);
     if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
-    if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
+    if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= ANDAR_SAVE_MAX).slice(0, LISTA_SAVE_MAX);
     if (chave === 'pautas') return (padrao as Casa[][]).map((p, i) => pautaValida(fonte[i]) ?? p);
     if (chave === 'tocando' || chave === 'daCidade') return pautaValida(fonte) ?? [];
-    if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0);
+    if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= ANDAR_SAVE_MAX).slice(0, LISTA_SAVE_MAX);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
-    if (chave === 'caminho') return fonte.map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
+    if (chave === 'caminho') return fonte.slice(0, LISTA_SAVE_MAX).map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
     if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
     if (chave === 'conhecidas') return PORTAS.map((p) => p.id).filter((id) => fonte.includes(id));
     if (chave === 'reflexos') return IDS_HEROIS.filter((id) => fonte.includes(id));
@@ -196,10 +222,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'canto') return fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'melodia') return fonte.length === MELODIA_NOTAS && fonte.every((n) => Number.isInteger(n) && n >= 0 && n < SINOS_MELODIA) ? fonte : [];
     if (chave === 'missoes') {
-      return fonte.filter(
-        (m) => ehObjeto(m) && typeof m.id === 'string' && typeof m.tipo === 'string' &&
-          Number.isFinite(m.alvo) && Number.isFinite(m.inicio) && ehObjeto(m.recompensa),
-      );
+      return fonte.filter(missaoValida).slice(0, NUM_MISSOES);
     }
     return fonte;
   }
@@ -324,6 +347,9 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (typeof dados.versaoSave === 'number' && dados.versaoSave > VERSAO_SAVE) return { ok: false, motivo: 'versaoNova' };
     const migrado = migrar(dados);
     const estado = mesclar(criarEstadoInicial(agora), migrado, '') as GameState;
+    estado.andarAtual = Math.min(ANDAR_SAVE_MAX, estado.andarAtual);
+    estado.andarMax = Math.min(ANDAR_SAVE_MAX, estado.andarMax);
+    estado.estatisticas.andarMaxHistorico = Math.min(ANDAR_SAVE_MAX, estado.estatisticas.andarMaxHistorico);
     if (estado.andarAtual < 1) estado.andarAtual = 1;
     if (estado.andarMax < estado.andarAtual) estado.andarMax = estado.andarAtual;
     if (!(estado.combate.hpMax > 0)) estado.combate.hpMax = 1;
@@ -332,7 +358,7 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
     const t = estado.combate.teatro;
     // pergunta que não existe ou sem o herói chamado: a luta pergunta de novo
-    if (!(t.pergunta in TEATRO_POR_PERGUNTA) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi)) || (t.pergunta === 'canto' && t.canto.length === 0)) t.pergunta = t.heroi = '';
+    if (!Object.hasOwn(TEATRO_POR_PERGUNTA, t.pergunta) || (t.pergunta === 'deixa' && !(IDS_HEROIS as string[]).includes(t.heroi)) || (t.pergunta === 'canto' && t.canto.length === 0)) t.pergunta = t.heroi = '';
     if (estado.combate.melodiaFeitas >= MELODIA_NOTAS) estado.combate.melodiaFeitas = 0;
     if (estado.configuracoes.notacao !== 'cientifica') estado.configuracoes.notacao = 'sufixos';
     const conf = estado.configuracoes;
@@ -410,6 +436,7 @@ export function exportarBase64(estado: GameState): string {
 }
 
 export function importarBase64(codigo: string, agora: number = Date.now()): ResultadoCarga {
+  if (codigo.length > CODIGO_SAVE_MAX) return { ok: false, motivo: 'corrompido' };
   try {
     const bin = atob(codigo.trim());
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
