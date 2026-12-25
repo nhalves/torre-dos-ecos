@@ -59,3 +59,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **6.9 — Aprender jogando.** Dez lições dentro da luta até o primeiro Sino, com o botão da vez aceso, a peça que se veste na hora e o que fazer depois de perder.
 - [x] **6.9.1 — Porta trancada.** Revisão de segurança: limites no save importado, volta ao progresso de antes, página que só carrega do próprio endereço, publicação com menos permissões. Inglês e espanhol relidos.
 - [x] **7.0 — Portas abertas.** Consertos de quatro revisões antes de chamar gente para testar: progresso protegido com duas abas, aba escondida e atualização, tela de erro, primeira visita leve, som sem estouro, atalhos, celular deitado, resumo do teste e README em inglês.
+- [x] **7.0.1 — Mesma língua na volta.** O idioma da primeira visita fica guardado, e o jogo ganha um pacote para o itch.io.
