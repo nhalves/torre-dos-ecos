@@ -2,6 +2,17 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.5 · Na palma da mão
+Jogar ficou mais confortável, no celular e no computador.
+
+- **Segure para continuar comprando.** E rolar a lista com o dedo em cima do botão não compra mais nada.
+- **Até ×2:** a quantidade nova compra de uma vez o que falta para dobrar. O jogo lembra a sua escolha.
+- **Puxe um painel para baixo para fechar.** Cada aba volta aonde estava, e tocar na aba aberta sobe ao topo.
+- **Texto maior**, **Manter a tela acesa** e **Tela cheia**, em Configurações.
+- Os avisos não cobrem mais o nome do andar, e os compridos ficam mais tempo na tela.
+- Celular pequeno e celular deitado, sem botões por cima uns dos outros.
+- No computador, o mouse sobre a habilidade explica o efeito, e a tecla U muda a quantidade.
+
 ## 7.4.1 · Rede de segurança
 Seu progresso ficou mais difícil de perder.
 

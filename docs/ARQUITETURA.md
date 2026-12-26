@@ -80,6 +80,7 @@ Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar. Com a
 | `torre-dos-ecos-save-dia-AAAA-MM-DD` | Como o jogo estava no começo daquele dia. Ficam os três dias mais novos |
 | `torre-dos-ecos-save-corrompido` | Um save que não deu para ler, ou que quebrou a tela |
 | `torre-dos-ecos:aba` | Qual aba está com o jogo |
+| `torre-dos-ecos:aparelho` | Texto maior, tela acesa e quantidade por compra. É do aparelho e não vai no save |
 | `torre-dos-ecos-save-antes-de-importar` | O progresso que a última troca (importar, voltar a uma cópia ou apagar) substituiu |
 
 Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.

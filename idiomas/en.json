@@ -3089,5 +3089,16 @@
  "Nenhuma cópia para usar": "No copy to use",
  "Voltar à última cópia do dia": "Go back to the last daily copy",
  "Atenção: o progresso atual será substituído. Se mudar de ideia, volte a ele em Cópias neste aparelho.": "Careful: your current progress will be replaced. If you change your mind, go back to it under Copies on this device.",
- "<0>Última chance.</0> Depois disso, só dá para voltar pelas cópias deste aparelho, até você importar ou apagar de novo.": "<0>Last chance.</0> After this, the only way back is the copies on this device, until you import or delete again."
+ "<0>Última chance.</0> Depois disso, só dá para voltar pelas cópias deste aparelho, até você importar ou apagar de novo.": "<0>Last chance.</0> After this, the only way back is the copies on this device, until you import or delete again.",
+ "Até ×2": "To ×2",
+ "até dobrar": "up to the next double",
+ "Até dobrar": "Up to the next double",
+ "Tela": "Display",
+ "Texto maior": "Larger text",
+ "Aumenta as letras das telas, dos painéis e dos avisos neste aparelho": "Makes text bigger in screens, panels and notices on this device",
+ "Manter a tela acesa": "Keep screen on",
+ "O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria.": "Your device won't turn off the screen while the game is open. Uses more battery.",
+ "Tela cheia": "Full screen",
+ "Esconde a barra do navegador": "Hides the browser bar",
+ "Mudar a quantidade por compra": "Change buy amount"
 }

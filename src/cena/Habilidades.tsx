@@ -38,6 +38,7 @@ export function Habilidades({ colunas = false }: { colunas?: boolean }) {
         className={`habilidade h-${id} ${pronta ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''} ${chamado === id ? 'chamada' : ''} ${chamado !== '' && chamado !== id ? 'de-fora' : ''}`}
         aria-label={`${def.nome}, de ${HEROI_POR_ID[id].nome}: ${descricaoDaHabilidade(estado, id)}. ${situacao}`}
         aria-disabled={!pronta}
+        data-dica={`${def.nome}: ${descricaoDaHabilidade(estado, id)}`}
         onPointerDown={(e) => {
           if (e.button === 0) usar(id);
         }}

@@ -4,7 +4,7 @@ import { arte } from '../arte';
 import { chaveDaPauta, ensaiar, pautaDaChave } from '../audio/som';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { Icone } from '../components/Icone';
-import { SeletorCompra } from '../components/SeletorCompra';
+import { BotaoModo } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
 import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase, proximoMarco } from '../game/acampamento';
 import { BONUS_VILA, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
@@ -176,7 +176,7 @@ export function TelaVila() {
             )}
             {estado.desafio === 'longe' && <p className="texto-2">Dia de folga: neste desafio ninguém constrói.</p>}
             <div className="vila-compra">
-              <SeletorCompra />
+              <BotaoModo />
               <BotaoCompra
                 classe="cresce"
                 rotulo={

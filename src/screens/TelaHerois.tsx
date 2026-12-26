@@ -92,7 +92,7 @@ export function TelaHerois() {
                   )}
                 </span>
               </button>
-              <BotaoCompra rotulo={nivel === 0 ? 'Recrutar' : `+${o.quantidade}`} custo={o.custo} habilitado={o.podeComprar} aoComprar={() => comprar(h.id)} />
+              <BotaoCompra rotulo={nivel === 0 ? 'Recrutar' : `+${o.quantidade}`} custo={o.custo} habilitado={o.podeComprar} aoComprar={() => comprar(h.id)} naLista />
             </div>
           );
         })}

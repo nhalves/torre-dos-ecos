@@ -60,6 +60,7 @@ import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
 import { PODE_BAIXAR } from '../pwa';
 import { emitir } from './eventos';
+import { mudarPreferencias, usePreferencias } from './preferencias';
 import { baixarTexto, gravarSave, guardarAntesDeImportar, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
@@ -663,8 +664,12 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const estado = pendente ? aplicarGanhosOffline(get().estado, pendente) : get().estado;
     set({ estado, ganhosOffline: calcularGanhosOffline(estado, segundos) });
   },
-  modoCompra: 1,
-  setModoCompra: (modoCompra) => set({ modoCompra }),
+  modoCompra: usePreferencias.getState().modoCompra,
+  setModoCompra: (modoCompra) => {
+    if (get().modoCompra === modoCompra) return;
+    set({ modoCompra });
+    mudarPreferencias({ modoCompra });
+  },
   comprarConstrucao: (id) => {
     const antes = get().estado;
     const depois = comprarConstrucao(antes, id, get().modoCompra);

@@ -77,7 +77,9 @@ const precoBase = (s: GameState, id: HeroiId): number => HEROI_POR_ID[id].custoB
 export function ofertaHeroi(s: GameState, id: HeroiId, modo: ModoCompra): Oferta {
   const nivel = s.herois[id].nivel;
   // recrutar compra sempre exatamente 1 nível
-  const m: ModoCompra = nivel === 0 ? 1 : modo;
+  const ateMarco = modo === 'marco' ? ofertaHeroiAteMarco(s, id) : null;
+  if (ateMarco) return ateMarco;
+  const m = nivel === 0 || modo === 'marco' ? 1 : modo;
   const o = oferta(m, precoBase(s, id), FATOR_CUSTO_HEROI, nivel, s.ouro);
   return foraDoDesafio(s, id) ? { ...o, podeComprar: false } : o;
 }
