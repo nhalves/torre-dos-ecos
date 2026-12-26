@@ -2,6 +2,7 @@ import { Alternar } from '../../components/Alternar';
 import { BaixarBackup } from '../../components/Backup';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
+import { alternarTelaCheia, PODE_ACENDER, PODE_ENCHER, useTelaCheia } from '../../components/tela';
 import { useEffect, useState } from 'react';
 import { gastarLiberado } from '../../game/automatico';
 import { resumoDoTeste } from '../../game/resumo';
@@ -11,6 +12,7 @@ import type { Configuracoes, Efeitos } from '../../game/types';
 import { atualizarJogo, instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar, versaoNovaPronta } from '../../pwa';
 import { useJogo } from '../../store/jogo';
 import { lerAntesDeImportar } from '../../store/persistencia';
+import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 
 export const VERSAO_JOGO = '7.4';
@@ -116,6 +118,8 @@ export function PainelConfiguracoes() {
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const avisar = useJogo((s) => s.avisar);
   const c = estado.configuracoes;
+  const prefs = usePreferencias();
+  const cheia = useTelaCheia();
   const [exportado, setExportado] = useState('');
   const [importando, setImportando] = useState('');
   const [mostrarImportar, setMostrarImportar] = useState(false);
@@ -147,7 +151,10 @@ export function PainelConfiguracoes() {
         <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
       </div>
 
-      <h3 className="subtitulo">Jogo</h3>
+      <h3 className="subtitulo">Tela</h3>
+      <Alternar rotulo="Texto maior" descricao="Aumenta as letras das telas, dos painéis e dos avisos neste aparelho" ligado={prefs.textoGrande} aoMudar={() => mudarPreferencias({ textoGrande: !prefs.textoGrande })} />
+      {PODE_ACENDER && <Alternar rotulo="Manter a tela acesa" descricao="O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria." ligado={prefs.telaAcesa} aoMudar={() => mudarPreferencias({ telaAcesa: !prefs.telaAcesa })} />}
+      {PODE_ENCHER && !jaInstalado() && <Alternar rotulo="Tela cheia" descricao="Esconde a barra do navegador" ligado={cheia} aoMudar={alternarTelaCheia} />}
       <div className="cartao">
         <div className="nome">Efeitos visuais</div>
         <div className="texto-2">Use Leve se o jogo travar ou esquentar o aparelho.</div>
@@ -159,24 +166,26 @@ export function PainelConfiguracoes() {
           ))}
         </div>
       </div>
+      <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
+      <div className="cartao">
+        <div className="nome">Notação dos números</div>
+        <div className="seletor" style={{ marginTop: 8 }}>
+          <button className={c.notacao === 'sufixos' ? 'ativo' : ''} aria-pressed={c.notacao === 'sufixos'} onClick={() => setConfig({ notacao: 'sufixos' })}>
+            1,23M
+          </button>
+          <button className={c.notacao === 'cientifica' ? 'ativo' : ''} aria-pressed={c.notacao === 'cientifica'} onClick={() => setConfig({ notacao: 'cientifica' })}>
+            1,23e6
+          </button>
+        </div>
+      </div>
+
+      <h3 className="subtitulo">Jogo</h3>
       <Alternar rotulo="Habilidades automáticas" descricao="O grupo usa sozinho, com 70% da força" ligado={c.habilidadesAuto} aoMudar={() => alternar('habilidadesAuto')} />
       <Alternar rotulo="Equipar sozinho" descricao="O grupo veste a peça melhor assim que ela aparece, sem desmontar nada" ligado={c.equiparSozinho} aoMudar={() => alternar('equiparSozinho')} />
       {gastarLiberado(estado) && <Alternar rotulo="Gastar ouro sozinho" descricao="O grupo faz a melhor compra sempre que o ouro dá" ligado={c.gastarSozinho} aoMudar={() => alternar('gastarSozinho')} />}
       <Alternar rotulo="Voltar ao chefe sozinho" descricao="O grupo tenta de novo quando fica forte o bastante, ou a cada 2 minutos" ligado={c.voltarSozinho} aoMudar={() => alternar('voltarSozinho')} />
       <Alternar rotulo="Vibração" descricao="Vibra ao tocar, vencer chefes e achar Lendários" ligado={c.vibracao} aoMudar={() => alternar('vibracao')} />
-      <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
       <Alternar rotulo="Confirmar antes de tocar o Sino" descricao="Pede um segundo toque antes de recomeçar a subida" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />
-      <div className="cartao">
-        <div className="nome">Notação dos números</div>
-        <div className="seletor" style={{ marginTop: 8 }}>
-          <button className={c.notacao === 'sufixos' ? 'ativo' : ''} onClick={() => setConfig({ notacao: 'sufixos' })}>
-            1,23M
-          </button>
-          <button className={c.notacao === 'cientifica' ? 'ativo' : ''} onClick={() => setConfig({ notacao: 'cientifica' })}>
-            1,23e6
-          </button>
-        </div>
-      </div>
 
       <h3 className="subtitulo">Como jogar</h3>
       {estado.estatisticas.prestigios === 0 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até o primeiro Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}

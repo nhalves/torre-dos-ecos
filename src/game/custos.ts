@@ -32,7 +32,7 @@ export interface Oferta {
 }
 
 /** Resolve o que um botão ×1 / ×10 / ×Máx compraria agora. */
-export function oferta(modo: ModoCompra, base: number, fator: number, atual: number, ouro: number, limite = Infinity): Oferta {
+export function oferta(modo: Exclude<ModoCompra, 'marco'>, base: number, fator: number, atual: number, ouro: number, limite = Infinity): Oferta {
   const restante = Math.max(0, limite - atual);
   let quantidade: number;
   if (modo === 'max') quantidade = Math.max(1, maxCompravel(base, fator, atual, ouro));

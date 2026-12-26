@@ -332,7 +332,8 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Produção:** `ouroBase × quantidade × multiplicadores`.
 - Marcos de quantidade 25, 50, 100 e, daí em diante, a cada 50: produção daquela construção ×2.
 - Cada construção também ajuda o grupo. O bônus vem na primeira unidade e cresce em cada marco: Fogueira +10% de ouro fora, Horta viagens 10% mais rápidas, Mina +10% de fragmentos, Ferraria equipamentos 10% mais fortes, Mercado +10% de ouro por monstro, Biblioteca habilidades 5% mais rápidas.
-- Opções de compra: ×1, ×10, ×Máx.
+- Opções de compra: ×1, ×10, Até ×2 (o que falta para o próximo marco que dobra) e ×Máx. O jogo lembra a última escolha em cada aparelho.
+- Um toque compra uma vez; segurar o botão continua comprando até soltar. Em lista que rola, o toque só vale ao soltar o dedo, para rolar sem comprar.
 
 ## 8. Equipamentos
 - Slots por herói: **Arma** (bônus de dano do herói), **Armadura** (metade do bônus da arma, também em dano do herói), **Amuleto** (metade do bônus da arma, em ouro por monstro do grupo).
@@ -489,10 +490,12 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
-2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
+2. **Heróis** — uma linha por herói (×1/×10/Até ×2/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça** e a **estrada**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. **Equipar sozinho** (começa desligado) faz o mesmo que "Equipar melhores" uma vez por segundo e nunca desmonta; uma troca feita à mão que ele desfaria o desliga. Não vale na torre da semana, onde o grupo é emprestado. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
+
+Puxar um painel para baixo fecha, cada aba volta ao ponto em que estava e tocar na aba aberta sobe ao começo. Texto maior, tela acesa e a quantidade por compra são do aparelho (`torre-dos-ecos:aparelho`), e não vão no save.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 

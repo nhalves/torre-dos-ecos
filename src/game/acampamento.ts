@@ -36,7 +36,9 @@ export function calcularOuroPorSegundo(s: GameState): number {
 
 export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {
   const def = CONSTRUCAO_POR_ID[id];
-  const o = oferta(modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
+  const ateMarco = modo === 'marco' ? ofertaAteMarco(s, id) : null;
+  if (ateMarco) return ateMarco;
+  const o = oferta(modo === 'marco' ? 1 : modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
   return vilaParada(s) ? { ...o, podeComprar: false } : o;
 }
 

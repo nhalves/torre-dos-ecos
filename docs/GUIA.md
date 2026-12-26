@@ -524,6 +524,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | J, K, L | Sinos do Céu Partido, do Avesso e do Galo Atrasado |
 | 1 a 6 | Subir nível do herói |
 | B | Melhor compra |
+| U | Mudar a quantidade por compra |
 | H, V, M, S | Heróis, Vila, Mochila, Sino |
 | A | Mapa |
 | P | Câmaras de equipamento |
@@ -550,6 +551,12 @@ Dá. O anel segue no mesmo andamento com a música desligada.
 
 **O jogo está pesado ou esquentando o celular.**
 Em Configurações, mude os efeitos visuais para **Leve**.
+
+**Comprar nível por nível cansa. Tem jeito mais rápido?**
+Segure o botão: ele continua comprando até você soltar. A quantidade **Até ×2** compra de uma vez o que falta para dobrar.
+
+**As letras estão pequenas, ou a tela apaga enquanto o grupo luta.**
+Em Configurações, na parte Tela, ligue **Texto maior** ou **Manter a tela acesa**.
 
 **O jogo diz que está aberto em outra aba.**
 Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **Continuar aqui** para trazer o jogo de volta.

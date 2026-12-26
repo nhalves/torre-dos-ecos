@@ -19,6 +19,11 @@ export const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; tecla: string }[
   { id: 'sino', rotulo: 'Sino', icone: 'sino', tecla: 'S' },
 ];
 
+/** Tocar na aba em que já se está leva a tela de volta ao começo. */
+function voltarAoTopo(): void {
+  document.querySelector('.conteudo')?.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const naSemana = useJogo((s) => s.guardado !== null);
   const sair = useJogo((s) => s.sairDaSemana);
@@ -42,7 +47,7 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
           key={a.id}
           data-aba={a.id}
           className={`aba ${aba === a.id ? 'ativa' : ''} ${a.id === 'sino' && boaHora ? 'boa-hora' : ''}`}
-          onPointerDown={() => setAba(a.id)}
+          onPointerDown={() => (aba === a.id ? voltarAoTopo() : setAba(a.id))}
           onClick={() => setAba(a.id)}
           aria-label={a.id === 'sino' && boaHora ? 'Sino, boa hora para tocar' : undefined}
           aria-current={aba === a.id ? 'page' : undefined}

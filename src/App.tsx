@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { Cena } from './cena/Cena';
 import { FaixaPauta } from './cena/FaixaPauta';
 import { Habilidades } from './cena/Habilidades';
@@ -13,6 +14,7 @@ import { Historia } from './components/Historia';
 import { Parado, SemGravar } from './components/Parado';
 import { Topo } from './components/Topo';
 import { Toasts } from './components/Toasts';
+import { useTelaAcesa } from './components/tela';
 import { Agora, ProximaAbertura } from './screens/mais/Agora';
 import { Mapa } from './screens/mais/Mapa';
 import { Paineis } from './screens/mais/Paineis';
@@ -27,12 +29,21 @@ import { TelaSino } from './screens/TelaSino';
 import { TelaVila } from './screens/TelaVila';
 import { useJogo } from './store/jogo';
 import { useNoite } from './store/noite';
+import { usePreferencias } from './store/preferencias';
 import { useLoop } from './store/useLoop';
 import { useAtalhos } from './useAtalhos';
+
+/** Onde a pessoa parou de rolar em cada aba. */
+const rolagem = new Map<string, number>();
 
 export default function App() {
   useLoop();
   useAtalhos();
+  useTelaAcesa();
+  const textoGrande = usePreferencias((p) => p.textoGrande);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('texto-grande', textoGrande);
+  }, [textoGrande]);
   const larga = useTelaLarga();
   const enorme = useTelaEnorme();
   const baixa = usePaisagemBaixa();
@@ -48,7 +59,7 @@ export default function App() {
   const luta = larga || aba === 'torre';
   const luz = useJogo((s) => luzDaLicao(s.estado));
   return (
-    <div data-luz={luz} className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
+    <div data-luz={luz} data-tela={aba} className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
       {enorme && !naSemana && (
         <aside className="coluna">
           <Agora maximo={2} />
@@ -78,7 +89,7 @@ export default function App() {
       )}
       <Topo sobreposto={!larga && aba === 'torre'} />
       {aba !== 'torre' && (
-        <main key={aba} className="conteudo">
+        <main key={aba} className="conteudo" ref={(el) => void (el && (el.scrollTop = rolagem.get(aba) ?? 0))} onScroll={(e) => rolagem.set(aba, e.currentTarget.scrollTop)}>
           {aba === 'herois' && <TelaHerois />}
           {aba === 'vila' && <TelaVila />}
           {aba === 'mochila' && <TelaMochila />}

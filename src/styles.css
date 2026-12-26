@@ -278,12 +278,13 @@ textarea {
   transition: transform 0.06s, filter 0.1s;
 }
 
-.botao:active:not(:disabled) {
+.botao:active:not(:disabled):not(.nao-da) {
   transform: scale(0.96);
   filter: brightness(1.15);
 }
 
-.botao:disabled {
+.botao:disabled,
+.botao.nao-da {
   background: var(--fundo-3);
   color: var(--texto-2);
   cursor: default;
@@ -386,9 +387,12 @@ textarea {
 }
 
 .toast span {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .toast-ruim .icone {
@@ -820,7 +824,7 @@ textarea {
 
 .volume input {
   width: 100%;
-  height: 40px;
+  height: 48px;
 }
 
 .volume-valor {
@@ -899,4 +903,62 @@ textarea {
 
 a.botao {
   text-decoration: none;
+}
+
+/* ---------- Puxar o painel para fechar ---------- */
+.painel-puxador {
+  display: none;
+}
+
+@media (max-width: 899px) and (pointer: coarse) {
+  .painel {
+    position: relative;
+  }
+
+  .painel-puxador {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    z-index: 3;
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--texto) 45%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* ---------- Texto maior ---------- */
+.texto-grande .conteudo > *,
+.texto-grande .painel-corpo > *,
+.texto-grande .painel-rodape,
+.texto-grande .modal,
+.texto-grande .toast,
+.texto-grande .licao,
+.texto-grande .ensinar {
+  zoom: 1.14;
+}
+
+/* a vila é um desenho do tamanho da tela: só a ficha e os números crescem */
+.texto-grande .conteudo > .tela-vila {
+  zoom: 1;
+}
+
+.texto-grande .vila-ficha,
+.texto-grande .vila-topo {
+  zoom: 1.1;
+}
+
+.texto-grande .seletor button {
+  padding-inline: 2px;
+  font-size: 15px;
+}
+
+@media (max-width: 359px) {
+  .seletor button {
+    padding-inline: 2px;
+    font-size: 15px;
+  }
 }
