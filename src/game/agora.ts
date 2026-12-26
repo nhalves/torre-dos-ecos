@@ -134,7 +134,7 @@ export function proximaAbertura(s: GameState): Abertura | null {
 /** Por quantos andares o botão da novidade espera por quem ainda não foi ver. */
 const NOVIDADE_ANDARES = 14;
 
-export type NovidadeId = 'duetos' | 'expedicoes' | 'camaras' | 'mercadora' | 'semana' | 'promocao' | 'estrada';
+export type NovidadeId = 'duetos' | 'expedicoes' | 'camaras' | 'mercadora' | 'semana' | 'promocao' | 'estrada' | 'toada';
 
 export interface Novidade {
   id: NovidadeId;
@@ -156,6 +156,8 @@ const NOVIDADES: (Novidade & { andar: number; semPrazo?: boolean; usada: (s: Gam
 /** O que abriu há pouco e a pessoa ainda não experimentou: vira um botão na luta. A mais nova primeiro. */
 export function novidadeNaTela(s: GameState): Novidade | null {
   if (s.tentativa || s.camaras.luta) return null;
+  // a escolha da subida passa na frente do resto
+  if (s.toada.mesa.length > 0) return { id: 'toada', icone: 'tambor', nome: 'Toada' };
   const recorde = recordeDe(s);
   const cabem = NOVIDADES.filter((n) => recorde >= n.andar && (n.semPrazo || recorde - n.andar <= NOVIDADE_ANDARES) && !n.usada(s));
   return cabem.at(-1) ?? null;

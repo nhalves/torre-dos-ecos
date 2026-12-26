@@ -6,7 +6,10 @@ import { CONQUISTAS } from '../../game/data/conquistas';
 import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
 import { formatarTempo } from '../../game/format';
 import { descricaoMissao, progressoMissao } from '../../game/progresso';
-import { BONUS_PROEZA } from '../../game/config';
+import { Rosto } from '../../components/Retrato';
+import { canjasAbertas, multCanjas } from '../../game/canja';
+import { BONUS_PROEZA, CANJA_NIVEL_MAX } from '../../game/config';
+import { HEROI_POR_ID, IDS_HEROIS } from '../../game/data/herois';
 import { proximaProeza } from '../../game/proezas';
 import { useEstado, useJogo } from '../../store/jogo';
 import { Agora, ProximaAbertura } from './Agora';
@@ -34,6 +37,7 @@ export function PainelDiario() {
           <Agora />
           <ProximaAbertura />
           <Proezas />
+          <Canjas />
           <h3 className="subtitulo">Missões</h3>
           <Missoes />
           <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
@@ -62,6 +66,37 @@ function Proezas() {
           <span className="texto-2">+{Math.round(feitas * BONUS_PROEZA * 100)}% de dano</span>
         </div>
         <small>{proxima ? `Andar ${proxima.andar}: ${proxima.texto}` : 'Você passou por todas.'}</small>
+      </div>
+    </div>
+  );
+}
+
+/** Com quem a pessoa já tocou, para saber quem ainda ensina alguma coisa. */
+function Canjas() {
+  const estado = useJogo((s) => s.estado);
+  if (!canjasAbertas(estado)) return null;
+  const { niveis } = estado.canja;
+  return (
+    <div className="abertura">
+      <span className="agora-icone">
+        <Icone nome="nota" tam={24} />
+      </span>
+      <div className="cresce">
+        <div className="linha-entre">
+          <strong>Canjas: {estado.canja.tocadas}</strong>
+          <span className="texto-2">+{Math.round((multCanjas(estado) - 1) * 100)}% de dano</span>
+        </div>
+        <small>De tempos em tempos um herói convida você para tocar, na luta.</small>
+        <div className="canja-amigos">
+          {IDS_HEROIS.filter((id) => estado.herois[id].nivel > 0 || niveis[id] > 0).map((id) => (
+            <span key={id} role="img" aria-label={`${HEROI_POR_ID[id].nome}: afinidade ${niveis[id]} de ${CANJA_NIVEL_MAX}`}>
+              <Rosto heroi={id} />
+              <b>
+                {niveis[id]}/{CANJA_NIVEL_MAX}
+              </b>
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

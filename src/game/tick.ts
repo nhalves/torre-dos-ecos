@@ -10,7 +10,9 @@ import { prepararOferta } from './refroes';
 import { passarTentativa } from './semana';
 import { atualizarProgressoRascunho } from './progresso';
 import { agirSozinho } from './automatico';
+import { passarCanja } from './canja';
 import { clonarEstado } from './estado';
+import { prepararToada } from './toadas';
 import type { EventoJogo, GameState } from './types';
 
 export type { Rng };
@@ -26,6 +28,7 @@ function passo(s: GameState, dt: number, rng: Rng, eventos: EventoJogo[], lutaPa
     passoCombate(s, dt, rng, eventos);
     passarHoraDoSino(s, dt, eraBoa, eventos);
   }
+  if (!lutaParada) passarCanja(s, dt, rng, eventos);
   passarExpedicoes(s, dt, eventos);
   passarMercador(s, dt, rng, eventos);
 }
@@ -50,6 +53,7 @@ export function tick(estado: GameState, dtSegundos: number, rng: Rng = Math.rand
     restante -= dt;
   }
   prepararOferta(s, rng, eventos);
+  prepararToada(s, rng, eventos);
   atualizarProgressoRascunho(s, rng, eventos);
   // uma vez por segundo de jogo, e nunca com a luta parada
   const virou = Math.floor(s.estatisticas.tempoJogadoS) !== Math.floor(estado.estatisticas.tempoJogadoS);

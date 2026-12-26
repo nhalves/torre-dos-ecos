@@ -1,7 +1,7 @@
 import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
-import type { Casa, GameState, HeroiId, Noite } from '../game/types';
+import type { Casa, GameState, HeroiId, Noite, ToadaId } from '../game/types';
 import { COMPASSO_CIDADE_S, COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
 import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
@@ -10,8 +10,11 @@ import { useJogo } from '../store/jogo';
 import { badalada, bigorna, coro, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { CAMARA_POR_PORTA } from '../game/data/camaras';
-import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
-import { agendarMargem, agendarPauta, PASSOS_COMPASSO } from './pauta';
+import { agendarBatida } from './batidas';
+import { agendarPasso, notaDaFaixa, passosDoAnel, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
+import { agendarMargem, agendarPauta, altura, PASSOS_COMPASSO } from './pauta';
+import { toadaAgora } from '../game/toadas';
+import { useCanja } from '../store/canja';
 import { PAUTA_COMPASSOS } from '../game/config';
 import { useNoite } from '../store/noite';
 import { compassoLido } from '../game/estrada';
@@ -96,12 +99,19 @@ function montar(): Mesa {
   return { ctx, musica, efeitos, canais, ganhos };
 }
 
+let prova: ToadaId | null = null;
+
+/** Troca o ritmo só para a pessoa ouvir antes de escolher; null volta para o da subida. */
+export function provarToada(id: ToadaId | null): void {
+  prova = id;
+}
+
 /** Cada câmara toca a música de uma região, no andamento de chefe. */
 function musicaDaLuta(s: GameState): EstadoMusical {
   const { luta } = s.camaras;
   if (luta) return { regiao: CAMARA_POR_PORTA[luta.porta].regiao, chefe: true };
   const andamento = tempoCorre(s) ? TEMPO_ANDAMENTO.corre : tempoArrasta(s) ? TEMPO_ANDAMENTO.arrasta : 1;
-  return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null, andamento };
+  return { regiao: temaDoAndar(s.andarAtual).indice, chefe: s.combate.chefeTempoRestante !== null, andamento, toada: prova ?? toadaAgora(s) };
 }
 
 /** O minuto de silêncio vale para o jogo inteiro: música e efeitos somem devagar e voltam devagar. */
@@ -115,18 +125,21 @@ function acompanharJogo(s: GameState): void {
   if (!mesa) return;
   const { ctx, musica, efeitos, ganhos } = mesa;
   const t = ctx.currentTime;
-  // o andamento só vira quando o anel fecha, para ele nunca dar um salto
-  musical = { ...musicaDaLuta(s), andamento: musical.andamento };
+  // o andamento e a toada só viram quando o anel fecha, para ele nunca dar um salto
+  musical = { ...musicaDaLuta(s), andamento: musical.andamento, toada: musical.toada };
   const c = s.configuracoes;
   // um golpe que pede silêncio abaixa a música: dá para ouvir que é hora de parar
   const { noite } = useNoite.getState();
   const quieto = !noite && pedeSilencio(s) ? 0.2 : 1;
   musica.gain.setTargetAtTime(calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
   efeitos.gain.setTargetAtTime(calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || (noite ? noite.trio.includes(id) : lutando(s, id)) ? 1 : 0, t, ensaio || noite ? 0.05 : 0.8);
+  // na canja quem convidou deixa a parte dele para a pessoa
+  const canja = useCanja.getState().sessao;
+  const vez = canja && !canja.fim ? canja.heroi : null;
+  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || (noite ? noite.trio.includes(id) : lutando(s, id)) ? (id === vez ? 0.2 : 1) : 0, t, ensaio || noite ? 0.05 : vez ? 0.2 : 0.8);
 }
 
-/** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
+/** Na pauta o anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
 const PASSOS_DO_ANEL = 8;
 
 // ---------- A música da pauta: segue o compasso em que a luta está ----------
@@ -205,6 +218,8 @@ function passoDaPauta(s: GameState, f: NonNullable<ReturnType<typeof fonte>>, m:
   if (ensaio && passoPauta % PASSOS_COMPASSO === 0) agendados.push({ indice, em: proximo });
   if (s.configuracoes.volumeMusica > 0 && ensaio?.voz === 'margem') agendarMargem(m.ctx, m.canais, casa, indice, passoPauta % PASSOS_COMPASSO, proximo, dp);
   else if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: naCidade || (!ensaio && s.combate.chefeTempoRestante !== null), nivel: casa === '' ? 0 : naCidade ? 1 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
+  const toada = prova ?? toadaAgora(s);
+  if (toada && casa !== '' && !ensaio && !naCidade && s.configuracoes.volumeMusica > 0) agendarBatida(m.ctx, m.canais.fundo, toada, passoPauta % PASSOS_COMPASSO, proximo, dp, (grau, oitava) => altura(indice, grau, oitava));
   // o ensaio pode ter mais de uma página
   passoPauta = (passoPauta + 1) % (ensaio ? Math.max(PASSOS_DA_VOLTA, ensaio.casas.length * PASSOS_COMPASSO) : PASSOS_DA_VOLTA);
   return dp;
@@ -215,7 +230,8 @@ function agendar(): void {
   const daPauta = fonte(s);
   if (!mesa || mesa.ctx.state !== 'running') {
     // sem som o anel continua, no mesmo andamento
-    mudarPeriodo((daPauta ? 1 / (daPauta.andamento * PASSOS_COMPASSO) : segundosPorPasso(musicaDaLuta(s))) * PASSOS_DO_ANEL);
+    const daRegiao = musicaDaLuta(s);
+    mudarPeriodo(daPauta ? PASSOS_DO_ANEL / (daPauta.andamento * PASSOS_COMPASSO) : segundosPorPasso(daRegiao) * passosDoAnel(daRegiao));
     return;
   }
   acompanharJogo(s);
@@ -234,16 +250,50 @@ function agendar(): void {
   }
   const { ctx, canais } = mesa;
   if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
-  const { andamento } = musicaDaLuta(s);
+  const { andamento, toada } = musicaDaLuta(s);
   while (proximo < ctx.currentTime + 0.25) {
-    if (passo % PASSOS_DO_ANEL === 0) musical.andamento = andamento;
+    if (passo % passosDoAnel(musical) === 0) {
+      musical.andamento = andamento;
+      if (musical.toada !== toada) {
+        // o ritmo novo entra do começo do compasso
+        musical.toada = toada;
+        passo = 0;
+      }
+    }
     if (s.configuracoes.volumeMusica > 0) agendarPasso(ctx, canais, musical, passo, proximo);
     proximo += segundosPorPasso(musical);
     passo++;
   }
   const dp = segundosPorPasso(musical);
-  const faltam = (PASSOS_DO_ANEL - (passo % PASSOS_DO_ANEL)) % PASSOS_DO_ANEL;
-  sincronizar(agoraS() + proximo + faltam * dp - ctx.currentTime + (ctx.outputLatency || 0), dp * PASSOS_DO_ANEL);
+  const anel = passosDoAnel(musical);
+  const faltam = (anel - (passo % anel)) % anel;
+  sincronizar(agoraS() + proximo + faltam * dp - ctx.currentTime + (ctx.outputLatency || 0), dp * anel);
+}
+
+/** Quantas semicolcheias cabem no anel do que está tocando. */
+export function passosDoAnelAgora(): 4 | 8 {
+  const s = useJogo.getState().estado;
+  return fonte(s) ? PASSOS_DO_ANEL : passosDoAnel(mesa?.ctx.state === 'running' ? musical : musicaDaLuta(s));
+}
+
+/** Uma nota da canja, no instrumento de quem convidou e no acorde que está soando. */
+export function tocarNaCanja(id: HeroiId, faixa: number, saiu: 'perfeita' | 'boa' | 'fora'): void {
+  if (!mesa || mesa.ctx.state !== 'running') return;
+  const s = useJogo.getState().estado;
+  if (s.configuracoes.volumeEfeitos <= 0) return;
+  const { ctx, efeitos: d } = mesa;
+  const t = ctx.currentTime;
+  if (saiu === 'fora') return tambor(ctx, d, t, 0.25, 130);
+  const v = saiu === 'perfeita' ? 1 : 0.7;
+  const daPauta = fonte(s);
+  // a trilha já agendou um pouco à frente do que se ouve
+  const n = daPauta ? altura(Math.floor(daPauta.posicao), [0, 4, 7][faixa]) : notaDaFaixa(musical, passo - Math.round((proximo - t) / segundosPorPasso(musical)), faixa);
+  if (id === 'bruna') tambor(ctx, d, t, 1.25 * v, [58, 92, 150][faixa]);
+  else if (id === 'ravi') viola(ctx, d, n, t, 1.5 * v);
+  else if (id === 'lucia') vidro(ctx, d, n + 12, t, 1.9 * v, 1.1);
+  else if (id === 'tome') badalada(ctx, d, t, freq(n), 0.42 * v, 1.6);
+  else if (id === 'kira') marimba(ctx, d, n + 12, t, 1.7 * v);
+  else trombeta(ctx, d, n, t, 0.24, 1.7 * v);
 }
 
 /** Evita que dezenas de abates por segundo virem barulho. */
@@ -478,6 +528,23 @@ function tocarEfeito(e: EventoCena): void {
         if (e.id === 'casca') sopro(ctx, d, t, 0.35, 0.25, 2600, 300);
         [76, 81, 85].forEach((n, i) => vidro(ctx, d, n, t + i * 0.045, 1.5, 0.8));
       } else if (e.id !== 'casca') [62, 57].forEach((n, i) => viola(ctx, d, n, t + i * 0.13, 0.6));
+      break;
+    case 'canjaChegou':
+      // o herói chama: a mesma frase curta, no instrumento dele
+      apresentar(ctx, d, e.id, t, 0.16);
+      break;
+    case 'canja':
+      if (e.estrelas === 0) [62, 60].forEach((n, i) => viola(ctx, d, n, t + i * 0.14, 0.6));
+      else {
+        aplaudir(ctx, d, t, 24 * e.estrelas, 0.7 + e.estrelas * 0.4);
+        [62, 66, 69, 74, 78, 81].slice(0, 3 + e.estrelas).forEach((n, i) => vidro(ctx, d, n, t + i * 0.08, 1.3, 1.4));
+      }
+      break;
+    case 'toada':
+      [0, 0.16, 0.32].forEach((q, i) => tambor(ctx, d, t + q, 0.7 + i * 0.2, 96 - i * 18));
+      break;
+    case 'toadaChegou':
+      [62, 69, 74, 69].forEach((n, i) => viola(ctx, d, n, t + i * 0.11, 0.9));
       break;
     case 'proeza':
       [67, 71, 74, 79, 83].forEach((n, i) => vidro(ctx, d, n, t + i * 0.08, 1.4, 1.2));

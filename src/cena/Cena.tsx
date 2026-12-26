@@ -31,7 +31,7 @@ import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
 import { cochilando, feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
-import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId } from '../game/types';
+import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId, ToadaId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { PORTA_POR_ID, TIPO_POR_ID } from '../game/data/portas';
@@ -50,6 +50,9 @@ import { Mania, useLicaoDaMania } from './Mania';
 import { Anel } from './Anel';
 import { BotaoNovidade } from './BotaoNovidade';
 import { BotaoRefroes } from './BotaoRefroes';
+import { ConviteDaCanja } from './Canja';
+import { TOADA_POR_ID } from '../game/data/toadas';
+import { toadaAgora } from '../game/toadas';
 import { COR_ESTILO, COR_HEROI, COR_RELIQUIA, Coreografia, figuraDaLuta } from './coreografia';
 import { Sequencia } from './Camara';
 import { Encruzilhada } from './Encruzilhada';
@@ -512,11 +515,12 @@ export function Cena() {
         if (!ouvindo) c3.monstroAtaca(grupo(), true);
       } else if (e.tipo === 'golpeDeRefrao') {
         const c = centro();
+        const toada = TOADA_POR_ID[e.id as ToadaId];
         const estilo = ESTILO_POR_ID[e.id as EstiloId];
         const reliquia = RELIQUIA_POR_ID[e.id as ReliquiaId];
-        const cor = reliquia ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
+        const cor = toada ? '#9ff0c8' : reliquia ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
         // o grupo inteiro só para os grandes; os outros são um baque com o nome da carta
-        if (estilo || e.id === 'unissono') c3.todosAtacam(grupo(), classes(), cor);
+        if (estilo || e.id === 'unissono' || e.id === 'valsa') c3.todosAtacam(grupo(), classes(), cor);
         else {
           c3.levar(12);
           c3.impacto(0.7);
@@ -524,7 +528,7 @@ export function Cena() {
           p.explosao(c.x, c.y, cor, 22, 1.5);
         }
         golpeForte.current = performance.now() + 300;
-        flutuarRef.current(reliquia?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
+        flutuarRef.current(e.id === 'valsa' ? 'Um, dois, três!' : toada?.nome ?? reliquia?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
         if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, estilo ? 'perfeito grito' : 'critico');
       } else if (e.tipo === 'porta') {
         clarear(0, 0.7);
@@ -759,6 +763,7 @@ export function Cena() {
       <Sinos />
       {!porta && <BotaoRefroes />}
       {!porta && !encruzilhada && <BotaoNovidade />}
+      {!porta && <ConviteDaCanja />}
       {baixa && <Habilidades colunas />}
     </div>
   );
@@ -879,6 +884,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
   const perguntando = perguntaAgora(estado) !== '';
   const total = luta ? tempoCamara(estado) : tempoChefe(estado);
   const proeza = proezaAtual(estado);
+  const toada = toadaAgora(estado);
   const chaves = camarasAbertas(estado) ? estado.camaras.chaves : 0;
   return (
     <div className="placar">
@@ -904,6 +910,11 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
               </span>
             )}
           </span>
+          {toada !== '' && !proeza && !sala && (
+            <span className={`andar-desafio andar-toada t-${toada}`}>
+              <Icone nome="tambor" tam={15} /> {TOADA_POR_ID[toada].nome}
+            </span>
+          )}
           {proeza && (
             <span className="andar-desafio andar-proeza">
               <Icone nome="medalha" tam={16} /> {proeza.texto}

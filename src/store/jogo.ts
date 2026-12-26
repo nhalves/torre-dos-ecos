@@ -36,7 +36,7 @@ import { comprarHeroiAteMarco, comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
-import { BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
+import { BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, TOADA_DOMINIO_MAX, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
@@ -51,8 +51,11 @@ import { comprarMetal } from '../game/metal';
 import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
+import { aceitarCanja, conviteDaCanja, terminarCanja } from '../game/canja';
+import { TOADA_POR_ID } from '../game/data/toadas';
+import { escolherToada, toadaSozinha } from '../game/toadas';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta } from '../game/types';
+import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta, ToadaId } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import { CENA_DA_VOLTA } from '../game/data/cenas-estrada';
@@ -64,7 +67,7 @@ import { baixarTexto, esquecerAntesDeImportar, gravarSave, guardarAntesDeImporta
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'estrada' | 'configuracoes' | 'dev';
+export type PainelAberto = 'toadas' | 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'estrada' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -169,6 +172,13 @@ interface StoreJogo {
   escolherSozinho: (estilo: EstiloId | '') => void;
   /** Relíquia com a ficha aberta; null mostra a estante. */
   reliquiaAberta: ReliquiaId | null;
+  escolherToada: (id: ToadaId) => void;
+  toadaSozinha: (sozinho: boolean) => void;
+  /** A luta espera enquanto a pessoa toca com um herói. */
+  emCanja: boolean;
+  /** Aceita o convite que está na tela e devolve quem convidou. */
+  aceitarCanja: () => HeroiId | null;
+  terminarCanja: (heroi: HeroiId, parte: number) => Extract<EventoJogo, { tipo: 'canja' }> | null;
   olharReliquia: (id: ReliquiaId | null) => void;
   verReliquia: (id: ReliquiaId) => void;
   levarReliquia: (id: ReliquiaId, sai?: ReliquiaId) => void;
@@ -482,6 +492,32 @@ export const useJogo = create<StoreJogo>((set, get) => {
     aplicar(r.estado, r.eventos);
     get().salvar();
   },
+  escolherToada: (id) => {
+    const r = escolherToada(get().estado, id);
+    if (r.estado === get().estado) return;
+    set({ painel: null });
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+  },
+  toadaSozinha: (sozinho) => {
+    aplicar(toadaSozinha(get().estado, sozinho));
+    get().salvar();
+  },
+  emCanja: false,
+  aceitarCanja: () => {
+    const { estado, painel, leitura, animandoPrestigio, ganhosOffline } = get();
+    const heroi = conviteDaCanja(estado);
+    if (!heroi || painel || leitura || animandoPrestigio || ganhosOffline) return null;
+    set({ emCanja: true });
+    aplicar(aceitarCanja(estado));
+    return heroi;
+  },
+  terminarCanja: (heroi, parte) => {
+    const r = terminarCanja(get().estado, heroi, parte);
+    aplicar(r.estado, r.eventos);
+    get().salvar();
+    return r.eventos.find((e) => e.tipo === 'canja') ?? null;
+  },
   reliquiaAberta: null,
   olharReliquia: (reliquiaAberta) => {
     if (get().guardado) return;
@@ -588,6 +624,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
       aoTerminarToque = () => {
         if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
         get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+        const { estado, leitura, painel } = get();
+        if (estado.toada.mesa.length > 0 && estado.toada.atual === '' && !leitura && !painel) get().abrirPainel('toadas');
         if (!gastarLiberado(antes)) get().avisar('Prêmio do Sino: o botão Gastar, na luta', 'raro', { icone: 'ouro' });
       };
     }, 1300);
@@ -785,7 +823,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (get().animandoPrestigio && !aoTerminarToque) return;
     // nas duas, uma janela aberta para o relógio
     const naCamara = antes.camaras.luta !== null || antes.tentativa !== null;
-    const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, naCamara && (saiu || camaraParada()));
+    const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, (naCamara && (saiu || camaraParada())) || get().emCanja);
     set({ estado: r.estado });
     processarEventos(r.eventos);
     avisarViradas(antes, r.estado);
@@ -912,6 +950,11 @@ function processarEventos(eventos: EventoJogo[]): void {
       continue;
     }
     if (e.tipo === 'encruzilhada') vibrarSeLigado([30, 50, 30]);
+    // depois do Sino as cartas se abrem sozinhas
+    if (e.tipo === 'toadaChegou' && !useJogo.getState().animandoPrestigio) avisar('Escolha a toada desta subida', 'raro', { icone: 'tambor' });
+    if (e.tipo === 'toada') avisar(e.sozinho ? `O grupo puxou ${TOADA_POR_ID[e.id].nome}` : `${TOADA_POR_ID[e.id].nome}: ${TOADA_POR_ID[e.id].jeito}`, 'bom', { icone: 'tambor' });
+    if (e.tipo === 'dominio') avisar(`Domínio de ${TOADA_POR_ID[e.id].nome}: ${e.nivel} de ${TOADA_DOMINIO_MAX}`, 'raro', { icone: 'tambor' });
+    if (e.tipo === 'canjaChegou') vibrarSeLigado([20, 60, 20]);
     if (e.tipo === 'premioDaPorta') {
       const { premio, nome } = PORTA_POR_ID[e.porta];
       const { valor } = e;

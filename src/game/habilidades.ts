@@ -59,7 +59,12 @@ import {
   TEMPO_CORRE_DANO,
   TROMBETA_DANO,
   VIDREIRA_ESTILHACO,
+  MARACATU_ATORDOA_S,
+  MARACATU_GOLPE_S,
+  MARACATU_RECARGA,
 } from './config';
+import { multCanja } from './canja';
+import { multToada, naToada } from './toadas';
 import { temCondicao } from './condicoes';
 import { classeDe, temClasse } from './classes';
 import { CLASSE_POR_ID } from './data/classes';
@@ -83,7 +88,7 @@ import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, multSono, naMare, 
 import { responderMania } from './manias';
 import { anotarProeza } from './proezas';
 import { perguntaAgora } from './teatro';
-import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId } from './types';
+import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId, ToadaId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel >= NIVEL_HABILIDADE;
@@ -138,7 +143,7 @@ export function dpsEfetivo(s: GameState): number {
   const rufar = (c.rufar > 0 ? (temClasse(s, 'capita') ? CAPITA_RUFAR : MULT_RUFAR) + CAIXA_RUFAR * instrumento(s, 'bruna') : 1) * (c.roda > 0 ? MULT_RODA : 1);
   // o DPS já traz o crítico médio; aqui ele vira crítico garantido
   const certeira = c.certeira > 0 ? (multCritico(s) + HARPA_CRITICO * instrumento(s, 'ravi')) / (1 + chanceCritico(s) * (multCritico(s) - 1)) : 1;
-  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s) * multPorta(s) * (1 + musicaAgora(s).dano);
+  return (calcularDPS(s, c.chefeTempoRestante !== null) * rufar * certeira + dpsDoEco(s)) * multAlvo(s) * (rondando(s) ? 1 + BONUS_RONDA : 1) * multRefroes(s) * multReliquias(s) * multPorta(s) * (1 + musicaAgora(s).dano) * multToada(s) * multCanja(s);
 }
 
 /** A porta desta parte da torre e o golpe próprio do guardião. */
@@ -182,7 +187,7 @@ export function cercado(s: GameState): boolean {
 }
 
 /** Um golpe que vale `segundos` do dano do grupo (rascunho mutável). Quem chama confere se a vida chegou a zero. */
-export function golpeDoGrupo(s: GameState, segundos: number, id: RefraoId | EstiloId | ReliquiaId, eventos: EventoJogo[]): number {
+export function golpeDoGrupo(s: GameState, segundos: number, id: RefraoId | EstiloId | ReliquiaId | ToadaId, eventos: EventoJogo[]): number {
   const dano = dpsEfetivo(s) * segundos;
   ferir(s, dano);
   eventos.push({ tipo: 'golpeDeRefrao', id, dano });
@@ -224,7 +229,7 @@ export function cortarGolpe(s: GameState, eventos: EventoJogo[], porque?: 'quiet
 
 /** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
 export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
-  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1);
+  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1) * (naToada(s, 'maracatu') ? MARACATU_RECARGA : 1);
 }
 
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. `reflexo`: é o do Avesso repetindo. */
@@ -281,6 +286,10 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   }
   eventos.push({ tipo: 'habilidade', id, dano, ...(reflexo && { reflexo }) });
   if (id !== 'lucia' && c.estilhaco > 0 && temReliquia(s, 'caco')) golpeDoGrupo(s, RELIQUIA_CACO_S, 'caco', eventos);
+  if (!reflexo && naToada(s, 'maracatu')) {
+    c.atordoado = Math.max(c.atordoado, MARACATU_ATORDOA_S);
+    golpeDoGrupo(s, MARACATU_GOLPE_S, 'maracatu', eventos);
+  }
   // o reflexo não começa dueto, não conta como solo e não é copiado
   if (reflexo) return;
   responderDueto(s, id, forca, eventos);
