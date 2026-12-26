@@ -1,0 +1,192 @@
+/* ---------- Toadas: a cor de cada ritmo ---------- */
+.t-valsa {
+  --toada: #f3a8cb;
+}
+
+.t-frevo {
+  --toada: #ff9a62;
+}
+
+.t-maracatu {
+  --toada: #c69cff;
+}
+
+.t-ciranda {
+  --toada: #7fcfff;
+}
+
+.t-baiao {
+  --toada: #cfe06c;
+}
+
+.t-choro {
+  --toada: #7fe0a4;
+}
+
+.toada-carta {
+  padding: 12px 14px 14px;
+  border-radius: 4px 22px 4px 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--toada) 20%, var(--fundo-3)), var(--fundo-3) 55%);
+}
+
+.toada-carta h3 {
+  margin: 0;
+  font: 600 31px/1 var(--titulo);
+  color: var(--toada);
+}
+
+.toada-carta p {
+  margin: 0;
+}
+
+.toada-carta .toada-ganha {
+  font-weight: 700;
+}
+
+.toada-carta .toada-custa {
+  margin-top: 2px;
+  color: var(--texto-2);
+}
+
+/* o compasso escrito: a altura é o peso do golpe */
+.toada-batida {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  align-items: end;
+  height: 34px;
+  margin: 10px 0 12px;
+  gap: 3px;
+}
+
+.toada-batida i {
+  height: calc(4px + var(--f) * 28px);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--toada) calc(18% + var(--f) * 82%), transparent);
+  transform-origin: 50% 100%;
+}
+
+.toada-batida.soando i {
+  animation: toada-passa 2.2s linear infinite;
+  animation-delay: calc(var(--i) / var(--n) * 2.2s - 2.2s);
+}
+
+@keyframes toada-passa {
+  0% {
+    filter: brightness(1.9);
+    transform: scaleY(1.18);
+  }
+  14%,
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+.toada-acoes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.toada-acoes .botao {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toada-subir {
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 4px 14px 4px 14px;
+  background: var(--toada);
+  color: #0a1a1d;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.toada-subir:active {
+  transform: scale(0.98);
+}
+
+.toada-dominio {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.toada-dominio b {
+  width: 14px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--toada);
+  opacity: 0.45;
+  transform: rotate(-20deg);
+}
+
+.toada-dominio .tem {
+  background: var(--toada);
+  opacity: 1;
+}
+
+.toada-caderno h3 {
+  margin: 0;
+  font: 600 24px/1.1 var(--titulo);
+}
+
+.toada-caderno ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toada-caderno li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.toada-caderno small {
+  margin-left: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.andar-toada {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: -2px;
+  color: var(--toada);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toada-batida.soando i {
+    animation: none;
+  }
+}
+
+.canja-amigos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.canja-amigos span {
+  display: grid;
+  justify-items: center;
+}
+
+.canja-amigos img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--fundo-3);
+}
+
+.canja-amigos b {
+  font-size: 15px;
+}

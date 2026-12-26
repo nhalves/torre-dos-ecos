@@ -1,4 +1,7 @@
-import { MANIA_A_CADA, MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO } from './config';
+import { MANIA_A_CADA, MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
+import { arrumarCanja } from './canja';
+import { TOADAS } from './data/toadas';
+import { arrumarToada } from './toadas';
 import { TEATRO_POR_PERGUNTA } from './data/teatro';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
@@ -215,6 +218,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'tocando' || chave === 'daCidade') return pautaValida(fonte) ?? [];
     if (chave === 'concertos') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= ANDAR_SAVE_MAX).slice(0, LISTA_SAVE_MAX);
     if (chave === 'proezasFeitas') return PROEZAS.map((p) => p.andar).filter((a) => fonte.includes(a));
+    if (chave === 'mesa') return TOADAS.map((t) => t.id).filter((id) => fonte.includes(id)).slice(0, TOADAS_NA_MESA);
     if (chave === 'despertos') return ESTILOS.map((x) => x.id).filter((id) => fonte.includes(id));
     if (chave === 'caminho') return fonte.slice(0, LISTA_SAVE_MAX).map((t) => (ehObjeto(t) && portaValida(t.porta) ? { porta: t.porta, premio: t.premio === true } : { porta: '', premio: false }));
     if (chave === 'oferta' && fonte.some(portaValida)) return fonte.length === 2 && fonte.every(portaValida) && fonte[0] !== fonte[1] ? fonte : [];
@@ -317,6 +321,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   29: (s) => s,
   // v31: acertos no anel da subida (só campo novo), e peças que passam do +30, que a versão anterior cortaria
   30: (s) => s,
+  // v32: toadas e canjas (só campos novos)
+  31: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -407,6 +413,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     const ref = estado.refroes;
     if (!ESTILOS.some((x) => x.id === ref.sozinho)) ref.sozinho = '';
     ref.oferta = ref.oferta.filter((id) => !ref.meus.includes(id));
+    arrumarToada(estado);
+    arrumarCanja(estado);
     const { portas, instrumentos } = estado;
     if (!TIPOS_PORTA.some((t) => t.id === portas.sozinho)) portas.sozinho = '';
     if (!portaValida(portas.ultima)) portas.ultima = '';

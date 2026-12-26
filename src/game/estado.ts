@@ -1,4 +1,4 @@
-import { HP_BASE_MONSTRO, MANIA_A_CADA, OURO_INICIAL, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE } from './config';
+import { HP_BASE_MONSTRO, MANIA_A_CADA, OURO_INICIAL, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, PRIMEIRO_SUMICO_S, REFRAO_UNISSONO_A_CADA_S, RELIQUIA_MUSICA_A_CADA_S, VERSAO_SAVE, CANJA_PRIMEIRA_S } from './config';
 import { CIDADES } from './data/cidades';
 import { IDS_CONSTRUCOES } from './data/construcoes';
 import { IDS_DESAFIOS } from './data/desafios';
@@ -6,7 +6,7 @@ import { IDS_DUETOS } from './data/duetos';
 import { IDS_HEROIS } from './data/herois';
 import { FRASES } from './data/frases';
 import { IDS_NOS_ECO } from './data/arvore';
-import type { Casa, CidadeId, Classes, Combate, ConstrucaoId, DesafioId, DuetoId, Estrada, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, Musica, NoEcoId, Portas, Praca, Refroes, Reliquias } from './types';
+import type { Casa, CidadeId, Classes, Combate, ConstrucaoId, DesafioId, DuetoId, Estrada, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, Musica, NoEcoId, Portas, Praca, Refroes, Reliquias, Canja, Toadas } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
   return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
@@ -156,6 +156,14 @@ export function combateInicial(): Combate {
   };
 }
 
+export function toadasIniciais(): Toadas {
+  return { atual: '', mesa: [], ultima: '', sozinho: false, conta: 0, dominio: { valsa: 0, frevo: 0, maracatu: 0, ciranda: 0, baiao: 0, choro: 0 } };
+}
+
+export function canjaInicial(): Canja {
+  return { espera: CANJA_PRIMEIRA_S, convite: 0, heroi: '', embalo: 0, forca: 0, niveis: recargasIniciais(), tocadas: 0 };
+}
+
 export function criarEstadoInicial(agora: number = Date.now()): GameState {
   return {
     ouro: OURO_INICIAL,
@@ -201,6 +209,8 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     proeza: { andar: 0, feito: 0, falhou: false },
     proezasFeitas: [],
     manias: { fujao: 0, casca: 0, ouvido: 0, alarme: 0 },
+    toada: toadasIniciais(),
+    canja: canjaInicial(),
     tentativa: null,
     estatisticas: {
       monstrosDerrotados: 0,

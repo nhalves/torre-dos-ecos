@@ -17,6 +17,7 @@ import { andarInicialRun, bonusDoAnel, ecosAoPrestigiar, ouroInicialRun, prestig
 import { gastarLiberado } from '../game/automatico';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
+import { EntradaToadas } from './Toadas';
 import type { NoEcoId } from '../game/types';
 import { listar } from '../idioma';
 import { useJogo } from '../store/jogo';
@@ -64,6 +65,7 @@ export function TelaSino() {
 
       {temEcos ? (
         <>
+          <EntradaToadas />
           <EntradaDesafios />
           <EntradaFundicao />
           {CAMINHOS.map((c) => (

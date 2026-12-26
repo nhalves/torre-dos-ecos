@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 31;
+export const VERSAO_SAVE = 32;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -624,3 +624,39 @@ export const NOME_MAX = 14;
 // ---- Conquistas (GDD §11) ----
 export const BONUS_POR_CONQUISTA = 0.01;
 export const NUM_MISSOES = 3;
+
+// ---- Toadas: o ritmo de cada subida, depois do primeiro Sino ----
+export const TOADAS_NA_MESA = 3;
+export const TOADA_DOMINIO_MAX = 5; // níveis de cada uma
+export const TOADA_DOMINIO_DANO = 0.02; // do grupo, por nível, para sempre
+export const TOADA_DOMINIO_PARTE = 0.8; // do recorde que a subida precisa alcançar para contar
+export const VALSA_A_CADA = 3; // acertos seguidos
+export const VALSA_GOLPE_S = 1.6; // do dano do grupo
+export const VALSA_DANO = 0.9;
+export const FREVO_DANO = 1.5; // contra monstros comuns
+export const FREVO_RELOGIO_S = 6; // a menos contra o chefe
+export const MARACATU_GOLPE_S = 6; // do dano do grupo, em cada habilidade
+export const MARACATU_ATORDOA_S = 1.5;
+export const MARACATU_RECARGA = 1.25; // tempo das habilidades
+export const CIRANDA_ESPERA_S = 5; // sem tocar no monstro
+export const CIRANDA_DANO = 1.35;
+export const CIRANDA_TOQUE = 0.5;
+export const BAIAO_A_CADA = 5; // monstros
+export const BAIAO_DANO = 0.9;
+export const CHORO_VEZES = 2; // canjas mais frequentes e com prêmio maior
+
+// ---- Canja: tocar uma frase junto com um herói ----
+export const ANDAR_CANJA = 12; // recorde que abre
+export const CANJA_PRIMEIRA_S = 20; // de luta, até a primeira de todas
+export const CANJA_A_CADA_S = 210; // de luta
+export const CANJA_CONVITE_S = 14; // quanto a nota fica na tela
+export const CANJA_MONSTROS = 15; // ouro da frase perfeita, em monstros do andar
+export const CANJA_DANO = 0.5; // a mais, no grupo, depois da frase perfeita
+export const CANJA_DANO_S = 30;
+export const CANJA_NIVEL_MAX = 3; // de cada herói
+export const CANJA_NIVEL_DANO = 0.01; // do grupo, por nível, para sempre
+export const CANJA_ESTRELAS = [0.4, 0.7, 0.9]; // parte da frase para cada estrela
+export const CANJA_JANELA_PERFEITA_S = 0.085;
+export const CANJA_JANELA_BOA_S = 0.18;
+export const CANJA_VALE_BOA = 0.7; // de uma nota perfeita
+export const CANJA_NOTA_FORA = 0.25; // perde quem toca onde não há nota

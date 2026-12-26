@@ -6,3 +6,4 @@ dev-dist
 dist-unico
 dist-itch
 *.zip
+*.tsbuildinfo

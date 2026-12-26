@@ -27,6 +27,7 @@ import { recomecarPortas } from './portas';
 import { recomecarRefroes } from './refroes';
 import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
+import { contarDominio, recomecarToada } from './toadas';
 import { finalVisto, proximaMeta } from './desafios';
 import { falaDoSino } from './sinos';
 import type { DesafioId, EventoJogo, GameState } from './types';
@@ -103,6 +104,7 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.ecos += ganho;
   s.estatisticas.ecosTotais += ganho;
   s.estatisticas.prestigios++;
+  contarDominio(s, eventos);
   s.desafio = desafio;
   voltarAoPe(s, agora);
   const antes = s.andarAtual;
@@ -127,6 +129,7 @@ export function voltarAoPe(s: GameState, agora: number): void {
   s.partituraRefeita = false;
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   recomecarRefroes(s);
+  recomecarToada(s);
   s.alemDoRecordeS = 0;
   s.acertosNaSubida = 0;
   recomecarPortas(s);

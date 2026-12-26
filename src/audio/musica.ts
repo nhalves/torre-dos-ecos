@@ -1,5 +1,6 @@
-import type { HeroiId } from '../game/types';
-import type { Harmonia } from './harmonia';
+import type { HeroiId, ToadaId } from '../game/types';
+import { BATIDAS } from './batidas';
+import { notaDoGrau, type Harmonia } from './harmonia';
 import { badalada, bigorna, coro, freq, gota, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
 
 /**
@@ -205,20 +206,27 @@ export interface EstadoMusical {
   regiao: number;
   chefe: boolean;
   andamento?: number; // na Relojoaria a música corre e se arrasta
+  toada?: ToadaId | ''; // o ritmo da subida
 }
 
 export type Canais = Record<HeroiId | 'fundo', AudioNode>;
 
 export function segundosPorPasso(m: EstadoMusical): number {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
-  return 60 / (a.bpm * (m.chefe ? 1.28 : 1) * (m.andamento ?? 1)) / 4;
+  return 60 / (a.bpm * (m.chefe ? (m.toada ? 1.16 : 1.28) : 1) * (m.andamento ?? 1) * (m.toada ? BATIDAS[m.toada].andamento : 1)) / 4;
 }
+
+/** Quantos passos o anel tem: na Valsa ele fecha a cada tempo. */
+export const passosDoAnel = (m: EstadoMusical): 4 | 8 => (m.toada ? BATIDAS[m.toada].anel : 8);
+
+export const passosDoCompasso = (m: EstadoMusical): number => (m.toada ? BATIDAS[m.toada].compasso : PASSOS_COMPASSO);
 
 /** O acorde que a trilha toca neste passo. */
 export function harmoniaDaRegiao(m: EstadoMusical, passo: number): Harmonia {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
-  const parteB = Math.floor(passo / PASSOS_POR_CICLO) % 4 >= 2;
-  return { tom: a.tom, escala: a.escala, grau: a.acordes[parteB ? 1 : 0][Math.floor((passo % PASSOS_POR_CICLO) / PASSOS_COMPASSO)] };
+  const ciclo = passosDoCompasso(m) * 4;
+  const parteB = Math.floor(passo / ciclo) % 4 >= 2; // A A B B
+  return { tom: a.tom, escala: a.escala, grau: a.acordes[parteB ? 1 : 0][Math.floor((passo % ciclo) / passosDoCompasso(m))] };
 }
 
 /** O que a luta acrescenta à música, em qualquer região: a sequência no anel enche o ritmo, e o chefe quase vencido acelera o tambor. */
@@ -229,8 +237,8 @@ export interface Embalo {
 export const EMBALO_CHOCALHO = 4;
 export const EMBALO_PALMAS = 8;
 
-export function agendarEmbalo(ctx: BaseAudioContext, c: Canais, e: Embalo, passo: number, t: number): void {
-  const p = passo % PASSOS_COMPASSO;
+/** `p` é o passo dentro do compasso. */
+export function agendarEmbalo(ctx: BaseAudioContext, c: Canais, e: Embalo, p: number, t: number): void {
   if (e.sequencia >= EMBALO_CHOCALHO && p % 2 === 0) sopro(ctx, c.fundo, t, p % 4 === 2 ? 0.11 : 0.05, 0.05, 7200, 5200, 'highpass');
   if (e.sequencia >= EMBALO_PALMAS && p % 8 === 4) for (const [q, v] of [[0, 0.16], [0.012, 0.13], [0.026, 0.2]]) sopro(ctx, c.fundo, t + q, v, 0.07, 1700, 1100);
   if (e.chefeNoFim && p % 2 === 0) tambor(ctx, c.fundo, t, p % 8 === 6 ? 0.42 : 0.2 + p * 0.008, 104);
@@ -239,35 +247,39 @@ export function agendarEmbalo(ctx: BaseAudioContext, c: Canais, e: Embalo, passo
 /** Agenda as notas de um passo da trilha. */
 export function agendarPasso(ctx: BaseAudioContext, c: Canais, m: EstadoMusical, passo: number, t: number): void {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
-  const noCiclo = passo % PASSOS_POR_CICLO;
-  const noCompasso = noCiclo % PASSOS_COMPASSO;
-  const parteB = Math.floor(passo / PASSOS_POR_CICLO) % 4 >= 2; // A A B B
-  const grauBase = a.acordes[parteB ? 1 : 0][Math.floor(noCiclo / PASSOS_COMPASSO)];
-  const nota = (grau: number, oitava = 0) => {
-    const g = grauBase + grau;
-    return a.tom + 12 * (Math.floor(g / 7) + oitava) + a.escala[((g % 7) + 7) % 7];
-  };
+  const batida = m.toada ? BATIDAS[m.toada] : null;
+  const compasso = passosDoCompasso(m);
+  const cicloReal = passo % (compasso * 4);
+  const noCompasso = cicloReal % compasso;
+  // em três tempos, cada compasso da região perde o último quarto
+  const noCiclo = Math.floor(cicloReal / compasso) * PASSOS_COMPASSO + noCompasso;
+  const parteB = Math.floor(passo / (compasso * 4)) % 4 >= 2; // A A B B
+  const h = harmoniaDaRegiao(m, passo);
+  const nota = (grau: number, oitava = 0) => notaDoGrau(h, grau) + 12 * oitava;
   const dp = segundosPorPasso(m);
 
   // fundo: um grave longo por compasso, sempre presente, e a cor do lugar
-  if (noCompasso === 0) orgao(ctx, c.fundo, nota(0, -1), t, dp * 15, 0.8);
-  a.cor(ctx, c.fundo, { t, dp, noCiclo, noCompasso, parteB, chefe: m.chefe, nota });
+  if (noCompasso === 0) orgao(ctx, c.fundo, nota(0, -1), t, dp * (compasso - 1), 0.8);
+  if (batida) batida.cor(ctx, c.fundo, { t, dp, passo: noCompasso, ciclo: cicloReal, nota });
+  else a.cor(ctx, c.fundo, { t, dp, noCiclo, noCompasso, parteB, chefe: m.chefe, nota });
 
   // Bruna, tambor (contra o chefe ele corre, e vira no fim da frase)
   const forca = a.tambor[noCompasso];
-  if (forca) tambor(ctx, c.bruna, t, forca);
+  const golpe = batida?.tambor[noCompasso];
+  if (golpe) tambor(ctx, c.bruna, t, golpe[0], golpe[1]);
+  else if (forca && !batida) tambor(ctx, c.bruna, t, forca);
   if (m.chefe && (noCompasso === 3 || noCompasso === 11 || noCompasso === 12)) tambor(ctx, c.bruna, t, 0.6, 82);
   if (noCiclo >= 60 && noCiclo % 2 === 0) tambor(ctx, c.bruna, t, 0.35 + (noCiclo - 60) * 0.1, 96);
 
   // Ravi, viola
-  if (noCiclo % 2 === 0) viola(ctx, c.ravi, nota(a.viola[(noCiclo / 2) % 8]), t, noCompasso === 0 ? 1 : 0.7);
+  if (noCiclo % 2 === 0) viola(ctx, c.ravi, nota((batida?.viola ?? a.viola)[(noCompasso / 2) % (batida?.viola ?? a.viola).length]), t, noCompasso === 0 ? 1 : 0.7);
 
   // Lúcia, harpa de vidro
   const v = a.vidro[noCiclo];
   if (v !== undefined) vidro(ctx, c.lucia, nota(v), t);
 
   // Tomé, órgão
-  if (noCompasso === 0) for (const g of [0, 2, 4]) orgao(ctx, c.tome, nota(g), t, dp * 15.5, 0.8);
+  if (noCompasso === 0) for (const g of [0, 2, 4]) orgao(ctx, c.tome, nota(g), t, dp * (compasso - 0.5), 0.8);
 
   // Kira, marimba
   const k = a.marimba[noCompasso];

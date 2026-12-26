@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 7.8. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 8.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -181,6 +181,31 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 | Feira | quer ouro | Dia de festa: 60% dos monstros aparecem dourados e pagam 12 vezes mais |
 
 As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](../src/game/data/refroes.ts).
+
+### 6.5.1 Toadas
+Abrem com o primeiro Sino. Em cada subida, três das seis vão à mesa, nunca a da subida anterior, e a pessoa fica com uma até o próximo Sino. Quem não escolhe sobe como antes. Com **O grupo escolhe sozinho**, vai a que ele menos domina.
+
+| Toada | Dá | Cobra |
+|---|---|---|
+| Valsa | O anel fecha a cada tempo. A cada 3 acertos seguidos, golpe de 1,6 s de dano do grupo | −10% de dano |
+| Frevo | +50% de dano em monstros comuns | Relógio dos chefes 6 s menor |
+| Maracatu | Cada habilidade atordoa por 1,5 s e dá um golpe de 6 s de dano | Habilidades 25% mais lentas para voltar |
+| Ciranda | +35% de dano depois de 5 s sem toque no monstro | Toques com metade do dano |
+| Baião | O quinto monstro de cada cinco vem dourado | −10% de dano |
+| Choro | Canjas duas vezes mais frequentes e com o dobro do prêmio | Nada, para quem toca as canjas |
+
+- **Música:** a toada troca a batida, o andamento e, na Valsa, o tamanho do compasso. A escala e os acordes continuam os da região. Com a sua música tocando, a batida entra por cima da pauta.
+- **Domínio:** tocar o Sino em 80% do recorde ou mais (e no andar 30 ou mais) dá uma marca na toada da subida. Até 5 por toada, cada uma vale +2% de dano para sempre, 60% no total.
+- Não valem em desafio, câmara, torre da semana nem com o jogo fechado. As marcas valem sempre, menos na torre da semana.
+
+### 6.5.2 Canjas
+Abrem no recorde 12. A primeira vem depois de 20 s de luta, e as outras a cada 210 s, fora dos chefes. O convite fica 14 s na tela; deixar passar não custa nada.
+
+- A luta para enquanto a pessoa toca uma frase de 48 passos em três cordas, no compasso da trilha. A frase fica mais cheia conforme a afinidade com o herói.
+- Nota a até 0,085 s vale inteira; a até 0,18 s, 70%. Toque fora de nota tira um quarto de nota.
+- **Prêmio, na proporção da frase:** ouro de até 15 monstros do andar e até +50% de dano por 30 s.
+- **Estrelas** com 40%, 70% e 90% da frase. Com duas ou mais, sobe a afinidade com o herói: até 3 por herói, +1% de dano para sempre cada, 18% no total.
+- Convida quem tem menos afinidade. Não há canja em câmara, encruzilhada ou torre da semana.
 
 ### 6.6 Volta ao chefe
 Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo sozinho quando o dano/s passa de `dano/s da derrota ÷ fração da vida tirada × 1,1`, ou depois de 120 s. Mudar de andar, parar a subida ou desligar a opção cancela.
@@ -437,7 +462,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 - **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
 - Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
 - Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem está em expedição segue viagem e entra quando voltar; quem já tinha chegado é recebido. Com Bruna fora, o primeiro herói da fila que ficou também começa no nível 1.
-- Mantém: Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
+- Mantém: domínio das toadas, afinidade das canjas, Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
 - **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
 
 | Caminho | Notas (custo base, máximo) | Solo (12 Ecos) |

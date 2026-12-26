@@ -69,7 +69,13 @@ import {
   VOLTA_CHEFE_S,
   VOLTA_FOLGA,
   VOLTA_PISO,
+  BAIAO_A_CADA,
+  CIRANDA_ESPERA_S,
+  CIRANDA_TOQUE,
+  VALSA_A_CADA,
+  VALSA_GOLPE_S,
 } from './config';
+import { naToada, vezDoDourado } from './toadas';
 import { conferirAmigos } from './amigos';
 import { temClasse } from './classes';
 import { temCondicao } from './condicoes';
@@ -111,7 +117,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   s.combate.hpMax = hp;
   s.combate.hp = hp;
   const chance = chefe ? 0 : chanceDourado(s);
-  s.combate.dourado = chance > 0 && rng() < chance;
+  s.combate.dourado = (chance > 0 && rng() < chance) || (!chefe && vezDoDourado(s));
   s.combate.golpeEm = chefe && encontraReflexo(s) ? REFLEXO_PRIMEIRO_GOLPE_S : PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
   s.combate.luta = 0;
   s.combate.provocado = 0;
@@ -198,6 +204,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   receberOuro(s, ouro, chefe, eventos);
   if (temReliquia(s, 'caderneta')) adiantarHabilidades(s, RELIQUIA_CADERNETA_S);
   s.estatisticas.monstrosDerrotados++;
+  if (!chefe && naToada(s, 'baiao')) s.toada.conta = (s.toada.conta + 1) % BAIAO_A_CADA;
   eventos.push({ tipo: 'abate', chefe, ouro });
   aoDerrotarInimigo(s, chefe, rng, eventos);
   if (chefe && temRefrao(s, 'caixinha')) aoDerrotarInimigo(s, true, rng, eventos);
@@ -425,6 +432,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (parado) trecho = Math.min(trecho, RELIQUIA_AMPULHETA_S - c.areia);
     trecho = Math.min(trecho, ateMudarRegra(s), ateOCompasso(s), ateResponder(s));
     if ((s.arvoreEcos.ronda > 0 || temRefrao(s, 'semPlateia')) && c.quieto < RONDA_ESPERA_S) trecho = Math.min(trecho, RONDA_ESPERA_S - c.quieto);
+    if (naToada(s, 'ciranda') && c.quieto < CIRANDA_ESPERA_S) trecho = Math.min(trecho, CIRANDA_ESPERA_S - c.quieto);
     if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
     if (chefe) trecho = Math.min(trecho, (c.chefeTempoRestante as number) / relogio, s.camaras.luta || parado || perguntaAgora(s) !== '' || c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
     const piso = pisoDaVida(s);
@@ -595,7 +603,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   const antes = estado.combate.sequencia;
   /** A sequência passou por um múltiplo de `n` (com Dois tempos ela anda de dois em dois). */
   const completou = (n: number) => ritmo === 'perfeito' && Math.floor(c.sequencia / n) > Math.floor(antes / n);
-  let dano = danoToque(s) * mult * multAlvo(s);
+  let dano = danoToque(s) * mult * multAlvo(s) * (naToada(s, 'ciranda') ? CIRANDA_TOQUE : 1);
   if (naPorta(s, 'sonolenta')) dano = Math.min(1, dano);
   if (ritmo === 'perfeito' && naPorta(s, 'espelhos')) {
     const golpe = dpsEfetivo(s) * PORTA_ESPELHO_S;
@@ -610,6 +618,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
   s.estatisticas.toques++;
   ferir(s, dano);
   if (folego) golpeDoGrupo(s, REFRAO_FOLEGO_S, 'folegoPreso', eventos);
+  if (naToada(s, 'valsa') && completou(VALSA_A_CADA)) golpeDoGrupo(s, VALSA_GOLPE_S, 'valsa', eventos);
   if (despertou(s, 'compasso') && completou(REFRAO_REGENCIA_A_CADA)) golpeDoGrupo(s, REFRAO_REGENCIA_S, 'compasso', eventos);
   if (ritmo === 'perfeito') {
     if (temRefrao(s, 'contratempo')) adiantarHabilidades(s, REFRAO_CONTRATEMPO_S);

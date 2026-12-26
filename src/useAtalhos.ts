@@ -12,6 +12,8 @@ import { estradaAberta } from './game/estrada';
 import { parado } from './store/guarda';
 import { useJogo } from './store/jogo';
 import { useNoite } from './store/noite';
+import { useCanja } from './store/canja';
+import { toadasAbertas } from './game/toadas';
 
 export const TECLAS_HABILIDADE: Record<HeroiId, string> = { bruna: 'Q', ravi: 'W', lucia: 'E', tome: 'Z', kira: 'X', icaro: 'C' };
 
@@ -31,6 +33,9 @@ export const ATALHOS: [string, string][] = [
   ['N', 'Negociar com a mercadora'],
   ['R', 'Abrir os refrões'],
   ['T', 'Abrir sua música'],
+  ['Y', 'Abrir as toadas'],
+  ['0', 'Dar canja'],
+  ['J, K, L, na canja', 'Tocar as cordas'],
   ['O', 'Abrir as encruzilhadas'],
   ['Setas ← e →', 'Escolher a porta da encruzilhada'],
   ['G', 'Abrir a estante de relíquias'],
@@ -55,7 +60,7 @@ export function useAtalhos(): void {
         useJogo.getState().fecharLeitura();
         return;
       }
-      if (useNoite.getState().noite || parado()) return;
+      if (useNoite.getState().noite || useCanja.getState().sessao || parado()) return;
       if (e.key === 'Escape' && useJogo.getState().ganhosOffline) {
         useJogo.getState().coletarOffline();
         return;
@@ -113,7 +118,10 @@ export function useAtalhos(): void {
         if (pracaAberta(jogo.estado)) jogo.abrirPraca();
       } else if (tecla === 'I') {
         if (estradaAberta(jogo.estado)) jogo.abrirPainel('estrada');
-      } else if (tecla === 'D') jogo.abrirPainel('diario');
+      } else if (tecla === 'Y') {
+        if (toadasAbertas(jogo.estado)) jogo.abrirPainel('toadas');
+      } else if (tecla === '0') useCanja.getState().comecar();
+      else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);
     window.addEventListener('pointerdown', aoTocar, true);

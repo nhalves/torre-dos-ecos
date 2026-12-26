@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { Cena } from './cena/Cena';
+import { PalcoDaCanja } from './cena/Canja';
 import { FaixaPauta } from './cena/FaixaPauta';
 import { Habilidades } from './cena/Habilidades';
 import { usePaisagemBaixa, useTelaEnorme, useTelaLarga } from './cena/hooks';
@@ -110,6 +111,7 @@ export default function App() {
           <BemVindo />
         </>
       )}
+      <PalcoDaCanja />
       <AnimacaoPrestigio />
       <AnimacaoFundicao />
       <SemGravar />

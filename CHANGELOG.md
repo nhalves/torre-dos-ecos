@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 8.0 · Cada subida, um ritmo
+Duas novidades que mudam como cada subida se joga, e as duas são música.
+
+- **Toadas:** depois do primeiro Sino, escolha um de três ritmos para a subida: valsa, frevo, maracatu, ciranda, baião ou choro. Cada um troca a música inteira e muda uma regra da luta. Dá para ouvir antes de escolher.
+- **Domínio:** tocar o Sino perto do seu recorde marca a toada, e cada marca vale **+2% de dano para sempre**.
+- **Canjas:** a partir do andar 12, um herói convida você para tocar uma frase com ele em três cordas. Rende ouro, até +50% de dano por 30 segundos e afinidade com o herói, que fica para sempre.
+- **Nada disso é obrigatório.** O convite some sozinho, a luta espera enquanto você toca, e o grupo pode escolher a toada por você.
+- No teclado, **Y** abre as toadas e **0** aceita a canja.
+
 ## 7.8 · Para não perder o fio
 Ficou mais fácil entender o jogo, e lembrar onde a história parou.
 

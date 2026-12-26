@@ -40,7 +40,7 @@ flowchart LR
 | `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, praça, mapa, Diário, estrada e a noite na cidade |
 | `src/praca/` | O que sai da praça: mensagem com o código, link de amigo, datas da semana e desenho do cartão |
 | `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
-| `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
+| `src/audio/` | Instrumentos, trilha de cada região, batida de cada toada (`batidas.ts`) e o relógio do compasso |
 | `src/assets/arte/` | Imagens geradas pelos scripts. Não editar à mão |
 | `scripts/` | Geradores de arte, de ícones e da versão em um arquivo só |
 | `docs/imagens/` | Capturas usadas na documentação. Não entram no jogo |

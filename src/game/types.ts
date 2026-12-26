@@ -447,6 +447,29 @@ export interface Proeza {
   falhou: boolean;
 }
 
+export type ToadaId = 'valsa' | 'frevo' | 'maracatu' | 'ciranda' | 'baiao' | 'choro';
+
+/** O ritmo de cada subida, escolhido depois do Sino. */
+export interface Toadas {
+  atual: ToadaId | ''; // vazio: ninguém escolheu, e a subida é a de sempre
+  mesa: ToadaId[]; // as três oferecidas
+  ultima: ToadaId | ''; // a da subida anterior não volta à mesa
+  sozinho: boolean; // o grupo escolhe
+  conta: number; // monstros vencidos no Baião
+  dominio: Record<ToadaId, number>;
+}
+
+/** Tocar uma frase junto com um herói. */
+export interface Canja {
+  espera: number; // segundos de luta até o próximo convite
+  convite: number; // segundos que a nota ainda fica na tela; 0 = não há convite
+  heroi: HeroiId | ''; // quem convida
+  embalo: number; // segundos do dano a mais
+  forca: number; // o dano a mais
+  niveis: Record<HeroiId, number>;
+  tocadas: number;
+}
+
 export interface GameState {
   ouro: number;
   ecos: number; // ecos na mão; os gastos estão na partitura
@@ -491,6 +514,8 @@ export interface GameState {
   proeza: Proeza;
   proezasFeitas: number[]; // andares
   manias: Record<ManiaId, number>; // quantas vezes cada uma já apareceu
+  toada: Toadas;
+  canja: Canja;
   tentativa: Tentativa | null;
   estatisticas: Estatisticas;
   configuracoes: Configuracoes;
@@ -540,7 +565,7 @@ export type EventoJogo =
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }
   | { tipo: 'despertou'; id: EstiloId }
-  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId; dano: number }
+  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId; dano: number }
   | { tipo: 'reliquia'; id: ReliquiaId } // o efeito dela acabou de acontecer
   | { tipo: 'porquinho'; ouro: number }
   | { tipo: 'reliquiaAchada'; id: ReliquiaId }
@@ -573,5 +598,10 @@ export type EventoJogo =
   | { tipo: 'mania'; id: ManiaId; fim: 'comecou' | 'bem' | 'mal' }
   | { tipo: 'proeza'; andar: number; ouro: number }
   | { tipo: 'proezaPerdida' }
+  | { tipo: 'toadaChegou' }
+  | { tipo: 'toada'; id: ToadaId; sozinho: boolean }
+  | { tipo: 'dominio'; id: ToadaId; nivel: number }
+  | { tipo: 'canjaChegou'; id: HeroiId }
+  | { tipo: 'canja'; id: HeroiId; estrelas: number; ouro: number; forca: number; segundos: number; nivel: number; subiu: boolean }
   | { tipo: 'conquista'; id: string }
   | { tipo: 'missao'; missao: Missao };

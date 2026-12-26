@@ -56,6 +56,8 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 | **9 regiões** | Do Porão Úmido à primeira manhã da torre, passando por uma relojoaria parada e um mar lá dentro, cada uma com cenário, trilha, monstros e uma regra própria de luta |
 | **4 manias e 20 proezas** | Monstros que pedem outra resposta e desafios curtos nos primeiros andares |
 | **24 refrões** | Seis vezes por subida você escolhe uma carta entre três, e ela muda uma regra até o próximo recomeço |
+| **6 toadas** | Depois do primeiro Sino, cada subida tem um ritmo à sua escolha, que troca a música e muda uma regra da luta |
+| **Canjas** | De vez em quando um herói convida você para tocar uma frase com ele, em três cordas |
 | **6 heróis, 12 classes** | Cada herói é promovido e escolhe entre um caminho para quem toca e outro para quem deixa o grupo lutar |
 | **6 duetos** | Golpes combinados que ficam mais afinados quanto mais você toca |
 | **40 monstros e 16 chefes** | Os chefes anunciam o golpe, e dá para interromper |
