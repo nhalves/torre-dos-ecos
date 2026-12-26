@@ -166,4 +166,4 @@ O código fica em português, e a frase em português é a chave da tradução.
 - Celular primeiro, em tela vertical de 360 a 430 px, com alvos de toque de 48 px ou mais e nada que dependa de passar o mouse.
 - O dourado é só para ouro e para o que dá para comprar agora.
 
-**itch.io.** O jogo também sai no itch.io, que não acompanha a `main`: a cada versão, gere o pacote com `node scripts/gerar-itch.mjs saida.zip` e troque o arquivo na página de lá. Esse pacote usa caminhos relativos e não tem a parte de instalar nem de abrir sem internet, porque o jogo roda dentro da página do itch.io. O progresso de lá é separado do progresso do endereço oficial.
+**itch.io.** O jogo também sai no itch.io, sempre uma versão atrás da `main`: quando uma versão nova entra no ar, o itch.io recebe a anterior. Gere o pacote no commit da versão anterior, com `node scripts/gerar-itch.mjs saida.zip`, e troque o arquivo na página de lá. Esse pacote usa caminhos relativos e não tem a parte de instalar nem de abrir sem internet, porque o jogo roda dentro da página do itch.io. O progresso de lá é separado do progresso do endereço oficial.
