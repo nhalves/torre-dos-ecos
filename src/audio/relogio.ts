@@ -40,6 +40,9 @@ export function progressoDoAnel(t: number): number {
   return d - Math.floor(d);
 }
 
+/** Quando o anel que está na tela começou a fechar. */
+export const aberturaDoAnel = (t: number): number => t - progressoDoAnel(t) * periodo;
+
 /** Quantas vezes o anel já fechou até o instante `t` (só a mudança do número importa). */
 export function numeroDoAnel(t: number): number {
   return Math.floor((t - ancora) / periodo);

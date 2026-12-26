@@ -1,4 +1,5 @@
 import type { HeroiId } from '../game/types';
+import type { Harmonia } from './harmonia';
 import { badalada, bigorna, coro, freq, gota, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
 
 /**
@@ -211,6 +212,28 @@ export type Canais = Record<HeroiId | 'fundo', AudioNode>;
 export function segundosPorPasso(m: EstadoMusical): number {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
   return 60 / (a.bpm * (m.chefe ? 1.28 : 1) * (m.andamento ?? 1)) / 4;
+}
+
+/** O acorde que a trilha toca neste passo. */
+export function harmoniaDaRegiao(m: EstadoMusical, passo: number): Harmonia {
+  const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
+  const parteB = Math.floor(passo / PASSOS_POR_CICLO) % 4 >= 2;
+  return { tom: a.tom, escala: a.escala, grau: a.acordes[parteB ? 1 : 0][Math.floor((passo % PASSOS_POR_CICLO) / PASSOS_COMPASSO)] };
+}
+
+/** O que a luta acrescenta à música, em qualquer região: a sequência no anel enche o ritmo, e o chefe quase vencido acelera o tambor. */
+export interface Embalo {
+  sequencia: number;
+  chefeNoFim: boolean;
+}
+export const EMBALO_CHOCALHO = 4;
+export const EMBALO_PALMAS = 8;
+
+export function agendarEmbalo(ctx: BaseAudioContext, c: Canais, e: Embalo, passo: number, t: number): void {
+  const p = passo % PASSOS_COMPASSO;
+  if (e.sequencia >= EMBALO_CHOCALHO && p % 2 === 0) sopro(ctx, c.fundo, t, p % 4 === 2 ? 0.11 : 0.05, 0.05, 7200, 5200, 'highpass');
+  if (e.sequencia >= EMBALO_PALMAS && p % 8 === 4) for (const [q, v] of [[0, 0.16], [0.012, 0.13], [0.026, 0.2]]) sopro(ctx, c.fundo, t + q, v, 0.07, 1700, 1100);
+  if (e.chefeNoFim && p % 2 === 0) tambor(ctx, c.fundo, t, p % 8 === 6 ? 0.42 : 0.2 + p * 0.008, 104);
 }
 
 /** Agenda as notas de um passo da trilha. */

@@ -244,6 +244,7 @@ export function Cena() {
     let inicioJanela = antes;
     let janelasLentas = 0;
     let proximoEco = 0;
+    let semDesenhar = 0;
     let proximoBote = antes / 1000 + 2.5;
     const proximoGolpe = {} as Record<HeroiId, number>;
     IDS_HEROIS.forEach((id, i) => (proximoGolpe[id] = antes / 1000 + 0.4 + i * 0.17));
@@ -289,7 +290,11 @@ export function Cena() {
           particulas.current?.golpe(x0 + (p.herois[id] + p.tamHeroi * 0.38) * e, y0 + (p.chao - p.tamHeroi * 0.9) * e, ax, ay, '#a8ecff', () => particulas.current?.explosao(ax, ay, '#a8ecff', 3, 0.4));
         }
       }
-      particulas.current?.quadro(dt);
+      // telas de 120 Hz não ganham nada com o dobro de desenhos, e no modo leve 30 por segundo bastam
+      semDesenhar += dt;
+      if (semDesenhar < (leveRef.current ? 0.03 : 0.0095)) return;
+      particulas.current?.quadro(semDesenhar);
+      semDesenhar = 0;
     };
     raf = requestAnimationFrame(quadro);
     return () => cancelAnimationFrame(raf);

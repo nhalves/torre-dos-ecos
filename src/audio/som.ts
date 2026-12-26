@@ -7,23 +7,18 @@ import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
 import { useJogo } from '../store/jogo';
-import { badalada, bigorna, coro, freq, marimba, sopro, tambor, trombeta, vidro, viola } from './instrumentos';
+import { atrasoDoSom } from './atraso';
+import { afinar, notaDoAcerto, type Harmonia } from './harmonia';
+import { badalada, bigorna, coro, freq, marimba as marimbaCrua, sopro, tambor, trombeta, vidro as vidroCru, viola as violaCrua } from './instrumentos';
+import { abafar, montarMesa, type Mesa } from './mesa';
 import { agoraS, mudarPeriodo, sincronizar } from './relogio';
 import { CAMARA_POR_PORTA } from '../game/data/camaras';
-import { agendarPasso, segundosPorPasso, type Canais, type EstadoMusical } from './musica';
-import { agendarMargem, agendarPauta, PASSOS_COMPASSO } from './pauta';
+import { agendarEmbalo, agendarPasso, harmoniaDaRegiao, segundosPorPasso, type EstadoMusical } from './musica';
+import { agendarMargem, agendarPauta, harmoniaDaPauta, PASSOS_COMPASSO } from './pauta';
 import { PAUTA_COMPASSOS } from '../game/config';
 import { useNoite } from '../store/noite';
 import { compassoLido } from '../game/estrada';
 import { andamentoDaPauta, musicaToca, proximaPauta } from '../game/pauta';
-
-interface Mesa {
-  ctx: AudioContext;
-  musica: GainNode;
-  efeitos: GainNode;
-  canais: Canais;
-  ganhos: Record<HeroiId, GainNode>;
-}
 
 let mesa: Mesa | null = null;
 let passo = 0;
@@ -33,68 +28,24 @@ let silencioAte = 0;
 let calado = false;
 const ultimoSom: Record<string, number> = {};
 
-/** Eco de caverna, criado na hora (sem arquivo). */
-function criarEco(ctx: AudioContext): ConvolverNode {
-  const n = Math.floor(ctx.sampleRate * 2.2);
-  const b = ctx.createBuffer(2, n, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) {
-    const d = b.getChannelData(c);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2;
-  }
-  const conv = ctx.createConvolver();
-  conv.buffer = b;
-  return conv;
+/** Os acordes já agendados, com a hora de cada um: a trilha anda um instante na frente do que se ouve. */
+const acordes: { em: number; h: Harmonia }[] = [{ em: 0, h: harmoniaDaPauta(0) }];
+
+function anotarAcorde(h: Harmonia, em: number): void {
+  acordes.push({ em, h });
+  while (acordes.length > 1 && acordes[1].em <= mesa!.ctx.currentTime) acordes.shift();
 }
 
-/** Último degrau da mesa: abaixa um pouco o som e arredonda os picos, para nunca passar do limite e chiar. */
-function criarTeto(ctx: AudioContext): GainNode {
-  const folga = ctx.createGain();
-  folga.gain.value = 0.35; // a curva vai de -2 a 2, então o volume fica em 0,7
-  const teto = ctx.createWaveShaper();
-  const n = 4097;
-  const curva = new Float32Array(n);
-  const joelho = 0.7;
-  const maximo = 0.98;
-  for (let i = 0; i < n; i++) {
-    const x = ((i / (n - 1)) * 2 - 1) * 2;
-    const a = Math.abs(x);
-    curva[i] = Math.sign(x) * (a <= joelho ? a : joelho + (maximo - joelho) * Math.tanh((a - joelho) / (maximo - joelho)));
-  }
-  teto.curve = curva;
-  folga.connect(teto).connect(ctx.destination);
-  return folga;
+function acordeSoando(): Harmonia {
+  const t = mesa!.ctx.currentTime;
+  return (acordes.findLast((a) => a.em <= t) ?? acordes[0]).h;
 }
 
-function montar(): Mesa {
-  const ctx = new AudioContext({ latencyHint: 'interactive' });
-  const saida = ctx.createDynamicsCompressor();
-  saida.threshold.value = -14;
-  saida.ratio.value = 5;
-  saida.connect(criarTeto(ctx));
-  const musica = ctx.createGain();
-  const efeitos = ctx.createGain();
-  musica.connect(saida);
-  efeitos.connect(saida);
-  const eco = criarEco(ctx);
-  const envio = ctx.createGain();
-  envio.gain.value = 0.32;
-  musica.connect(envio);
-  efeitos.connect(envio);
-  envio.connect(eco).connect(saida);
-  const canais = {} as Canais;
-  const ganhos = {} as Record<HeroiId, GainNode>;
-  for (const id of IDS_HEROIS) {
-    const g = ctx.createGain();
-    g.gain.value = 0;
-    g.connect(musica);
-    canais[id] = ganhos[id] = g;
-  }
-  const fundo = ctx.createGain();
-  fundo.gain.value = 0.9;
-  fundo.connect(musica);
-  canais.fundo = fundo;
-  return { ctx, musica, efeitos, canais, ganhos };
-}
+// Nos efeitos, estes três sempre caem na escala da região: fora dela brigariam com a música.
+type Tocada = [ctx: AudioContext, d: AudioNode, midi: number, t: number, vol?: number, dur?: number];
+const vidro = (...[ctx, d, midi, ...resto]: Tocada) => vidroCru(ctx, d, afinar(acordeSoando(), midi), ...resto);
+const marimba = (...[ctx, d, midi, t, vol]: Tocada) => marimbaCrua(ctx, d, afinar(acordeSoando(), midi), t, vol);
+const viola = (...[ctx, d, midi, t, vol]: Tocada) => violaCrua(ctx, d, afinar(acordeSoando(), midi), t, vol);
 
 /** Cada câmara toca a música de uma região, no andamento de chefe. */
 function musicaDaLuta(s: GameState): EstadoMusical {
@@ -110,20 +61,35 @@ export function calar(sim: boolean): void {
   acompanharJogo(useJogo.getState().estado);
 }
 
+/** Só mexe no volume quando ele muda: esta conta roda várias vezes por segundo. */
+const alvos = new WeakMap<AudioParam, number>();
+function levarAte(p: AudioParam, valor: number, t: number, demora: number): void {
+  if (alvos.get(p) === valor) return;
+  alvos.set(p, valor);
+  p.setTargetAtTime(valor, t, demora);
+}
+
 /** Cada herói novo entra na música com calma. */
 function acompanharJogo(s: GameState): void {
   if (!mesa) return;
   const { ctx, musica, efeitos, ganhos } = mesa;
   const t = ctx.currentTime;
-  // o andamento só vira quando o anel fecha, para ele nunca dar um salto
-  musical = { ...musicaDaLuta(s), andamento: musical.andamento };
   const c = s.configuracoes;
   // um golpe que pede silêncio abaixa a música: dá para ouvir que é hora de parar
   const { noite } = useNoite.getState();
   const quieto = !noite && pedeSilencio(s) ? 0.2 : 1;
-  musica.gain.setTargetAtTime(calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
-  efeitos.gain.setTargetAtTime(calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
-  for (const id of IDS_HEROIS) ganhos[id].gain.setTargetAtTime(ensaio || (noite ? noite.trio.includes(id) : lutando(s, id)) ? 1 : 0, t, ensaio || noite ? 0.05 : 0.8);
+  levarAte(musica.gain, calado || t < silencioAte ? 0 : c.volumeMusica * 0.55 * quieto, t, calado ? 0.9 : t < silencioAte ? 0.05 : 0.25);
+  levarAte(efeitos.gain, calado ? 0 : c.volumeEfeitos * 0.7, t, calado ? 0.3 : 0.05);
+  for (const id of IDS_HEROIS) levarAte(ganhos[id].gain, ensaio || (noite ? noite.trio.includes(id) : lutando(s, id)) ? 1 : 0, t, ensaio || noite ? 0.05 : 0.8);
+}
+
+/** Sem volume nenhum, o som dorme e não gasta bateria. O ensaio conta o tempo por ele, então segue acordado. */
+const mudo = (s: GameState): boolean => s.configuracoes.volumeMusica <= 0 && s.configuracoes.volumeEfeitos <= 0 && !ensaio;
+
+/** O que a luta acrescenta à trilha. */
+function embalo(s: GameState) {
+  const c = s.combate;
+  return { sequencia: c.sequencia, chefeNoFim: c.chefeTempoRestante !== null && c.espera <= 0 && c.hpMax > 0 && c.hp / c.hpMax < 0.25 };
 }
 
 /** O anel fecha a cada meio compasso, junto com as batidas fortes do tambor. */
@@ -162,8 +128,8 @@ const agendados: { indice: number; em: number }[] = [];
 
 /** Toca uma pauta inteira do começo, sem mexer na luta. `null` volta para a música dela. */
 export function ensaiar(casas: readonly Casa[] | null, voz: Voz = 'grupo'): void {
-  acordar();
   ensaio = casas && { casas: [...casas], ouvindo: 0, voz };
+  acordar();
   agendados.length = 0;
   passoPauta = 0;
   if (mesa) proximo = Math.max(proximo, mesa.ctx.currentTime + 0.05);
@@ -203,6 +169,8 @@ function passoDaPauta(s: GameState, f: NonNullable<ReturnType<typeof fonte>>, m:
   const indice = Math.floor(passoPauta / PASSOS_COMPASSO);
   const casa = f.casas[indice] ?? '';
   if (ensaio && passoPauta % PASSOS_COMPASSO === 0) agendados.push({ indice, em: proximo });
+  if (passoPauta % PASSOS_COMPASSO === 0) anotarAcorde(harmoniaDaPauta(indice), proximo);
+  if (s.configuracoes.volumeMusica > 0 && !ensaio && !naCidade) agendarEmbalo(m.ctx, m.canais, embalo(s), passoPauta, proximo);
   if (s.configuracoes.volumeMusica > 0 && ensaio?.voz === 'margem') agendarMargem(m.ctx, m.canais, casa, indice, passoPauta % PASSOS_COMPASSO, proximo, dp);
   else if (s.configuracoes.volumeMusica > 0) agendarPauta(m.ctx, m.canais, { casa, indice, chefe: naCidade || (!ensaio && s.combate.chefeTempoRestante !== null), nivel: casa === '' ? 0 : naCidade ? 1 : s.musica.frases[casa] }, passoPauta % PASSOS_COMPASSO, proximo, dp);
   // o ensaio pode ter mais de uma página
@@ -210,9 +178,19 @@ function passoDaPauta(s: GameState, f: NonNullable<ReturnType<typeof fonte>>, m:
   return dp;
 }
 
+let pediuSom = -9;
+
 function agendar(): void {
   const s = useJogo.getState().estado;
   const daPauta = fonte(s);
+  if (mesa && document.visibilityState === 'visible') {
+    if (mudo(s)) {
+      if (mesa.ctx.state === 'running') void mesa.ctx.suspend().catch(() => {});
+    } else if (mesa.ctx.state === 'suspended' && agoraS() - pediuSom > 1) {
+      pediuSom = agoraS();
+      void mesa.ctx.resume().catch(() => {});
+    }
+  }
   if (!mesa || mesa.ctx.state !== 'running') {
     // sem som o anel continua, no mesmo andamento
     mudarPeriodo((daPauta ? 1 / (daPauta.andamento * PASSOS_COMPASSO) : segundosPorPasso(musicaDaLuta(s))) * PASSOS_DO_ANEL);
@@ -228,22 +206,31 @@ function agendar(): void {
     }
     if (dp === 0) return;
     const faltam = (PASSOS_DO_ANEL - (passoPauta % PASSOS_DO_ANEL)) % PASSOS_DO_ANEL;
-    sincronizar(agoraS() + proximo + faltam * dp - mesa.ctx.currentTime + (mesa.ctx.outputLatency || 0), dp * PASSOS_DO_ANEL);
+    sincronizar(agoraS() + proximo + faltam * dp - mesa.ctx.currentTime + (mesa.ctx.outputLatency || 0) + atrasoDoSom(), dp * PASSOS_DO_ANEL);
+    musical = musicaDaLuta(s);
     passo = passoPauta; // ao sair da pauta a trilha da região começa junto com o anel
     return;
   }
   const { ctx, canais } = mesa;
   if (proximo < ctx.currentTime - 0.5) proximo = ctx.currentTime + 0.05; // voltou de uma pausa
-  const { andamento } = musicaDaLuta(s);
+  const nova = musicaDaLuta(s);
   while (proximo < ctx.currentTime + 0.25) {
-    if (passo % PASSOS_DO_ANEL === 0) musical.andamento = andamento;
-    if (s.configuracoes.volumeMusica > 0) agendarPasso(ctx, canais, musical, passo, proximo);
+    if (passo % PASSOS_DO_ANEL === 0) {
+      // música nova e andamento novo esperam o anel fechar: nem ele salta, nem a frase se corta no meio
+      if (nova.regiao !== musical.regiao || nova.chefe !== musical.chefe) passo = 0;
+      musical = nova;
+    }
+    if (passo % PASSOS_COMPASSO === 0) anotarAcorde(harmoniaDaRegiao(musical, passo), proximo);
+    if (s.configuracoes.volumeMusica > 0) {
+      agendarPasso(ctx, canais, musical, passo, proximo);
+      agendarEmbalo(ctx, canais, embalo(s), passo, proximo);
+    }
     proximo += segundosPorPasso(musical);
     passo++;
   }
   const dp = segundosPorPasso(musical);
   const faltam = (PASSOS_DO_ANEL - (passo % PASSOS_DO_ANEL)) % PASSOS_DO_ANEL;
-  sincronizar(agoraS() + proximo + faltam * dp - ctx.currentTime + (ctx.outputLatency || 0), dp * PASSOS_DO_ANEL);
+  sincronizar(agoraS() + proximo + faltam * dp - ctx.currentTime + (ctx.outputLatency || 0) + atrasoDoSom(), dp * PASSOS_DO_ANEL);
 }
 
 /** Evita que dezenas de abates por segundo virem barulho. */
@@ -260,9 +247,9 @@ function apresentar(ctx: AudioContext, d: AudioNode, id: HeroiId, t: number, pas
     const q = t + i * passoS;
     if (id === 'ravi') viola(ctx, d, n, q, 1.1);
     else if (id === 'lucia') vidro(ctx, d, n + 12, q, 1.6);
-    else if (id === 'tome') badalada(ctx, d, q, freq(n), 0.3, 1.6);
+    else if (id === 'tome') badalada(ctx, d, q, freq(afinar(acordeSoando(), n)), 0.3, 1.6);
     else if (id === 'kira') marimba(ctx, d, n + 12, q, 1.3);
-    else if (id === 'icaro') trombeta(ctx, d, n, q, i === 3 ? 0.7 : 0.12, 1.4);
+    else if (id === 'icaro') trombeta(ctx, d, afinar(acordeSoando(), n), q, i === 3 ? 0.7 : 0.12, 1.4);
     else tambor(ctx, d, q, 0.9);
   });
 }
@@ -274,17 +261,22 @@ function aplaudir(ctx: AudioContext, d: AudioNode, t: number, quantas: number, s
   }
 }
 
+/** Momentos que pedem a frente: a música recua um instante. */
+const GRANDES = new Set<EventoCena['tipo']>(['golpeAnunciado', 'golpeAcertou', 'golpeInterrompido', 'golpeCamara', 'dueto', 'despertou', 'chefeEntrou', 'chefeFalhou', 'camaraVencida', 'camaraPerdida', 'instrumento', 'reflexo', 'reliquiaAchada', 'rachadura', 'promoveu']);
+
 function tocarEfeito(e: EventoCena): void {
   if (!mesa || mesa.ctx.state !== 'running' || useJogo.getState().estado.configuracoes.volumeEfeitos <= 0) return;
   // em outra cidade não se ouve a torre
   if (useNoite.getState().noite && e.tipo !== 'palma' && e.tipo !== 'rua') return;
   const { ctx, efeitos: d } = mesa;
   const t = ctx.currentTime;
+  if (e.tipo === 'abate' && e.chefe) abafar(mesa, t, 0.9);
+  else if (GRANDES.has(e.tipo)) abafar(mesa, t);
   switch (e.tipo) {
     case 'toque':
       if (e.ritmo === 'perfeito') {
-        // cada acerto seguido sobe um degrau
-        const nota = 69 + [0, 2, 5, 7, 9, 12, 14, 17][Math.min(7, Math.max(0, e.sequencia - 1))];
+        // cada acerto seguido sobe um degrau do acorde
+        const nota = notaDoAcerto(acordeSoando(), e.sequencia);
         tambor(ctx, d, t, 1, 74);
         vidro(ctx, d, nota, t, 1.7, 0.9);
         marimba(ctx, d, nota, t, 0.9);
@@ -612,15 +604,28 @@ function tocarEfeito(e: EventoCena): void {
 }
 
 function acordar(): void {
+  const s = useJogo.getState().estado;
+  if (mudo(s)) return;
   if (!mesa) {
     try {
-      mesa = montar();
+      mesa = montarMesa(new AudioContext({ latencyHint: 'interactive' }));
     } catch {
       return; // navegador sem Web Audio: o jogo segue mudo
     }
     proximo = mesa.ctx.currentTime + 0.1;
+    musical = musicaDaLuta(s);
+    acompanharJogo(s);
   }
   if (mesa.ctx.state !== 'running' && document.visibilityState === 'visible') void mesa.ctx.resume().catch(() => {});
+}
+
+/** Batidas secas e regulares, para medir o atraso do fone. Devolve a hora da primeira, no relógio da página. */
+export function baterParaMedir(quantas: number, intervalo: number): number | null {
+  if (!mesa || mesa.ctx.state !== 'running') return null;
+  const { ctx } = mesa;
+  const t = ctx.currentTime + 1.5; // a música some antes
+  for (let i = 0; i < quantas; i++) bigorna(ctx, ctx.destination, t + i * intervalo, 1.6, 1240);
+  return agoraS() + t - ctx.currentTime + (ctx.outputLatency || 0);
 }
 
 /** Liga o som no primeiro toque (os navegadores não deixam antes disso). */
@@ -629,7 +634,7 @@ export function iniciarSom(): void {
   document.addEventListener('visibilitychange', () => {
     if (!mesa) return;
     if (document.visibilityState === 'hidden') void mesa.ctx.suspend().catch(() => {});
-    else void mesa.ctx.resume().catch(() => {});
+    else if (!mudo(useJogo.getState().estado)) void mesa.ctx.resume().catch(() => {});
   });
   window.setInterval(agendar, 60);
   ouvir(tocarEfeito);

@@ -2,6 +2,16 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.7 · No tom
+O som acompanha a luta de perto, e o jogo pesa menos.
+
+- **Os golpes soam no tom da música** de cada região, e acertos seguidos no anel sobem pelas notas do acorde que está tocando.
+- **A sequência no anel enche o ritmo:** chocalho a partir de 4 acertos, palmas a partir de 8. O tambor acelera quando o chefe está quase caindo.
+- O tambor se ouve melhor no alto-falante do celular, os instrumentos se espalham entre os dois lados do fone, e a música abre espaço para os golpes grandes.
+- **Usa fone sem fio?** Em Configurações, **Ajustar para fone sem fio** mede o atraso com 8 toques, e o anel volta a bater com o som.
+- **O anel não engasga** quando a luta pesa, e a Mochila cheia ficou bem mais leve.
+- Na primeira visita, o jogo já baixa enquanto você escolhe a língua.
+
 ## 7.6 · Sobe enquanto você descansa
 A torre anda mesmo quando você não está.
 

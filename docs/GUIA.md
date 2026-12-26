@@ -553,6 +553,9 @@ Suba os heróis, equipe os melhores itens e guarde uma habilidade para interromp
 **Dá para jogar sem som?**
 Dá. O anel segue no mesmo andamento com a música desligada.
 
+**O anel fecha antes da batida no meu fone sem fio.**
+Fone sem fio atrasa o som. Em Configurações, **Ajustar para fone sem fio** pede oito toques junto com a batida e acerta a diferença. Vale só para aquele aparelho.
+
 **O jogo está pesado ou esquentando o celular.**
 Em Configurações, mude os efeitos visuais para **Leve**.
 

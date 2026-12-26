@@ -14,8 +14,9 @@ import { atualizarJogo, instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, 
 import { useJogo } from '../../store/jogo';
 import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
+import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '7.6';
+export const VERSAO_JOGO = '7.7';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },
@@ -148,6 +149,7 @@ export function PainelConfiguracoes() {
         <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />
         <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
       </div>
+      <AjusteDoSom />
 
       <h3 className="subtitulo">Tela</h3>
       <Alternar rotulo="Texto maior" descricao="Aumenta as letras das telas, dos painéis e dos avisos neste aparelho" ligado={prefs.textoGrande} aoMudar={() => mudarPreferencias({ textoGrande: !prefs.textoGrande })} />
