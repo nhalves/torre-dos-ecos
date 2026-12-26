@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import { SEM_LINKS } from '../loja';
 import { baixarSaveGuardado, voltarACopia } from '../store/persistencia';
 
 /** Se a tela quebrar, a pessoa vê o que fazer em vez de uma página vazia. O save fica como estava. */
@@ -24,9 +25,11 @@ export class TelaDeErro extends Component<{ children: ReactNode }, { quebrou: bo
         <button className="botao botao-sec" disabled={this.state.semCopia} onClick={() => (voltarACopia() ? location.reload() : this.setState({ semCopia: true }))}>
           {this.state.semCopia ? 'Nenhuma cópia para usar' : 'Voltar à última cópia do dia'}
         </button>
-        <a href="https://github.com/nhalves/torre-dos-ecos/issues" target="_blank" rel="noopener noreferrer">
-          Contar o que aconteceu
-        </a>
+        {!SEM_LINKS && (
+          <a href="https://github.com/nhalves/torre-dos-ecos/issues" target="_blank" rel="noopener noreferrer">
+            Contar o que aconteceu
+          </a>
+        )}
       </div>
     );
   }

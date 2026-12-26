@@ -2135,6 +2135,7 @@
  "muda em {0} h": "changes in {0} h",
  "muda em {0} {1}": "changes in {0} {1}",
  "Meu grupo já subiu até o andar {0} da Torre dos Ecos. Abra o link e o meu eco luta do seu lado:\n{1}#{2}\n\nJá joga? Copie esta mensagem e cole em Praça, Amigos.": "My party has climbed to floor {0} in Belfry of Echoes. Open the link and my echo will fight by your side:\n{1}#{2}\n\nAlready playing? Copy this message and paste it in Square, Friends.",
+ "Meu grupo já subiu até o andar {0} da Torre dos Ecos. Copie esta mensagem, cole em Praça, Amigos, e o meu eco luta do seu lado.\n#{1}": "My party has climbed to floor {0} in Belfry of Echoes. Copy this message, paste it in Square, Friends, and my echo will fight by your side.\n#{1}",
  "1 chave": "1 key",
  "{0} chaves": "{0} keys",
  "As três portas abrem quando o grupo chegar ao andar {0}.": "The three doors open when your party reaches floor {0}.",

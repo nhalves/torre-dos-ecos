@@ -1,3 +1,4 @@
+import { SEM_LINKS } from '../loja';
 import { useEffect, useSyncExternalStore } from 'react';
 import { usePreferencias } from '../store/preferencias';
 
@@ -30,7 +31,7 @@ export function useTelaAcesa(): void {
   }, [quer]);
 }
 
-export const PODE_ENCHER = document.fullscreenEnabled === true;
+export const PODE_ENCHER = document.fullscreenEnabled === true && !SEM_LINKS;
 
 export function useTelaCheia(): boolean {
   return useSyncExternalStore(

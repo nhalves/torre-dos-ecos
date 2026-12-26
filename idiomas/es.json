@@ -2135,6 +2135,7 @@
  "muda em {0} h": "cambia en {0} h",
  "muda em {0} {1}": "cambia en {0} {1}",
  "Meu grupo já subiu até o andar {0} da Torre dos Ecos. Abra o link e o meu eco luta do seu lado:\n{1}#{2}\n\nJá joga? Copie esta mensagem e cole em Praça, Amigos.": "Mi grupo ya subió hasta el piso {0} de la Torre de los Ecos. Abre el enlace y mi eco lucha a tu lado:\n{1}#{2}\n\n¿Ya juegas? Copia este mensaje y pégalo en Plaza, Amigos.",
+ "Meu grupo já subiu até o andar {0} da Torre dos Ecos. Copie esta mensagem, cole em Praça, Amigos, e o meu eco luta do seu lado.\n#{1}": "Mi grupo ya subió hasta el piso {0} de la Torre de los Ecos. Copia este mensaje, pégalo en Plaza, Amigos, y mi eco lucha a tu lado.\n#{1}",
  "1 chave": "1 llave",
  "{0} chaves": "{0} llaves",
  "As três portas abrem quando o grupo chegar ao andar {0}.": "Las tres puertas se abren cuando el grupo llegue al piso {0}.",

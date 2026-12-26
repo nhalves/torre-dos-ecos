@@ -1,4 +1,5 @@
 import { lerCodigo } from '../game/amigos';
+import { SEM_LINKS } from '../loja';
 import { useJogo } from '../store/jogo';
 
 export const ENDERECO = 'https://nhalves.github.io/torre-dos-ecos/';
@@ -26,6 +27,7 @@ export async function mandarTexto(text: string): Promise<Envio> {
 
 /** A mensagem inteira pode ser colada na praça: o código é achado dentro dela. */
 export function mensagemDoEco(codigo: string, andar: number): string {
+  if (SEM_LINKS) return `Meu grupo já subiu até o andar ${andar} da Torre dos Ecos. Copie esta mensagem, cole em Praça, Amigos, e o meu eco luta do seu lado.\n#${codigo}`;
   return `Meu grupo já subiu até o andar ${andar} da Torre dos Ecos. Abra o link e o meu eco luta do seu lado:\n${ENDERECO}#${codigo}\n\nJá joga? Copie esta mensagem e cole em Praça, Amigos.`;
 }
 

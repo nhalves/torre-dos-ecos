@@ -1,5 +1,6 @@
 // Gera o pacote do itch.io: o mesmo jogo, com caminhos relativos e sem a parte de instalar.
 // Uso: node scripts/gerar-itch.mjs [saida.zip]
+// Para o CrazyGames, sem links para fora: VITE_SEM_LINKS=1 node scripts/gerar-itch.mjs [saida.zip]
 import { execFileSync, execSync } from 'node:child_process';
 import { readdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -4,6 +4,7 @@ import { BaixarBackup } from '../../components/Backup';
 import { CopiasDoSave } from '../../components/CopiasDoSave';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
+import { SEM_LINKS } from '../../loja';
 import { alternarTelaCheia, PODE_ACENDER, PODE_ENCHER, useTelaCheia } from '../../components/tela';
 import { useEffect, useState } from 'react';
 import { gastarLiberado } from '../../game/automatico';
@@ -79,6 +80,7 @@ function AjudarNoTeste() {
       () => avisar('Não deu para copiar aqui.', 'ruim'),
     );
   };
+  if (SEM_LINKS) return null;
   return (
     <>
       <h3 className="subtitulo">Ajudar no teste</h3>

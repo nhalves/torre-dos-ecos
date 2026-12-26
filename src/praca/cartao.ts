@@ -1,4 +1,5 @@
 // Desenha o cartão da subida: uma imagem para mandar, feita só com a arte do próprio jogo.
+import { SEM_LINKS } from '../loja';
 import { arte } from '../arte';
 import { nomeDaArte } from '../components/Retrato';
 import { ICONES, type NomeIcone } from '../game/data/icones';
@@ -153,7 +154,7 @@ export async function desenharCartao(s: GameState, tipo: TipoCartao, semana: num
   c.textAlign = 'right';
   c.fillStyle = '#9ff0c8';
   c.font = `700 30px ${CORPO}`;
-  c.fillText('nhalves.github.io/torre-dos-ecos', W - 60, 1304);
+  if (!SEM_LINKS) c.fillText('nhalves.github.io/torre-dos-ecos', W - 60, 1304);
   return tela.toDataURL('image/jpeg', 0.9);
 }
 
