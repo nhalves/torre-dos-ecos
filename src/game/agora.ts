@@ -153,11 +153,14 @@ const NOVIDADES: (Novidade & { andar: number; semPrazo?: boolean; usada: (s: Gam
   ...CIDADES.map((c) => ({ id: 'estrada' as const, icone: 'estrada' as const, nome: 'A estrada', andar: andarDaCidade(c.id), usada: (s: GameState) => cidadeEsperando(s)?.id !== c.id })),
 ];
 
+// sempre o mesmo objeto: a tela compara por referência, e um novo a cada leitura a faria redesenhar sem parar
+const ESCOLHA_DA_TOADA: Novidade = { id: 'toada', icone: 'tambor', nome: 'Toada' };
+
 /** O que abriu há pouco e a pessoa ainda não experimentou: vira um botão na luta. A mais nova primeiro. */
 export function novidadeNaTela(s: GameState): Novidade | null {
   if (s.tentativa || s.camaras.luta) return null;
   // a escolha da subida passa na frente do resto
-  if (s.toada.mesa.length > 0) return { id: 'toada', icone: 'tambor', nome: 'Toada' };
+  if (s.toada.mesa.length > 0) return ESCOLHA_DA_TOADA;
   const recorde = recordeDe(s);
   const cabem = NOVIDADES.filter((n) => recorde >= n.andar && (n.semPrazo || recorde - n.andar <= NOVIDADE_ANDARES) && !n.usada(s));
   return cabem.at(-1) ?? null;

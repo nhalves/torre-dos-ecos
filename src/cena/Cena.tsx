@@ -904,17 +904,17 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
           <span className="andar-numero">{parado ? 'Encruzilhada' : `Andar ${andarAtual}`}</span>
           <span className="andar-regiao">
             {parado ? `Andares ${inicioDoTrecho(trechoDoAndar(andarAtual))} a ${fimDoTrecho(trechoDoAndar(andarAtual))}` : plateia ? 'Concerto' : temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
+            {toada !== '' && (
+              <span className={`andar-toada t-${toada}`}>
+                <Icone nome="tambor" tam={16} rotulo={TOADA_POR_ID[toada].nome} />
+              </span>
+            )}
             {chaves > 0 && (
               <span className="andar-chaves">
                 <Icone nome="chave" tam={15} /> {chaves}
               </span>
             )}
           </span>
-          {toada !== '' && !proeza && !sala && (
-            <span className={`andar-desafio andar-toada t-${toada}`}>
-              <Icone nome="tambor" tam={15} /> {TOADA_POR_ID[toada].nome}
-            </span>
-          )}
           {proeza && (
             <span className="andar-desafio andar-proeza">
               <Icone nome="medalha" tam={16} /> {proeza.texto}

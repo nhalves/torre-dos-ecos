@@ -155,6 +155,9 @@
 }
 
 .andar-toada {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: -2px;
   color: var(--toada);
 }
 

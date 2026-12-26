@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BAIAO_A_CADA, CIRANDA_DANO, FREVO_DANO, FREVO_RELOGIO_S, TOADA_DOMINIO_DANO, TOADA_DOMINIO_MAX, VALSA_A_CADA } from './config';
 import { iniciarInimigo, tocarInimigo, usarHabilidade } from './combate';
+import { novidadeNaTela } from './agora';
 import { TOADAS } from './data/toadas';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo, recargaDaHabilidade } from './habilidades';
@@ -33,6 +34,12 @@ describe('a mesa', () => {
     expect(r.estado.toada.mesa).toHaveLength(3);
     expect(r.eventos.filter((e) => e.tipo === 'toadaChegou')).toHaveLength(1);
     expect(tick(r.estado, 1, meio).eventos.some((e) => e.tipo === 'toadaChegou')).toBe(false);
+  });
+
+  it('vira o botão da luta, sempre com o mesmo objeto para a tela não redesenhar sem parar', () => {
+    const s = tick(subida(), 1, meio).estado;
+    expect(novidadeNaTela(s)?.id).toBe('toada');
+    expect(novidadeNaTela(s)).toBe(novidadeNaTela(structuredClone(s)));
   });
 
   it('nunca oferece a da subida anterior', () => {

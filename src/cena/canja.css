@@ -16,10 +16,10 @@
   font-weight: 800;
   font-size: 15px;
   line-height: 1.1;
-  animation: canja-chama 1.5s ease-in-out infinite;
 }
 
 .canja-disco {
+  animation: canja-chama 1.5s ease-in-out infinite;
   width: 54px;
   height: 54px;
   padding: 4px;
@@ -46,7 +46,7 @@
   }
 }
 
-.cena.leve .canja-convite {
+.cena.leve .canja-disco {
   animation: none;
 }
 
@@ -88,7 +88,7 @@
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   justify-items: center;
   padding: calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
-  background: radial-gradient(62% 46% at 50% 4%, color-mix(in srgb, var(--cor) 34%, transparent), transparent 100%), rgba(5, 14, 16, 0.94);
+  background: radial-gradient(62% 46% at 50% 4%, color-mix(in srgb, var(--cor) 34%, transparent), transparent 100%), rgba(5, 14, 16, 0.965);
   outline: none;
   overflow: hidden;
   touch-action: none;
@@ -104,7 +104,6 @@
 .canja-quem img {
   display: block;
   height: clamp(96px, 20dvh, 190px);
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
   transform-origin: 50% 100%;
 }
 
@@ -451,7 +450,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .canja-convite,
+  .canja-disco,
   .canja-quem img.pulou,
   .canja-cordas > i {
     animation: none !important;
