@@ -313,6 +313,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   27: (s) => s,
   // v29: manias e proezas (só campos novos)
   28: (s) => s,
+  // v30: equipar e gastar ouro sozinho, desligados (só campos novos)
+  29: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

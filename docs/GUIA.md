@@ -26,7 +26,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
 3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
 4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte.
-5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe.
+5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe. A primeira badalada também traz o botão **Gastar**: ligado, o grupo faz a melhor compra sozinho sempre que o ouro dá.
 
 ## Quando cada coisa abre
 
@@ -37,7 +37,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 8 | Primeira proeza |
 | Andar 18 | Primeiro refrão |
 | Andar 26 | Primeiro dueto |
-| Andar 30 | Grande Sino |
+| Andar 30 | Grande Sino, e gastar ouro sozinho depois da primeira badalada |
 | Andar 32 | Expedições, na Vila |
 | Andar 40 | Relíquias, com os chefes |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
@@ -311,7 +311,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 

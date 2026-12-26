@@ -2,6 +2,14 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.4 · Mãos livres
+O grupo aprende a cuidar do ouro e das peças sozinho. Os dois ajudantes começam desligados: liga quem quiser.
+
+- **Gastar ouro sozinho** é o prêmio do primeiro Sino. Toque em **Gastar**, ao lado do botão dourado, e o grupo faz a melhor compra sempre que o ouro dá. Quem já tocou o Sino encontra o botão pronto.
+- **Equipar sozinho**, na Mochila: a peça melhor é vestida assim que aparece, com as melhorias da antiga. Ele nunca desmonta nada. Se você arrumar uma peça à mão e o grupo fosse desfazer, ele se desliga e a sua escolha fica.
+- **A Melhor compra enxerga quando um herói está perto de dobrar o dano.** Se o ouro já paga o caminho até lá, ela pode sugerir todos os níveis de uma vez.
+- Os dois também ficam nas Configurações.
+
 ## 7.3 · Cada um com sua mania
 O começo da torre ganha monstros que mudam o jeito de lutar e um desafio curto a cada poucos andares. Veio de quem testou e achou a luta repetitiva.
 

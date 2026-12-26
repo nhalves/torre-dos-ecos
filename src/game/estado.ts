@@ -240,6 +240,8 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       voltarSozinho: true,
       efeitos: 'auto',
       desmontarAuto: 'nao',
+      equiparSozinho: false,
+      gastarSozinho: false,
       licoes: true,
     },
     combate: combateInicial(),

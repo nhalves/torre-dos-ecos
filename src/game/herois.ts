@@ -34,11 +34,11 @@ import {
   TEMPO_DESAFIO_PRESSA,
 } from './config';
 import { multAmigo } from './amigos';
-import { marcosAtingidos } from './acampamento';
+import { marcosAtingidos, proximoMarco } from './acampamento';
 import { multEstrada } from './costumes';
 import { temClasse } from './classes';
 import { temCondicao } from './condicoes';
-import { oferta, type Oferta } from './custos';
+import { custoN, maxCompravel, oferta, type Oferta } from './custos';
 import { HEROI_POR_ID, HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
 import { clonarEstado } from './estado';
@@ -71,18 +71,49 @@ export function custoNivelHeroi(id: HeroiId, nivel: number): number {
   return HEROI_POR_ID[id].custoBase * FATOR_CUSTO_HEROI ** nivel;
 }
 
+/** Preço do primeiro nível, com o que muda o preço nesta subida. */
+const precoBase = (s: GameState, id: HeroiId): number => HEROI_POR_ID[id].custoBase * (temRefrao(s, 'pechincha') ? REFRAO_PECHINCHA : 1) * (naPorta(s, 'pedagio') ? PORTA_PEDAGIO_PRECO : 1);
+
 export function ofertaHeroi(s: GameState, id: HeroiId, modo: ModoCompra): Oferta {
-  const def = HEROI_POR_ID[id];
   const nivel = s.herois[id].nivel;
   // recrutar compra sempre exatamente 1 nível
   const m: ModoCompra = nivel === 0 ? 1 : modo;
-  const o = oferta(m, def.custoBase * (temRefrao(s, 'pechincha') ? REFRAO_PECHINCHA : 1) * (naPorta(s, 'pedagio') ? PORTA_PEDAGIO_PRECO : 1), FATOR_CUSTO_HEROI, nivel, s.ouro);
+  const o = oferta(m, precoBase(s, id), FATOR_CUSTO_HEROI, nivel, s.ouro);
   return foraDoDesafio(s, id) ? { ...o, podeComprar: false } : o;
+}
+
+/** O que falta para o herói dobrar o dano, tudo de uma vez (null para quem ainda não entrou ou já passou de todos os marcos). */
+export function ofertaHeroiAteMarco(s: GameState, id: HeroiId): Oferta | null {
+  const { nivel } = s.herois[id];
+  const marco = nivel > 0 ? proximoMarco(nivel, MARCOS_HEROI) : null;
+  if (marco === null) return null;
+  const quantidade = marco - nivel;
+  const custo = custoN(precoBase(s, id), FATOR_CUSTO_HEROI, nivel, quantidade);
+  return { quantidade, custo, podeComprar: custo <= s.ouro && !foraDoDesafio(s, id) };
 }
 
 export function comprarNiveisHeroi(estado: GameState, id: HeroiId, modo: ModoCompra): GameState {
   const o = ofertaHeroi(estado, id, modo);
-  if (!o.podeComprar) return estado;
+  return o.podeComprar ? pagarNiveis(estado, id, o) : estado;
+}
+
+export function comprarHeroiAteMarco(estado: GameState, id: HeroiId): GameState {
+  const o = ofertaHeroiAteMarco(estado, id);
+  return o?.podeComprar ? pagarNiveis(estado, id, o) : estado;
+}
+
+/** Quantos níveis cabem em `ouro`, sem passar do que a pessoa tem. */
+export function niveisQueCabem(s: GameState, id: HeroiId, ouro: number): number {
+  return maxCompravel(precoBase(s, id), FATOR_CUSTO_HEROI, s.herois[id].nivel, Math.min(ouro, s.ouro));
+}
+
+export function comprarNiveis(estado: GameState, id: HeroiId, quantidade: number): GameState {
+  if (quantidade < 1 || foraDoDesafio(estado, id)) return estado;
+  const custo = custoN(precoBase(estado, id), FATOR_CUSTO_HEROI, estado.herois[id].nivel, quantidade);
+  return custo <= estado.ouro ? pagarNiveis(estado, id, { quantidade, custo }) : estado;
+}
+
+function pagarNiveis(estado: GameState, id: HeroiId, o: Pick<Oferta, 'quantidade' | 'custo'>): GameState {
   const s = clonarEstado(estado);
   s.ouro = Math.max(0, s.ouro - o.custo);
   s.herois[id].nivel += o.quantidade;

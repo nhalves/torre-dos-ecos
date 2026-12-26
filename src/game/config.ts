@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 29;
+export const VERSAO_SAVE = 30;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -474,6 +474,10 @@ export const MAX_ABATES_POR_PASSO = 50;
 export const CHANCE_DROP_NORMAL = 0.03;
 export const CHANCE_DROP_CHEFE = 1;
 export const INVENTARIO_MAX = 40;
+
+// Gastar ouro sozinho: compras por segundo, e que parte do ouro cada uma pode levar
+export const GASTAR_COMPRAS_POR_VEZ = 10;
+export const GASTAR_FRACAO = 0.1;
 export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'lendario'] as const;
 export const BONUS_RARIDADE: Record<(typeof RARIDADES)[number], number> = {
   comum: 0.1,

@@ -112,6 +112,8 @@ export interface Configuracoes {
   voltarSozinho: boolean; // o grupo desafia de novo o chefe que resistiu
   efeitos: Efeitos; // quantidade de partículas e animações
   desmontarAuto: DesmontarAuto;
+  equiparSozinho: boolean; // o grupo veste a peça melhor assim que ela aparece
+  gastarSozinho: boolean; // o grupo faz as melhores compras (abre no primeiro Sino)
   licoes: boolean; // as lições da primeira subida
 }
 
@@ -500,6 +502,7 @@ export interface GameState {
 
 export type EventoJogo =
   | { tipo: 'abate'; chefe: boolean; ouro: number }
+  | { tipo: 'recrutou'; id: HeroiId }
   | { tipo: 'drop'; item: Item; desmontadoAuto: boolean }
   | { tipo: 'chefeFalhou'; andar: number }
   | { tipo: 'habilidade'; id: HeroiId; dano: number; reflexo?: boolean }

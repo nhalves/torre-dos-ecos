@@ -6,7 +6,6 @@ export type EventoCena =
   | { tipo: 'toque'; critico: boolean; ritmo: Ritmo; sequencia: number }
   | { tipo: 'chefeEntrou' }
   | { tipo: 'compra' }
-  | { tipo: 'recrutou'; id: HeroiId }
   | { tipo: 'promoveu'; id: HeroiId }
   | { tipo: 'sino' }
   | { tipo: 'palma'; como: 'perfeita' | 'boa' | 'fora' }

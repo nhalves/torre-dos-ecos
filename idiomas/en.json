@@ -3069,5 +3069,15 @@
  "Proezas: {0}": "Feats: {0}",
  "Você passou por todas.": "You've been through them all.",
  "Proeza deste andar: {0}": "This floor's feat: {0}",
- "Proeza feita: +{0} de ouro e +{1}% de dano para sempre": "Feat done: +{0} gold and +{1}% damage forever"
+ "Proeza feita: +{0} de ouro e +{1}% de dano para sempre": "Feat done: +{0} gold and +{1}% damage forever",
+ "No automático": "On auto",
+ "Gastar ouro sozinho": "Spend gold automatically",
+ "Gastar": "Spend",
+ "Equipar sozinho": "Equip automatically",
+ "O grupo veste a peça melhor assim que ela aparece, sem desmontar nada": "Your party puts on better gear as soon as it drops, and never dismantles any",
+ "A primeira badalada traz um prêmio: o grupo aprende a gastar o ouro sozinho, quando você quiser.": "The first toll brings a prize: your party learns to spend gold on its own, whenever you want.",
+ "Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.": "First toll prize: your party learns to spend gold on its own. Turn it on or off in the fight.",
+ "O grupo faz a melhor compra sempre que o ouro dá": "Your party makes the best buy whenever there's enough gold",
+ "Equipar sozinho desligado: vale a sua escolha": "Auto equip is off: your choice stays",
+ "Prêmio do Sino: o botão Gastar, na luta": "Bell prize: the Spend button, in the fight"
 }

@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 7.3. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 7.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -43,6 +43,8 @@
 - **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
 - **Dano do herói:** `danoBase × nível × multiplicadores`.
 - **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
+- **Melhor compra:** compara o próximo nível de cada herói e a próxima unidade de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação.
+- **Gastar ouro sozinho:** abre no primeiro Sino e começa desligado. Uma vez por segundo de jogo, faz até 10 compras da Melhor compra. Com muito ouro, cada uma leva vários níveis, até 10% do que há no bolso. Recruta heróis também, e vale na torre da semana. Não age com o jogo fechado.
 - **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
 
 ## 5. Toque (ataque manual)
@@ -489,7 +491,7 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
 2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça** e a **estrada**.
-4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. No topo, a estante de **relíquias**.
+4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. **Equipar sozinho** (começa desligado) faz o mesmo que "Equipar melhores" uma vez por segundo e nunca desmonta; uma troca feita à mão que ele desfaria o desliga. Não vale na torre da semana, onde o grupo é emprestado. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.

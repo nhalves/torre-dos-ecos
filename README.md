@@ -44,7 +44,7 @@ Bruna sobe primeiro. Lá em cima, alguém já sabe o nome dela.
 ### Comece em três passos
 
 1. [Abra o jogo](https://nhalves.github.io/torre-dos-ecos/) e toque no monstro para ajudar a Bruna.
-2. Gaste o ouro no botão dourado **Melhor compra**, que sempre aponta o que rende mais.
+2. Gaste o ouro no botão dourado **Melhor compra**, que sempre aponta o que rende mais. Depois do primeiro Sino, o grupo pode comprar sozinho.
 3. No andar 10, vença o Rei Sapo antes de o tempo acabar. No 30, toque o Sino.
 
 Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já conhece o gênero toca em **Já sei jogar**. Se quiser saber mais, o [guia do jogador](docs/GUIA.md) explica cada sistema.

@@ -31,7 +31,8 @@ import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { equiparMelhores } from '../game/equipar';
-import { comprarNiveisHeroi } from '../game/herois';
+import { gastarLiberado } from '../game/automatico';
+import { comprarHeroiAteMarco, comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
@@ -274,6 +275,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
     set({ estado: r.estado });
     processarEventos([...eventosExtras, ...r.eventos]);
     avisarViradas(antes, r.estado);
+  };
+  /** O que a pessoa arruma à mão fica: se o grupo fosse desfazer, quem para é o automático. */
+  const respeitarEscolha = () => {
+    const { estado } = get();
+    if (!estado.configuracoes.equiparSozinho || equiparMelhores(estado) === estado) return;
+    get().setConfig({ equiparSozinho: false });
+    get().avisar('Equipar sozinho desligado: vale a sua escolha', 'info', { icone: 'mochila' });
   };
   return {
   estado: inicial.estado,
@@ -580,6 +588,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
       aoTerminarToque = () => {
         if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
         get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+        if (!gastarLiberado(antes)) get().avisar('Prêmio do Sino: o botão Gastar, na luta', 'raro', { icone: 'ouro' });
       };
     }, 1300);
     relogioDoToque = window.setTimeout(() => get().terminarToque(), nova ? 6200 : 4200);
@@ -690,19 +699,23 @@ export const useJogo = create<StoreJogo>((set, get) => {
   comprarMelhor: () => {
     const sug = melhorCompra(get().estado, get().modoCompra);
     if (!sug?.podeComprar) return;
-    if (sug.tipo === 'heroi') get().comprarHeroi(sug.id);
-    else if (sug.ateMarco) {
+    if (sug.ateMarco) {
       emitir({ tipo: 'compra' });
-      aplicar(comprarAteMarco(get().estado, sug.id));
-    } else get().comprarConstrucao(sug.id);
+      aplicar(sug.tipo === 'heroi' ? comprarHeroiAteMarco(get().estado, sug.id) : comprarAteMarco(get().estado, sug.id));
+    } else if (sug.tipo === 'heroi') get().comprarHeroi(sug.id);
+    else get().comprarConstrucao(sug.id);
   },
   equiparMelhores: () => aplicar(equiparMelhores(get().estado)),
-  equipar: (itemId, heroi) => aplicar(equipar(get().estado, itemId, heroi)),
+  equipar: (itemId, heroi) => {
+    aplicar(equipar(get().estado, itemId, heroi));
+    respeitarEscolha();
+  },
   desequipar: (heroi, slot) => {
     const antes = get().estado;
     const depois = desequipar(antes, heroi, slot);
     if (depois === antes) get().avisar('A mochila está cheia.', 'ruim');
     aplicar(depois);
+    if (depois !== antes) respeitarEscolha();
   },
   desmontar: (itemId) => aplicar(desmontar(get().estado, itemId)),
   desmontarRaridade: (r) => {

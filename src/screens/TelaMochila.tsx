@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Alternar } from '../components/Alternar';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
@@ -77,6 +78,13 @@ export function TelaMochila() {
           )}
         </span>
       </button>
+
+      <Alternar
+        rotulo="Equipar sozinho"
+        descricao="O grupo veste a peça melhor assim que ela aparece, sem desmontar nada"
+        ligado={estado.configuracoes.equiparSozinho}
+        aoMudar={() => setConfig({ equiparSozinho: !estado.configuracoes.equiparSozinho })}
+      />
 
       <Segmentos rotulo="Filtrar por tipo" opcoes={FILTROS} valor={filtro} aoMudar={setFiltro} />
 

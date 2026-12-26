@@ -13,6 +13,7 @@ import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarN
 import { andarDaEntrada } from '../game/pauta';
 import { horaDoSino, type HoraDoSino } from '../game/horaDoSino';
 import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
+import { gastarLiberado } from '../game/automatico';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
 import type { NoEcoId } from '../game/types';
@@ -77,6 +78,7 @@ export function TelaSino() {
           ) : (
             <>
               <p>Tocar o Sino recomeça a subida e traz Ecos, que deixam o grupo mais forte para sempre.</p>
+              <p>A primeira badalada traz um prêmio: o grupo aprende a gastar o ouro sozinho, quando você quiser.</p>
               <p className="texto-2">Com os primeiros Ecos você também começa a escrever a partitura: bônus permanentes em quatro caminhos, do seu jeito de jogar.</p>
             </>
           )}
@@ -143,6 +145,7 @@ export function TelaSino() {
           ) : (
             <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas já cumpridas ficam com você.</p>
           )}
+          {!gastarLiberado(estado) && <p>Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.</p>}
           {entrada !== null && entrada > andarInicialRun(estado) && (
             <label className="porta-direto">
               <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />

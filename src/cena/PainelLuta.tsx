@@ -1,5 +1,6 @@
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
+import { gastarLiberado } from '../game/automatico';
 import { BONUS_RONDA, VOLTA_CHEFE_S } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
@@ -46,7 +47,8 @@ export function PainelLuta() {
   const chefeEspera = esperandoChefe(estado);
   const volta = chefeEspera && combate.voltaDano > 0 && estado.configuracoes.voltarSozinho;
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
-  const sug = melhorCompra(estado, modo);
+  const gastando = estado.configuracoes.gastarSozinho && gastarLiberado(estado);
+  const sug = melhorCompra(estado, gastando ? 1 : modo);
 
   let acaoSug = '';
   if (sug?.tipo === 'heroi') {
@@ -121,16 +123,25 @@ export function PainelLuta() {
       </div>
 
       {sug && (
-        <button className={`melhor ${sug.podeComprar ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarMelhor)}>
-          {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
-          <span className="melhor-texto">
-            <small>{sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
-            {acaoSug}
-          </span>
-          <span className="melhor-custo">
-            <Icone nome="ouro" /> {fmt(sug.custo)}
-          </span>
-        </button>
+        <div className="melhor-linha">
+          {/* com o grupo comprando, o botão fica quieto: piscar dourado a cada compra cansaria */}
+          <button className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarMelhor)}>
+            {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
+            <span className="melhor-texto">
+              <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
+              {acaoSug}
+            </span>
+            <span className="melhor-custo">
+              <Icone nome="ouro" /> {fmt(sug.custo)}
+            </span>
+          </button>
+          {gastarLiberado(estado) && (
+            <button className={`ficha gastar ${gastando ? 'ligada' : ''}`} aria-pressed={gastando} aria-label="Gastar ouro sozinho" {...aoAcionar(() => setConfig({ gastarSozinho: !gastando }))}>
+              <Icone nome="auto" tam={20} />
+              <small>Gastar</small>
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

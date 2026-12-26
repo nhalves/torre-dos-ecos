@@ -1,7 +1,7 @@
 import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO, OURO_MAXIMO } from './config';
 import { vilaParada } from './condicoes';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
-import { custoN, oferta, type Oferta } from './custos';
+import { custoN, maxCompravel, oferta, type Oferta } from './custos';
 import { clonarEstado } from './estado';
 import { multOuroGlobal } from './multiplicadores';
 import type { ConstrucaoId, GameState, ModoCompra } from './types';
@@ -66,7 +66,18 @@ export function comprarAteMarco(estado: GameState, id: ConstrucaoId): GameState 
   return o?.podeComprar ? pagarConstrucao(estado, id, o) : estado;
 }
 
-function pagarConstrucao(estado: GameState, id: ConstrucaoId, o: Oferta): GameState {
+/** Quantas unidades cabem em `ouro`, sem passar do que a pessoa tem. */
+export function unidadesQueCabem(s: GameState, id: ConstrucaoId, ouro: number): number {
+  return maxCompravel(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], Math.min(ouro, s.ouro));
+}
+
+export function comprarUnidades(estado: GameState, id: ConstrucaoId, quantidade: number): GameState {
+  if (quantidade < 1 || vilaParada(estado)) return estado;
+  const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, estado.construcoes[id], quantidade);
+  return custo <= estado.ouro ? pagarConstrucao(estado, id, { quantidade, custo }) : estado;
+}
+
+function pagarConstrucao(estado: GameState, id: ConstrucaoId, o: Pick<Oferta, 'quantidade' | 'custo'>): GameState {
   const s = clonarEstado(estado);
   s.ouro = Math.max(0, s.ouro - o.custo);
   s.construcoes[id] += o.quantidade;

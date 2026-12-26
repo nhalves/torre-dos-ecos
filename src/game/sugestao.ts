@@ -4,12 +4,12 @@ import { vilaParada } from './condicoes';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
-import { calcularDPS, ofertaHeroi } from './herois';
+import { calcularDPS, ofertaHeroi, ofertaHeroiAteMarco } from './herois';
 import { hpMonstro, multOuroMonstro, ouroInimigo } from './monstros';
 import { multOuroGlobal } from './multiplicadores';
 import type { ConstrucaoId, GameState, HeroiId, ModoCompra } from './types';
 
-export type Sugestao = ({ tipo: 'heroi'; id: HeroiId } | { tipo: 'construcao'; id: ConstrucaoId; ateMarco?: boolean }) & {
+export type Sugestao = ({ tipo: 'heroi'; id: HeroiId; ateMarco?: boolean } | { tipo: 'construcao'; id: ConstrucaoId; ateMarco?: boolean }) & {
   quantidade: number;
   custo: number;
   podeComprar: boolean;
@@ -61,10 +61,17 @@ export function melhorCompra(s: GameState, modo: ModoCompra = 1): Sugestao | nul
       if (viuRecruta) continue; // só o próximo a recrutar aparece no jogo
       viuRecruta = true;
     }
-    const comMais: GameState = { ...s, herois: { ...s.herois, [h.id]: { ...heroi, nivel: heroi.nivel + 1 } } };
-    const ganhoRelativo = dps > 0 ? (calcularDPS(comMais) - dps) / dps : 1;
+    const ganhoCom = (nivel: number): number => {
+      const depois: GameState = { ...s, herois: { ...s.herois, [h.id]: { ...heroi, nivel } } };
+      return renda * (dps > 0 ? (calcularDPS(depois) - dps) / dps : 1) * PESO_DANO;
+    };
     const o = ofertaHeroi(s, h.id, modo);
-    avaliar({ tipo: 'heroi', id: h.id, ...o }, ofertaHeroi(s, h.id, 1).custo, renda * ganhoRelativo * PESO_DANO);
+    avaliar({ tipo: 'heroi', id: h.id, ...o }, ofertaHeroi(s, h.id, 1).custo, ganhoCom(heroi.nivel + 1));
+    // dobrar o dano pode valer mais que o próximo nível de outro: se o ouro já paga, compara também ir direto até o marco
+    const m = ofertaHeroiAteMarco(s, h.id);
+    if (!m?.podeComprar) continue;
+    // quem compra de 10 em 10 ou no máximo pode já passar do marco
+    avaliar(m.quantidade > o.quantidade ? { tipo: 'heroi', id: h.id, ateMarco: true, ...m } : { tipo: 'heroi', id: h.id, ...o }, m.custo, ganhoCom(heroi.nivel + m.quantidade));
   }
   for (const c of CONSTRUCOES) {
     if (vilaParada(s)) break;

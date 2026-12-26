@@ -638,6 +638,27 @@ body:has(.painel) .app .toasts {
   font-weight: 800;
 }
 
+.melhor-linha {
+  display: flex;
+  gap: 6px;
+}
+
+.melhor-linha .melhor {
+  flex: 1;
+  min-width: 0;
+}
+
+.ficha.gastar {
+  flex-direction: column;
+  gap: 0;
+  padding: 0 10px;
+}
+
+.ficha.gastar small {
+  font-size: 14px;
+  line-height: 1.1;
+}
+
 .melhor.pode {
   background: linear-gradient(#efc677, var(--dourado) 55%, #cc9a42);
   color: var(--sobre-dourado);

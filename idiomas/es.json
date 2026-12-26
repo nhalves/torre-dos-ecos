@@ -3069,5 +3069,15 @@
  "Proezas: {0}": "Proezas: {0}",
  "Você passou por todas.": "Ya pasaste por todas.",
  "Proeza deste andar: {0}": "Proeza de este piso: {0}",
- "Proeza feita: +{0} de ouro e +{1}% de dano para sempre": "Proeza cumplida: +{0} de oro y +{1}% de daño para siempre"
+ "Proeza feita: +{0} de ouro e +{1}% de dano para sempre": "Proeza cumplida: +{0} de oro y +{1}% de daño para siempre",
+ "No automático": "En automático",
+ "Gastar ouro sozinho": "Gastar oro solo",
+ "Gastar": "Gastar",
+ "Equipar sozinho": "Equipar solo",
+ "O grupo veste a peça melhor assim que ela aparece, sem desmontar nada": "El grupo se pone la pieza mejor en cuanto aparece, sin desmontar nada",
+ "A primeira badalada traz um prêmio: o grupo aprende a gastar o ouro sozinho, quando você quiser.": "La primera campanada trae un premio: el grupo aprende a gastar el oro solo, cuando tú quieras.",
+ "Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.": "Premio de la primera campanada: el grupo aprende a gastar el oro solo. Lo activas o desactivas en la lucha.",
+ "O grupo faz a melhor compra sempre que o ouro dá": "El grupo hace la mejor compra siempre que alcanza el oro",
+ "Equipar sozinho desligado: vale a sua escolha": "Equipar solo desactivado: vale tu elección",
+ "Prêmio do Sino: o botão Gastar, na luta": "Premio de la Campana: el botón Gastar, en la lucha"
 }

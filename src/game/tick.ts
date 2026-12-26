@@ -9,6 +9,7 @@ import { andarMusica } from './pauta';
 import { prepararOferta } from './refroes';
 import { passarTentativa } from './semana';
 import { atualizarProgressoRascunho } from './progresso';
+import { agirSozinho } from './automatico';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
 
@@ -50,5 +51,7 @@ export function tick(estado: GameState, dtSegundos: number, rng: Rng = Math.rand
   }
   prepararOferta(s, rng, eventos);
   atualizarProgressoRascunho(s, rng, eventos);
-  return { estado: s, eventos };
+  // uma vez por segundo de jogo, e nunca com a luta parada
+  const virou = Math.floor(s.estatisticas.tempoJogadoS) !== Math.floor(estado.estatisticas.tempoJogadoS);
+  return { estado: virou && !lutaParada ? agirSozinho(s, eventos) : s, eventos };
 }
