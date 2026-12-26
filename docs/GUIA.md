@@ -311,7 +311,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +50. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 
@@ -440,6 +440,8 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu. Depois do ×5, esperar não aumenta mais.
 
+**Quem toca junto leva mais.** Cada acerto no anel durante a subida aumenta os Ecos dela, até +15% com 200 acertos. A aba Sino mostra a conta.
+
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
 **Entrar direto.** Com recorde acima do andar 300, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
@@ -461,7 +463,9 @@ O caminho pode ser trocado de graça uma vez por subida.
 
 ## Com o jogo fechado
 
-A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência, e mais 4 depois do segundo final). O ouro da luta entra pela metade, e o grupo não sobe de andar nem acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência, e mais 4 depois do segundo final). O ouro da luta entra pela metade, e o grupo não acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+
+**A subida continua.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, o grupo segue o eco e sobe até 80% do andar em que a subida anterior terminou, uns 120 andares por hora. O ouro do caminho vem junto. Dá para tocar o Sino antes de dormir e acordar perto do recorde. Os andares novos esperam você. Não vale em desafio, com a luta em **Parado** nem para pular a Regente enquanto ela ainda tem vozes a devolver.
 
 ## Diário, missões e conquistas
 

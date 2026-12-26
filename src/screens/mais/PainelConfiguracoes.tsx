@@ -15,7 +15,7 @@ import { useJogo } from '../../store/jogo';
 import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '7.5';
+export const VERSAO_JOGO = '7.6';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },

@@ -3100,5 +3100,8 @@
  "O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria.": "El dispositivo no apaga la pantalla mientras el juego está abierto. Gasta más batería.",
  "Tela cheia": "Pantalla completa",
  "Esconde a barra do navegador": "Oculta la barra del navegador",
- "Mudar a quantidade por compra": "Cambiar la cantidad por compra"
+ "Mudar a quantidade por compra": "Cambiar la cantidad por compra",
+ "O eco ajudou o grupo a subir até o andar {0}. Do caminho vieram {1} de ouro, já nesta conta.": "El eco ayudó al grupo a subir hasta el piso {0}. Del camino llegaron {1} de oro, ya incluidos en el total.",
+ "Com o jogo fechado por 10 minutos ou mais, a subida continua com esse eco até perto do andar {0}.": "Con el juego cerrado 10 minutos o más, la subida sigue con ese eco hasta cerca del piso {0}.",
+ "Acertos no anel: +{0} de Ecos ({1} de {2})": "Aciertos al anillo: +{0} de Ecos ({1} de {2})"
 }

@@ -2,6 +2,13 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.6 · Sobe enquanto você descansa
+A torre anda mesmo quando você não está.
+
+- **O grupo continua subindo com o jogo fechado.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, ele segue o eco da subida anterior e chega a até 80% do andar em que ela terminou, com o ouro do caminho. Os andares novos esperam você.
+- **Acertar o anel rende Ecos:** até +15% na subida, com 200 acertos. A aba Sino mostra a conta.
+- **As peças melhoram até +50.** Antes paravam no +30.
+
 ## 7.5 · Na palma da mão
 Jogar ficou mais confortável, no celular e no computador.
 

@@ -315,6 +315,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   28: (s) => s,
   // v30: equipar e gastar ouro sozinho, desligados (só campos novos)
   29: (s) => s,
+  // v31: acertos no anel da subida (só campo novo), e peças que passam do +30, que a versão anterior cortaria
+  30: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {

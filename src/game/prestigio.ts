@@ -1,4 +1,6 @@
 import {
+  ANEL_ACERTOS,
+  ANEL_ECOS_MAX,
   ANDAR_PRESTIGIO,
   ANDARES_SALTO,
   ESPERA_MAX,
@@ -49,9 +51,14 @@ export function multDaEspera(s: GameState): number {
   return Math.min(ESPERA_MAX, 1 + (Math.max(0, s.alemDoRecordeS - SINO_BOA_HORA_S) / 3600) * ESPERA_POR_HORA);
 }
 
-/** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes e o da espera. */
+/** Ecos a mais (0,15 = 15%) pelos acertos no anel desta subida. */
+export function bonusDoAnel(s: GameState): number {
+  return ANEL_ECOS_MAX * Math.min(1, Math.max(0, s.acertosNaSubida) / ANEL_ACERTOS);
+}
+
+/** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes, o da espera e o do anel. */
 function ecosNoAndar(s: GameState, andar: number): number {
-  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s));
+  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s) * (1 + bonusDoAnel(s)));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {
@@ -121,6 +128,7 @@ export function voltarAoPe(s: GameState, agora: number): void {
   for (const id of IDS_HEROIS) s.classes.trocou[id] = false;
   recomecarRefroes(s);
   s.alemDoRecordeS = 0;
+  s.acertosNaSubida = 0;
   recomecarPortas(s);
   s.instrumentos.orgao = 0;
   recomecarReliquias(s);

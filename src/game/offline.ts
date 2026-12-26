@@ -1,6 +1,7 @@
 import { calcularOuroPorSegundo } from './acampamento';
 import { sortearHistorias } from './ausencia';
 import { BONUS_RONDA, BONUS_SONHO, HORAS_PACIENCIA, MINUTO_HORAS, OFFLINE_FRACAO_COMBATE, OFFLINE_MAX_HORAS, TEMPO_ENTRE_MONSTROS_S } from './config';
+import { andarNaVolta, ouroDoTrecho, subirNaAusencia } from './entrada';
 import { clonarEstado } from './estado';
 import { passarExpedicoes } from './expedicoes';
 import { calcularDPS } from './herois';
@@ -18,6 +19,9 @@ export interface GanhosOffline {
   ouroAcampamento: number;
   ouroCombate: number;
   abates: number;
+  andar: number; // o mais alto da subida quando a pessoa volta
+  andares: number; // quantos o grupo subiu enquanto isso
+  ouroSubida: number; // dos andares subidos
   total: number;
   historias: string[]; // o que o grupo conta na volta
 }
@@ -38,7 +42,8 @@ function seguro(n: number): number {
 
 /**
  * Ganhos offline (GDD §9): ouro do acampamento × tempo + 50% (mais com Sonho) do ouro dos monstros que o grupo
- * derrotaria no andar atual, sem subir de andar e sem gerar itens.
+ * derrotaria no andar atual, sem gerar itens. Depois do primeiro Sino o grupo também sobe com o eco, até
+ * perto de onde a última subida terminou, e junta o ouro desses andares.
  */
 export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: () => number = Math.random): GanhosOffline {
   const limiteS = limiteOfflineS(s);
@@ -54,6 +59,8 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: (
     abates = Math.floor(segundos / tempoPorAbate);
     ouroCombate = seguro(abates * ouroInimigo(s, s.andarAtual, false) * (OFFLINE_FRACAO_COMBATE + BONUS_SONHO * s.arvoreEcos.sonho) * fogueira);
   }
+  const andar = andarNaVolta(s, segundos);
+  const ouroSubida = seguro(ouroDoTrecho(s, andar));
   return {
     segundosFora: seguro(segundosFora),
     segundos,
@@ -61,7 +68,10 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: (
     ouroAcampamento,
     ouroCombate,
     abates: seguro(abates),
-    total: seguro(ouroAcampamento + ouroCombate),
+    andar,
+    andares: andar - s.andarMax,
+    ouroSubida,
+    total: seguro(ouroAcampamento + ouroCombate + ouroSubida),
     historias: sortearHistorias(s, seguro(segundosFora), rng),
   };
 }
@@ -69,6 +79,7 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: (
 export function aplicarGanhosOffline(estado: GameState, g: GanhosOffline, rng: () => number = Math.random): GameState {
   const s = clonarEstado(estado);
   ganharOuro(s, g.total);
+  subirNaAusencia(s, g.andar, rng);
   s.estatisticas.monstrosDerrotados += g.abates;
   for (const id of g.historias) if (!s.historias.includes(id)) s.historias.push(id);
   passarExpedicoes(s, g.segundosFora, []); // sem o limite de horas: quem viajou não depende dele
