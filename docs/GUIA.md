@@ -471,9 +471,9 @@ A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência
 
 O botão de pergaminho, no topo, abre o Diário:
 
-- **Agora:** o que espera por você neste momento a próxima novidade da torre e as suas proezas. Toque em um item para ir até ele. O número no botão conta quantos são.
+- **Agora:** o que espera por você neste momento, a próxima novidade da torre, as suas proezas e o significado das palavras do jogo. Toque em um item para ir até ele. O número no botão conta quantos são.
 - **Missões:** sempre três ativas. O prêmio entra sozinho ao concluir.
-- **Memórias:** o que você já achou da história, com a abertura, as lembranças, as conversas, as falas do Sino e as histórias da fogueira.
+- **Memórias:** um resumo da história até onde você chegou e tudo o que já achou dela, com a abertura, as lembranças, as conversas, as falas do Sino e as histórias da fogueira.
 - **Conquistas:** cada uma dá +1% de dano, para sempre.
 - **Números:** suas estatísticas.
 
@@ -515,7 +515,7 @@ Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesm
 
 ## Controles e configurações
 
-As lições do começo ficam em **Configurações, Como jogar**: dá para rever todas e, antes do primeiro Sino, ligar ou desligar.
+As lições do começo ficam em **Configurações, Como jogar**: dá para rever todas e, até o segundo Sino, ligar ou desligar. Logo abaixo, **Palavras da torre** explica cada termo que já apareceu na sua subida.
 
 O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. O nome acompanha: Belfry of Echoes em inglês e Torre de los Ecos em espanhol. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
 

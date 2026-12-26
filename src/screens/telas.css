@@ -4031,3 +4031,48 @@
     white-space: normal;
   }
 }
+
+/* ---------- História até aqui e palavras da torre ---------- */
+.colecao .ate-aqui {
+  margin: 0;
+  padding: 12px 14px 14px 32px;
+  display: grid;
+  gap: 10px;
+  background: var(--fundo-3);
+  border-radius: 0 0 var(--raio) var(--raio);
+  line-height: 1.38;
+}
+
+.colecao .ate-aqui li + li {
+  border-top: 0;
+}
+
+.volta-parou {
+  margin: 0;
+  line-height: 1.38;
+}
+
+.volta-parou strong {
+  display: block;
+}
+
+.palavras {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.palavras li {
+  display: flex;
+  gap: 10px;
+}
+
+.palavras li > .icone {
+  flex: none;
+}
+
+.palavras li > span > * {
+  display: block;
+}

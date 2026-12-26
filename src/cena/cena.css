@@ -1942,6 +1942,9 @@ body:has(.painel) .app .toasts {
 }
 
 .ensinar.do-eco {
+  padding-inline: 12px;
+  line-height: 1.2;
+  text-wrap: balance;
   animation: none;
   font-weight: 700;
   color: #c9f2ff;
@@ -3020,7 +3023,9 @@ body:has(.painel) .app .toasts {
 [data-luz='habilidade'] .habilidade.pronta,
 [data-luz='refroes'] .botao-refroes,
 [data-luz='sino'] .aba[data-aba='sino']:not(.ativa),
-[data-luz='sino'] .sino-pe .melhor {
+[data-luz='sino'] .sino-pe .melhor,
+[data-luz='partitura'] .aba[data-aba='sino']:not(.ativa),
+[data-luz='partitura'] .no-ficha .botao-compra:enabled {
   outline: 3px solid #fff6dc;
   outline-offset: 2px;
   animation: licao-luz 1.1s ease-in-out infinite;
@@ -3030,7 +3035,8 @@ body:has(.painel) .app .toasts {
   border-radius: 50%;
 }
 
-[data-luz='sino'] .aba[data-aba='sino']:not(.ativa) {
+[data-luz='sino'] .aba[data-aba='sino']:not(.ativa),
+[data-luz='partitura'] .aba[data-aba='sino']:not(.ativa) {
   outline-offset: -4px;
   border-radius: 14px;
 }

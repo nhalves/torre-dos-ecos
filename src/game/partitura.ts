@@ -147,7 +147,7 @@ export function efeitoNo(id: NoEcoId, nivel: number, fmt: (n: number) => string 
     case 'ronda':
       return `+${pct(BONUS_RONDA)} de dano após ${RONDA_ESPERA_S} s sem tocar no inimigo, e também fora do jogo`;
     case 'sorte':
-      return `${pct(CHANCE_DROP_NORMAL + BONUS_SORTE * nivel)} de chance de item`;
+      return `${pct(CHANCE_DROP_NORMAL + BONUS_SORTE * nivel)} de chance de peça`;
     case 'bagagem':
       return `+${pct(BONUS_BAGAGEM * nivel)} de fragmentos`;
     case 'passoLeve':
