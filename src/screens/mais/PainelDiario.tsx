@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icone } from '../../components/Icone';
+import { Palavras } from '../../components/Palavras';
 import { Segmentos } from '../../components/Segmentos';
 import { useFormato } from '../../components/useFormato';
 import { CONQUISTAS } from '../../game/data/conquistas';
@@ -41,6 +42,7 @@ export function PainelDiario() {
           <h3 className="subtitulo">Missões</h3>
           <Missoes />
           <p className="texto-2">A recompensa chega sozinha, e uma missão nova entra no lugar.</p>
+          <Palavras />
         </>
       )}
       {parte === 'memorias' && <Memorias />}

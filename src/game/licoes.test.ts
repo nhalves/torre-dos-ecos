@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { NOS_ECO } from './data/arvore';
 import { criarEstadoInicial } from './estado';
 import { equiparMelhores } from './equipar';
 import { LICOES, licaoAtual, licoesLigadas, luzDaLicao, temPecaMelhor } from './licoes';
+import { comprarNo, podeComprarNo } from './partitura';
 import { desserializar, serializar } from './save';
 import type { GameState, Item } from './types';
 
@@ -76,6 +78,24 @@ describe('lições da primeira subida', () => {
 
   it('chama para o Sino no andar 30', () => {
     expect(licaoAtual(base((s) => { s.andarMax = 30; s.andarAtual = 30; s.refroes.meus = ['contratempo', 'cerco']; }))).toBe('sino');
+  });
+
+  it('explica a Vila depois da primeira Fogueira e sai quando ela cresce', () => {
+    const s = base((e) => { e.construcoes.fogueira = 1; });
+    expect(licaoAtual(s)).toBe('vila');
+    s.construcoes.horta = 2;
+    expect(licaoAtual(s)).toBeNull();
+  });
+
+  it('depois do primeiro Sino, ensina a gastar os Ecos até a primeira nota', () => {
+    const s = base((e) => { e.estatisticas.prestigios = 1; e.ecos = 50; });
+    expect(licaoAtual(s)).toBe('partitura');
+    expect(luzDaLicao(s)).toBe('partitura');
+    const escrita = comprarNo(s, NOS_ECO.find((n) => podeComprarNo(s, n.id))!.id);
+    expect(licaoAtual(escrita)).toBeNull();
+    expect(licaoAtual({ ...s, configuracoes: { ...s.configuracoes, licoes: false } })).toBeNull();
+    expect(licaoAtual({ ...s, estatisticas: { ...s.estatisticas, prestigios: 2 } })).toBeNull();
+    expect(licaoAtual({ ...s, ecos: 0 })).toBeNull();
   });
 
   it('um save sem o campo novo volta com as lições ligadas', () => {

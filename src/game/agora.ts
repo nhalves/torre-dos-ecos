@@ -58,7 +58,7 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   const promoviveis = IDS_HEROIS.filter((id) => podePromover(s, id));
   if (promoviveis.length > 0) por('promocao', 'coroa', promoviveis.length === 1 ? `${HEROI_POR_ID[promoviveis[0]].nome} pode ser promovido` : `${promoviveis.length} heróis podem ser promovidos`, 'A classe vale para sempre.');
   if (podeEscolherDueto(s)) por('dueto', 'nota', 'Forme um dueto', 'Há uma vaga livre para dois heróis tocarem juntos.');
-  if (equiparMelhores(s) !== s) por('pecas', 'mochila', 'Há peça melhor na Mochila', 'Equipar melhores resolve em um toque.');
+  if (equiparMelhores(s) !== s) por('pecas', 'mochila', 'Há peça melhor na Mochila', 'O botão "Equipar melhores" resolve em um toque.');
   if (s.reliquias.usando.length < Math.min(RELIQUIAS_NA_MOCHILA, s.reliquias.achadas.length)) por('reliquia', 'cofre', 'Cabe mais uma relíquia', 'O grupo leva três, e há uma parada na estante.');
   if (NOS_ECO.some((n) => podeComprarNo(s, n.id))) por('partitura', 'eco', 'Gaste seus Ecos', 'Uma nota da partitura já cabe. Eco gasto continua valendo.');
   if (temMetalParaComprar(s)) por('metal', 'bronze', 'Gaste seu Bronze', 'Há uma melhoria da fundição ao alcance.');

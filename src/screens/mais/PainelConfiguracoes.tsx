@@ -1,3 +1,4 @@
+import { Palavras } from '../../components/Palavras';
 import { Alternar } from '../../components/Alternar';
 import { BaixarBackup } from '../../components/Backup';
 import { CopiasDoSave } from '../../components/CopiasDoSave';
@@ -16,7 +17,7 @@ import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '7.7';
+export const VERSAO_JOGO = '7.8';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },
@@ -188,7 +189,7 @@ export function PainelConfiguracoes() {
       <Alternar rotulo="Confirmar antes de tocar o Sino" descricao="Pede um segundo toque antes de recomeçar a subida" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />
 
       <h3 className="subtitulo">Como jogar</h3>
-      {estado.estatisticas.prestigios === 0 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até o primeiro Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}
+      {estado.estatisticas.prestigios < 2 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até você escrever a primeira nota no Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}
       <details className="cartao licoes-rever">
         <summary>Ver as lições de novo</summary>
         <ol>
@@ -200,6 +201,7 @@ export function PainelConfiguracoes() {
           ))}
         </ol>
       </details>
+      <Palavras />
 
       {window.matchMedia('(pointer: fine)').matches && (
         <>
@@ -289,7 +291,7 @@ export function PainelConfiguracoes() {
       )}
       {etapaApagar === 1 && (
         <div className="cartao">
-          <p>Tem certeza? Tudo será apagado: ouro, heróis, itens, Ecos e conquistas.</p>
+          <p>Tem certeza? Tudo será apagado: ouro, heróis, peças, Ecos e conquistas.</p>
           <div className="linha" style={{ marginTop: 8 }}>
             <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>
               Cancelar

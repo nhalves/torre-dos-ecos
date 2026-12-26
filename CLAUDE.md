@@ -31,7 +31,7 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - Save no `localStorage` com `versaoSave` e migração; save corrompido nunca trava o jogo.
 
 ## Fluxo de trabalho
-- As fases e versões de `docs/PLANO.md` até a 7.7 estão concluídas. Uma versão nova entra lá como mais uma linha.
+- As fases e versões de `docs/PLANO.md` até a 7.8 estão concluídas. Uma versão nova entra lá como mais uma linha.
 - Ao terminar cada versão: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`Versão X.Y: descrição`), marcar no PLANO.md e atualizar `VERSAO_JOGO`, `CHANGELOG.md`, `docs/GDD.md` e `docs/GUIA.md`.
 - Antes de começar, reler as seções do GDD que a mudança toca.
 - Push na `main` publica o jogo.

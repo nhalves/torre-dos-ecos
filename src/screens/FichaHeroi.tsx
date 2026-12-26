@@ -146,7 +146,7 @@ export function FichaHeroi({ id, aoFechar, aoTrocar }: Props) {
                 <button key={slot} className={`slot ${escolhendo === slot ? 'ativo' : ''}`} aria-expanded={escolhendo === slot} onClick={() => setEscolhendo(escolhendo === slot ? null : slot)}>
                   {it ? <FiguraItem item={it} /> : <Icone nome={ICONE_SLOT[slot]} tam={30} />}
                   <span>{it ? efeitoCurto(it) : NOMES_SLOT[slot]}</span>
-                  {ha && <span className="selo-melhor" aria-label="Há um item melhor na mochila"><Icone nome="subir" tam={14} /></span>}
+                  {ha && <span className="selo-melhor" aria-label="Há uma peça melhor na mochila"><Icone nome="subir" tam={14} /></span>}
                 </button>
               );
             })}
