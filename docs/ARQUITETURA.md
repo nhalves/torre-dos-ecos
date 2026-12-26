@@ -76,12 +76,16 @@ Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar. Com a
 |---|---|
 | `torre-dos-ecos-save` | O save atual |
 | `torre-dos-ecos-save-reserva` | Cópia recente, usada se o principal estragar |
-| `torre-dos-ecos-save-antes-da-vN` | O save intacto, guardado antes de converter para o formato N |
-| `torre-dos-ecos-save-corrompido` | Um save que não deu para ler |
+| `torre-dos-ecos-save-antes-da-vN` | O save intacto, guardado antes de converter para o formato N. Ficam as duas conversões mais novas |
+| `torre-dos-ecos-save-dia-AAAA-MM-DD` | Como o jogo estava no começo daquele dia. Ficam os três dias mais novos |
+| `torre-dos-ecos-save-corrompido` | Um save que não deu para ler, ou que quebrou a tela |
 | `torre-dos-ecos:aba` | Qual aba está com o jogo |
-| `torre-dos-ecos-save-antes-de-importar` | O progresso que a última importação substituiu |
+| `torre-dos-ecos:aparelho` | Texto maior, tela acesa e quantidade por compra. É do aparelho e não vai no save |
+| `torre-dos-ecos-save-antes-de-importar` | O progresso que a última troca (importar, voltar a uma cópia ou apagar) substituiu |
 
 Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.
+
+Se o save sumiu ou não abre, o jogo usa a reserva e, sem ela, a cópia do dia mais nova. Se o navegador fica sem espaço, `persistencia.ts` apaga as cópias mais velhas, uma por vez, até o progresso de agora caber.
 
 **Para guardar algo novo no save:**
 
@@ -136,7 +140,7 @@ Os arquivos `scripts/arte-*.cjs` guardam os desenhos de cada parte e são usados
 
 ## Publicação
 
-Cada push na `main` roda [`pages.yml`](../.github/workflows/pages.yml): instala, testa, gera o build e publica `dist/` no GitHub Pages. Se um teste falhar, nada vai ao ar.
+Cada push na `main` roda [`pages.yml`](../.github/workflows/pages.yml): instala, testa, gera o build e publica `dist/` no GitHub Pages. Se um teste falhar, nada vai ao ar. Um pull request passa pelos mesmos testes em [`conferir.yml`](../.github/workflows/conferir.yml), sem publicar.
 
 Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub Actions**. O caminho do site vem do nome do repositório, pela variável `BASE_PATH`.
 
@@ -166,4 +170,4 @@ O código fica em português, e a frase em português é a chave da tradução.
 - Celular primeiro, em tela vertical de 360 a 430 px, com alvos de toque de 48 px ou mais e nada que dependa de passar o mouse.
 - O dourado é só para ouro e para o que dá para comprar agora.
 
-**itch.io.** O jogo também sai no itch.io, sempre uma versão atrás da `main`: quando uma versão nova entra no ar, o itch.io recebe a anterior. Gere o pacote no commit da versão anterior, com `node scripts/gerar-itch.mjs saida.zip`, e troque o arquivo na página de lá. Esse pacote usa caminhos relativos e não tem a parte de instalar nem de abrir sem internet, porque o jogo roda dentro da página do itch.io. O progresso de lá é separado do progresso do endereço oficial.
+**itch.io.** O jogo também sai no itch.io, na mesma versão da `main`. Depois de publicar, gere o pacote no mesmo commit, com `node scripts/gerar-itch.mjs saida.zip`, e troque o arquivo na página de lá. Esse pacote usa caminhos relativos e não tem a parte de instalar nem de abrir sem internet, porque o jogo roda dentro da página do itch.io. O progresso de lá é separado do progresso do endereço oficial.

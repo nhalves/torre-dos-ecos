@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 7.4. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 7.6. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -332,7 +332,8 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Produção:** `ouroBase × quantidade × multiplicadores`.
 - Marcos de quantidade 25, 50, 100 e, daí em diante, a cada 50: produção daquela construção ×2.
 - Cada construção também ajuda o grupo. O bônus vem na primeira unidade e cresce em cada marco: Fogueira +10% de ouro fora, Horta viagens 10% mais rápidas, Mina +10% de fragmentos, Ferraria equipamentos 10% mais fortes, Mercado +10% de ouro por monstro, Biblioteca habilidades 5% mais rápidas.
-- Opções de compra: ×1, ×10, ×Máx.
+- Opções de compra: ×1, ×10, Até ×2 (o que falta para o próximo marco que dobra) e ×Máx. O jogo lembra a última escolha em cada aparelho.
+- Um toque compra uma vez; segurar o botão continua comprando até soltar. Em lista que rola, o toque só vale ao soltar o dedo, para rolar sem comprar.
 
 ## 8. Equipamentos
 - Slots por herói: **Arma** (bônus de dano do herói), **Armadura** (metade do bônus da arma, também em dano do herói), **Amuleto** (metade do bônus da arma, em ouro por monstro do grupo).
@@ -341,7 +342,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
 - Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
-- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +30. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +50. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
 - **Equipamento NÃO reseta no prestígio.**
 
 ### 8.1 Câmaras de equipamento
@@ -426,7 +427,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 ## 9. Ganhos offline
 - Vale o tempo com o jogo fechado ou com a aba escondida. Só uma aba joga por vez: a última aberta.
 - Ao abrir o jogo, calcular tempo fora (máx **8 horas**, ampliável até 24 com a nota Paciência, e mais 4 depois do minuto de silêncio).
-- Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar atual, **sem subir de andar**) × 50%.
+- Ganha: ouro da Vila × tempo + ouro de combate estimado (monstros que o grupo derrotaria no andar em que parou) × 50% + ouro dos andares subidos na ausência (10.1).
 - Até 10 minutos fora: o ouro entra sozinho, com um aviso.
 - Depois disso, a janela "Enquanto você esteve fora" mostra o ouro, quem voltou de viagem e de uma a três histórias do grupo. Um toque recebe tudo; outro botão também manda os viajantes de novo.
 - As histórias já contadas ficam no Diário, em "Em volta da fogueira".
@@ -448,11 +449,14 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 
 - O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
+- **Anel:** cada acerto no anel durante a subida soma aos Ecos dela, até +15% com 200 acertos. A conta recomeça a cada badalada.
 - **Espera:** depois da boa hora, os Ecos da subida são multiplicados por `1 + 3 × horas de luta`, até ×5 (80 minutos). Fica em ×1 na primeira subida, na primeira depois de refundir e nos desafios. Só o tempo de luta conta, como na boa hora.
 - **Boa hora:** o jogo recomenda o toque 10 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora é o próprio andar 30. Um aviso aparece nessa hora e outro quando a espera enche, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
 
 ### 10.1 Eco da subida anterior
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
+
+**Subida na ausência.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, o grupo segue o eco e sobe 120 andares por hora, até 80% do andar em que a subida anterior terminou, e nunca para num chefe. Ganha o ouro do trecho, os refrões dele, as afinações dos instrumentos e os bis. Enquanto a Regente ainda tem vozes, não passa do andar 149. Não vale em desafio, com a luta parada, nem na primeira subida depois de refundir.
 
 ### 10.1.1 Entrada direta
 Com recorde acima de 225, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
@@ -489,10 +493,12 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
-2. **Heróis** — uma linha por herói (×1/×10/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
+2. **Heróis** — uma linha por herói (×1/×10/Até ×2/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
 3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça** e a **estrada**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. **Equipar sozinho** (começa desligado) faz o mesmo que "Equipar melhores" uma vez por segundo e nunca desmonta; uma troca feita à mão que ele desfaria o desliga. Não vale na torre da semana, onde o grupo é emprestado. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
+
+Puxar um painel para baixo fecha, cada aba volta ao ponto em que estava e tocar na aba aberta sobe ao começo. Texto maior, tela acesa e a quantidade por compra são do aparelho (`torre-dos-ecos:aparelho`), e não vão no save.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 

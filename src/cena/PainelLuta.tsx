@@ -1,4 +1,6 @@
 import { Icone } from '../components/Icone';
+import { BotaoModo } from '../components/SeletorCompra';
+import { aoAcionar, useSegurar } from '../components/segurar';
 import { useFormato } from '../components/useFormato';
 import { gastarLiberado } from '../game/automatico';
 import { BONUS_RONDA, VOLTA_CHEFE_S } from '../game/config';
@@ -12,29 +14,18 @@ import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
 import { rondando } from '../game/partitura';
 import { melhorCompra } from '../game/sugestao';
-import type { ModoCompra } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
 
-const PROXIMO_MODO: Record<string, ModoCompra> = { '1': 10, '10': 'max', max: 1 };
-
-/** Só reage ao botão principal do mouse ou ao toque; Enter e espaço chegam pelo onClick sem ponteiro. */
-function aoAcionar(fn: () => void) {
-  return {
-    onPointerDown: (e: React.PointerEvent) => {
-      if (e.button === 0) fn();
-    },
-    onClick: (e: React.MouseEvent) => {
-      if (e.detail === 0) fn();
-    },
-  };
+/** Um toque compra uma vez; segurar continua. */
+function BotaoSegurar({ fazer, ...resto }: { fazer: () => void } & React.ComponentProps<'button'>) {
+  return <button {...resto} {...useSegurar(fazer)} />;
 }
 
 export function PainelLuta() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const modo = useJogo((s) => s.modoCompra);
-  const setModo = useJogo((s) => s.setModoCompra);
   const comprarHeroi = useJogo((s) => s.comprarHeroi);
   const comprarMelhor = useJogo((s) => s.comprarMelhor);
   const alternarAuto = useJogo((s) => s.alternarAutoSubir);
@@ -74,9 +65,7 @@ export function PainelLuta() {
             <Icone nome="auto" tam={18} /> Auto
           </button>
         )}
-        <button className="ficha" aria-label={`Quantidade por compra: ${modo === 'max' ? 'máximo' : modo}`} {...aoAcionar(() => setModo(PROXIMO_MODO[String(modo)]))}>
-          {modo === 'max' ? 'Máx' : `×${modo}`}
-        </button>
+        <BotaoModo />
         {chefeEspera ? (
           <button className="ficha desafio" aria-label={volta ? `Desafiar chefe. O grupo volta sozinho em até ${Math.ceil(combate.voltaEm)} segundos` : 'Desafiar chefe'} {...aoAcionar(desafiar)}>
             {volta && <span className="desafio-volta" style={{ transform: `scaleX(${Math.min(1, Math.max(1 - combate.voltaEm / VOLTA_CHEFE_S, calcularDPS(estado) / combate.voltaDano))})` }} />}
@@ -103,13 +92,13 @@ export function PainelLuta() {
           }
           const o = ofertaHeroi(estado, h.id, modo);
           return (
-            <button
+            <BotaoSegurar
               key={h.id}
               data-heroi={h.id}
               className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${nivel > 0 && !lutando(estado, h.id) ? 'viajando' : ''}`}
               aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
               aria-disabled={!o.podeComprar}
-              {...aoAcionar(() => o.podeComprar && comprarHeroi(h.id))}
+              fazer={() => comprarHeroi(h.id)}
             >
               <span className="retrato-foto">
                 <Rosto heroi={h.id} draggable={false} />
@@ -117,7 +106,7 @@ export function PainelLuta() {
                 <span className="retrato-nivel">{nivel === 0 ? '+' : nivel}</span>
               </span>
               <span className="retrato-custo">{fmt(o.custo)}</span>
-            </button>
+            </BotaoSegurar>
           );
         })}
       </div>
@@ -125,7 +114,7 @@ export function PainelLuta() {
       {sug && (
         <div className="melhor-linha">
           {/* com o grupo comprando, o botão fica quieto: piscar dourado a cada compra cansaria */}
-          <button className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} {...aoAcionar(comprarMelhor)}>
+          <BotaoSegurar className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} fazer={comprarMelhor}>
             {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
             <span className="melhor-texto">
               <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
@@ -134,7 +123,7 @@ export function PainelLuta() {
             <span className="melhor-custo">
               <Icone nome="ouro" /> {fmt(sug.custo)}
             </span>
-          </button>
+          </BotaoSegurar>
           {gastarLiberado(estado) && (
             <button className={`ficha gastar ${gastando ? 'ligada' : ''}`} aria-pressed={gastando} aria-label="Gastar ouro sozinho" {...aoAcionar(() => setConfig({ gastarSozinho: !gastando }))}>
               <Icone nome="auto" tam={20} />

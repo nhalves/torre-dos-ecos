@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ABAS } from './components/BarraAbas';
+import { PROXIMO_MODO } from './components/SeletorCompra';
 import { IDS_HEROIS } from './game/data/herois';
 import type { HeroiId } from './game/types';
 import { naEncruzilhada, portasAbertas } from './game/portas';
@@ -25,6 +26,7 @@ export const ATALHOS: [string, string][] = [
   ['J, K, L', 'Sinos do Céu Partido'],
   ['1 a 6', 'Subir nível do herói'],
   ['B', 'Comprar o melhor agora'],
+  ['U', 'Mudar a quantidade por compra'],
   ['H, V, M, S', 'Heróis, Vila, Mochila, Sino'],
   ['A', 'Abrir o mapa'],
   ['P', 'Abrir as câmaras'],
@@ -101,6 +103,7 @@ export function useAtalhos(): void {
         if (i === 0 || jogo.estado.herois[IDS_HEROIS[i - 1]].nivel > 0 || jogo.estado.herois[heroi].nivel > 0) jogo.comprarHeroi(heroi);
       } else if (aba) jogo.setAba(aba.id);
       else if (tecla === 'B') jogo.comprarMelhor();
+      else if (tecla === 'U') jogo.setModoCompra(PROXIMO_MODO[String(jogo.modoCompra)]);
       else if (tecla === 'A') jogo.abrirPainel('mapa');
       else if (tecla === 'P') {
         if (!jogo.estado.camaras.luta) jogo.abrirPainel('camaras');

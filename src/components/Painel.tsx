@@ -1,5 +1,6 @@
 import { Icone } from './Icone';
-import { useId, type ReactNode } from 'react';
+import { useCallback, useId, useRef, type ReactNode } from 'react';
+import { useArrastarFecha } from './arrastar';
 import { useFocoPreso } from './foco';
 import { useVoltarFecha } from './voltar';
 
@@ -17,9 +18,13 @@ export function Painel({ titulo, aoFechar, children, rodape, classe = '' }: Prop
   useVoltarFecha(true, aoFechar);
   const ref = useFocoPreso<HTMLDivElement>();
   const id = useId();
+  const fechar = useRef(aoFechar);
+  fechar.current = aoFechar;
+  useArrastarFecha(ref, useCallback(() => fechar.current(), []));
   return (
     <div className="painel-fundo" onClick={aoFechar}>
       <div ref={ref} tabIndex={-1} className={`painel ${classe}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
+        <span className="painel-puxador" aria-hidden="true" />
         <div className="painel-topo">
           <div className="painel-titulo" id={id}>{titulo}</div>
           <button className="painel-fechar" aria-label="Fechar" onClick={aoFechar}>

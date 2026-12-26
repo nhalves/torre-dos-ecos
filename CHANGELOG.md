@@ -2,6 +2,33 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.6 · Sobe enquanto você descansa
+A torre anda mesmo quando você não está.
+
+- **O grupo continua subindo com o jogo fechado.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, ele segue o eco da subida anterior e chega a até 80% do andar em que ela terminou, com o ouro do caminho. Os andares novos esperam você.
+- **Acertar o anel rende Ecos:** até +15% na subida, com 200 acertos. A aba Sino mostra a conta.
+- **As peças melhoram até +50.** Antes paravam no +30.
+
+## 7.5 · Na palma da mão
+Jogar ficou mais confortável, no celular e no computador.
+
+- **Segure para continuar comprando.** E rolar a lista com o dedo em cima do botão não compra mais nada.
+- **Até ×2:** a quantidade nova compra de uma vez o que falta para dobrar. O jogo lembra a sua escolha.
+- **Puxe um painel para baixo para fechar.** Cada aba volta aonde estava, e tocar na aba aberta sobe ao topo.
+- **Texto maior**, **Manter a tela acesa** e **Tela cheia**, em Configurações.
+- Os avisos não cobrem mais o nome do andar, e os compridos ficam mais tempo na tela.
+- Celular pequeno e celular deitado, sem botões por cima uns dos outros.
+- No computador, o mouse sobre a habilidade explica o efeito, e a tecla U muda a quantidade.
+
+## 7.4.1 · Rede de segurança
+Seu progresso ficou mais difícil de perder.
+
+- **Cópias neste aparelho**, nas Configurações: o jogo guarda sozinho como você estava no começo dos últimos dias, e dá para voltar com dois toques. O progresso de agora fica guardado também.
+- **Apagou ou importou sem querer?** O progresso de antes continua nessa lista, até a próxima troca.
+- **Save que sumiu ou estragou** volta sozinho pela cópia mais nova.
+- **Aparelho sem espaço:** o jogo tira as cópias velhas antes de deixar de salvar.
+- Se o jogo não abrir, a tela de aviso oferece voltar a uma cópia ou baixar o progresso.
+
 ## 7.4 · Mãos livres
 O grupo aprende a cuidar do ouro e das peças sozinho. Os dois ajudantes começam desligados: liga quem quiser.
 

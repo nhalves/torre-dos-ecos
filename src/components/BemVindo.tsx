@@ -87,6 +87,11 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
             <span className="texto-2">
               {fmt(g.ouroAcampamento)} da vila e {fmt(g.ouroCombate)} de {fmt(g.abates)} {g.abates === 1 ? 'monstro' : 'monstros'}
             </span>
+            {g.andares > 0 && (
+              <span className="volta-limite">
+                <Icone nome="escada" tam={18} /> O eco ajudou o grupo a subir até o andar {g.andar}. Do caminho vieram {fmt(g.ouroSubida)} de ouro, já nesta conta.
+              </span>
+            )}
             {limitado && (
               <span className="volta-limite">
                 <Icone nome="ampulheta" tam={18} /> O ouro parou de juntar depois de {formatarTempo(g.limiteS)}.{!noNoMaximo(estado, 'paciencia') && ` No Sino, a nota ${NO_POR_ID.paciencia.nome} aumenta isso.`}

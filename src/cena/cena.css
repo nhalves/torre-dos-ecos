@@ -99,8 +99,20 @@
   top: calc(env(safe-area-inset-top) + 204px);
 }
 
+/* nas outras telas ele fica embaixo, onde não cobre o título nem os números */
 .app:not(.larga):not(:has(.luta)) .toasts {
-  top: calc(env(safe-area-inset-top) + 56px);
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom) + var(--abas-h) + 10px);
+}
+
+/* a Vila e o Sino têm botões embaixo */
+.app:not(.larga)[data-tela='vila'] .toasts {
+  top: calc(env(safe-area-inset-top) + 172px);
+  bottom: auto;
+}
+
+.app:not(.larga)[data-tela='sino'] .toasts {
+  bottom: calc(env(safe-area-inset-bottom) + var(--abas-h) + 196px);
 }
 
 /* Com um painel aberto, o aviso sobe para não cobrir os botões dele. */
@@ -740,7 +752,7 @@ body:has(.painel) .app .toasts {
 /* até 1600 px uma faixa só não cabe: comandos em cima, heróis e melhor compra embaixo */
 @media (min-width: 1100px) and (max-width: 1599px) and (min-height: 561px) {
   .app.larga .painel-luta {
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
     gap: 8px 14px;
   }
 
@@ -2334,6 +2346,19 @@ body:has(.painel) .app .toasts {
     left: 72px;
     bottom: 20%;
   }
+
+  .cena:has(.botao-refroes.chamando) .botao-novidade {
+    left: 102px;
+  }
+
+  .cena:has(.licao) .botao-refroes {
+    bottom: max(20%, 76px);
+  }
+}
+
+/* uma coisa por vez: enquanto a lição fala, a novidade espera */
+.cena:has(.licao) .botao-novidade {
+  display: none;
 }
 
 .app.larga .botao-novidade {
@@ -2391,7 +2416,7 @@ body:has(.painel) .app .toasts {
 @media (min-width: 1100px) and (max-width: 1599px) and (min-height: 561px) {
   .app.larga .habilidades-faixa {
     max-width: none;
-    padding-right: 274px;
+    padding-right: 304px;
   }
 }
 
@@ -3025,5 +3050,52 @@ body:has(.painel) .app .toasts {
 @media (max-height: 700px) {
   .cena:has(.botao-refroes) .brilho-memoria.esq {
     right: max(66px, calc(50% - 270px));
+  }
+}
+
+/* ---------- O que a habilidade faz, ao passar o mouse ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .habilidade[data-dica]:hover::after,
+  .habilidade[data-dica]:focus-visible::after {
+    content: attr(data-dica);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    z-index: 8;
+    width: 230px;
+    padding: 8px 12px;
+    transform: translateX(-50%);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(6, 19, 21, 0.96);
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    pointer-events: none;
+  }
+
+  /* o primeiro ficaria cortado na borda da luta */
+  .habilidades-faixa .habilidade[data-dica]:first-child::after {
+    left: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .painel-luta .ficha {
+    padding-inline: 8px;
+  }
+}
+
+/* no menor celular o botão dos refrões chama só com o ícone, para não subir até o nome do monstro */
+@media (max-height: 600px) and (orientation: portrait) {
+  .botao-refroes.chamando span {
+    display: none;
+  }
+
+  .cena:has(.botao-refroes.chamando) .botao-novidade {
+    left: 72px;
   }
 }

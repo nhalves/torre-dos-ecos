@@ -311,7 +311,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +30. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +50. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 
@@ -440,6 +440,8 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu. Depois do ×5, esperar não aumenta mais.
 
+**Quem toca junto leva mais.** Cada acerto no anel durante a subida aumenta os Ecos dela, até +15% com 200 acertos. A aba Sino mostra a conta.
+
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
 **Entrar direto.** Com recorde acima do andar 300, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
@@ -461,7 +463,9 @@ O caminho pode ser trocado de graça uma vez por subida.
 
 ## Com o jogo fechado
 
-A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência, e mais 4 depois do segundo final). O ouro da luta entra pela metade, e o grupo não sobe de andar nem acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+A vila e o grupo juntam ouro por até **8 horas** (até 24 com a nota Paciência, e mais 4 depois do segundo final). O ouro da luta entra pela metade, e o grupo não acha itens enquanto você está fora. Expedições e visitas da mercadora continuam contando, sem limite de horas.
+
+**A subida continua.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, o grupo segue o eco e sobe até 80% do andar em que a subida anterior terminou, uns 120 andares por hora. O ouro do caminho vem junto. Dá para tocar o Sino antes de dormir e acordar perto do recorde. Os andares novos esperam você. Não vale em desafio, com a luta em **Parado** nem para pular a Regente enquanto ela ainda tem vozes a devolver.
 
 ## Diário, missões e conquistas
 
@@ -524,6 +528,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | J, K, L | Sinos do Céu Partido, do Avesso e do Galo Atrasado |
 | 1 a 6 | Subir nível do herói |
 | B | Melhor compra |
+| U | Mudar a quantidade por compra |
 | H, V, M, S | Heróis, Vila, Mochila, Sino |
 | A | Mapa |
 | P | Câmaras de equipamento |
@@ -551,6 +556,12 @@ Dá. O anel segue no mesmo andamento com a música desligada.
 **O jogo está pesado ou esquentando o celular.**
 Em Configurações, mude os efeitos visuais para **Leve**.
 
+**Comprar nível por nível cansa. Tem jeito mais rápido?**
+Segure o botão: ele continua comprando até você soltar. A quantidade **Até ×2** compra de uma vez o que falta para dobrar.
+
+**As letras estão pequenas, ou a tela apaga enquanto o grupo luta.**
+Em Configurações, na parte Tela, ligue **Texto maior** ou **Manter a tela acesa**.
+
 **O jogo diz que está aberto em outra aba.**
 Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **Continuar aqui** para trazer o jogo de volta.
 
@@ -558,10 +569,13 @@ Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **
 Em Configurações, **Copiar resumo do teste** junta a versão, o andar, o tempo de jogo, a tela e o navegador. Cole no seu comentário ou em uma [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
 
 **Como levo o progresso para outro aparelho?**
-Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, volte às Configurações e toque em **Voltar ao progresso de antes da importação**.
+Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, abra **Cópias neste aparelho**, nas Configurações, e volte para **Antes da última troca**.
+
+**Fiz algo que não queria. Dá para voltar?**
+O jogo guarda sozinho como você estava no começo dos últimos três dias em que jogou. Em Configurações, abra **Cópias neste aparelho** e escolha uma. O progresso de agora também fica guardado, em **Antes da última troca**, até você importar, voltar ou apagar de novo.
 
 **Instalei no iPhone e o progresso sumiu.**
 No iPhone, o jogo instalado e o Safari guardam progressos separados. Abra o jogo no Safari, baixe a cópia e importe no jogo instalado.
 
 **Perdi tudo ao limpar o navegador.**
-O progresso fica só no aparelho, então a única volta é uma cópia baixada antes. Por isso vale guardar uma de vez em quando.
+O progresso fica só no aparelho, e limpar leva junto as cópias que o jogo faz. A única volta é uma cópia baixada antes. Por isso vale guardar uma de vez em quando.

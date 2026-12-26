@@ -37,7 +37,8 @@ export type ManiaId = 'fujao' | 'casca' | 'ouvido' | 'alarme';
 export type Ritmo = 'normal' | 'perfeito' | 'cedo';
 export type Efeitos = 'auto' | 'completo' | 'leve';
 export type Notacao = 'sufixos' | 'cientifica';
-export type ModoCompra = 1 | 10 | 'max';
+/** 'marco' compra de uma vez o que falta para dobrar. */
+export type ModoCompra = 1 | 10 | 'marco' | 'max';
 
 export interface Item {
   id: string;
@@ -501,6 +502,7 @@ export interface GameState {
   classes: Classes;
   refroes: Refroes;
   alemDoRecordeS: number; // tempo de luta desde que esta subida passou do recorde
+  acertosNaSubida: number; // no anel, para o bônus de Ecos
   metal: Metal;
   reliquias: Reliquias;
   portas: Portas;

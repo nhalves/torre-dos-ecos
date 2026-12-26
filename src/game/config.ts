@@ -1,13 +1,16 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 30;
+export const VERSAO_SAVE = 31;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
 export const CHAVE_SAVE_ANTIGO = 'torre-dos-ecos-save-antes-da-v'; // + versão nova: cópia intacta antes de converter
 export const CHAVE_SAVE_ANTES_DE_IMPORTAR = 'torre-dos-ecos-save-antes-de-importar'; // o progresso que um código colado substituiu
 export const INTERVALO_RESERVA_MS = 5 * 60_000;
+export const CHAVE_SAVE_DIA = 'torre-dos-ecos-save-dia-'; // + aaaa-mm-dd: como o jogo estava no começo daquele dia
+export const COPIAS_DE_DIA = 3;
+export const COPIAS_DE_VERSAO = 2; // cópias de antes de converter que ficam guardadas
 
 // ---- Loop / save ----
 export const PASSO_MAX_TICK_S = 1; // passo máximo de simulação
@@ -509,7 +512,7 @@ export const FRAGMENTOS_DESMONTAR: Record<(typeof RARIDADES)[number], number> = 
 };
 export const DIVISOR_ANDAR_ITEM = 100; // bônus × (1 + andar/100)
 export const BONUS_POR_MELHORIA = 0.1;
-export const MELHORIA_MAX = 30;
+export const MELHORIA_MAX = 50;
 export const MELHORIAS_POR_FAIXA = 10; // a ficha da peça desenha uma fileira para cada tanto
 export const FATOR_CUSTO_MELHORIA = 2; // custo = fragmentosRaridade × 2 × (melhoria+1)
 export const FRACAO_ARMADURA = 0.5;
@@ -548,11 +551,15 @@ export const OFFLINE_MAX_HORAS = 8;
 export const OFFLINE_FRACAO_COMBATE = 0.5;
 export const OFFLINE_MIN_S_JANELA = 60; // ausência mínima para contar como volta
 export const VOLTA_COM_JANELA_S = 10 * 60; // antes disso, o ouro entra sozinho com um aviso
+export const AUSENCIA_ALCANCE = 0.8; // fora do jogo, o grupo sobe com o eco até esta parte do andar em que a última subida terminou
+export const AUSENCIA_ANDARES_POR_HORA = 120;
 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;
 export const SINO_BOA_HORA_S = 600; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
 export const ESPERA_POR_HORA = 3; // depois da boa hora, cada hora de luta soma isto ao multiplicador de Ecos da subida
+export const ANEL_ECOS_MAX = 0.15; // Ecos a mais para quem acerta o anel durante a subida
+export const ANEL_ACERTOS = 200; // acertos para o bônus inteiro
 export const ESPERA_MAX = 5; // e para aqui, 80 minutos depois
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;

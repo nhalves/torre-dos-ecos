@@ -8,6 +8,7 @@ describe('save/load', () => {
   it('ida e volta preserva o estado', () => {
     const s = criarEstadoInicial(1000);
     s.ouro = 12345.5;
+    s.proximoId = 2;
     s.herois.ravi.nivel = 7;
     s.inventario.push({ id: 'i1', nome: 'Espada', slot: 'arma', raridade: 'raro', andar: 12, melhoria: 2, novo: true });
     const r = desserializar(serializar(s), 1000);

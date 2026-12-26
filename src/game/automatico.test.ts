@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { VERSAO_SAVE } from './config';
 import { agirSozinho, gastarLiberado, gastarOuro } from './automatico';
 import { criarEstadoInicial } from './estado';
 import { comprarHeroiAteMarco, ofertaHeroi, ofertaHeroiAteMarco } from './herois';
@@ -132,6 +133,6 @@ describe('equipar sozinho', () => {
 it('um save da versão 29 abre com os dois desligados', () => {
   const s = structuredClone(criarEstadoInicial(0)) as unknown as Record<string, unknown>;
   s.versaoSave = 29;
-  expect(migrar(s).versaoSave).toBe(30);
+  expect(migrar(s).versaoSave).toBe(VERSAO_SAVE);
   expect(criarEstadoInicial(0).configuracoes).toMatchObject({ equiparSozinho: false, gastarSozinho: false });
 });

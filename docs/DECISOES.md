@@ -4,7 +4,7 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 
 - **Primeira versão:** [Fase 1](#fase-1--base-técnica) · [2](#fase-2--economia-e-acampamento) · [3](#fase-3--heróis-e-combate) · [4](#fase-4--equipamentos) · [5](#fase-5--ganhos-offline) · [6](#fase-6--prestígio) · [7](#fase-7--missões-e-conquistas) · [8](#fase-8--pwa-e-polimento) · [9](#fase-9--balanceamento-e-dev) · [10](#fase-10--publicação)
 - **Versão 2.0:** [Etapa 1](#versão-20-etapa-1--nova-luta) · [2](#versão-20-etapa-2--interface-inteira) · [3](#versão-20-etapa-3--jogar-com-as-mãos) · [4](#versão-20-etapa-4--o-mundo) · [5](#versão-20-etapa-5--longo-prazo)
-- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro) · [5.4](#versão-54--quem-espera-também-sobe) · [6.0](#versão-60--o-dia-seguinte) · [6.1](#versão-61--a-manhã-na-praça) · [6.2](#versão-62--um-começo-com-mais-calma) · [6.3](#versão-63--viagem-sem-pressa) · [6.4](#versão-64--no-meio-da-subida) · [6.5](#versão-65--o-outro-lado-da-torre) · [6.6](#versão-66--mais-uma-antes-de-ir) · [6.7](#versão-67--o-dia-inteiro) · [6.8](#versão-68--em-três-línguas) · [6.9](#versão-69--aprender-jogando) · [7.0](#versão-70--portas-abertas) · [7.1](#versão-71--em-que-língua) · [7.2](#versão-72--um-nome-em-cada-língua) · [7.3](#versão-73--cada-um-com-sua-mania) · [7.4](#versão-74--mãos-livres)
+- **Depois:** [2.1](#versão-21--consertos-e-sino-justo) · [2.2](#versão-22--partitura-do-sino-e-vila-útil) · [2.3](#versão-23--duetos) · [2.4](#versão-24--o-final-da-regente) · [2.5](#versão-25--a-volta-ao-jogo) · [2.6](#versão-26--câmaras-de-equipamento) · [2.7](#versão-27--mercadora) · [2.8](#versão-28--classes-dos-heróis) · [3.0](#versão-30--refrões-e-luta-com-impacto) · [3.1](#versão-31--além-do-céu) · [3.2](#versão-32--relíquias) · [3.3](#versão-33--praça-viva) · [3.4](#versão-34--o-que-fazer-agora) · [3.5](#versão-35--encruzilhadas-e-instrumentos) · [3.6](#versão-36--o-minuto) · [3.7](#versão-37--a-noite-em-que-o-sino-rachou) · [4.0](#versão-40--uma-que-ela-não-conheça) · [4.1](#versão-41--a-praça-sabe-de-cor) · [5.0](#versão-50--a-estrada) · [5.1](#versão-51--outra-margem) · [5.2](#versão-52--a-hora-do-sino) · [5.3](#versão-53--o-pessoal-do-teatro) · [5.4](#versão-54--quem-espera-também-sobe) · [6.0](#versão-60--o-dia-seguinte) · [6.1](#versão-61--a-manhã-na-praça) · [6.2](#versão-62--um-começo-com-mais-calma) · [6.3](#versão-63--viagem-sem-pressa) · [6.4](#versão-64--no-meio-da-subida) · [6.5](#versão-65--o-outro-lado-da-torre) · [6.6](#versão-66--mais-uma-antes-de-ir) · [6.7](#versão-67--o-dia-inteiro) · [6.8](#versão-68--em-três-línguas) · [6.9](#versão-69--aprender-jogando) · [7.0](#versão-70--portas-abertas) · [7.1](#versão-71--em-que-língua) · [7.2](#versão-72--um-nome-em-cada-língua) · [7.3](#versão-73--cada-um-com-sua-mania) · [7.4](#versão-74--mãos-livres) · [7.4.1](#versão-741--rede-de-segurança) · [7.5](#versão-75--na-palma-da-mão) · [7.6](#versão-76--sobe-enquanto-você-descansa)
 
 ## Fase 1 — Base técnica
 - O loop roda em `requestAnimationFrame`, acumula o delta real e chama `tick` a cada ~100 ms (≤ 10 atualizações de UI por segundo). Dentro do `tick` a simulação anda em passos de no máximo 1 s.
@@ -505,3 +505,28 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **O começo não muda com o de ouro**, que só abre no Sino. Com a nova Melhor compra, o andar 30 fica perto de antes: de 16,3 para 15,4 min comprando a cada segundo, e de 19,8 para 18,4 a cada 15 s.
 - **Um caso ficou um pouco mais lento:** quem dá poucos toques em ×1 ou ×10 depois do andar 200 (recorde de 326 contra 339 em 6 h). Em ×Máx, a conta nova vai mais longe (349 contra 337).
 - Save na versão 30: só os dois interruptores.
+
+## Versão 7.4.1 — Rede de segurança
+- **A cópia do dia é de como ele começou**, e não de um horário fixo: é o ponto que a pessoa lembra, e não depende de o jogo estar aberto em certa hora.
+- **Três dias e duas conversões.** Antes, cada formato novo do save deixava uma cópia para sempre. Com 29 formatos e saves de 0,14 MB, isso chegaria perto do limite de uns 5 MB do navegador, que ainda é dividido com qualquer outro jogo em `nhalves.github.io`.
+- **Apagar o progresso agora guarda uma volta.** O texto da última confirmação mudou para dizer isso.
+- **Importar, voltar e apagar usam a mesma vaga, "Antes da última troca".** Uma lista só é mais fácil de entender do que um botão para cada caso.
+- **Peças com o mesmo número são separadas ao abrir.** Duas iguais seriam desmontadas juntas. Não apareceu em save de verdade, só em save adulterado.
+- **Medição:** 20.906 saves adulterados, um campo por vez, sobre 12 saves de base. Nenhum travou o jogo nem gerou número inválido na tela.
+- **itch.io na mesma versão da main**, a pedido do Natan. Antes ficava uma versão atrás.
+- Sem campo novo no save.
+
+## Versão 7.5 — Na palma da mão
+- **Em lista que rola, o toque só vale ao soltar.** Antes a compra saía assim que o dedo encostava, e quem ia rolar gastava ouro. Na luta, onde nada rola, continua na hora.
+- **Texto maior, tela acesa e quantidade por compra ficam no aparelho, fora do save.** O tamanho bom no celular não é o bom no computador.
+- **O botão sem ouro usa `aria-disabled`,** porque o ouro vai e volta, e o foco do teclado sumia junto.
+- Não testado em aparelho real, Safari ou Firefox: só no Chrome, em seis tamanhos de tela.
+- Sem campo novo no save.
+
+## Versão 7.6 — Sobe enquanto você descansa
+- **A subida na ausência para em 80% do andar da anterior.** Ela poupa o trecho repetido, e os andares novos continuam sendo de quem joga.
+- **120 andares por hora, só a partir de 10 minutos.** Sair rapidinho não vale mais do que lutar.
+- **Não passa do 149 enquanto a Regente tem vozes,** pelo mesmo motivo da entrada direta: ninguém perde as conversas dela.
+- **Acertos no anel somam Ecos, e não dano.** Quem toca ganha algo que fica, sem mudar o tempo de cada luta.
+- Uma tentativa inteira da torre da semana conta como ausência, então o grupo de verdade pode subir uns 20 andares enquanto isso.
+- Save na versão 31: acertos no anel da subida. O número sobe também porque a versão anterior cortaria as peças acima do +30.

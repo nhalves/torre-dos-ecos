@@ -82,6 +82,22 @@ describe('save adulterado', () => {
     expect(Number.isFinite(depois.ouro)).toBe(true);
   });
 
+  it('contas quebradas de manias não escolhem uma que não existe', () => {
+    const s = abrir((x) => (x.manias = { fujao: 1e308, casca: 1.5, ouvido: 1e308, alarme: 1.2 }));
+    expect(Object.values(s.manias).every((n) => Number.isSafeInteger(n) && n > 0)).toBe(true);
+  });
+
+  it('peças com o mesmo número são separadas, e as novas não repetem nenhum', () => {
+    const s = abrir((x) => {
+      x.herois.bruna.equip.arma = peca({ id: 'i7' });
+      x.inventario = [peca({ id: 'i7' }), peca({ id: 'i9' })];
+      x.proximoId = 2;
+    });
+    expect(s.herois.bruna.equip.arma?.id).toBe('i7');
+    expect(s.inventario.map((i) => i.id)).toEqual(['i10', 'i9']);
+    expect(s.proximoId).toBe(11);
+  });
+
   it('código grande demais é recusado sem ser lido', () => {
     expect(importarBase64('A'.repeat(CODIGO_SAVE_MAX + 1))).toEqual({ ok: false, motivo: 'corrompido' });
   });

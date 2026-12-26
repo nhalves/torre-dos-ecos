@@ -63,7 +63,8 @@ import type { Configuracoes } from '../game/types';
 import type { NomeIcone } from '../game/data/icones';
 import { PODE_BAIXAR } from '../pwa';
 import { emitir } from './eventos';
-import { baixarTexto, esquecerAntesDeImportar, gravarSave, guardarAntesDeImportar, lerAntesDeImportar, lerSave } from './persistencia';
+import { mudarPreferencias, usePreferencias } from './preferencias';
+import { baixarTexto, gravarSave, guardarAntesDeImportar, lerSave } from './persistencia';
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
@@ -246,8 +247,8 @@ interface StoreJogo {
   devAplicar: (fn: (e: GameState) => GameState) => void;
   setConfig: (c: Partial<Configuracoes>) => void;
   importarSave: (codigo: string) => boolean;
-  /** Volta ao progresso que a última importação substituiu. O de agora fica guardado no lugar dele. */
-  desfazerImportacao: () => boolean;
+  /** Volta a uma cópia guardada neste aparelho. O progresso de agora fica guardado como o de antes da troca. */
+  voltarACopia: (estado: GameState) => void;
   baixarBackup: () => void;
   conviteVisto: () => void;
   apagarProgresso: () => void;
@@ -701,8 +702,12 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const estado = pendente ? aplicarGanhosOffline(get().estado, pendente) : get().estado;
     set({ estado, ganhosOffline: calcularGanhosOffline(estado, segundos) });
   },
-  modoCompra: 1,
-  setModoCompra: (modoCompra) => set({ modoCompra }),
+  modoCompra: usePreferencias.getState().modoCompra,
+  setModoCompra: (modoCompra) => {
+    if (get().modoCompra === modoCompra) return;
+    set({ modoCompra });
+    mudarPreferencias({ modoCompra });
+  },
   comprarConstrucao: (id) => {
     const antes = get().estado;
     const depois = comprarConstrucao(antes, id, get().modoCompra);
@@ -783,12 +788,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     trocarProgresso(r.estado);
     return true;
   },
-  desfazerImportacao: () => {
-    const antes = lerAntesDeImportar();
-    if (!antes) return false;
-    trocarProgresso(antes);
-    return true;
-  },
+  voltarACopia: (estado) => trocarProgresso(estado),
   baixarBackup: () => {
     const agora = Date.now();
     if (!PODE_BAIXAR) {
@@ -811,8 +811,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().salvar();
   },
   apagarProgresso: () => {
+    guardarAntesDeImportar(get().guardado ?? get().estado);
     set({ estado: criarEstadoInicial(), guardado: null, fimDeTentativa: null, ganhosOffline: null, painel: null, aba: 'torre', toasts: [], leitura: ABERTURA, filaLeitura: [] });
-    esquecerAntesDeImportar();
     get().salvar();
   },
   avancar: (dt, saiu = false) => {
