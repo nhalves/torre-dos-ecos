@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 32;
+export const VERSAO_SAVE = 33;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -546,6 +546,20 @@ export const MARGEM_PECA_MERCADOR = 1.5; // piso do preço sobre o que a peça d
 export const EPICAS_NA_TROCA = 3;
 export const CHANCE_LENDARIA_TROCA = 0.25;
 export const SEGUNDOS_PRECO_CHAVE = 600; // do ouro que o grupo ganha no momento
+export const TENTATIVAS_PECA_UTIL = 12; // sorteios antes de escolher a dedo uma peça que melhore alguém
+export const CHAMADA_POR_ANDAR = 5; // fragmentos por andar do recorde para ela vir na hora; dobra a cada chamada até a visita normal
+export const TROCA_PECA_POR_ANDAR = 2; // fragmentos por andar para ver outra peça; dobra a cada troca na mesma visita
+export const DOBRAS_MAX = 40; // teto das duas contas acima
+export const VOLTA_DEPOIS_DE_CHAMAR_S = 3600; // a banca paga nunca some em menos que isto
+export const CHAVE_POR_ANDAR = 6; // piso da chave em fragmentos, por andar do recorde
+export const MARGEM_CHAVE = 1.5; // sobre os fragmentos que a melhor câmara devolve: comprar chave para juntar fragmentos dá prejuízo
+
+// ---- Bancada ----
+export const ANDAR_BANCADA = 45;
+export const PECAS_NA_FUSAO = 5;
+export const FUSAO_POR_ANDAR = { comum: 0, incomum: 0, raro: 2, epico: 10 }; // fragmentos por andar do recorde, conforme a raridade que entra
+export const FUSOES_POR_VEZ_MAX = 2000; // trava do Fundir tudo
+
 // ---- Offline (GDD §9) ----
 export const OFFLINE_MAX_HORAS = 8;
 export const OFFLINE_FRACAO_COMBATE = 0.5;

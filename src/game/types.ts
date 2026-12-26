@@ -371,6 +371,7 @@ export interface VisitaMercador {
   reservaVendida: boolean;
   reliquiaVendida: boolean;
   vista: boolean; // a pessoa já abriu a banca
+  trocas: number; // quantas vezes a pessoa pediu para ver outra peça
 }
 
 /** Os dois caminhos de cada herói. */
@@ -385,6 +386,8 @@ export interface Mercador {
   volta: number; // segundos até a próxima visita
   visitas: number;
   visita: VisitaMercador | null;
+  encomenda: Slot | ''; // o tipo que ela procura para a próxima visita
+  chamadas: number; // pagas desde a última visita normal
 }
 
 /** O que o Bronze compra. */
@@ -573,6 +576,7 @@ export type EventoJogo =
   | { tipo: 'moedaNoAnel'; ouro: number }
   | { tipo: 'mercadorChegou' }
   | { tipo: 'mercadorVendeu' }
+  | { tipo: 'fundiu'; item: Item }
   | { tipo: 'tentativaAcabou' }
   | { tipo: 'passouAmigo'; nome: string; andar: number }
   | { tipo: 'encruzilhada' }

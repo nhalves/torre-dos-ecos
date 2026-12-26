@@ -2,9 +2,13 @@
 import { calcularOuroPorSegundo } from './acampamento';
 import {
   ANDAR_MERCADOR,
+  CHAMADA_POR_ANDAR,
   CHANCE_LENDARIA_MERCADOR,
   CHANCE_LENDARIA_TROCA,
+  CHAVE_POR_ANDAR,
+  DOBRAS_MAX,
   EPICAS_NA_TROCA,
+  MARGEM_CHAVE,
   INTERVALO_CHEFE,
   MARGEM_PECA_MERCADOR,
   MERCADOR_VOLTA_MAX_H,
@@ -13,9 +17,14 @@ import {
   PRECO_RELIQUIA,
   SEGUNDOS_PRECO_CHAVE,
   TEMPO_ENTRE_MONSTROS_S,
+  TENTATIVAS_PECA_UTIL,
+  TROCA_PECA_POR_ANDAR,
+  VOLTA_DEPOIS_DE_CHAMAR_S,
 } from './config';
+import { fragmentosDaCamara, nivelMaximo } from './camaras';
 import { temClasse } from './classes';
 import { clonarEstado } from './estado';
+import { melhoraAlguem } from './equipar';
 import { calcularDPS } from './herois';
 import { efeitoItem, fragmentosDoItem, gerarItem, receberItem, type Rng } from './itens';
 import { hpMonstro, ouroInimigo } from './monstros';
@@ -28,13 +37,32 @@ export function mercadorConhecido(s: GameState): boolean {
   return recorde(s) >= ANDAR_MERCADOR;
 }
 
+const TIPOS: Slot[] = ['arma', 'armadura', 'amuleto'];
+
+/** A peça à vista sempre melhora alguém do grupo, do tipo encomendado se houver um (rascunho mutável). */
+function escolherPeca(s: GameState, tipo: Slot | '', rng: Rng): Item {
+  const raridade = rng() < CHANCE_LENDARIA_MERCADOR ? 'lendario' : 'epico';
+  for (let i = 0; i < TENTATIVAS_PECA_UTIL; i++) {
+    const item = gerarItem(s, recorde(s), false, rng, raridade, tipo || undefined);
+    if (melhoraAlguem(s, item)) return item;
+  }
+  // grupo muito bem vestido: ela procura mais fundo, até um pouco acima do recorde
+  const tipos = tipo ? [tipo] : TIPOS;
+  for (let acima = 0; acima <= 50; acima += 5)
+    for (const r of ['epico', 'lendario'] as const)
+      for (const t of tipos) {
+        const item = gerarItem(s, recorde(s) + acima, false, rng, r, t);
+        if (melhoraAlguem(s, item)) return item;
+      }
+  return gerarItem(s, recorde(s), false, rng, 'lendario', tipo || undefined);
+}
+
 /** Monta a banca de uma visita nova (rascunho mutável). */
 export function chegarMercador(s: GameState, rng: Rng, eventos: EventoJogo[]): void {
   const m = s.mercador;
-  const sortear = () => gerarItem(s, recorde(s), false, rng, rng() < CHANCE_LENDARIA_MERCADOR ? 'lendario' : 'epico');
-  const peca = sortear();
+  const peca = escolherPeca(s, m.encomenda, rng);
   m.visitas++;
-  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, reserva: sortear(), reservaVendida: false, reliquiaVendida: false, vista: false };
+  m.visita = { peca, pecaVendida: false, trocaFeita: false, chaveVendida: false, reserva: escolherPeca(s, '', rng), reservaVendida: false, reliquiaVendida: false, vista: false, trocas: 0 };
   m.volta = (MERCADOR_VOLTA_MIN_H + rng() * (MERCADOR_VOLTA_MAX_H - MERCADOR_VOLTA_MIN_H)) * 3600;
   eventos.push({ tipo: 'mercadorChegou' });
 }
@@ -44,8 +72,50 @@ export function passarMercador(s: GameState, dt: number, rng: Rng, eventos: Even
   if (!(dt > 0) || !mercadorConhecido(s)) return;
   s.mercador.volta -= dt;
   if (s.mercador.volta > 0) return;
+  s.mercador.chamadas = 0;
   // depois de uma ausência longa só a última visita importa
   chegarMercador(s, rng, eventos);
+}
+
+const dobrado = (porAndar: number, s: GameState, vezes: number): number => Math.ceil(porAndar * recorde(s)) * 2 ** Math.min(DOBRAS_MAX, vezes);
+
+/** O que ela cobra para vir agora. */
+export const precoDaChamada = (s: GameState): number => dobrado(CHAMADA_POR_ANDAR, s, s.mercador.chamadas);
+
+/** O que ela cobra para mostrar outra peça. */
+export const precoDaTroca = (s: GameState): number => dobrado(TROCA_PECA_POR_ANDAR, s, s.mercador.visita?.trocas ?? 0);
+
+/** Ela vem na hora, com a banca inteira nova. A visita normal continua marcada. */
+export function chamarMercador(estado: GameState, rng: Rng = Math.random): Venda {
+  const preco = precoDaChamada(estado);
+  if (!mercadorConhecido(estado) || estado.fragmentos < preco) return { estado, eventos: [], item: null };
+  const s = clonarEstado(estado);
+  const eventos: EventoJogo[] = [];
+  s.fragmentos -= preco;
+  s.mercador.chamadas++;
+  const { volta } = s.mercador;
+  chegarMercador(s, rng, eventos);
+  s.mercador.volta = Math.max(VOLTA_DEPOIS_DE_CHAMAR_S, volta);
+  return { estado: s, eventos, item: null };
+}
+
+/** Outra peça no lugar da que está à vista. */
+export function trocarPecaDaBanca(estado: GameState, rng: Rng = Math.random): Venda {
+  const preco = precoDaTroca(estado);
+  if (!estado.mercador.visita || estado.mercador.visita.pecaVendida || estado.fragmentos < preco) return { estado, eventos: [], item: null };
+  const s = clonarEstado(estado);
+  s.fragmentos -= preco;
+  s.mercador.visita!.trocas++;
+  s.mercador.visita!.peca = escolherPeca(s, s.mercador.encomenda, rng);
+  return { estado: s, eventos: [{ tipo: 'mercadorVendeu' }], item: null };
+}
+
+/** O tipo que ela procura para a próxima visita. Vale até a pessoa mudar. */
+export function encomendar(estado: GameState, tipo: Slot | ''): GameState {
+  if (estado.mercador.encomenda === tipo) return estado;
+  const s = clonarEstado(estado);
+  s.mercador.encomenda = tipo;
+  return s;
 }
 
 /** Fragmentos pela peça à vista. Sempre mais do que ela devolve se for desmontada. */
@@ -61,6 +131,12 @@ export function precoDaChave(s: GameState): number {
   const dps = calcularDPS(s);
   const luta = dps > 0 ? ouroInimigo(s, andar, false) / (hpMonstro(andar) / dps + TEMPO_ENTRE_MONSTROS_S) : 0;
   return Math.max(1, Math.ceil((calcularOuroPorSegundo(s) + luta) * SEGUNDOS_PRECO_CHAVE));
+}
+
+/** A mesma chave, em fragmentos. Sempre mais do que uma câmara devolve. */
+export function precoDaChaveEmFragmentos(s: GameState): number {
+  const devolve = Math.max(...TIPOS.map((t) => fragmentosDaCamara(s, nivelMaximo(s, t))));
+  return Math.max(CHAVE_POR_ANDAR * recorde(s), Math.ceil(devolve * MARGEM_CHAVE));
 }
 
 /** As Épicas que ela levaria: as mais fracas da mochila, sem contar as já melhoradas. */
@@ -132,12 +208,13 @@ export function trocarEpicas(estado: GameState, slot: Slot, rng: Rng = Math.rand
   return { estado: s, eventos, item };
 }
 
-export function comprarChave(estado: GameState): Venda {
+export function comprarChave(estado: GameState, emFragmentos = false): Venda {
   const v = estado.mercador.visita;
-  const preco = precoDaChave(estado);
-  if (!v || v.chaveVendida || estado.ouro < preco) return { estado, eventos: [], item: null };
+  const preco = emFragmentos ? precoDaChaveEmFragmentos(estado) : precoDaChave(estado);
+  const moeda = emFragmentos ? 'fragmentos' : 'ouro';
+  if (!v || v.chaveVendida || estado[moeda] < preco) return { estado, eventos: [], item: null };
   const s = clonarEstado(estado);
-  s.ouro -= preco;
+  s[moeda] -= preco;
   s.camaras.chaves++;
   s.mercador.visita!.chaveVendida = true;
   s.estatisticas.comprasMercador++;

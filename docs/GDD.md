@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 8.0. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 8.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | Ouro | Monstros, Vila e missões | Sim | Níveis, construções, recrutar, chave da mercadora |
 | Ecos | Prestígio | Não | Partitura do Sino (bônus permanentes) |
-| Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, peças e relíquias da mercadora |
+| Fragmentos | Desmontar equipamento, expedições, câmaras e missões | Não | Melhorar equipamento, promover heróis, fundir peças, e quase tudo na mercadora: peças, relíquias, chave, trazer agora e ver outra peça |
 | Bronze | Refundir o Sino | Não | Melhorias que nenhum recomeço apaga |
 | Chaves | Chefe vencido pela primeira vez, viagem às Vilas mudas e mercadora | Não | Câmaras de equipamento |
 
@@ -366,9 +366,16 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Raridades e bônus de dano: Comum +10%, Incomum +25%, Raro +60%, Épico +150%, Lendário +400%.
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
-- Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200).
+- Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200), `× (1 + andar/100)`.
 - Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +50. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
 - **Equipamento NÃO reseta no prestígio.**
+
+### 8.0 Bancada
+Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma da raridade seguinte, do nível do recorde e do tipo escolhido. Sem escolha, sai o tipo em que o grupo está mais fraco.
+
+- **Custo em fragmentos por andar do recorde:** Comum e Incomum nada, Raro 2, Épico 10.
+- **Parada** é a peça da mochila sem melhorias que não está entre as seis melhores do tipo dela, pela força de agora nem pela força sem melhorias.
+- **Fundir tudo** vai da raridade mais baixa à mais alta, e o que nasce pode entrar na fusão seguinte.
 
 ### 8.1 Câmaras de equipamento
 Abrem no recorde 50, pelo mapa da torre. Três portas: armas (O Amolador), armaduras (A Couraça Oca) e amuletos (O Penhorista). O nível N tem a força do chefe do andar 50 + 10 × (N − 1) e dá uma peça 10 andares acima disso, com fragmentos.
@@ -378,7 +385,12 @@ O guardião mostra uma sequência de 3 a 5 marcas. Tocar quando o anel fecha def
 Raridade: 50% Raro, 35% Épico, 15% Lendário; a quinta vitória sem Lendário garante um.
 
 ### 8.2 Mercadora
-Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras por cerca de 10 minutos de ouro.
+Quitéria visita a Vila a partir do recorde 70 e volta a cada 4 a 8 horas. Cada visita traz três ofertas, uma vez cada: uma peça Épica ou Lendária por fragmentos, três Épicas da mochila por uma peça do tipo escolhido (25% de Lendária) e uma chave das câmaras, por cerca de 10 minutos de ouro ou em fragmentos.
+
+- **A peça à vista sempre melhora alguém do grupo,** contando as melhorias que passam da antiga para ela. A **encomenda** diz o tipo da próxima e vale até a pessoa mudar.
+- **Trazer agora:** 5 fragmentos por andar do recorde. Troca a banca inteira e custa o dobro a cada vez, até a visita normal, que continua marcada. A banca paga fica pelo menos 1 hora.
+- **Ver outra peça:** 2 fragmentos por andar do recorde, e o dobro a cada troca na mesma visita.
+- **Chave em fragmentos:** 6 por andar do recorde, e nunca menos de 1,5 vez o que a melhor câmara devolve em fragmentos.
 
 ### 8.3 Classes
 Cada herói é promovido uma vez, para sempre, com uma lembrança dele, recorde no andar 90 e 2.500 fragmentos. Segue um de dois caminhos e pode trocar de graça uma vez por subida. A roupa muda em todas as telas.

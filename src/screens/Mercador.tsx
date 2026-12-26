@@ -2,28 +2,27 @@ import { useState } from 'react';
 import { arte } from '../arte';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
+import { Segmentos } from '../components/Segmentos';
 import { useFormato } from '../components/useFormato';
 import { CHANCE_LENDARIA_TROCA, EPICAS_NA_TROCA } from '../game/config';
 import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { falaDaVisita, NOME_MERCADORA } from '../game/data/mercadora';
-import { HEROIS } from '../game/data/herois';
 import { formatarTempo } from '../game/format';
 import { finalVisto } from '../game/desafios';
 import { minutoGuardado } from '../game/reflexos';
-import { diferencaAoEquipar } from '../game/itens';
-import { epicasParaTroca, pecaReservada, precoDaChave, precoDaPeca, precoDaReliquia, reliquiaNaBanca } from '../game/mercador';
+import { epicasParaTroca, pecaReservada, precoDaChamada, precoDaChave, precoDaChaveEmFragmentos, precoDaPeca, precoDaReliquia, precoDaTroca, reliquiaNaBanca } from '../game/mercador';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import type { Item, ReliquiaId, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { FiguraReliquia } from './Reliquias';
-import { Diferenca, efeitoCurto, QuemEquipa, SLOTS } from './itemUi';
+import { Diferenca, efeitoCurto, ganhoNoGrupo, QuemEquipa, SLOTS } from './itemUi';
 
 /** Uma peça à vista, paga em fragmentos. */
-function PecaAVenda({ peca, reservada = false, aoComprar }: { peca: Item; reservada?: boolean; aoComprar: () => void }) {
+function PecaAVenda({ peca, reservada = false, aoComprar, aoTrocar }: { peca: Item; reservada?: boolean; aoComprar: () => void; aoTrocar?: () => void }) {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const preco = precoDaPeca(estado, peca);
-  const ganho = Math.max(...HEROIS.filter((h) => estado.herois[h.id].nivel > 0).map((h) => diferencaAoEquipar(estado, peca, h.id)));
+  const ganho = ganhoNoGrupo(estado, peca);
   return (
     <section className={`oferta r-${peca.raridade}`}>
       {reservada && <strong className="oferta-reserva">Reservada para a sócia</strong>}
@@ -45,6 +44,14 @@ function PecaAVenda({ peca, reservada = false, aoComprar }: { peca: Item; reserv
           <Icone nome="fragmento" tam={17} /> {fmt(preco)} de {fmt(estado.fragmentos)}
         </span>
       </button>
+      {aoTrocar && (
+        <button className="botao botao-sec botao-largo" disabled={estado.fragmentos < precoDaTroca(estado)} onClick={aoTrocar}>
+          <span>Ver outra peça</span>
+          <span className="preco">
+            <Icone nome="fragmento" tam={17} /> {fmt(precoDaTroca(estado))}
+          </span>
+        </button>
+      )}
     </section>
   );
 }
@@ -73,6 +80,42 @@ function ReliquiaAVenda({ id, aoComprar }: { id: ReliquiaId; aoComprar: () => vo
   );
 }
 
+const PEDIDOS: { valor: Slot | ''; rotulo: string }[] = [
+  { valor: '', rotulo: 'Qualquer' },
+  { valor: 'arma', rotulo: 'Arma' },
+  { valor: 'armadura', rotulo: 'Armadura' },
+  { valor: 'amuleto', rotulo: 'Amuleto' },
+];
+
+/** O que ela procura para a próxima visita, e a visita que não espera. */
+function Encomenda() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const encomendar = useJogo((s) => s.encomendar);
+  const chamar = useJogo((s) => s.chamarMercador);
+  const { encomenda, chamadas, volta } = estado.mercador;
+  const preco = precoDaChamada(estado);
+  return (
+    <section className="oferta encomenda">
+      <div>
+        <strong className="oferta-titulo">Encomenda</strong>
+        <span className="texto-2">O que ela deve trazer na próxima? A peça dela sempre melhora alguém do grupo.</span>
+      </div>
+      <Segmentos rotulo="Tipo da encomenda" opcoes={PEDIDOS} valor={encomenda} aoMudar={encomendar} />
+      <button className="botao botao-eco botao-largo" disabled={estado.fragmentos < preco} onClick={chamar}>
+        <span>Trazer agora</span>
+        <span className="preco">
+          <Icone nome="fragmento" tam={17} /> {fmt(preco)} de {fmt(estado.fragmentos)}
+        </span>
+      </button>
+      <p className="texto-2">
+        Troca a banca inteira.{' '}
+        {chamadas > 0 ? `O preço volta ao normal em ${formatarTempo(Math.max(60, volta))}.` : 'Cada vez custa o dobro, até a próxima visita normal.'}
+      </p>
+    </section>
+  );
+}
+
 /** A banca da mercadora: três negócios por visita, ou quatro para a sócia, sem pressa. */
 export function Mercador() {
   const fmt = useFormato();
@@ -84,6 +127,7 @@ export function Mercador() {
   if (!visita) return null;
   const { peca } = visita;
   const chave = precoDaChave(estado);
+  const chaveFrag = precoDaChaveEmFragmentos(estado);
   const epicas = epicasParaTroca(estado);
   const reservada = pecaReservada(estado);
   const reliquia = reliquiaNaBanca(estado);
@@ -104,7 +148,7 @@ export function Mercador() {
           <div className="oferta-peca">
             <FiguraItem item={comprada} tam={56} />
             <div>
-              <strong>{comprada.nome}</strong>
+              <strong>{nomeDaPeca(comprada.nome)}</strong>
               <span className="item-raridade">
                 {NOMES_RARIDADE[comprada.raridade]}, {efeitoCurto(comprada)}
               </span>
@@ -115,7 +159,7 @@ export function Mercador() {
       )}
 
       {reliquia && <ReliquiaAVenda id={reliquia} aoComprar={() => comprar('reliquia')} />}
-      {!visita.pecaVendida && <PecaAVenda peca={peca} aoComprar={() => comprar('peca')} />}
+      {!visita.pecaVendida && <PecaAVenda peca={peca} aoComprar={() => comprar('peca')} aoTrocar={() => comprar('outra')} />}
       {reservada && <PecaAVenda peca={reservada} reservada aoComprar={() => comprar('reserva')} />}
 
       {!visita.trocaFeita && (
@@ -175,8 +219,16 @@ export function Mercador() {
               <Icone nome="ouro" tam={17} /> {fmt(chave)} de {fmt(estado.ouro)}
             </span>
           </button>
+          <button className="botao botao-eco botao-largo" disabled={estado.fragmentos < chaveFrag} onClick={() => comprar('chaveFragmentos')}>
+            <span>Comprar</span>
+            <span className="preco">
+              <Icone nome="fragmento" tam={17} /> {fmt(chaveFrag)} de {fmt(estado.fragmentos)}
+            </span>
+          </button>
         </section>
       )}
+
+      <Encomenda />
     </>
   );
 }

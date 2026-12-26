@@ -36,11 +36,12 @@ import { comprarHeroiAteMarco, comprarNiveisHeroi } from '../game/herois';
 import { melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
-import { BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, TOADA_DOMINIO_MAX, VOLTA_COM_JANELA_S } from '../game/config';
+import { RARIDADES, BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, TOADA_DOMINIO_MAX, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
-import { comprarChave, comprarPeca, comprarReliquia, trocarEpicas, verMercador } from '../game/mercador';
+import { bancadaAberta, fundir, type Fusao, type RaridadeFundivel } from '../game/bancada';
+import { chamarMercador, comprarChave, comprarPeca, comprarReliquia, encomendar, trocarEpicas, trocarPecaDaBanca, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
 import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
 import { atualizarProgresso } from '../game/progresso';
@@ -68,7 +69,7 @@ import { baixarTexto, gravarSave, guardarAntesDeImportar, lerSave } from './pers
 
 export type Aba = 'torre' | 'herois' | 'vila' | 'mochila' | 'sino';
 
-export type PainelAberto = 'toadas' | 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'estrada' | 'configuracoes' | 'dev';
+export type PainelAberto = 'toadas' | 'bancada' | 'camaras' | 'mercador' | 'desafios' | 'metal' | 'refroes' | 'encruzilhadas' | 'reliquias' | 'praca' | 'expedicoes' | 'diario' | 'mapa' | 'pauta' | 'estrada' | 'configuracoes' | 'dev';
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
@@ -195,7 +196,13 @@ interface StoreJogo {
   /** Peça que acabou de sair da banca, para mostrar e equipar. */
   pecaComprada: Item | null;
   abrirMercador: () => void;
-  comprarDoMercador: (oferta: 'peca' | 'reserva' | 'chave' | 'reliquia' | Slot) => void;
+  chamarMercador: () => void;
+  encomendar: (tipo: Slot | '') => void;
+  /** O que saiu da bancada desde que ela foi aberta. */
+  fusao: Fusao | null;
+  abrirBancada: () => void;
+  fundir: (r: RaridadeFundivel | 'tudo', tipo: Slot | '') => void;
+  comprarDoMercador: (oferta: 'peca' | 'outra' | 'reserva' | 'chave' | 'chaveFragmentos' | 'reliquia' | Slot) => void;
   /** Quem acabou de ser promovido, para a cerimônia. */
   promovido: ClasseId | null;
   fecharPromocao: () => void;
@@ -564,11 +571,38 @@ export const useJogo = create<StoreJogo>((set, get) => {
     get().abrirPainel('mercador');
     aplicar(verMercador(get().estado));
   },
+  chamarMercador: () => {
+    const r = chamarMercador(get().estado);
+    if (r.estado === get().estado) return;
+    set({ pecaComprada: null });
+    // a pessoa está olhando para a banca: o aviso de que ela chegou seria repetido
+    emitir({ tipo: 'mercadorVendeu' });
+    aplicar(verMercador(r.estado));
+    get().salvar();
+  },
+  encomendar: (tipo) => aplicar(encomendar(get().estado, tipo)),
+  fusao: null,
+  abrirBancada: () => {
+    if (!bancadaAberta(get().estado)) return;
+    set({ fusao: null });
+    get().abrirPainel('bancada');
+  },
+  fundir: (r, tipo) => {
+    const antes = get().estado;
+    const fusao = fundir(antes, r, tipo);
+    if (fusao.estado === antes) return;
+    set({ fusao });
+    vibrarSeLigado(fusao.itens.some((i) => i.raridade === 'lendario') ? [40, 60, 160] : [30]);
+    // um som só, o da melhor peça
+    const melhor = fusao.eventos.reduce((a, b) => (a.tipo === 'fundiu' && b.tipo === 'fundiu' && RARIDADES.indexOf(b.item.raridade) > RARIDADES.indexOf(a.item.raridade) ? b : a));
+    aplicar(fusao.estado, [melhor]);
+    get().salvar();
+  },
   comprarDoMercador: (oferta) => {
     const e = get().estado;
-    const r = oferta === 'peca' || oferta === 'reserva' ? comprarPeca(e, oferta === 'reserva') : oferta === 'chave' ? comprarChave(e) : oferta === 'reliquia' ? comprarReliquia(e) : trocarEpicas(e, oferta);
+    const r = oferta === 'peca' || oferta === 'reserva' ? comprarPeca(e, oferta === 'reserva') : oferta === 'outra' ? trocarPecaDaBanca(e) : oferta === 'chave' || oferta === 'chaveFragmentos' ? comprarChave(e, oferta === 'chaveFragmentos') : oferta === 'reliquia' ? comprarReliquia(e) : trocarEpicas(e, oferta);
     if (r.estado === e) return;
-    if (r.item) set({ pecaComprada: r.item });
+    set({ pecaComprada: r.item });
     // a peça aparece na própria banca: o aviso por cima seria repetido
     aplicar(r.estado, r.eventos.filter((x) => x.tipo !== 'drop'));
     get().salvar();

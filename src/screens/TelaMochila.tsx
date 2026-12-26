@@ -15,6 +15,7 @@ import { diferencaAoEquipar, efeitoItem, fragmentosDoItem, multOuroAmuletos } fr
 import type { DesmontarAuto, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, PainelItem } from './itemUi';
+import { EntradaBancada } from './Bancada';
 import { EntradaReliquias } from './Reliquias';
 
 type Filtro = 'todos' | Slot;
@@ -81,6 +82,7 @@ export function TelaMochila() {
       </div>
 
       <EntradaReliquias />
+      <EntradaBancada />
 
       <button className="melhor-equipar" disabled={!ganho} onClick={aplicarMelhores}>
         <Icone nome="espadas" tam={26} />

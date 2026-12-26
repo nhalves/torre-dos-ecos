@@ -2,6 +2,17 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 8.1 · Nada se perde
+Peça velha agora tem para onde ir, e a Quitéria trabalha por encomenda.
+
+- **Bancada:** a partir do andar 45, na Mochila, cinco peças paradas da mesma raridade viram uma da raridade seguinte, na força do seu recorde. Escolha o tipo, ou deixe sair o que mais falta ao grupo.
+- **Fundir tudo** esvazia a mochila em um toque. Nunca usa peça equipada, melhorada ou que ainda sirva para alguém.
+- **Desmontar rende mais em andar alto:** uma peça do andar 900 vale cinco vezes mais fragmentos que uma do 100.
+- **A peça da Quitéria sempre melhora alguém do grupo.** Faça uma encomenda para ela trazer arma, armadura ou amuleto.
+- **Não quer esperar?** Peça para ela trazer agora, por fragmentos. Também dá para ver outra peça no lugar da que não agradou.
+- **A chave das câmaras** pode ser paga em fragmentos.
+- No teclado, **9** abre a bancada.
+
 ## 8.0 · Cada subida, um ritmo
 Duas novidades que mudam como cada subida se joga, e as duas são música.
 

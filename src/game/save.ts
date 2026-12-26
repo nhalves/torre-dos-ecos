@@ -1,4 +1,4 @@
-import { MANIA_A_CADA, MELHORIA_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
+import { MANIA_A_CADA, MELHORIA_MAX, DOBRAS_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
 import { arrumarCanja } from './canja';
 import { TOADAS } from './data/toadas';
 import { arrumarToada } from './toadas';
@@ -158,10 +158,13 @@ function pautaValida(v: unknown, tamanho = PAUTA_COMPASSOS): Casa[] | null {
   return Array.isArray(v) && v.length === tamanho && v.every((c) => c === '' || (typeof c === 'string' && Object.hasOwn(FRASE_POR_ID, c))) ? (v as Casa[]) : null;
 }
 
+/** Conta que dobra um preço: inteira e com teto. */
+const dobras = (v: unknown): number => (typeof v === 'number' && v > 0 ? Math.min(DOBRAS_MAX, Math.floor(v)) : 0);
+
 /** Uma visita da mercadora só vale com a peça inteira. */
 function visitaValida(v: unknown): VisitaMercador | null {
   if (!ehObjeto(v) || !itemValido(v.peca)) return null;
-  return { peca: { ...itemSeguro(v.peca), novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...itemSeguro(v.reserva), novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true };
+  return { peca: { ...itemSeguro(v.peca), novo: true }, pecaVendida: v.pecaVendida === true, trocaFeita: v.trocaFeita === true, chaveVendida: v.chaveVendida === true, reserva: itemValido(v.reserva) ? { ...itemSeguro(v.reserva), novo: true } : null, reservaVendida: v.reservaVendida === true, reliquiaVendida: v.reliquiaVendida === true, vista: v.vista === true, trocas: dobras(v.trocas) };
 }
 
 /** Noites, músicas e trios de cada cidade. Quem estava na estrada volta para a torre. */
@@ -323,6 +326,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   30: (s) => s,
   // v32: toadas e canjas (só campos novos)
   31: (s) => s,
+  // v33: encomenda, chamadas e trocas da mercadora (só campos novos)
+  32: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -444,6 +449,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (estado.combate.mare >= 2 * MARE_FASE_S) estado.combate.mare = 0;
     estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
     estado.mercador.visitas = Math.floor(estado.mercador.visitas);
+    estado.mercador.chamadas = dobras(estado.mercador.chamadas);
+    if (!['arma', 'armadura', 'amuleto'].includes(estado.mercador.encomenda)) estado.mercador.encomenda = '';
     estado.combate.oferenda = Math.floor(estado.combate.oferenda);
     separarPecas(estado);
     estado.andarAtual = Math.floor(estado.andarAtual);

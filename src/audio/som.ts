@@ -2,7 +2,7 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { lutando } from '../game/herois';
 import type { Casa, GameState, HeroiId, Noite, ToadaId } from '../game/types';
-import { COMPASSO_CIDADE_S, COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
+import { RARIDADES, COMPASSO_CIDADE_S, COMPASSO_S, TEMPO_ANDAMENTO } from '../game/config';
 import { pedeSilencio, tempoArrasta, tempoCorre } from '../game/regras';
 import { temaDoAndar } from '../game/monstros';
 import { ouvir, type EventoCena } from '../store/eventos';
@@ -567,6 +567,13 @@ function tocarEfeito(e: EventoCena): void {
       if (podeTocar('mercadorVendeu', 0.2)) [74, 81, 86].forEach((n, i) => vidro(ctx, d, n, t + i * 0.07, 1.4, 0.8));
       badalada(ctx, d, t + 0.1, 587, 0.25, 1);
       break;
+    case 'fundiu': {
+      // o martelo, e a peça que esfria cantando: mais notas quanto mais rara
+      const notas = [62, 69, 74, 78, 81, 86].slice(0, 2 + RARIDADES.indexOf(e.item.raridade));
+      [0, 0.16].forEach((q) => badalada(ctx, d, t + q, 392, 0.3, 0.35));
+      notas.forEach((n, i) => vidro(ctx, d, n, t + 0.34 + i * 0.08, 1.4, 1));
+      break;
+    }
     case 'camarasAbertas':
     case 'chave':
       if (podeTocar('chave', 1)) [81, 88].forEach((n, i) => vidro(ctx, d, n, t + i * 0.09, 1.3, 1));

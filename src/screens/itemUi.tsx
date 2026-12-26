@@ -6,9 +6,10 @@ import { useFormato } from '../components/useFormato';
 import { MELHORIA_MAX, MELHORIAS_POR_FAIXA } from '../game/config';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
+import { equiparMelhores, ganhoComHeranca } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
 import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
-import type { Item, Slot } from '../game/types';
+import type { GameState, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
 
@@ -28,10 +29,14 @@ export function Diferenca({ valor }: { valor: number }) {
   );
 }
 
+/** O maior ganho entre os heróis recrutados, com as melhorias passando para a peça nova. */
+export const ganhoNoGrupo = (estado: GameState, item: Item): number => Math.max(0, ...HEROIS.filter((h) => estado.herois[h.id].nivel > 0).map((h) => ganhoComHeranca(estado, item, h.id)));
+
 /** Depois de ganhar ou comprar uma peça: quem mais aproveita, num toque só. */
 export function QuemEquipa({ item }: { item: Item }) {
   const estado = useJogo((s) => s.estado);
   const equipar = useJogo((s) => s.equipar);
+  const vestir = useJogo((s) => s.equiparMelhores);
   const local = acharItem(estado, item.id);
   const melhor = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
     .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
@@ -44,6 +49,19 @@ export function QuemEquipa({ item }: { item: Item }) {
       </p>
     );
   }
+  // a peça só passa à frente com as melhorias da antiga: quem faz essa passagem é o Equipar melhores
+  if ((!melhor || melhor.dif <= 0.0005) && ganhoNoGrupo(estado, item) > 0.0005 && equiparMelhores(estado) !== estado)
+    return (
+      <button className="linha-item" onClick={vestir}>
+        <Icone nome="espadas" tam={26} classe="eco" />
+        <span className="cresce">
+          <strong>Equipar melhores</strong>
+          <br />
+          <span className="texto-2">As melhorias da peça antiga passam para esta</span>
+        </span>
+        <Diferenca valor={ganhoNoGrupo(estado, item)} />
+      </button>
+    );
   if (!melhor || melhor.dif <= 0.0005) return <p className="texto-2">Foi para a mochila. O grupo já usa peças melhores: esta pode virar fragmentos.</p>;
   return (
     <button className="linha-item" onClick={() => equipar(item.id, melhor.h.id)}>

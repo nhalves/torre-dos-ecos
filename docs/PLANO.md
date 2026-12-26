@@ -70,3 +70,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **7.7 — No tom.** Efeitos no tom da música, ritmo que cresce com a sequência, ajuste para fone sem fio, anel que não engasga e Mochila mais leve.
 - [x] **7.8 — Para não perder o fio.** Lista de palavras, resumo da história, lições até a primeira nota da partitura e textos relidos nas três línguas.
 - [x] **8.0 — Cada subida, um ritmo.** Seis ritmos que mudam a música e uma regra da subida, domínio permanente, e canjas para tocar junto com um herói.
+- [x] **8.1 — Nada se perde.** Bancada que funde cinco peças paradas em uma melhor, desmontar que vale pelo andar, e a Quitéria por encomenda, chamada na hora por fragmentos.

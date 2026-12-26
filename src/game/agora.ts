@@ -1,6 +1,6 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
 import { temCostume } from './costumes';
-import { ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, ANDARES_SEGUNDA_FRASE, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_BANCADA, ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, ANDARES_SEGUNDA_FRASE, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
@@ -101,6 +101,7 @@ const TODAS: Abertura[] = [
   { andar: ANDARES_DUETO[0], icone: 'nota', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
   { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomeçar mais forte, com Ecos.', onde: 'na aba Sino' },
   { andar: ANDAR_RELIQUIAS, icone: 'cofre', nome: 'Relíquias', texto: 'Objetos que mudam uma regra para sempre.', onde: '' },
+  { andar: ANDAR_BANCADA, icone: 'espadas', nome: 'Bancada', texto: 'Cinco peças paradas viram uma melhor.', onde: 'na Mochila' },
   { andar: ANDAR_CAMARAS, icone: 'chave', nome: 'Câmaras de equipamento', texto: 'Três guardiões com peça garantida.', onde: '' },
   { andar: ANDARES_DUETO[1], icone: 'nota', nome: 'Segundo dueto', texto: 'Mais um par toca junto.', onde: 'na aba Heróis' },
   { andar: ANDAR_MERCADOR, icone: 'presente', nome: NOME_MERCADORA, texto: 'Uma mercadora passa a visitar a Vila.', onde: '' },

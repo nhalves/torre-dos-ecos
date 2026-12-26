@@ -51,7 +51,7 @@ describe('vila útil', () => {
     s.fragmentos = 1e6;
     s.inventario = [arma('x')];
     const direto = desmontar(s, 'x').fragmentos;
-    expect(direto - s.fragmentos).toBe(Math.round(10 * (1 + bonusVila(s, 'mina'))));
+    expect(direto - s.fragmentos).toBe(Math.round(10 * (1 + s.inventario[0].andar / 100) * (1 + bonusVila(s, 'mina'))));
     let m = s;
     for (let i = 0; i < 10; i++) m = melhorar(m, 'x');
     expect(desmontar(m, 'x').fragmentos).toBeLessThan(direto);

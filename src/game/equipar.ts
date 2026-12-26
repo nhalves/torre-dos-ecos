@@ -38,6 +38,16 @@ function passarMelhorias(s: GameState): boolean {
   return passou;
 }
 
+/** O que o herói ganha com a peça, contando as melhorias que passariam da antiga para ela. */
+export function ganhoComHeranca(s: GameState, item: Item, id: HeroiId): number {
+  const antiga = s.herois[id].equip[item.slot];
+  if (!antiga) return efeitoItem(item);
+  return Math.max(efeitoItem(item), efeitoItem({ ...item, melhoria: herdarMelhorias(antiga, item).melhoria })) - efeitoItem(antiga);
+}
+
+/** A peça melhora alguém do grupo. Conta também quem ainda não foi recrutado nesta subida, que guarda o que vestia. */
+export const melhoraAlguem = (s: GameState, item: Item): boolean => IDS_HEROIS.some((id) => ganhoComHeranca(s, item, id) > 1e-9);
+
 /**
  * Distribui os equipamentos: o melhor de cada tipo vai para o herói que mais bate.
  * Usa também o que ficou com heróis ainda não recrutados nesta subida. A mochila nunca passa do limite.

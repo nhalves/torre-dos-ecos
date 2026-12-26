@@ -3,7 +3,9 @@ import { ANDAR_MERCADOR, INVENTARIO_MAX, MERCADOR_VOLTA_MAX_H, MERCADOR_VOLTA_MI
 import { falaDaVisita, FALAS_MERCADORA } from './data/mercadora';
 import { criarEstadoInicial } from './estado';
 import { desmontar, fragmentosDoItem, gerarItem } from './itens';
-import { chegarMercador, comprarChave, comprarPeca, epicasParaTroca, passarMercador, precoDaChave, precoDaPeca, trocarEpicas } from './mercador';
+import { fragmentosDaCamara, nivelMaximo } from './camaras';
+import { equiparMelhores, melhoraAlguem } from './equipar';
+import { chamarMercador, chegarMercador, comprarChave, comprarPeca, encomendar, epicasParaTroca, passarMercador, precoDaChamada, precoDaChave, precoDaChaveEmFragmentos, precoDaPeca, precoDaTroca, trocarEpicas, trocarPecaDaBanca } from './mercador';
 import { aplicarGanhosOffline, calcularGanhosOffline, mercadorNaVolta } from './offline';
 import { prestigiar } from './prestigio';
 import { desserializar, serializar } from './save';
@@ -74,9 +76,9 @@ describe('visitas', () => {
   it('save da versão 11 recebe a primeira visita, e visita estragada é descartada', () => {
     const { mercador: _, ...velho } = pronto();
     const r = desserializar(JSON.stringify({ ...velho, versaoSave: 11 }), 0);
-    expect(r.ok && r.estado.mercador).toEqual({ volta: 0, visitas: 0, visita: null });
+    expect(r.ok && r.estado.mercador).toEqual({ volta: 0, visitas: 0, visita: null, encomenda: '', chamadas: 0 });
     const ruim = desserializar(JSON.stringify({ ...pronto(), mercador: { volta: 1e12, visitas: 3, visita: { peca: { id: 1 } } } }), 0);
-    expect(ruim.ok && ruim.estado.mercador).toEqual({ volta: MERCADOR_VOLTA_MAX_H * H, visitas: 3, visita: null });
+    expect(ruim.ok && ruim.estado.mercador).toEqual({ volta: MERCADOR_VOLTA_MAX_H * H, visitas: 3, visita: null, encomenda: '', chamadas: 0 });
   });
 
   it('sempre tem o que dizer', () => {
@@ -150,5 +152,91 @@ describe('ofertas', () => {
     const s = comVisita();
     expect(precoDaChave({ ...s, andarAtual: 1 })).toBe(precoDaChave(s));
     expect(precoDaChave(s)).toBeGreaterThan(1);
+  });
+});
+
+describe('encomenda e chamada', () => {
+  const vestir = (s: GameState, raridade: Raridade, andar: number, melhoria = 0) => {
+    for (const h of Object.values(s.herois)) for (const slot of ['arma', 'armadura', 'amuleto'] as const) h.equip[slot] = { ...gerarItem(s, andar, false, meio, raridade, slot), melhoria };
+  };
+
+  it('a peça à vista sempre melhora alguém, do tipo pedido', () => {
+    let x = 7;
+    const rng = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    for (const [r, andar, m] of [['comum', 5, 0], ['epico', 120, 50], ['lendario', 120, 0], ['lendario', 130, 50]] as const)
+      for (const tipo of ['', 'arma', 'armadura', 'amuleto'] as const)
+        for (let i = 0; i < 20; i++) {
+          const s = encomendar(pronto(), tipo);
+          vestir(s, r, andar, m);
+          chegarMercador(s, rng, []);
+          const { peca } = s.mercador.visita!;
+          if (tipo) expect(peca.slot).toBe(tipo);
+          expect(melhoraAlguem(s, peca)).toBe(true);
+          s.inventario = [peca];
+          expect(equiparMelhores(s)).not.toBe(s);
+        }
+  });
+
+  it('chamar traz a banca nova na hora, custa o dobro a cada vez e volta ao normal na visita seguinte', () => {
+    const s = comVisita();
+    s.fragmentos = 1e6;
+    const preco = precoDaChamada(s);
+    const a = chamarMercador(s, meio).estado;
+    expect(a.fragmentos).toBe(1e6 - preco);
+    expect(a.mercador.visitas).toBe(s.mercador.visitas + 1);
+    expect(a.mercador.visita!.peca.id).not.toBe(s.mercador.visita!.peca.id);
+    expect(a.mercador.volta).toBe(s.mercador.volta);
+    expect(precoDaChamada(a)).toBe(preco * 2);
+    passarMercador(a, a.mercador.volta + 1, meio, []);
+    expect(precoDaChamada(a)).toBe(preco);
+    const pobre = { ...s, fragmentos: preco - 1 };
+    expect(chamarMercador(pobre).estado).toBe(pobre);
+  });
+
+  it('a banca chamada em cima da hora fica pelo menos uma hora', () => {
+    const s = comVisita();
+    s.fragmentos = 1e6;
+    s.mercador.volta = 5;
+    expect(chamarMercador(s, meio).estado.mercador.volta).toBe(H);
+  });
+
+  it('ver outra peça mexe só nela, e não depois de vendida', () => {
+    const s = comVisita();
+    s.fragmentos = 1e6;
+    const r = trocarPecaDaBanca(s, meio).estado;
+    expect(r.mercador.visita).toMatchObject({ trocas: 1, reserva: s.mercador.visita!.reserva, pecaVendida: false });
+    expect(r.mercador.visita!.peca.id).not.toBe(s.mercador.visita!.peca.id);
+    expect(precoDaTroca(r)).toBe(precoDaTroca(s) * 2);
+    const vendida = comprarPeca(s).estado;
+    expect(trocarPecaDaBanca(vendida).estado).toBe(vendida);
+  });
+
+  it('a chave em fragmentos custa mais do que a câmara devolve, e é a mesma da visita', () => {
+    const s = comVisita();
+    s.construcoes.mina = 3000;
+    s.fragmentos = 1e9;
+    s.ouro = 1e60;
+    for (const porta of ['arma', 'armadura', 'amuleto'] as const) expect(precoDaChaveEmFragmentos(s)).toBeGreaterThan(fragmentosDaCamara(s, nivelMaximo(s, porta)));
+    const r = comprarChave(s, true).estado;
+    expect(r.camaras.chaves).toBe(s.camaras.chaves + 1);
+    expect(r.ouro).toBe(s.ouro);
+    expect(comprarChave(r).estado).toBe(r);
+  });
+
+  it('save da versão 32 abre com a visita que tinha, e valores estragados são corrigidos', () => {
+    const s = comVisita();
+    const velho = JSON.parse(serializar(s));
+    velho.versaoSave = 32;
+    delete velho.mercador.encomenda;
+    delete velho.mercador.chamadas;
+    delete velho.mercador.visita.trocas;
+    const r = desserializar(JSON.stringify(velho), 0);
+    expect(r.ok && r.estado.mercador).toEqual(s.mercador);
+    velho.versaoSave = 33;
+    Object.assign(velho.mercador, { encomenda: 'constructor', chamadas: 1e300 });
+    velho.mercador.visita.trocas = 1e300;
+    const ruim = desserializar(JSON.stringify(velho), 0);
+    expect(ruim.ok && ruim.estado.mercador).toMatchObject({ encomenda: '', chamadas: 40, visita: { trocas: 40 } });
+    expect(ruim.ok && Number.isFinite(precoDaChamada(ruim.estado))).toBe(true);
   });
 });

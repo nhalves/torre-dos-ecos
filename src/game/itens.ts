@@ -183,9 +183,10 @@ export function desequipar(estado: GameState, heroiId: HeroiId, slot: Slot): Gam
   return s;
 }
 
+/** O que a peça rende desmontada. Cresce com o andar dela, como a força. */
 export function fragmentosDoItem(s: GameState, item: Item): number {
   // devolve também metade dos fragmentos gastos em melhorias (essa parte sem bônus, senão daria lucro melhorar e desmontar)
-  return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * multFragmentos(s)) + Math.floor(investido(item) / 2);
+  return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * (1 + item.andar / DIVISOR_ANDAR_ITEM) * multFragmentos(s)) + Math.floor(investido(item) / 2);
 }
 
 export function desmontar(estado: GameState, itemId: string): GameState {

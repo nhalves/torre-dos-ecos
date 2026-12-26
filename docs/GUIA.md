@@ -42,6 +42,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Depois do primeiro Sino | Toadas, o ritmo de cada subida |
 | Andar 32 | Expedições, na Vila |
 | Andar 40 | Relíquias, com os chefes |
+| Andar 45 | Bancada, na Mochila |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
@@ -340,6 +341,15 @@ As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 
+### Bancada
+
+Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma da raridade seguinte, na força do seu recorde. Escolha se sai arma, armadura ou amuleto, ou deixe em **O que falta**.
+
+- **Fundir tudo** faz todas as fusões possíveis de uma vez, e o botão mostra antes quantas peças entram e quanto custa.
+- Ficam de fora o que os heróis usam, o que já foi melhorado e as melhores peças da mochila.
+- Fundir Comuns e Incomuns é de graça. Raras e Épicas pedem fragmentos.
+- Desmontar também serve: peça de andar mais alto rende mais fragmentos.
+
 ### Câmaras de equipamento
 
 <p align="center"><img src="imagens/camara.webp" width="260" alt="O Amolador na Câmara das armas, com a sequência de golpes à mostra"></p>
@@ -411,7 +421,11 @@ Depois do final, quem já achou as duas ainda traz uma notícia de casa.
 
 <p align="center"><img src="imagens/mercadora.webp" width="260" alt="Quitéria e as ofertas da visita"></p>
 
-A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras por ouro. Às vezes traz também uma [relíquia](#relíquias).
+A partir do recorde 70, Quitéria visita a Vila a cada 4 a 8 horas e fica até a visita seguinte. Cada vez ela traz uma peça Épica ou Lendária que melhora alguém do grupo, por fragmentos, a troca de três Épicas por uma peça do tipo que você escolher e uma chave das câmaras, por ouro ou fragmentos. Às vezes traz também uma [relíquia](#relíquias).
+
+- **Encomenda:** no fim da banca, diga o tipo de peça que ela deve trazer na próxima.
+- **Trazer agora:** por fragmentos, ela troca a banca inteira na hora. Cada vez custa o dobro, até a próxima visita normal.
+- **Ver outra peça:** por menos fragmentos, só a peça à vista muda.
 
 ## A praça
 
@@ -562,6 +576,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | Y | Toadas |
 | 0 | Dar canja. Nela, J, K e L tocam as cordas |
 | G | Relíquias |
+| 9 | Bancada |
 | T | Sua música |
 | I | A estrada. Durante a noite, Espaço bate palma |
 | O | Encruzilhadas |

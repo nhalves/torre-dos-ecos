@@ -193,7 +193,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     lembrancas: [],
     ecoAnterior: { dps: 0, andar: 0, herois: [] },
     camaras: { chaves: 0, niveis: { arma: 0, armadura: 0, amuleto: 0 }, semLendario: 0, luta: null },
-    mercador: { volta: 0, visitas: 0, visita: null },
+    mercador: { volta: 0, visitas: 0, visita: null, encomenda: '', chamadas: 0 },
     classes: classesIniciais(),
     refroes: refroesIniciais(),
     alemDoRecordeS: 0,
