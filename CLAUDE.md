@@ -18,7 +18,7 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - `src/components/` e `src/screens/` — interface
 - `src/audio/` — trilha e efeitos sintetizados, relógio do compasso
 - `src/assets/arte/` — imagens geradas por `scripts/gerar-arte.cjs`; não editar à mão
-- `docs/GUIA.md`, `CHANGELOG.md` e `README.md` — documentação de quem joga e visita
+- `docs/GUIA.md`, `CHANGELOG.md` e `README.md` (com `README.en.md` e `README.es.md`) — documentação de quem joga e visita; os três READMEs mudam juntos
 - Testes ao lado dos arquivos de `src/game` (`*.test.ts`)
 
 ## Regras de código

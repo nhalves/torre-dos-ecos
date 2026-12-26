@@ -13,7 +13,7 @@ Também no [itch.io](https://nhalves.itch.io/belfry-of-echoes), com progresso se
 
 Grátis, sem cadastro, sem anúncios. Em português, inglês e espanhol. Funciona no celular e no computador.
 
-[English](README.en.md) · [Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)
+[English](README.en.md) · [Español](README.es.md) · [Guia do jogador](docs/GUIA.md) · [Novidades](CHANGELOG.md) · [Para quem programa](docs/ARQUITETURA.md)
 
 </div>
 
@@ -68,10 +68,11 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 | **Sua música** | Depois do andar 600 você escreve a música da luta em oito compassos. São 24 frases, e a ordem delas muda o que acontece |
 | **Concertos** | Seis plateias com um pedido no lugar do chefe, e depois em dupla. A barra é de aplauso, e quem agrada aprende frases novas |
 | **A estrada** | Seis cidades que escutam cada uma de um jeito. Leve três heróis, escreva uma música para elas e toque cinco ruas antes de a noite acabar |
-| **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez, e a coleção fica para sempre |
+| **24 relíquias** | Objetos com história que mudam uma regra do jogo. O grupo leva três por vez. Cada uma tem uma proeza para despertar e ficar mais forte, e oito trios soam juntos com um bônus só deles |
+| **Bancada** | Cinco peças paradas viram uma melhor. Peças Épicas e Lendárias têm um timbre, um efeito que você guarda e grava em qualquer herói |
 | **Torre da semana** | Uma subida de 10 minutos com grupo emprestado, igual para todo mundo, que muda toda segunda |
 | **Ecos de amigos** | Mande um código e o seu grupo luta como fantasma na torre de outra pessoa. Sem conta |
-| **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a visita da mercadora Quitéria |
+| **Vila** | Seis construções que rendem ouro e ajudam o grupo, expedições de 1 a 8 horas e a mercadora Quitéria, que aceita encomenda |
 | **Partitura do Sino** | 16 notas em quatro caminhos para gastar os Ecos do seu jeito |
 | **Fundição** | Depois do final, derreta o Sino inteiro e troque os Ecos por melhorias que nenhum recomeço apaga |
 | **História com final** | 36 memórias, 12 lembranças dos heróis, uma Regente no topo e seis desafios para depois do final |
@@ -136,6 +137,16 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 <td align="center">Relíquias</td>
 <td align="center">Mercadora</td>
 <td align="center">Mapa da torre</td>
+</tr>
+<tr>
+<td><img src="docs/imagens/timbres.webp" alt="Os timbres na Bancada: três para armas, com o grau de cada um"></td>
+<td><img src="docs/imagens/herois.webp" alt="A lista dos seis heróis"></td>
+<td><img src="docs/imagens/mochila.webp" alt="A Mochila, com as peças do grupo"></td>
+</tr>
+<tr>
+<td align="center">Bancada e timbres</td>
+<td align="center">Heróis</td>
+<td align="center">Mochila</td>
 </tr>
 <tr>
 <td><img src="docs/imagens/praca.webp" alt="A torre da semana, com a região, o grupo emprestado e as metas"></td>
@@ -215,7 +226,7 @@ Feito com React, TypeScript, Zustand e Vite. Os personagens e cenários são des
 | [Regras do jogo](docs/GDD.md) | Todos os números e fórmulas |
 | [Arquitetura](docs/ARQUITETURA.md) | Quem vai mexer no código |
 | [Decisões](docs/DECISOES.md) | Por que cada coisa ficou do jeito que está |
-| [Segurança](SECURITY.md) | O que o jogo guarda, e como avisar sobre uma falha |
+| [Segurança](SECURITY.md) | O que o jogo guarda, e como avisar sobre uma falha, em três línguas |
 | [Plano](docs/PLANO.md) | As etapas da construção, da primeira fase até hoje |
 
 ## Problemas e ideias
