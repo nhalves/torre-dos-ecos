@@ -64,3 +64,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **7.2 — Um nome em cada língua.** Belfry of Echoes em inglês e Torre de los Ecos em espanhol, na tela, na aba, no cartão, no convite e no app instalado.
 - [x] **7.3 — Cada um com sua mania.** Quatro tipos de monstro que pedem outra resposta, do andar 3 ao 50, e vinte proezas opcionais até o 100.
 - [x] **7.4 — Mãos livres.** Gastar ouro sozinho como prêmio do primeiro Sino, equipar sozinho na Mochila, os dois desligados no começo, e a Melhor compra que enxerga o marco dos heróis.
+- [x] **7.4.1 — Rede de segurança.** Cópias dos últimos dias com volta por um toque, save sumido que se recupera e espaço cheio que não perde progresso.

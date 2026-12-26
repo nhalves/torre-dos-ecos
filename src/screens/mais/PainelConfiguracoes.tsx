@@ -1,5 +1,6 @@
 import { Alternar } from '../../components/Alternar';
 import { BaixarBackup } from '../../components/Backup';
+import { CopiasDoSave } from '../../components/CopiasDoSave';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
 import { Icone } from '../../components/Icone';
 import { useEffect, useState } from 'react';
@@ -10,10 +11,9 @@ import { CODIGO_SAVE_MAX, exportarBase64 } from '../../game/save';
 import type { Configuracoes, Efeitos } from '../../game/types';
 import { atualizarJogo, instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, podeInstalar, versaoNovaPronta } from '../../pwa';
 import { useJogo } from '../../store/jogo';
-import { lerAntesDeImportar } from '../../store/persistencia';
 import { ATALHOS } from '../../useAtalhos';
 
-export const VERSAO_JOGO = '7.4';
+export const VERSAO_JOGO = '7.4.1';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },
@@ -110,8 +110,6 @@ export function PainelConfiguracoes() {
   const estado = useJogo((s) => s.estado);
   const setConfig = useJogo((s) => s.setConfig);
   const importarSave = useJogo((s) => s.importarSave);
-  const desfazer = useJogo((s) => s.desfazerImportacao);
-  const [temAnterior] = useState(() => lerAntesDeImportar() !== null);
   const apagar = useJogo((s) => s.apagarProgresso);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const avisar = useJogo((s) => s.avisar);
@@ -256,7 +254,7 @@ export function PainelConfiguracoes() {
             onChange={(e) => setImportando(e.target.value)}
             rows={4}
           />
-          <p className="texto-2">Atenção: o progresso atual será substituído. Se mudar de ideia, volte a ele pelo botão que aparece aqui.</p>
+          <p className="texto-2">Atenção: o progresso atual será substituído. Se mudar de ideia, volte a ele em Cópias neste aparelho.</p>
           <button
             className="botao botao-largo"
             disabled={!importando.trim()}
@@ -270,16 +268,7 @@ export function PainelConfiguracoes() {
         </>
       )}
 
-      {temAnterior && (
-        <button
-          className="botao botao-sec botao-largo"
-          onClick={() => {
-            if (desfazer()) avisar('Progresso anterior de volta!', 'bom');
-          }}
-        >
-          Voltar ao progresso de antes da importação
-        </button>
-      )}
+      <CopiasDoSave />
 
       <h3 className="subtitulo">Zona de perigo</h3>
       {etapaApagar === 0 && (
@@ -303,7 +292,7 @@ export function PainelConfiguracoes() {
       {etapaApagar === 2 && (
         <div className="cartao">
           <p>
-            <strong>Última chance.</strong> Isso não pode ser desfeito.
+            <strong>Última chance.</strong> Depois disso, só dá para voltar pelas cópias deste aparelho, até você importar ou apagar de novo.
           </p>
           <div className="linha" style={{ marginTop: 8 }}>
             <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>

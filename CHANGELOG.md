@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.4.1 · Rede de segurança
+Seu progresso ficou mais difícil de perder.
+
+- **Cópias neste aparelho**, nas Configurações: o jogo guarda sozinho como você estava no começo dos últimos dias, e dá para voltar com dois toques. O progresso de agora fica guardado também.
+- **Apagou ou importou sem querer?** O progresso de antes continua nessa lista, até a próxima troca.
+- **Save que sumiu ou estragou** volta sozinho pela cópia mais nova.
+- **Aparelho sem espaço:** o jogo tira as cópias velhas antes de deixar de salvar.
+- Se o jogo não abrir, a tela de aviso oferece voltar a uma cópia ou baixar o progresso.
+
 ## 7.4 · Mãos livres
 O grupo aprende a cuidar do ouro e das peças sozinho. Os dois ajudantes começam desligados: liga quem quiser.
 

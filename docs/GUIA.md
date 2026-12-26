@@ -558,10 +558,13 @@ Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **
 Em Configurações, **Copiar resumo do teste** junta a versão, o andar, o tempo de jogo, a tela e o navegador. Cole no seu comentário ou em uma [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
 
 **Como levo o progresso para outro aparelho?**
-Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, volte às Configurações e toque em **Voltar ao progresso de antes da importação**.
+Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, abra **Cópias neste aparelho**, nas Configurações, e volte para **Antes da última troca**.
+
+**Fiz algo que não queria. Dá para voltar?**
+O jogo guarda sozinho como você estava no começo dos últimos três dias em que jogou. Em Configurações, abra **Cópias neste aparelho** e escolha uma. O progresso de agora também fica guardado, em **Antes da última troca**, até você importar, voltar ou apagar de novo.
 
 **Instalei no iPhone e o progresso sumiu.**
 No iPhone, o jogo instalado e o Safari guardam progressos separados. Abra o jogo no Safari, baixe a cópia e importe no jogo instalado.
 
 **Perdi tudo ao limpar o navegador.**
-O progresso fica só no aparelho, então a única volta é uma cópia baixada antes. Por isso vale guardar uma de vez em quando.
+O progresso fica só no aparelho, e limpar leva junto as cópias que o jogo faz. A única volta é uma cópia baixada antes. Por isso vale guardar uma de vez em quando.

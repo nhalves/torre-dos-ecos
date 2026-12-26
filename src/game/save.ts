@@ -340,6 +340,20 @@ export function serializar(estado: GameState): string {
   return JSON.stringify(sairDaCamara(estado));
 }
 
+/** Cada peça tem um número só dela: duas com o mesmo se desmontariam juntas. Peças novas começam depois do maior. */
+function separarPecas(s: GameState): void {
+  const { visita } = s.mercador;
+  const pecas = [...IDS_HEROIS.flatMap((id) => Object.values(s.herois[id].equip)), ...s.inventario].filter((i): i is Item => i !== null);
+  // a peça vendida pela mercadora continua na banca com o mesmo número da que foi para a mochila
+  const numeros = [...pecas, visita?.peca, visita?.reserva].map((i) => Number(/^i(\d{1,12})$/.exec(i?.id ?? '')?.[1] ?? 0));
+  s.proximoId = numeros.reduce((maior, n) => Math.max(maior, n + 1), Math.min(1e12, Math.floor(s.proximoId)));
+  const vistos = new Set<string>();
+  for (const i of pecas) {
+    if (vistos.has(i.id)) i.id = `i${s.proximoId++}`;
+    vistos.add(i.id);
+  }
+}
+
 export type ResultadoCarga =
   | { ok: true; estado: GameState }
   | { ok: false; motivo: 'vazio' | 'corrompido' | 'versaoNova' };
@@ -364,6 +378,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (estado.combate.hp > estado.combate.hpMax) estado.combate.hp = estado.combate.hpMax;
     if (!(IDS_HEROIS as string[]).includes(estado.combate.copiando)) estado.combate.copiando = '';
     if (!Object.hasOwn(MANIA_POR_ID, estado.combate.mania)) estado.combate.mania = '';
+    // as contas de vistas escolhem a próxima mania por posição na lista
+    for (const id of Object.keys(estado.manias) as (keyof typeof estado.manias)[]) estado.manias[id] = Math.min(1e9, Math.floor(estado.manias[id]));
     if (estado.combate.mania === '') estado.combate.maniaResta = 0;
     estado.combate.maniaEm = Math.min(MANIA_A_CADA, Math.floor(estado.combate.maniaEm));
     const t = estado.combate.teatro;
@@ -418,6 +434,8 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     if (estado.combate.mare >= 2 * MARE_FASE_S) estado.combate.mare = 0;
     estado.mercador.volta = Math.min(MERCADOR_VOLTA_MAX_H * 3600, estado.mercador.volta);
     estado.mercador.visitas = Math.floor(estado.mercador.visitas);
+    estado.combate.oferenda = Math.floor(estado.combate.oferenda);
+    separarPecas(estado);
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);
     return { ok: true, estado };

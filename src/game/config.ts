@@ -8,6 +8,9 @@ export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recen
 export const CHAVE_SAVE_ANTIGO = 'torre-dos-ecos-save-antes-da-v'; // + versão nova: cópia intacta antes de converter
 export const CHAVE_SAVE_ANTES_DE_IMPORTAR = 'torre-dos-ecos-save-antes-de-importar'; // o progresso que um código colado substituiu
 export const INTERVALO_RESERVA_MS = 5 * 60_000;
+export const CHAVE_SAVE_DIA = 'torre-dos-ecos-save-dia-'; // + aaaa-mm-dd: como o jogo estava no começo daquele dia
+export const COPIAS_DE_DIA = 3;
+export const COPIAS_DE_VERSAO = 2; // cópias de antes de converter que ficam guardadas
 
 // ---- Loop / save ----
 export const PASSO_MAX_TICK_S = 1; // passo máximo de simulação
