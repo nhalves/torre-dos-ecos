@@ -23,7 +23,7 @@ Free, no sign-up, no ads. English, Português and Español. Works on phones and 
 
 ## How it plays
 
-**Your party fights by itself.** Every monster beaten gives gold, and gold buys levels, new heroes and buildings in the village.
+**Your party fights by itself.** Every monster beaten gives gold, and gold buys levels, new heroes and buildings in the village. After your first Bell, it can do the buying on its own too, if you turn that on.
 
 **You join in on the beat.** A ring closes over the enemy in time with the music. A tap at the right moment is worth 6 taps, builds a streak and interrupts boss attacks.
 
