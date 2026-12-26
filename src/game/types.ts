@@ -478,6 +478,7 @@ export interface GameState {
   classes: Classes;
   refroes: Refroes;
   alemDoRecordeS: number; // tempo de luta desde que esta subida passou do recorde
+  acertosNaSubida: number; // no anel, para o bônus de Ecos
   metal: Metal;
   reliquias: Reliquias;
   portas: Portas;

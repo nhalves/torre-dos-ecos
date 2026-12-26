@@ -3079,5 +3079,8 @@
  "Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.": "Premio de la primera campanada: el grupo aprende a gastar el oro solo. Lo activas o desactivas en la lucha.",
  "O grupo faz a melhor compra sempre que o ouro dá": "El grupo hace la mejor compra siempre que alcanza el oro",
  "Equipar sozinho desligado: vale a sua escolha": "Equipar solo desactivado: vale tu elección",
- "Prêmio do Sino: o botão Gastar, na luta": "Premio de la Campana: el botón Gastar, en la lucha"
+ "Prêmio do Sino: o botão Gastar, na luta": "Premio de la Campana: el botón Gastar, en la lucha",
+ "O eco ajudou o grupo a subir até o andar {0}. Do caminho vieram {1} de ouro, já nesta conta.": "El eco ayudó al grupo a subir hasta el piso {0}. Del camino llegaron {1} de oro, ya incluidos en el total.",
+ "Com o jogo fechado por 10 minutos ou mais, a subida continua com esse eco até perto do andar {0}.": "Con el juego cerrado 10 minutos o más, la subida sigue con ese eco hasta cerca del piso {0}.",
+ "Acertos no anel: +{0} de Ecos ({1} de {2})": "Aciertos al anillo: +{0} de Ecos ({1} de {2})"
 }

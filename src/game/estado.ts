@@ -189,6 +189,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     classes: classesIniciais(),
     refroes: refroesIniciais(),
     alemDoRecordeS: 0,
+    acertosNaSubida: 0,
     metal: metalInicial(),
     reliquias: reliquiasIniciais(),
     portas: portasIniciais(),

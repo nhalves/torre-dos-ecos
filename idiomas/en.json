@@ -3079,5 +3079,8 @@
  "Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.": "First toll prize: your party learns to spend gold on its own. Turn it on or off in the fight.",
  "O grupo faz a melhor compra sempre que o ouro dá": "Your party makes the best buy whenever there's enough gold",
  "Equipar sozinho desligado: vale a sua escolha": "Auto equip is off: your choice stays",
- "Prêmio do Sino: o botão Gastar, na luta": "Bell prize: the Spend button, in the fight"
+ "Prêmio do Sino: o botão Gastar, na luta": "Bell prize: the Spend button, in the fight",
+ "O eco ajudou o grupo a subir até o andar {0}. Do caminho vieram {1} de ouro, já nesta conta.": "The echo helped your party climb to floor {0}. The way up brought {1} gold, included above.",
+ "Com o jogo fechado por 10 minutos ou mais, a subida continua com esse eco até perto do andar {0}.": "With the game closed for 10 minutes or more, the climb goes on with that echo until around floor {0}.",
+ "Acertos no anel: +{0} de Ecos ({1} de {2})": "Ring hits: +{0} Echoes ({1} of {2})"
 }

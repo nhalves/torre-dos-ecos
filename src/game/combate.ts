@@ -578,6 +578,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
       mult *= SOLISTA_ACERTO;
     }
     s.estatisticas.perfeitos++;
+    s.acertosNaSubida++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
     interromperGolpe(s, eventos);
     responderMania(s, 'anel', eventos);

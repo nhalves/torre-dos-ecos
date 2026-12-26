@@ -136,16 +136,16 @@ describe('equipamentos', () => {
     expect(r.inventario.map((i) => i.id)).toEqual(['b']);
     expect(r.fragmentos).toBe(2);
   });
-  it('melhorar gasta fragmentos e para no +30', () => {
+  it('melhorar gasta fragmentos e para no +50', () => {
     const s = criarEstadoInicial(0);
     s.inventario = [item({ id: 'a', raridade: 'raro' })];
-    s.fragmentos = 20_000;
+    s.fragmentos = 30_000;
     expect(custoMelhoria(s.inventario[0])).toBe(20);
     let e = s;
-    for (let i = 0; i < 40; i++) e = melhorar(e, 'a');
-    expect(e.inventario[0].melhoria).toBe(30);
+    for (let i = 0; i < 60; i++) e = melhorar(e, 'a');
+    expect(e.inventario[0].melhoria).toBe(50);
     expect(custoMelhoria(e.inventario[0])).toBeNull();
-    expect(e.fragmentos).toBe(20_000 - 20 * 465);
+    expect(e.fragmentos).toBe(30_000 - 20 * 1275);
     expect(melhorar(s, 'a', true)).toEqual(e);
     // com pouco, vai até onde der e não passa do bolso
     const curto = melhorar({ ...s, fragmentos: 70 }, 'a', true);

@@ -4,15 +4,16 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Sino } from '../components/Sino';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_PRESTIGIO, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
+import { ANDAR_PRESTIGIO, ANEL_ACERTOS, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
-import { formatarVezes, decimal } from '../game/format';
+import { formatarPercentual, formatarVezes, decimal } from '../game/format';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
 import { horaDoSino, type HoraDoSino } from '../game/horaDoSino';
-import { andarInicialRun, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
+import { alcanceDaAusencia } from '../game/entrada';
+import { andarInicialRun, bonusDoAnel, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import { gastarLiberado } from '../game/automatico';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
@@ -89,6 +90,7 @@ export function TelaSino() {
       <div className="sino-pe">
         {temEcos && <FichaNota id={escolhido} />}
         {hora && <LinhaDaHora hora={hora} />}
+        {liberado && <LinhaDoAnel />}
         {liberado ? (
           <button className="melhor pode" onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
@@ -129,6 +131,7 @@ export function TelaSino() {
           }
         >
           {hora ? <LinhaDaHora hora={hora} /> : <p>Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.</p>}
+          <LinhaDoAnel />
           <p>A badalada faz a torre esquecer esta subida. Vocês voltam ao pé da escada, e o som volta como Ecos.</p>
           <div className="duas-colunas">
             <div>
@@ -141,7 +144,10 @@ export function TelaSino() {
             </div>
           </div>
           {estado.desafio === '' ? (
-            <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
+            <>
+              <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
+              <p>Com o jogo fechado por 10 minutos ou mais, a subida continua com esse eco até perto do andar {alcanceDaAusencia(estado, estado.andarMax)}.</p>
+            </>
           ) : (
             <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas já cumpridas ficam com você.</p>
           )}
@@ -189,6 +195,20 @@ function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
         )}
         {hora.fase === 'quase' && `Vocês passaram do recorde. Subam mais uns ${Math.ceil(hora.faltaS / 60)} min antes de tocar.`}
         {hora.fase === 'cedo' && `Ainda é cedo: passe antes do andar ${hora.recorde}, o recorde.`}
+      </div>
+    </div>
+  );
+}
+
+/** Quanto os acertos no anel já somaram aos Ecos desta subida. */
+function LinhaDoAnel() {
+  const estado = useJogo((s) => s.estado);
+  const acertos = Math.min(ANEL_ACERTOS, estado.acertosNaSubida);
+  return (
+    <div className="sino-hora">
+      <Icone nome="alvo" tam={20} />
+      <div className="cresce">
+        Acertos no anel: +{formatarPercentual(bonusDoAnel(estado))} de Ecos ({acertos} de {ANEL_ACERTOS})
       </div>
     </div>
   );
