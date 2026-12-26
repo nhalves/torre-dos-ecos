@@ -47,6 +47,25 @@ const MANIFESTO: Partial<ManifestOptions> = {
   ],
 };
 
+/** O navegador só descobriria o jogo depois de rodar a escolha do idioma. Avisado na página, ele baixa tudo junto, até com a pergunta do idioma na tela. */
+const adiantarJogo = (): Plugin => ({
+  name: 'adiantar-jogo',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }) => {
+      const jogo = Object.values(bundle ?? {}).find((a) => a.type === 'chunk' && a.facadeModuleId?.endsWith('/src/main.tsx'));
+      if (jogo?.type !== 'chunk') return [];
+      const base = process.env.BASE_PATH ?? '/torre-dos-ecos/';
+      const estilos = [...(jogo.viteMetadata?.importedCss ?? [])];
+      return [
+        { tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: base + jogo.fileName }, injectTo: 'head' },
+        ...estilos.map((e) => ({ tag: 'link', attrs: { rel: 'preload', as: 'style', crossorigin: true, href: base + e }, injectTo: 'head' as const })),
+      ];
+    },
+  },
+});
+
 /** O app instalado leva o nome da língua: a página troca o manifesto por um destes (ver vestirPagina em src/idioma.ts). */
 const manifestosTraduzidos = (): Plugin => ({
   name: 'manifestos-traduzidos',
@@ -72,6 +91,7 @@ export default defineConfig(({ command, isPreview }) => ({
     !process.env.VITEST && idiomas(),
     react(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
+    process.env.VITE_ARQUIVO_UNICO !== '1' && adiantarJogo(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && process.env.VITE_ITCH !== '1' && manifestosTraduzidos(),
     VitePWA({
       disable: process.env.VITE_ARQUIVO_UNICO === '1' || process.env.VITE_ITCH === '1',

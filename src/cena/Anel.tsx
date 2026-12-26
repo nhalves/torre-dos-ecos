@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { agoraS, anelUsado, progressoDoAnel } from '../audio/relogio';
+import { aberturaDoAnel, agoraS, anelUsado, periodoDoAnel } from '../audio/relogio';
 import { marcaAtual } from '../game/camaras';
 import { compassoAtivo } from '../game/compasso';
 import { naPorta } from '../game/portas';
@@ -22,19 +22,39 @@ export function Anel({ x, y, tam }: { x: number; y: number; tam: number }) {
 
   useEffect(() => {
     if (!ativo) return;
+    // o navegador move o anel sozinho: ele não engasga quando a luta pesa. Aqui só se confere a hora.
+    const anel = movel.current!.animate(
+      [
+        { transform: 'scale(2.5)', opacity: 0 },
+        { opacity: escuro ? 0 : 1, offset: escuro ? 0.7 : 1 / 1.3 },
+        { transform: 'scale(1)', opacity: 1 },
+      ],
+      { duration: periodoDoAnel() * 1000, iterations: Infinity },
+    );
+    let duracao = 0;
     let raf = 0;
     const quadro = () => {
       raf = requestAnimationFrame(quadro);
       const t = agoraS();
-      const p = progressoDoAnel(t);
-      const el = movel.current;
-      if (!el || !caixa.current) return;
-      el.style.transform = `scale(${2.5 - 1.5 * p})`;
-      el.style.opacity = String(escuro ? Math.max(0, p - 0.7) / 0.3 : Math.min(1, p * 1.3));
-      caixa.current.dataset.ritmo = anelUsado(t);
+      const inicio = aberturaDoAnel(t) * 1000;
+      const nova = periodoDoAnel() * 1000;
+      if (nova !== duracao) {
+        duracao = nova;
+        anel.effect!.updateTiming({ duration: duracao });
+        anel.startTime = inicio;
+      } else {
+        const voltas = (inicio - Number(anel.startTime)) / duracao;
+        const desvio = (voltas - Math.round(voltas)) * duracao;
+        if (Math.abs(desvio) > 5) anel.startTime = Number(anel.startTime) + desvio;
+      }
+      const ritmo = anelUsado(t);
+      if (caixa.current && caixa.current.dataset.ritmo !== ritmo) caixa.current.dataset.ritmo = ritmo;
     };
     raf = requestAnimationFrame(quadro);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      anel.cancel();
+    };
   }, [ativo, escuro]);
 
   if (!ativo) return null;

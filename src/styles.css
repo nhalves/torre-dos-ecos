@@ -900,3 +900,24 @@ textarea {
 a.botao {
   text-decoration: none;
 }
+
+.toque-do-ajuste {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 180px;
+  margin-bottom: 12px;
+  border: 2px solid var(--eco);
+  border-radius: 14px;
+  background: rgba(159, 240, 200, 0.08);
+  color: inherit;
+  font-size: 18px;
+  touch-action: manipulation;
+}
+
+.toque-do-ajuste:active {
+  background: rgba(159, 240, 200, 0.22);
+}

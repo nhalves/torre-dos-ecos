@@ -56,6 +56,12 @@ Ausências de 60 segundos ou mais passam por `calcularGanhosOffline`, em vez de 
 
 O anel do compasso segue `src/audio/relogio.ts`. A trilha acerta esse relógio enquanto toca, e sem som ele continua sozinho no mesmo andamento.
 
+**Som.** `mesa.ts` monta o caminho do som (instrumentos de cada lado, eco, compressor e teto) e aceita um `OfflineAudioContext`, para medir volumes sem tocar. `harmonia.ts` diz o acorde que está soando: em `som.ts`, `vidro`, `marimba` e `viola` passam por ele e caem sempre na escala da região. Música e andamento novos esperam o anel fechar. Com os dois volumes em zero o áudio fica suspenso. O atraso de fone sem fio (`atraso.ts`) fica no `localStorage`, em `torre-dos-ecos:atraso-som`, porque é do aparelho e não do progresso.
+
+**Fluidez.** O anel é uma animação do navegador, e o código só confere a hora dela; escrever o tamanho a cada quadro o fazia engasgar junto com a luta. `clonarEstado` roda dez vezes por segundo e só copia dados simples: nada de `Date`, `Map` ou classe no estado. Lista comprida na tela pede `memo` comparando os campos, porque o estado é refeito a cada passo.
+
+**Abertura.** O `vite.config.ts` avisa na página que o jogo vem a seguir (`adiantarJogo`), e ele baixa enquanto a pessoa escolhe o idioma.
+
 ## Torre da semana
 
 Uma tentativa é um `GameState` inteiro e separado, criado por `criarTentativa`. Enquanto ela dura, a store troca `estado` por ele e deixa o jogo de verdade em `guardado`. Assim nenhuma regra precisa saber de onde vieram os heróis, e nada da tentativa vaza para o progresso: `guardarTentativa` leva só o melhor andar e os prêmios das metas.

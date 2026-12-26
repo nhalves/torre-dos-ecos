@@ -52,6 +52,9 @@ export function sopro(ctx: BaseAudioContext, destino: AudioNode, t: number, vol:
 export function tambor(ctx: BaseAudioContext, destino: AudioNode, t: number, vol = 1, grave = 62): void {
   const o = osc(ctx, env(ctx, destino, t, 0.9 * vol, 0.004, 0.42), 'sine', grave * 2.3, t, 0.5);
   o.frequency.exponentialRampToValueAtTime(grave, t + 0.09);
+  // o corpo da batida: o alto-falante do celular não alcança o grave, e sem isto o tempo some
+  const corpo = osc(ctx, env(ctx, destino, t, 0.42 * vol, 0.003, 0.12), 'triangle', grave * 10, t, 0.14);
+  corpo.frequency.exponentialRampToValueAtTime(grave * 6, t + 0.07);
   sopro(ctx, destino, t, 0.22 * vol, 0.07, 900, 300, 'lowpass');
 }
 
@@ -83,8 +86,8 @@ export function viola(ctx: BaseAudioContext, destino: AudioNode, midi: number, t
 export function vidro(ctx: BaseAudioContext, destino: AudioNode, midi: number, t: number, vol = 1, dur = 2.4): void {
   const f = freq(midi);
   osc(ctx, env(ctx, destino, t, 0.2 * vol, 0.05, dur), 'sine', f, t, dur + 0.1);
-  osc(ctx, env(ctx, destino, t, 0.06 * vol, 0.02, dur * 0.6), 'sine', f * 2.76, t, dur);
-  osc(ctx, env(ctx, destino, t, 0.025 * vol, 0.01, dur * 0.3), 'sine', f * 5.4, t, dur);
+  osc(ctx, env(ctx, destino, t, 0.06 * vol, 0.02, dur * 0.6), 'sine', f * 2.76, t, dur * 0.6 + 0.05);
+  osc(ctx, env(ctx, destino, t, 0.025 * vol, 0.01, dur * 0.3), 'sine', f * 5.4, t, dur * 0.3 + 0.05);
 }
 
 export function orgao(ctx: BaseAudioContext, destino: AudioNode, midi: number, t: number, dur: number, vol = 1, ataque = 0.35): void {

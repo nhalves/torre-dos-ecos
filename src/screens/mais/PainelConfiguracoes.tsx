@@ -12,6 +12,7 @@ import { atualizarJogo, instalar, jaInstalado, ouvirInstalacao, PODE_VIRAR_APP, 
 import { useJogo } from '../../store/jogo';
 import { lerAntesDeImportar } from '../../store/persistencia';
 import { ATALHOS } from '../../useAtalhos';
+import { AjusteDoSom } from './AjusteDoSom';
 
 export const VERSAO_JOGO = '7.4';
 
@@ -146,6 +147,7 @@ export function PainelConfiguracoes() {
         <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />
         <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
       </div>
+      <AjusteDoSom />
 
       <h3 className="subtitulo">Jogo</h3>
       <div className="cartao">

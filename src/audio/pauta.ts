@@ -1,6 +1,7 @@
 import { DO_GRAVE_AO_AGUDO, FRASE_POR_ID } from '../game/data/frases';
 import type { Casa, FraseId, HeroiId } from '../game/types';
 import { coro, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
+import type { Harmonia } from './harmonia';
 import type { Canais } from './musica';
 
 /**
@@ -68,6 +69,9 @@ export const MELODIAS: Record<FraseId, Nota[]> = {
   // três toques na borda da taça
   tinido: [[0, 9, 4, 1.1], [6, 9, 3, 0.8], [8, 11, 6, 1], [14, 9, 2, 0.6]],
 };
+
+/** O acorde de cada um dos oito compassos. */
+export const harmoniaDaPauta = (compasso: number): Harmonia => ({ tom: TOM, escala: DORICO, grau: ACORDES[compasso % ACORDES.length] });
 
 const PELE = [58, 88, 132];
 

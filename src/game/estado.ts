@@ -253,6 +253,15 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
   };
 }
 
+/** O estado é só texto, número, lista e objeto simples: copiar à mão custa bem menos que `structuredClone`, e isto roda dez vezes por segundo. */
+function copiar<T>(o: T): T {
+  if (o === null || typeof o !== 'object') return o;
+  if (Array.isArray(o)) return o.map(copiar) as T;
+  const r = {} as T;
+  for (const k in o) r[k] = copiar(o[k]);
+  return r;
+}
+
 export function clonarEstado(s: GameState): GameState {
-  return structuredClone(s);
+  return copiar(s);
 }
