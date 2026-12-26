@@ -181,7 +181,7 @@ export function Cena() {
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
     const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta && (alguemVestido(s.estado) || s.estado.andarMax > 14) ? proximaAbertura(s.estado) : null;
-    return a ? `Novidade no andar ${a.andar}: ${a.nome}` : '';
+    return a ? `No andar ${a.andar}: ${a.nome}. ${a.texto}` : '';
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar

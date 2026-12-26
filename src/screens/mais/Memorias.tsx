@@ -15,6 +15,7 @@ import { REFLEXOS } from '../../game/data/reflexos';
 import { pautaAberta } from '../../game/pauta';
 import { minutoGuardado, minutoLiberado } from '../../game/reflexos';
 import { TEMAS } from '../../game/data/temas';
+import { historiaAteAqui } from '../../game/historia';
 import { achadasNaRegiao, regiaoCompleta } from '../../game/memorias';
 import { useJogo } from '../../store/jogo';
 
@@ -28,6 +29,7 @@ export function Memorias() {
   const contadas = AUSENCIAS.filter((a) => estado.historias.includes(a.id));
   const ditas = SINO_FALAS.filter((f) => estado.falasDoSino.includes(f.id));
   const vozes = VOZES.slice(0, estado.vozes);
+  const ateAqui = historiaAteAqui(estado);
   const final = estado.cenas.includes('final');
   const comMusica = pautaAberta(estado);
   const dosConcertos = CENAS_DOS_CONCERTOS.filter((c) => estado.cenas.includes(c.id));
@@ -46,6 +48,22 @@ export function Memorias() {
         </strong>{' '}
         <span className="texto-2">memórias. Elas brilham em alguns andares da torre.</span>
       </p>
+      {ateAqui.length > 1 && (
+        <section className="colecao">
+          <header className="colecao-regente">
+            <div>
+              <strong>A história até aqui</strong>
+              <span>Só o que vocês já viveram</span>
+            </div>
+          </header>
+          <ol className="ate-aqui">
+            {ateAqui.map((m) => (
+              <li key={m.id}>{m.texto}</li>
+            ))}
+            {estado.vozes > 0 && !final && <li>Vozes devolvidas até agora: {estado.vozes} de {VOZES.length}.</li>}
+          </ol>
+        </section>
+      )}
       <section className="colecao">
         <header style={{ backgroundImage: `url(${arte('praca-festa')})` }}>
           <div>

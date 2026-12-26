@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 7.8 · Para não perder o fio
+Ficou mais fácil entender o jogo, e lembrar onde a história parou.
+
+- **Palavras da torre:** uma lista explica anel, mania, refrão, Ecos, partitura e outras, só as que você já encontrou. Fica no Diário, em Agora, e em Configurações, em Como jogar.
+- **A história até aqui:** um resumo no Diário, em Memórias, só com o que você já viu. Depois de 8 horas fora, a tela da volta lembra onde ela parou.
+- **As lições vão além do primeiro Sino:** uma explica a Vila, e outra mostra onde gastar os primeiros Ecos.
+- Antes do primeiro Sino, o aviso do que vem pela frente explica a novidade, em vez de só dar o nome.
+- Frases confusas arrumadas nas três línguas, e a abertura agora conta por que Bruna sobe.
+
 ## 7.7 · No tom
 O som acompanha a luta de perto, e o jogo pesa menos.
 

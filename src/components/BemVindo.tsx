@@ -6,6 +6,7 @@ import { NO_POR_ID } from '../game/data/arvore';
 import { HEROI_POR_ID, IDS_HEROIS } from '../game/data/herois';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { emExpedicao } from '../game/expedicoes';
+import { ultimoMarco, VOLTA_COM_HISTORIA_S } from '../game/historia';
 import { formatarTempo } from '../game/format';
 import { temaDoAndar } from '../game/monstros';
 import { chegaramNaVolta, mercadorNaVolta, type GanhosOffline } from '../game/offline';
@@ -57,6 +58,7 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
   const metade = Math.ceil(naTorre.length / 2);
   const ouro = useContagem(g.total);
   const limitado = g.segundosFora > g.limiteS;
+  const parou = g.segundosFora >= VOLTA_COM_HISTORIA_S ? ultimoMarco(estado) : null;
   const tema = temaDoAndar(estado.andarAtual);
   return (
     <div className="modal-fundo">
@@ -128,6 +130,12 @@ function Volta({ g, coletar }: { g: GanhosOffline; coletar: (reenviar?: boolean)
                 <HistoriaDaVolta key={id} a={AUSENCIA_POR_ID[id]} nova={!estado.historias.includes(id)} />
               ))}
             </ul>
+          )}
+          {parou && (
+            <p className="volta-parou">
+              <strong>Onde a história parou</strong>
+              {parou.texto}
+            </p>
           )}
         </div>
 

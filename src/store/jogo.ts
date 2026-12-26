@@ -88,7 +88,7 @@ export type GrupoAviso = 'conquista' | 'missao' | 'item';
 const RESUMO: Record<GrupoAviso, (n: number) => string> = {
   conquista: (n) => `${n} conquistas novas: +${n}% de dano`,
   missao: (n) => `${n} missões concluídas`,
-  item: (n) => `${n} itens especiais encontrados`,
+  item: (n) => `${n} peças especiais encontradas`,
 };
 export const DURACAO_AVISO_MS = 2600;
 
