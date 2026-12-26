@@ -1,6 +1,6 @@
 # Regras do jogo — Torre dos Ecos (GDD)
 
-> Fonte da verdade das regras do jogo, conferida com a versão 8.1. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
+> Fonte da verdade das regras do jogo, conferida com a versão 8.2. Em caso de dúvida, este documento manda. Os números ficam em [`src/game/config.ts`](../src/game/config.ts).
 >
 > Quer só jogar? O [guia do jogador](GUIA.md) explica tudo sem fórmulas. **Este documento conta o final da história.**
 
@@ -377,6 +377,25 @@ Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma
 - **Parada** é a peça da mochila sem melhorias que não está entre as seis melhores do tipo dela, pela força de agora nem pela força sem melhorias.
 - **Fundir tudo** vai da raridade mais baixa à mais alta, e o que nasce pode entrar na fusão seguinte.
 
+**Timbres.** Abrem no recorde 58, na segunda aba da Bancada. Toda peça Épica ou Lendária traz um dos três timbres do tipo dela, que sai do número da peça e nunca muda.
+
+| Peça | Timbre | Efeito, do grau 1 ao 5 |
+|---|---|---|
+| Arma | Repique | A habilidade deste herói tem 8% a 25% de chance de voltar pronta na hora. |
+| Arma | Marcato | Este herói bate 40% a 130% mais forte em chefes. |
+| Arma | Dedilhado | Cada toque seu soma 2% a 7% do dano por segundo deste herói. |
+| Armadura | Abafador | Golpe de chefe que passa tem 5% a 13% de chance de não fazer nada. Soma com o dos outros heróis. |
+| Armadura | Fôlego longo | O relógio dos chefes começa com 1 a 3 s a mais. |
+| Armadura | Pé no compasso | A habilidade deste herói volta 6% a 15% mais cedo. |
+| Amuleto | Troco | Cada chefe vencido deixa 1 a 3,5 fragmentos, e mais conforme o andar. |
+| Amuleto | Gorjeta | Chefes pagam 20% a 60% mais ouro. |
+| Amuleto | Canto cheio | A habilidade deste herói é 10% a 35% mais forte. |
+
+- **Cópias:** desmontar, fundir ou trocar com a mercadora guarda o timbre. A Épica vale 1 cópia e a Lendária, 5. Os graus pedem 1, 10, 40, 120 e 300 cópias.
+- **Gravar** custa 8 fragmentos por andar do recorde e vale por cima do timbre da peça. Fica com o herói, naquele espaço, mas só soa com uma peça Épica ou Lendária vestida.
+- Abafador, Fôlego longo, Troco e Gorjeta somam entre os heróis; a soma do Abafador para em 80%.
+- Calam na torre da semana e no desafio Mãos nuas.
+
 ### 8.1 Câmaras de equipamento
 Abrem no recorde 50, pelo mapa da torre. Três portas: armas (O Amolador), armaduras (A Couraça Oca) e amuletos (O Penhorista). O nível N tem a força do chefe do andar 50 + 10 × (N − 1) e dá uma peça 10 andares acima disso, com fragmentos.
 
@@ -436,6 +455,50 @@ São 24, abertas a partir do recorde 40. O grupo leva três por vez e troca de g
 | Caixa de música | Banca da Quitéria | A cada 20 s de luta, toca sozinha a habilidade de um herói, sem gastar a espera dela. |
 | Mala vazia | Banca da Quitéria | Cada herói em viagem deixa o grupo 40% mais forte. |
 | Bola de gude | Banca da Quitéria | O dano que sobra de um golpe passa para o próximo inimigo e pode derrubar vários em fila. Em chefes, tira até 25% da vida. |
+
+**Despertar.** Cada relíquia tem uma proeza, que só conta com o grupo levando e fora da torre da semana. Cumprida, ela desperta por 2.000 fragmentos vezes (1 + quantas já despertaram). Proezas e relíquias despertas não se perdem no Sino.
+
+| Relíquia | Proeza | Desperta |
+|---|---|---|
+| Toco de vela | Vença 5 chefes depois que o relógio zerou. | Nesse tempo extra, o grupo bate 2 vezes mais forte. |
+| Rolha de cera | Vença 30 chefes levando a rolha. | O grupo bate 8 vezes mais forte, em vez de 6. |
+| Caderneta de rondas | Vença 1.500 inimigos levando a caderneta. | Cada inimigo adianta 2,5 s, em vez de 1,5 s. |
+| Brasa teimosa | Vença 10 inimigos com a brasa no máximo. | O grupo já entra na luta com 100% a mais de dano. |
+| Vaga-lume no pote | Vença 100 monstros dourados levando o pote. | Depois de um dourado vem outro em 70% das vezes, em vez de metade. |
+| Ampulheta deitada | Pare o relógio dos chefes por 120 s, somando as lutas. | O relógio pode parar até 25 s por luta, em vez de 15 s. |
+| Concha que lembra | Vença 5 chefes que já tinham vencido o grupo. | 75% do estrago continua no chefe, em vez de 50%. |
+| Sapato do avesso | Passe 200 andares com o sapato valendo. | Vale até 75% do seu recorde, em vez da metade. |
+| Baqueta lascada | Faça a baqueta acertar o anel 100 vezes. | O acerto vem a cada 5 toques, em vez de 8. |
+| Pedra de amolar | Vença 40 chefes levando a pedra. | As peças dos chefes nascem na força do seu recorde, em qualquer andar. |
+| Fivela polida | Interrompa 30 golpes levando a fivela. | O golpe devolvido vale 20 s de dano, em vez de 12 s. |
+| Nó cego | Acerte o anel 300 vezes levando o nó. | Errar o anel tira só metade da sequência. |
+| Dado viciado | Acerte 200 críticos com toques comuns. | O crítico vale 8 vezes o dano, em vez de 6. |
+| Apito de briga | Interrompa 7 golpes na mesma luta, em 5 lutas. | A força chega a 300%, em vez de 210%. |
+| Caco de copo | Use 60 habilidades de outros heróis com o Estilhaço no alvo. | Cada uma causa mais 16 s de dano, em vez de 10 s. |
+| Palheta de osso | Vença 20 chefes com a Nota certeira tocando. | Ravi já entra em luta de chefe com a Nota certeira tocando. |
+| Terço de sineiro | Guarde 200 s de Coro, somando as subidas. | Guarda até 40 s, em vez de 24 s. |
+| Talabarte dos quarenta | Use 60 habilidades de outros heróis durante o Rufar. | As habilidades voltam 4 vezes mais rápido, em vez de 3. |
+| Luva sem par | Vença 100 inimigos com o Dedo leve valendo. | O Dedo leve vale para 25 inimigos, em vez de 10. |
+| Bocal amassado | Toque a Alvorada 10 vezes no fim do relógio do chefe. | Nessa hora a Alvorada vale 6 vezes mais, em vez de 4. |
+| Porquinho de barro | Quebre o porquinho em 20 chefes. | Cada chefe que o quebra também deixa fragmentos, e mais conforme o andar. |
+| Caixa de música | Deixe a caixa tocar 100 vezes. | Ela toca a cada 14 s, em vez de 20 s. |
+| Mala vazia | Receba 8 viagens completas levando a mala. | Cada herói em viagem vale 60%, em vez de 40%. |
+| Bola de gude | Derrube 100 inimigos só com o dano que sobrou. | Em chefes, tira até 40% da vida, em vez de 25%. |
+
+**Estante viva.** Cada relíquia desperta que não está na mochila dá +5% de dano ao grupo.
+
+**Acordes.** Oito trios, cada relíquia em um só. O bônus vale enquanto o grupo leva as três; o nome e o efeito aparecem na primeira vez, e até lá a estante mostra uma pista. Na torre da semana nenhum soa.
+
+| Acorde | Trio | Efeito |
+|---|---|---|
+| Vigília | Toco de vela, Brasa teimosa, Ampulheta deitada | O relógio dos chefes começa com 10 s a mais. |
+| Revide | Apito de briga, Fivela polida, Concha que lembra | Cada golpe de chefe interrompido tira 4% da vida dele. |
+| Última ronda | Caderneta de rondas, Terço de sineiro, Talabarte dos quarenta | As habilidades voltam 25% mais cedo. |
+| Contradança | Baqueta lascada, Nó cego, Dado viciado | Acertar o anel causa 50% mais dano. |
+| Serenata | Palheta de osso, Caco de copo, Bocal amassado | Cada habilidade usada soma 5 s de dano do grupo. |
+| Festa muda | Rolha de cera, Caixa de música, Bola de gude | A Caixa de música toca duas habilidades de cada vez. |
+| Quermesse | Vaga-lume no pote, Porquinho de barro, Luva sem par | Monstros comuns pagam 2 vezes mais ouro. |
+| Pé na estrada | Sapato do avesso, Mala vazia, Pedra de amolar | Abaixo do seu recorde, o grupo bate 3 vezes mais forte. |
 
 ### 8.5 Praça
 Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a parte dos amigos.

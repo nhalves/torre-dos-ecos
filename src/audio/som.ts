@@ -444,6 +444,21 @@ function tocarEfeito(e: EventoCena): void {
     case 'reliquia':
       if (podeTocar('reliquia', 4)) [69, 76, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.06, 1.1, 0.9));
       break;
+    case 'timbre':
+      if (podeTocar('timbre', 2)) [81, 86].forEach((n, i) => vidro(ctx, d, n, t + i * 0.07, 0.8, 0.6));
+      break;
+    case 'podeDespertar':
+      [62, 69, 74].forEach((n, i) => vidro(ctx, d, n, t + i * 0.16, 1.1, 1.8));
+      break;
+    case 'reliquiaDespertou':
+      [50, 57, 62, 69, 74, 81].forEach((n, i) => vidro(ctx, d, n, t + i * 0.09, 1.4, 2.6));
+      badalada(ctx, d, t + 0.62, 294, 0.5, 3);
+      break;
+    case 'acorde':
+      // as três notas juntas, e depois abertas
+      [62, 66, 69].forEach((n) => vidro(ctx, d, n, t, 1.3, 2.2));
+      [74, 78, 81].forEach((n, i) => vidro(ctx, d, n, t + 0.35 + i * 0.1, 1.2, 2.2));
+      break;
     case 'porquinho':
       if (podeTocar('porquinho', 4)) [86, 81, 88, 84, 91].forEach((n, i) => vidro(ctx, d, n, t + i * 0.05, 1.2, 0.5));
       break;

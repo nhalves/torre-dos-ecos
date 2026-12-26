@@ -29,6 +29,7 @@ import { calcularDPS } from './herois';
 import { efeitoItem, fragmentosDoItem, gerarItem, receberItem, type Rng } from './itens';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { acharReliquia, doLugar, faltamEm } from './reliquias';
+import { guardarTimbre } from './timbres';
 import type { EventoJogo, GameState, Item, ReliquiaId, Slot } from './types';
 
 const recorde = (s: GameState) => Math.max(s.andarMax, s.estatisticas.andarMaxHistorico);
@@ -201,6 +202,7 @@ export function trocarEpicas(estado: GameState, slot: Slot, rng: Rng = Math.rand
   const s = clonarEstado(estado);
   const eventos: EventoJogo[] = [{ tipo: 'mercadorVendeu' }];
   s.inventario = s.inventario.filter((i) => !levadas.some((l) => l.id === i.id));
+  for (const i of levadas) guardarTimbre(s, i);
   s.mercador.visita!.trocaFeita = true;
   s.estatisticas.comprasMercador++;
   const item = gerarItem(s, recorde(s), false, rng, rng() < CHANCE_LENDARIA_TROCA ? 'lendario' : 'epico', slot);

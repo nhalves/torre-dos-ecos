@@ -4,20 +4,28 @@ import {
   CHANCE_RELIQUIA_CAMARA,
   CHANCE_RELIQUIA_CHEFE,
   CHANCE_RELIQUIA_VIAGEM,
+  BONUS_ESTANTE,
+  DESPERTA_SAPATO_ALCANCE,
+  DESPERTA_VAGALUME_SEGUIDO,
+  PRECO_DESPERTAR,
   RELIQUIA_SAPATO_ALCANCE,
   RELIQUIA_VAGALUME_CHANCE,
   RELIQUIA_VAGALUME_SEGUIDO,
   RELIQUIAS_NA_MOCHILA,
 } from './config';
-import { RELIQUIAS, type LugarId, type ReliquiaDef } from './data/reliquias';
+import { ACORDES, ACORDE_POR_ID } from './data/acordes';
+import { RELIQUIA_POR_ID, RELIQUIAS, type LugarId, type ReliquiaDef } from './data/reliquias';
 import { clonarEstado, reliquiasIniciais } from './estado';
 import { temaDoAndar } from './monstros';
-import type { EventoJogo, GameState, ReliquiaId } from './types';
+import type { AcordeId, EventoJogo, GameState, ReliquiaId } from './types';
 
 type Rng = () => number;
 
 /** O grupo está levando esta relíquia. */
 export const temReliquia = (s: GameState, id: ReliquiaId): boolean => s.reliquias.usando.includes(id);
+
+/** O grupo está levando esta relíquia, e ela já despertou. */
+export const desperta = (s: GameState, id: ReliquiaId): boolean => temReliquia(s, id) && s.reliquias.despertas.includes(id);
 
 /** A estante aparece quando os chefes começam a deixar relíquias. */
 export function reliquiasAbertas(s: GameState): boolean {
@@ -57,6 +65,7 @@ export function acharReliquia(s: GameState, id: ReliquiaId, eventos: EventoJogo[
   r.novas.push(id);
   if (r.usando.length < RELIQUIAS_NA_MOCHILA && !COBRAM.includes(id)) r.usando.push(id);
   eventos.push({ tipo: 'reliquiaAchada', id });
+  conferirAcorde(s, eventos);
 }
 
 /** Uma tentativa neste lugar (rascunho mutável). */
@@ -95,6 +104,68 @@ export function levarReliquia(estado: GameState, id: ReliquiaId, sai?: ReliquiaI
   else if (troca >= 0) usando[troca] = id;
   else if (usando.length < RELIQUIAS_NA_MOCHILA) usando.push(id);
   else return estado;
+  conferirAcorde(s);
+  return s;
+}
+
+// ---------- Despertar ----------
+
+export const feitoDe = (s: GameState, id: ReliquiaId): number => Math.min(RELIQUIA_POR_ID[id].alvo, Math.floor((s.reliquias.feitos[id] ?? 0) + 1e-6));
+
+/** Soma na proeza da relíquia que o grupo leva (rascunho mutável). */
+export function contarFeito(s: GameState, id: ReliquiaId, eventos: EventoJogo[], n = 1): void {
+  const r = s.reliquias;
+  const { alvo } = RELIQUIA_POR_ID[id];
+  const antes = r.feitos[id] ?? 0;
+  if (s.tentativa || antes >= alvo || !temReliquia(s, id) || r.despertas.includes(id)) return;
+  r.feitos[id] = Math.min(alvo, antes + n);
+  if (r.feitos[id] >= alvo) eventos.push({ tipo: 'podeDespertar', id });
+}
+
+/** A proeza está feita e ela ainda dorme. */
+export const prontaParaDespertar = (s: GameState, id: ReliquiaId): boolean => s.reliquias.achadas.includes(id) && !s.reliquias.despertas.includes(id) && feitoDe(s, id) >= RELIQUIA_POR_ID[id].alvo;
+
+export const precoDeDespertar = (s: GameState): number => PRECO_DESPERTAR * (1 + s.reliquias.despertas.length);
+
+export function despertarReliquia(estado: GameState, id: ReliquiaId): GameState {
+  const preco = precoDeDespertar(estado);
+  if (estado.tentativa || !prontaParaDespertar(estado, id) || estado.fragmentos < preco) return estado;
+  const s = clonarEstado(estado);
+  s.fragmentos -= preco;
+  s.reliquias.despertas.push(id);
+  return s;
+}
+
+/** Relíquias despertas que ficaram em casa. */
+export const naEstanteViva = (s: GameState): number => s.reliquias.despertas.filter((id) => !s.reliquias.usando.includes(id)).length;
+
+export const multEstante = (s: GameState): number => (s.tentativa ? 1 : 1 + BONUS_ESTANTE * naEstanteViva(s));
+
+// ---------- Acordes ----------
+
+/** O acorde que soa com as três que o grupo leva. Na torre da semana, nenhum. */
+export function acordeAtual(s: GameState): AcordeId | null {
+  const { usando } = s.reliquias;
+  if (s.tentativa || usando.length < RELIQUIAS_NA_MOCHILA) return null;
+  return ACORDES.find((a) => a.trio.every((id) => usando.includes(id)))?.id ?? null;
+}
+
+export const temAcorde = (s: GameState, id: AcordeId): boolean => acordeAtual(s) === id;
+
+/** Anota o acorde que acabou de soar pela primeira vez (rascunho mutável). */
+export function conferirAcorde(s: GameState, eventos: EventoJogo[] = []): void {
+  const id = acordeAtual(s);
+  if (!id || s.reliquias.acordes.includes(id)) return;
+  s.reliquias.acordes.push(id);
+  eventos.push({ tipo: 'acorde', id });
+}
+
+/** Leva de uma vez o trio de um acorde já descoberto. */
+export function levarAcorde(estado: GameState, id: AcordeId): GameState {
+  const { trio } = ACORDE_POR_ID[id];
+  if (!estado.reliquias.acordes.includes(id) || temAcorde(estado, id) || !podeTrocarReliquias(estado) || !trio.every((r) => estado.reliquias.achadas.includes(r))) return estado;
+  const s = clonarEstado(estado);
+  s.reliquias.usando = [...trio];
   return s;
 }
 
@@ -108,19 +179,19 @@ export function verReliquia(estado: GameState, id: ReliquiaId): GameState {
 
 /** O Sino zera o que estava guardado para esta subida; a coleção fica (rascunho mutável). */
 export function recomecarReliquias(s: GameState): void {
-  const { achadas, novas, usando, azar } = s.reliquias;
-  s.reliquias = { ...reliquiasIniciais(), achadas, novas, usando, azar };
+  const { achadas, novas, usando, azar, feitos, despertas, acordes } = s.reliquias;
+  s.reliquias = { ...reliquiasIniciais(), achadas, novas, usando, azar, feitos, despertas, acordes };
 }
 
 // ---------- O que mudam na conta ----------
 
 /** Sapato do avesso: os andares fáceis passam depressa. */
 export function andarDoSapato(s: GameState): boolean {
-  return temReliquia(s, 'sapato') && s.andarAtual <= s.estatisticas.andarMaxHistorico * RELIQUIA_SAPATO_ALCANCE;
+  return temReliquia(s, 'sapato') && s.andarAtual <= s.estatisticas.andarMaxHistorico * (desperta(s, 'sapato') ? DESPERTA_SAPATO_ALCANCE : RELIQUIA_SAPATO_ALCANCE);
 }
 
 /** Vaga-lume no pote: um dourado chama outro. Só vale antes de o próximo inimigo ser sorteado. */
 export function chanceDoVagalume(s: GameState): number {
   if (!temReliquia(s, 'vagalume')) return 0;
-  return s.combate.dourado ? RELIQUIA_VAGALUME_SEGUIDO : RELIQUIA_VAGALUME_CHANCE;
+  return s.combate.dourado ? (desperta(s, 'vagalume') ? DESPERTA_VAGALUME_SEGUIDO : RELIQUIA_VAGALUME_SEGUIDO) : RELIQUIA_VAGALUME_CHANCE;
 }

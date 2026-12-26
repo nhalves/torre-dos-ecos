@@ -31,7 +31,9 @@ import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
 import { cochilando, feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
-import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId, ToadaId } from '../game/types';
+import { ACORDE_POR_ID } from '../game/data/acordes';
+import { TIMBRE_POR_ID } from '../game/data/timbres';
+import type { AcordeId, EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId, ToadaId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { PORTA_POR_ID, TIPO_POR_ID } from '../game/data/portas';
@@ -523,7 +525,7 @@ export function Cena() {
         const toada = TOADA_POR_ID[e.id as ToadaId];
         const estilo = ESTILO_POR_ID[e.id as EstiloId];
         const reliquia = RELIQUIA_POR_ID[e.id as ReliquiaId];
-        const cor = toada ? '#9ff0c8' : reliquia ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
+        const cor = toada ? '#9ff0c8' : reliquia || e.id in ACORDE_POR_ID ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
         // o grupo inteiro só para os grandes; os outros são um baque com o nome da carta
         if (estilo || e.id === 'unissono' || e.id === 'valsa') c3.todosAtacam(grupo(), classes(), cor);
         else {
@@ -533,7 +535,7 @@ export function Cena() {
           p.explosao(c.x, c.y, cor, 22, 1.5);
         }
         golpeForte.current = performance.now() + 300;
-        flutuarRef.current(e.id === 'valsa' ? 'Um, dois, três!' : toada?.nome ?? reliquia?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
+        flutuarRef.current(e.id === 'valsa' ? 'Um, dois, três!' : toada?.nome ?? reliquia?.nome ?? ACORDE_POR_ID[e.id as AcordeId]?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
         if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, estilo ? 'perfeito grito' : 'critico');
       } else if (e.tipo === 'porta') {
         clarear(0, 0.7);
@@ -578,6 +580,11 @@ export function Cena() {
           p.explosao(c.x, c.y, '#7fd6c4', 26, 1.6);
           c3.levar(10);
         }
+      } else if (e.tipo === 'timbre') {
+        const h = e.heroi ? c3.heroi(e.heroi) : centro();
+        const cor = e.heroi ? COR_HEROI[e.heroi] : COR_RELIQUIA;
+        flutuarRef.current(TIMBRE_POR_ID[e.id].nome, h.x, h.y - 60, 'critico');
+        p.onda(h.x, h.y - 20, 60, cor, 0.4);
       } else if (e.tipo === 'improviso') {
         const c = centro();
         c3.duplaAtaca([...e.par], classes(), 1.6);

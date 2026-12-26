@@ -3,10 +3,11 @@ import { arte } from '../arte';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_RELIQUIAS, RELIQUIA_APITO_DANO, RELIQUIA_APITO_MAX, RELIQUIA_BAQUETA_TOQUES, RELIQUIA_MALA_DANO, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA } from '../game/config';
+import { ANDAR_RELIQUIAS, BONUS_ESTANTE, DESPERTA_APITO_MAX, DESPERTA_BAQUETA_TOQUES, DESPERTA_MALA_DANO, DESPERTA_TERCO_MAX_S, RELIQUIA_APITO_DANO, RELIQUIA_APITO_MAX, RELIQUIA_BAQUETA_TOQUES, RELIQUIA_MALA_DANO, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA } from '../game/config';
+import { ACORDE_POR_ID, ACORDES } from '../game/data/acordes';
 import { LUGAR_POR_ID, RELIQUIA_POR_ID, RELIQUIAS, type LugarId } from '../game/data/reliquias';
 import { formatarTempo } from '../game/format';
-import { chanceDaReliquia, podeTrocarReliquias, reliquiasAbertas } from '../game/reliquias';
+import { acordeAtual, chanceDaReliquia, feitoDe, naEstanteViva, podeTrocarReliquias, precoDeDespertar, prontaParaDespertar, reliquiasAbertas } from '../game/reliquias';
 import type { GameState, ReliquiaId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
@@ -44,12 +45,13 @@ export function EntradaReliquias() {
   const abrir = useJogo((s) => s.olharReliquia);
   if (!reliquiasAbertas(estado)) return null;
   const { achadas, usando, novas } = estado.reliquias;
+  const prontas = achadas.filter((id) => prontaParaDespertar(estado, id));
   const nomes = usando.map((id) => RELIQUIA_POR_ID[id].nome).join(', ');
   return (
     <button className="entrada-reliquias" aria-label={`Relíquias: ${achadas.length} de ${RELIQUIAS.length}. ${nomes ? `O grupo leva ${nomes}` : 'O grupo não leva nenhuma'}`} onClick={() => abrir(null)}>
       <span className="cresce">
         <strong>Relíquias</strong>
-        <small>{achadas.length === 0 ? 'O próximo chefe deixa a primeira' : novas.length > 0 ? `${novas.length === 1 ? 'Uma nova' : `${novas.length} novas`} na estante` : `${achadas.length} de ${RELIQUIAS.length} achadas`}</small>
+        <small>{achadas.length === 0 ? 'O próximo chefe deixa a primeira' : novas.length > 0 ? `${novas.length === 1 ? 'Uma nova' : `${novas.length} novas`} na estante` : prontas.length > 0 ? (prontas.length === 1 ? 'Uma pode despertar' : `${prontas.length} podem despertar`) : `${achadas.length} de ${RELIQUIAS.length} achadas`}</small>
       </span>
       <Vagas tam={52} />
       <Icone nome="direita" />
@@ -77,7 +79,9 @@ export function Reliquias({ aoFechar }: { aoFechar: () => void }) {
 }
 
 function Estante({ aoFechar }: { aoFechar: () => void }) {
-  const { achadas, novas, usando } = useJogo((s) => s.estado.reliquias);
+  const estado = useJogo((s) => s.estado);
+  const { achadas, novas, usando, despertas } = estado.reliquias;
+  const emCasa = naEstanteViva(estado);
   const abertas = useJogo((s) => reliquiasAbertas(s.estado));
   const olhar = useJogo((s) => s.olharReliquia);
   return (
@@ -86,6 +90,7 @@ function Estante({ aoFechar }: { aoFechar: () => void }) {
       <div className="levando" role="group" aria-label="O grupo leva">
         <Vagas tam={84} aoTocar={olhar} />
       </div>
+      <AcordeDeAgora />
       {usando.length === 0 && achadas.length > 0 && <p className="texto-2">Toque em uma da estante para levar.</p>}
       <div className="estante">
         {PRATELEIRAS.map((p) => {
@@ -100,10 +105,10 @@ function Estante({ aoFechar }: { aoFechar: () => void }) {
                   const tem = achadas.includes(id);
                   const r = RELIQUIA_POR_ID[id];
                   return (
-                    <button key={id} className={`peca-estante ${tem ? '' : 'falta'} ${usando.includes(id) ? 'levada' : ''}`} aria-label={tem ? `${r.nome}${usando.includes(id) ? ', o grupo leva' : ''}` : `Ainda não achada. ${LUGAR_POR_ID[r.lugar].nome}`} onClick={() => olhar(id)}>
+                    <button key={id} className={`peca-estante ${tem ? '' : 'falta'} ${usando.includes(id) ? 'levada' : ''} ${despertas.includes(id) ? 'acordada' : ''}`} aria-label={tem ? `${r.nome}${usando.includes(id) ? ', o grupo leva' : ''}${despertas.includes(id) ? ', desperta' : ''}` : `Ainda não achada. ${LUGAR_POR_ID[r.lugar].nome}`} onClick={() => olhar(id)}>
                       <FiguraReliquia id={id} tam={64} sombra={!tem} />
                       <span>{tem ? r.nome : LUGAR_POR_ID[r.lugar].curto}</span>
-                      {novas.includes(id) && <i className="peca-nova">nova</i>}
+                      {novas.includes(id) ? <i className="peca-nova">nova</i> : prontaParaDespertar(estado, id) && <i className="peca-nova">pronta</i>}
                     </button>
                   );
                 })}
@@ -112,29 +117,131 @@ function Estante({ aoFechar }: { aoFechar: () => void }) {
           );
         })}
       </div>
+      {emCasa > 0 && <p className="estante-viva">{emCasa === 1 ? `Uma relíquia desperta ficou na estante: o grupo causa ${Math.round(BONUS_ESTANTE * 100)}% mais dano.` : `${emCasa} relíquias despertas ficaram na estante: o grupo causa ${Math.round(BONUS_ESTANTE * emCasa * 100)}% mais dano.`}</p>}
+      {achadas.length >= RELIQUIAS_NA_MOCHILA && <Acordes />}
     </Painel>
+  );
+}
+
+/** O nome do trio que está na mochila, se ele soa. */
+function AcordeDeAgora() {
+  const id = useJogo((s) => acordeAtual(s.estado));
+  if (!id) return null;
+  const a = ACORDE_POR_ID[id];
+  return (
+    <p className="acorde-agora" aria-live="polite">
+      <Icone nome="nota" tam={22} />
+      <span>
+        <strong>{a.nome}</strong> {a.efeito}
+      </span>
+    </p>
+  );
+}
+
+/** Os oito trios: os descobertos com nome e efeito, os outros só com a pista. */
+function Acordes() {
+  const estado = useJogo((s) => s.estado);
+  const levar = useJogo((s) => s.levarAcorde);
+  const { acordes } = estado.reliquias;
+  const soando = acordeAtual(estado);
+  return (
+    <section className="acordes">
+      <h3 className="subtitulo">{`Acordes: ${acordes.length} de ${ACORDES.length}`}</h3>
+      <p className="texto-2">Certos trios de relíquias soam juntos e dão um bônus só deles. Leve as três para descobrir.</p>
+      {ACORDES.map((a) =>
+        acordes.includes(a.id) ? (
+          <div key={a.id} className="acorde">
+            <span className="acorde-trio" aria-hidden="true">
+              {a.trio.map((r) => (
+                <FiguraReliquia key={r} id={r} tam={38} />
+              ))}
+            </span>
+            <span className="cresce">
+              <strong>{a.nome}</strong>
+              <small>{a.efeito}</small>
+            </span>
+            {soando === a.id ? (
+              <Icone nome="ok" tam={24} classe="eco" />
+            ) : (
+              <button className="botao botao-sec" disabled={!podeTrocarReliquias(estado)} aria-label={`Levar o trio ${a.nome}`} onClick={() => levar(a.id)}>
+                Levar
+              </button>
+            )}
+          </div>
+        ) : (
+          <p key={a.id} className="acorde-pista">
+            {a.pista}
+          </p>
+        ),
+      )}
+    </section>
+  );
+}
+
+/** A proeza da relíquia e, depois de cumprida, o preço de despertá-la. */
+function Despertar({ id }: { id: ReliquiaId }) {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const despertar = useJogo((s) => s.despertarReliquia);
+  const r = RELIQUIA_POR_ID[id];
+  if (estado.reliquias.despertas.includes(id))
+    return (
+      <section className="despertar feita">
+        <h3>Desperta</h3>
+        <p>{r.desperta}</p>
+        <p className="texto-2">{`Quando fica na estante, soma ${Math.round(BONUS_ESTANTE * 100)}% ao dano do grupo.`}</p>
+      </section>
+    );
+  const feito = feitoDe(estado, id);
+  const preco = precoDeDespertar(estado);
+  const pronta = prontaParaDespertar(estado, id);
+  return (
+    <section className="despertar">
+      <h3>Para despertar</h3>
+      <p>{r.proeza}</p>
+      {!pronta && (
+        <>
+          <div className="barra-mini grossa" role="img" aria-label={`${feito} de ${r.alvo}`}>
+            <div style={{ width: `${(feito / r.alvo) * 100}%` }} />
+          </div>
+          <p className="texto-2">{`${fmt(feito)} de ${fmt(r.alvo)}, com o grupo levando`}</p>
+        </>
+      )}
+      <p>
+        <strong>Quando despertar:</strong> {r.desperta}
+      </p>
+      {pronta && (
+        <button className="botao botao-eco botao-largo" disabled={estado.fragmentos < preco} onClick={() => despertar(id)}>
+          <span>Despertar</span>
+          <span className="preco">
+            <Icone nome="fragmento" tam={17} /> {fmt(preco)} de {fmt(estado.fragmentos)}
+          </span>
+        </button>
+      )}
+    </section>
   );
 }
 
 /** O que a relíquia tem guardado ou contado agora. */
 function agora(s: GameState, id: ReliquiaId, fmt: (n: number) => string): string | null {
   const { reliquias: r, combate: c } = s;
+  const viva = r.despertas.includes(id);
   if (!r.usando.includes(id)) return null;
   switch (id) {
     case 'porquinho':
       return `${fmt(r.porquinho)} de ouro guardados`;
     case 'terco':
-      return `${Math.round(r.coro)} de ${RELIQUIA_TERCO_MAX_S} s guardados`;
+      return `${Math.round(r.coro)} de ${viva ? DESPERTA_TERCO_MAX_S : RELIQUIA_TERCO_MAX_S} s guardados`;
     case 'baqueta':
-      return `${r.toques} de ${RELIQUIA_BAQUETA_TOQUES} toques`;
+      return `${r.toques} de ${viva ? DESPERTA_BAQUETA_TOQUES : RELIQUIA_BAQUETA_TOQUES} toques`;
     case 'mala': {
       const n = s.expedicoes.filter((e) => e.resta > 0).length;
-      return n === 0 ? 'Ninguém em viagem' : `+${Math.round(RELIQUIA_MALA_DANO * n * 100)}% de dano, com ${n} em viagem`;
+      return n === 0 ? 'Ninguém em viagem' : `+${Math.round((viva ? DESPERTA_MALA_DANO : RELIQUIA_MALA_DANO) * n * 100)}% de dano, com ${n} em viagem`;
     }
     case 'concha':
       return r.feridaAndar > 0 ? `O chefe do andar ${r.feridaAndar} volta com ${Math.round((1 - r.ferida) * 100)}% da vida` : 'Nenhum chefe ferido';
     case 'apito':
-      return c.provocado > 0 ? `+${Math.round(RELIQUIA_APITO_DANO * Math.min(RELIQUIA_APITO_MAX, c.provocado) * 100)}% de dano nesta luta` : null;
+      return c.provocado > 0 ? `+${Math.round(RELIQUIA_APITO_DANO * Math.min(viva ? DESPERTA_APITO_MAX : RELIQUIA_APITO_MAX, c.provocado) * 100)}% de dano nesta luta` : null;
     default:
       return null;
   }
@@ -178,7 +285,7 @@ function Ficha({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
   );
   return (
     <Painel titulo={r.nome} aoFechar={aoVoltar} classe="painel-reliquias" rodape={rodape}>
-      <div className="reliquia-vitrine">
+      <div className={`reliquia-vitrine ${estado.reliquias.despertas.includes(id) ? 'acordada' : ''}`}>
         <FiguraReliquia id={id} tam={190} />
         {leva && (
           <span className="reliquia-leva">
@@ -188,6 +295,7 @@ function Ficha({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
       </div>
       <p className="reliquia-efeito">{r.efeito}</p>
       {situacao && <p className="reliquia-agora">{situacao}</p>}
+      <Despertar id={id} />
       <p>
         <strong>Combina com</strong> {r.combina}.
       </p>

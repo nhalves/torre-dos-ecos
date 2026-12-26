@@ -71,3 +71,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **7.8 — Para não perder o fio.** Lista de palavras, resumo da história, lições até a primeira nota da partitura e textos relidos nas três línguas.
 - [x] **8.0 — Cada subida, um ritmo.** Seis ritmos que mudam a música e uma regra da subida, domínio permanente, e canjas para tocar junto com um herói.
 - [x] **8.1 — Nada se perde.** Bancada que funde cinco peças paradas em uma melhor, desmontar que vale pelo andar, e a Quitéria por encomenda, chamada na hora por fragmentos.
+- [x] **8.2 — Cada peça tem um som.** Nove timbres nas peças Épicas e Lendárias, relíquias que despertam depois de uma proeza, e oito acordes de três relíquias.

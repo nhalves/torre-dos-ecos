@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 33;
+export const VERSAO_SAVE = 34;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -184,6 +184,41 @@ export const RELIQUIA_MUSICA_A_CADA_S = 20;
 export const RELIQUIA_MALA_DANO = 0.4;
 export const RELIQUIA_GUDE_CHEFE = 0.25; // da vida
 export const RELIQUIA_GUDE_INIMIGOS = 10;
+
+// despertar: o que cada uma ganha depois da proeza
+export const PRECO_DESPERTAR = 2000; // em fragmentos; cada uma já desperta soma outro tanto
+export const BONUS_ESTANTE = 0.05; // dano do grupo por relíquia desperta que ficou na estante
+export const DESPERTA_VELA_DANO = 2;
+export const DESPERTA_ROLHA_MULT = 8;
+export const DESPERTA_CADERNETA_S = 2.5;
+export const DESPERTA_BRASA_INICIO = 1; // já entra na luta com +100%
+export const DESPERTA_VAGALUME_SEGUIDO = 0.7;
+export const DESPERTA_AMPULHETA_S = 25;
+export const DESPERTA_CONCHA = 0.75;
+export const DESPERTA_SAPATO_ALCANCE = 0.75;
+export const DESPERTA_BAQUETA_TOQUES = 5;
+export const DESPERTA_FIVELA_S = 20;
+export const DESPERTA_DADO_MULT = 8;
+export const DESPERTA_APITO_MAX = 10;
+export const DESPERTA_CACO_S = 16;
+export const DESPERTA_TERCO_MAX_S = 40;
+export const DESPERTA_TALABARTE_MULT = 4;
+export const DESPERTA_LUVA_INIMIGOS = 25;
+export const DESPERTA_BOCAL_MULT = 6;
+export const DESPERTA_PORQUINHO_FRAGMENTOS = 4; // por chefe, e mais conforme o andar
+export const DESPERTA_MUSICA_A_CADA_S = 14;
+export const DESPERTA_MALA_DANO = 0.6;
+export const DESPERTA_GUDE_CHEFE = 0.4;
+
+// ---- Acordes: trios de relíquias com um bônus só deles ----
+export const ACORDE_VIGILIA_S = 10;
+export const ACORDE_FESTA_HABILIDADES = 2;
+export const ACORDE_RONDA_RECARGA = 0.75;
+export const ACORDE_REVIDE_VIDA = 0.04;
+export const ACORDE_QUERMESSE_OURO = 2;
+export const ACORDE_CONTRADANCA_ACERTO = 1.5;
+export const ACORDE_SERENATA_S = 5;
+export const ACORDE_ESTRADA_DANO = 3;
 
 // ---- Golpes dos chefes ----
 export const PRIMEIRO_GOLPE_S = 6;
@@ -558,6 +593,12 @@ export const MARGEM_CHAVE = 1.5; // sobre os fragmentos que a melhor câmara dev
 export const ANDAR_BANCADA = 45;
 export const PECAS_NA_FUSAO = 5;
 export const FUSAO_POR_ANDAR = { comum: 0, incomum: 0, raro: 2, epico: 10 }; // fragmentos por andar do recorde, conforme a raridade que entra
+// timbres: o efeito das peças Épicas e Lendárias
+export const ANDAR_TIMBRES = 58;
+export const TIMBRE_COPIAS = [1, 10, 40, 120, 300]; // cópias guardadas que pedem cada grau
+export const TIMBRE_VALE = { epico: 1, lendario: 5 };
+export const GRAVAR_POR_ANDAR = 8; // fragmentos por andar do recorde
+export const TIMBRE_ABAFADOR_MAX = 0.8;
 export const FUSOES_POR_VEZ_MAX = 2000; // trava do Fundir tudo
 
 // ---- Offline (GDD §9) ----

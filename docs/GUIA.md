@@ -44,6 +44,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 40 | Relíquias, com os chefes |
 | Andar 45 | Bancada, na Mochila |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
+| Andar 58 | Timbres, na Bancada |
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
 | Andar 80 | Praça: torre da semana, amigos e cartão |
@@ -350,6 +351,14 @@ Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma
 - Fundir Comuns e Incomuns é de graça. Raras e Épicas pedem fragmentos.
 - Desmontar também serve: peça de andar mais alto rende mais fragmentos.
 
+### Timbres
+
+A partir do recorde 58, a ficha de cada peça Épica ou Lendária mostra um **timbre**: um efeito além do número, como habilidade que volta na hora ou fragmentos a cada chefe vencido. A Bancada ganha a aba **Timbres**.
+
+- Desmonte ou funda uma peça e o timbre dela fica guardado. Uma Lendária vale cinco cópias, e cópias sobem o grau, até o 5.
+- Para gravar, toque em um timbre guardado e depois em **Gravar** ao lado do herói. Custa fragmentos.
+- O gravado fica com o herói quando ele troca de peça, mas precisa de uma peça Épica ou Lendária para soar.
+
 ### Câmaras de equipamento
 
 <p align="center"><img src="imagens/camara.webp" width="260" alt="O Amolador na Câmara das armas, com a sequência de golpes à mostra"></p>
@@ -387,6 +396,10 @@ São 24 objetos perdidos na torre. Cada um muda uma regra do jogo, e o grupo lev
 - Trocar é de graça, menos no meio da luta com um chefe ou um guardião.
 - Toda ficha diz com o que a relíquia combina. Três que se ajudam valem bem mais do que três soltas.
 - Nada tira uma relíquia de você: nem o Sino, nem a fornalha.
+
+**Despertar.** A ficha de cada relíquia mostra uma proeza, que conta enquanto o grupo a leva. Quando a proeza se completa, a relíquia ganha o aviso **pronta**: pague os fragmentos e ela fica mais forte para sempre. Cada uma custa mais que a anterior. As despertas que ficam na estante também ajudam, com 5% de dano cada.
+
+**Acordes.** Oito trios de relíquias soam juntos e dão um bônus só deles. No fim da estante há uma pista para cada um. Leve as três certas para descobrir, e depois use **Levar** para trazer o trio de volta em um toque.
 
 ## A Vila
 

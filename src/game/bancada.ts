@@ -3,6 +3,7 @@ import { ANDAR_BANCADA, FUSAO_POR_ANDAR, FUSOES_POR_VEZ_MAX, PECAS_NA_FUSAO, RAR
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
 import { bonusItem, efeitoItem, gerarItem, type Rng } from './itens';
+import { guardarTimbre } from './timbres';
 import type { EventoJogo, GameState, Item, Raridade, Slot } from './types';
 
 export type RaridadeFundivel = Exclude<Raridade, 'lendario'>;
@@ -51,6 +52,7 @@ function umaFusao(s: GameState, r: RaridadeFundivel, tipo: Slot | '', rng: Rng, 
   const ids = new Set(entram.map((i) => i.id));
   s.inventario = s.inventario.filter((i) => !ids.has(i.id));
   s.fragmentos -= custo;
+  for (const i of entram) guardarTimbre(s, i);
   const item = gerarItem(s, recorde(s), false, rng, raridadeSeguinte(r), tipo || tipoQueFalta(s));
   // direto na mochila: com ela cheia, receber uma peça desmontaria outra
   s.inventario.push(item);

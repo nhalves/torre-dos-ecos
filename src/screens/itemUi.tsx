@@ -9,9 +9,11 @@ import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { equiparMelhores, ganhoComHeranca } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
 import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
+import { timbreDoHeroi, timbresAbertos } from '../game/timbres';
 import type { GameState, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
+import { TimbreDaPeca } from './Timbres';
 
 export const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
 
@@ -143,6 +145,8 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
           </div>
         </div>
       </div>
+
+      {timbresAbertos(estado) && <TimbreDaPeca item={item} soa={heroi && timbreDoHeroi(estado, heroi, item.slot)} />}
 
       {possivel.ate > item.melhoria + 1 && (
         <button className="botao botao-sec melhorar-tudo" onClick={() => melhorar(item.id, true)}>

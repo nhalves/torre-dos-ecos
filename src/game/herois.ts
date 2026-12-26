@@ -27,6 +27,9 @@ import {
   PREMIO_PRESSA,
   PREMIO_TRES,
   REFRAO_PECHINCHA,
+  ACORDE_VIGILIA_S,
+  DESPERTA_DADO_MULT,
+  DESPERTA_MALA_DANO,
   RELIQUIA_DADO_CHANCE,
   RELIQUIA_DADO_MULT,
   RELIQUIA_MALA_DANO,
@@ -51,7 +54,8 @@ import { multJanelas } from './manha';
 import { regiaoCompleta } from './memorias';
 import { naPorta, portaAtual } from './portas';
 import { multSemPausa, temRefrao } from './refroes';
-import { temReliquia } from './reliquias';
+import { acordeAtual, desperta, multEstante, temReliquia } from './reliquias';
+import { forcaDoTimbre, somaDoTimbre } from './timbres';
 import { multEcos } from './multiplicadores';
 import { multProezas } from './proezas';
 import type { GameState, HeroiId, ModoCompra } from './types';
@@ -140,7 +144,7 @@ export function chanceCritico(s: GameState): number {
 }
 
 /** Quantas vezes o dano vale um crítico. */
-export const multCritico = (s: GameState): number => (temReliquia(s, 'dado') ? RELIQUIA_DADO_MULT : MULT_CRITICO);
+export const multCritico = (s: GameState): number => (desperta(s, 'dado') ? DESPERTA_DADO_MULT : temReliquia(s, 'dado') ? RELIQUIA_DADO_MULT : MULT_CRITICO);
 
 /** Multiplicador global de dano: Tomé, Ecos, Fúria, conquistas, memórias, Caravana, vozes e desafios. */
 export function multDanoGlobal(s: GameState): number {
@@ -152,28 +156,34 @@ export function multDanoGlobal(s: GameState): number {
   const vozes = 1 + BONUS_POR_VOZ * s.vozes;
   const praca = 1 + PREMIO_TRES * s.desafiosFeitos.tres;
   const liga = 1 + BONUS_LIGA * s.metal.compras.liga;
-  const mala = temReliquia(s, 'mala') ? 1 + RELIQUIA_MALA_DANO * s.expedicoes.filter((e) => e.resta > 0).length : 1;
-  return (s.tentativa?.forca ?? 1) * multDominio(s) * multCanjas(s) * multProezas(s) * multAmigo(s) * multEstrada(s) * multJanelas(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
+  const mala = temReliquia(s, 'mala') ? 1 + (desperta(s, 'mala') ? DESPERTA_MALA_DANO : RELIQUIA_MALA_DANO) * s.expedicoes.filter((e) => e.resta > 0).length : 1;
+  return (s.tentativa?.forca ?? 1) * multDominio(s) * multCanjas(s) * multProezas(s) * multAmigo(s) * multEstrada(s) * multJanelas(s) * multEstante(s) * mala * liga * tome * multEcos(s) * furia * conquistas * memorias * caravana * vozes * praca;
 }
+
+const criticoMedio = (s: GameState): number => 1 + chanceCritico(s) * (multCritico(s) - 1);
 
 /** DPS do grupo — ponto único. O crítico entra como valor esperado. */
 export function calcularDPS(s: GameState, contraChefe = false): number {
-  const danos = HEROIS.filter((h) => lutando(s, h.id)).map((h) => danoHeroi(s, h.id));
+  const danos = HEROIS.filter((h) => lutando(s, h.id)).map((h) => danoHeroi(s, h.id) * (contraChefe ? 1 + forcaDoTimbre(s, h.id, 'marcato') : 1));
   let soma = danos.reduce((t, d) => t + d, 0);
   if (danos.length > 1 && temRefrao(s, 'maosTrocadas')) soma += Math.max(...danos) - Math.min(...danos);
-  const crit = 1 + chanceCritico(s) * (multCritico(s) - 1);
+  const crit = criticoMedio(s);
   const chefe = contraChefe && recrutado(s, 'lucia') ? 1 + (temClasse(s, 'arcanista') ? ARCANISTA_CHEFE : PASSIVA_LUCIA_CHEFE) : 1;
   return finito(soma * multDanoGlobal(s) * crit * chefe * multSemPausa(s));
 }
 
-/** Dano de um toque: 1 + 5% do DPS do grupo. */
+/** Dano de um toque: 1 + 5% do DPS do grupo, e mais o de quem tem Dedilhado. */
 export function danoToque(s: GameState): number {
-  return finito(DANO_TOQUE_BASE + DANO_TOQUE_FRACAO_DPS * calcularDPS(s));
+  const dedilhado = HEROIS.reduce((soma, h) => {
+    const forca = forcaDoTimbre(s, h.id, 'dedilhado');
+    return forca > 0 && lutando(s, h.id) ? soma + forca * danoHeroi(s, h.id) : soma;
+  }, 0);
+  return finito(DANO_TOQUE_BASE + DANO_TOQUE_FRACAO_DPS * calcularDPS(s) + (dedilhado > 0 ? dedilhado * multDanoGlobal(s) * criticoMedio(s) : 0));
 }
 
 export function tempoChefe(s: GameState): number {
   const icaro = recrutado(s, 'icaro') ? (temClasse(s, 'estandarte') ? ESTANDARTE_TEMPO_CHEFE : PASSIVA_ICARO_TEMPO_CHEFE) : 0;
   const porta = portaAtual(s);
-  const total = (TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa + (porta === 'poco' ? PORTA_POCO_TEMPO : 0) - (naToada(s, 'frevo') ? FREVO_RELOGIO_S : 0)) * (porta === 'selada' ? PORTA_SELADA_TEMPO : 1);
+  const total = (TEMPO_CHEFE_S + icaro + (regiaoCompleta(s, 1) ? MEMORIA_BONUS_TEMPO_CHEFE : 0) + PREMIO_PRESSA * s.desafiosFeitos.pressa + (porta === 'poco' ? PORTA_POCO_TEMPO : 0) + somaDoTimbre(s, 'folego') + (acordeAtual(s) === 'vigilia' ? ACORDE_VIGILIA_S : 0) - (naToada(s, 'frevo') ? FREVO_RELOGIO_S : 0)) * (porta === 'selada' ? PORTA_SELADA_TEMPO : 1);
   return s.desafio === 'pressa' || temCondicao(s, 'pressa') ? total * TEMPO_DESAFIO_PRESSA : total;
 }

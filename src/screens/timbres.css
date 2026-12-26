@@ -1,0 +1,114 @@
+/* Timbres: mesmos metais da bancada; o acento fica só na carta escolhida. */
+.timbre-lista {
+  display: grid;
+  gap: 8px;
+}
+
+.timbre-carta {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--raio);
+  background: linear-gradient(#20282e, #171d22);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.timbre-carta.escolhida {
+  box-shadow: inset 0 0 0 3px var(--eco);
+}
+
+.timbre-carta:disabled {
+  opacity: 1;
+  background: none;
+  box-shadow: inset 0 0 0 2px rgba(195, 206, 214, 0.16);
+}
+
+.timbre-carta small {
+  color: #c3ced6;
+  font-size: 15px;
+}
+
+.timbre-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timbre-topo strong {
+  font: 600 22px/1.1 var(--titulo);
+}
+
+.timbre-graus {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.timbre-graus i {
+  width: 5px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(195, 206, 214, 0.28);
+}
+
+.timbre-graus i:nth-child(2) {
+  height: 10px;
+}
+
+.timbre-graus i:nth-child(3) {
+  height: 13px;
+}
+
+.timbre-graus i:nth-child(4) {
+  height: 15px;
+}
+
+.timbre-graus i:nth-child(5) {
+  height: 18px;
+}
+
+.timbre-graus i.cheio {
+  background: var(--eco);
+}
+
+.timbre-heroi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+}
+
+.timbre-heroi strong,
+.timbre-heroi small {
+  display: block;
+}
+
+.timbre-heroi small {
+  color: var(--texto-2);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.timbre-da-peca {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--raio);
+  background: linear-gradient(#20282e, #171d22);
+}
+
+.timbre-da-peca h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 21px/1.1 var(--titulo);
+}
+
+.timbre-da-peca p {
+  margin: 0;
+}

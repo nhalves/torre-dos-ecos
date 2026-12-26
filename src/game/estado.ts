@@ -9,7 +9,7 @@ import { IDS_NOS_ECO } from './data/arvore';
 import type { Casa, CidadeId, Classes, Combate, ConstrucaoId, DesafioId, DuetoId, Estrada, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, Musica, NoEcoId, Portas, Praca, Refroes, Reliquias, Canja, Toadas } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
-  return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
+  return { nivel, equip: { arma: null, armadura: null, amuleto: null }, gravados: { arma: '', armadura: '', amuleto: '' } };
 }
 
 export function heroisIniciais(): Record<HeroiId, HeroiEstado> {
@@ -66,7 +66,7 @@ export function metalInicial(): Metal {
 }
 
 export function reliquiasIniciais(): Reliquias {
-  return { achadas: [], novas: [], usando: [], azar: {}, chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
+  return { achadas: [], novas: [], usando: [], azar: {}, feitos: {}, despertas: [], acordes: [], chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
 }
 
 export function portasIniciais(): Portas {
@@ -199,6 +199,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     alemDoRecordeS: 0,
     acertosNaSubida: 0,
     metal: metalInicial(),
+    timbres: { repique: 0, marcato: 0, dedilhado: 0, abafador: 0, folego: 0, compasso: 0, troco: 0, gorjeta: 0, canto: 0 },
     reliquias: reliquiasIniciais(),
     portas: portasIniciais(),
     instrumentos: instrumentosIniciais(),

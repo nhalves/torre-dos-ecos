@@ -53,7 +53,13 @@ export interface Item {
 export interface HeroiEstado {
   nivel: number; // 0 = não recrutado
   equip: Record<Slot, Item | null>;
+  gravados: Record<Slot, TimbreId | ''>; // timbre gravado: fica com o herói quando a peça muda
 }
+
+export type TimbreId = 'repique' | 'marcato' | 'dedilhado' | 'abafador' | 'folego' | 'compasso' | 'troco' | 'gorjeta' | 'canto';
+
+/** Trio de relíquias com nome e um bônus só dele. */
+export type AcordeId = 'vigilia' | 'festaMuda' | 'ronda' | 'revide' | 'quermesse' | 'contradanca' | 'serenata' | 'peNaEstrada';
 
 export type TipoMissao =
   | 'derrotarMonstros'
@@ -157,6 +163,9 @@ export interface Reliquias {
   novas: ReliquiaId[]; // ainda não olhadas na estante
   usando: ReliquiaId[]; // no máximo três
   azar: Record<string, number>; // tentativas sem achar nada, por lugar
+  feitos: Partial<Record<ReliquiaId, number>>; // quanto da proeza de cada uma já foi cumprido
+  despertas: ReliquiaId[];
+  acordes: AcordeId[]; // já descobertos
   // desta subida
   chefes: number[]; // andares de chefe que já contaram como tentativa
   toques: number; // Baqueta lascada
@@ -484,6 +493,7 @@ export interface GameState {
   construcoes: Record<ConstrucaoId, number>;
   inventario: Item[];
   fragmentos: number;
+  timbres: Record<TimbreId, number>; // cópias guardadas de cada um
   arvoreEcos: Record<NoEcoId, number>;
   partituraRefeita: boolean; // a troca grátis desta subida já foi usada
   conquistas: string[];
@@ -568,8 +578,12 @@ export type EventoJogo =
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }
   | { tipo: 'despertou'; id: EstiloId }
-  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId; dano: number }
+  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId | AcordeId; dano: number }
   | { tipo: 'reliquia'; id: ReliquiaId } // o efeito dela acabou de acontecer
+  | { tipo: 'podeDespertar'; id: ReliquiaId } // a proeza dela se completou
+  | { tipo: 'reliquiaDespertou'; id: ReliquiaId }
+  | { tipo: 'acorde'; id: AcordeId } // descoberto agora
+  | { tipo: 'timbre'; id: TimbreId; heroi?: HeroiId } // o efeito dele acabou de acontecer
   | { tipo: 'porquinho'; ouro: number }
   | { tipo: 'reliquiaAchada'; id: ReliquiaId }
   | { tipo: 'improviso'; par: [HeroiId, HeroiId]; dano: number }

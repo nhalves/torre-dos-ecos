@@ -20,7 +20,7 @@ import { CIDADES } from '../game/data/cidades';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
-import { levarReliquia, verReliquia } from '../game/reliquias';
+import { despertarReliquia, levarAcorde, levarReliquia, verReliquia } from '../game/reliquias';
 import { achadasNaRegiao, CENA_POR_ID, recolherMemoria } from '../game/memorias';
 import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
@@ -40,6 +40,8 @@ import { RARIDADES, BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_T
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
+import { gravarTimbre } from '../game/timbres';
+import { ACORDE_POR_ID } from '../game/data/acordes';
 import { bancadaAberta, fundir, type Fusao, type RaridadeFundivel } from '../game/bancada';
 import { chamarMercador, comprarChave, comprarPeca, comprarReliquia, encomendar, trocarEpicas, trocarPecaDaBanca, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
@@ -56,7 +58,7 @@ import { aceitarCanja, conviteDaCanja, terminarCanja } from '../game/canja';
 import { TOADA_POR_ID } from '../game/data/toadas';
 import { escolherToada, toadaSozinha } from '../game/toadas';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta, ToadaId } from '../game/types';
+import type { AcordeId, TimbreId, Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta, ToadaId } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import { CENA_DA_VOLTA } from '../game/data/cenas-estrada';
@@ -184,6 +186,9 @@ interface StoreJogo {
   olharReliquia: (id: ReliquiaId | null) => void;
   verReliquia: (id: ReliquiaId) => void;
   levarReliquia: (id: ReliquiaId, sai?: ReliquiaId) => void;
+  despertarReliquia: (id: ReliquiaId) => void;
+  levarAcorde: (id: AcordeId) => void;
+  gravarTimbre: (heroi: HeroiId, id: TimbreId) => void;
   portaEscolhida: Slot | null;
   escolherPorta: (porta: Slot) => void;
   resultadoCamara: ResultadoDeCamara | null;
@@ -537,8 +542,32 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     const depois = levarReliquia(antes, id, sai);
     if (depois === antes) return;
+    const [novo] = depois.reliquias.acordes.slice(antes.reliquias.acordes.length);
+    if (!novo) emitir({ tipo: 'compra' });
+    aplicar(depois, novo ? [{ tipo: 'acorde', id: novo }] : []);
+    get().salvar();
+  },
+  despertarReliquia: (id) => {
+    const antes = get().estado;
+    const depois = despertarReliquia(antes, id);
+    if (depois === antes) return;
+    vibrarSeLigado([40, 60, 160]);
+    aplicar(depois, [{ tipo: 'reliquiaDespertou', id }]);
+    get().salvar();
+  },
+  levarAcorde: (id) => {
+    const antes = get().estado;
+    const depois = levarAcorde(antes, id);
+    if (depois === antes) return;
     emitir({ tipo: 'compra' });
     aplicar(depois);
+    get().salvar();
+  },
+  gravarTimbre: (heroi, id) => {
+    const antes = get().estado;
+    const depois = gravarTimbre(antes, heroi, id);
+    if (depois === antes) return;
+    aplicar(depois, [{ tipo: 'timbre', id, heroi }]);
     get().salvar();
   },
   portaEscolhida: null,
@@ -1119,6 +1148,16 @@ function processarEventos(eventos: EventoJogo[]): void {
         else jogo.lerDepois({ tipo: 'reliquia', id: e.id });
       }, estado.combate.espera * 1000 + 100);
       useJogo.getState().salvar();
+      continue;
+    }
+    if (e.tipo === 'podeDespertar') {
+      vibrarSeLigado([30, 50, 90]);
+      avisar(`${RELIQUIA_POR_ID[e.id].nome} pode despertar: veja na estante`, 'raro', { icone: 'cofre' });
+      continue;
+    }
+    if (e.tipo === 'acorde') {
+      vibrarSeLigado([40, 40, 40, 40, 140]);
+      avisar(`Acorde descoberto: ${ACORDE_POR_ID[e.id].nome}`, 'raro', { icone: 'nota' });
       continue;
     }
     if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. ${useJogo.getState().estado.configuracoes.voltarSozinho ? 'O grupo tenta de novo já já.' : 'Fique mais forte e volte.'}`, 'ruim', { icone: 'relogio' });

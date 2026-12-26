@@ -1,4 +1,4 @@
-import { MANIA_A_CADA, MELHORIA_MAX, DOBRAS_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
+import { MANIA_A_CADA, MELHORIA_MAX, DOBRAS_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, DESPERTA_CONCHA, DESPERTA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
 import { arrumarCanja } from './canja';
 import { TOADAS } from './data/toadas';
 import { arrumarToada } from './toadas';
@@ -28,8 +28,11 @@ import { hpInimigo } from './monstros';
 import { tamanhoDaMusica } from './estrada';
 import { abrirPauta } from './pauta';
 import { ESTILOS, REFRAO_POR_ID } from './data/refroes';
-import { LUGARES, RELIQUIA_POR_ID } from './data/reliquias';
-import type { Missao, TipoMissao, Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, NoiteDeAmigo, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, VisitaMercador } from './types';
+import { ACORDES } from './data/acordes';
+import { LUGARES, RELIQUIA_POR_ID, RELIQUIAS } from './data/reliquias';
+import { timbresDo } from './data/timbres';
+import { conferirAcorde } from './reliquias';
+import type { Missao, TipoMissao, Amigo, Casa, CidadeId, DuetoId, Estrada, Expedicao, GameState, HeroiId, Item, NoiteDeAmigo, PortaId, Praca, RefraoId, ReliquiaId, SemanaJogada, TimbreId, VisitaMercador } from './types';
 
 type Obj = Record<string, unknown>;
 
@@ -215,7 +218,8 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
     if (chave === 'meus') return refroesValidos(fonte).slice(0, REFROES_POR_SUBIDA + 1 + PORTA_REFROES_MAX);
     if (chave === 'oferta' && !fonte.some(portaValida)) return refroesValidos(fonte).slice(0, 3);
     if (chave === 'conhecidos') return refroesValidos(fonte);
-    if (chave === 'achadas' || chave === 'novas' || chave === 'usando') return reliquiasValidas(fonte);
+    if (chave === 'achadas' || chave === 'novas' || chave === 'usando' || chave === 'despertas') return reliquiasValidas(fonte);
+    if (chave === 'acordes') return ACORDES.map((a) => a.id).filter((id) => fonte.includes(id));
     if (chave === 'chefes') return [...new Set(fonte)].filter((n) => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= ANDAR_SAVE_MAX).slice(0, LISTA_SAVE_MAX);
     if (chave === 'pautas') return (padrao as Casa[][]).map((p, i) => pautaValida(fonte[i]) ?? p);
     if (chave === 'tocando' || chave === 'daCidade') return pautaValida(fonte) ?? [];
@@ -239,6 +243,7 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   if (chave === 'estrada') return estradaValida(fonte);
   if (chave === 'praca') return pracaValida(fonte);
   if (chave === 'azar') return ehObjeto(fonte) ? Object.fromEntries(LUGARES.map((l) => [l.id, fonte[l.id]]).filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n > 0)) : {};
+  if (chave === 'feitos') return ehObjeto(fonte) ? Object.fromEntries(RELIQUIAS.map((r) => [r.id, fonte[r.id], r.alvo] as const).filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n > 0).map(([id, n, alvo]) => [id, Math.min(alvo, n as number)])) : {};
   if (ehObjeto(padrao)) {
     const fonteObj = ehObjeto(fonte) ? fonte : {};
     const r: Obj = {};
@@ -328,6 +333,8 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   31: (s) => s,
   // v33: encomenda, chamadas e trocas da mercadora (só campos novos)
   32: (s) => s,
+  // v34: timbres, relíquias despertas e acordes (só campos novos). O timbre de cada peça sai do número dela.
+  33: (s) => s,
 };
 
 export function migrar(dados: Obj): Obj {
@@ -442,8 +449,11 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     const rel = estado.reliquias;
     rel.novas = rel.novas.filter((id) => rel.achadas.includes(id));
     rel.usando = rel.usando.filter((id) => rel.achadas.includes(id)).slice(0, RELIQUIAS_NA_MOCHILA);
-    rel.ferida = Math.min(RELIQUIA_CONCHA, rel.ferida);
-    rel.coro = Math.min(RELIQUIA_TERCO_MAX_S, rel.coro);
+    rel.despertas = rel.despertas.filter((id) => rel.achadas.includes(id));
+    // quem já levava um trio com nome encontra o acorde descoberto
+    conferirAcorde(estado);
+    rel.ferida = Math.min(DESPERTA_CONCHA, rel.ferida);
+    rel.coro = Math.min(DESPERTA_TERCO_MAX_S, rel.coro);
     estado.duetos = estado.duetos.slice(0, vagasDeDueto(estado));
     if (estado.combate.tempo >= 2 * TEMPO_FASE_S) estado.combate.tempo = 0;
     if (estado.combate.mare >= 2 * MARE_FASE_S) estado.combate.mare = 0;
@@ -452,6 +462,11 @@ export function desserializar(texto: string | null, agora: number = Date.now()):
     estado.mercador.chamadas = dobras(estado.mercador.chamadas);
     if (!['arma', 'armadura', 'amuleto'].includes(estado.mercador.encomenda)) estado.mercador.encomenda = '';
     estado.combate.oferenda = Math.floor(estado.combate.oferenda);
+    for (const id of Object.keys(estado.timbres) as TimbreId[]) estado.timbres[id] = Math.min(1e9, Math.floor(estado.timbres[id]));
+    for (const id of IDS_HEROIS) {
+      const { gravados } = estado.herois[id];
+      for (const slot of ['arma', 'armadura', 'amuleto'] as const) if (!timbresDo(slot).some((x) => x.id === gravados[slot])) gravados[slot] = '';
+    }
     separarPecas(estado);
     estado.andarAtual = Math.floor(estado.andarAtual);
     estado.andarMax = Math.floor(estado.andarMax);

@@ -8,6 +8,7 @@ import { podeComprarNo } from '../game/partitura';
 import { alguemVestido, licoesLigadas } from '../game/licoes';
 import { temMetalParaComprar } from '../game/metal';
 import { boaHoraDoSino } from '../game/horaDoSino';
+import { precoDeDespertar, prontaParaDespertar } from '../game/reliquias';
 import { useEstado, useJogo, type Aba } from '../store/jogo';
 import { Icone } from './Icone';
 
@@ -32,7 +33,7 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   const itensNovos = useEstado((s) => s.inventario.some((i) => i.novo));
   // na primeira subida, a lição já traz a peça para a luta
   const semVestir = useEstado((s) => licoesLigadas(s) && !alguemVestido(s));
-  const reliquiaNova = useEstado((s) => s.reliquias.novas.length > 0);
+  const reliquiaNova = useEstado((s) => s.reliquias.novas.length > 0 || (s.fragmentos >= precoDeDespertar(s) && s.reliquias.achadas.some((id) => prontaParaDespertar(s, id))));
   const sinoPronto = useEstado((s) => temMetalParaComprar(s) || NOS_ECO.some((n) => podeComprarNo(s, n.id)));
   const boaHora = useEstado(boaHoraDoSino);
   const faltaDueto = useEstado(podeEscolherDueto);

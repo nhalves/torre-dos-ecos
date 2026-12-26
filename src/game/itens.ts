@@ -19,7 +19,8 @@ import {
 import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
-import { temReliquia } from './reliquias';
+import { desperta, temReliquia } from './reliquias';
+import { guardarTimbre } from './timbres';
 import { bonusVila, multFragmentos } from './vila';
 import type { EventoJogo, GameState, HeroiEstado, HeroiId, Item, Raridade, Slot } from './types';
 
@@ -113,7 +114,7 @@ function tirarMaisFraca(s: GameState): void {
     .sort((a, b) => RARIDADES.indexOf(a.raridade) - RARIDADES.indexOf(b.raridade) || efeitoItem(a) - efeitoItem(b));
   if (!pior) return;
   s.inventario.splice(s.inventario.indexOf(pior), 1);
-  s.fragmentos += fragmentosDoItem(s, pior);
+  virarFragmentos(s, pior);
 }
 
 /**
@@ -129,7 +130,7 @@ export function receberItem(s: GameState, item: Item, eventos: EventoJogo[], gua
     s.inventario.push(item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: false });
   } else if (cheia || (!guardar && descartavel(s, item))) {
-    s.fragmentos += fragmentosDoItem(s, item);
+    virarFragmentos(s, item);
     eventos.push({ tipo: 'drop', item, desmontadoAuto: true });
   } else {
     s.inventario.push(item);
@@ -140,7 +141,7 @@ export function receberItem(s: GameState, item: Item, eventos: EventoJogo[], gua
 export function tentarDrop(s: GameState, chefe: boolean, rng: Rng, eventos: EventoJogo[]): void {
   if (rng() >= chanceDrop(s, chefe)) return;
   const raridade = sortearRaridade(chefe, rng);
-  receberItem(s, gerarItem(s, s.andarAtual, chefe, rng, chefe && temReliquia(s, 'pedra') && raridade !== 'lendario' ? 'epico' : raridade), eventos);
+  receberItem(s, gerarItem(s, chefe && desperta(s, 'pedra') ? Math.max(s.andarAtual, s.estatisticas.andarMaxHistorico) : s.andarAtual, chefe, rng, chefe && temReliquia(s, 'pedra') && raridade !== 'lendario' ? 'epico' : raridade), eventos);
 }
 
 // ---------- Ações da mochila ----------
@@ -189,19 +190,25 @@ export function fragmentosDoItem(s: GameState, item: Item): number {
   return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * (1 + item.andar / DIVISOR_ANDAR_ITEM) * multFragmentos(s)) + Math.floor(investido(item) / 2);
 }
 
+/** A peça vai embora: ficam os fragmentos e o timbre (rascunho mutável). */
+function virarFragmentos(s: GameState, item: Item): void {
+  s.fragmentos += fragmentosDoItem(s, item);
+  guardarTimbre(s, item);
+}
+
 export function desmontar(estado: GameState, itemId: string): GameState {
   const idx = estado.inventario.findIndex((x) => x.id === itemId);
   if (idx < 0) return estado;
   const s = clonarEstado(estado);
   const [item] = s.inventario.splice(idx, 1);
-  s.fragmentos += fragmentosDoItem(s, item);
+  virarFragmentos(s, item);
   return s;
 }
 
 export function desmontarRaridade(estado: GameState, raridade: Raridade): GameState {
   if (!estado.inventario.some((i) => i.raridade === raridade)) return estado;
   const s = clonarEstado(estado);
-  for (const i of s.inventario) if (i.raridade === raridade) s.fragmentos += fragmentosDoItem(s, i);
+  for (const i of s.inventario) if (i.raridade === raridade) virarFragmentos(s, i);
   s.inventario = s.inventario.filter((i) => i.raridade !== raridade);
   return s;
 }

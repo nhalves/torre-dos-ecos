@@ -2,6 +2,15 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+## 8.2 · Cada peça tem um som
+Peças raras ganharam efeito próprio, e as relíquias agora evoluem.
+
+- **Timbres:** a partir do andar 58, toda peça Épica ou Lendária faz algo além do número: habilidade que volta na hora, golpe de chefe que falha, fragmentos a cada chefe. São nove, e as peças que você já tem também contam.
+- **Guarde e grave:** desmontar ou fundir uma peça guarda o timbre dela. Cópias sobem o grau, e você grava o que quiser em cada herói, por fragmentos. A gravação fica com o herói quando ele troca de peça.
+- **Relíquias que despertam:** cada uma das 24 tem uma proeza para cumprir com o grupo levando. Depois, por fragmentos, ela desperta e fica mais forte para sempre.
+- **Estante viva:** relíquia desperta que fica em casa soma 5% ao dano do grupo.
+- **Acordes:** oito trios de relíquias soam juntos e dão um bônus só deles. A estante traz uma pista de cada um, e os descobertos voltam para a mochila em um toque.
+
 ## 8.1 · Nada se perde
 Peça velha agora tem para onde ir, e a Quitéria trabalha por encomenda.
 
