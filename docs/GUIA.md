@@ -35,9 +35,11 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Nível 10 de um herói | A habilidade dele |
 | Andar 3 | Monstros com manias |
 | Andar 8 | Primeira proeza |
+| Andar 12 | Canjas, para tocar junto com um herói |
 | Andar 18 | Primeiro refrão |
 | Andar 26 | Primeiro dueto |
 | Andar 30 | Grande Sino, e gastar ouro sozinho depois da primeira badalada |
+| Depois do primeiro Sino | Toadas, o ritmo de cada subida |
 | Andar 32 | Expedições, na Vila |
 | Andar 40 | Relíquias, com os chefes |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
@@ -120,6 +122,29 @@ São quatro estilos com seis cartas cada um. **Três do mesmo estilo despertam u
 | Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 12 vezes mais |
 
 Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota os refrões que você já levou.
+
+## Toadas
+
+Depois do primeiro Sino, cada subida tem um ritmo. A torre põe três cartas na mesa, e a que você escolher muda **a música e uma regra da luta** até o próximo Sino. O botão **Ouvir** toca a batida antes de você decidir.
+
+| Toada | O que dá | O que cobra |
+|---|---|---|
+| Valsa | O anel fecha mais vezes. A cada 3 acertos seguidos, o grupo inteiro bate | O grupo causa 10% menos dano |
+| Frevo | 50% mais dano em monstros comuns | O relógio dos chefes tem 6 s a menos |
+| Maracatu | Cada habilidade atordoa e dá um golpe do grupo | As habilidades demoram 25% mais para voltar |
+| Ciranda | 35% mais dano depois de 5 s sem você tocar no monstro | Seus toques causam metade do dano |
+| Baião | De 5 em 5 monstros, um vem dourado | O grupo causa 10% menos dano |
+| Choro | As canjas vêm duas vezes mais e rendem o dobro | Não ajuda quem deixa a canja passar |
+
+A toada da subida anterior nunca volta logo em seguida. Suba até perto do recorde antes de tocar o Sino e o grupo ganha uma marca de **domínio** naquela toada: +2% de dano para sempre, até cinco marcas em cada uma.
+
+Não quer escolher? Ligue **O grupo escolhe sozinho**, na mesma tela. Ela fica na aba Sino.
+
+## Canjas
+
+A partir do andar 12, de vez em quando um herói aparece na beira da luta e convida para uma canja. Toque nele: a luta para, e as notas descem por três cordas no compasso da música. **Toque em cada corda quando a nota chegar.** No teclado, são J, K e L.
+
+Uma frase bem tocada paga ouro e deixa o grupo com até 50% mais dano por 30 segundos. Com duas notas acesas ou mais no fim, sobe a sua afinidade com aquele herói, que vale dano para sempre. Deixar o convite passar ou errar tudo não tira nada.
 
 ## Os heróis
 
@@ -425,7 +450,7 @@ A cada toque, alguém lá em cima comenta a subida. O que ela diz muda com a his
 
 | Volta ao começo | Fica com você |
 |---|---|
-| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, relíquias, classes, duetos e conquistas |
+| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, relíquias, classes, duetos, domínio das toadas, afinidade das canjas e conquistas |
 
 Cada Eco já ganho aumenta dano e ouro, **mesmo depois de gasto**. Pode gastar sem medo.
 
@@ -534,6 +559,8 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | P | Câmaras de equipamento |
 | N | Mercadora |
 | R | Refrões |
+| Y | Toadas |
+| 0 | Dar canja. Nela, J, K e L tocam as cordas |
 | G | Relíquias |
 | T | Sua música |
 | I | A estrada. Durante a noite, Espaço bate palma |
@@ -552,6 +579,9 @@ Suba os heróis, equipe os melhores itens e guarde uma habilidade para interromp
 
 **Dá para jogar sem som?**
 Dá. O anel segue no mesmo andamento com a música desligada.
+
+**O anel fecha antes da batida no meu fone sem fio.**
+Fone sem fio atrasa o som. Em Configurações, **Ajustar para fone sem fio** pede oito toques junto com a batida e acerta a diferença. Vale só para aquele aparelho.
 
 **O jogo está pesado ou esquentando o celular.**
 Em Configurações, mude os efeitos visuais para **Leve**.

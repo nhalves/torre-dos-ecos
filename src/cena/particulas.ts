@@ -85,6 +85,7 @@ export class Particulas {
   private lista: P[] = [];
   private tracos: Traco[] = [];
   private parado = 0;
+  private limpa = false;
   private brilhos = new Map<string, HTMLCanvasElement>();
   private ctx: CanvasRenderingContext2D | null;
   private w = 0;
@@ -102,6 +103,7 @@ export class Particulas {
     this.h = h;
     this.canvas.width = Math.max(1, Math.round(w * dpr));
     this.canvas.height = Math.max(1, Math.round(h * dpr));
+    this.limpa = false;
     this.ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -278,6 +280,9 @@ export class Particulas {
       this.parado -= dt;
       return;
     }
+    const nada = this.leve && this.lista.length === 0 && this.tracos.length === 0;
+    if (nada && this.limpa) return;
+    this.limpa = nada;
     g.clearRect(0, 0, this.w, this.h);
     if (!this.leve) this.soprarClima();
     g.globalCompositeOperation = 'lighter';

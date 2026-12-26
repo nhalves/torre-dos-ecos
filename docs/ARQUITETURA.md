@@ -40,7 +40,7 @@ flowchart LR
 | `src/screens/` | Abas e painéis: Heróis, Vila, Mochila, relíquias, Sino, câmaras, mercadora, praça, mapa, Diário, estrada e a noite na cidade |
 | `src/praca/` | O que sai da praça: mensagem com o código, link de amigo, datas da semana e desenho do cartão |
 | `src/components/` | Peças reaproveitadas: painel, topo, abas, avisos |
-| `src/audio/` | Instrumentos, trilha de cada região e o relógio do compasso |
+| `src/audio/` | Instrumentos, trilha de cada região, batida de cada toada (`batidas.ts`) e o relógio do compasso |
 | `src/assets/arte/` | Imagens geradas pelos scripts. Não editar à mão |
 | `scripts/` | Geradores de arte, de ícones e da versão em um arquivo só |
 | `docs/imagens/` | Capturas usadas na documentação. Não entram no jogo |
@@ -55,6 +55,12 @@ flowchart LR
 Ausências de 60 segundos ou mais passam por `calcularGanhosOffline`, em vez de simular segundo por segundo.
 
 O anel do compasso segue `src/audio/relogio.ts`. A trilha acerta esse relógio enquanto toca, e sem som ele continua sozinho no mesmo andamento.
+
+**Som.** `mesa.ts` monta o caminho do som (instrumentos de cada lado, eco, compressor e teto) e aceita um `OfflineAudioContext`, para medir volumes sem tocar. `harmonia.ts` diz o acorde que está soando: em `som.ts`, `vidro`, `marimba` e `viola` passam por ele e caem sempre na escala da região. Música e andamento novos esperam o anel fechar. Com os dois volumes em zero o áudio fica suspenso. O atraso de fone sem fio (`atraso.ts`) fica no `localStorage`, em `torre-dos-ecos:atraso-som`, porque é do aparelho e não do progresso.
+
+**Fluidez.** O anel é uma animação do navegador, e o código só confere a hora dela; escrever o tamanho a cada quadro o fazia engasgar junto com a luta. `clonarEstado` roda dez vezes por segundo e só copia dados simples: nada de `Date`, `Map` ou classe no estado. Lista comprida na tela pede `memo` comparando os campos, porque o estado é refeito a cada passo.
+
+**Abertura.** O `vite.config.ts` avisa na página que o jogo vem a seguir (`adiantarJogo`), e ele baixa enquanto a pessoa escolhe o idioma.
 
 ## Torre da semana
 
@@ -81,6 +87,7 @@ Fica no `localStorage`, gravado a cada 10 s, ao trocar de aba e ao fechar. Com a
 | `torre-dos-ecos-save-corrompido` | Um save que não deu para ler, ou que quebrou a tela |
 | `torre-dos-ecos:aba` | Qual aba está com o jogo |
 | `torre-dos-ecos:aparelho` | Texto maior, tela acesa e quantidade por compra. É do aparelho e não vai no save |
+| `torre-dos-ecos:atraso-som` | O atraso do fone sem fio, medido em Configurações. Também é do aparelho |
 | `torre-dos-ecos-save-antes-de-importar` | O progresso que a última troca (importar, voltar a uma cópia ou apagar) substituiu |
 
 Ao abrir, o save passa pelas migrações e é mesclado sobre um estado inicial. Campo que falta ganha o valor padrão, e número inválido é descartado. Um save de versão mais nova que o jogo é recusado, sem ser alterado.

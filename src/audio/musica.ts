@@ -1,5 +1,6 @@
 import type { HeroiId, ToadaId } from '../game/types';
 import { BATIDAS } from './batidas';
+import { notaDoGrau, type Harmonia } from './harmonia';
 import { badalada, bigorna, coro, freq, gota, marimba, orgao, sopro, tambor, trombeta, viola, vidro } from './instrumentos';
 
 /**
@@ -218,19 +219,30 @@ export function segundosPorPasso(m: EstadoMusical): number {
 /** Quantos passos o anel tem: na Valsa ele fecha a cada tempo. */
 export const passosDoAnel = (m: EstadoMusical): 4 | 8 => (m.toada ? BATIDAS[m.toada].anel : 8);
 
-const passosDoCompasso = (m: EstadoMusical): number => (m.toada ? BATIDAS[m.toada].compasso : PASSOS_COMPASSO);
+export const passosDoCompasso = (m: EstadoMusical): number => (m.toada ? BATIDAS[m.toada].compasso : PASSOS_COMPASSO);
 
-/** A nota de um grau sobre o acorde que soa neste passo. */
-function notaDoPasso(m: EstadoMusical, passo: number, grau: number, oitava = 0): number {
+/** O acorde que a trilha toca neste passo. */
+export function harmoniaDaRegiao(m: EstadoMusical, passo: number): Harmonia {
   const a = ARRANJOS[m.regiao] ?? ARRANJOS[0];
   const ciclo = passosDoCompasso(m) * 4;
   const parteB = Math.floor(passo / ciclo) % 4 >= 2; // A A B B
-  const g = a.acordes[parteB ? 1 : 0][Math.floor((passo % ciclo) / passosDoCompasso(m))] + grau;
-  return a.tom + 12 * (Math.floor(g / 7) + oitava) + a.escala[((g % 7) + 7) % 7];
+  return { tom: a.tom, escala: a.escala, grau: a.acordes[parteB ? 1 : 0][Math.floor((passo % ciclo) / passosDoCompasso(m))] };
 }
 
-/** As três alturas das faixas da canja: sempre dentro do acorde, para qualquer frase soar bem. */
-export const notaDaFaixa = (m: EstadoMusical, passo: number, faixa: number): number => notaDoPasso(m, Math.max(0, passo), [0, 4, 7][faixa] ?? 0);
+/** O que a luta acrescenta à música, em qualquer região: a sequência no anel enche o ritmo, e o chefe quase vencido acelera o tambor. */
+export interface Embalo {
+  sequencia: number;
+  chefeNoFim: boolean;
+}
+export const EMBALO_CHOCALHO = 4;
+export const EMBALO_PALMAS = 8;
+
+/** `p` é o passo dentro do compasso. */
+export function agendarEmbalo(ctx: BaseAudioContext, c: Canais, e: Embalo, p: number, t: number): void {
+  if (e.sequencia >= EMBALO_CHOCALHO && p % 2 === 0) sopro(ctx, c.fundo, t, p % 4 === 2 ? 0.11 : 0.05, 0.05, 7200, 5200, 'highpass');
+  if (e.sequencia >= EMBALO_PALMAS && p % 8 === 4) for (const [q, v] of [[0, 0.16], [0.012, 0.13], [0.026, 0.2]]) sopro(ctx, c.fundo, t + q, v, 0.07, 1700, 1100);
+  if (e.chefeNoFim && p % 2 === 0) tambor(ctx, c.fundo, t, p % 8 === 6 ? 0.42 : 0.2 + p * 0.008, 104);
+}
 
 /** Agenda as notas de um passo da trilha. */
 export function agendarPasso(ctx: BaseAudioContext, c: Canais, m: EstadoMusical, passo: number, t: number): void {
@@ -242,7 +254,8 @@ export function agendarPasso(ctx: BaseAudioContext, c: Canais, m: EstadoMusical,
   // em três tempos, cada compasso da região perde o último quarto
   const noCiclo = Math.floor(cicloReal / compasso) * PASSOS_COMPASSO + noCompasso;
   const parteB = Math.floor(passo / (compasso * 4)) % 4 >= 2; // A A B B
-  const nota = (grau: number, oitava = 0) => notaDoPasso(m, passo, grau, oitava);
+  const h = harmoniaDaRegiao(m, passo);
+  const nota = (grau: number, oitava = 0) => notaDoGrau(h, grau) + 12 * oitava;
   const dp = segundosPorPasso(m);
 
   // fundo: um grave longo por compasso, sempre presente, e a cor do lugar

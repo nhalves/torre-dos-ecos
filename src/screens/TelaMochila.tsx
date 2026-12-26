@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Alternar } from '../components/Alternar';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
@@ -12,7 +12,7 @@ import { equiparMelhores } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
 import { calcularDPS } from '../game/herois';
 import { diferencaAoEquipar, efeitoItem, fragmentosDoItem, multOuroAmuletos } from '../game/itens';
-import type { DesmontarAuto, Slot } from '../game/types';
+import type { DesmontarAuto, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, PainelItem } from './itemUi';
 import { EntradaReliquias } from './Reliquias';
@@ -30,6 +30,21 @@ const AUTO: { valor: DesmontarAuto; rotulo: string }[] = [
   { valor: 'comum', rotulo: 'Comuns' },
   { valor: 'incomum', rotulo: 'Até Incomuns' },
 ];
+
+/** O estado é refeito dez vezes por segundo, e a mochila pode ter centenas de peças: só se redesenha a que mudou. */
+const Peca = memo(
+  function Peca({ i, melhora, abrir }: { i: Item; melhora: boolean; abrir: (id: string) => void }) {
+    return (
+      <button className={`item r-${i.raridade}`} onClick={() => abrir(i.id)} aria-label={`${nomeDaPeca(i.nome)}, ${NOMES_RARIDADE[i.raridade]}, ${efeitoCurto(i)}`}>
+        <FiguraItem item={i} />
+        <span className="item-valor">+{formatarPercentual(efeitoItem(i))}</span>
+        {i.melhoria > 0 && <span className="item-melhoria">+{i.melhoria}</span>}
+        {i.novo ? <span className="item-novo">novo</span> : melhora && <span className="selo-melhor"><Icone nome="subir" tam={14} rotulo="Melhora alguém do grupo" /></span>}
+      </button>
+    );
+  },
+  (a, b) => a.melhora === b.melhora && a.i.id === b.i.id && a.i.melhoria === b.i.melhoria && a.i.novo === b.i.novo,
+);
 
 export function TelaMochila() {
   const fmt = useFormato();
@@ -92,17 +107,9 @@ export function TelaMochila() {
         <p className="vazio">{inventario.length === 0 ? 'Mochila vazia. Monstros deixam peças de vez em quando, e chefes sempre deixam uma.' : 'Nada deste tipo por enquanto.'}</p>
       ) : (
         <div className="grade-itens">
-          {itens.map((i) => {
-            const melhora = usaveis.some((h) => diferencaAoEquipar(estado, i, h.id) > 0.0005);
-            return (
-              <button key={i.id} className={`item r-${i.raridade}`} onClick={() => setAberto(i.id)} aria-label={`${nomeDaPeca(i.nome)}, ${NOMES_RARIDADE[i.raridade]}, ${efeitoCurto(i)}`}>
-                <FiguraItem item={i} />
-                <span className="item-valor">+{formatarPercentual(efeitoItem(i))}</span>
-                {i.melhoria > 0 && <span className="item-melhoria">+{i.melhoria}</span>}
-                {i.novo ? <span className="item-novo">novo</span> : melhora && <span className="selo-melhor"><Icone nome="subir" tam={14} rotulo="Melhora alguém do grupo" /></span>}
-              </button>
-            );
-          })}
+          {itens.map((i) => (
+            <Peca key={i.id} i={i} melhora={usaveis.some((h) => diferencaAoEquipar(estado, i, h.id) > 0.0005)} abrir={setAberto} />
+          ))}
         </div>
       )}
 

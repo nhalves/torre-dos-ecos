@@ -34,7 +34,7 @@ export const ATALHOS: [string, string][] = [
   ['R', 'Abrir os refrões'],
   ['T', 'Abrir sua música'],
   ['Y', 'Abrir as toadas'],
-  ['U', 'Dar canja'],
+  ['0', 'Dar canja'],
   ['J, K, L, na canja', 'Tocar as cordas'],
   ['O', 'Abrir as encruzilhadas'],
   ['Setas ← e →', 'Escolher a porta da encruzilhada'],
@@ -120,7 +120,7 @@ export function useAtalhos(): void {
         if (estradaAberta(jogo.estado)) jogo.abrirPainel('estrada');
       } else if (tecla === 'Y') {
         if (toadasAbertas(jogo.estado)) jogo.abrirPainel('toadas');
-      } else if (tecla === 'U') useCanja.getState().comecar();
+      } else if (tecla === '0') useCanja.getState().comecar();
       else if (tecla === 'D') jogo.abrirPainel('diario');
     };
     window.addEventListener('keydown', aoTeclar);

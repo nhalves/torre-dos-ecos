@@ -6,6 +6,8 @@ import { TOADAS } from './data/toadas';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo, recargaDaHabilidade } from './habilidades';
 import { calcularDPS, tempoChefe } from './herois';
+import { calcularGanhosOffline } from './offline';
+import { criarTentativa, guardarTentativa } from './semana';
 import { prestigiar } from './prestigio';
 import { tick } from './tick';
 import { arrumarToada, escolherToada, multDominio, toadaAgora, toadaSozinha } from './toadas';
@@ -122,6 +124,27 @@ describe('cada regra', () => {
     }
     expect(ordem.filter(Boolean)).toHaveLength(2);
     expect(ordem[BAIAO_A_CADA - 1]).toBe(true);
+  });
+});
+
+describe('onde ela não entra', () => {
+  it('na ausência, nem a toada nem o embalo da canja contam', () => {
+    const ganhos = (s: GameState) => calcularGanhosOffline(s, 3600, meio).total;
+    const sem = ganhos(subida());
+    for (const { id } of TOADAS) expect(ganhos(subida(id)), id).toBe(sem);
+    const embalado = subida();
+    Object.assign(embalado.canja, { embalo: 30, forca: 0.5 });
+    expect(ganhos(embalado)).toBe(sem);
+  });
+
+  it('a torre da semana corre sem toada nem canja, e a da subida volta depois', () => {
+    const s = subida('frevo', 120);
+    let t = criarTentativa(s, 2973, 0);
+    for (let i = 0; i < 300; i++) t = tick(t, 1, meio).estado;
+    expect(toadaAgora(t)).toBe('');
+    expect(t.toada.mesa).toEqual([]);
+    expect(t.canja.convite).toBe(0);
+    expect(guardarTentativa(s, t, meio).estado).toMatchObject({ toada: s.toada, canja: s.canja });
   });
 });
 
