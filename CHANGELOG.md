@@ -2,6 +2,8 @@
 
 O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
+[English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
+
 ## 8.2 · Cada peça tem um som
 Peças raras ganharam efeito próprio, e as relíquias agora evoluem.
 

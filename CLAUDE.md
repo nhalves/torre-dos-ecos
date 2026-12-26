@@ -18,7 +18,7 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 - `src/components/` e `src/screens/` — interface
 - `src/audio/` — trilha e efeitos sintetizados, relógio do compasso
 - `src/assets/arte/` — imagens geradas por `scripts/gerar-arte.cjs`; não editar à mão
-- `docs/GUIA.md`, `CHANGELOG.md` e `README.md` (com `README.en.md` e `README.es.md`) — documentação de quem joga e visita; os três READMEs mudam juntos
+- `docs/GUIA.md`, `CHANGELOG.md` e `README.md` — documentação de quem joga e visita, cada um com a versão `.en.md` e `.es.md` ao lado; as três línguas mudam juntas, com os nomes de `idiomas/en.json` e `idiomas/es.json`
 - Testes ao lado dos arquivos de `src/game` (`*.test.ts`)
 
 ## Regras de código
@@ -32,7 +32,7 @@ Jogo idle/incremental web. As regras do jogo estão em `docs/GDD.md` (fonte da v
 
 ## Fluxo de trabalho
 - As fases e versões de `docs/PLANO.md` até a 8.2 estão concluídas. Uma versão nova entra lá como mais uma linha.
-- Ao terminar cada versão: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`Versão X.Y: descrição`), marcar no PLANO.md e atualizar `VERSAO_JOGO`, `CHANGELOG.md`, `docs/GDD.md` e `docs/GUIA.md`.
+- Ao terminar cada versão: rodar `npm run build` e `npm test`, corrigir erros, fazer um commit (`Versão X.Y: descrição`), marcar no PLANO.md e atualizar `VERSAO_JOGO`, `CHANGELOG.md`, `docs/GDD.md` e `docs/GUIA.md`, com o CHANGELOG e o guia também em inglês e espanhol.
 - Antes de começar, reler as seções do GDD que a mudança toca.
 - Push na `main` publica o jogo.
 - Se uma regra do GDD estiver ambígua, escolher a opção mais simples, seguir em frente e anotar a decisão em `docs/DECISOES.md`.

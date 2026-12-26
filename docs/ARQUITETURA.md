@@ -155,7 +155,7 @@ Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub 
 
 **Imagem do link.** `public/capa.jpg` (1200 × 630) aparece quando o endereço é compartilhado. As etiquetas ficam no `index.html`.
 
-Ao lançar uma versão, atualize também `VERSAO_JOGO` em `src/screens/mais/PainelConfiguracoes.tsx`, o [CHANGELOG](../CHANGELOG.md) e, se alguma regra mudou, o [GDD](GDD.md).
+Ao lançar uma versão, atualize também `VERSAO_JOGO` em `src/screens/mais/PainelConfiguracoes.tsx`, o [CHANGELOG](../CHANGELOG.md) e, se alguma regra mudou, o [GDD](GDD.md) e o [guia](GUIA.md). O CHANGELOG, o guia e o README têm versões `.en.md` e `.es.md`, que mudam junto.
 
 ## Idiomas
 

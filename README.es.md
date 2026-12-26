@@ -15,7 +15,7 @@ También en [itch.io](https://nhalves.itch.io/belfry-of-echoes), con progreso se
 
 Gratis, sin registro, sin anuncios. En español, inglés y portugués. Funciona en el celular y en la computadora.
 
-[Português](README.md) · [English](README.en.md) · [Avisar de un problema](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Seguridad](SECURITY.md#español)
+[Português](README.md) · [English](README.en.md) · [Guía del jugador](docs/GUIA.es.md) · [Novedades](CHANGELOG.es.md) · [Avisar de un problema](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Seguridad](SECURITY.md#español)
 
 </div>
 
@@ -45,7 +45,7 @@ Bruna sube primero. Allá arriba, alguien ya sabe su nombre.
 2. Gasta el oro en el botón dorado **Mejor compra**, que siempre señala lo que más rinde. Después de la primera Campana, el grupo puede comprar solo.
 3. En el piso 10, vence al Rey Sapo antes de que se acabe el tiempo. En el 30, toca la Campana.
 
-Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Campana. Si ya conoces el género, toca **Ya sé jugar**.
+Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Campana. Si ya conoces el género, toca **Ya sé jugar**. La [guía del jugador](docs/GUIA.es.md) explica cada sistema.
 
 ## Qué hay en la torre
 
@@ -124,7 +124,7 @@ npm run dev
 
 Hecho con React, TypeScript, Zustand y Vite. Los personajes y escenarios se dibujan con código, y el navegador toca la música en vivo, sin archivos de audio. El juego se hace con ayuda de IA (Claude).
 
-El resto de la documentación está en portugués: [guía del jugador](docs/GUIA.md), [novedades](CHANGELOG.md), [reglas del juego](docs/GDD.md) y [arquitectura](docs/ARQUITETURA.md).
+La [guía del jugador](docs/GUIA.es.md) explica cada sistema, y las [novedades](CHANGELOG.es.md) cuentan qué cambió en cada versión. Los documentos para quien programa están en portugués: [reglas del juego](docs/GDD.md) y [arquitectura](docs/ARQUITETURA.md).
 
 ## Hacer tu propia copia
 

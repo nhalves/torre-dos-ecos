@@ -2,16 +2,22 @@
 
 Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e as fórmulas estão nas [regras do jogo](GDD.md).
 
-**[▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)** · [Voltar ao início](../README.md)
+**[▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)** · [Voltar ao início](../README.md) · [English](GUIA.en.md) · [Español](GUIA.es.md)
 
 - [Primeiros minutos](#primeiros-minutos)
 - [Quando cada coisa abre](#quando-cada-coisa-abre)
 - [A luta](#a-luta)
+- [Refrões](#refrões)
+- [Toadas](#toadas)
+- [Canjas](#canjas)
 - [Os heróis](#os-heróis)
 - [As regiões](#as-regiões)
+- [Encruzilhadas](#encruzilhadas)
 - [Sua música](#sua-música)
 - [Equipamentos](#equipamentos)
+- [Relíquias](#relíquias)
 - [A Vila](#a-vila)
+- [A praça](#a-praça)
 - [O Grande Sino](#o-grande-sino)
 - [Classes](#classes)
 - [Com o jogo fechado](#com-o-jogo-fechado)
@@ -496,7 +502,7 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
-**Entrar direto.** Com recorde acima do andar 300, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
+**Entrar direto.** Com recorde acima do andar 225, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
 
 ## Classes
 

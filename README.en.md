@@ -15,7 +15,7 @@ Also on [itch.io](https://nhalves.itch.io/belfry-of-echoes), with separate progr
 
 Free, no sign-up, no ads. In English, Portuguese and Spanish. Works on phones and computers.
 
-[Português](README.md) · [Español](README.es.md) · [Report a problem](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Security](SECURITY.md#english)
+[Português](README.md) · [Español](README.es.md) · [Player's guide](docs/GUIA.en.md) · [What's new](CHANGELOG.en.md) · [Report a problem](https://github.com/nhalves/torre-dos-ecos/issues/new/choose) · [Security](SECURITY.md#english)
 
 </div>
 
@@ -45,7 +45,7 @@ Bruna climbs first. Up there, someone already knows her name.
 2. Spend your gold on the golden **Best buy** button, which always points to what pays off most. After the first Bell, your party can buy on its own.
 3. On floor 10, beat the Toad King before time runs out. On floor 30, ring the Bell.
 
-Short lessons inside the fight show the rest up to the first Bell. If you know the genre, tap **I know how to play**.
+Short lessons inside the fight show the rest up to the first Bell. If you know the genre, tap **I know how to play**. The [player's guide](docs/GUIA.en.md) explains every system.
 
 ## What's in the tower
 
@@ -124,7 +124,7 @@ npm run dev
 
 Built with React, TypeScript, Zustand and Vite. Characters and scenery are drawn by code, and the browser plays the soundtrack live, with no audio files. The game is made with the help of AI (Claude).
 
-The rest of the documentation is in Portuguese: [player's guide](docs/GUIA.md), [what's new](CHANGELOG.md), [game rules](docs/GDD.md) and [architecture](docs/ARQUITETURA.md).
+The [player's guide](docs/GUIA.en.md) explains every system, and [what's new](CHANGELOG.en.md) lists the changes in each version. The documents for developers are in Portuguese: [game rules](docs/GDD.md) and [architecture](docs/ARQUITETURA.md).
 
 ## Make your own copy
 
