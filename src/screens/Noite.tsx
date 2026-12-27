@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
+import { BotaoSom } from '../components/Som';
 import { EscolhaDaFrase, TiraDaCidade, vezes } from '../components/PautaDaCidade';
 import { Figura, Rosto } from '../components/Retrato';
 import { useFocoPreso } from '../components/foco';
@@ -93,6 +94,7 @@ function Palco({ n }: { n: Noite }) {
             {n.amigo ? `${def.nome}, contra a música de ${n.amigo.nome}` : `${def.nome}, ${NOITES[n.qual].nome.toLowerCase()}. Rua ${n.rua + 1} de ${RUAS_POR_NOITE}`}
           </p>
         </div>
+        <BotaoSom classe="na-barra" />
         {n.fase === 'toca' && (
           <button className="noite-botao" aria-label={parada ? 'Continuar' : 'Pausar'} onClick={() => pausar(!parada)}>
             <Icone nome={parada ? 'tocar' : 'pausa'} tam={24} />

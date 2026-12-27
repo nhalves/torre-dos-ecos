@@ -7,6 +7,7 @@ import { IDS_HEROIS } from '../game/data/herois';
 import { useJogo } from '../store/jogo';
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { QualNaVila, useVolta } from './PracaToca';
 import { Figura } from './Retrato';
 import { useVoltarFecha } from './voltar';
@@ -32,6 +33,7 @@ export function MargemResponde() {
   const acesas = quadro === 'fim' ? CASAS.length : vez + 1;
   return (
     <div ref={ref} tabIndex={-1} className={`final margem q-${quadro}`} role="dialog" aria-modal="true" aria-label="Outra Margem toca para vocês">
+      <BotaoSom />
       <svg className="margem-rio" style={{ '--onde': acesas / CASAS.length } as React.CSSProperties} viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <radialGradient id="halo-da-janela">

@@ -17,6 +17,7 @@ import { useJogo } from '../store/jogo';
 import { ReliquiaAchada } from '../screens/Reliquias';
 import { Final } from './Final';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { ConcertoGanho, SegundaFrase } from '../screens/Pauta';
 import { InstrumentoGanho } from './Instrumento';
 import { Minuto } from './Minuto';
@@ -170,6 +171,7 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
   const revelada = tipo !== 'cena' || id === 'verdade' || def.falas.some((f) => ARTE_DE_FORA[f.quem]) || (tipo === 'cena' && [...CENAS_DO_AVESSO, ...CENAS_DOS_CONCERTOS].some((c) => c.id === id));
   return (
     <div className={`modal-fundo conversa ${figura.includes('regente') ? '' : 'do-avesso'}`} role="dialog" aria-modal="true" aria-label={def.titulo}>
+      <BotaoSom />
       <h2 className="conversa-titulo">{def.titulo}</h2>
       {tipo === 'voz' && (
         <p className="conversa-voz">

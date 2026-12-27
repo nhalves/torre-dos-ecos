@@ -30,7 +30,7 @@ Todo lo que tiene Torre de los Ecos, en el orden en que aparece. Los números ex
 
 1. Bruna lucha sola. Toca al monstruo para ayudarla.
 2. Cada monstruo da oro. Vencer a 10 lleva al piso siguiente.
-3. Gasta el oro en el botón dorado **Mejor compra**. Compara héroes y construcciones y señala lo que más rinde.
+3. Gasta el oro en el botón dorado **Mejor compra**. Compara héroes y construcciones y señala lo que más rinde, con el daño o el oro por segundo que ganas.
 4. Cada 10 pisos hay un **jefe**, con 30 segundos en el reloj. Si se acaba el tiempo, el grupo baja un piso, junta oro y vuelve a intentarlo solo cuando es más fuerte.
 5. En el piso 30 se abre la **Gran Campana**. Tocarla reinicia la subida con un bono permanente, y así es como se llega lejos. La primera campanada también trae el botón **Gastar**: encendido, el grupo hace la mejor compra solo cada vez que alcanza el oro.
 
@@ -603,6 +603,8 @@ En el celular todo es toque. En la computadora, el mouse funciona igual, y hay a
 | F | Plaza |
 | D | Diario |
 | Esc | Cerrar panel |
+
+En las pantallas que tapan el engranaje, como la apertura y las improvisaciones, el volumen está en el botón de sonido de la esquina.
 
 En el engranaje están el volumen de la música y de los efectos, el nivel de los efectos visuales, la vibración, los números de daño, la notación de los números grandes y la copia del progreso.
 

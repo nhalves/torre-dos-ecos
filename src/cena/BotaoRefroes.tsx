@@ -13,7 +13,7 @@ export function BotaoRefroes() {
   return (
     <button className={`botao-refroes ${espera ? 'chamando' : ''}`} aria-label={espera ? 'Escolher um refrão' : `Refrões desta subida: ${meus} de ${total}`} onClick={() => abrir('refroes')}>
       <Icone nome="nota" tam={24} />
-      <span>{espera ? 'Escolher refrão' : `${meus}/${total}`}</span>
+      <span>{espera ? (meus === 0 ? 'Escolher carta' : 'Escolher refrão') : `${meus}/${total}`}</span>
     </button>
   );
 }

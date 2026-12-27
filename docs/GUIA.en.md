@@ -30,7 +30,7 @@ Everything in Belfry of Echoes, in the order it shows up. The exact numbers and 
 
 1. Bruna fights on her own. Tap the monster to help.
 2. Every monster gives gold. Beating 10 takes you to the next floor.
-3. Spend your gold on the golden **Best buy** button. It compares heroes and buildings and points to what pays off most.
+3. Spend your gold on the golden **Best buy** button. It compares heroes and buildings and points to what pays off most, with the damage or gold per second you gain.
 4. Every 10 floors there is a **boss**, with 30 seconds on the clock. If time runs out, your party goes down one floor, gathers gold and tries again on its own once it is stronger.
 5. On floor 30 the **Great Bell** opens. Ringing it restarts the climb with a permanent bonus, and that is how you get far. The first toll also brings the **Spend** button: when it is on, your party makes the best buy by itself whenever there is enough gold.
 
@@ -603,6 +603,8 @@ On a phone, everything is touch. On a computer, the mouse works the same way, an
 | F | Square |
 | D | Journal |
 | Esc | Close panel |
+
+On screens that cover the gear, such as the opening and jams, the volume is in the sound button in the corner.
 
 The gear at the top has the volume of the music and the sound effects, the level of visual effects, vibration, damage numbers, the format of big numbers and the backup of your progress.
 

@@ -4,6 +4,16 @@ What changed in each version of Belfry of Echoes, from newest to oldest. Your ga
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+## 8.3 · No guesswork
+The opening says less and explains more. It came from an outside player's test.
+
+- **Volume within reach:** the opening, conversations, jams, the ending and nights on the road now have a sound button, with music and effects apart.
+- **What a purchase does:** the golden button shows the damage per second or gold per second you gain, and tells you when the purchase is for the Village.
+- **The glowing scroll:** the first one says **Read** and opens its story right away. The rest go to the Journal, as before.
+- **Jams and refrains:** the first invitation tells you what it's for before you tap.
+- **Fewer notices:** on your first climb, up to floor 10, quests and achievements pay out without a notice in the fight. They wait in the Journal.
+- **Shorter texts** in the opening and the lessons.
+
 ## 8.2 · Every item has a sound
 Rare gear got effects of its own, and relics now grow.
 

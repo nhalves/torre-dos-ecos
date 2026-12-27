@@ -97,9 +97,9 @@ export interface Abertura {
 
 const TODAS: Abertura[] = [
   { andar: EXPEDICAO_ANDAR, icone: 'bussola', nome: 'Expedições', texto: 'Um herói viaja e volta com fragmentos.', onde: 'na Vila' },
-  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'nota', nome: 'Refrões', texto: 'Cartas que mudam as regras da subida.', onde: '' },
+  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'nota', nome: 'Refrões', texto: 'Cartas de bônus para você escolher.', onde: '' },
   { andar: ANDARES_DUETO[0], icone: 'nota', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
-  { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomeçar mais forte, com Ecos.', onde: 'na aba Sino' },
+  { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomece do andar 1 com o grupo mais forte.', onde: 'na aba Sino' },
   { andar: ANDAR_RELIQUIAS, icone: 'cofre', nome: 'Relíquias', texto: 'Objetos que mudam uma regra para sempre.', onde: '' },
   { andar: ANDAR_BANCADA, icone: 'espadas', nome: 'Bancada', texto: 'Cinco peças paradas viram uma melhor.', onde: 'na Mochila' },
   { andar: ANDAR_TIMBRES, icone: 'nota', nome: 'Timbres', texto: 'Peças Épicas e Lendárias ganham um efeito próprio.', onde: 'na Bancada' },

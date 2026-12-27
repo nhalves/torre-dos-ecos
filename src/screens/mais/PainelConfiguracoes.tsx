@@ -3,6 +3,7 @@ import { Alternar } from '../../components/Alternar';
 import { BaixarBackup } from '../../components/Backup';
 import { CopiasDoSave } from '../../components/CopiasDoSave';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
+import { Volumes } from '../../components/Som';
 import { Icone } from '../../components/Icone';
 import { alternarTelaCheia, PODE_ACENDER, PODE_ENCHER, useTelaCheia } from '../../components/tela';
 import { useEffect, useState } from 'react';
@@ -17,24 +18,13 @@ import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '8.2';
+export const VERSAO_JOGO = '8.3';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },
   { valor: 'completo', rotulo: 'Completo' },
   { valor: 'leve', rotulo: 'Leve' },
 ];
-
-function Volume({ rotulo, valor, aoMudar }: { rotulo: string; valor: number; aoMudar: (v: number) => void }) {
-  return (
-    <label className="volume">
-      <Icone nome={valor > 0 ? 'som' : 'mudo'} />
-      <span className="nome">{rotulo}</span>
-      <input type="range" min={0} max={100} step={5} value={Math.round(valor * 100)} onChange={(e) => aoMudar(Number(e.target.value) / 100)} />
-      <span className="volume-valor">{Math.round(valor * 100)}</span>
-    </label>
-  );
-}
 
 export function SecaoInstalar() {
   const [, atualizar] = useState(0);
@@ -147,8 +137,7 @@ export function PainelConfiguracoes() {
 
       <h3 className="subtitulo">Som</h3>
       <div className="cartao volumes">
-        <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />
-        <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
+        <Volumes />
       </div>
       <AjusteDoSom />
 

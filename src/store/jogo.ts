@@ -54,6 +54,7 @@ import { comprarMetal } from '../game/metal';
 import { podeRefundir, refundir } from '../game/refundir';
 import { formatarNumero, formatarTempo } from '../game/format';
 import { tick } from '../game/tick';
+import { comecando } from '../game/licoes';
 import { aceitarCanja, conviteDaCanja, terminarCanja } from '../game/canja';
 import { TOADA_POR_ID } from '../game/data/toadas';
 import { escolherToada, toadaSozinha } from '../game/toadas';
@@ -948,7 +949,7 @@ function avisarViradas(antes: GameState, depois: GameState): void {
   if (depois.cenas.includes('final') && depois.metal.recorde !== antes.metal.recorde && podeRefundir(depois) && !podeRefundir(antes)) avisarFornalha();
   const proeza = proezaAtual(depois);
   // contra chefes ela já aparece no placar, e o nome dele fala primeiro
-  if (proeza && antes.andarMax !== depois.andarMax && depois.combate.chefeTempoRestante === null) useJogo.getState().avisar(`Proeza deste andar: ${proeza.texto}`, 'info', { icone: 'medalha' });
+  if (proeza && !comecando(depois) && antes.andarMax !== depois.andarMax && depois.combate.chefeTempoRestante === null) useJogo.getState().avisar(`Proeza deste andar: ${proeza.texto}`, 'info', { icone: 'medalha' });
   if (depois.combate.chefeTempoRestante !== null && antes.combate.chefeTempoRestante === null) emitir({ tipo: 'chefeEntrou' });
 }
 
@@ -993,8 +994,9 @@ function processarEventos(eventos: EventoJogo[]): void {
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
       // memória solta não interrompe a luta: vai para o Diário. Só a que completa a região abre na hora.
-      if (e.tipo === 'memoria' && !e.completou) {
-        avisar(`${MEMORIA_POR_ID[e.id].titulo}: no Diário (${achadasNaRegiao(useJogo.getState().estado, e.regiao)} de ${COLECOES[e.regiao].memorias.length})`, 'bom', { icone: 'pergaminho' });
+      // A primeira de todas também, para a pessoa ver o que são esses pergaminhos.
+      if (e.tipo === 'memoria' && !e.completou && useJogo.getState().estado.memorias.length > 1) {
+        avisar(`História guardada no Diário: ${MEMORIA_POR_ID[e.id].titulo} (${achadasNaRegiao(useJogo.getState().estado, e.regiao)} de ${COLECOES[e.regiao].memorias.length})`, 'bom', { icone: 'pergaminho' });
         novidade = true;
         continue;
       }
@@ -1126,15 +1128,17 @@ function processarEventos(eventos: EventoJogo[]): void {
       continue;
     }
     if (e.tipo === 'conquista') {
+      novidade = true;
+      if (comecando(useJogo.getState().estado)) continue;
       const c = CONQUISTA_POR_ID[e.id];
       if (c) avisar(`${c.nome}: +1% de dano`, 'bom', { icone: 'trofeu', grupo: 'conquista' });
-      novidade = true;
       continue;
     }
     if (e.tipo === 'missao') {
+      novidade = true;
+      if (comecando(useJogo.getState().estado)) continue;
       const r = e.missao.recompensa;
       avisar(`Missão feita: +${fmt(r.valor)} ${r.tipo === 'ouro' ? 'de ouro' : 'fragmentos'}`, 'bom', { icone: 'pergaminho', grupo: 'missao' });
-      novidade = true;
       continue;
     }
     if (e.tipo === 'reliquiaAchada') {

@@ -6,6 +6,7 @@ import { emitir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { Figura } from './Retrato';
 import { useVoltarFecha } from './voltar';
 
@@ -66,6 +67,7 @@ export function Abertura() {
           {BOTAO[quadro]} <Icone nome={quadro === 'festa' ? 'sino' : quadro === 'porta' ? 'escada' : 'direita'} tam={20} />
         </button>
       </div>
+      <BotaoSom />
       <button className="conversa-pular" onClick={fechar}>
         Pular
       </button>

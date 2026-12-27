@@ -4,6 +4,16 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 8.3 · Sin adivinar
+El comienzo habla menos y explica mejor. Salió de la prueba de un jugador de fuera.
+
+- **Volumen a mano:** la apertura, las conversaciones, las improvisaciones, el final y las noches en el camino tienen un botón de sonido, con música y efectos por separado.
+- **Qué hace la compra:** el botón dorado muestra el daño por segundo o el oro por segundo que ganas, y avisa cuando la compra es de la Villa.
+- **El pergamino que brilla:** el primero dice **Leer** y abre la historia al instante. Los siguientes van al Diario, como antes.
+- **Improvisaciones y estribillos:** la primera invitación dice para qué sirve antes de tocar.
+- **Menos avisos:** en la primera subida, hasta el piso 10, las misiones y los logros se cobran sin aviso en la pelea. Esperan en el Diario.
+- **Textos más cortos** en la apertura y las lecciones.
+
 ## 8.2 · Cada pieza tiene un sonido
 Las piezas raras ganaron un efecto propio, y las reliquias ahora evolucionan.
 

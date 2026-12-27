@@ -34,6 +34,17 @@ function valorDoMarco(s: GameState, id: ConstrucaoId, quantidade: number, renda:
   return renda * PESO_CONFORTO;
 }
 
+/** O que a compra sugerida soma: dano por segundo para heróis, ouro por segundo para construções. */
+export function ganhoDaCompra(s: GameState, sug: Sugestao): number {
+  if (sug.tipo === 'construcao') {
+    const q = s.construcoes[sug.id];
+    return Math.max(0, (producaoBase(sug.id, q + sug.quantidade) - producaoBase(sug.id, q)) * multOuroGlobal(s));
+  }
+  const heroi = s.herois[sug.id];
+  const depois: GameState = { ...s, herois: { ...s.herois, [sug.id]: { ...heroi, nivel: heroi.nivel + sug.quantidade } } };
+  return Math.max(0, calcularDPS(depois) - calcularDPS(s));
+}
+
 /**
  * Compra que se paga mais rápido. Prefere o que cabe no bolso agora; se nada couber,
  * devolve a mais próxima de caber (para mostrar quanto falta).

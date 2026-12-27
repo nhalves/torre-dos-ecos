@@ -701,6 +701,7 @@ export const BAIAO_DANO = 0.9;
 export const CHORO_VEZES = 2; // canjas mais frequentes e com prêmio maior
 
 // ---- Canja: tocar uma frase junto com um herói ----
+export const ANDAR_DOS_AVISOS = 10; // na primeira subida, até aqui missão, conquista e proeza não avisam na luta
 export const ANDAR_CANJA = 12; // recorde que abre
 export const CANJA_PRIMEIRA_S = 20; // de luta, até a primeira de todas
 export const CANJA_A_CADA_S = 210; // de luta

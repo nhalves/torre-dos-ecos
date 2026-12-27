@@ -689,6 +689,12 @@ body:has(.painel) .app .toasts {
   line-height: 1.1;
 }
 
+.melhor .melhor-rende {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
 .melhor-progresso {
   position: absolute;
   inset: 0;
@@ -1498,6 +1504,16 @@ body:has(.painel) .app .toasts {
   border-radius: 50%;
   color: #0a1a1d;
   background: radial-gradient(circle, #fffbe0 20%, #ffe58a 48%, rgba(255, 229, 138, 0) 72%);
+}
+
+.brilho-memoria span {
+  position: absolute;
+  top: 100%;
+  padding: 1px 9px;
+  border-radius: 9px;
+  background: #ffe58a;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .brilho-memoria .icone {
