@@ -53,7 +53,7 @@ export function descricaoMissao(m: Missao, fmt: (n: number) => string = String):
       return `Alcance o andar ${m.alvo}`;
     case 'comprarConstrucao': {
       const nome = m.construcao ? CONSTRUCAO_POR_ID[m.construcao].nome : 'construções';
-      return `Compre ${fmt(m.alvo)} × ${nome}`;
+      return m.alvo === 1 ? `Suba ${nome} 1 nível` : `Suba ${nome} ${fmt(m.alvo)} níveis`;
     }
     case 'subirNiveis':
       return `Suba ${fmt(m.alvo)} níveis de heróis`;
@@ -72,6 +72,18 @@ function escolher<T>(lista: T[], rng: Rng): T {
 function ouroReferencia(s: GameState): number {
   const andar = Math.max(1, ehAndarChefe(s.andarMax) ? s.andarMax - 1 : s.andarMax);
   return ouroBaseInimigo(andar, false) * multOuroMonstro(s);
+}
+
+/** A missão mais perto do fim, da metade em diante: aparece na luta enquanto o Diário ainda é novo. */
+export function missaoQuase(s: GameState): Missao | null {
+  if (s.estatisticas.prestigios > 0 || s.tentativa) return null;
+  let melhor: Missao | null = null;
+  let parte = 0.5;
+  for (const m of s.missoes) {
+    const p = m.alvo > 0 ? progressoMissao(s, m) / m.alvo : 0;
+    if (p >= parte && p < 1) [melhor, parte] = [m, p];
+  }
+  return melhor;
 }
 
 export function gerarMissao(s: GameState, rng: Rng): Missao {
@@ -97,7 +109,7 @@ export function gerarMissao(s: GameState, rng: Rng): Missao {
       const reveladas = CONSTRUCOES.filter((c) => construcaoRevelada(s, c.id));
       const c = reveladas.length > 1 ? escolher(reveladas.slice(-3), rng) : CONSTRUCOES[0];
       m.construcao = c.id;
-      m.alvo = arredondarBonito(5 + h / 8);
+      m.alvo = 1 + Math.min(4, Math.floor(h / 40));
       break;
     }
     case 'subirNiveis':

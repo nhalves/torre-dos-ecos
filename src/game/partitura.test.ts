@@ -107,11 +107,11 @@ describe('partitura do Sino', () => {
     expect(calcularGanhosOffline(s, 3600).abates).toBeGreaterThanOrEqual(semRonda);
   });
 
-  it('Caravana mantém quem viaja na luta', () => {
+  it('Caravana soma dano por quem está em viagem', () => {
     const s = comEcos(0);
     s.andarMax = s.estatisticas.andarMaxHistorico = 32;
     const sem = enviarExpedicao(s, 'rio', 'icaro');
-    expect(calcularDPS(sem)).toBeLessThan(calcularDPS(s));
+    expect(calcularDPS(sem)).toBeCloseTo(calcularDPS(s));
     s.arvoreEcos.caravana = 1;
     const com = enviarExpedicao(s, 'rio', 'icaro');
     expect(lutando(com, 'icaro')).toBe(true);

@@ -1,6 +1,7 @@
 import { falaDoSino } from '../game/sinos';
 import { create } from 'zustand';
-import { comprarAteMarco, comprarConstrucao } from '../game/acampamento';
+import { useAjuda } from './ajuda';
+import { comprarConstrucao } from '../game/acampamento';
 import { abriram } from '../game/agora';
 import { alternarAutoSubir, desafiarChefe, escolherPorta, mudarAndar, tocarInimigo, tocarSino, usarHabilidade } from '../game/combate';
 import { agoraS, desvioDoAnel } from '../audio/relogio';
@@ -20,7 +21,7 @@ import { CIDADES } from '../game/data/cidades';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
-import { despertarReliquia, levarAcorde, levarReliquia, verReliquia } from '../game/reliquias';
+import { levarReliquia, verReliquia } from '../game/reliquias';
 import { CENA_POR_ID, recolherMemoria } from '../game/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { alternarDueto } from '../game/duetos';
@@ -30,35 +31,32 @@ import { enviarExpedicao, receberExpedicao } from '../game/expedicoes';
 import { DESTINO_POR_ID } from '../game/data/viagens';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { equiparMelhores } from '../game/equipar';
-import { gastarLiberado } from '../game/automatico';
-import { comprarHeroiAteMarco, comprarNiveisHeroi } from '../game/herois';
-import { melhorCompra } from '../game/sugestao';
+import { calcularDPS, comprarNiveisHeroi } from '../game/herois';
+import { comprarSugestao, melhorCompra } from '../game/sugestao';
 import { desequipar, desmontar, desmontarRaridade, equipar, marcarItensVistos, melhorar } from '../game/itens';
 import { NOMES_RARIDADE, nomeDaPeca } from '../game/data/itens';
-import { RARIDADES, BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, TOADA_DOMINIO_MAX, VOLTA_COM_JANELA_S } from '../game/config';
+import { RARIDADES, BONUS_PROEZA, INVENTARIO_MAX, OFFLINE_MIN_S_JANELA, SEMANA_TENTATIVA_S, VOLTA_COM_JANELA_S } from '../game/config';
 import { aplicarGanhosOffline, calcularGanhosOffline, tempoFora, type GanhosOffline } from '../game/offline';
 import { comprarNo, janelaDoCompasso, refazerPartitura } from '../game/partitura';
 import { baterCompasso, camarasAbertas, entrarNaCamara, repetirCamara, sairDaCamara } from '../game/camaras';
-import { gravarTimbre } from '../game/timbres';
-import { ACORDE_POR_ID } from '../game/data/acordes';
 import { bancadaAberta, fundir, type Fusao, type RaridadeFundivel } from '../game/bancada';
 import { chamarMercador, comprarChave, comprarPeca, comprarReliquia, encomendar, trocarEpicas, trocarPecaDaBanca, verMercador } from '../game/mercador';
 import { NOME_MERCADORA } from '../game/data/mercadora';
-import { ecosAoPrestigiar, prestigiar } from '../game/prestigio';
+import { ecosAoPrestigiar, forcaDoSino, prestigiar } from '../game/prestigio';
 import { atualizarProgresso } from '../game/progresso';
 import { CONQUISTA_POR_ID } from '../game/data/conquistas';
 import { chamarAmigo, limparNome, novoIdDePraca, receberAmigo, tirarAmigo, type ResultadoDeAmigo } from '../game/amigos';
 import { criarTentativa, guardarTentativa, semanaAtual, semanaDe, semanaLiberada } from '../game/semana';
 import { comprarMetal } from '../game/metal';
 import { podeRefundir, refundir } from '../game/refundir';
-import { formatarNumero, formatarTempo } from '../game/format';
+import { formatarNumero, formatarTempo, formatarGanho } from '../game/format';
 import { tick } from '../game/tick';
 import { comecando } from '../game/licoes';
 import { aceitarCanja, conviteDaCanja, terminarCanja } from '../game/canja';
 import { TOADA_POR_ID } from '../game/data/toadas';
 import { escolherToada, toadaSozinha } from '../game/toadas';
 import { CLASSE_POR_ID } from '../game/data/classes';
-import type { AcordeId, TimbreId, Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta, ToadaId } from '../game/types';
+import type { Casa, CidadeId, ClasseId, ConstrucaoId, DesafioId, DestinoId, DuetoId, EstiloId, EventoJogo, GameState, HeroiId, Item, MetalId, ModoCompra, NoEcoId, PortaId, Raridade, RefraoId, ReliquiaId, Ritmo, Slot, TipoPorta, ToadaId } from '../game/types';
 import { criarEstadoInicial } from '../game/estado';
 import { exportarBase64, importarBase64 } from '../game/save';
 import { CENA_DA_VOLTA } from '../game/data/cenas-estrada';
@@ -186,9 +184,6 @@ interface StoreJogo {
   olharReliquia: (id: ReliquiaId | null) => void;
   verReliquia: (id: ReliquiaId) => void;
   levarReliquia: (id: ReliquiaId, sai?: ReliquiaId) => void;
-  despertarReliquia: (id: ReliquiaId) => void;
-  levarAcorde: (id: AcordeId) => void;
-  gravarTimbre: (heroi: HeroiId, id: TimbreId) => void;
   portaEscolhida: Slot | null;
   escolherPorta: (porta: Slot) => void;
   resultadoCamara: ResultadoDeCamara | null;
@@ -283,6 +278,13 @@ const ABERTURA: Leitura = { tipo: 'abertura', id: 'abertura' };
 let relogioDoToque = 0;
 let aoTerminarToque: (() => void) | null = null;
 
+/** Conversas e vozes não interrompem quem está em outra tela: esperam a luta aparecer. */
+const daHistoria = (l: Leitura) => l.tipo === 'cena' || l.tipo === 'voz' || l.tipo === 'final';
+const naLuta = (): boolean => {
+  const { aba, painel } = useJogo.getState();
+  return painel === null && (aba === 'torre' || document.querySelector('.app.larga') !== null);
+};
+
 export const useJogo = create<StoreJogo>((set, get) => {
   /** Põe outro progresso no lugar do atual, que fica guardado para a pessoa poder voltar. */
   const trocarProgresso = (estado: GameState) => {
@@ -359,7 +361,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     else aplicar(r.estado);
     get().salvar();
     emitir({ tipo: 'compra' });
-    get().avisar(r.resultado === 'novo' ? `O eco de ${r.nome} chegou à praça` : `O eco de ${r.nome} está em dia`, 'bom', { icone: 'amigos' });
+    get().avisar(r.resultado === 'novo' ? `O grupo de ${r.nome} chegou à praça` : `O grupo de ${r.nome} está em dia`, 'bom', { icone: 'amigos' });
     return r.resultado;
   },
   tirarAmigo: (id) => {
@@ -386,7 +388,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   anunciando: false,
   anunciar: (anunciando) => set({ anunciando }),
   ler: (leitura) => set({ leitura }),
-  lerDepois: (l) => (get().leitura ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
+  lerDepois: (l) => (get().leitura || (daHistoria(l) && !naLuta()) ? set((s) => ({ filaLeitura: [...s.filaLeitura, l] })) : set({ leitura: l })),
   fecharLeitura: () => {
     if (get().leitura?.tipo === 'abertura' && !get().estado.cenas.includes('abertura')) {
       set((s) => ({ estado: { ...s.estado, cenas: [...s.estado.cenas, 'abertura'] } }));
@@ -405,7 +407,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   verCena: (id) => {
     set((s) => (s.estado.cenas.includes(id) ? {} : { estado: { ...s.estado, cenas: [...s.estado.cenas, id] } }));
-    get().lerDepois({ tipo: 'cena', id });
+    // foi a pessoa que abriu esta: não espera a luta
+    set((s) => (s.leitura ? { filaLeitura: [...s.filaLeitura, { tipo: 'cena', id }] } : { leitura: { tipo: 'cena', id } }));
     get().salvar();
   },
   prepararCidade: (cidade, trio, casas) => {
@@ -542,32 +545,8 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     const depois = levarReliquia(antes, id, sai);
     if (depois === antes) return;
-    const [novo] = depois.reliquias.acordes.slice(antes.reliquias.acordes.length);
-    if (!novo) emitir({ tipo: 'compra' });
-    aplicar(depois, novo ? [{ tipo: 'acorde', id: novo }] : []);
-    get().salvar();
-  },
-  despertarReliquia: (id) => {
-    const antes = get().estado;
-    const depois = despertarReliquia(antes, id);
-    if (depois === antes) return;
-    vibrarSeLigado([40, 60, 160]);
-    aplicar(depois, [{ tipo: 'reliquiaDespertou', id }]);
-    get().salvar();
-  },
-  levarAcorde: (id) => {
-    const antes = get().estado;
-    const depois = levarAcorde(antes, id);
-    if (depois === antes) return;
     emitir({ tipo: 'compra' });
     aplicar(depois);
-    get().salvar();
-  },
-  gravarTimbre: (heroi, id) => {
-    const antes = get().estado;
-    const depois = gravarTimbre(antes, heroi, id);
-    if (depois === antes) return;
-    aplicar(depois, [{ tipo: 'timbre', id, heroi }]);
     get().salvar();
   },
   portaEscolhida: null,
@@ -672,6 +651,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   prestigiar: (desafio) => {
     const antes = get().estado;
     const ganho = ecosAoPrestigiar(antes);
+    const forca = forcaDoSino(antes);
     const chegadas: EventoJogo[] = [];
     const agora = Date.now();
     const depois = prestigiar(antes, agora, chegadas, Math.random, desafio ?? '');
@@ -687,10 +667,9 @@ export const useJogo = create<StoreJogo>((set, get) => {
       get().salvar();
       aoTerminarToque = () => {
         if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
-        get().avisar(`A badalada voltou como ${ganho} Eco${ganho === 1 ? '' : 's'}.`, 'bom', { icone: 'eco' });
+        get().avisar(`+${ganho} ${ganho === 1 ? 'Eco' : 'Ecos'}: dano e ouro ${formatarGanho(forca)}, para sempre`, 'bom', { icone: 'eco' });
         const { estado, leitura, painel } = get();
         if (estado.toada.mesa.length > 0 && estado.toada.atual === '' && !leitura && !painel) get().abrirPainel('toadas');
-        if (!gastarLiberado(antes)) get().avisar('Prêmio do Sino: o botão Gastar, na luta', 'raro', { icone: 'ouro' });
       };
     }, 1300);
     relogioDoToque = window.setTimeout(() => get().terminarToque(), nova ? 6200 : 4200);
@@ -773,7 +752,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
   },
   comprarConstrucao: (id) => {
     const antes = get().estado;
-    const depois = comprarConstrucao(antes, id, get().modoCompra);
+    const depois = comprarConstrucao(antes, id);
     if (depois !== antes) emitir({ tipo: 'compra' });
     aplicar(depois);
   },
@@ -781,6 +760,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     const antes = get().estado;
     const depois = comprarNiveisHeroi(antes, id, get().modoCompra);
     if (depois !== antes) emitir(antes.herois[id].nivel === 0 ? { tipo: 'recrutou', id } : { tipo: 'compra' });
+    if (depois !== antes && antes.herois[id].nivel === 0) receberHeroi(antes, depois, id);
     aplicar(depois);
   },
   aparelhoLento: false,
@@ -803,13 +783,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
   mudarAndar: (delta) => aplicar(mudarAndar(get().estado, delta)),
   irParaAndar: (andar) => aplicar(mudarAndar(get().estado, andar - get().estado.andarAtual)),
   comprarMelhor: () => {
-    const sug = melhorCompra(get().estado, get().modoCompra);
+    const antes = get().estado;
+    const sug = melhorCompra(antes);
     if (!sug?.podeComprar) return;
-    if (sug.ateMarco) {
-      emitir({ tipo: 'compra' });
-      aplicar(sug.tipo === 'heroi' ? comprarHeroiAteMarco(get().estado, sug.id) : comprarAteMarco(get().estado, sug.id));
-    } else if (sug.tipo === 'heroi') get().comprarHeroi(sug.id);
-    else get().comprarConstrucao(sug.id);
+    emitir(sug.tipo === 'heroi' && antes.herois[sug.id].nivel === 0 ? { tipo: 'recrutou', id: sug.id } : { tipo: 'compra' });
+    const depois = comprarSugestao(antes, sug);
+    if (sug.tipo === 'heroi' && antes.herois[sug.id].nivel === 0) receberHeroi(antes, depois, sug.id);
+    aplicar(depois);
   },
   equiparMelhores: () => aplicar(equiparMelhores(get().estado)),
   equipar: (itemId, heroi) => {
@@ -886,8 +866,10 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (get().animandoPrestigio && !aoTerminarToque) return;
     // nas duas, uma janela aberta para o relógio
     const naCamara = antes.camaras.luta !== null || antes.tentativa !== null;
-    const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, (naCamara && (saiu || camaraParada())) || get().emCanja);
+    const r = tick(antes, dt * (antes.camaras.luta ? 1 : get().velocidade), Math.random, (naCamara && (saiu || camaraParada())) || get().emCanja || get().leitura !== null || useAjuda.getState().ligada);
     set({ estado: r.estado });
+    // a história que esperou a pessoa voltar para a luta
+    if (get().leitura === null && get().filaLeitura.length > 0 && naLuta()) set((s) => ({ leitura: s.filaLeitura[0], filaLeitura: s.filaLeitura.slice(1) }));
     processarEventos(r.eventos);
     avisarViradas(antes, r.estado);
   },
@@ -929,6 +911,12 @@ export const useJogo = create<StoreJogo>((set, get) => {
 
 if (ganhosIniciais && ganhosIniciais.segundosFora < VOLTA_COM_JANELA_S) useJogo.getState().voltarDeAusencia(ganhosIniciais.segundosFora);
 
+/** Quem chega diz a que veio: o que faz pelo grupo e o dano antes e depois. */
+function receberHeroi(antes: GameState, depois: GameState, id: HeroiId): void {
+  const vezes = calcularDPS(depois) / calcularDPS(antes);
+  useJogo.getState().avisar(`${HEROI_POR_ID[id].nome} entrou no grupo${vezes >= 1.01 ? `: dano ${formatarGanho(vezes)}` : ''}. ${HEROI_POR_ID[id].passiva}`, 'raro', { icone: 'espadas' });
+}
+
 /** A câmara espera quando algo cobre a luta. */
 export function camaraParada(): boolean {
   return useJogo.getState().leitura !== null || document.querySelector('.painel-fundo, .modal-fundo') !== null;
@@ -967,12 +955,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'refraoChegou') {
       vibrarSeLigado([30, 40, 60]);
-      if (!e.sozinho && useJogo.getState().painel !== 'refroes') avisar('Três refrões na mesa: escolha um', 'raro', { icone: 'nota' });
+      if (!e.sozinho && useJogo.getState().painel !== 'refroes') avisar('Três cartas na mesa: escolha uma', 'raro', { icone: 'nota' });
       continue;
     }
     if (e.tipo === 'refrao') {
       // com a tela dos refrões aberta, a pessoa acabou de ver a carta
-      if (useJogo.getState().painel !== 'refroes') avisar(`Refrão novo: ${REFRAO_POR_ID[e.id].nome}`, 'bom', { icone: REFRAO_POR_ID[e.id].icone });
+      if (useJogo.getState().painel !== 'refroes') avisar(`Carta nova: ${REFRAO_POR_ID[e.id].nome}`, 'bom', { icone: REFRAO_POR_ID[e.id].icone });
       continue;
     }
     if (e.tipo === 'despertou') {
@@ -1010,13 +998,12 @@ function processarEventos(eventos: EventoJogo[]): void {
     // depois do Sino as cartas se abrem sozinhas
     if (e.tipo === 'toadaChegou' && !useJogo.getState().animandoPrestigio) avisar('Escolha a toada desta subida', 'raro', { icone: 'tambor' });
     if (e.tipo === 'toada') avisar(e.sozinho ? `O grupo puxou ${TOADA_POR_ID[e.id].nome}` : `${TOADA_POR_ID[e.id].nome}: ${TOADA_POR_ID[e.id].jeito}`, 'bom', { icone: 'tambor' });
-    if (e.tipo === 'dominio') avisar(`Domínio de ${TOADA_POR_ID[e.id].nome}: ${e.nivel} de ${TOADA_DOMINIO_MAX}`, 'raro', { icone: 'tambor' });
     if (e.tipo === 'canjaChegou') vibrarSeLigado([20, 60, 20]);
     if (e.tipo === 'premioDaPorta') {
       const { premio, nome } = PORTA_POR_ID[e.porta];
       const { valor } = e;
       // a peça se anuncia sozinha
-      const texto = { fragmentos: `+${fmt(valor)} fragmentos`, ouro: `+${fmt(valor)} de ouro`, chave: valor > 1 ? `${valor} chaves das câmaras` : 'uma chave das câmaras', refrao: valor > 1 ? `${valor} refrões a mais` : valor > 0 ? 'um refrão a mais' : 'os refrões a mais já acabaram', peca: valor > 1 ? 'duas peças raras' : 'uma peça rara' }[premio.tipo];
+      const texto = { fragmentos: `+${fmt(valor)} fragmentos`, ouro: `+${fmt(valor)} de ouro`, chave: valor > 1 ? `${valor} chaves das câmaras` : 'uma chave das câmaras', refrao: valor > 1 ? `${valor} cartas a mais` : valor > 0 ? 'uma carta a mais' : 'as cartas a mais já acabaram', peca: valor > 1 ? 'duas peças raras' : 'uma peça rara' }[premio.tipo];
       avisar(`Saída de ${nome}: ${texto}${e.dobrado ? ', em dobro pelo Realejo' : ''}`, 'bom', { icone: ICONE_PREMIO[premio.tipo] });
       continue;
     }
@@ -1123,7 +1110,7 @@ function processarEventos(eventos: EventoJogo[]): void {
       novidade = true;
       if (comecando(useJogo.getState().estado)) continue;
       const c = CONQUISTA_POR_ID[e.id];
-      if (c) avisar(`${c.nome}: +1% de dano`, 'bom', { icone: 'trofeu', grupo: 'conquista' });
+      if (c) avisar(`Conquista, +1% de dano: ${c.descricao}`, 'bom', { icone: 'trofeu', grupo: 'conquista' });
       continue;
     }
     if (e.tipo === 'missao') {
@@ -1144,16 +1131,6 @@ function processarEventos(eventos: EventoJogo[]): void {
         else jogo.lerDepois({ tipo: 'reliquia', id: e.id });
       }, estado.combate.espera * 1000 + 100);
       useJogo.getState().salvar();
-      continue;
-    }
-    if (e.tipo === 'podeDespertar') {
-      vibrarSeLigado([30, 50, 90]);
-      avisar(`${RELIQUIA_POR_ID[e.id].nome} pode despertar: veja na estante`, 'raro', { icone: 'cofre' });
-      continue;
-    }
-    if (e.tipo === 'acorde') {
-      vibrarSeLigado([40, 40, 40, 40, 140]);
-      avisar(`Acorde descoberto: ${ACORDE_POR_ID[e.id].nome}`, 'raro', { icone: 'nota' });
       continue;
     }
     if (e.tipo === 'chefeFalhou') avisar(`O chefe do andar ${e.andar} resistiu. ${useJogo.getState().estado.configuracoes.voltarSozinho ? 'O grupo tenta de novo já já.' : 'Fique mais forte e volte.'}`, 'ruim', { icone: 'relogio' });

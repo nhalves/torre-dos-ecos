@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { BaixarBackup } from '../components/Backup';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Sino } from '../components/Sino';
@@ -7,14 +6,12 @@ import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO, ANEL_ACERTOS, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
-import { formatarPercentual, formatarVezes, decimal } from '../game/format';
+import { formatarGanho, formatarPercentual, formatarVezes, decimal } from '../game/format';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
 import { horaDoSino, type HoraDoSino } from '../game/horaDoSino';
-import { alcanceDaAusencia } from '../game/entrada';
-import { andarInicialRun, bonusDoAnel, ecosAoPrestigiar, ouroInicialRun, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
-import { gastarLiberado } from '../game/automatico';
+import { andarInicialRun, bonusDoAnel, ecosAoPrestigiar, forcaDoSino, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
 import { EntradaToadas } from './Toadas';
@@ -39,12 +36,13 @@ export function TelaSino() {
   const [confirmando, setConfirmando] = useState(false);
   const [escolhido, setEscolhido] = useState<NoEcoId>(() => NOS_ECO.find((n) => podeComprarNo(estado, n.id))?.id ?? 'furia');
   const entrada = andarDaEntrada(estado);
-  const direto = estado.musica.direto && entrada !== null && entrada > andarInicialRun(estado) ? entrada : null;
   const preferir = useJogo((s) => s.preferirEntrada);
   const liberado = prestigioLiberado(estado);
   const ganho = ecosAoPrestigiar(estado);
   const hora = horaDoSino(estado);
   const temEcos = ecosAcumulados(estado) > 0;
+  // com os primeiros Ecos na mão, dezesseis notas de uma vez assustam: primeiro só uma de cada caminho
+  const estreando = temEcos && ecosGastos(estado) === 0 && estado.estatisticas.prestigios <= 2;
 
   return (
     <section className="tela tela-sino">
@@ -68,10 +66,16 @@ export function TelaSino() {
           <EntradaToadas />
           <EntradaDesafios />
           <EntradaFundicao />
-          {CAMINHOS.map((c) => (
-            <Pauta key={c.id} c={c} escolhido={escolhido} aoEscolher={setEscolhido} />
-          ))}
-          <Refazer />
+          {estreando ? (
+            <PrimeirasNotas />
+          ) : (
+            <>
+              {CAMINHOS.map((c) => (
+                <Pauta key={c.id} c={c} escolhido={escolhido} aoEscolher={setEscolhido} />
+              ))}
+              <Refazer />
+            </>
+          )}
         </>
       ) : (
         <div className="sino-estreia">
@@ -80,9 +84,8 @@ export function TelaSino() {
             <p>O Sino novo ainda não tocou. A primeira badalada dele abre a partitura em branco.</p>
           ) : (
             <>
-              <p>Tocar o Sino recomeça a subida e traz Ecos, que deixam o grupo mais forte para sempre.</p>
-              <p>A primeira badalada traz um prêmio: o grupo aprende a gastar o ouro sozinho, quando você quiser.</p>
-              <p className="texto-2">Com os primeiros Ecos você também começa a escrever a partitura: bônus permanentes em quatro caminhos, do seu jeito de jogar.</p>
+              <p>Tocar o Sino recomeça a subida no andar 1, com todo mundo mais forte para sempre.</p>
+              <p>A torre fica mais dura a cada chefe. Quando um deles não cair mais, é hora de tocar.</p>
             </>
           )}
           <EntradaFundicao />
@@ -90,7 +93,7 @@ export function TelaSino() {
       )}
 
       <div className="sino-pe">
-        {temEcos && <FichaNota id={escolhido} />}
+        {temEcos && !estreando && <FichaNota id={escolhido} />}
         {hora && <LinhaDaHora hora={hora} />}
         {liberado && <LinhaDoAnel />}
         {liberado ? (
@@ -98,6 +101,7 @@ export function TelaSino() {
             <span className="melhor-texto">
               <small>{hora?.fase === 'boa' ? (hora.vezes >= 1.1 ? `Boa hora: Ecos ${formatarVezes(hora.vezes)}` : 'Boa hora para recomeçar') : 'Recomeçar mais forte'}</small>
               Tocar o Sino
+              <small className="melhor-rende">Dano e ouro {formatarGanho(forcaDoSino(estado))}, para sempre</small>
             </span>
             <span className="melhor-custo">
               <Icone nome="eco" /> +{fmt(ganho)}
@@ -132,42 +136,29 @@ export function TelaSino() {
             </>
           }
         >
-          {hora ? <LinhaDaHora hora={hora} /> : <p>Se chegar antes ao andar {proximoAndarComMaisEcos(estado)}, o Sino rende mais.</p>}
-          <LinhaDoAnel />
-          <p>A badalada faz a torre esquecer esta subida. Vocês voltam ao pé da escada, e o som volta como Ecos.</p>
-          <div className="duas-colunas">
-            <div>
-              <h3 className="subtitulo">Volta ao começo</h3>
-              <p>{estado.refroes.meus.length > 0 ? 'Ouro, andar, níveis dos heróis, a vila e os refrões' : 'Ouro, andar, níveis dos heróis e a vila'}</p>
-            </div>
-            <div>
-              <h3 className="subtitulo positivo">Fica com você</h3>
-              <p>Ecos, partitura, equipamentos, fragmentos, memórias, lembranças e conquistas</p>
-            </div>
-          </div>
-          {estado.desafio === '' ? (
-            <>
-              <p>O grupo de agora vira um eco e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p>
-              <p>Com o jogo fechado por 10 minutos ou mais, a subida continua com esse eco até perto do andar {alcanceDaAusencia(estado, estado.andarMax)}.</p>
-            </>
-          ) : (
-            <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas já cumpridas ficam com você.</p>
-          )}
-          {!gastarLiberado(estado) && <p>Prêmio da primeira badalada: o grupo aprende a gastar o ouro sozinho. Você liga e desliga na luta.</p>}
+          <p className="sino-promessa">
+            <Icone nome="eco" tam={24} />
+            <span>
+              +{fmt(ganho)} {ganho === 1 ? 'Eco' : 'Ecos'}: dano e ouro <strong className="positivo">{formatarGanho(forcaDoSino(estado))}</strong>, para sempre
+            </span>
+          </p>
+          <p>
+            <strong>Volta ao começo:</strong> {estado.refroes.meus.length > 0 ? 'andar, ouro, níveis, Vila e cartas' : 'andar, ouro, níveis e Vila'}.
+          </p>
+          <p>
+            <strong>Fica:</strong> equipamentos, Ecos e todo o resto.
+          </p>
+          {estado.desafio === '' ? <p>O grupo de agora vira a velha guarda e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p> : <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas cumpridas ficam.</p>}
+          {!hora && <p className="texto-2">No andar {proximoAndarComMaisEcos(estado)} o Sino rende mais.</p>}
           {entrada !== null && entrada > andarInicialRun(estado) && (
             <label className="porta-direto">
               <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />
               <span>
                 <strong>Entrar direto pelo andar {entrada}</strong>
-                <small>Pula o começo da subida. O ouro{estado.musica.concertos.length > 0 ? ', os refrões e os bis' : ' e os refrões'} dos andares pulados vêm junto.</small>
+                <small>O ouro e as cartas dos andares pulados vêm junto.</small>
               </span>
             </label>
           )}
-          {estado.expedicoes.some((e) => e.resta > 0) && <p>Quem está em viagem segue na estrada e só luta quando voltar.</p>}
-          <p className="texto-2">
-            A próxima subida começa no andar {direto ?? andarInicialRun(estado)} com {fmt(ouroInicialRun(estado))} de ouro{direto !== null && ', mais o do trecho pulado'}.
-          </p>
-          <BaixarBackup />
         </Painel>
       )}
     </section>
@@ -183,8 +174,9 @@ function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
     <div className={`sino-hora ${boa ? 'boa' : ''}`}>
       <Icone nome={boa ? 'sino' : 'escada'} tam={20} />
       <div className="cresce">
-        {hora.fase === 'boa' && !espera && 'Boa hora: recomeçar agora leva mais longe do que esperar.'}
-        {hora.fase === 'boa' && espera && (
+        {hora.fase === 'boa' && hora.preso > 0 && `O chefe do andar ${hora.preso} não cede. Recomeçar é o jeito mais rápido de passar por ele.`}
+        {hora.fase === 'boa' && hora.preso === 0 && !espera && 'Boa hora: recomeçar agora leva mais longe do que esperar.'}
+        {hora.fase === 'boa' && hora.preso === 0 && espera && (
           <>
             {hora.cheio ? `O Sino está no ponto: os Ecos desta subida valem ${formatarVezes(ESPERA_MAX)}.` : `Boa hora para tocar. Se seguirem subindo, os Ecos rendem até ${formatarVezes(ESPERA_MAX)}.`}
             <span className="sino-espera" role="img" aria-label={`Ecos ${formatarVezes(hora.vezes)} pela espera`}>
@@ -196,7 +188,8 @@ function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
           </>
         )}
         {hora.fase === 'quase' && `Vocês passaram do recorde. Subam mais uns ${Math.ceil(hora.faltaS / 60)} min antes de tocar.`}
-        {hora.fase === 'cedo' && `Ainda é cedo: passe antes do andar ${hora.recorde}, o recorde.`}
+        {hora.fase === 'cedo' && recorde < ANDAR_PRESTIGIO && `Tentem primeiro o chefe do andar ${hora.recorde}.`}
+        {hora.fase === 'cedo' && recorde >= ANDAR_PRESTIGIO && `Ainda é cedo: passe antes do andar ${hora.recorde}, o recorde.`}
       </div>
     </div>
   );
@@ -213,6 +206,35 @@ function LinhaDoAnel() {
         Acertos no anel: +{formatarPercentual(bonusDoAnel(estado))} de Ecos ({acertos} de {ANEL_ACERTOS})
       </div>
     </div>
+  );
+}
+
+/** A primeira compra com Ecos: uma nota de cada caminho, com o que ela dá escrito embaixo. */
+function PrimeirasNotas() {
+  const fmt = useFormato();
+  const estado = useJogo((s) => s.estado);
+  const comprar = useJogo((s) => s.comprarNo);
+  const primeiras = CAMINHOS.map((c) => NOS_ECO.find((n) => n.caminho === c.id)!);
+  return (
+    <section className="primeiras-notas">
+      <h3>Escolha sua primeira melhoria</h3>
+      <p className="texto-2">Ela fica para sempre. Depois desta, abrem todas as outras.</p>
+      {primeiras.map((n) => (
+        <div key={n.id} className="no-ficha">
+          <Icone nome={n.icone} tam={28} classe="eco" />
+          <div className="cresce">
+            <strong>{n.nome}</strong>
+            <div className="positivo">{efeitoNo(n.id, 1, fmt)}</div>
+          </div>
+          <button className="botao botao-compra" disabled={!podeComprarNo(estado, n.id)} onClick={() => comprar(n.id)}>
+            <span>Comprar</span>
+            <span className="preco">
+              <Icone nome="eco" tam={16} /> {fmt(custoNo(n.id, 0))}
+            </span>
+          </button>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -279,7 +301,7 @@ function FichaNota({ id }: { id: NoEcoId }) {
           no.solo ? 'Soando' : 'Completo'
         ) : (
           <>
-            <span>Escrever</span>
+            <span>Comprar</span>
             <span className="preco">
               <Icone nome="eco" tam={16} /> {fmt(custoNo(id, nivel))}
             </span>

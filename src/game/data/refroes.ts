@@ -13,7 +13,7 @@ export interface EstiloDef {
   nome: string;
   resumo: string;
   icone: NomeIcone;
-  /** O efeito maior, que acorda com três refrões do estilo. */
+  /** O efeito maior, que acorda com dois refrões do estilo. */
   desperto: string;
   efeito: string;
 }
@@ -56,7 +56,7 @@ export const REFROES: RefraoDef[] = [
   { id: 'semPausa', estilo: 'coro', nome: 'Subida sem pausa', icone: 'escada', efeito: `Cada andar vencido soma ${pct(REFRAO_SUBIDA_POR_ANDAR)} de dano, até ${pct(REFRAO_SUBIDA_MAX)}. Perder para um chefe zera.` },
   { id: 'semPlateia', estilo: 'coro', nome: 'Sem plateia', icone: 'lua', efeito: `Depois de 15 s sem você tocar no inimigo, o grupo bate ${REFRAO_PLATEIA_MULT} vezes mais forte.` },
   { id: 'cerco', estilo: 'coro', nome: 'Cerco', icone: 'estilhaco', efeito: `Abaixo de metade da vida, o inimigo recebe ${decimal(REFRAO_CERCO_MULT)} vezes o dano do grupo.` },
-  { id: 'ecoFiel', estilo: 'coro', nome: 'Eco fiel', icone: 'som', efeito: 'O eco da última subida luta com a força toda até o fim, sem se despedir.' },
+  { id: 'ecoFiel', estilo: 'coro', nome: 'Velha guarda fiel', icone: 'som', efeito: 'A velha guarda luta com a força toda até o fim, sem se despedir.' },
 
   { id: 'chuva', estilo: 'feira', nome: 'Chuva de moedas', icone: 'ouro', efeito: `Um em cada ${Math.round(1 / REFRAO_DOURADO_CHANCE)} monstros aparece dourado e paga ${REFRAO_DOURADO_OURO} vezes mais.` },
   { id: 'doisDegraus', estilo: 'feira', nome: 'Dois degraus', icone: 'subir', efeito: `Cada andar pede ${REFRAO_MONSTROS_POR_ANDAR} monstros em vez de 10.` },

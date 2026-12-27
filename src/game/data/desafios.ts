@@ -8,7 +8,8 @@ export interface DesafioDef {
   regra: string;
   pedido: string; // quem pediu, e por quê
   icone: NomeIcone;
-  metas: number[]; // andares
+  metas: number[]; // andares, no mínimo: quem já foi bem mais longe recebe metas perto do próprio recorde
+  fixas?: boolean; // as metas não sobem com o recorde
   premio: (metas: number) => string; // somando as metas já cumpridas
 }
 
@@ -68,6 +69,7 @@ export const DESAFIOS: DesafioDef[] = [
     pedido: 'Quem perdeu a primeira subida pede para ver como foi.',
     icone: 'eco',
     metas: [80, 150, 220],
+    fixas: true,
     premio: (n) => `+${pct(PREMIO_PRIMEIRA * n)} de Ecos`,
   },
 ];

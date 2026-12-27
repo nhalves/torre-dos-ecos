@@ -49,8 +49,8 @@ function Oferta() {
   }, [mao]);
   if (oferta.length === 0) return null;
   return (
-    <section className="refrao-oferta" aria-label="Escolha um refrão">
-      <h3>{pendentes > 1 ? `Escolha um refrão (faltam ${pendentes})` : 'Escolha um refrão'}</h3>
+    <section className="refrao-oferta" aria-label="Escolha uma carta">
+      <h3>{pendentes > 1 ? `Escolha uma carta (faltam ${pendentes})` : 'Escolha uma carta'}</h3>
       <div key={mao} className="refrao-cartas">
         {oferta.map((id) => (
           <Carta key={id} id={id} chegando={vista !== mao} aoEscolher={() => escolher(id)} />
@@ -71,7 +71,7 @@ function Pauta() {
   const { meus } = estado.refroes;
   const altura = (e: EstiloId) => 58 - ESTILOS.findIndex((x) => x.id === e) * 12;
   return (
-    <div className="refrao-pauta" role="img" aria-label={`${meus.length} de ${andares.length} refrões nesta subida`}>
+    <div className="refrao-pauta" role="img" aria-label={`${meus.length} de ${andares.length} cartas nesta subida`}>
       <svg viewBox="0 -14 340 112" aria-hidden="true">
         {[16, 28, 40, 52, 64].map((y) => (
           <path key={y} d={`M4 ${y}H336`} className="linha" />
@@ -138,7 +138,7 @@ function Sozinho() {
   return (
     <section>
       <h3>Quem escolhe</h3>
-      <div className="refrao-sozinho" role="radiogroup" aria-label="Quem escolhe os refrões">
+      <div className="refrao-sozinho" role="radiogroup" aria-label="Quem escolhe as cartas">
         {opcoes.map((o) => (
           <button key={o.id} role="radio" aria-checked={sozinho === o.id} className={o.id && `e-${o.id}`} onClick={() => mudar(o.id)}>
             {o.nome}
@@ -157,7 +157,7 @@ function Cancioneiro() {
       <h3>
         Cancioneiro: {conhecidos.length} de {REFROES.length}
       </h3>
-      <p className="texto-2">Cada refrão que você leva em uma subida fica anotado aqui.</p>
+      <p className="texto-2">Cada carta que você já levou fica anotada aqui.</p>
       {ESTILOS.map((e) => {
         const cartas = REFROES.filter((r) => r.estilo === e.id);
         return (
@@ -172,7 +172,7 @@ function Cancioneiro() {
               </b>
             </summary>
             <p className="refrao-desperto">
-              <strong>Com três, desperta {e.desperto}.</strong> {e.efeito}
+              <strong>Com duas, desperta {e.desperto}.</strong> {e.efeito}
             </p>
             <ul className="refrao-lista">
               {cartas.map((r) => {
@@ -180,7 +180,7 @@ function Cancioneiro() {
                 return (
                   <li key={r.id} className={sabe ? '' : 'falta'}>
                     <Icone nome={sabe ? r.icone : 'interroga'} tam={24} />
-                    <span>{sabe ? <><strong>{r.nome}</strong> {r.efeito}</> : 'Ainda não levado em uma subida'}</span>
+                    <span>{sabe ? <><strong>{r.nome}</strong> {r.efeito}</> : 'Ainda não levada em uma subida'}</span>
                   </li>
                 );
               })}
@@ -195,7 +195,7 @@ function Cancioneiro() {
 export function Refroes() {
   return (
     <>
-      <p>Cada refrão muda uma regra desta subida. No próximo Sino eles somem, e a torre oferece outros.</p>
+      <p>Cada carta muda uma regra até o próximo Sino. Duas do mesmo estilo despertam um efeito maior.</p>
       <Oferta />
       <MinhaSubida />
       <Sozinho />

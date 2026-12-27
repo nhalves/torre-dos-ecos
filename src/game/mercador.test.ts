@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANDAR_MERCADOR, INVENTARIO_MAX, MERCADOR_VOLTA_MAX_H, MERCADOR_VOLTA_MIN_H } from './config';
+import { NIVEL_VILA_MAX, ANDAR_MERCADOR, INVENTARIO_MAX, MERCADOR_VOLTA_MAX_H, MERCADOR_VOLTA_MIN_H } from './config';
 import { falaDaVisita, FALAS_MERCADORA } from './data/mercadora';
 import { criarEstadoInicial } from './estado';
 import { desmontar, fragmentosDoItem, gerarItem } from './itens';
@@ -116,7 +116,7 @@ describe('ofertas', () => {
   it('comprar e desmontar sempre dá prejuízo, mesmo com todos os bônus de fragmentos', () => {
     for (const r of ['epico', 'lendario'] as const) {
       const s = comVisita(r);
-      s.construcoes.mina = 3000;
+      s.construcoes.mina = NIVEL_VILA_MAX;
       s.arvoreEcos.bagagem = 60;
       s.fragmentos = 1e6;
       const peca = s.mercador.visita!.peca;
@@ -213,7 +213,7 @@ describe('encomenda e chamada', () => {
 
   it('a chave em fragmentos custa mais do que a câmara devolve, e é a mesma da visita', () => {
     const s = comVisita();
-    s.construcoes.mina = 3000;
+    s.construcoes.mina = NIVEL_VILA_MAX;
     s.fragmentos = 1e9;
     s.ouro = 1e60;
     for (const porta of ['arma', 'armadura', 'amuleto'] as const) expect(precoDaChaveEmFragmentos(s)).toBeGreaterThan(fragmentosDaCamara(s, nivelMaximo(s, porta)));

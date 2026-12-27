@@ -40,11 +40,11 @@ const Peca = memo(
         <FiguraItem item={i} />
         <span className="item-valor">+{formatarPercentual(efeitoItem(i))}</span>
         {i.melhoria > 0 && <span className="item-melhoria">+{i.melhoria}</span>}
-        {i.novo ? <span className="item-novo">novo</span> : melhora && <span className="selo-melhor"><Icone nome="subir" tam={14} rotulo="Melhora alguém do grupo" /></span>}
+        {melhora && <span className="selo-melhor"><Icone nome="subir" tam={14} rotulo="Melhora alguém do grupo" /></span>}
       </button>
     );
   },
-  (a, b) => a.melhora === b.melhora && a.i.id === b.i.id && a.i.melhoria === b.i.melhoria && a.i.novo === b.i.novo,
+  (a, b) => a.melhora === b.melhora && a.i.id === b.i.id && a.i.melhoria === b.i.melhoria,
 );
 
 export function TelaMochila() {

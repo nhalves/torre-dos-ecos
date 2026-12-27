@@ -9,7 +9,6 @@ import { mercadorConhecido, passarMercador } from './mercador';
 import { hpMonstro, ouroInimigo } from './monstros';
 import { ganharOuro } from './ouro';
 import { minutoGuardado } from './reflexos';
-import { bonusVila } from './vila';
 import type { Expedicao, GameState } from './types';
 
 export interface GanhosOffline {
@@ -48,8 +47,7 @@ function seguro(n: number): number {
 export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: () => number = Math.random): GanhosOffline {
   const limiteS = limiteOfflineS(s);
   const segundos = Math.min(seguro(segundosFora), limiteS);
-  const fogueira = 1 + bonusVila(s, 'fogueira');
-  const ouroAcampamento = seguro(calcularOuroPorSegundo(s) * segundos * fogueira);
+  const ouroAcampamento = seguro(calcularOuroPorSegundo(s) * segundos);
   // usa o monstro normal do andar atual (mesmo se for andar de chefe)
   const dps = calcularDPS(s) * (s.arvoreEcos.ronda > 0 ? 1 + BONUS_RONDA : 1);
   let abates = 0;
@@ -57,7 +55,7 @@ export function calcularGanhosOffline(s: GameState, segundosFora: number, rng: (
   if (dps > 0 && segundos > 0) {
     const tempoPorAbate = hpMonstro(s.andarAtual) / dps + TEMPO_ENTRE_MONSTROS_S;
     abates = Math.floor(segundos / tempoPorAbate);
-    ouroCombate = seguro(abates * ouroInimigo(s, s.andarAtual, false) * (OFFLINE_FRACAO_COMBATE + BONUS_SONHO * s.arvoreEcos.sonho) * fogueira);
+    ouroCombate = seguro(abates * ouroInimigo(s, s.andarAtual, false) * (OFFLINE_FRACAO_COMBATE + BONUS_SONHO * s.arvoreEcos.sonho));
   }
   const andar = andarNaVolta(s, segundos);
   const ouroSubida = seguro(ouroDoTrecho(s, andar));

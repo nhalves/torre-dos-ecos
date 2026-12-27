@@ -25,7 +25,7 @@ export const CONDICOES: CondicaoDef[] = [
   { id: 'garganta', tipo: 'ajuda', nome: 'Garganta quente', icone: 'rapido', texto: `As habilidades voltam ${x(1 / SEMANA_GARGANTA)} vezes mais rápido.` },
   { id: 'ouvido', tipo: 'ajuda', nome: 'Ouvido afinado', icone: 'alvo', texto: `Cada acerto no anel bate ${x(SEMANA_ACERTO)} vezes mais forte.` },
   { id: 'degraus', tipo: 'ajuda', nome: 'Degraus curtos', icone: 'escada', texto: `Cada andar pede ${SEMANA_MONSTROS} monstros em vez de 10.` },
-  { id: 'ensaiado', tipo: 'ajuda', nome: 'Já ensaiado', icone: 'nota', texto: 'A tentativa começa com dois refrões do mesmo estilo.' },
+  { id: 'ensaiado', tipo: 'ajuda', nome: 'Já ensaiado', icone: 'nota', texto: 'A tentativa começa com duas cartas do mesmo estilo.' },
 ];
 
 export const CONDICAO_POR_ID = Object.fromEntries(CONDICOES.map((c) => [c.id, c])) as Record<CondicaoId, CondicaoDef>;

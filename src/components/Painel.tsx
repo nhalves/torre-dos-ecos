@@ -1,4 +1,5 @@
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { useCallback, useId, useRef, type ReactNode } from 'react';
 import { useArrastarFecha } from './arrastar';
 import { useFocoPreso } from './foco';
@@ -27,6 +28,7 @@ export function Painel({ titulo, aoFechar, children, rodape, classe = '' }: Prop
         <span className="painel-puxador" aria-hidden="true" />
         <div className="painel-topo">
           <div className="painel-titulo" id={id}>{titulo}</div>
+          <BotaoSom classe="no-painel" />
           <button className="painel-fechar" aria-label="Fechar" onClick={aoFechar}>
             <Icone nome="fechar" tam={24} />
           </button>

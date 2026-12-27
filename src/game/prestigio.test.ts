@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PRIMEIRO_SINO_ECOS } from './config';
 import { calcularOuroPorSegundo } from './acampamento';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS } from './herois';
@@ -44,8 +45,8 @@ describe('prestígio', () => {
     s.construcoes.mina = 10;
     s.estatisticas.monstrosDerrotados = 5000;
     const r = prestigiar(s, 99);
-    expect(r.ecos).toBe(3 + 11);
-    expect(r.estatisticas.ecosTotais).toBe(11);
+    expect(r.ecos).toBe(3 + 11 + PRIMEIRO_SINO_ECOS);
+    expect(r.estatisticas.ecosTotais).toBe(11 + PRIMEIRO_SINO_ECOS);
     expect(r.estatisticas.prestigios).toBe(1);
     expect(r.estatisticas.monstrosDerrotados).toBe(5000);
     expect(r.estatisticas.inicioRun).toBe(99);
@@ -65,10 +66,12 @@ describe('prestígio', () => {
     const s = criarEstadoInicial(0);
     s.construcoes.fogueira = 2;
     const dps = calcularDPS(s);
-    const ops = calcularOuroPorSegundo(s);
     s.ecos = 4;
     expect(calcularDPS(s)).toBeCloseTo(dps * 1.05 ** 4);
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(ops * 1.05 ** 4);
+    s.andarMax = 20; // embaixo a Fogueira paga o mínimo
+    const comEcos = calcularOuroPorSegundo(s);
+    s.ecos = 0;
+    expect(comEcos / calcularOuroPorSegundo(s)).toBeCloseTo(1.05 ** 4);
     s.ecos = 100;
     expect(calcularDPS(s) / dps).toBeCloseTo(1.05 ** 100, 5);
     s.ecos = 400;

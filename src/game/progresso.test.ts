@@ -3,7 +3,7 @@ import { comprarConstrucao } from './acampamento';
 import { CONQUISTAS } from './data/conquistas';
 import { criarEstadoInicial } from './estado';
 import { multDanoGlobal } from './herois';
-import { arredondarBonito, atualizarProgresso, gerarMissao, progressoMissao } from './progresso';
+import { arredondarBonito, atualizarProgresso, gerarMissao, missaoQuase, progressoMissao } from './progresso';
 import { tick } from './tick';
 
 const rng = () => 0.5;
@@ -27,6 +27,19 @@ describe('conquistas', () => {
 });
 
 describe('missões', () => {
+  it('mostra na luta a que está mais perto do fim, só até o primeiro Sino', () => {
+    const s = criarEstadoInicial(0);
+    s.missoes = [
+      { id: '1', tipo: 'derrotarMonstros', alvo: 10, inicio: 0, recompensa: { tipo: 'ouro', valor: 1 } },
+      { id: '2', tipo: 'tocar', alvo: 10, inicio: 0, recompensa: { tipo: 'ouro', valor: 1 } },
+    ];
+    expect(missaoQuase(s)).toBeNull();
+    s.estatisticas.monstrosDerrotados = 6;
+    s.estatisticas.toques = 8;
+    expect(missaoQuase(s)?.tipo).toBe('tocar');
+    s.estatisticas.prestigios = 1;
+    expect(missaoQuase(s)).toBeNull();
+  });
   it('arredonda metas', () => {
     expect(arredondarBonito(1234)).toBe(1200);
     expect(arredondarBonito(7.4)).toBe(7);
@@ -40,7 +53,7 @@ describe('missões', () => {
   it('concluir paga a recompensa e sorteia outra', () => {
     let s = criarEstadoInicial(0);
     s.missoes = [{ id: 'mx', tipo: 'comprarConstrucao', construcao: 'fogueira', alvo: 1, inicio: 0, recompensa: { tipo: 'fragmentos', valor: 9 } }];
-    s = comprarConstrucao(s, 'fogueira', 1);
+    s = comprarConstrucao(s, 'fogueira');
     expect(progressoMissao(s, s.missoes[0])).toBe(1);
     const r = atualizarProgresso(s, rng);
     expect(r.estado.fragmentos).toBe(9);

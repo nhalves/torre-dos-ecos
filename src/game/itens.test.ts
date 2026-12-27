@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INVENTARIO_MAX } from './config';
+import { MELHORIA_MAX, INVENTARIO_MAX } from './config';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS } from './herois';
 import {
@@ -136,16 +136,16 @@ describe('equipamentos', () => {
     expect(r.inventario.map((i) => i.id)).toEqual(['b']);
     expect(r.fragmentos).toBe(2);
   });
-  it('melhorar gasta fragmentos e para no +50', () => {
+  it('melhorar gasta fragmentos e para no último nível', () => {
     const s = criarEstadoInicial(0);
     s.inventario = [item({ id: 'a', raridade: 'raro' })];
-    s.fragmentos = 30_000;
+    s.fragmentos = 500_000;
     expect(custoMelhoria(s.inventario[0])).toBe(20);
     let e = s;
-    for (let i = 0; i < 60; i++) e = melhorar(e, 'a');
-    expect(e.inventario[0].melhoria).toBe(50);
+    for (let i = 0; i < MELHORIA_MAX + 10; i++) e = melhorar(e, 'a');
+    expect(e.inventario[0].melhoria).toBe(MELHORIA_MAX);
     expect(custoMelhoria(e.inventario[0])).toBeNull();
-    expect(e.fragmentos).toBe(30_000 - 20 * 1275);
+    expect(e.fragmentos).toBe(500_000 - 10 * MELHORIA_MAX * (MELHORIA_MAX + 1));
     expect(melhorar(s, 'a', true)).toEqual(e);
     // com pouco, vai até onde der e não passa do bolso
     const curto = melhorar({ ...s, fragmentos: 70 }, 'a', true);

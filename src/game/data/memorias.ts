@@ -19,7 +19,7 @@ export const COLECOES: ColecaoDef[] = [
     bonus: '+10% de dano',
     icone: 'arma',
     memorias: [
-      { id: 'porao1', andar: 2, titulo: 'A última festa', texto: 'Na noite em que o Sino rachou, a cidade inteira estava na praça. Quem estava lá jura que não ouviu estrondo nenhum. Ouviu o silêncio chegando.' },
+      { id: 'porao1', andar: 2, titulo: 'A última festa', texto: 'Na noite em que o Sino rachou, a vila inteira estava na praça. Quem estava lá jura que não ouviu estrondo nenhum. Ouviu o silêncio chegando.' },
       { id: 'porao2', andar: 4, titulo: 'Copos na parede', texto: 'O pessoal do porão encostava copos na pedra para ouvir a música lá de cima. Os copos continuam aqui. Com o ouvido colado, ainda dá para pegar um pedaço de valsa.' },
       { id: 'porao3', andar: 6, titulo: 'A marcha da companhia', texto: 'Bruna marcava o passo da companhia no tambor. Quando os sons foram embora, quarenta soldados pararam no meio da rua, cada um com um pé no ar. A marcha deles está em algum lugar aqui em cima.' },
       { id: 'porao4', andar: 9, titulo: 'O que os monstros são', texto: 'Ninguém guardou os ecos, então eles vestiram o que acharam: pelo de rato, casca de barata, coroa de sapo. Quando perdem a luta, voltam a ser som. É por isso que brilham.' },
@@ -59,8 +59,8 @@ export const COLECOES: ColecaoDef[] = [
     bonus: '+10% de Ecos ao tocar o Sino',
     icone: 'eco',
     memorias: [
-      { id: 'ceu1', andar: 105, titulo: 'A cidade vista de cima', texto: 'Daqui dá para ver a praça. As pessoas ainda conversam, mexendo a boca, esperando que um dia saia alguma coisa.' },
-      { id: 'ceu2', andar: 118, titulo: 'A primeira subida', texto: 'Na primeira vez, os seis chegaram ao topo sem perder ninguém. A cidade ainda tinha som, e o Sino era novo. Tocaram para estrear. Quando a badalada acabou já estavam lá embaixo, contentes, sem reparar que tinham deixado alguma coisa lá em cima.' },
+      { id: 'ceu1', andar: 105, titulo: 'A vila vista de cima', texto: 'Daqui dá para ver a praça. As pessoas ainda conversam, mexendo a boca, esperando que um dia saia alguma coisa.' },
+      { id: 'ceu2', andar: 118, titulo: 'A primeira subida', texto: 'Na primeira vez, os seis chegaram ao topo sem perder ninguém. A vila ainda tinha som, e o Sino era novo. Tocaram para estrear. Quando a badalada acabou já estavam lá embaixo, contentes, sem reparar que tinham deixado alguma coisa lá em cima.' },
       { id: 'ceu3', andar: 134, titulo: 'O que o Sino guarda', texto: 'Cada badalada deixa no topo uma cópia de quem tocou. A primeira cópia ficou muito tempo sozinha. Para não esquecer quem era, repetia seis nomes em voz alta.' },
       { id: 'ceu4', andar: 146, titulo: 'A coroa', texto: 'Ela fez a coroa com lascas do Sino e a batuta com o que sobrou do badalo. Não tem rosto porque seis rostos não cabem em um. Rege cada subida esperando a que termine de outro jeito.' },
     ],
@@ -70,7 +70,7 @@ export const COLECOES: ColecaoDef[] = [
     icone: 'alvo',
     memorias: [
       { id: 'relojoaria1', andar: 156, titulo: 'Nove e doze', texto: 'Todos os relógios daqui marcam nove e doze, a hora em que o Sino rachou. O Relojoeiro continua dando corda, um por um, por educação.' },
-      { id: 'relojoaria2', andar: 167, titulo: 'A encomenda', texto: 'A cidade pediu um relógio que nunca passasse da meia-noite, para a festa não acabar. O Relojoeiro avisou que dava para fazer. Avisou também que ninguém ia gostar.' },
+      { id: 'relojoaria2', andar: 167, titulo: 'A encomenda', texto: 'A vila pediu um relógio que nunca passasse da meia-noite, para a festa não acabar. O Relojoeiro avisou que dava para fazer. Avisou também que ninguém ia gostar.' },
       { id: 'relojoaria3', andar: 179, titulo: 'O tempo de Ícaro', texto: 'Numa gaveta com o nome de Ícaro estava guardado o instante que ele esperou antes de tocar a retirada. Cabia na palma da mão. Ele achava que tinha sido muito maior.' },
       { id: 'relojoaria4', andar: 193, titulo: 'Tique sem taque', texto: 'Cada relógio perdeu o taque e ficou só com o tique. A água que pinga do teto cai no intervalo certinho. O som desceu daqui para algum lugar com muita água.' },
     ],
@@ -79,9 +79,9 @@ export const COLECOES: ColecaoDef[] = [
     bonus: 'Duetos 25% mais fortes',
     icone: 'alvorada',
     memorias: [
-      { id: 'mar1', andar: 212, titulo: 'De onde vem a água', texto: 'Quando a cidade ficou muda, tudo que as pessoas iam dizer e não disseram precisou ir para algum lugar. Escorreu para cá. É por isso que o mar tem gosto de choro e, às vezes, de piada.' },
+      { id: 'mar1', andar: 212, titulo: 'De onde vem a água', texto: 'Quando a vila ficou muda, tudo que as pessoas iam dizer e não disseram precisou ir para algum lugar. Escorreu para cá. É por isso que o mar tem gosto de choro e, às vezes, de piada.' },
       { id: 'mar2', andar: 236, titulo: 'O farol', texto: 'O Faroleiro acendia a luz para quem enxergava e tocava a buzina para quem não enxergava. Quando a buzina calou, ele desceu na água para avisar os barcos de perto.' },
-      { id: 'mar3', andar: 261, titulo: 'A nota mais grave', texto: 'A Baleia cantava tão grave que a cidade sentia no chão e achava que era fome. Hoje todo mundo janta na hora certa e continua com a impressão de que falta alguma coisa.' },
+      { id: 'mar3', andar: 261, titulo: 'A nota mais grave', texto: 'A Baleia cantava tão grave que a vila sentia no chão e achava que era fome. Hoje todo mundo janta na hora certa e continua com a impressão de que falta alguma coisa.' },
       { id: 'mar4', andar: 288, titulo: 'Garrafa com recado', texto: 'Dentro da garrafa havia um "boa noite" que Bruna não chegou a dar ao último soldado da fila. Ela tirou a rolha devagar, para não derramar.' },
     ],
   },

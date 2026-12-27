@@ -40,7 +40,7 @@ describe('refrões: quando chegam', () => {
     expect(tick(r.estado, 5, Math.random).estado.refroes.oferta).toEqual(r.estado.refroes.oferta);
   });
 
-  it('são sempre seis andares crescentes, qualquer que seja o recorde', () => {
+  it('são sempre quatro andares crescentes, qualquer que seja o recorde', () => {
     for (const recorde of [1, 30, 87, 250, 5000]) {
       const s = criarEstadoInicial(0);
       s.refroes.estreia = false;
@@ -48,8 +48,15 @@ describe('refrões: quando chegam', () => {
       const a = andaresDosRefroes(s);
       expect(a).toHaveLength(REFROES_POR_SUBIDA);
       expect([...new Set(a)].sort((x, y) => x - y)).toEqual(a);
-      expect(a[5]).toBeLessThanOrEqual(Math.max(RECORDE_MINIMO_REFRAO, recorde));
+      expect(a[a.length - 1]).toBeLessThanOrEqual(Math.max(RECORDE_MINIMO_REFRAO, recorde));
     }
+  });
+
+  it('a primeira mesa da vida é sempre a mesma, com três estilos', () => {
+    const s = criarEstadoInicial(0);
+    const mesa = sortearOferta(s, Math.random);
+    expect(sortearOferta(s, () => 0)).toEqual(mesa);
+    expect(new Set(mesa.map((id) => REFRAO_POR_ID[id].estilo)).size).toBe(3);
   });
 
   it('as três cartas são diferentes, de dois estilos ou mais, e nunca repetem o que já foi escolhido', () => {
@@ -211,7 +218,7 @@ describe('save da versão 13', () => {
     const r = v13(110, 4);
     if (!r.ok) throw new Error('não carregou');
     expect(r.estado).toMatchObject({ ouro: 777, andarMax: 110, refroes: { recorde: 200, estreia: false, meus: [], oferta: [] } });
-    expect(escolhasPendentes(r.estado)).toBe(4);
+    expect(escolhasPendentes(r.estado)).toBe(3);
   });
 
   it('quem nunca tocou o Sino segue na estreia', () => {

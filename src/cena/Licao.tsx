@@ -1,3 +1,6 @@
+import { nomeDaPeca } from '../game/data/itens';
+import { melhorPecaDaMochila } from '../game/equipar';
+import { efeitoCurto } from '../screens/itemUi';
 import { LICOES, type LicaoId } from '../game/licoes';
 import { useJogo } from '../store/jogo';
 
@@ -7,7 +10,9 @@ export function Licao({ id }: { id: LicaoId }) {
   const chamar = useJogo((s) => s.comprarHeroi);
   const setConfig = useJogo((s) => s.setConfig);
   const avisar = useJogo((s) => s.avisar);
-  const { texto, acao } = LICOES[id];
+  const peca = useJogo((s) => (LICOES[id].acao === 'vestir' ? melhorPecaDaMochila(s.estado) : null));
+  const { acao } = LICOES[id];
+  const texto = peca && id !== 'perdeuPeca' ? `${nomeDaPeca(peca.nome)}: ${efeitoCurto(peca)}` : LICOES[id].texto;
   return (
     <div className={`licao ${acao ? 'com-acao' : ''}`} role="status">
       <span>{texto}</span>
@@ -24,7 +29,7 @@ export function Licao({ id }: { id: LicaoId }) {
       )}
       {acao === 'chamar' && (
         <button className="licao-vestir" onClick={() => chamar('ravi')}>
-          Recrutar
+          Chamar
         </button>
       )}
       {acao === 'pular' && (

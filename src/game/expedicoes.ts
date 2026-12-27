@@ -4,7 +4,7 @@ import { DESTINO_POR_ID, LEMBRANCAS, NOTICIAS, type LembrancaDef } from './data/
 import { IDS_HEROIS } from './data/herois';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
-import { contarFeito, procurarReliquia } from './reliquias';
+import { procurarReliquia } from './reliquias';
 import { multFragmentos, velocidadeViagem } from './vila';
 import type { DestinoId, EventoJogo, Expedicao, GameState, HeroiId } from './types';
 
@@ -97,7 +97,6 @@ export function receberNoRascunho(s: GameState, destino: DestinoId, rng: Rng, ev
   }
   eventos.push({ tipo: 'expedicaoRecebida', heroi: e.heroi, destino, fragmentos, lembranca, chave });
   if (e.resta > 0) return;
-  contarFeito(s, 'mala', eventos);
   procurarReliquia(s, destino, rng, eventos);
 }
 

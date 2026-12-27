@@ -4,16 +4,14 @@ import { arte } from '../arte';
 import { chaveDaPauta, ensaiar, pautaDaChave } from '../audio/som';
 import { BotaoCompra } from '../components/BotaoCompra';
 import { Icone } from '../components/Icone';
-import { BotaoModo } from '../components/SeletorCompra';
 import { useFormato } from '../components/useFormato';
-import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase, proximoMarco } from '../game/acampamento';
-import { BONUS_VILA, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO } from '../game/config';
+import { calcularOuroPorSegundo, construcaoRevelada, custoConstrucao, ofertaConstrucao } from '../game/acampamento';
+import { FRACAO_REVELAR_CONSTRUCAO } from '../game/config';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from '../game/data/construcoes';
 import { NOME_MERCADORA } from '../game/data/mercadora';
 import { expedicoesLiberadas } from '../game/expedicoes';
-import { multOuroGlobal } from '../game/multiplicadores';
 import { musicaToca } from '../game/pauta';
-import { nivelVila, textoUtilidade } from '../game/vila';
+import { textoUtilidade } from '../game/vila';
 import type { ConstrucaoId } from '../game/types';
 import { useNoite } from '../store/noite';
 import { useJogo } from '../store/jogo';
@@ -48,16 +46,15 @@ function useMusicaDaCidade(): boolean {
   return chave !== '';
 }
 
-/** A construção muda de tamanho nos marcos de 25 e 50. */
-const tamanho = (qtd: number) => (qtd >= 50 ? 3 : qtd >= 25 ? 2 : 1);
+/** A construção cresce no desenho nos níveis 5 e 12. */
+const tamanho = (nivel: number) => (nivel >= 12 ? 3 : nivel >= 5 ? 2 : 1);
 
 export function TelaVila() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
-  const modo = useJogo((s) => s.modoCompra);
   const comprar = useJogo((s) => s.comprarConstrucao);
   const [escolhida, setEscolhida] = useState<ConstrucaoId>(() => {
-    const cabe = CONSTRUCOES.filter((c) => ofertaConstrucao(estado, c.id, 1).podeComprar);
+    const cabe = CONSTRUCOES.filter((c) => ofertaConstrucao(estado, c.id).podeComprar);
     return (cabe[cabe.length - 1] ?? CONSTRUCOES[0]).id;
   });
   const cena = useRef<HTMLDivElement>(null);
@@ -70,18 +67,16 @@ export function TelaVila() {
   const abrirMercador = useJogo((s) => s.abrirMercador);
   const abrirPainel = useJogo((s) => s.abrirPainel);
   const voltaram = estado.expedicoes.filter((e) => e.resta <= 0).length;
-  const mult = multOuroGlobal(estado);
   const total = calcularOuroPorSegundo(estado);
   const proximaOculta = CONSTRUCOES.find((c) => !construcaoRevelada(estado, c.id));
 
   const c = CONSTRUCAO_POR_ID[escolhida];
   const revelada = construcaoRevelada(estado, escolhida);
-  const qtd = estado.construcoes[escolhida];
-  const nivel = nivelVila(qtd);
-  const o = ofertaConstrucao(estado, escolhida, modo);
-  const marco = proximoMarco(qtd, MARCOS_CONSTRUCAO);
-  const rende = producaoBase(escolhida, qtd) * mult;
-  const ganho = producaoBase(escolhida, qtd + o.quantidade) * mult - rende;
+  const nivel = estado.construcoes[escolhida];
+  const o = ofertaConstrucao(estado, escolhida);
+  const comMais = calcularOuroPorSegundo({ ...estado, construcoes: { ...estado.construcoes, fogueira: estado.construcoes.fogueira + 1 } });
+  // a Fogueira se mede em ouro; as outras, no que fazem pelo grupo
+  const efeito = (n: number) => (escolhida === 'fogueira' ? `${fmt(n > estado.construcoes.fogueira ? comMais : total)} de ouro por segundo` : textoUtilidade(escolhida, n));
 
   return (
     <section className="tela tela-vila">
@@ -89,7 +84,7 @@ export function TelaVila() {
         <div className="vila-topo">
           <h2 className="titulo-tela">Vila</h2>
           <span>
-            <strong className="numero-forte">+{fmt(total)}</strong> por segundo
+            Fogueira: <strong className="numero-forte">+{fmt(total)}</strong> de ouro por segundo
           </span>
         </div>
         <div className="vila-atalhos">
@@ -123,7 +118,7 @@ export function TelaVila() {
           {LUGARES.map(([id, x, y]) => {
             const n = estado.construcoes[id];
             const vista = construcaoRevelada(estado, id);
-            const cabe = vista && ofertaConstrucao(estado, id, modo).podeComprar;
+            const cabe = vista && ofertaConstrucao(estado, id).podeComprar;
             const figura = n > 0 ? `vila-${id}-${tamanho(n)}` : 'vila-lote';
             return (
               <button
@@ -132,7 +127,7 @@ export function TelaVila() {
                 style={{ left: `${((x - FIGURA.w / 2) / L) * 100}%`, top: `${((y - FIGURA.base) / A) * 100}%`, width: `${(FIGURA.w / L) * 100}%` }}
                 onClick={() => setEscolhida(id)}
                 aria-pressed={escolhida === id}
-                aria-label={vista ? `${CONSTRUCAO_POR_ID[id].nome}, ${n}` : 'Terreno vazio'}
+                aria-label={vista ? `${CONSTRUCAO_POR_ID[id].nome}, nível ${n}` : 'Terreno vazio'}
               >
                 <img key={figura} src={arte(figura)} alt="" draggable={false} />
                 <span className="predio-placa">{!vista ? '?' : n === 0 ? 'Construir' : n}</span>
@@ -153,37 +148,20 @@ export function TelaVila() {
           <>
             <div className="linha-entre">
               <h3>{c.nome}</h3>
-              <span>
-                {qtd > 0 ? (
-                  <>
-                    <strong>{fmt(rende)}</strong>/s <span className="texto-2">({total > 0 ? Math.round((rende / total) * 100) : 0}% da vila)</span>
-                  </>
-                ) : (
-                  <span className="texto-2">Ainda não construída</span>
-                )}
+              <span className="texto-2">{nivel > 0 ? `Nível ${nivel}` : 'Ainda não construída'}</span>
+            </div>
+            <div className="vila-efeito">
+              <Icone nome={c.icone} tam={22} />
+              <span className="cresce">
+                {nivel > 0 && <span>{efeito(nivel)}</span>}
+                {o.quantidade > 0 && <strong>{nivel > 0 ? 'Próximo: ' : ''}{efeito(nivel + 1)}</strong>}
               </span>
             </div>
-            <div className="vila-util">
-              <Icone nome={c.icone} tam={18} /> {textoUtilidade(escolhida, Math.max(1, nivel))}
-            </div>
-            {qtd > 0 && marco !== null && (
-              <div className="heroi-marco">
-                <span className="barra-mini">
-                  <span style={{ width: `${(qtd / marco) * 100}%` }} />
-                </span>
-                {qtd} de {marco} para {Math.round(BONUS_VILA[escolhida] * (nivel + 1) * 100)}% e render ×2
-              </div>
-            )}
             {estado.desafio === 'longe' && <p className="texto-2">Dia de folga: neste desafio ninguém constrói.</p>}
             <div className="vila-compra">
-              <BotaoModo />
               <BotaoCompra
                 classe="cresce"
-                rotulo={
-                  <>
-                    {qtd === 0 ? 'Construir' : `+${o.quantidade}`} <small>rende +{fmt(ganho)}/s</small>
-                  </>
-                }
+                rotulo={o.quantidade === 0 ? 'Nível máximo' : nivel === 0 ? 'Construir' : `Subir para o nível ${nivel + 1}`}
                 custo={o.custo}
                 habilitado={o.podeComprar}
                 aoComprar={() => comprar(escolhida)}

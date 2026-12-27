@@ -12,6 +12,7 @@ import {
   PRESTIGIO_ANDAR_DESCONTO,
   PRESTIGIO_DIVISOR,
   PRESTIGIO_EXPOENTE,
+  PRIMEIRO_SINO_ECOS,
   SINO_BOA_HORA_S,
 } from './config';
 import { sairDaCamara } from './camaras';
@@ -20,6 +21,7 @@ import { entrarDireto } from './entrada';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado, combateInicial, construcoesIniciais, recargasIniciais } from './estado';
 import { ehAndarChefe } from './monstros';
+import { multEcos } from './multiplicadores';
 import { emExpedicao, receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { multEcosDoBronze } from './metal';
@@ -27,7 +29,7 @@ import { recomecarPortas } from './portas';
 import { recomecarRefroes } from './refroes';
 import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
-import { contarDominio, recomecarToada } from './toadas';
+import { recomecarToada } from './toadas';
 import { finalVisto, proximaMeta } from './desafios';
 import { falaDoSino } from './sinos';
 import type { DesafioId, EventoJogo, GameState } from './types';
@@ -59,11 +61,22 @@ export function bonusDoAnel(s: GameState): number {
 
 /** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes, o da espera e o do anel. */
 function ecosNoAndar(s: GameState, andar: number): number {
-  return Math.floor(ecosPorAndar(andar) * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s) * (1 + bonusDoAnel(s)));
+  const base = ecosPorAndar(andar);
+  const primeiro = base > 0 && s.estatisticas.prestigios === 0 ? PRIMEIRO_SINO_ECOS : 0;
+  return primeiro + Math.floor(base * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s) * (1 + bonusDoAnel(s)));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {
   return ecosNoAndar(s, s.andarMax);
+}
+
+/** Quantas vezes o dano e o ouro ficam maiores depois de tocar o Sino agora (1,1 = 10% a mais). */
+export function forcaDoSino(s: GameState): number {
+  const ganho = ecosAoPrestigiar(s);
+  if (ganho <= 0) return 1;
+  const hoje = { ...s, desafio: '' as const };
+  const r = multEcos({ ...hoje, ecos: s.ecos + ganho, estatisticas: { ...s.estatisticas, ecosTotais: s.estatisticas.ecosTotais + ganho } }) / multEcos(hoje);
+  return Number.isFinite(r) && r > 1 ? r : 1;
 }
 
 /** Próximo andar em que o ganho de Ecos aumenta. */
@@ -104,7 +117,6 @@ export function prestigiar(estado: GameState, agora: number = Date.now(), evento
   s.ecos += ganho;
   s.estatisticas.ecosTotais += ganho;
   s.estatisticas.prestigios++;
-  contarDominio(s, eventos);
   s.desafio = desafio;
   voltarAoPe(s, agora);
   const antes = s.andarAtual;

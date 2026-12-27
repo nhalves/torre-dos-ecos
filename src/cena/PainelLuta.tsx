@@ -2,8 +2,11 @@ import { Icone } from '../components/Icone';
 import { BotaoModo } from '../components/SeletorCompra';
 import { aoAcionar, useSegurar } from '../components/segurar';
 import { useFormato } from '../components/useFormato';
+import { formatarGanho, formatarPercentual } from '../game/format';
+import { forcaDoSino, prestigioLiberado } from '../game/prestigio';
+import { textoUtilidade } from '../game/vila';
 import { gastarLiberado } from '../game/automatico';
-import { BONUS_RONDA, VOLTA_CHEFE_S } from '../game/config';
+import { BONUS_RONDA, QUEDAS_PARA_O_SINO, VOLTA_CHEFE_S } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { foraDoDesafio } from '../game/desafios';
@@ -13,7 +16,7 @@ import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
 import { rondando } from '../game/partitura';
-import { ganhoDaCompra, melhorCompra } from '../game/sugestao';
+import { ganhoDeDano, ganhoDeOuro, melhorCompra, ouroPorSegundoTotal } from '../game/sugestao';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
 
@@ -39,26 +42,36 @@ export function PainelLuta() {
   const volta = chefeEspera && combate.voltaDano > 0 && estado.configuracoes.voltarSozinho;
   const proximoRecruta = HEROIS.find((h) => estado.herois[h.id].nivel === 0 && !foraDoDesafio(estado, h.id));
   const gastando = estado.configuracoes.gastarSozinho && gastarLiberado(estado);
-  const sug = melhorCompra(estado, gastando ? 1 : modo);
+  const sug = melhorCompra(estado);
 
   let acaoSug = '';
   if (sug?.tipo === 'heroi') {
     const nome = HEROI_POR_ID[sug.id].nome;
-    acaoSug = estado.herois[sug.id].nivel === 0 ? `Recrutar ${nome}` : `${nome} +${sug.quantidade}`;
+    acaoSug = estado.herois[sug.id].nivel === 0 ? `Chamar ${nome}` : `${nome} +${sug.quantidade}`;
   } else if (sug) {
     const { nome } = CONSTRUCAO_POR_ID[sug.id];
-    acaoSug = estado.construcoes[sug.id] === 0 ? `Construir ${nome}` : `${nome} +${sug.quantidade}`;
+    acaoSug = estado.construcoes[sug.id] === 0 ? `Construir ${nome}` : `${nome} nível ${estado.construcoes[sug.id] + 1}`;
   }
-  const ganho = sug ? fmt(ganhoDaCompra(estado, sug)) : '0';
   // o que a compra faz, sem depender de passar o mouse por cima
-  const rende = !sug || ganho === '0' ? '' : sug.tipo === 'heroi' ? `+${ganho} de dano/s` : `Vila: +${ganho} de ouro/s`;
+  const maisDano = sug ? ganhoDeDano(estado, sug) : 0;
+  const rende = !sug
+    ? ''
+    : sug.tipo === 'construcao'
+      ? sug.id === 'fogueira'
+        ? `Rende +${fmt(ganhoDeOuro(estado, sug))} de ouro/s`
+        : textoUtilidade(sug.id, 1)
+      : maisDano >= 0.001
+        ? `${formatarGanho(1 + maisDano)} de dano`
+        : 'Entra no grupo';
+  const espera = sug && !sug.podeComprar ? Math.ceil((sug.custo - estado.ouro) / Math.max(1e-9, ouroPorSegundoTotal(estado))) : 0;
 
   return (
     <div className="painel-luta">
+      {chefeEspera && combate.voltaDano > 0 && <Parede />}
       <div className="luta-linha">
-        <div className="luta-dano">
+        <div className="luta-dano" data-dica="O dano que o grupo causa sozinho, por segundo. A velha guarda é o grupo da última subida, que ajuda nos primeiros andares">
           <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">dano/s</span>
-          {dpsDoEco(estado) > 0 && <span className="luta-eco">+{fmt(dpsDoEco(estado))} eco</span>}
+          {dpsDoEco(estado) > 0 && <span className="luta-eco"><Icone nome="amigos" tam={15} rotulo="Velha guarda" /> +{fmt(dpsDoEco(estado))}</span>}
           {rondando(estado) && <span className="luta-eco">Ronda +{BONUS_RONDA * 100}%</span>}
         </div>
         {estado.desafio !== 'silencio' && HEROIS.some((h) => habilidadeAprendida(estado, h.id)) && (
@@ -66,6 +79,7 @@ export function PainelLuta() {
             className={`ficha ${automatico ? 'ligada' : ''}`}
             aria-pressed={automatico}
             aria-label="Habilidades automáticas, um pouco mais fracas"
+            data-dica="O grupo usa as habilidades sozinho, um pouco mais fracas do que pela sua mão"
             {...aoAcionar(() => setConfig({ habilidadesAuto: !automatico }))}
           >
             <Icone nome="auto" tam={18} /> Auto
@@ -73,12 +87,12 @@ export function PainelLuta() {
         )}
         <BotaoModo />
         {chefeEspera ? (
-          <button className="ficha desafio" aria-label={volta ? `Desafiar chefe. O grupo volta sozinho em até ${Math.ceil(combate.voltaEm)} segundos` : 'Desafiar chefe'} {...aoAcionar(desafiar)}>
+          <button className="ficha desafio" data-dica="Tenta o chefe de novo. O grupo também volta sozinho quando estiver mais forte" aria-label={volta ? `Desafiar chefe. O grupo volta sozinho em até ${Math.ceil(combate.voltaEm)} segundos` : 'Desafiar chefe'} {...aoAcionar(desafiar)}>
             {volta && <span className="desafio-volta" style={{ transform: `scaleX(${Math.min(1, Math.max(1 - combate.voltaEm / VOLTA_CHEFE_S, calcularDPS(estado) / combate.voltaDano))})` }} />}
             <Icone nome="coroa" tam={18} /> Desafiar
           </button>
         ) : (
-          <button className={`ficha ${combate.autoSubir ? 'ligada' : ''}`} aria-pressed={combate.autoSubir} {...aoAcionar(combate.autoSubir ? alternarAuto : desafiar)}>
+          <button data-dica="Subindo: o grupo passa para o próximo andar sozinho. Parado: fica neste, juntando ouro" className={`ficha ${combate.autoSubir ? 'ligada' : ''}`} aria-pressed={combate.autoSubir} {...aoAcionar(combate.autoSubir ? alternarAuto : desafiar)}>
             <Icone nome={combate.autoSubir ? 'subir' : 'pausa'} tam={18} /> {combate.autoSubir ? 'Subindo' : 'Parado'}
           </button>
         )}
@@ -101,8 +115,9 @@ export function PainelLuta() {
             <BotaoSegurar
               key={h.id}
               data-heroi={h.id}
+              data-dica={`${h.nome}${h.passiva ? `: ${h.passiva}` : ''}. ${nivel === 0 ? `Entra no grupo por ${fmt(o.custo)} de ouro` : `Toque para subir de nível; segure para continuar. Nos níveis 25, 50, 100 e depois a cada 25, o dano dobra`}`}
               className={`retrato ${o.podeComprar ? 'pode' : ''} ${nivel === 0 ? 'novo' : ''} ${nivel > 0 && !lutando(estado, h.id) ? 'viajando' : ''}`}
-              aria-label={`${nivel === 0 ? 'Recrutar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
+              aria-label={`${nivel === 0 ? 'Chamar' : 'Subir'} ${h.nome} por ${fmt(o.custo)} de ouro`}
               aria-disabled={!o.podeComprar}
               fazer={() => comprarHeroi(h.id)}
             >
@@ -120,10 +135,10 @@ export function PainelLuta() {
       {sug && (
         <div className="melhor-linha">
           {/* com o grupo comprando, o botão fica quieto: piscar dourado a cada compra cansaria */}
-          <BotaoSegurar className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} fazer={comprarMelhor}>
+          <BotaoSegurar data-dica="A compra que mais ajuda agora, entre os heróis e a Vila. Segure para comprar várias" className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} fazer={comprarMelhor}>
             {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
             <span className="melhor-texto">
-              <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
+              <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : espera <= 90 ? `Em ${espera} s` : 'Juntando para'}</small>
               {acaoSug}
               {rende && <small className="melhor-rende">{rende}</small>}
             </span>
@@ -132,12 +147,34 @@ export function PainelLuta() {
             </span>
           </BotaoSegurar>
           {gastarLiberado(estado) && (
-            <button className={`ficha gastar ${gastando ? 'ligada' : ''}`} aria-pressed={gastando} aria-label="Gastar ouro sozinho" {...aoAcionar(() => setConfig({ gastarSozinho: !gastando }))}>
+            <button data-dica="O grupo faz a melhor compra sozinho, sempre que o ouro dá" className={`ficha gastar ${gastando ? 'ligada' : ''}`} aria-pressed={gastando} aria-label="Gastar ouro sozinho" {...aoAcionar(() => setConfig({ gastarSozinho: !gastando }))}>
               <Icone nome="auto" tam={20} />
               <small>Gastar</small>
             </button>
           )}
         </div>
+      )}
+    </div>
+  );
+}
+
+/** Depois de perder para um chefe: quanto faltou, o que resolve e, se ele não cede, o Sino. */
+function Parede() {
+  const estado = useJogo((s) => s.estado);
+  const setAba = useJogo((s) => s.setAba);
+  const { quedaResta, quedas } = estado.combate;
+  const falta = Math.max(0.01, quedaResta);
+  const sino = quedas >= QUEDAS_PARA_O_SINO && prestigioLiberado(estado) && estado.desafio === '';
+  return (
+    <div className="parede" role="status">
+      <span className="cresce">
+        <strong>Faltaram {formatarPercentual(falta)} da vida do chefe</strong>
+        <small>{sino ? `Ele segurou vocês ${quedas} vezes. O Sino deixa o grupo ${formatarGanho(forcaDoSino(estado))} mais forte` : falta >= 0.98 ? 'Ele ainda é forte demais: juntem ouro nos andares de baixo' : `Com ${formatarGanho(1 / (1 - falta))} de dano ele cai`}</small>
+      </span>
+      {sino && (
+        <button className="ficha desafio" {...aoAcionar(() => setAba('sino'))}>
+          <Icone nome="sino" tam={18} /> Sino
+        </button>
       )}
     </div>
   );

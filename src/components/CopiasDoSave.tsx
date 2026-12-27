@@ -22,7 +22,7 @@ export function CopiasDoSave() {
   const fmt = useFormato();
   if (copias.length === 0) return null;
   return (
-    <details className="cartao licoes-rever">
+    <details className="cartao licoes-rever grupo-config">
       <summary>Cópias neste aparelho</summary>
       <p className="texto-2">O jogo guarda sozinho como você estava no começo dos últimos dias.</p>
       {copias.map((c) => (

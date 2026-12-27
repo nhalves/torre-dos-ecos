@@ -62,7 +62,7 @@ export const CENAS: CenaDef[] = [
     falas: [
       { quem: 'icaro', texto: 'O ferreiro escreveu que o Sino rachou por dentro. Foi você?' },
       { quem: 'regente', texto: 'Eu estava presa num som que não acabava. Bati para sair.' },
-      { quem: 'regente', texto: 'Não sabia que a cidade inteira ia cair no buraco.' },
+      { quem: 'regente', texto: 'Não sabia que a vila inteira ia cair no buraco.' },
     ],
   },
   {

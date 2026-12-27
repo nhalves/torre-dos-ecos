@@ -1,9 +1,8 @@
 // A bancada: cinco peças paradas da mesma raridade viram uma da raridade seguinte.
-import { ANDAR_BANCADA, FUSAO_POR_ANDAR, FUSOES_POR_VEZ_MAX, PECAS_NA_FUSAO, RARIDADES } from './config';
+import { ANDAR_BANCADA, FUSAO_POR_ANDAR, FUSAO_SOZINHA_PARTE, FUSOES_POR_VEZ_MAX, PECAS_NA_FUSAO, RARIDADES } from './config';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
 import { bonusItem, efeitoItem, gerarItem, type Rng } from './itens';
-import { guardarTimbre } from './timbres';
 import type { EventoJogo, GameState, Item, Raridade, Slot } from './types';
 
 export type RaridadeFundivel = Exclude<Raridade, 'lendario'>;
@@ -52,7 +51,6 @@ function umaFusao(s: GameState, r: RaridadeFundivel, tipo: Slot | '', rng: Rng, 
   const ids = new Set(entram.map((i) => i.id));
   s.inventario = s.inventario.filter((i) => !ids.has(i.id));
   s.fragmentos -= custo;
-  for (const i of entram) guardarTimbre(s, i);
   const item = gerarItem(s, recorde(s), false, rng, raridadeSeguinte(r), tipo || tipoQueFalta(s));
   // direto na mochila: com ela cheia, receber uma peça desmontaria outra
   s.inventario.push(item);
@@ -87,4 +85,18 @@ export function fundir(estado: GameState, r: RaridadeFundivel | 'tudo', tipo: Sl
   if (feitas.length === 0) return nada;
   const ficaram = new Set(s.inventario.map((i) => i.id));
   return { estado: s, eventos, itens: feitas.filter((i) => ficaram.has(i.id)), usadas: estado.inventario.filter((i) => !ficaram.has(i.id)).length };
+}
+
+/** Uma fusão por vez, da raridade mais baixa para a mais alta, só quando custa uma fração pequena dos fragmentos. */
+export function fundirBarato(estado: GameState, eventos: EventoJogo[], rng: Rng = Math.random): GameState {
+  if (!bancadaAberta(estado) || estado.inventario.length < PECAS_NA_FUSAO) return estado;
+  for (const r of FUNDIVEIS) {
+    if (custoDaFusao(estado, r) > estado.fragmentos * FUSAO_SOZINHA_PARTE) continue;
+    const f = fundir(estado, r, '', rng);
+    if (f.usadas === 0) continue;
+    // só o que é notícia faz barulho
+    eventos.push(...f.eventos.filter((e) => e.tipo === 'fundiu' && e.item.raridade === 'lendario'));
+    return f.estado;
+  }
+  return estado;
 }

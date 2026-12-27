@@ -21,7 +21,7 @@ export function Expedicoes() {
   const final = finalVisto(estado);
   return (
     <>
-      <p className="texto-2">{estado.arvoreEcos.caravana > 0 ? 'Com a Caravana, quem viaja continua lutando. O' : 'Quem viaja não luta até voltar. O'} tempo passa também com o jogo fechado.</p>
+      <p className="texto-2">Quem viaja continua lutando na torre. O tempo passa também com o jogo fechado.</p>
       {DESTINOS.map((d) => (
         <Destino key={d.id} d={d} />
       ))}

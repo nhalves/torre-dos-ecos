@@ -82,15 +82,9 @@ describe('lições da primeira subida', () => {
     expect(licoesLigadas(base((s) => { s.configuracoes.licoes = false; }))).toBe(false);
   });
 
-  it('chama para o Sino no andar 30', () => {
-    expect(licaoAtual(base((s) => { s.andarMax = 30; s.andarAtual = 30; s.refroes.meus = ['contratempo', 'cerco']; }))).toBe('sino');
-  });
-
-  it('explica a Vila depois da primeira Fogueira e sai quando ela cresce', () => {
-    const s = base((e) => { e.construcoes.fogueira = 1; });
-    expect(licaoAtual(s)).toBe('vila');
-    s.construcoes.horta = 2;
-    expect(licaoAtual(s)).toBeNull();
+  it('chama para o Sino depois do chefe do andar 30', () => {
+    expect(licaoAtual(base((s) => { s.andarMax = 30; s.andarAtual = 30; s.refroes.meus = ['contratempo', 'cerco']; }))).not.toBe('sino');
+    expect(licaoAtual(base((s) => { s.andarMax = 31; s.andarAtual = 31; s.refroes.meus = ['contratempo', 'cerco']; }))).toBe('sino');
   });
 
   it('depois do primeiro Sino, ensina a gastar os Ecos até a primeira nota', () => {

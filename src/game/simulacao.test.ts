@@ -43,8 +43,8 @@ describe('balanceamento (simulação headless)', () => {
     console.table(linhas);
     console.log(`Mediana: 1ª run andar 30 em ${mediana(run1_30).toFixed(1)} min · 2ª run andar 30 em ${mediana(run2_30).toFixed(1)} min`);
     expect(mediana(run1_10)).toBeLessThan(8);
-    expect(mediana(run1_30)).toBeGreaterThanOrEqual(25);
-    expect(mediana(run1_30)).toBeLessThanOrEqual(50);
+    expect(mediana(run1_30)).toBeGreaterThanOrEqual(8);
+    expect(mediana(run1_30)).toBeLessThanOrEqual(22);
     expect(mediana(run2_10)).toBeLessThan(mediana(run1_10));
     // com 16 sementes: 2,7 min na 2.8 e 2,5 com os refrões, de 1,1 (Dois degraus corta metade dos monstros) a 3,1
     expect(mediana(run2_30)).toBeGreaterThanOrEqual(1);

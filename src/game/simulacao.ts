@@ -1,17 +1,17 @@
 // Simulação headless de um jogador "razoável", usada para balancear o jogo (fase 9).
-import { calcularOuroPorSegundo, comprarAteMarco, comprarConstrucao } from './acampamento';
+import { calcularOuroPorSegundo } from './acampamento';
 import { compassoAtivo } from './compasso';
 import { desafiarChefe, escolherPorta, tocarInimigo, tocarSino } from './combate';
 import { HEROIS } from './data/herois';
 import { criarEstadoInicial } from './estado';
-import { calcularDPS, comprarNiveisHeroi } from './herois';
+import { calcularDPS } from './herois';
 import { desmontarRaridade, diferencaAoEquipar, equipar } from './itens';
 import { escolherRefrao } from './refroes';
 import { recolherMemoria } from './memorias';
 import { naEncruzilhada, portaPreferida } from './portas';
 import { pedeSilencio } from './regras';
 import { prestigiar } from './prestigio';
-import { melhorCompra } from './sugestao';
+import { comprarSugestao, melhorCompra } from './sugestao';
 import { tick } from './tick';
 import type { EstiloId, GameState, HeroiId, TipoPorta } from './types';
 
@@ -49,11 +49,9 @@ function rngComSemente(semente: number): () => number {
 }
 
 /** Compra o que o botão "Melhor compra" sugere. Retorna null se nada cabe no bolso. */
-function comprarSugestao(s: GameState): GameState | null {
+function comprar(s: GameState): GameState | null {
   const sug = melhorCompra(s);
-  if (!sug?.podeComprar) return null;
-  if (sug.tipo === 'heroi') return comprarNiveisHeroi(s, sug.id, 1);
-  return sug.ateMarco ? comprarAteMarco(s, sug.id) : comprarConstrucao(s, sug.id, 1);
+  return sug?.podeComprar ? comprarSugestao(s, sug) : null;
 }
 
 function equiparMelhores(s: GameState): GameState {
@@ -106,7 +104,7 @@ export function simular(inicial: GameState, op: OpcoesSimulacao): ResultadoSimul
     const travado = !s.combate.autoSubir;
     // gasta o ouro (algumas compras por segundo)
     for (let i = 0; i < 20; i++) {
-      const n = comprarSugestao(s);
+      const n = comprar(s);
       if (!n) break;
       s = n;
     }

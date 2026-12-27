@@ -23,9 +23,11 @@ describe('formatarNumero', () => {
     expect(formatarNumero(1e15)).toBe('1,00Qa');
     expect(formatarNumero(1e33)).toBe('1,00Dc');
   });
-  it('usa notação científica depois de Dc', () => {
-    expect(formatarNumero(1.23e45)).toBe('1,23e45');
-    expect(formatarNumero(1e36)).toBe('1,00e36');
+  it('depois de Dc vêm as letras: aa, ab, ac', () => {
+    expect(formatarNumero(1.23e45)).toBe('1,23ad');
+    expect(formatarNumero(1e36)).toBe('1,00aa');
+    expect(formatarNumero(1e39)).toBe('1,00ab');
+    expect(formatarNumero(1e300)).toMatch(/^1,00[a-z]{2}$/);
   });
   it('respeita a notação científica escolhida', () => {
     expect(formatarNumero(1_234_567, 'cientifica')).toBe('1,23e6');

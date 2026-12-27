@@ -584,3 +584,17 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **O Minuto não ganhou botão de som:** ali tocar na tela quebra o silêncio.
 - Save igual ao da 8.2, na versão 34.
 - **8.3.1: toda memória abre no toque,** e não só a primeira e a que completa a região. Mandar a história direto para o Diário escondia o que o pergaminho era. Substitui a regra antiga da memória solta.
+
+## Versão 9.0 — A torre de novo
+- **De onde veio:** o mesmo playtest de fora e uma auditoria do jogo inteiro. O jogo explicava demais, tinha sistemas demais e quase nunca barrava ninguém.
+- **Saíram timbres, acordes, domínio das toadas e despertar.** Eram coleções dentro de coleções: bônus pequenos que pediam telas próprias. As relíquias ficaram com a força de despertas. O que a pessoa tinha virou fragmentos (50 por cópia de timbre, 2.000 por gravação, o preço pago por relíquia desperta, 1.000 por marca de domínio).
+- **Chefe como parede:** na 8.3.1, quem seguia o aviso do Sino perdia 7 de 1.402 chefes em 24 h simuladas. A vida do chefe agora vai de ×10 no andar 30 a ×40 no 60. Simulada com toques, a pessoa perde de 27 a 33 chefes em 8 h.
+- **O Sino responde à parede:** duas derrotas para o mesmo chefe, acima do recorde, acendem o Sino, com o ganho escrito. O aviso por tempo passou de 10 para 20 minutos.
+- **Vila com expoente quadrático no custo:** os primeiros níveis vêm logo e nenhum se empilha às centenas. Só a Fogueira dá ouro, para cada construção ter um papel.
+- **Quem viaja continua lutando:** mandar alguém embora era uma punição por usar o sistema.
+- **"Cartas" em vez de "refrões", "velha guarda" em vez de "eco do grupo":** eco já era a moeda, e refrão não dizia o que era. No código e no save os nomes antigos continuam.
+- **Explicação por toque e por mouse** (`data-dica`), em vez de mais lições no começo.
+- **Metas de desafio em parte do recorde:** andares fixos ficavam triviais ou impossíveis.
+- **Medido:** primeira subida até o andar 30 em 7 a 9 minutos com toques e compras em dia, e uns 12 sem cartas nem peças; 8 h seguidas chegam ao andar 480 a 510 em 16 ou 17 subidas (3 a 4 partidas simuladas de cada).
+- Save na versão 35.
+- Não testado em aparelho real nem com o som ouvido por uma pessoa.

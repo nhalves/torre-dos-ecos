@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { VERSAO_SAVE } from './config';
+import { NIVEL_VILA_MAX, VERSAO_SAVE } from './config';
 import { criarEstadoInicial } from './estado';
 import { hpInimigo } from './monstros';
 import { desserializar, exportarBase64, importarBase64, serializar } from './save';
@@ -130,5 +130,25 @@ describe('save da versão 1 no jogo 2.0', () => {
     if (!r.ok) throw new Error('não carregou');
     expect(r.estado).toMatchObject({ versaoSave: VERSAO_SAVE, ouro: 777, expedicoes: [], lembrancas: [], ecoAnterior: { dps: 0, andar: 0, herois: [] } });
     expect(r.estado.estatisticas.expedicoes).toBe(0);
+  });
+
+  it('save da versão 34 troca as unidades da Vila por níveis e devolve em fragmentos o que saiu', () => {
+    const v34 = JSON.parse(serializar(criarEstadoInicial(0)));
+    Object.assign(v34, { versaoSave: 34, fragmentos: 10, ouro: 5, timbres: { rufar: 40, xote: 3, estragado: 'x' } });
+    v34.construcoes = { ...v34.construcoes, fogueira: 300, horta: 1, mina: 0, ferraria: 1e9 };
+    v34.reliquias = { ...v34.reliquias, despertas: ['a', 'b', 'b'] };
+    v34.toada = { ...v34.toada, dominio: { valsa: 2 } };
+    v34.herois.bruna.gravados = { x: 'rufar' };
+    v34.missoes = [{ id: 'm', tipo: 'comprarConstrucao', alvo: 25, inicio: 0, construcao: 'horta', recompensa: { tipo: 'ouro', valor: 1 } }];
+    const r = desserializar(JSON.stringify(v34), 0);
+    if (!r.ok) throw new Error('não carregou');
+    expect(r.estado.fragmentos).toBe(10 + 43 * 50 + 2_000 + 2_000 * 3 + 2 * 1_000);
+    const { fogueira, horta, mina, ferraria } = r.estado.construcoes;
+    expect([horta, mina, ferraria]).toEqual([1, 0, NIVEL_VILA_MAX]);
+    expect(fogueira).toBeGreaterThan(3);
+    expect(fogueira).toBeLessThan(40);
+    expect(r.estado.ouro).toBe(5);
+    expect(r.estado.missoes.some((m) => m.alvo === 25 && m.construcao === 'horta')).toBe(false);
+    for (const chave of ['timbres', 'despertas', 'dominio', 'gravados']) expect(serializar(r.estado)).not.toContain(`"${chave}"`);
   });
 });

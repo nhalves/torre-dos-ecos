@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { calcularOuroPorSegundo, comprarConstrucao, construcaoRevelada, custoConstrucao, ofertaConstrucao, producaoBase } from './acampamento';
+import { calcularOuroPorSegundo, comprarConstrucao, construcaoRevelada, custoConstrucao, ofertaConstrucao } from './acampamento';
+import { NIVEL_VILA_MAX } from './config';
+import { IDS_CONSTRUCOES } from './data/construcoes';
 import { custoN, maxCompravel, oferta } from './custos';
 import { criarEstadoInicial } from './estado';
 import { tick } from './tick';
@@ -32,56 +34,64 @@ describe('acampamento', () => {
   it('começa com 15 de ouro e compra uma fogueira', () => {
     const s = criarEstadoInicial(0);
     expect(s.ouro).toBe(15);
-    const s2 = comprarConstrucao(s, 'fogueira', 1);
+    const s2 = comprarConstrucao(s, 'fogueira');
     expect(s2.construcoes.fogueira).toBe(1);
     expect(s2.ouro).toBe(0);
     expect(s.construcoes.fogueira).toBe(0); // imutável
-    expect(custoConstrucao('fogueira', 1)).toBeCloseTo(17.25);
+    expect(s2.estatisticas.construcoesCompradas.fogueira).toBe(1);
   });
   it('não compra sem ouro', () => {
     const s = criarEstadoInicial(0);
-    expect(comprarConstrucao(s, 'horta', 1)).toBe(s);
+    expect(comprarConstrucao(s, 'horta')).toBe(s);
   });
-  it('compra ×10 e ×Máx', () => {
+  it('cada nível custa bem mais que o anterior, e a distância entre eles cresce', () => {
+    for (const id of IDS_CONSTRUCOES) {
+      let salto = 1;
+      for (let n = 0; n < 20; n++) {
+        const este = custoConstrucao(id, n + 1) / custoConstrucao(id, n);
+        expect(este).toBeGreaterThan(salto);
+        salto = este;
+      }
+      expect(custoConstrucao(id, 1e6)).toBe(Number.MAX_VALUE);
+    }
+  });
+  it('compra um nível por vez e para no último', () => {
     const s = criarEstadoInicial(0);
-    s.ouro = 1e6;
-    const a = comprarConstrucao(s, 'fogueira', 10);
-    expect(a.construcoes.fogueira).toBe(10);
-    const max = ofertaConstrucao(s, 'fogueira', 'max');
-    const b = comprarConstrucao(s, 'fogueira', 'max');
-    expect(b.construcoes.fogueira).toBe(max.quantidade);
-    expect(b.ouro).toBeGreaterThanOrEqual(0);
-    expect(b.ouro).toBeLessThan(custoConstrucao('fogueira', max.quantidade));
+    s.ouro = 1e300;
+    expect(comprarConstrucao(s, 'fogueira').construcoes.fogueira).toBe(1);
+    s.construcoes.fogueira = NIVEL_VILA_MAX;
+    expect(ofertaConstrucao(s, 'fogueira')).toMatchObject({ quantidade: 0, podeComprar: false });
+    expect(comprarConstrucao(s, 'fogueira')).toBe(s);
   });
-  it('marcos 25/50/100 dobram a produção', () => {
-    expect(producaoBase('fogueira', 24)).toBeCloseTo(12);
-    expect(producaoBase('fogueira', 25)).toBeCloseTo(25);
-    expect(producaoBase('fogueira', 50)).toBeCloseTo(100);
-    expect(producaoBase('fogueira', 100)).toBeCloseTo(400);
-  });
-  it('ouro por segundo soma construções e aplica multiplicadores globais', () => {
+  it('só a Fogueira rende ouro, e rende mais conforme a torre sobe', () => {
     const s = criarEstadoInicial(0);
+    expect(calcularOuroPorSegundo(s)).toBe(0);
+    s.construcoes = { fogueira: 0, horta: 9, mina: 9, ferraria: 9, mercado: 9, biblioteca: 9 };
+    expect(calcularOuroPorSegundo(s)).toBe(0);
     s.construcoes.fogueira = 2;
-    s.construcoes.horta = 1;
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(5);
-    s.ecos = 10; // ×1,05 por Eco
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(5 * 1.05 ** 10);
-    s.arvoreEcos.ganancia = 1; // ×1,25, e o Eco gasto continua valendo
-    expect(calcularOuroPorSegundo(s)).toBeCloseTo(5 * 1.05 ** 11 * 1.25);
+    const embaixo = calcularOuroPorSegundo(s);
+    expect(embaixo).toBeGreaterThan(0);
+    s.andarMax = 60;
+    expect(calcularOuroPorSegundo(s)).toBeGreaterThan(embaixo * 100);
+    s.construcoes.fogueira = 4;
+    s.andarMax = 1e9;
+    expect(Number.isFinite(calcularOuroPorSegundo(s))).toBe(true);
   });
-  it('o tick gera ouro do acampamento', () => {
+  it('um segundo de jogo paga um segundo de Fogueira', () => {
     const s = criarEstadoInicial(0);
-    s.construcoes.horta = 1;
-    s.herois.bruna.nivel = 0; // sem combate
-    const r = tick(s, 2.5).estado;
-    expect(r.ouro).toBeCloseTo(15 + 10);
-    expect(r.estatisticas.ouroTotal).toBeCloseTo(10);
+    s.construcoes.fogueira = 1;
+    s.combate.hp = s.combate.hpMax = 1e30;
+    const r = tick(s, 1, () => 0.99).estado;
+    expect(r.ouro - s.ouro).toBeCloseTo(calcularOuroPorSegundo(s), 5);
   });
-  it('construção fica escondida até 50% do custo', () => {
+  it('a construção aparece com metade do custo no bolso e não some mais', () => {
     const s = criarEstadoInicial(0);
-    expect(construcaoRevelada(s, 'fogueira')).toBe(true);
+    s.ouro = custoConstrucao('horta', 0) * 0.4;
     expect(construcaoRevelada(s, 'horta')).toBe(false);
-    s.ouro = 60;
+    s.ouro = custoConstrucao('horta', 0) * 0.5;
+    expect(construcaoRevelada(s, 'horta')).toBe(true);
+    s.ouro = 0;
+    s.estatisticas.construcoesCompradas.horta = 1;
     expect(construcaoRevelada(s, 'horta')).toBe(true);
   });
 });

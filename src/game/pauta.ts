@@ -12,7 +12,6 @@ import { IDS_HEROIS } from './data/herois';
 import { FRASES_DAS_DUPLAS, PLATEIAS, plateiasJuntas, type PlateiaDef } from './data/plateias';
 import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
-import { emExpedicao } from './expedicoes';
 import { regiaoCompleta } from './memorias';
 import type { Casa, EventoJogo, FraseId, GameState, HeroiId } from './types';
 
@@ -180,7 +179,7 @@ export function efeitoDoCompasso(p: Pauta, i: number, niveis: Record<FraseId, nu
 
 const CALADA: Efeito = { dano: 0, relogio: 1, recarga: 1, ouro: 1, corta: false };
 
-const foraDe = (s: GameState): Ausente => (id) => s.herois[id].nivel <= 0 || s.estrada.fora.includes(id) || (s.arvoreEcos.caravana <= 0 && emExpedicao(s, id));
+const foraDe = (s: GameState): Ausente => (id) => s.herois[id].nivel <= 0 || s.estrada.fora.includes(id);
 
 /** O compasso que está soando (0 a 7). */
 export const compassoDaVez = (s: GameState): number => Math.min(PAUTA_COMPASSOS - 1, Math.floor(s.musica.posicao + 1e-9));

@@ -153,7 +153,7 @@ function Confirmacao() {
       <div className="duas-colunas">
         <div>
           <h3 className="subtitulo">Volta ao fogo</h3>
-          <p>{fmt(ecosAcumulados(estado))} Ecos, a partitura inteira, o eco do grupo, os refrões e esta subida: ouro, andar, níveis e a vila</p>
+          <p>{fmt(ecosAcumulados(estado))} Ecos, a partitura inteira, a velha guarda, as cartas e esta subida: ouro, andar, níveis e a vila</p>
         </div>
         <div>
           <h3 className="subtitulo positivo">Fica com você</h3>

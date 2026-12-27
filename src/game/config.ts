@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 34;
+export const VERSAO_SAVE = 35;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -21,12 +21,11 @@ export const INTERVALO_SAVE_MS = 10_000;
 export const OURO_INICIAL = 15;
 
 // ---- Acampamento (GDD §7) ----
-export const FATOR_CUSTO_CONSTRUCAO = 1.15;
-export const MARCOS_CONSTRUCAO = [25, 50, ...Array.from({ length: 40 }, (_, i) => 100 + i * 50)];
-export const MULT_MARCO_CONSTRUCAO = 2;
-// cada marco (e a primeira unidade) sobe o nível do que a construção faz pelo grupo
-export const MARCOS_VILA = [1, ...MARCOS_CONSTRUCAO];
-export const BONUS_VILA = { fogueira: 0.1, horta: 0.1, mina: 0.1, ferraria: 0.1, mercado: 0.1, biblioteca: 0.05 };
+export const EXPOENTE_CUSTO_VILA = 0.25; // o nível n custa custoBase × 10^(n·(n+1)·isto): os primeiros vêm logo, os últimos são o prêmio de uma subida inteira
+export const NIVEL_VILA_MAX = 60;
+export const FOGUEIRA_MONSTROS_S = 0.1; // por nível: que parte de um monstro do andar mais alto ela rende por segundo
+export const FOGUEIRA_MINIMO = 0.5; // ouro por segundo por nível, nos primeiros andares
+export const BONUS_VILA = { horta: 0.25, mina: 0.25, ferraria: 0.25, mercado: 0.25, biblioteca: 0.1 }; // por nível
 export const FRACAO_REVELAR_CONSTRUCAO = 0.5; // "???" até ter 50% do custo
 
 // ---- Heróis (GDD §4) ----
@@ -101,12 +100,12 @@ export const SEGUNDOS_PORTA = 20;
 export const RECARGA_PORTA = 0.5;
 
 // ---- Refrões ----
-export const REFROES_POR_SUBIDA = 6;
-export const ANDARES_REFRAO_ESTREIA = [18, 30, 35, 40, 45, 50]; // na primeira subida da vida
-export const FRACAO_SETIMO_REFRAO = 0.7;
-export const FRACOES_REFRAO = [0.1, 0.2, 0.35, 0.5, 0.65, 0.8]; // do recorde com que a subida começou
+export const REFROES_POR_SUBIDA = 4;
+export const ANDARES_REFRAO_ESTREIA = [18, 28, 38, 50]; // na primeira subida da vida
+export const FRACAO_QUINTO_REFRAO = 0.65;
+export const FRACOES_REFRAO = [0.1, 0.3, 0.5, 0.75]; // do recorde com que a subida começou
 export const RECORDE_MINIMO_REFRAO = 50; // recorde baixo não faz os refrões chegarem todos juntos
-export const REFROES_PARA_DESPERTAR = 3;
+export const REFROES_PARA_DESPERTAR = 2;
 export const PESO_ESTILO_COMECADO = 2; // chance maior de vir um estilo que a pessoa já escolheu nesta subida
 // Compasso
 export const REFRAO_DOBRO_BATIDAS = 3;
@@ -154,71 +153,39 @@ export const CHANCE_RELIQUIA_CAMARA = 0.12;
 export const CHANCE_RELIQUIA_VIAGEM = { rio: 0.08, estrada: 0.25, vilas: 0.45 };
 export const PRECO_RELIQUIA = 2000; // em fragmentos; cada uma já comprada soma outro tanto
 export const RELIQUIA_VELA_S = 10;
-export const RELIQUIA_ROLHA_MULT = 6;
-export const RELIQUIA_CADERNETA_S = 1.5;
+export const RELIQUIA_ROLHA_MULT = 8;
+export const RELIQUIA_CADERNETA_S = 2.5;
 export const RELIQUIA_BRASA_POR_S = 0.06;
 export const RELIQUIA_BRASA_MAX = 2; // +200%
 export const RELIQUIA_VAGALUME_CHANCE = 1 / 12;
-export const RELIQUIA_VAGALUME_SEGUIDO = 0.5;
+export const RELIQUIA_VAGALUME_SEGUIDO = 0.7;
 export const RELIQUIA_AMPULHETA_MULT = 1.5; // tempo atordoado de quem teve o golpe interrompido
-export const RELIQUIA_AMPULHETA_S = 15; // que o relógio pode ficar parado em uma luta: sem teto, com o Coro ela não acabaria nunca
-export const RELIQUIA_CONCHA = 0.5; // parte do estrago que sobra para a próxima tentativa
-export const RELIQUIA_SAPATO_ALCANCE = 0.5; // do recorde
+export const RELIQUIA_AMPULHETA_S = 25; // que o relógio pode ficar parado em uma luta: sem teto, com o Coro ela não acabaria nunca
+export const RELIQUIA_CONCHA = 0.75; // parte do estrago que sobra para a próxima tentativa
+export const RELIQUIA_SAPATO_ALCANCE = 0.75; // do recorde
 export const RELIQUIA_SAPATO_MONSTROS = 2;
-export const RELIQUIA_BAQUETA_TOQUES = 8;
-export const RELIQUIA_FIVELA_S = 12;
-export const RELIQUIA_DADO_MULT = 6; // no lugar do ×3
+export const RELIQUIA_BAQUETA_TOQUES = 5;
+export const RELIQUIA_FIVELA_S = 20;
+export const RELIQUIA_DADO_MULT = 8; // no lugar do ×3
 export const RELIQUIA_DADO_CHANCE = 0.5;
 export const RELIQUIA_APITO_GOLPE = 0.4; // fração do intervalo entre golpes
 export const RELIQUIA_APITO_DANO = 0.3;
-export const RELIQUIA_APITO_MAX = 7;
-export const RELIQUIA_CACO_S = 10;
-export const RELIQUIA_TERCO_MAX_S = 24;
-export const RELIQUIA_TALABARTE_MULT = 3;
-export const RELIQUIA_LUVA_INIMIGOS = 10;
+export const RELIQUIA_APITO_MAX = 10;
+export const RELIQUIA_CACO_S = 16;
+export const RELIQUIA_TERCO_MAX_S = 40;
+export const RELIQUIA_TALABARTE_MULT = 4;
+export const RELIQUIA_LUVA_INIMIGOS = 25;
 export const RELIQUIA_BOCAL_S = 10;
-export const RELIQUIA_BOCAL_MULT = 4;
+export const RELIQUIA_BOCAL_MULT = 6;
 export const RELIQUIA_PORQUINHO_PARTE = 0.5;
 export const RELIQUIA_PORQUINHO_MULT = 8;
-export const RELIQUIA_MUSICA_A_CADA_S = 20;
-export const RELIQUIA_MALA_DANO = 0.4;
-export const RELIQUIA_GUDE_CHEFE = 0.25; // da vida
+export const RELIQUIA_MUSICA_A_CADA_S = 14;
+export const RELIQUIA_MALA_DANO = 0.6;
+export const RELIQUIA_GUDE_CHEFE = 0.4; // da vida
 export const RELIQUIA_GUDE_INIMIGOS = 10;
-
-// despertar: o que cada uma ganha depois da proeza
-export const PRECO_DESPERTAR = 2000; // em fragmentos; cada uma já desperta soma outro tanto
-export const BONUS_ESTANTE = 0.05; // dano do grupo por relíquia desperta que ficou na estante
-export const DESPERTA_VELA_DANO = 2;
-export const DESPERTA_ROLHA_MULT = 8;
-export const DESPERTA_CADERNETA_S = 2.5;
-export const DESPERTA_BRASA_INICIO = 1; // já entra na luta com +100%
-export const DESPERTA_VAGALUME_SEGUIDO = 0.7;
-export const DESPERTA_AMPULHETA_S = 25;
-export const DESPERTA_CONCHA = 0.75;
-export const DESPERTA_SAPATO_ALCANCE = 0.75;
-export const DESPERTA_BAQUETA_TOQUES = 5;
-export const DESPERTA_FIVELA_S = 20;
-export const DESPERTA_DADO_MULT = 8;
-export const DESPERTA_APITO_MAX = 10;
-export const DESPERTA_CACO_S = 16;
-export const DESPERTA_TERCO_MAX_S = 40;
-export const DESPERTA_TALABARTE_MULT = 4;
-export const DESPERTA_LUVA_INIMIGOS = 25;
-export const DESPERTA_BOCAL_MULT = 6;
-export const DESPERTA_PORQUINHO_FRAGMENTOS = 4; // por chefe, e mais conforme o andar
-export const DESPERTA_MUSICA_A_CADA_S = 14;
-export const DESPERTA_MALA_DANO = 0.6;
-export const DESPERTA_GUDE_CHEFE = 0.4;
-
-// ---- Acordes: trios de relíquias com um bônus só deles ----
-export const ACORDE_VIGILIA_S = 10;
-export const ACORDE_FESTA_HABILIDADES = 2;
-export const ACORDE_RONDA_RECARGA = 0.75;
-export const ACORDE_REVIDE_VIDA = 0.04;
-export const ACORDE_QUERMESSE_OURO = 2;
-export const ACORDE_CONTRADANCA_ACERTO = 1.5;
-export const ACORDE_SERENATA_S = 5;
-export const ACORDE_ESTRADA_DANO = 3;
+export const RELIQUIA_VELA_DANO = 2; // no tempo extra
+export const RELIQUIA_BRASA_INICIO = 1; // já entra na luta com +100%
+export const RELIQUIA_PORQUINHO_FRAGMENTOS = 4; // por chefe, e mais conforme o andar
 
 // ---- Golpes dos chefes ----
 export const PRIMEIRO_GOLPE_S = 6;
@@ -483,6 +450,7 @@ export const PREMIO_TRES_PASSOS = 0.5;
 export const PREMIO_OUTRA_MARGEM = 1;
 
 // ---- Desafios da praça ----
+export const DESAFIO_PARTES = [0.8, 0.87, 0.94]; // do recorde, para as três metas
 export const TEMPO_DESAFIO_PRESSA = 0.5; // fração do relógio dos chefes
 // o que cada meta cumprida dá, para sempre
 export const PREMIO_TRES = 0.1; // dano
@@ -494,13 +462,15 @@ export const PREMIO_PRIMEIRA = 0.05; // Ecos
 
 // ---- Andares e monstros (GDD §6) ----
 export const HP_BASE_MONSTRO = 10;
-export const FATOR_HP_ANDAR = 1.55;
+export const FATOR_HP_ANDAR = 1.6;
 export const ANDAR_TROCA_FATOR_HP = 30; // daqui para cima a vida cresce mais devagar
 export const FATOR_HP_ANDAR_TARDIO = 1.35;
 export const DIVISOR_OURO_MONSTRO = 15;
 export const MONSTROS_POR_ANDAR = 10;
 export const INTERVALO_CHEFE = 10;
-export const MULT_HP_CHEFE = 10;
+export const MULT_HP_CHEFE = 10; // até o andar 30
+export const MULT_HP_CHEFE_MAX = 40; // e cresce até isto no andar 60: o chefe é a parede da subida
+export const ANDAR_CHEFE_CHEIO = 60;
 export const MULT_OURO_CHEFE = 5;
 export const TEMPO_CHEFE_S = 30;
 export const TEMPO_ENTRE_MONSTROS_S = 0.25; // pausa entre um monstro e o próximo
@@ -547,8 +517,7 @@ export const FRAGMENTOS_DESMONTAR: Record<(typeof RARIDADES)[number], number> = 
 };
 export const DIVISOR_ANDAR_ITEM = 100; // bônus × (1 + andar/100)
 export const BONUS_POR_MELHORIA = 0.1;
-export const MELHORIA_MAX = 50;
-export const MELHORIAS_POR_FAIXA = 10; // a ficha da peça desenha uma fileira para cada tanto
+export const MELHORIA_MAX = 200;
 export const FATOR_CUSTO_MELHORIA = 2; // custo = fragmentosRaridade × 2 × (melhoria+1)
 export const FRACAO_ARMADURA = 0.5;
 export const FRACAO_AMULETO = 0.5;
@@ -591,14 +560,9 @@ export const MARGEM_CHAVE = 1.5; // sobre os fragmentos que a melhor câmara dev
 
 // ---- Bancada ----
 export const ANDAR_BANCADA = 45;
+export const FUSAO_SOZINHA_PARTE = 0.05; // dos fragmentos: o grupo só funde sozinho o que custa troco
 export const PECAS_NA_FUSAO = 5;
 export const FUSAO_POR_ANDAR = { comum: 0, incomum: 0, raro: 2, epico: 10 }; // fragmentos por andar do recorde, conforme a raridade que entra
-// timbres: o efeito das peças Épicas e Lendárias
-export const ANDAR_TIMBRES = 58;
-export const TIMBRE_COPIAS = [1, 10, 40, 120, 300]; // cópias guardadas que pedem cada grau
-export const TIMBRE_VALE = { epico: 1, lendario: 5 };
-export const GRAVAR_POR_ANDAR = 8; // fragmentos por andar do recorde
-export const TIMBRE_ABAFADOR_MAX = 0.8;
 export const FUSOES_POR_VEZ_MAX = 2000; // trava do Fundir tudo
 
 // ---- Offline (GDD §9) ----
@@ -611,7 +575,8 @@ export const AUSENCIA_ANDARES_POR_HORA = 120;
 
 // ---- Prestígio (GDD §10) ----
 export const ANDAR_PRESTIGIO = 30;
-export const SINO_BOA_HORA_S = 600; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
+export const QUEDAS_PARA_O_SINO = 2; // derrotas seguidas para o mesmo chefe, acima do recorde, que já pedem o toque
+export const SINO_BOA_HORA_S = 1200; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
 export const ESPERA_POR_HORA = 3; // depois da boa hora, cada hora de luta soma isto ao multiplicador de Ecos da subida
 export const ANEL_ECOS_MAX = 0.15; // Ecos a mais para quem acerta o anel durante a subida
 export const ANEL_ACERTOS = 200; // acertos para o bônus inteiro
@@ -619,6 +584,7 @@ export const ESPERA_MAX = 5; // e para aqui, 80 minutos depois
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;
 export const PRESTIGIO_EXPOENTE = 1.5;
+export const PRIMEIRO_SINO_ECOS = 4; // a mais no primeiro toque da vida: recomeçar tem de valer a pena na hora
 export const BONUS_POR_ECO = 0.05; // composto: 1,05 ^ Ecos ganhos, gastos ou não
 export const ECOS_INTEIROS = 100; // acima disso cada Eco soma menos, senão o jogo dispara
 export const MULT_ECOS_MAX = 1e200; // só para o número existir: com 1e60 a subida travava perto do andar 1300
@@ -656,7 +622,7 @@ export const SEMANA_NOVE_REGIOES = 2973; // 28/12/2026: daqui em diante a semana
 export const SEMANA_TENTATIVA_S = 600;
 export const SEMANA_SEGUNDOS_POR_MONSTRO = 0.6; // com que folga o grupo emprestado começa
 export const SEMANA_CUSTO_EM_MONSTROS = 12; // níveis emprestados: até o próximo custar o ouro de tantos monstros
-export const SEMANA_REFROES = [1, 5, 9, 14, 20, 27]; // andares acima do começo
+export const SEMANA_REFROES = [1, 6, 13, 21]; // andares acima do começo
 export const SEMANA_METAS = [12, 20, 30]; // andares acima do começo
 export const SEMANA_METAS_APERTO = 0.8; // com Couro grosso ou Só três vozes, que seguram mais o grupo
 export const SEMANA_METAS_BIBLIOTECA = 0.65; // onde a vida dos monstros ainda cresce mais rápido
@@ -682,21 +648,18 @@ export const NUM_MISSOES = 3;
 
 // ---- Toadas: o ritmo de cada subida, depois do primeiro Sino ----
 export const TOADAS_NA_MESA = 3;
-export const TOADA_DOMINIO_MAX = 5; // níveis de cada uma
-export const TOADA_DOMINIO_DANO = 0.02; // do grupo, por nível, para sempre
-export const TOADA_DOMINIO_PARTE = 0.8; // do recorde que a subida precisa alcançar para contar
 export const VALSA_A_CADA = 3; // acertos seguidos
-export const VALSA_GOLPE_S = 1.6; // do dano do grupo
+export const VALSA_GOLPE_S = 3; // do dano do grupo
 export const VALSA_DANO = 0.9;
-export const FREVO_DANO = 1.5; // contra monstros comuns
+export const FREVO_DANO = 2; // contra monstros comuns
 export const FREVO_RELOGIO_S = 6; // a menos contra o chefe
 export const MARACATU_GOLPE_S = 6; // do dano do grupo, em cada habilidade
 export const MARACATU_ATORDOA_S = 1.5;
 export const MARACATU_RECARGA = 1.25; // tempo das habilidades
 export const CIRANDA_ESPERA_S = 5; // sem tocar no monstro
-export const CIRANDA_DANO = 1.35;
+export const CIRANDA_DANO = 1.75;
 export const CIRANDA_TOQUE = 0.5;
-export const BAIAO_A_CADA = 5; // monstros
+export const BAIAO_A_CADA = 4; // monstros
 export const BAIAO_DANO = 0.9;
 export const CHORO_VEZES = 2; // canjas mais frequentes e com prêmio maior
 
@@ -704,11 +667,11 @@ export const CHORO_VEZES = 2; // canjas mais frequentes e com prêmio maior
 export const ANDAR_DOS_AVISOS = 10; // na primeira subida, até aqui missão, conquista e proeza não avisam na luta
 export const ANDAR_CANJA = 12; // recorde que abre
 export const CANJA_PRIMEIRA_S = 20; // de luta, até a primeira de todas
-export const CANJA_A_CADA_S = 210; // de luta
+export const CANJA_A_CADA_S = 480; // de luta
 export const CANJA_CONVITE_S = 14; // quanto a nota fica na tela
-export const CANJA_MONSTROS = 15; // ouro da frase perfeita, em monstros do andar
-export const CANJA_DANO = 0.5; // a mais, no grupo, depois da frase perfeita
-export const CANJA_DANO_S = 30;
+export const CANJA_MONSTROS = 40; // ouro da frase perfeita, em monstros do andar
+export const CANJA_DANO = 1; // a mais, no grupo, depois da frase perfeita
+export const CANJA_DANO_S = 60;
 export const CANJA_NIVEL_MAX = 3; // de cada herói
 export const CANJA_NIVEL_DANO = 0.01; // do grupo, por nível, para sempre
 export const CANJA_ESTRELAS = [0.4, 0.7, 0.9]; // parte da frase para cada estrela

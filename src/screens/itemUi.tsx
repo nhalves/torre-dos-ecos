@@ -3,17 +3,15 @@ import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
-import { MELHORIA_MAX, MELHORIAS_POR_FAIXA } from '../game/config';
+import { MELHORIA_MAX } from '../game/config';
 import { HEROI_POR_ID, HEROIS } from '../game/data/herois';
 import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
-import { equiparMelhores, ganhoComHeranca } from '../game/equipar';
+import { equiparMelhores, ganhoComHeranca, ganhoDoGrupo } from '../game/equipar';
 import { formatarPercentual } from '../game/format';
-import { acharItem, custoMelhoria, diferencaAoEquipar, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
-import { timbreDoHeroi, timbresAbertos } from '../game/timbres';
+import { acharItem, custoMelhoria, efeitoItem, fragmentosDoItem, melhoriaPossivel } from '../game/itens';
 import type { GameState, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
-import { TimbreDaPeca } from './Timbres';
 
 export const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
 
@@ -41,7 +39,7 @@ export function QuemEquipa({ item }: { item: Item }) {
   const vestir = useJogo((s) => s.equiparMelhores);
   const local = acharItem(estado, item.id);
   const melhor = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
-    .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
+    .map((h) => ({ h, dif: ganhoDoGrupo(estado, item, h.id) }))
     .sort((a, b) => b.dif - a.dif)[0];
   if (!local) return null;
   if (local.heroi) {
@@ -88,7 +86,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
   const possivel = melhoriaPossivel(estado, item);
   const depois = efeitoItem({ ...item, melhoria: item.melhoria + 1 });
   const herois = HEROIS.filter((h) => estado.herois[h.id].nivel > 0)
-    .map((h) => ({ h, dif: diferencaAoEquipar(estado, item, h.id) }))
+    .map((h) => ({ h, dif: ganhoDoGrupo(estado, item, h.id) }))
     .sort((a, b) => b.dif - a.dif);
 
   // fora do painel de origem, para abrir por cima dele
@@ -138,15 +136,12 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
             {item.slot === 'amuleto' ? 'por monstro vencido, para o grupo' : 'para quem usar'}
             {custo !== null && `. Com +${item.melhoria + 1}: ${formatarPercentual(depois)}`}
           </div>
-          <div className="melhorias" role="img" style={{ gridTemplateColumns: `repeat(${MELHORIAS_POR_FAIXA}, 13px)` }} aria-label={`Melhoria ${item.melhoria} de ${MELHORIA_MAX}`}>
-            {Array.from({ length: MELHORIA_MAX }, (_, i) => (
-              <i key={i} className={i < item.melhoria ? 'feito' : ''} />
-            ))}
+          <div className="barra-mini grossa" role="img" aria-label={`Melhoria ${item.melhoria} de ${MELHORIA_MAX}`}>
+            <div style={{ width: `${(item.melhoria / MELHORIA_MAX) * 100}%` }} />
           </div>
         </div>
       </div>
 
-      {timbresAbertos(estado) && <TimbreDaPeca item={item} soa={heroi && timbreDoHeroi(estado, heroi, item.slot)} />}
 
       {possivel.ate > item.melhoria + 1 && (
         <button className="botao botao-sec melhorar-tudo" onClick={() => melhorar(item.id, true)}>
@@ -162,6 +157,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
       {!heroi && (
         <>
           <h3 className="subtitulo">Quem vai usar?</h3>
+          <p className="texto-2">{item.slot === 'amuleto' ? 'O ouro que o grupo ganha a mais com cada um.' : 'O dano que o grupo inteiro ganha com cada um.'}</p>
           {herois.map(({ h, dif }) => {
             const atual = estado.herois[h.id].equip[item.slot];
             return (

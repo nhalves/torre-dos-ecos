@@ -43,8 +43,8 @@
 - **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
 - **Dano do herói:** `danoBase × nível × multiplicadores`.
 - **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
-- **Melhor compra:** compara o próximo nível de cada herói e a próxima unidade de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação.
-- **O que ela mostra:** o dano por segundo que o herói soma ou o ouro por segundo que a construção rende, com o nome da Vila.
+- **Melhor compra:** compara o próximo nível de cada herói e o próximo nível de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação.
+- **O que ela mostra:** quanto o grupo inteiro fica mais forte (+33% de dano, ×2,4 de dano), o ouro por segundo da Fogueira ou o efeito da construção, e em quantos segundos o ouro chega.
 - **Primeiros andares:** na primeira subida, até o andar 10 (`ANDAR_DOS_AVISOS`), missão, conquista e a proeza do andar não avisam na luta; rendem igual e acendem o Diário. Toda memória abre na hora em que é recolhida.
 - **Gastar ouro sozinho:** abre no primeiro Sino e começa desligado. Uma vez por segundo de jogo, faz até 10 compras da Melhor compra. Com muito ouro, cada uma leva vários níveis, até 10% do que há no bolso. Recruta heróis também, e vale na torre da semana. Não age com o jogo fechado.
 - **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
@@ -89,9 +89,9 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 - Sem reação: engolir (−3 s no relógio), escudo (metade do dano por 4 s), cura (6% da vida) ou silêncio (+8 s em todas as recargas).
 
 ## 6. Andares e monstros
-- **HP do monstro no andar n:** `10 × 1,55^(n−1)` (arredondado), até o andar 30; depois `× 1,35` por andar.
+- **HP do monstro no andar n:** `10 × 1,6^(n−1)` (arredondado), até o andar 30; depois `× 1,35` por andar.
 - **Ouro por monstro:** `HP / 15` (mínimo 1).
-- **Chefe:** HP ×10, ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
+- **Chefe:** HP ×10 até o andar 30, subindo até ×40 no 60 e assim dali em diante; ouro ×5, tempo limite 30 s, aparece nos andares múltiplos de 10.
 - Monstros normais não têm tempo limite.
 - Andar de chefe tem só o chefe. Entre um inimigo e outro há 0,25 s de pausa, e 1,6 s depois de um chefe que resistiu 3 s ou mais, para o golpe final aparecer.
 
@@ -158,24 +158,28 @@ Vinte desafios opcionais, nos andares 8, 10, 15, 20 e daí a cada cinco até o 1
 ### 6.4 Desafios da praça
 Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra, e a meta cumprida vale na hora.
 
-| Desafio | Regra | Metas (andar) | Prêmio por meta |
-|---|---|---|---|
-| Três vozes | Só Bruna, Ravi e Lúcia | 220, 250, 280 | +10% de dano |
-| Sem solos | Sem habilidades nem duetos | 230, 260, 290 | habilidades 5% mais rápidas |
-| Dobrado | Metade do tempo nos chefes | 230, 260, 290 | +1 s contra chefes |
-| Mãos vazias | Equipamentos não valem | 210, 240, 270 | equipamentos 10% mais fortes |
-| Longe de casa | A vila não constrói | 230, 260, 290 | +10% de ouro |
-| Primeira vez | Ecos não multiplicam nada | 80, 150, 220 | +5% de Ecos |
+As metas são partes do recorde: 80%, 87% e 94% dele quando a subida começa. Só a Primeira vez tem andares fixos.
 
-### 6.5 Refrões
-- Seis escolhas por subida (sete, com a melhoria de Bronze), cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
-- **Quando chegam:** na primeira vez, nos andares 18, 30, 35, 40, 45 e 50. Nas subidas seguintes, a 10%, 20%, 35%, 50%, 65% e 80% do recorde (contado como 40 no mínimo).
+| Desafio | Regra | Prêmio por meta |
+|---|---|---|
+| Três vozes | Só Bruna, Ravi e Lúcia | +10% de dano |
+| Sem solos | Sem habilidades nem duetos | habilidades 5% mais rápidas |
+| Dobrado | Metade do tempo nos chefes | +1 s contra chefes |
+| Mãos vazias | Equipamentos não valem | equipamentos 10% mais fortes |
+| Longe de casa | A vila não constrói | +10% de ouro |
+| Primeira vez | Ecos não multiplicam nada. Metas nos andares 80, 150 e 220 | +5% de Ecos |
+
+### 6.5 Cartas
+No código elas ainda se chamam refrões.
+
+- Quatro escolhas por subida (cinco, com a melhoria de Bronze), cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
+- **Quando chegam:** na primeira vez, nos andares 18, 28, 38 e 50. A primeira mesa de todas é sempre Uníssono, Chuva de ouro e Dois tempos. Nas subidas seguintes, a 10%, 30%, 50% e 75% do recorde (contado como 40 no mínimo).
 - Trocar as três cartas: uma vez por subida. Estilo já começado sai mais.
-- Três do mesmo estilo despertam o efeito maior dele.
+- Duas do mesmo estilo despertam o efeito maior dele.
 - Escolha automática: a pessoa marca um estilo, e uma carta dele vem sempre que ainda houver.
-- Sem eco da subida anterior, o Eco fiel não sai. No desafio do silêncio, não saem as cartas de habilidade.
+- Sem a velha guarda, a Velha guarda fiel não sai. No desafio do silêncio, não saem as cartas de habilidade.
 
-| Estilo | Para quem | Com três, desperta |
+| Estilo | Para quem | Com duas, desperta |
 |---|---|---|
 | Compasso | toca no anel | Regência: a cada 5 acertos seguidos, 15 s de dano de uma vez |
 | Solo | usa habilidades | Noite de gala: a cada 5 habilidades, 15 s de dano de uma vez |
@@ -185,27 +189,26 @@ Abrem com o final. Começar um toca o Sino. O eco da subida anterior não entra,
 As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](../src/game/data/refroes.ts).
 
 ### 6.5.1 Toadas
-Abrem com o primeiro Sino. Em cada subida, três das seis vão à mesa, nunca a da subida anterior, e a pessoa fica com uma até o próximo Sino. Quem não escolhe sobe como antes. Com **O grupo escolhe sozinho**, vai a que ele menos domina.
+Abrem com o segundo Sino. Em cada subida, três das seis vão à mesa, nunca a da subida anterior, e a pessoa fica com uma até o próximo Sino. Quem não escolhe sobe como antes. Com **O grupo escolhe sozinho**, ele pega uma das três.
 
 | Toada | Dá | Cobra |
 |---|---|---|
-| Valsa | O anel fecha a cada tempo. A cada 3 acertos seguidos, golpe de 1,6 s de dano do grupo | −10% de dano |
-| Frevo | +50% de dano em monstros comuns | Relógio dos chefes 6 s menor |
+| Valsa | O anel fecha a cada tempo. A cada 3 acertos seguidos, golpe de 3 s de dano do grupo | −10% de dano |
+| Frevo | Dobro de dano em monstros comuns | Relógio dos chefes 6 s menor |
 | Maracatu | Cada habilidade atordoa por 1,5 s e dá um golpe de 6 s de dano | Habilidades 25% mais lentas para voltar |
-| Ciranda | +35% de dano depois de 5 s sem toque no monstro | Toques com metade do dano |
-| Baião | O quinto monstro de cada cinco vem dourado | −10% de dano |
+| Ciranda | +75% de dano depois de 5 s sem toque no monstro | Toques com metade do dano |
+| Baião | O quarto monstro de cada quatro vem dourado | −10% de dano |
 | Choro | Canjas duas vezes mais frequentes e com o dobro do prêmio | Nada, para quem toca as canjas |
 
 - **Música:** a toada troca a batida, o andamento e, na Valsa, o tamanho do compasso. A escala e os acordes continuam os da região. Com a sua música tocando, a batida entra por cima da pauta.
-- **Domínio:** tocar o Sino em 80% do recorde ou mais (e no andar 30 ou mais) dá uma marca na toada da subida. Até 5 por toada, cada uma vale +2% de dano para sempre, 60% no total.
-- Não valem em desafio, câmara, torre da semana nem com o jogo fechado. As marcas valem sempre, menos na torre da semana.
+- Não valem em desafio, câmara, torre da semana nem com o jogo fechado.
 
 ### 6.5.2 Canjas
-Abrem no recorde 12. A primeira vem depois de 20 s de luta, e as outras a cada 210 s, fora dos chefes. O convite fica 14 s na tela; deixar passar não custa nada.
+Abrem no recorde 12. A primeira vem depois de 20 s de luta, e as outras a cada 480 s, fora dos chefes. O convite fica 14 s na tela; deixar passar não custa nada.
 
 - A luta para enquanto a pessoa toca uma frase de 48 passos em três cordas, no compasso da trilha. A frase fica mais cheia conforme a afinidade com o herói.
 - Nota a até 0,085 s vale inteira; a até 0,18 s, 70%. Toque fora de nota tira um quarto de nota.
-- **Prêmio, na proporção da frase:** ouro de até 15 monstros do andar e até +50% de dano por 30 s.
+- **Prêmio, na proporção da frase:** ouro de até 40 monstros do andar e até o dobro de dano por 60 s.
 - **Estrelas** com 40%, 70% e 90% da frase. Com duas ou mais, sobe a afinidade com o herói: até 3 por herói, +1% de dano para sempre cada, 18% no total.
 - Convida quem tem menos afinidade. Não há canja em câmara, encruzilhada ou torre da semana.
 
@@ -231,7 +234,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | Ritmo | Galeria escura | O anel só aparece no fim; acertos ×3; a sequência não cai com o tempo | 1.000 fragmentos |
 | Ritmo | Sala dos espelhos | Grupo -25%; cada acerto repete 2 s do dano dele | 1.000 fragmentos |
 | Ritmo | Salão dos tambores | Recarga pela metade; cada habilidade tira 1 s do relógio do chefe | 1.000 fragmentos |
-| Sossego | Sala sem eco | Sem habilidades | 1 refrão a mais (até 3 por subida) |
+| Sossego | Sala sem eco | Sem habilidades | 1 carta a mais (até 3 por subida) |
 | Sossego | Ala dos sonolentos | Toques não ferem; grupo +80% | 600 fragmentos |
 | Sossego | Poço das vozes | Sem as regras do Avesso; chefes +10 s; monstros pagam metade | 600 fragmentos |
 
@@ -346,20 +349,20 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Noite de um amigo:** o código leva a cidade da última noite vencida, o trio e a música. Quem recebe, se já abriu essa cidade, toca só na praça dela, sem classes nem relíquias. A meta é o aplauso que a música do amigo junta ali sem palmas. Vencer fica marcado e não dá força.
 
 ## 7. Vila (geração passiva de ouro)
-| Construção | Ouro/s base | Custo base |
-|---|---|---|
-| Fogueira | 0,5 | 15 |
-| Horta | 4 | 120 |
-| Mina | 30 | 1.500 |
-| Ferraria | 220 | 20.000 |
-| Mercado | 1.600 | 300.000 |
-| Biblioteca | 12.000 | 5.000.000 |
+Cada construção tem poucos níveis, e cada um muda algo que se nota.
 
-- **Custo da próxima unidade:** `custoBase × 1,15^quantidade`.
-- **Produção:** `ouroBase × quantidade × multiplicadores`.
-- Marcos de quantidade 25, 50, 100 e, daí em diante, a cada 50: produção daquela construção ×2.
-- Cada construção também ajuda o grupo. O bônus vem na primeira unidade e cresce em cada marco: Fogueira +10% de ouro fora, Horta viagens 10% mais rápidas, Mina +10% de fragmentos, Ferraria equipamentos 10% mais fortes, Mercado +10% de ouro por monstro, Biblioteca habilidades 5% mais rápidas.
-- Opções de compra: ×1, ×10, Até ×2 (o que falta para o próximo marco que dobra) e ×Máx. O jogo lembra a última escolha em cada aparelho.
+| Construção | Custo base | O que cada nível dá |
+|---|---|---|
+| Fogueira | 15 | Ouro por segundo, até com o jogo fechado |
+| Horta | 400 | +25% de dano do grupo |
+| Mina | 5.000 | +25% de fragmentos |
+| Ferraria | 60.000 | Equipamentos 25% mais fortes |
+| Mercado | 600.000 | +25% de ouro por monstro |
+| Biblioteca | 5.000.000 | Habilidades 10% mais rápidas |
+
+- **Custo do nível n:** `custoBase × 10^(n × (n+1) × 0,25)`, contado a partir de n = 0. Máximo de 60 níveis.
+- Só a Fogueira rende ouro. A Vila volta ao começo com o Sino.
+- As opções ×1, ×10, Até ×2 e ×Máx valem só para os heróis. O jogo lembra a última escolha em cada aparelho.
 - Um toque compra uma vez; segurar o botão continua comprando até soltar. Em lista que rola, o toque só vale ao soltar o dedo, para rolar sem comprar.
 
 ## 8. Equipamentos
@@ -369,7 +372,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - Chances (normal / chefe): Comum 60/30, Incomum 28/35, Raro 10/22, Épico 2/11, Lendário 0/2 (%).
 - Item tem nível = andar onde caiu; bônus escala `× (1 + andar/100)`.
 - Inventário máximo 40 itens. Com a mochila cheia, peças até Raro viram fragmentos na hora; Épico e Lendário entram no lugar da peça mais fraca. Desmontar dá Fragmentos (Comum 1, Incomum 3, Raro 10, Épico 40, Lendário 200), `× (1 + andar/100)`.
-- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +50. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
+- Melhorar item com Fragmentos: +10% do bônus por nível de melhoria, até +200. Custo: `fragmentos da raridade × 2 × (melhoria atual + 1)`. Desmontar devolve metade do que foi gasto em melhorias. Ao equipar uma peça melhor no mesmo espaço, tudo o que foi gasto na antiga passa para a nova, e a sobra volta em fragmentos.
 - **Equipamento NÃO reseta no prestígio.**
 
 ### 8.0 Bancada
@@ -378,25 +381,7 @@ Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma
 - **Custo em fragmentos por andar do recorde:** Comum e Incomum nada, Raro 2, Épico 10.
 - **Parada** é a peça da mochila sem melhorias que não está entre as seis melhores do tipo dela, pela força de agora nem pela força sem melhorias.
 - **Fundir tudo** vai da raridade mais baixa à mais alta, e o que nasce pode entrar na fusão seguinte.
-
-**Timbres.** Abrem no recorde 58, na segunda aba da Bancada. Toda peça Épica ou Lendária traz um dos três timbres do tipo dela, que sai do número da peça e nunca muda.
-
-| Peça | Timbre | Efeito, do grau 1 ao 5 |
-|---|---|---|
-| Arma | Repique | A habilidade deste herói tem 8% a 25% de chance de voltar pronta na hora. |
-| Arma | Marcato | Este herói bate 40% a 130% mais forte em chefes. |
-| Arma | Dedilhado | Cada toque seu soma 2% a 7% do dano por segundo deste herói. |
-| Armadura | Abafador | Golpe de chefe que passa tem 5% a 13% de chance de não fazer nada. Soma com o dos outros heróis. |
-| Armadura | Fôlego longo | O relógio dos chefes começa com 1 a 3 s a mais. |
-| Armadura | Pé no compasso | A habilidade deste herói volta 6% a 15% mais cedo. |
-| Amuleto | Troco | Cada chefe vencido deixa 1 a 3,5 fragmentos, e mais conforme o andar. |
-| Amuleto | Gorjeta | Chefes pagam 20% a 60% mais ouro. |
-| Amuleto | Canto cheio | A habilidade deste herói é 10% a 35% mais forte. |
-
-- **Cópias:** desmontar, fundir ou trocar com a mercadora guarda o timbre. A Épica vale 1 cópia e a Lendária, 5. Os graus pedem 1, 10, 40, 120 e 300 cópias.
-- **Gravar** custa 8 fragmentos por andar do recorde e vale por cima do timbre da peça. Fica com o herói, naquele espaço, mas só soa com uma peça Épica ou Lendária vestida.
-- Abafador, Fôlego longo, Troco e Gorjeta somam entre os heróis; a soma do Abafador para em 80%.
-- Calam na torre da semana e no desafio Mãos nuas.
+- **Fundir sozinho** (começa ligado, nas Configurações) funde quando o custo é de até 5% dos fragmentos.
 
 ### 8.1 Câmaras de equipamento
 Abrem no recorde 50, pelo mapa da torre. Três portas: armas (O Amolador), armaduras (A Couraça Oca) e amuletos (O Penhorista). O nível N tem a força do chefe do andar 50 + 10 × (N − 1) e dá uma peça 10 andares acima disso, com fragmentos.
@@ -433,74 +418,30 @@ São 24, abertas a partir do recorde 40. O grupo leva três por vez e troca de g
 
 | Relíquia | De onde vem | Efeito |
 |---|---|---|
-| Toco de vela | Chefe do Porão Úmido | Na primeira vez que o relógio do chefe zera, a luta continua por mais 10 s e todas as habilidades voltam prontas. |
-| Rolha de cera | Chefe dos Salões Esquecidos | Ninguém usa habilidades. Em troca, o grupo bate 6 vezes mais forte. |
-| Caderneta de rondas | Chefes da Biblioteca Viva | Cada inimigo vencido adianta todas as habilidades em 1,5 s. |
-| Brasa teimosa | Chefes da Forja Rubra | O grupo bate 6% mais forte a cada segundo contra o mesmo inimigo, até 200%. |
-| Vaga-lume no pote | Chefes do Céu Partido | Um em cada 12 monstros aparece dourado e paga 12 vezes mais. Depois de um dourado, metade das vezes vem outro. |
-| Ampulheta deitada | Chefes da Relojoaria Parada | Enquanto o chefe está atordoado, o relógio dele para, até 15 s por luta. E interromper um golpe atordoa por mais tempo. |
-| Concha que lembra | Chefes do Mar de Dentro | Perder para um chefe não é do zero: 50% do estrago continua nele na próxima tentativa. |
-| Sapato do avesso | Chefes do Avesso | Até a metade do seu recorde, cada andar pede só 2 monstros. |
-| Baqueta lascada | Câmara das armas | A cada 8 toques comuns, um vale como acerto no anel. |
-| Pedra de amolar | Câmara das armas | Chefes deixam sempre uma peça Épica ou melhor. Monstros comuns não deixam mais nada. |
-| Fivela polida | Câmara das armaduras | Um golpe interrompido volta contra quem o deu: 12 s de dano do grupo de uma vez. |
-| Nó cego | Câmara das armaduras | A sequência de acertos não acaba com o tempo. Só errar o anel a desfaz. |
-| Dado viciado | Câmara dos amuletos | O crítico sai metade das vezes, mas vale 6 vezes o dano em vez de 3. |
-| Apito de briga | Câmara dos amuletos | O chefe tenta golpes bem mais vezes. Cada um que você interrompe deixa o grupo 30% mais forte até o fim da luta, até 210%. |
-| Caco de copo | Viagem ao Rio parado | Com o Estilhaço de Lúcia no alvo, cada habilidade de outro herói causa mais 10 s de dano. |
-| Palheta de osso | Viagem ao Rio parado | Em luta de chefe, a Nota certeira de Ravi não acaba. Ela só para quando o chefe cai. |
-| Terço de sineiro | Viagem à Estrada dos sineiros | O Coro de Tomé pode ser usado fora de chefes. Os segundos ficam guardados para o próximo que resistir, até 24 s. |
-| Talabarte dos quarenta | Viagem à Estrada dos sineiros | Enquanto o Rufar de Bruna toca, as habilidades dos outros heróis voltam três vezes mais rápido. |
-| Luva sem par | Viagem às Vilas mudas | O Dedo leve de Kira vale para os próximos 10 inimigos, em vez de um. |
-| Bocal amassado | Viagem às Vilas mudas | Nos últimos 10 s do relógio do chefe, a Alvorada de Ícaro vale 4 vezes mais. No automático, ele espera por esse momento. |
-| Porquinho de barro | Banca da Quitéria | Metade do ouro dos monstros fica guardada. Cada chefe vencido quebra o porquinho e devolve 8 vezes o que havia nele. |
-| Caixa de música | Banca da Quitéria | A cada 20 s de luta, toca sozinha a habilidade de um herói, sem gastar a espera dela. |
-| Mala vazia | Banca da Quitéria | Cada herói em viagem deixa o grupo 40% mais forte. |
-| Bola de gude | Banca da Quitéria | O dano que sobra de um golpe passa para o próximo inimigo e pode derrubar vários em fila. Em chefes, tira até 25% da vida. |
-
-**Despertar.** Cada relíquia tem uma proeza, que só conta com o grupo levando e fora da torre da semana. Cumprida, ela desperta por 2.000 fragmentos vezes (1 + quantas já despertaram). Proezas e relíquias despertas não se perdem no Sino.
-
-| Relíquia | Proeza | Desperta |
-|---|---|---|
-| Toco de vela | Vença 5 chefes depois que o relógio zerou. | Nesse tempo extra, o grupo bate 2 vezes mais forte. |
-| Rolha de cera | Vença 30 chefes levando a rolha. | O grupo bate 8 vezes mais forte, em vez de 6. |
-| Caderneta de rondas | Vença 1.500 inimigos levando a caderneta. | Cada inimigo adianta 2,5 s, em vez de 1,5 s. |
-| Brasa teimosa | Vença 10 inimigos com a brasa no máximo. | O grupo já entra na luta com 100% a mais de dano. |
-| Vaga-lume no pote | Vença 100 monstros dourados levando o pote. | Depois de um dourado vem outro em 70% das vezes, em vez de metade. |
-| Ampulheta deitada | Pare o relógio dos chefes por 120 s, somando as lutas. | O relógio pode parar até 25 s por luta, em vez de 15 s. |
-| Concha que lembra | Vença 5 chefes que já tinham vencido o grupo. | 75% do estrago continua no chefe, em vez de 50%. |
-| Sapato do avesso | Passe 200 andares com o sapato valendo. | Vale até 75% do seu recorde, em vez da metade. |
-| Baqueta lascada | Faça a baqueta acertar o anel 100 vezes. | O acerto vem a cada 5 toques, em vez de 8. |
-| Pedra de amolar | Vença 40 chefes levando a pedra. | As peças dos chefes nascem na força do seu recorde, em qualquer andar. |
-| Fivela polida | Interrompa 30 golpes levando a fivela. | O golpe devolvido vale 20 s de dano, em vez de 12 s. |
-| Nó cego | Acerte o anel 300 vezes levando o nó. | Errar o anel tira só metade da sequência. |
-| Dado viciado | Acerte 200 críticos com toques comuns. | O crítico vale 8 vezes o dano, em vez de 6. |
-| Apito de briga | Interrompa 7 golpes na mesma luta, em 5 lutas. | A força chega a 300%, em vez de 210%. |
-| Caco de copo | Use 60 habilidades de outros heróis com o Estilhaço no alvo. | Cada uma causa mais 16 s de dano, em vez de 10 s. |
-| Palheta de osso | Vença 20 chefes com a Nota certeira tocando. | Ravi já entra em luta de chefe com a Nota certeira tocando. |
-| Terço de sineiro | Guarde 200 s de Coro, somando as subidas. | Guarda até 40 s, em vez de 24 s. |
-| Talabarte dos quarenta | Use 60 habilidades de outros heróis durante o Rufar. | As habilidades voltam 4 vezes mais rápido, em vez de 3. |
-| Luva sem par | Vença 100 inimigos com o Dedo leve valendo. | O Dedo leve vale para 25 inimigos, em vez de 10. |
-| Bocal amassado | Toque a Alvorada 10 vezes no fim do relógio do chefe. | Nessa hora a Alvorada vale 6 vezes mais, em vez de 4. |
-| Porquinho de barro | Quebre o porquinho em 20 chefes. | Cada chefe que o quebra também deixa fragmentos, e mais conforme o andar. |
-| Caixa de música | Deixe a caixa tocar 100 vezes. | Ela toca a cada 14 s, em vez de 20 s. |
-| Mala vazia | Receba 8 viagens completas levando a mala. | Cada herói em viagem vale 60%, em vez de 40%. |
-| Bola de gude | Derrube 100 inimigos só com o dano que sobrou. | Em chefes, tira até 40% da vida, em vez de 25%. |
-
-**Estante viva.** Cada relíquia desperta que não está na mochila dá +5% de dano ao grupo.
-
-**Acordes.** Oito trios, cada relíquia em um só. O bônus vale enquanto o grupo leva as três; o nome e o efeito aparecem na primeira vez, e até lá a estante mostra uma pista. Na torre da semana nenhum soa.
-
-| Acorde | Trio | Efeito |
-|---|---|---|
-| Vigília | Toco de vela, Brasa teimosa, Ampulheta deitada | O relógio dos chefes começa com 10 s a mais. |
-| Revide | Apito de briga, Fivela polida, Concha que lembra | Cada golpe de chefe interrompido tira 4% da vida dele. |
-| Última ronda | Caderneta de rondas, Terço de sineiro, Talabarte dos quarenta | As habilidades voltam 25% mais cedo. |
-| Contradança | Baqueta lascada, Nó cego, Dado viciado | Acertar o anel causa 50% mais dano. |
-| Serenata | Palheta de osso, Caco de copo, Bocal amassado | Cada habilidade usada soma 5 s de dano do grupo. |
-| Festa muda | Rolha de cera, Caixa de música, Bola de gude | A Caixa de música toca duas habilidades de cada vez. |
-| Quermesse | Vaga-lume no pote, Porquinho de barro, Luva sem par | Monstros comuns pagam 2 vezes mais ouro. |
-| Pé na estrada | Sapato do avesso, Mala vazia, Pedra de amolar | Abaixo do seu recorde, o grupo bate 3 vezes mais forte. |
+| Toco de vela | Chefe do Porão Úmido | Na primeira vez que o relógio do chefe zera, a luta continua por mais 10 s com as habilidades prontas e o dobro do dano. |
+| Rolha de cera | Chefe dos Salões Esquecidos | Ninguém usa habilidades. Em troca, o grupo bate 8 vezes mais forte. |
+| Caderneta de rondas | Chefes da Biblioteca Viva | Cada inimigo vencido adianta todas as habilidades em 2,5 s. |
+| Brasa teimosa | Chefes da Forja Rubra | O grupo entra na luta 100% mais forte e cresce 6% por segundo, até 200%. |
+| Vaga-lume no pote | Chefes do Céu Partido | Um em cada 12 monstros aparece dourado e paga 12 vezes mais. Depois de um dourado, outro vem em 70% das vezes. |
+| Ampulheta deitada | Chefes da Relojoaria Parada | Enquanto o chefe está atordoado, o relógio dele para, até 25 s por luta. E interromper um golpe atordoa por mais tempo. |
+| Concha que lembra | Chefes do Mar de Dentro | Perder para um chefe não é do zero: 75% do estrago continua nele na próxima tentativa. |
+| Sapato do avesso | Chefes do Avesso | Até 75% do seu recorde, cada andar pede só 2 monstros. |
+| Baqueta lascada | Câmara das armas | A cada 5 toques comuns, um vale como acerto no anel. |
+| Pedra de amolar | Câmara das armas | Chefes deixam sempre uma peça Épica ou melhor, na força do seu recorde. Monstros comuns não deixam mais nada. |
+| Fivela polida | Câmara das armaduras | Um golpe interrompido volta contra quem o deu: 20 s de dano do grupo de uma vez. |
+| Nó cego | Câmara das armaduras | A sequência de acertos não acaba com o tempo. Errar o anel tira só metade dela. |
+| Dado viciado | Câmara dos amuletos | O crítico sai metade das vezes, mas vale 8 vezes o dano em vez de 3. |
+| Apito de briga | Câmara dos amuletos | O chefe tenta golpes bem mais vezes. Cada um que você interrompe deixa o grupo 30% mais forte até o fim da luta, até 300%. |
+| Caco de copo | Viagem ao Rio parado | Com o Estilhaço de Lúcia no alvo, cada habilidade de outro herói causa mais 16 s de dano. |
+| Palheta de osso | Viagem ao Rio parado | Ravi entra em luta de chefe com a Nota certeira tocando, e ela só para quando o chefe cai. |
+| Terço de sineiro | Viagem à Estrada dos sineiros | O Coro de Tomé pode ser usado fora de chefes. Os segundos ficam guardados para o próximo que resistir, até 40 s. |
+| Talabarte dos quarenta | Viagem à Estrada dos sineiros | Enquanto o Rufar de Bruna toca, as habilidades dos outros heróis voltam quatro vezes mais rápido. |
+| Luva sem par | Viagem às Vilas mudas | O Dedo leve de Kira vale para os próximos 25 inimigos, em vez de um. |
+| Bocal amassado | Viagem às Vilas mudas | Nos últimos 10 s do relógio do chefe, a Alvorada de Ícaro vale 6 vezes mais. No automático, ele espera por esse momento. |
+| Porquinho de barro | Banca da Quitéria | Metade do ouro dos monstros fica guardada. Cada chefe vencido quebra o porquinho e devolve 8 vezes o que havia nele, com alguns fragmentos. |
+| Caixa de música | Banca da Quitéria | A cada 14 s de luta, toca sozinha a habilidade de um herói, sem gastar a espera dela. |
+| Mala vazia | Banca da Quitéria | Cada herói em viagem deixa o grupo 60% mais forte. |
+| Bola de gude | Banca da Quitéria | O dano que sobra de um golpe passa para o próximo inimigo e pode derrubar vários em fila. Em chefes, tira até 40% da vida. |
 
 ### 8.5 Praça
 Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a parte dos amigos.
@@ -508,9 +449,9 @@ Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a p
 **Torre da semana.** Vira na segunda-feira, à meia-noite de Brasília. O número da semana sorteia tudo, então dois aparelhos na mesma semana recebem a mesma torre:
 - Região, da Biblioteca Viva ao Dia Seguinte, que entra a partir da semana de 28/12/2026. Cada bloco de sete semanas passa uma vez por todas, e nunca a mesma por duas seguidas. As semanas anteriores mantêm o sorteio antigo, de seis.
 - No Dia Seguinte, cada chefe faz uma pergunta, a da figura dele. Responder de primeira dá o embalo de sempre: metade dos monstros até o próximo chefe. A vida é a de um chefe comum.
-- Os heróis emprestados, cada um com uma classe, três relíquias, até dois duetos e as cartas de refrão.
+- Os heróis emprestados, cada um com uma classe, três relíquias, até dois duetos e as cartas.
 - Um aperto: chefes com metade do tempo, chefes 1,5 vez mais rápidos, monstros com o dobro da vida, só três heróis ou habilidades 50% mais lentas.
-- Uma ajuda: 20% de monstros dourados, habilidades duas vezes mais rápidas, acertos no anel duas vezes mais fortes, 6 monstros por andar ou dois refrões do mesmo estilo já no começo.
+- Uma ajuda: 20% de monstros dourados, habilidades duas vezes mais rápidas, acertos no anel duas vezes mais fortes, 6 monstros por andar ou duas cartas do mesmo estilo já no começo.
 
 | Regra | Valor |
 |---|---|
@@ -518,13 +459,13 @@ Abre com recorde no **andar 80**. Quem recebe um código antes disso já vê a p
 | Tentativas | Sem limite. Vale o andar mais alto, mesmo saindo no meio |
 | Metas | 12, 20 e 30 andares acima do começo. Vezes 0,8 com vida em dobro ou trio, e vezes 0,65 na Biblioteca |
 | Prêmios, uma vez por semana | 3 viagens de fragmentos, 2 chaves, 1 peça Lendária |
-| Refrões | 1, 5, 9, 14, 20 e 27 andares acima do começo |
+| Cartas | 1, 5, 9, 14, 20 e 27 andares acima do começo |
 
 Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor andar e dos prêmios. Enquanto isso, o grupo de verdade rende como no jogo fechado. Perder uma semana não tira nada.
 
 **Eco de um amigo.** O código leva nome (até 14 letras), recorde, heróis, classes e o resultado da semana. Cabem 20 amigos, e um sobe junto: **+15% de dano** até o andar aonde ele chegou, fora de desafio, câmara e torre da semana.
 
-**Cartão da subida.** Imagem de 1080 × 1350 com o andar, o grupo, os refrões e as relíquias.
+**Cartão da subida.** Imagem de 1080 × 1350 com o andar, o grupo, as cartas e as relíquias.
 
 ## 9. Ganhos offline
 - Vale o tempo com o jogo fechado ou com a aba escondida. Só uma aba joga por vez: a última aberta.
@@ -536,10 +477,10 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 
 ## 10. Prestígio (Eco)
 - Liberado ao alcançar o **andar 30**.
-- **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
+- **Ecos ganhos:** `piso( ((andarMáx − 20) / 5) ^ 1,5 )`, mais os bônus de Ecos das memórias do Céu Partido e do desafio Primeira vez. O primeiro toque da vida dá 4 a mais. Exemplos: andar 30 dá 2, andar 50 dá 14, andar 100 dá 64.
 - Cada Eco já ganho, gasto ou não, multiplica **dano e ouro por 1,05**, um sobre o outro. Acima de 100 Ecos o efeito cresce com a raiz da quantidade.
 - Reseta: ouro, andar, heróis (volta só Bruna nível 1), Vila. Quem está em expedição segue viagem e entra quando voltar; quem já tinha chegado é recebido. Com Bruna fora, o primeiro herói da fila que ficou também começa no nível 1.
-- Mantém: domínio das toadas, afinidade das canjas, Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
+- Mantém: afinidade das canjas, Ecos, partitura, equipamentos, fragmentos, chaves e níveis das câmaras, memórias, lembranças, relíquias, vozes, classes, duetos e afinação, missões, conquistas, estatísticas e a visita da mercadora.
 - **Partitura do Sino:** Ecos compram notas em quatro caminhos. O custo dobra a cada nível, a partir do custo base.
 
 | Caminho | Notas (custo base, máximo) | Solo (12 Ecos) |
@@ -547,25 +488,25 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 | Voz da torre | Fúria +25% de dano (1, sem limite) · Ganância +25% de ouro (1, sem limite) · Herança começa com 1.000 × 10^nível (1, sem limite) · Salto começa no andar 5 × nível (1, 10) | não tem |
 | Compasso | Pulso +2 toques por acerto (1, 5) · Embalo +10 no teto da sequência (2, 3) · Ouvido +0,02 s de margem (2, 3) | Nota cheia: a cada 10 acertos seguidos, 8 s de dano |
 | Vigília | Paciência +4 h fora (1, 4) · Sonho +10 pontos no ouro da luta fora (1, 5) · Mão firme +10 pontos na força do Auto (2, 3) | Ronda: +50% de dano após 15 s sem tocar no inimigo, e fora do jogo |
-| Estrada | Sorte +1% de item (1, 5) · Bagagem +20% de fragmentos (1, 5) · Passo leve viagens 15% mais rápidas (2, 3) | Caravana: quem viaja continua lutando e dá +15% de dano cada um |
+| Estrada | Sorte +1% de item (1, 5) · Bagagem +20% de fragmentos (1, 5) · Passo leve viagens 15% mais rápidas (2, 3) | Caravana: cada herói em viagem dá +15% de dano ao grupo |
 
 - O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
 - **Anel:** cada acerto no anel durante a subida soma aos Ecos dela, até +15% com 200 acertos. A conta recomeça a cada badalada.
 - **Espera:** depois da boa hora, os Ecos da subida são multiplicados por `1 + 3 × horas de luta`, até ×5 (80 minutos). Fica em ×1 na primeira subida, na primeira depois de refundir e nos desafios. Só o tempo de luta conta, como na boa hora.
-- **Boa hora:** o jogo recomenda o toque 10 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora é o próprio andar 30. Um aviso aparece nessa hora e outro quando a espera enche, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
+- **Boa hora:** o jogo recomenda o toque 20 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora vem ao vencer o chefe do andar 30. Perder duas vezes para o mesmo chefe, acima do recorde, também é boa hora: a luta mostra quanto faltou e o ganho de tocar. Um aviso aparece nessa hora e outro quando a espera enche, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
 
-### 10.1 Eco da subida anterior
+### 10.1 A velha guarda (eco da subida anterior)
 Ao tocar o Sino, o jogo guarda a força do grupo, quem lutava e o andar alcançado. Na subida seguinte esse grupo luta junto até 90% daquele andar e vai cansando nos últimos 30% do caminho. O eco usa a força do fim da subida e é trocado a cada badalada.
 
-**Subida na ausência.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, o grupo segue o eco e sobe 120 andares por hora, até 80% do andar em que a subida anterior terminou, e nunca para num chefe. Ganha o ouro do trecho, os refrões dele, as afinações dos instrumentos e os bis. Enquanto a Regente ainda tem vozes, não passa do andar 149. Não vale em desafio, com a luta parada, nem na primeira subida depois de refundir.
+**Subida na ausência.** Depois do primeiro Sino, em uma ausência de 10 minutos ou mais, o grupo segue o eco e sobe 120 andares por hora, até 80% do andar em que a subida anterior terminou, e nunca para num chefe. Ganha o ouro do trecho, as cartas dele, as afinações dos instrumentos e os bis. Enquanto a Regente ainda tem vozes, não passa do andar 149. Não vale em desafio, com a luta parada, nem na primeira subida depois de refundir.
 
 ### 10.1.1 Entrada direta
-Com recorde acima de 225, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, os refrões dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
+Com recorde acima de 225, a confirmação do Sino oferece começar na metade do recorde ou 250 andares antes dele, o que for mais alto (150 com o costume de Contramão; um andar antes, se cair em chefe). O grupo recebe o ouro do trecho pulado, as cartas dele, as afinações dos instrumentos e os bis dos concertos. Enquanto a Regente ainda tem vozes, a entrada não passa do andar 149. Vem desligada e não vale em desafios.
 
 ### 10.2 Expedições
 - Abrem no andar 32, na Vila. Quem já mandou alguém continua com elas. Três destinos: Rio parado (1 h), Estrada dos sineiros (4 h) e Vilas mudas (8 h), um herói em cada. Sempre fica alguém lutando.
-- Quem viaja não causa dano. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
+- Quem viaja continua lutando na torre. O tempo passa com o jogo fechado, sem o limite dos ganhos offline.
 - Trazem fragmentos (crescem com o recorde) e talvez uma lembrança (15%, 50% e 100%). Cada herói tem duas; com as duas causa +25% de dano, para sempre, e passa a trazer 50% mais fragmentos.
 - Depois do final, quem já tem as duas lembranças ainda traz uma notícia de casa, uma por herói. Não dá bônus nem conta para a promoção.
 - Quem volta espera para ser recebido, sem prazo. Chamado antes da hora, traz só a parte dos fragmentos que já juntou.
@@ -579,28 +520,32 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 
 | Melhoria | Custo em Bronze | Efeito |
 |---|---|---|
-| Sétimo refrão | 3 | Mais uma escolha por subida, a 70% do recorde |
+| Quinta carta | 3 | Mais uma escolha por subida, a 65% do recorde |
 | Terceiro dueto | 5 | Três duetos por vez |
 | Dois solos | 7 | Dois solos da partitura ao mesmo tempo |
 | Liga forte | 2, e +1 a cada nível | +20% de dano por nível, sem limite |
 
 ## 11. Missões e conquistas
-- **Agora:** o Diário abre com o que espera pela pessoa (refrão, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
-- **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Compre 10 Minas"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
+- **Agora:** o Diário abre com o que espera pela pessoa (carta, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
+- **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Suba a Mina 1 nível"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
 - **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 80 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes
-- Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois notação científica (1,23e45).
+- Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois letras em ordem: aa, ab, ac. Quem prefere usa a notação científica (1,23e45).
 - Usar `number` do JavaScript (vai até ~1e308). O ouro para em 1e300, para nunca virar infinito.
 
 ## 13. Telas (barra inferior com 5 abas)
-1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com a nota abre os **refrões**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
+1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com as cartas abre as **cartas**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.
 2. **Heróis** — uma linha por herói (×1/×10/Até ×2/×Máx); tocar no herói abre a ficha, com dano, história, classe e equipamento. Os duetos ficam no topo.
-3. **Vila** — as construções no desenho; mudam de tamanho com 25 e 50 unidades. Também as expedições, a mercadora e a **praça** e a **estrada**.
+3. **Vila** — as construções no desenho; mudam de tamanho nos níveis 5 e 12. Também as expedições, a mercadora e a **praça** e a **estrada**.
 4. **Mochila** — itens com filtro, "Equipar melhores", melhorar e desmontar. **Equipar sozinho** (começa desligado) faz o mesmo que "Equipar melhores" uma vez por segundo e nunca desmonta; uma troca feita à mão que ele desfaria o desliga. Não vale na torre da semana, onde o grupo é emprestado. No topo, a estante de **relíquias**.
 5. **Sino** — a partitura, com os bônus permanentes, e o prestígio. Depois do final, também os desafios da praça e a fundição.
 
 Puxar um painel para baixo fecha, cada aba volta ao ponto em que estava e tocar na aba aberta sobe ao começo. Texto maior, tela acesa e a quantidade por compra são do aparelho (`torre-dos-ecos:aparelho`), e não vão no save.
+
+O botão **?** no topo explica o que está na tela: no celular, liga um modo em que tocar em qualquer coisa contornada diz para que ela serve, com a luta parada; no computador, basta parar o mouse. O volume fica em todo painel.
+
+Enquanto uma memória ou conversa está aberta, a luta para. Conversas esperam quem está em outra tela voltar para a luta.
 
 No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 

@@ -139,7 +139,7 @@ describe('desafios da praça', () => {
     s.desafio = 'maos';
     expect(calcularDPS(s)).toBeCloseTo(sem, -3);
     s.desafio = 'longe';
-    for (const c of CONSTRUCOES) expect(comprarConstrucao(s, c.id, 1)).toBe(s);
+    for (const c of CONSTRUCOES) expect(comprarConstrucao(s, c.id)).toBe(s);
     expect(melhorCompra(s)?.tipo).toBe('heroi');
     expect(multEcos(s)).toBeGreaterThan(1);
     s.desafio = 'primeira';

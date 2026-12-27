@@ -29,13 +29,15 @@ export function Habilidades({ colunas = false }: { colunas?: boolean }) {
     const sabe = habilidadeAprendida(estado, id);
     const falta = estado.recargas[id];
     const pronta = podeUsarHabilidade(estado, id);
+    // entre um monstro e outro ela segue acesa: apagar por meio segundo parece defeito
+    const acesa = pronta || (sabe && falta <= 0 && !def.soChefe && estado.combate.espera > 0);
     const par = pronta ? deixaPara(estado, id) : null;
     const deixa = par?.resta ?? 0;
     const situacao = par ? `pronta para ${par.dueto ? `completar ${par.dueto.nome}` : `improvisar com ${HEROI_POR_ID[par.de].nome}`}` : !sabe ? `aprende no nível ${NIVEL_HABILIDADE}` : falta > 0 ? `volta em ${Math.ceil(falta)} segundos`  : def.soChefe && !pronta ? 'só contra chefes' : 'pronta';
     return (
       <button
         key={id}
-        className={`habilidade h-${id} ${pronta ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''} ${chamado === id ? 'chamada' : ''} ${chamado !== '' && chamado !== id ? 'de-fora' : ''}`}
+        className={`habilidade h-${id} ${acesa ? 'pronta' : ''} ${pronta && urgente ? 'urgente' : ''} ${emUso(estado, id) ? 'em-uso' : ''} ${sabe ? '' : 'nao-sabe'} ${deixa > 0 ? 'com-deixa' : ''} ${chamado === id ? 'chamada' : ''} ${chamado !== '' && chamado !== id ? 'de-fora' : ''}`}
         aria-label={`${def.nome}, de ${HEROI_POR_ID[id].nome}: ${descricaoDaHabilidade(estado, id)}. ${situacao}`}
         aria-disabled={!pronta}
         data-dica={`${def.nome}: ${descricaoDaHabilidade(estado, id)}`}

@@ -16,7 +16,7 @@ export function BotaoNovidade() {
   const nova = useEstado(novidadeNaTela);
   if (!nova) return null;
   return (
-    <button className="botao-novidade" aria-label={nova.id === 'toada' ? 'Escolher a toada desta subida' : `Novidade: ${nova.nome}. Abrir`} onClick={() => abrir(nova.id)}>
+    <button className="botao-novidade" data-dica="Algo novo abriu. O botão fica aqui até você experimentar" aria-label={nova.id === 'toada' ? 'Escolher a toada desta subida' : `Novidade: ${nova.nome}. Abrir`} onClick={() => abrir(nova.id)}>
       <em>{nova.id === 'toada' ? 'Escolha' : 'Novo'}</em>
       <Icone nome={nova.icone} tam={24} />
       <span>{nova.nome}</span>

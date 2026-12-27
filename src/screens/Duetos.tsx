@@ -5,6 +5,7 @@ import { AFINACAO_VEZES, ANDARES_DUETO, DEIXA_S, NIVEL_HABILIDADE } from '../gam
 import { DUETO_POR_ID, DUETOS, type DuetoDef } from '../game/data/duetos';
 import { HEROI_POR_ID } from '../game/data/herois';
 import { afinacao, efeitoDueto, forcaDoDueto, podeEscolherDueto, proximaAfinacao, vagasDeDueto } from '../game/duetos';
+import type { GameState } from '../game/types';
 import { listar } from '../idioma';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
@@ -18,6 +19,9 @@ function Par({ d, tam }: { d: DuetoDef; tam?: 'grande' }) {
     </span>
   );
 }
+
+/** Quantos do par ainda não chegaram: os que já dá para tocar vêm primeiro. */
+const faltando = (s: GameState, d: DuetoDef) => d.par.filter((h) => s.herois[h].nivel === 0).length;
 
 const nomes = (d: DuetoDef) => listar(d.par.map((h) => HEROI_POR_ID[h].nome));
 
@@ -40,7 +44,7 @@ export function FaixaDuetos() {
         {estado.duetos.length < Math.max(2, vagas) && (
           <span className="cresce">
             {estado.duetos.length === 0 && <strong>Duetos</strong>}
-            <small>{falta ? (estado.duetos.length === 0 ? 'Escolha dois heróis para tocar juntos' : 'Há lugar para mais um') : estado.duetos.length === 0 ? 'Recrute mais heróis para formar um par' : 'Toque para trocar'}</small>
+            <small>{falta ? (estado.duetos.length === 0 ? 'Escolha dois heróis para tocar juntos' : 'Há lugar para mais um') : estado.duetos.length === 0 ? 'Chame mais heróis para formar um par' : 'Toque para trocar'}</small>
           </span>
         )}
         <Icone nome="direita" />
@@ -53,7 +57,7 @@ export function FaixaDuetos() {
           <p className="texto-2">
             {vagas === 1 ? `Um dueto por vez. O segundo lugar abre no andar ${ANDARES_DUETO[1]}.` : `${vagas === 2 ? 'Dois' : 'Três'} duetos por vez, e cada herói toca em um só.`}
           </p>
-          {DUETOS.map((d) => (
+          {[...DUETOS].sort((a, b) => faltando(estado, a) - faltando(estado, b)).map((d) => (
             <CartaoDueto key={d.id} d={d} />
           ))}
         </Painel>
@@ -86,7 +90,7 @@ function CartaoDueto({ d }: { d: DuetoDef }) {
       <p className="dueto-efeito">{efeitoDueto(d.id, forcaDoDueto(estado, d.id))}</p>
       <p className="texto-2">{d.historia}</p>
       {ausentes.length > 0 ? (
-        <p className="texto-2">Falta recrutar {listar(ausentes.map((h) => HEROI_POR_ID[h].nome))}.</p>
+        <p className="texto-2">Falta chamar {listar(ausentes.map((h) => HEROI_POR_ID[h].nome))}.</p>
       ) : verdes.length > 0 ? (
         <p className="texto-2">{listar(verdes.map((h) => HEROI_POR_ID[h].nome))}: habilidade no nível {NIVEL_HABILIDADE}.</p>
       ) : (

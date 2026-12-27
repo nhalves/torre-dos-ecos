@@ -31,7 +31,7 @@ export const ATALHOS: [string, string][] = [
   ['A', 'Abrir o mapa'],
   ['P', 'Abrir as câmaras'],
   ['N', 'Negociar com a mercadora'],
-  ['R', 'Abrir os refrões'],
+  ['R', 'Abrir as cartas'],
   ['T', 'Abrir sua música'],
   ['Y', 'Abrir as toadas'],
   ['0', 'Dar canja'],

@@ -4,6 +4,24 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 9.0 · La torre, otra vez
+El juego entero revisado del primer toque al final: menos sistemas, cada uno más fuerte, y todo diciendo para qué sirve.
+
+- **¿Qué es esto?** El botón **?** de arriba explica cualquier cosa de la pantalla. En la computadora, basta con dejar el mouse encima.
+- **El jefe vuelve a ser un muro:** del piso 30 en adelante aguantan mucho más. Si pierdes, la pelea muestra cuánta vida le quedó y el daño que lo derriba. Si pierdes dos veces, es hora de la Campana.
+- **Tocar la Campana dice la ganancia antes:** cuánto más fuerte queda el grupo, qué vuelve al comienzo y qué se queda. La primera mejora es una elección entre cuatro, sin la pantalla llena.
+- **Villa nueva:** pocos niveles, y cada uno cambia algo que se nota: daño, fragmentos, equipo, oro o habilidades. La que rinde oro es la Fogata.
+- **Botón dorado más claro:** muestra cuánto más fuerte queda el grupo entero y en cuántos segundos llega el oro.
+- **Los estribillos ahora se llaman cartas:** son cuatro por subida en vez de seis, más fuertes, y dos del mismo estilo ya despiertan el efecto mayor.
+- **Las tonadas y las improvisaciones** rinden mucho más. Las tonadas llegan con la segunda Campana, y las improvisaciones aparecen con menos frecuencia.
+- **Quien viaja sigue luchando** en la torre.
+- **El grupo funde solo las piezas sin uso.** Se puede apagar en Configuración.
+- **Los desafíos** piden metas cerca de tu récord, y ya no pisos fijos.
+- **Los números gigantes** usan letras (1,5aa, 1,5ab) después de Dc.
+- **Las historias detienen la pelea** mientras lees, y no interrumpen a quien está en otra pantalla. La memoria ya no desaparece: espera tu toque.
+- **Salieron** los timbres, los acordes, el dominio de las tonadas y el despertar de las reliquias. Todo lo que tenías en ellos se volvió fragmentos, y las reliquias ya valen lo que valían despiertas.
+- **Tu progreso continúa.** La Villa antigua se cambió por niveles nuevos del mismo valor.
+
 ## 8.3 · Sin adivinar
 El comienzo habla menos y explica mejor. Salió de la prueba de un jugador de fuera.
 

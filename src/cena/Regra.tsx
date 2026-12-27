@@ -114,9 +114,9 @@ export function BrilhoMemoria({ topo }: { topo: number }) {
   if (!memoria) return null;
   const lado = memoria.charCodeAt(memoria.length - 1) % 2 ? 'esq' : 'dir';
   return (
-    <button className={`brilho-memoria ${lado}`} style={{ top: topo }} aria-label="Recolher a memória que brilha neste andar" onClick={recolher}>
+    <button className={`brilho-memoria ${lado}`} style={{ top: topo }} aria-label="Ler a memória que o grupo achou" data-dica="Um pedaço da história da torre. Completar uma região dá um bônus para sempre" onClick={recolher}>
       <Icone nome="pergaminho" tam={24} />
-      {primeira && <span>Ler</span>}
+      <span>{primeira ? 'Ler a memória' : 'Memória'}</span>
     </button>
   );
 }

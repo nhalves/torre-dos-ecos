@@ -7,7 +7,7 @@ Todo lo que tiene Torre de los Ecos, en el orden en que aparece. Los números ex
 - [Primeros minutos](#primeros-minutos)
 - [Cuándo se abre cada cosa](#cuándo-se-abre-cada-cosa)
 - [La lucha](#la-lucha)
-- [Estribillos](#estribillos)
+- [Cartas](#cartas)
 - [Tonadas](#tonadas)
 - [Improvisaciones](#improvisaciones)
 - [Los héroes](#los-héroes)
@@ -30,7 +30,7 @@ Todo lo que tiene Torre de los Ecos, en el orden en que aparece. Los números ex
 
 1. Bruna lucha sola. Toca al monstruo para ayudarla.
 2. Cada monstruo da oro. Vencer a 10 lleva al piso siguiente.
-3. Gasta el oro en el botón dorado **Mejor compra**. Compara héroes y construcciones y señala lo que más rinde, con el daño o el oro por segundo que ganas.
+3. Gasta el oro en el botón dorado **Mejor compra**. Compara héroes y construcciones, dice cuánto más fuerte queda el grupo y en cuántos segundos llega el oro.
 4. Cada 10 pisos hay un **jefe**, con 30 segundos en el reloj. Si se acaba el tiempo, el grupo baja un piso, junta oro y vuelve a intentarlo solo cuando es más fuerte.
 5. En el piso 30 se abre la **Gran Campana**. Tocarla reinicia la subida con un bono permanente, y así es como se llega lejos. La primera campanada también trae el botón **Gastar**: encendido, el grupo hace la mejor compra solo cada vez que alcanza el oro.
 
@@ -42,15 +42,14 @@ Todo lo que tiene Torre de los Ecos, en el orden en que aparece. Los números ex
 | Piso 3 | Monstruos con mañas |
 | Piso 8 | Primera proeza |
 | Piso 12 | Improvisaciones, para tocar junto con un héroe |
-| Piso 18 | Primer estribillo |
+| Piso 18 | Primera carta |
 | Piso 26 | Primer dúo |
 | Piso 30 | Gran Campana, y gastar oro solo después de la primera campanada |
-| Después de la primera Campana | Tonadas, el ritmo de cada subida |
+| Después de la segunda Campana | Tonadas, el ritmo de cada subida |
 | Piso 32 | Expediciones, en la Villa |
 | Piso 40 | Reliquias, con los jefes |
 | Piso 45 | Mesa de trabajo, en la Mochila |
 | Piso 50 | Cámaras de equipo, y los dos caminos de clase aparecen en la ficha de los héroes |
-| Piso 58 | Timbres, en la Mesa de trabajo |
 | Piso 60 | Segundo dúo |
 | Piso 70 | Visitas de la mercadera |
 | Piso 80 | Plaza: torre de la semana, amigos y tarjeta |
@@ -114,13 +113,13 @@ En algunos pisos, del 8 al 100, el nombre de la región deja lugar a un desafío
 
 Son opcionales y solo valen la primera vez que pasas por ese piso. ¿Perdiste contra el jefe? La proeza empieza de nuevo en el próximo intento.
 
-## Estribillos
+## Cartas
 
-Seis veces por subida la torre pone tres cartas en la mesa, y te quedas con una. Cada estribillo cambia una regla: monstruos dorados, golpes dobles en el anillo, un eco que no se va. Todos valen hasta la próxima Campana.
+Cuatro veces por subida la torre pone tres cartas en la mesa, y te quedas con una. Cada carta cambia una regla: monstruos dorados, golpes dobles en el anillo, una vieja guardia que no se va. Todas valen hasta la próxima Campana.
 
 La lucha no se detiene mientras decides. El botón con la nota, a la izquierda del monstruo, se pone verde cuando hay cartas esperando. Una vez por subida puedes cambiar las tres.
 
-Son cuatro estilos con seis cartas cada uno. **Tres del mismo estilo despiertan un efecto mayor:**
+Son cuatro estilos con seis cartas cada uno. **Dos del mismo estilo despiertan un efecto mayor:**
 
 | Estilo | Va con quien | Despierta |
 |---|---|---|
@@ -129,22 +128,22 @@ Son cuatro estilos con seis cartas cada uno. **Tres del mismo estilo despiertan 
 | Coro | deja luchar al grupo | **Coro entero:** el reloj de los jefes corre a la mitad |
 | Feria | quiere oro | **Día de fiesta:** más de la mitad de los monstruos viene dorada y paga 12 veces más |
 
-Si prefieres no parar a elegir, marca un estilo en **Quién elige** y el grupo decide solo. El **Cancionero**, en la misma pantalla, anota los estribillos que ya llevaste.
+Si prefieres no parar a elegir, marca un estilo en **Quién elige** y el grupo decide solo. El **Cancionero**, en la misma pantalla, anota las cartas que ya llevaste.
 
 ## Tonadas
 
-Después de la primera Campana, cada subida tiene un ritmo. La torre pone tres cartas en la mesa, y la que elijas cambia **la música y una regla de la lucha** hasta la próxima Campana. El botón **Oír** toca el ritmo antes de que decidas.
+Después de la segunda Campana, cada subida tiene un ritmo. La torre pone tres cartas en la mesa, y la que elijas cambia **la música y una regla de la lucha** hasta la próxima Campana. El botón **Oír** toca el ritmo antes de que decidas.
 
 | Tonada | Qué da | Qué cobra |
 |---|---|---|
 | Vals | El anillo se cierra más veces. Cada 3 aciertos seguidos, pega el grupo entero | El grupo hace un 10% menos de daño |
-| Frevo | 50% más de daño a monstruos comunes | El reloj de los jefes tiene 6 s menos |
+| Frevo | El doble de daño a monstruos comunes | El reloj de los jefes tiene 6 s menos |
 | Maracatú | Cada habilidad aturde y da un golpe del grupo | Las habilidades tardan un 25% más en volver |
-| Ciranda | 35% más de daño después de 5 s sin que toques al monstruo | Tus toques hacen la mitad de daño |
-| Baião | Uno de cada 5 monstruos viene dorado | El grupo hace un 10% menos de daño |
+| Ciranda | 75% más de daño después de 5 s sin que toques al monstruo | Tus toques hacen la mitad de daño |
+| Baião | Uno de cada 4 monstruos viene dorado | El grupo hace un 10% menos de daño |
 | Choro | Las improvisaciones llegan el doble de veces y rinden el doble | No ayuda a quien deja pasar la improvisación |
 
-La tonada de la subida anterior nunca vuelve enseguida. Sube hasta cerca del récord antes de tocar la Campana y el grupo gana una marca de **dominio** en esa tonada: +2% de daño para siempre, hasta cinco marcas en cada una.
+La tonada de la subida anterior nunca vuelve enseguida.
 
 ¿No quieres elegir? Enciende **El grupo elige solo**, en la misma pantalla. Está en la pestaña Campana.
 
@@ -152,7 +151,7 @@ La tonada de la subida anterior nunca vuelve enseguida. Sube hasta cerca del ré
 
 A partir del piso 12, de vez en cuando un héroe aparece al borde de la lucha y te invita a improvisar. Tócalo: la lucha se detiene, y las notas bajan por tres cuerdas al compás de la música. **Toca cada cuerda cuando llegue la nota.** En el teclado son J, K y L.
 
-Una frase bien tocada paga oro y deja al grupo con hasta un 50% más de daño durante 30 segundos. Con dos notas encendidas o más al final, sube tu afinidad con ese héroe, que vale daño para siempre. Dejar pasar la invitación o fallar todo no quita nada.
+Una frase bien tocada paga oro y deja al grupo con hasta el doble de daño durante 1 minuto. Con dos notas encendidas o más al final, sube tu afinidad con ese héroe, que vale daño para siempre. Dejar pasar la invitación o fallar todo no quita nada.
 
 ## Los héroes
 
@@ -344,7 +343,7 @@ Los monstruos a veces dejan piezas, y los jefes siempre. Cada héroe usa tres:
 - **Armadura:** también aumenta su daño, con la mitad de la fuerza del arma.
 - **Amuleto:** aumenta el oro por monstruo.
 
-Las rarezas van de Común a Legendario, y la pieza vale más cuanto más alto fue el piso donde cayó. **Equipar lo mejor**, en la Mochila, arregla al grupo entero con un toque. Enciende **Equipar solo**, justo abajo, para que el grupo se ponga cada pieza mejor apenas aparece, sin desmontar nada. Si cambias una pieza a mano y él fuera a deshacerlo, se apaga. Desmonta lo que sobra para ganar **fragmentos** y úsalos para mejorar las piezas buenas, hasta +50. Cuando una pieza mejor entra en lugar de otra, las mejoras pasan a ella. Cuando los fragmentos alcanzan para varios niveles, un botón mejora todo de una vez.
+Las rarezas van de Común a Legendario, y la pieza vale más cuanto más alto fue el piso donde cayó. **Equipar lo mejor**, en la Mochila, arregla al grupo entero con un toque. Enciende **Equipar solo**, justo abajo, para que el grupo se ponga cada pieza mejor apenas aparece, sin desmontar nada. Si cambias una pieza a mano y él fuera a deshacerlo, se apaga. Desmonta lo que sobra para ganar **fragmentos** y úsalos para mejorar las piezas buenas, hasta +200. Cuando una pieza mejor entra en lugar de otra, las mejoras pasan a ella. Cuando los fragmentos alcanzan para varios niveles, un botón mejora todo de una vez.
 
 El equipo y los fragmentos siguen contigo después de la Campana.
 
@@ -356,14 +355,7 @@ Se abre en el récord 45, en la Mochila. Cinco piezas sin usar de la misma rarez
 - Quedan fuera lo que usan los héroes, lo que ya fue mejorado y las mejores piezas de la mochila.
 - Fundir piezas Comunes y Poco comunes es gratis. Las Raras y Épicas piden fragmentos.
 - Desmontar también sirve: una pieza de un piso más alto rinde más fragmentos.
-
-### Timbres
-
-A partir del récord 58, la ficha de cada pieza Épica o Legendaria muestra un **timbre**: un efecto más allá del número, como una habilidad que vuelve al instante o fragmentos por cada jefe vencido. La Mesa de trabajo gana la pestaña **Timbres**.
-
-- Desmonta o funde una pieza y su timbre queda guardado. Una Legendaria vale cinco copias, y las copias suben el grado, hasta el 5.
-- Para grabar, toca un timbre guardado y después **Grabar** al lado del héroe. Cuesta fragmentos.
-- El timbre grabado se queda con el héroe cuando cambia de pieza, pero necesita una pieza Épica o Legendaria para sonar.
+- **Fundir solo**, en Configuración, hace todo esto por ti cuando sobran fragmentos. Ya viene encendido.
 
 ### Cámaras de equipo
 
@@ -403,28 +395,24 @@ Son 24 objetos perdidos en la torre. Cada uno cambia una regla del juego, y el g
 - Toda ficha dice con qué combina la reliquia. Tres que se ayudan valen mucho más que tres sueltas.
 - Nada te quita una reliquia: ni la Campana ni el horno.
 
-**Despertar.** La ficha de cada reliquia muestra una proeza, que cuenta mientras el grupo la lleva. Cuando la proeza se completa, la reliquia recibe el aviso **lista**: paga los fragmentos y se vuelve más fuerte para siempre. Cada una cuesta más que la anterior. Las despiertas que se quedan en el estante también ayudan, con un 5% de daño cada una.
-
-**Acordes.** Ocho tríos de reliquias suenan juntos y dan un bono propio. Al final del estante hay una pista para cada uno. Lleva las tres correctas para descubrirlo, y después usa **Llevar** para traer el trío de vuelta con un toque.
-
 ## La Villa
 
 <p align="center"><img src="imagens/es/village.webp" width="260" alt="La Villa, con sus construcciones"></p>
 
-Las seis construcciones rinden oro todo el tiempo. La primera de cada tipo, y cada marca (25, 50, 100 y cada 50), también ayuda al grupo:
+Son seis construcciones. Cada nivel cuesta mucho más que el anterior y cambia algo que se nota al instante:
 
-| Construcción | Ayuda con |
+| Construcción | Lo que da cada nivel |
 |---|---|
-| Fogata | Oro ganado mientras no estás |
-| Huerta | Viajes más rápidos |
-| Mina | Más fragmentos |
-| Herrería | Equipo más fuerte |
-| Mercado | Oro por monstruo |
-| Biblioteca | Habilidades que vuelven más rápido |
+| Fogata | Oro todo el tiempo, incluso con el juego cerrado |
+| Huerta | +25% de daño del grupo |
+| Mina | +25% de fragmentos |
+| Herrería | Equipo 25% más fuerte |
+| Mercado | +25% de oro por monstruo |
+| Biblioteca | Habilidades 10% más rápidas |
 
 ### Expediciones
 
-Manda a un héroe fuera de la torre. Deja de luchar mientras viaja y vuelve con fragmentos y, a veces, un **recuerdo**. La Campana no interrumpe el viaje: quien está lejos sigue en el camino y entra en la subida nueva cuando vuelve.
+Manda a un héroe fuera de la torre. Sigue luchando mientras viaja y vuelve con fragmentos y, a veces, un **recuerdo**. La Campana no interrumpe el viaje.
 
 | Destino | Duración | Probabilidad de recuerdo |
 |---|---|---|
@@ -458,7 +446,7 @@ Una subida de 10 minutos con un grupo prestado, igual para todo el mundo. Quien 
 
 - Inténtalo cuantas veces quieras. Vale el piso más alto, aunque salgas a la mitad.
 - Las tres metas dan fragmentos, llaves de las cámaras y una pieza Legendaria, una vez por semana.
-- El reloj se detiene mientras eliges un estribillo o dejas el juego a un lado.
+- El reloj se detiene mientras eliges una carta o dejas el juego a un lado.
 - Tu grupo sigue juntando oro mientras tanto.
 - La región puede ser el Día Siguiente, aunque todavía no hayas llegado. Allí, cada jefe hace una pregunta.
 - La plaza muestra la región del próximo lunes.
@@ -483,7 +471,7 @@ Con cada toque, alguien allá arriba comenta la subida. Lo que dice cambia con l
 
 | Vuelve al comienzo | Se queda contigo |
 |---|---|
-| Oro, piso, niveles de los héroes y construcciones | Ecos, partitura, equipo, fragmentos, llaves, memorias, recuerdos, reliquias, clases, dúos, dominio de las tonadas, afinidad de las improvisaciones y logros |
+| Oro, piso, niveles de los héroes y construcciones | Ecos, partitura, equipo, fragmentos, llaves, memorias, recuerdos, reliquias, clases, dúos, afinidad de las improvisaciones y logros |
 
 Cada Eco ya ganado aumenta el daño y el oro, **incluso después de gastado**. Puedes gastar sin miedo.
 
@@ -496,13 +484,13 @@ Los Ecos compran notas en la **Partitura**, en cuatro caminos:
 
 Tres caminos terminan en un **solo**, un efecto fuerte que se abre con 5 niveles en ese camino. Solo suena un solo a la vez, hasta que forjes el segundo con Bronce. Si cambias de idea, puedes rehacer la partitura una vez por subida y recibir todos los Ecos de vuelta.
 
-**Cuándo tocarla.** Poco después de pasar tu récord. El juego avisa: unos 10 minutos de lucha después, la Campana se enciende en la barra de abajo y entra en la lista del Diario. En la primera subida se enciende justo en el piso 30. Si no puedes tocarla en ese momento, no pasa nada: de ahí en adelante los Ecos de la subida rinden más, hasta ×5 después de 1 hora y 20 de lucha. La pantalla de la Campana muestra cuánto rinde ya. Después del ×5, esperar no aumenta más.
+**Cuándo tocarla.** Cuando un jefe ya no caiga. Después de la segunda derrota ante el mismo jefe, la pelea muestra cuánta vida le quedó, el daño que lo derriba y cuánto más fuerte deja la Campana al grupo. Si ningún jefe los frena, la Campana también se enciende después de 20 minutos de pelea más allá del récord. Si no puedes tocarla en ese momento, no pasa nada: de ahí en adelante los Ecos de la subida rinden más, hasta ×5 después de 1 hora y 20 de pelea. La pantalla de la Campana muestra cuánto rindió.
 
 **Quien toca junto se lleva más.** Cada acierto al anillo durante la subida aumenta sus Ecos, hasta +15% con 200 aciertos. La pestaña Campana muestra la cuenta.
 
-**El eco de la subida anterior.** El grupo que tocó la Campana vuelve como fantasma y lucha con ustedes hasta cerca de donde se detuvo, así que rehacer el camino lleva pocos minutos.
+**La vieja guardia.** El grupo que tocó la Campana vuelve en azul y lucha con ustedes hasta cerca de donde se detuvo, así que rehacer el camino lleva pocos minutos.
 
-**Entrada directa.** Con el récord por encima del piso 225, la pantalla que confirma el toque de la Campana permite saltar el comienzo de la subida: hasta la mitad del récord o 250 pisos antes, lo que sea más alto. El oro, los estribillos y los conciertos del tramo saltado vienen incluidos. Mientras falte alguna voz, la entrada se detiene en el piso 149, antes de la Directora.
+**Entrada directa.** Con el récord por encima del piso 225, la pantalla que confirma el toque de la Campana permite saltar el comienzo de la subida: hasta la mitad del récord o 250 pisos antes, lo que sea más alto. El oro, las cartas y los conciertos del tramo saltado vienen incluidos. Mientras falte alguna voz, la entrada se detiene en el piso 149, antes de la Directora.
 
 ## Clases
 
@@ -550,7 +538,7 @@ La historia sigue en el Revés. Seis charlas esperan en los jefes de los pisos 3
 
 Después de eso, el Silencio detiene el primer golpe de cada jefe de la torre, y el juego cerrado junta oro por 4 horas más.
 
-Con el final visto, la plaza pide **desafíos**: subidas con una regla más, elegidas al tocar la Campana. Cada uno tiene tres metas de piso, con premios permanentes.
+Con el final visto, la plaza pide **desafíos**: subidas con una regla más, elegidas al tocar la Campana. Cada uno tiene tres metas, cerca de tu récord, con premios permanentes.
 
 | Desafío | Regla | Premio por meta |
 |---|---|---|
@@ -565,7 +553,7 @@ Con el final visto, la plaza pide **desafíos**: subidas con una regla más, ele
 
 Con el final visto y el piso 250 alcanzado, la pestaña Campana ofrece un reinicio mayor. La Campana entera vuelve al fuego: pierden **todos los Ecos y la partitura** y reciben **Bronce**, 5 en el piso 250 y 1 más cada diez pisos. El equipo, las clases, las memorias y el resto de la colección se quedan.
 
-Cada Bronce ya ganado aumenta un 5% los Ecos de cada campanada, incluso después de gastado. En el taller compra un séptimo estribillo, un tercer dúo, dos solos a la vez y +20% de daño cuantas veces quieras.
+Cada Bronce ya ganado aumenta un 5% los Ecos de cada campanada, incluso después de gastado. En el taller compra una quinta carta, un tercer dúo, dos solos a la vez y +20% de daño cuantas veces quieras.
 
 Vale la pena cuando la subida se puso lenta. Jugando activo, la primera vuelta al mismo piso lleva unas 3 a 4 horas, y las siguientes llevan menos.
 
@@ -573,9 +561,11 @@ Vale la pena cuando la subida se puso lenta. Jugando activo, la primera vuelta a
 
 ## Controles y configuración
 
-Las lecciones del comienzo están en **Configuración, Cómo jugar**: puedes repasarlas todas y, hasta la segunda Campana, encenderlas o apagarlas. Justo abajo, **Palabras de la torre** explica cada término que ya apareció en tu subida.
+Las lecciones del comienzo están en **Configuración, Ver las lecciones de nuevo**: puedes repasarlas todas y, hasta la segunda Campana, encenderlas o apagarlas. Justo abajo, **Palabras de la torre** explica cada término que ya apareció en tu subida.
 
 El juego está en portugués, inglés y español, y pregunta el idioma la primera vez que se abre. El nombre lo acompaña: Torre dos Ecos en portugués y Belfry of Echoes en inglés. Se cambia en **Configuración, Idioma**, y no toca el progreso.
+
+**¿Qué es esto?** El botón **?**, arriba, explica lo que hay en la pantalla. En el celular, tócalo y luego toca cualquier cosa con contorno: la pelea espera. En la computadora, basta con dejar el mouse encima.
 
 En el celular todo es toque. En la computadora, el mouse funciona igual, y hay atajos:
 
@@ -591,7 +581,7 @@ En el celular todo es toque. En la computadora, el mouse funciona igual, y hay a
 | A | Mapa |
 | P | Cámaras de equipo |
 | N | Mercadera |
-| R | Estribillos |
+| R | Cartas |
 | Y | Tonadas |
 | 0 | Improvisar. Durante la improvisación, J, K y L tocan las cuerdas |
 | G | Reliquias |

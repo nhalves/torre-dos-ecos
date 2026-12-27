@@ -10,7 +10,7 @@ export function BotaoModo() {
   const modo = useJogo((s) => s.modoCompra);
   const setModo = useJogo((s) => s.setModoCompra);
   return (
-    <button className="ficha" aria-label={`Quantidade por compra: ${modo === 'max' ? 'máximo' : modo === 'marco' ? 'até dobrar' : modo}`} {...aoAcionar(() => setModo(PROXIMO_MODO[String(modo)]))}>
+    <button className="ficha" data-dica="Quantos níveis cada toque no rosto de um herói compra" aria-label={`Quantidade por compra: ${modo === 'max' ? 'máximo' : modo === 'marco' ? 'até dobrar' : modo}`} {...aoAcionar(() => setModo(PROXIMO_MODO[String(modo)]))}>
       {NOME_DO_MODO[String(modo)]}
     </button>
   );

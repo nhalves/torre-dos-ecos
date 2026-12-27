@@ -4,6 +4,24 @@ What changed in each version of Belfry of Echoes, from newest to oldest. Your ga
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+## 9.0 · The tower, again
+The whole game reviewed from the first tap to the end: fewer systems, each one stronger, and everything telling you what it is for.
+
+- **What is this?** The **?** button at the top explains anything on the screen. On a computer, just rest the mouse on it.
+- **Bosses are a wall again:** from floor 30 on they take a lot more. When you lose, the fight shows how much of its life was left and the damage that brings it down. Lose twice and it is time for the Bell.
+- **Ringing the Bell tells you the gain first:** how much stronger the party gets, what starts over and what stays. The first upgrade is a choice of four, without a crowded screen.
+- **A new Village:** few levels, and each one changes something you notice: damage, fragments, gear, gold or skills. The Campfire is the one that earns gold.
+- **A clearer golden button:** it shows how much stronger the whole party gets and in how many seconds the gold will be there.
+- **Refrains are now called cards:** four per climb instead of six, stronger, and two of the same style already awaken the bigger effect.
+- **Tunes and jams** pay a lot more. Tunes arrive with the second Bell, and jams show up less often.
+- **Travelers keep fighting** in the tower.
+- **The party fuses idle gear by itself.** You can turn it off in Settings.
+- **Challenges** set goals close to your record instead of fixed floors.
+- **Huge numbers** use letters (1.5aa, 1.5ab) after Dc.
+- **Stories pause the fight** while you read, and don't interrupt you on another screen. A memory no longer disappears: it waits for your tap.
+- **Gone:** timbres, chords, tune mastery and relic awakening. Everything you had in them became fragments, and relics are already as strong as they were awakened.
+- **Your progress continues.** The old Village was swapped for new levels of the same value.
+
 ## 8.3 · No guesswork
 The opening says less and explains more. It came from an outside player's test.
 
