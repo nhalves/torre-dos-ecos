@@ -198,7 +198,7 @@ export function Cena() {
     const m = missaoQuase(s.estado);
     if (!m) return '';
     const fmt = (n: number) => formatarNumero(n, s.estado.configuracoes.notacao);
-    return `${descricaoMissao(m, fmt)}: ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
+    return `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar

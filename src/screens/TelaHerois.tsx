@@ -68,11 +68,15 @@ export function TelaHerois() {
                   </span>
                   {classe && <span className="heroi-classe">{CLASSE_POR_ID[classe].nome}</span>}
                   <span className="heroi-dano">
-                    {viagem ? (
-                      <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado)))}` : 'Voltou para a Vila'}</span>
-                    ) : nivel > 0 ? (
+                    {nivel > 0 ? (
                       <>
                         {fmt(danoHeroi(estado, h.id) * mult)}/s <em>{Math.round(parte * 100)}%</em>
+                        {viagem && (
+                          <span className="eco">
+                            {' '}
+                            <Icone nome="bussola" tam={15} rotulo="Em viagem" /> {viagem.resta > 0 ? formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado))) : 'Voltou'}
+                          </span>
+                        )}
                       </>
                     ) : (
                       h.passiva

@@ -80,6 +80,7 @@ export function missaoQuase(s: GameState): Missao | null {
   let melhor: Missao | null = null;
   let parte = 0.5;
   for (const m of s.missoes) {
+    if (m.tipo === 'alcancarAndar') continue; // o andar já está escrito no topo
     const p = m.alvo > 0 ? progressoMissao(s, m) / m.alvo : 0;
     if (p >= parte && p < 1) [melhor, parte] = [m, p];
   }

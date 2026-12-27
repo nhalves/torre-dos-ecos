@@ -61,10 +61,10 @@ export function SecaoInstalar() {
 }
 
 /** O que se mexe uma vez só fica fechado, para o resto caber em pouco espaço. */
-function Grupo({ nome, children }: { nome: string; children: ReactNode }) {
+function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <details className="cartao licoes-rever grupo-config">
-      <summary>{nome}</summary>
+      <summary>{titulo}</summary>
       {children}
     </details>
   );
@@ -218,7 +218,7 @@ export function PainelConfiguracoes() {
       <CopiasDoSave />
 
       <h3 className="subtitulo">Mais</h3>
-      <Grupo nome="Tela e efeitos">
+      <Grupo titulo="Tela e efeitos">
         <Alternar rotulo="Texto maior" descricao="Aumenta as letras das telas, dos painéis e dos avisos neste aparelho" ligado={prefs.textoGrande} aoMudar={() => mudarPreferencias({ textoGrande: !prefs.textoGrande })} />
         {PODE_ACENDER && <Alternar rotulo="Manter a tela acesa" descricao="O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria." ligado={prefs.telaAcesa} aoMudar={() => mudarPreferencias({ telaAcesa: !prefs.telaAcesa })} />}
         {PODE_ENCHER && !jaInstalado() && <Alternar rotulo="Tela cheia" descricao="Esconde a barra do navegador" ligado={cheia} aoMudar={alternarTelaCheia} />}
@@ -260,7 +260,7 @@ export function PainelConfiguracoes() {
       </details>
       <Palavras />
       {window.matchMedia('(pointer: fine)').matches && (
-        <Grupo nome="Atalhos do teclado">
+        <Grupo titulo="Atalhos do teclado">
           <dl className="atalhos">
             {ATALHOS.map(([tecla, acao]) => (
               <div key={tecla}>
@@ -272,14 +272,14 @@ export function PainelConfiguracoes() {
         </Grupo>
       )}
       {PODE_VIRAR_APP && (
-        <Grupo nome="Instalar o jogo">
+        <Grupo titulo="Instalar o jogo">
           <SecaoInstalar />
         </Grupo>
       )}
-      <Grupo nome="Contar o que achou">
+      <Grupo titulo="Contar o que achou">
         <AjudarNoTeste />
       </Grupo>
-      <Grupo nome="Apagar o progresso">
+      <Grupo titulo="Apagar o progresso">
         {etapaApagar === 0 && (
           <button className="botao botao-sec botao-largo texto-perigo" onClick={() => setEtapaApagar(1)}>
             <span className="com-icone"><Icone nome="lixeira" /> Apagar progresso</span>

@@ -980,12 +980,9 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
-      // a memória abre no toque de quem pegou e passa na frente; a cena fica guardada no diário
-      if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
-      else {
-        avisar(`Conversa no Diário: ${CENA_POR_ID[e.id].titulo}`, 'bom', { icone: 'pergaminho' });
-        novidade = true;
-      }
+      // a memória abre no toque de quem pegou e passa na frente; a cena espera a vez
+      if (e.tipo === 'memoria') useJogo.getState().ler({ tipo: e.tipo, id: e.id });
+      else useJogo.getState().lerDepois({ tipo: e.tipo, id: e.id });
       continue;
     }
     if (e.tipo === 'voz') {

@@ -484,7 +484,7 @@ Los Ecos compran notas en la **Partitura**, en cuatro caminos:
 
 Tres caminos terminan en un **solo**, un efecto fuerte que se abre con 5 niveles en ese camino. Solo suena un solo a la vez, hasta que forjes el segundo con Bronce. Si cambias de idea, puedes rehacer la partitura una vez por subida y recibir todos los Ecos de vuelta.
 
-**Cuándo tocarla.** Cuando un jefe ya no caiga. Después de la segunda derrota ante el mismo jefe, la pelea muestra cuánta vida le quedó, el daño que lo derriba y cuánto más fuerte deja la Campana al grupo. Si ningún jefe los frena, la Campana también se enciende después de 20 minutos de pelea más allá del récord. Si no puedes tocarla en ese momento, no pasa nada: de ahí en adelante los Ecos de la subida rinden más, hasta ×5 después de 1 hora y 20 de pelea. La pantalla de la Campana muestra cuánto rindió.
+**Cuándo tocarla.** Cuando un jefe ya no caiga. Después de la segunda derrota ante el mismo jefe, la lucha muestra cuánta vida le quedó, el daño que lo derriba y cuánto más fuerte deja la Campana al grupo. Si ningún jefe los frena, la Campana también se enciende después de 20 minutos de lucha más allá del récord. Si no puedes tocarla en ese momento, no pasa nada: de ahí en adelante los Ecos de la subida rinden más, hasta ×5 después de 1 hora y 20 de lucha. La pantalla de la Campana muestra cuánto rindió.
 
 **Quien toca junto se lleva más.** Cada acierto al anillo durante la subida aumenta sus Ecos, hasta +15% con 200 aciertos. La pestaña Campana muestra la cuenta.
 
@@ -565,7 +565,7 @@ Las lecciones del comienzo están en **Configuración, Ver las lecciones de nuev
 
 El juego está en portugués, inglés y español, y pregunta el idioma la primera vez que se abre. El nombre lo acompaña: Torre dos Ecos en portugués y Belfry of Echoes en inglés. Se cambia en **Configuración, Idioma**, y no toca el progreso.
 
-**¿Qué es esto?** El botón **?**, arriba, explica lo que hay en la pantalla. En el celular, tócalo y luego toca cualquier cosa con contorno: la pelea espera. En la computadora, basta con dejar el mouse encima.
+**¿Qué es esto?** El botón **?**, arriba, explica lo que hay en la pantalla. En el celular, tócalo y luego toca cualquier cosa con contorno: la lucha espera. En la computadora, basta con dejar el mouse encima.
 
 En el celular todo es toque. En la computadora, el mouse funciona igual, y hay atajos:
 

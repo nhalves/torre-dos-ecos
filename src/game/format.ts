@@ -68,7 +68,7 @@ export function formatarTempo(segundos: number): string {
 
 export function formatarPercentual(fracao: number): string {
   const p = fracao * 100;
-  const casas = p >= 100 || p % 1 === 0 ? 0 : 1;
+  const casas = Math.abs(p) >= 10 || Math.abs(p - Math.round(p)) < 0.05 ? 0 : 1;
   return `${decimal(p.toFixed(casas))}%`;
 }
 

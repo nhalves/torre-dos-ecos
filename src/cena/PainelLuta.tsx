@@ -50,7 +50,7 @@ export function PainelLuta() {
     acaoSug = estado.herois[sug.id].nivel === 0 ? `Chamar ${nome}` : `${nome} +${sug.quantidade}`;
   } else if (sug) {
     const { nome } = CONSTRUCAO_POR_ID[sug.id];
-    acaoSug = estado.construcoes[sug.id] === 0 ? `Construir ${nome}` : `${nome} nível ${estado.construcoes[sug.id] + 1}`;
+    acaoSug = estado.construcoes[sug.id] === 0 ? `Construir ${nome}` : `${nome} +1`;
   }
   // o que a compra faz, sem depender de passar o mouse por cima
   const maisDano = sug ? ganhoDeDano(estado, sug) : 0;

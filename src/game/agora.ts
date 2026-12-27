@@ -56,7 +56,7 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   if (voltaram.length > 0) por('viagem', 'bussola', voltaram.length === 1 ? `Receba ${HEROI_POR_ID[voltaram[0].heroi].nome}` : `Receba ${voltaram.length} viajantes`, 'Quem está de volta não luta até ser recebido.');
   if (s.mercador.visita && !s.mercador.visita.vista) por('mercadora', 'presente', `${NOME_MERCADORA} está na Vila`, 'Ela trouxe ofertas novas.');
   const promoviveis = IDS_HEROIS.filter((id) => podePromover(s, id));
-  if (promoviveis.length > 0) por('promocao', 'coroa', promoviveis.length === 1 ? `${HEROI_POR_ID[promoviveis[0]].nome} pode ser promovido` : `${promoviveis.length} heróis podem ser promovidos`, 'A classe vale para sempre.');
+  if (promoviveis.length > 0) por('promocao', 'coroa', promoviveis.length === 1 ? `Escolha a classe de ${HEROI_POR_ID[promoviveis[0]].nome}` : `${promoviveis.length} heróis podem ser promovidos`, 'A classe vale para sempre.');
   if (podeEscolherDueto(s)) por('dueto', 'amigos', 'Forme um dueto', 'Há uma vaga livre para dois heróis tocarem juntos.');
   if (equiparMelhores(s) !== s) por('pecas', 'mochila', 'Há peça melhor na Mochila', 'O botão "Equipar melhores" resolve em um toque.');
   if (s.reliquias.usando.length < Math.min(RELIQUIAS_NA_MOCHILA, s.reliquias.achadas.length)) por('reliquia', 'cofre', 'Cabe mais uma relíquia', 'O grupo leva três, e há uma parada na estante.');

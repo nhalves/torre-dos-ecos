@@ -15,7 +15,7 @@ The whole game reviewed from the first tap to the end: fewer systems, each one s
 - **Refrains are now called cards:** four per climb instead of six, stronger, and two of the same style already awaken the bigger effect.
 - **Tunes and jams** pay a lot more. Tunes arrive with the second Bell, and jams show up less often.
 - **Travelers keep fighting** in the tower.
-- **The party fuses idle gear by itself.** You can turn it off in Settings.
+- **The party forges idle gear by itself.** You can turn it off in Settings.
 - **Challenges** set goals close to your record instead of fixed floors.
 - **Huge numbers** use letters (1.5aa, 1.5ab) after Dc.
 - **Stories pause the fight** while you read, and don't interrupt you on another screen. A memory no longer disappears: it waits for your tap.

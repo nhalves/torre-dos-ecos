@@ -355,7 +355,7 @@ Opens at record 45, in the Pack. Five idle items of the same rarity become one o
 - It leaves out what the heroes are wearing, anything already upgraded and the best items in the pack.
 - Forging Common and Uncommon items is free. Rare and Epic ones cost fragments.
 - Dismantling works too: gear from a higher floor gives more fragments.
-- **Fuse by itself**, in Settings, does all this for you when there are fragments to spare. It is on from the start.
+- **Forge automatically**, in Settings, does all this for you when there are fragments to spare. It is on from the start.
 
 ### Gear chambers
 

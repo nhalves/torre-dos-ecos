@@ -53,6 +53,6 @@ describe('formatarTempo', () => {
 describe('formatarPercentual', () => {
   it('formata frações', () => {
     expect(formatarPercentual(0.25)).toBe('25%');
-    expect(formatarPercentual(0.125)).toBe('12,5%');
+    expect(formatarPercentual(0.125)).toBe('13%');
   });
 });
