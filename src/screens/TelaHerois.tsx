@@ -18,6 +18,9 @@ import { FaixaDuetos } from './Duetos';
 import { FichaHeroi } from './FichaHeroi';
 import { Figura } from '../components/Retrato';
 
+/** Só horas ou só minutos, para caber na linha do herói; o tempo exato está nas Expedições. */
+const tempoCurto = (segundos: number) => formatarTempo(segundos > 5400 ? Math.round(segundos / 3600) * 3600 : Math.ceil(Math.max(1, segundos) / 60) * 60);
+
 export function TelaHerois() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
@@ -74,7 +77,7 @@ export function TelaHerois() {
                         {viagem && (
                           <span className="eco">
                             {' '}
-                            <Icone nome="bussola" tam={15} rotulo="Em viagem" /> {viagem.resta > 0 ? formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado))) : 'Voltou'}
+                            <Icone nome="bussola" tam={15} rotulo="Em viagem" /> {viagem.resta > 0 ? tempoCurto(viagem.resta / velocidadeViagem(estado)) : 'Voltou'}
                           </span>
                         )}
                       </>
