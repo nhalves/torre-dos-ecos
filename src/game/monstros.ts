@@ -1,4 +1,7 @@
 import {
+  ANDAR_DO_CAFE,
+  ANDARES_POR_HORA,
+  ANDARES_POR_HORA_DO_DIA,
   ANDAR_MANHA,
   ANDAR_FIM_DAS_VOZES, ANDAR_REGENTE,
   ANDAR_TROCA_FATOR_HP,
@@ -21,6 +24,7 @@ import {
 } from './config';
 import { temClasse } from './classes';
 import { REGENTE, ANDARES_POR_LUGAR, LUGARES_DO_AVESSO, TEMAS, type ChefeDef } from './data/temas';
+import { valorComFolga } from './folga';
 import { instrumentoDoAndar } from './instrumentos';
 import { multOuroAmuletos } from './itens';
 import { multOuroGlobal } from './multiplicadores';
@@ -75,14 +79,16 @@ export function multOuroMonstro(s: GameState): number {
   return multOuroGlobal(s) * kira * multOuroAmuletos(s) * (1 + bonusVila(s, 'mercado'));
 }
 
-export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(andar)): number {
-  const r = ouroBaseInimigo(andar, chefe) * multOuroMonstro(s);
+/** `vezes` são os bônus daquela luta, que entram antes da folga. */
+export function ouroInimigo(s: GameState, andar: number, chefe = ehAndarChefe(andar), vezes = 1): number {
+  const r = valorComFolga(ouroBaseInimigo(andar, chefe), multOuroMonstro(s) * vezes);
   // passou do maior número que existe: vale o teto, e nunca zero
   return r > 0 ? Math.min(OURO_MAXIMO, r) : 0;
 }
 
-/** No Dia Seguinte cada cem andares valem uma hora. */
-export const horaDaManha = (andar: number): number => HORA_DA_MANHA + Math.floor((andar - ANDAR_MANHA - 1) / 100);
+/** Que horas são no Dia Seguinte. A manhã passa devagar; depois do café, bem mais depressa. */
+export const horaDaManha = (andar: number): number =>
+  HORA_DA_MANHA + (andar <= ANDAR_DO_CAFE ? Math.floor((andar - ANDAR_MANHA - 1) / ANDARES_POR_HORA) : (ANDAR_DO_CAFE - ANDAR_MANHA) / ANDARES_POR_HORA + Math.floor((andar - ANDAR_DO_CAFE - 1) / ANDARES_POR_HORA_DO_DIA));
 
 export type Momento = 'manha' | 'dia' | 'tarde' | 'poente' | 'noite';
 

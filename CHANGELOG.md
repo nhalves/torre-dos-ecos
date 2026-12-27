@@ -4,6 +4,16 @@ O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. 
 
 [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
 
+## 9.3 · Até a meia-noite
+O fim do jogo ganhou história, fôlego e um final de verdade.
+
+- **O dia inteiro na rua.** O Dia Seguinte tem dez conversas novas, do café no andar 1700 à meia-noite no 2226. A Regente recebe um nome só dela.
+- **Um final.** No andar 2250 a cidade termina a festa que ficou pela metade no começo do jogo: doze badaladas, cada uma com um número da sua jornada.
+- **O ouro não para mais.** Ele batia no limite perto do andar 1700 e comprar perdia a graça. Agora continua rendendo até o fim.
+- **Conserto:** muito acima do andar 2300, um grupo forte demais parava de causar dano.
+- **Maestro** devolve tempo só nos dois primeiros minutos da luta, e **Leilão** vai até 4 vezes o ouro, no lugar de 8.
+- **Seu progresso continua.** Quem tem ouro acima de 1e250 vai ver um número menor, com os preços menores na mesma medida.
+
 ## 9.2.1 · Conserto
 - **A luta não para mais no meio.** Quem tinha a carta Cerco podia ver o chefe do teatro ou da rua congelar, com o relógio parado, sem nunca fazer a pergunta.
 

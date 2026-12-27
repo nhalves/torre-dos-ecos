@@ -133,10 +133,10 @@ São quatro estilos com seis cartas cada um. **Duas do mesmo estilo despertam um
 
 | Estilo | O último efeito | Tarefa da subida |
 |---|---|---|
-| Compasso | **Maestro:** cada acerto no anel devolve 1,2 s ao relógio do chefe | Acertar 200 vezes no anel |
+| Compasso | **Maestro:** cada acerto no anel devolve 1,2 s ao relógio do chefe, nos dois primeiros minutos da luta | Acertar 200 vezes no anel |
 | Solo | **Turnê:** contra um chefe, cada habilidade deixa o grupo 20% mais forte até o fim da luta | Usar 150 habilidades |
 | Coro | **Mil vozes:** contra um chefe, o grupo cresce 5% por segundo | Deixar o grupo lutar 10 min sem tocar no inimigo |
-| Feira | **Leilão:** cada chefe vencido dobra o ouro da subida, até 8 vezes. Perder desfaz um passo | Derrotar 150 monstros dourados |
+| Feira | **Leilão:** cada chefe vencido dobra o ouro da subida, até 4 vezes. Perder desfaz um passo | Derrotar 150 monstros dourados |
 
 - **A tarefa rende Ecos.** Com o estilo desperto, cumprir a tarefa dá +15% de Ecos por carta dele, até +60% com quatro. O que já foi feito conta em parte.
 - **Relíquia vale carta.** Uma relíquia do mesmo estilo na mochila conta como mais uma carta, se você já levou alguma dele. Com ela, três cartas já liberam o último efeito.
@@ -273,6 +273,12 @@ Quem erra o canto ouve de novo. O relógio da luta para enquanto o Galo canta.
 Cada chefe novo vencido abre uma **janela** na rua: dano ×1,35 para sempre. O mapa mostra quantas já abriram.
 
 <p align="center"><img src="imagens/manha.webp" width="260" alt="O Galo Atrasado canta e três sinos esperam a resposta, entre dois prédios com janelas"></p>
+
+O dia passa enquanto vocês sobem: café no 1700, meio-dia no 1806, pôr do sol no 2016 e **meia-noite no 2226**. A rua tem vinte conversas pelo caminho.
+
+**O final.** Vencer o chefe do 2250 chama o grupo para a festa que ficou pela metade no começo do jogo. São doze badaladas, uma para cada pessoa na corda, e cada uma mostra um número da sua jornada. Dá para rever em Diário > Memórias. Depois dela a torre continua aberta, sem pressa.
+
+<p align="center"><img src="imagens/festa.webp" width="260" alt="O Grande Sino toca na praça iluminada; seis das doze badaladas já soaram"></p>
 
 ### Os reflexos
 

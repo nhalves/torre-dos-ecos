@@ -8,6 +8,7 @@ export type EventoCena =
   | { tipo: 'compra' }
   | { tipo: 'promoveu'; id: HeroiId }
   | { tipo: 'sino' }
+  | { tipo: 'badaladaDaFesta'; n: number }
   | { tipo: 'palma'; como: 'perfeita' | 'boa' | 'fora' }
   | { tipo: 'rua'; como: 'comeca' | 'venceu' | 'perdeu' | 'noite' };
 

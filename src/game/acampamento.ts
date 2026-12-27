@@ -4,6 +4,7 @@ import { vilaParada } from './condicoes';
 import { CONSTRUCAO_POR_ID } from './data/construcoes';
 import type { Oferta } from './custos';
 import { clonarEstado } from './estado';
+import { valorComFolga } from './folga';
 import { ehAndarChefe, ouroInimigo } from './monstros';
 import type { ConstrucaoId, GameState } from './types';
 
@@ -17,7 +18,7 @@ export function proximoMarco(quantidade: number, marcos: number[]): number | nul
 
 /** Custo do nível seguinte a `nivel`. */
 export function custoConstrucao(id: ConstrucaoId, nivel: number): number {
-  return Math.min(Number.MAX_VALUE, CONSTRUCAO_POR_ID[id].custoBase * 10 ** (EXPOENTE_CUSTO_VILA * nivel * (nivel + 1)));
+  return valorComFolga(CONSTRUCAO_POR_ID[id].custoBase, 10 ** (EXPOENTE_CUSTO_VILA * nivel * (nivel + 1)));
 }
 
 /** Ouro por segundo da Fogueira: uma parte do que paga um monstro do andar mais alto da subida. */

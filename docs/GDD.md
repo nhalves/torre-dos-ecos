@@ -108,7 +108,7 @@ A afinação sobe com 10, 40, 120 e 300 vezes tocado: +15% de efeito por nível.
 | O Avesso | 301–1300 | Cara de Costura, Sombra sem Dono, Novelo Aflito, Espelho Torto, Eco Mudo | Costureira do Avesso (escudo), O Silêncio (silêncio) |
 | O Dia Seguinte | 1301 em diante | Despertador sem Dó, Gato de Telhado, Vassoura Cantora, Pantufa Fugida, Travesseiro Brigão | Galo Atrasado (silêncio), Dona Chaleira (cura), Vizinha do Corredor (escudo), Carteiro Adiantado (engolir) |
 
-A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a cada 50 andares: ele mesmo (301 a 350) e depois o avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar. O fundo é o da região, espelhado e com o claro virado escuro, e metade dos monstros vem dela; vida, regras e chefes não mudam. Depois do avesso do Mar a lista recomeça no 701, e o nome ganha a volta (2ª volta, 3ª volta). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada cem andares. O céu acompanha: manhã até as 10 h, dia até as 14 h, tarde até as 17 h, pôr do sol às 18 h e 19 h, noite das 20 h às 4 h.
+A Regente é a chefe dos andares 150, 200, 250 e 300. O Avesso muda de lugar a cada 50 andares: ele mesmo (301 a 350) e depois o avesso do Porão, dos Salões, da Biblioteca, da Forja, do Céu, da Relojoaria e do Mar. O fundo é o da região, espelhado e com o claro virado escuro, e metade dos monstros vem dela; vida, regras e chefes não mudam. Depois do avesso do Mar a lista recomeça no 701, e o nome ganha a volta (2ª volta, 3ª volta). O Dia Seguinte mostra a hora: 5 h no 1301 e mais uma a cada 100 andares até o 1700. Depois do café, uma a cada 35: meio-dia no 1806, pôr do sol no 2016, meia-noite no 2226. O céu acompanha: manhã até as 10 h, dia até as 14 h, tarde até as 17 h, pôr do sol às 18 h e 19 h, noite das 20 h às 4 h.
 
 ### 6.1 Regra de cada região
 - **Porão Úmido:** nenhuma.
@@ -175,7 +175,7 @@ No código elas ainda se chamam refrões.
 - Quatro escolhas por subida (cinco, com a melhoria de Bronze), cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
 - **Quando chegam:** na primeira vez, nos andares 18, 28, 38 e 50. A primeira mesa de todas é sempre Uníssono, Chuva de ouro e Dois tempos. Nas subidas seguintes, a 10%, 30%, 50% e 75% do recorde (contado como 40 no mínimo).
 - Trocar as três cartas: uma vez por subida. Estilo já começado sai mais.
-- Duas do mesmo estilo despertam o efeito maior dele. Quatro liberam o último: **Maestro** (cada acerto no anel devolve 1,2 s ao relógio do chefe), **Turnê** (contra um chefe, cada habilidade dá +20% de dano até o fim da luta, até 400%), **Mil vozes** (contra um chefe, +5% de dano por segundo, até 400%) e **Leilão** (cada chefe vencido dobra o ouro da subida, até 8 vezes; perder desfaz um passo).
+- Duas do mesmo estilo despertam o efeito maior dele. Quatro liberam o último: **Maestro** (cada acerto no anel devolve 1,2 s ao relógio do chefe, nos primeiros 120 s da luta), **Turnê** (contra um chefe, cada habilidade dá +20% de dano até o fim da luta, até 400%), **Mil vozes** (contra um chefe, +5% de dano por segundo, até 400%) e **Leilão** (cada chefe vencido dobra o ouro da subida, até 4 vezes; perder desfaz um passo).
 - **Relíquia conta como carta:** cada relíquia tem um estilo. Na mochila, vale por uma carta dele, desde que a subida já tenha ao menos uma. Duas do mesmo estilo não somam.
 - Com um estilo desperto, uma das três cartas da mesa é sempre dele, enquanto houver.
 - **Tarefa do estilo:** 200 acertos no anel (Compasso), 150 habilidades (Solo), 10 min sem tocar no inimigo (Coro) ou 150 dourados (Feira). Com o estilo desperto, a tarefa inteira dá +15% de Ecos por carta dele, até quatro, e em parte dá em parte (`TAREFA_META`, `TAREFA_ECOS_POR_CARTA`).
@@ -276,7 +276,9 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Quem:** em rodízio, Galo Atrasado (canto), Dona Chaleira (anel), Vizinha do Corredor (silêncio) e Carteiro Adiantado (herói chamado).
 - **Canto:** 3 notas, 4 a partir do andar 1500 e 5 a partir do 1800, 0,6 s cada. A pessoa repete nos três sinos. Durante o canto o relógio do chefe para e tocar não conta. Errar custa 2 s e ele canta de novo. O prazo é o comum mais o tempo do canto.
 - **Janelas:** cada chefe acima do 1300 vencido pela primeira vez multiplica o dano por 1,35, para sempre. A conta sai do recorde, sem campo no save. Não vale na torre da semana. Regras em [`manha.ts`](../src/game/manha.ts).
-- **Conversas:** dez, em ordem, entre os andares 1310 e 1660, antes das do teatro que ainda faltarem.
+- **Conversas:** vinte, em ordem, entre os andares 1310 e 2250, antes das do teatro que ainda faltarem.
+- **A festa:** a última conversa (chefe do 2250) leva à festa, o final da história inteira: doze badaladas, uma por pessoa, cada uma com um número da jornada. Dá a conquista Doze Pares de Mãos e fica nas Memórias. Textos em [`data/festa.ts`](../src/game/data/festa.ts), tela em [`Festa.tsx`](../src/components/Festa.tsx).
+- **Depois do fim:** perto do andar 2280 a vida dos monstros chega ao teto (1e300) e a subida vira passeio. De propósito: não há mais nada a vencer.
 
 ### 6.10 A pauta e os concertos
 - **Abre** com os seis instrumentos recuperados (andar 350). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
@@ -535,7 +537,8 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 
 ## 12. Números grandes
 - Formatação: até 999.999 normal com separador de milhar; depois sufixos K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc; depois letras em ordem: aa, ab, ac. Quem prefere usa a notação científica (1,23e45).
-- Usar `number` do JavaScript (vai até ~1e308). O ouro para em 1e300, para nunca virar infinito.
+- Usar `number` do JavaScript (vai até ~1e308). O ouro para em 1e300 e o dano em 1e302, para nunca virar infinito.
+- **Folga do ouro:** acima de 1e250, cada quatro casas a mais viram uma, tanto no que se ganha quanto nos preços. O ritmo das compras continua o mesmo e o ouro não bate no teto. Conta em [`folga.ts`](../src/game/folga.ts).
 
 ## 13. Telas (barra inferior com 5 abas)
 1. **Torre** — a luta: monstro, barra de HP, andar, timer do chefe, heróis e melhor compra. As habilidades ficam em fila acima dos retratos; no celular deitado, dos lados do monstro. O nome do andar abre o **mapa**, e o botão com as cartas abre as **cartas**. Depois do andar 600, a faixa acima das habilidades mostra a música e abre a **pauta**.

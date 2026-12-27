@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 36;
+export const VERSAO_SAVE = 37;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -124,6 +124,7 @@ export const REFRAO_PALMAS = 0.03;
 export const REFRAO_REGENCIA_A_CADA = 5;
 export const REFRAO_REGENCIA_S = 15;
 export const REFRAO_MAESTRO_S = 1.2; // cada acerto devolve isto ao relógio do chefe
+export const REFRAO_MAESTRO_ATE_S = 120; // só nos primeiros segundos da luta: sem isto um chefe chegava a durar seis minutos
 // Solo
 export const REFRAO_ECO_FORCA = 0.5;
 export const REFRAO_IMPROVISO_S = 15;
@@ -154,7 +155,7 @@ export const REFRAO_PECHINCHA = 0.5; // fração do preço que sobra
 export const REFRAO_PRECO_VIDA = 1.5;
 export const REFRAO_PRECO_OURO = 5;
 export const REFRAO_LEILAO_MULT = 2; // por chefe vencido na subida
-export const REFRAO_LEILAO_MAX = 3; // vezes que dobra
+export const REFRAO_LEILAO_MAX = 2; // vezes que dobra
 
 // ---- Relíquias ----
 export const ANDAR_RELIQUIAS = 40; // recorde a partir do qual os chefes deixam relíquias; a primeira é certa
@@ -313,7 +314,10 @@ export const PORTA_TAMBOR_RECARGA = 0.5;
 // chefes do teatro
 // O Dia Seguinte, acima do 1300
 export const ANDAR_MANHA = 1300; // o último antes dela
-export const HORA_DA_MANHA = 5; // a torre amanhece às cinco, e cada cem andares valem uma hora
+export const HORA_DA_MANHA = 5; // a torre amanhece às cinco
+export const ANDARES_POR_HORA = 100; // até o café
+export const ANDAR_DO_CAFE = 1700; // depois dele o dia passa mais depressa, e a meia-noite cai no 2226
+export const ANDARES_POR_HORA_DO_DIA = 35;
 export const SONO_MULT = 2; // dano do grupo em quem está cochilando
 export const ACORDADO_S = 4; // quanto dura o susto de um toque fora do anel
 export const JANELA_DANO = 1.35; // cada chefe novo de lá abre uma janela, e cada janela vale mais ou menos um andar
@@ -420,6 +424,10 @@ export const ANDAR_ENTRADA_DIRETA = 225; // recorde que libera
 export const FRACAO_ENTRADA_DIRETA = 0.5; // do recorde, ou
 export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for mais alto
 export const OURO_MAXIMO = 1e300;
+// acima de 1e250, cada quatro casas a mais viram uma, no que se ganha e no que se gasta: assim o ouro não bate no teto
+export const DANO_MAXIMO = 1e302; // passa da vida de qualquer inimigo e ainda cabe em um número depois dos bônus da luta
+export const OURO_FOLGA_CASAS = 250;
+export const OURO_FOLGA_PASSO = 4;
 
 // ---- A estrada ----
 export const ANDARES_ESTRADA = [700, 800, 900, 1000, 1050, 1200]; // recorde que abre cada parada

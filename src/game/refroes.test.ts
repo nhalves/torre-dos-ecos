@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { tocarInimigo, usarHabilidade } from './combate';
-import { ANDARES_REFRAO_ESTREIA, RECORDE_MINIMO_REFRAO, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFRAO_MAESTRO_S, REFRAO_TURNE_MAX, REFRAO_VOZES_MAX, REFROES_POR_SUBIDA } from './config';
+import { ANDARES_REFRAO_ESTREIA, RECORDE_MINIMO_REFRAO, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFRAO_MAESTRO_ATE_S, REFRAO_MAESTRO_S, REFRAO_TURNE_MAX, REFRAO_VOZES_MAX, REFROES_POR_SUBIDA } from './config';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
 import { RELIQUIAS } from './data/reliquias';
 import { dpsDoEco, forcaDoEco } from './ecoAnterior';
@@ -270,6 +270,8 @@ describe('o último efeito e as relíquias', () => {
     maestro.combate.espera = 0;
     maestro.combate.chefeTempoRestante = 10;
     expect(tocarInimigo(maestro, meio, 'perfeito').estado.combate.chefeTempoRestante).toBeCloseTo(10 + REFRAO_MAESTRO_S);
+    maestro.combate.luta = REFRAO_MAESTRO_ATE_S + 1;
+    expect(tocarInimigo(maestro, meio, 'perfeito').estado.combate.chefeTempoRestante).toBeCloseTo(10);
     const turne = comRefroes('ecoNoPalco', 'duetoAberto', 'passaVez', 'abertura');
     const vozes = comRefroes('maosTrocadas', 'cerco', 'unissono', 'semPausa');
     const vezes = (s: GameState, c: Partial<GameState['combate']>) => dpsEfetivo({ ...s, combate: { ...s.combate, ...c } }) / dpsEfetivo(s);
@@ -283,7 +285,7 @@ describe('o último efeito e as relíquias', () => {
 
   it('Leilão dobra o ouro por chefe, até o teto', () => {
     const s = comRefroes('chuva', 'caixinha', 'pechincha', 'precoAlto');
-    expect([0, 1, 4, 99].map((leilao) => multLeilao({ ...s, refroes: { ...s.refroes, leilao } }))).toEqual([1, 2, 8, 8]);
+    expect([0, 1, 4, 99].map((leilao) => multLeilao({ ...s, refroes: { ...s.refroes, leilao } }))).toEqual([1, 2, 4, 4]);
     expect(multLeilao({ ...comRefroes('chuva'), refroes: { ...s.refroes, meus: ['chuva'], leilao: 4 } })).toBe(1);
   });
 });

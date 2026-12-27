@@ -28,4 +28,7 @@ export const MARCOS: MarcoDef[] = [
   { id: 'estrada-volta', texto: 'O grupo voltou de Outra Margem com uma música que não é dele, e O Silêncio descobriu que leva jeito para plateia.' },
   { id: 'manha-carteiro', texto: 'Acima de tudo, quatro moradores esperavam amanhecer, cada um por um motivo. Ninguém tinha avisado que a festa acabou.' },
   { id: 'manha-janelas', texto: 'O galo cantou, todo mundo cantou junto, e a rua abriu as janelas. É o dia seguinte.' },
+  { id: 'dia-convite', texto: 'A cidade quer terminar a festa que ficou pela metade: hoje, à meia-noite, com o Grande Sino.' },
+  { id: 'dia-nome', texto: 'A Regente ganhou um nome só dela. As crianças da rua a chamam de Aurora.' },
+  { id: 'festa', texto: 'Doze pares de mãos puxaram a corda, e o Grande Sino bateu meia-noite inteiro. Desta vez ninguém ficou para trás.' },
 ];

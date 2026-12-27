@@ -14,7 +14,7 @@ const com = (cenas: string[]) => ({ ...criarEstadoInicial(0), cenas });
 describe('a história até aqui', () => {
   it('todo marco é uma cena que existe', () => {
     const cenas = [CENAS, CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS, CENAS_DO_TEATRO, CENAS_DA_ESTRADA, CENAS_DA_MANHA].flat().map((c) => c.id);
-    expect(MARCOS.map((m) => m.id).filter((id) => ![...cenas, 'abertura', 'final', 'minuto'].includes(id))).toEqual([]);
+    expect(MARCOS.map((m) => m.id).filter((id) => ![...cenas, 'abertura', 'final', 'minuto', 'festa'].includes(id))).toEqual([]);
   });
 
   it('conta só o que a pessoa já viu, na ordem da história', () => {

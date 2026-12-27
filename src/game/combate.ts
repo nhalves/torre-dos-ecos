@@ -37,6 +37,7 @@ import {
   REFRAO_FOLEGO_ESPERA_S,
   REFRAO_FOLEGO_S,
   REFRAO_LEILAO_MAX,
+  REFRAO_MAESTRO_ATE_S,
   REFRAO_MAESTRO_S,
   REFRAO_PRECO_VIDA,
   REFRAO_REGENCIA_A_CADA,
@@ -201,7 +202,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   const deVerdade = chefe && ehDeVerdade(s);
   const { sobra } = s.combate;
   s.combate.sobra = 0;
-  const ouro = ouroInimigo(s, s.andarAtual, chefe) * multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1) * musicaAgora(s).ouro * ouroDaMania(s, eventos);
+  const ouro = ouroInimigo(s, s.andarAtual, chefe, multOuroRefroes(s, chefe) * multOuroPorta(s, chefe) * Math.max(1, s.combate.dedoLeve) * (s.combate.oferenda > 0 ? MULT_OFERENDA : 1) * musicaAgora(s).ouro * ouroDaMania(s, eventos));
   if (chefe && s.combate.dedoLeve > 0 && temClasse(s, 'gatuna')) {
     eventos.push({ tipo: 'classe', id: 'gatuna' });
     aoDerrotarInimigo(s, true, rng, eventos);
@@ -612,7 +613,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
     s.estatisticas.perfeitos++;
     s.acertosNaSubida++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
-    if (domina(s, 'compasso') && c.chefeTempoRestante !== null && !s.camaras.luta) c.chefeTempoRestante = Math.max(c.chefeTempoRestante, Math.min(tempoChefe(s), c.chefeTempoRestante + REFRAO_MAESTRO_S));
+    if (domina(s, 'compasso') && c.chefeTempoRestante !== null && !s.camaras.luta && c.luta < REFRAO_MAESTRO_ATE_S) c.chefeTempoRestante = Math.max(c.chefeTempoRestante, Math.min(tempoChefe(s), c.chefeTempoRestante + REFRAO_MAESTRO_S));
     interromperGolpe(s, eventos);
     responderMania(s, 'anel', eventos);
     anotarProeza(s, 'anel', eventos);

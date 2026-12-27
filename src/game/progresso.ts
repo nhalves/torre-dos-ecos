@@ -3,6 +3,7 @@ import { construcaoRevelada } from './acampamento';
 import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
 import { CONQUISTAS } from './data/conquistas';
 import { clonarEstado } from './estado';
+import { valorComFolga } from './folga';
 import { ehAndarChefe, multOuroMonstro, ouroBaseInimigo } from './monstros';
 import { ganharOuro } from './ouro';
 import type { EventoJogo, GameState, Missao, TipoMissao } from './types';
@@ -71,7 +72,7 @@ function escolher<T>(lista: T[], rng: Rng): T {
 /** Ouro "de referência" no ponto atual do jogo, para escalar metas e recompensas. */
 function ouroReferencia(s: GameState): number {
   const andar = Math.max(1, ehAndarChefe(s.andarMax) ? s.andarMax - 1 : s.andarMax);
-  return ouroBaseInimigo(andar, false) * multOuroMonstro(s);
+  return valorComFolga(ouroBaseInimigo(andar, false), multOuroMonstro(s));
 }
 
 /** O prêmio de agora: o ouro acompanha o andar em que a pessoa está, senão envelhece na lista e atravessa o Sino. */

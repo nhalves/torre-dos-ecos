@@ -44,8 +44,11 @@ describe('a região', () => {
     expect(temaDoAndar(1300).nome).toMatch(/^O Avesso/);
     expect(temaDoAndar(1301).nome).toBe('O Dia Seguinte, 5 h');
     expect(temaDoAndar(1401).nome).toBe('O Dia Seguinte, 6 h');
-    expect(temaDoAndar(1301 + 1900).nome).toBe('O Dia Seguinte, 0 h');
-    expect([1301, 2001, 2301, 2601, 2801, 3201, 3701].map((a) => momentoDoDia(horaDaManha(a)))).toEqual(['manha', 'dia', 'tarde', 'poente', 'noite', 'noite', 'manha']);
+    expect(temaDoAndar(1701).nome).toBe('O Dia Seguinte, 9 h');
+    expect(temaDoAndar(1806).nome).toBe('O Dia Seguinte, 12 h');
+    expect(temaDoAndar(2225).nome).toBe('O Dia Seguinte, 23 h');
+    expect(temaDoAndar(2226).nome).toBe('O Dia Seguinte, 0 h');
+    expect([1301, 1806, 1911, 2016, 2086, 2226, 2401].map((a) => momentoDoDia(horaDaManha(a)))).toEqual(['manha', 'dia', 'tarde', 'poente', 'noite', 'noite', 'manha']);
     expect(regrasDoAndar(1301)).toEqual(['sono']);
     expect(COLECOES).toHaveLength(TEMAS.length);
   });

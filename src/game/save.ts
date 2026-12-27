@@ -5,6 +5,7 @@ import { arrumarToada } from './toadas';
 import { TEATRO_POR_PERGUNTA } from './data/teatro';
 import { limparNome } from './amigos';
 import { chavesIniciais, sairDaCamara } from './camaras';
+import { valorComFolga } from './folga';
 import { criarEstadoInicial, estradaInicial } from './estado';
 import { RARIDADES } from './config';
 import { MANIA_POR_ID } from './data/manias';
@@ -345,13 +346,24 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
     // a missão de construir pedia dezenas de unidades: outra entra no lugar dela
     const missoes = Array.isArray(s.missoes) ? s.missoes.filter((m) => !(ehObjeto(m) && m.tipo === 'comprarConstrucao')) : s.missoes;
     return { ...s, missoes, construcoes: vila, fragmentos: (typeof s.fragmentos === 'number' ? s.fragmentos : 0) + troca };
-  },  // v36 (jogo 9.2): instrumentos, concertos e estrada ficam mais perto do começo. Os concertos já ouvidos descem com as plateias.
+  },
+  // v36 (jogo 9.2): instrumentos, concertos e estrada ficam mais perto do começo. Os concertos já ouvidos descem com as plateias.
   35: (s) => {
     const musica = ehObjeto(s.musica) ? s.musica : {};
     const concertos = Array.isArray(musica.concertos) ? musica.concertos.filter((a): a is number => typeof a === 'number' && a >= CONCERTOS_ANTES).map((a) => a - CONCERTOS_ANTES + ANDAR_CONCERTOS) : [];
     return { ...s, musica: { ...musica, concertos } };
   },
-
+  // v37 (jogo 9.3): acima de 1e250 o ouro e os preços crescem mais devagar. O que já estava guardado encolhe do mesmo jeito.
+  36: (s) => {
+    const encolher = (v: unknown): unknown => (typeof v === 'number' && v > 0 ? valorComFolga(v) : v);
+    const { ouro, estatisticas, reliquias } = s;
+    return {
+      ...s,
+      ouro: encolher(ouro),
+      estatisticas: ehObjeto(estatisticas) ? { ...estatisticas, ouroTotal: encolher(estatisticas.ouroTotal), ouroNaRun: encolher(estatisticas.ouroNaRun) } : estatisticas,
+      reliquias: ehObjeto(reliquias) ? { ...reliquias, porquinho: encolher(reliquias.porquinho) } : reliquias,
+    };
+  },
 };
 
 /** Quantos fragmentos vale cada coisa que saiu na 9.0. */

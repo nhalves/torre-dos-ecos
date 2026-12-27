@@ -77,3 +77,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **9.1 — Tudo no lugar.** Botões com uma cor para cada moeda, volta entre janelas, configurações em quatro abas e cópia do progresso com prévia.
 - [x] **9.2 — Escolha o seu jeito.** Quatro cartas do mesmo estilo mudam a subida, relíquia vale carta, cada estilo tem uma tarefa que rende Ecos, e o teatro, os instrumentos e a sua música chegam horas antes.
 - [x] **9.2.1 — Conserto.** A carta Cerco congelava a luta contra chefes que perguntam.
+- [x] **9.3 — Até a meia-noite.** O Dia Seguinte ganha dez conversas e um final de verdade no andar 2250, o ouro não para mais no 1700 e a luta não trava lá em cima.

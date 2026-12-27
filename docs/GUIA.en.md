@@ -133,10 +133,10 @@ There are four styles with six cards each. **Two of the same style awaken a bigg
 
 | Style | The last effect | Task for the climb |
 |---|---|---|
-| Beat | **Maestro:** each ring hit gives 1.2 s back to the boss clock | Hit the ring 200 times |
+| Beat | **Maestro:** each ring hit gives 1.2 s back to the boss clock during the first two minutes of the fight | Hit the ring 200 times |
 | Solo | **On tour:** against a boss, each skill makes your party 20% stronger until the fight ends | Use 150 skills |
 | Choir | **A thousand voices:** against a boss, your party grows 5% per second | Let your party fight for 10 min without tapping the enemy |
-| Fair | **Auction:** each boss beaten doubles the climb's gold, up to 8 times. Losing undoes one step | Beat 150 golden monsters |
+| Fair | **Auction:** each boss beaten doubles the climb's gold, up to 4 times. Losing undoes one step | Beat 150 golden monsters |
 
 - **The task earns Echoes.** With the style awake, finishing its task gives +15% Echoes per card of it, up to +60% with four. Partial progress counts in part.
 - **A relic counts as a card.** A relic of the same style in your pack counts as one more card, as long as you have taken at least one. With it, three cards already unlock the last effect.
@@ -273,6 +273,12 @@ Miss the song and you hear it again. The fight clock stops while the Rooster sin
 Each new boss beaten opens a **window** on the street: ×1.35 damage forever. The map shows how many are open.
 
 <p align="center"><img src="imagens/manha.webp" width="260" alt="The Late Rooster sings and three bells wait for the answer, between two buildings with windows"></p>
+
+The day goes by as you climb: coffee on 1700, noon on 1806, sunset on 2016 and **midnight on 2226**. The street has twenty conversations along the way.
+
+**The ending.** Beating the boss on 2250 calls the party to the festival that was left half finished at the start of the game. There are twelve tolls, one for each person on the rope, and each one shows a number from your journey. You can see it again in Journal > Memories. After it the tower stays open, no rush.
+
+<p align="center"><img src="imagens/festa.webp" width="260" alt="The Great Bell rings over the lit square; six of the twelve tolls have sounded"></p>
 
 ### The reflections
 

@@ -1,4 +1,5 @@
 import {
+  DANO_MAXIMO,
   ARCANISTA_CHEFE,
   BATEDOR_CRITICO,
   BONUS_CARAVANA,
@@ -57,8 +58,9 @@ import { multHorta } from './vila';
 import { multProezas } from './proezas';
 import type { GameState, HeroiId, ModoCompra } from './types';
 
+/** NaN e negativo viram zero; o que não cabe em um número vale o teto. Zerar o que passou dele parava a luta de quem foi longe demais. */
 function finito(n: number): number {
-  return Number.isFinite(n) && n > 0 ? n : 0;
+  return n > 0 ? Math.min(DANO_MAXIMO, n) : 0;
 }
 
 export function recrutado(s: GameState, id: HeroiId): boolean {

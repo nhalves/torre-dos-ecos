@@ -4,6 +4,16 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 9.3 · Hasta la medianoche
+El final del juego ganó historia, aire y un desenlace de verdad.
+
+- **El día entero en la calle.** El Día Siguiente tiene diez conversaciones nuevas, del café en el piso 1700 a la medianoche en el 2226. La Directora recibe un nombre solo suyo.
+- **Un final.** En el piso 2250 la ciudad termina la fiesta que quedó a la mitad al comienzo del juego: doce campanadas, cada una con un número de tu camino.
+- **El oro ya no se detiene.** Llegaba al límite cerca del piso 1700 y comprar perdía la gracia. Ahora sigue rindiendo hasta el final.
+- **Arreglo:** muy por encima del piso 2300, un grupo demasiado fuerte dejaba de hacer daño.
+- **Maestro** devuelve tiempo solo en los dos primeros minutos del combate, y **Subasta** llega a 4 veces el oro, en lugar de 8.
+- **Tu progreso sigue.** Quien tenga más de 1e250 de oro verá un número menor, con los precios menores en la misma medida.
+
 ## 9.2.1 · Arreglo
 - **El combate ya no se detiene a mitad.** Con la carta Cerco, un jefe del teatro o de la calle podía congelarse, con el reloj parado, sin hacer nunca su pregunta.
 

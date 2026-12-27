@@ -4,6 +4,16 @@ What changed in each version of Belfry of Echoes, from newest to oldest. Your ga
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+## 9.3 · Until midnight
+The end of the game has more story, more breath and a real ending.
+
+- **A whole day on the street.** The Day After has ten new conversations, from coffee on floor 1700 to midnight on 2226. The Conductor gets a name of her own.
+- **An ending.** On floor 2250 the town finishes the festival left halfway at the start of the game: twelve tolls, each with a number from your journey.
+- **Gold no longer stops.** It hit its limit near floor 1700 and buying lost its fun. Now it keeps paying off until the end.
+- **Fix:** far above floor 2300, a party that was too strong stopped dealing damage.
+- **Maestro** gives time back only in the first two minutes of the fight, and **Auction** goes up to 4 times the gold instead of 8.
+- **Your progress carries on.** If you have more than 1e250 gold you'll see a smaller number, with prices smaller to match.
+
 ## 9.2.1 · Fix
 - **The fight no longer stops halfway.** With the Siege card, a theater or street boss could freeze, with the clock stopped, and never ask its question.
 

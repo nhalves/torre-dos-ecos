@@ -665,6 +665,10 @@ function tocarEfeito(e: EventoCena): void {
     case 'conquista':
       if (podeTocar('conquista', 1)) [74, 78, 81].forEach((n, i) => marimba(ctx, d, n, t + i * 0.08, 0.7));
       break;
+    case 'badaladaDaFesta':
+      // cada puxão pesa mais que o anterior; o último é o do Grande Sino
+      badalada(ctx, d, t, e.n === 12 ? 82 : freq([50, 53, 57, 62][(e.n - 1) % 4]), 0.5 + e.n * 0.03, e.n === 12 ? 8 : 2.6);
+      break;
     case 'sino':
       silencioAte = t + 2.6;
       acompanharJogo(useJogo.getState().estado);

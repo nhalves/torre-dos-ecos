@@ -8,6 +8,7 @@ import { CENAS, VOZES } from '../../game/data/regente';
 import { Vozes } from '../../components/Historia';
 import { SINO_FALAS } from '../../game/data/sinos';
 import { CENAS_DO_AVESSO, CENAS_DOS_CONCERTOS } from '../../game/data/minuto';
+import { festaChamada } from '../../game/data/festa';
 import { CENAS_DA_MANHA } from '../../game/data/manha';
 import { CENAS_DO_TEATRO } from '../../game/data/teatro';
 import { CENAS_DA_ESTRADA } from '../../game/data/cenas-estrada';
@@ -241,14 +242,22 @@ export function Memorias() {
         <section className="colecao">
           <header className="colecao-avesso" style={{ backgroundImage: `url(${arte('fundo8l')})` }}>
             <div>
-              <strong>A primeira manhã</strong>
-              <span>{naManha.length < CENAS_DA_MANHA.length ? `Continua em um chefe novo, do andar ${CENAS_DA_MANHA[naManha.length].andar} em diante` : 'O dia começou'}</span>
+              <strong>O Dia Seguinte</strong>
+              <span>{naManha.length < CENAS_DA_MANHA.length ? `Continua em um chefe novo, do andar ${CENAS_DA_MANHA[naManha.length].andar} em diante` : 'O dia inteiro, de manhã até a festa'}</span>
             </div>
             <b>
               {naManha.length}/{CENAS_DA_MANHA.length}
             </b>
           </header>
           <ul>
+            {festaChamada(estado) && (
+              <li>
+                <button onClick={() => ler({ tipo: 'festa', id: 'festa' })}>
+                  <Icone nome="sino" tam={22} classe="ouro" /> {estado.cenas.includes('festa') ? 'Ver a festa de novo' : 'Ir para a festa'}
+                  <Icone nome="direita" tam={18} />
+                </button>
+              </li>
+            )}
             {naManha.map((c) => (
               <li key={c.id}>
                 <button onClick={() => ler({ tipo: 'cena', id: c.id })}>

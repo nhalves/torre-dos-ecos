@@ -18,6 +18,7 @@ import './screens/telas.css';
 import './screens/reliquias.css';
 import './screens/praca.css';
 import './screens/minuto.css';
+import './screens/festa.css';
 import './screens/abertura.css';
 
 tomarVez();

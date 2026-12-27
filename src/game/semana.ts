@@ -26,6 +26,7 @@ import { criarEstadoInicial, clonarEstado } from './estado';
 import { fragmentosDaViagem } from './expedicoes';
 import { calcularDPS, custoNivelHeroi } from './herois';
 import { gerarItem, receberItem } from './itens';
+import { valorComFolga } from './folga';
 import { hpMonstro, ouroBaseInimigo } from './monstros';
 import { embaralhar, sorteioDe, umDe } from './sorteio';
 import type { ClasseId, CondicaoId, DuetoId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId, SemanaJogada } from './types';
@@ -133,7 +134,7 @@ export function criarTentativa(principal: GameState, semana: number, agora: numb
   s.conviteInstalar = true;
   s.andarAtual = s.andarMax = t.andar;
   // os níveis são os que alguns monstros deste andar pagariam; a força empresta o que falta para a luta começar justa
-  const bolso = ouroBaseInimigo(t.andar, false) * SEMANA_CUSTO_EM_MONSTROS;
+  const bolso = valorComFolga(ouroBaseInimigo(t.andar, false), SEMANA_CUSTO_EM_MONSTROS);
   for (const id of IDS_HEROIS) {
     s.herois[id].nivel = 0;
     if (!t.herois.includes(id)) continue;

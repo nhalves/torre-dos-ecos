@@ -17,6 +17,7 @@ import { proezaAtual } from '../game/proezas';
 import { ICONE_PREMIO } from '../game/premios';
 import { adaptarPauta, concertoAtual, escolherPauta, escreverPauta, pautaAberta, plateiaDoAndar, preferirEntrada, proximoConcerto } from '../game/pauta';
 import { cidadeAberta, prepararCidade } from '../game/estrada';
+import { festejar } from '../game/data/festa';
 import { CIDADES } from '../game/data/cidades';
 import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
@@ -73,7 +74,7 @@ export type PainelAberto = 'toadas' | 'bancada' | 'camaras' | 'mercador' | 'desa
 
 /** Texto de história aberto por cima do jogo. */
 export interface Leitura {
-  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'segundaFrase' | 'praca' | 'margem';
+  tipo: 'abertura' | 'memoria' | 'cena' | 'lembranca' | 'voz' | 'final' | 'reliquia' | 'instrumento' | 'reflexo' | 'minuto' | 'concerto' | 'segundaFrase' | 'praca' | 'margem' | 'festa';
   id: string;
 }
 
@@ -156,6 +157,8 @@ interface StoreJogo {
   guardarViagem: (estado: GameState) => void;
   /** O minuto inteiro passou. */
   guardarMinuto: () => void;
+  /** As doze badaladas da festa: o final da história. */
+  festejar: () => void;
   /** Entra por uma das duas portas da encruzilhada. */
   atravessar: (id: PortaId) => void;
   preferirPorta: (tipo: TipoPorta | '', direto: boolean) => void;
@@ -440,6 +443,13 @@ export const useJogo = create<StoreJogo>((set, get) => {
   guardarMinuto: () => {
     const antes = get().estado;
     const depois = guardarMinuto(antes);
+    if (depois === antes) return;
+    aplicar(depois);
+    get().salvar();
+  },
+  festejar: () => {
+    const antes = get().estado;
+    const depois = festejar(antes);
     if (depois === antes) return;
     aplicar(depois);
     get().salvar();

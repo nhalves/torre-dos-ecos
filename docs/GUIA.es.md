@@ -133,10 +133,10 @@ Son cuatro estilos con seis cartas cada uno. **Dos del mismo estilo despiertan u
 
 | Estilo | El último efecto | Tarea de la subida |
 |---|---|---|
-| Compás | **Maestro:** cada acierto en el anillo devuelve 1,2 s al reloj del jefe | Acertar 200 veces en el anillo |
+| Compás | **Maestro:** cada acierto en el anillo devuelve 1,2 s al reloj del jefe, en los dos primeros minutos del combate | Acertar 200 veces en el anillo |
 | Solo | **Gira:** contra un jefe, cada habilidad hace al grupo un 20% más fuerte hasta el final de la pelea | Usar 150 habilidades |
 | Coro | **Mil voces:** contra un jefe, el grupo crece un 5% por segundo | Dejar que el grupo luche 10 min sin tocar al enemigo |
-| Feria | **Subasta:** cada jefe vencido duplica el oro de la subida, hasta 8 veces. Perder deshace un paso | Derrotar a 150 monstruos dorados |
+| Feria | **Subasta:** cada jefe vencido duplica el oro de la subida, hasta 4 veces. Perder deshace un paso | Derrotar a 150 monstruos dorados |
 
 - **La tarea rinde Ecos.** Con el estilo despierto, cumplir la tarea da +15% de Ecos por carta suya, hasta +60% con cuatro. Lo que ya hiciste cuenta en parte.
 - **Una reliquia vale por una carta.** Una reliquia del mismo estilo en la mochila cuenta como una carta más, si ya llevaste alguna de él. Con ella, tres cartas ya liberan el último efecto.
@@ -273,6 +273,12 @@ Quien se equivoca en el canto lo oye otra vez. El reloj de la lucha se detiene m
 Cada jefe nuevo vencido abre una **ventana** en la calle: daño ×1,35 para siempre. El mapa muestra cuántas ya se abrieron.
 
 <p align="center"><img src="imagens/manha.webp" width="260" alt="El Gallo Atrasado canta y tres campanas esperan la respuesta, entre dos edificios con ventanas"></p>
+
+El día pasa mientras suben: café en el 1700, mediodía en el 1806, puesta de sol en el 2016 y **medianoche en el 2226**. La calle tiene veinte conversaciones por el camino.
+
+**El final.** Vencer al jefe del 2250 llama al grupo a la fiesta que quedó a la mitad al comienzo del juego. Son doce campanadas, una por cada persona en la cuerda, y cada una muestra un número de tu camino. Se puede ver de nuevo en Diario > Memorias. Después la torre sigue abierta, sin prisa.
+
+<p align="center"><img src="imagens/festa.webp" width="260" alt="La Gran Campana suena en la plaza iluminada; ya sonaron seis de las doce campanadas"></p>
 
 ### Los reflejos
 

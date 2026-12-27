@@ -625,3 +625,12 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Tempo sem tocar inclui o intervalo entre dois inimigos.** Antes, um grupo que derrubava tudo de uma vez quase não contava tempo parado.
 - Save na versão 36: os concertos já ouvidos descem 200 andares, junto com as plateias.
 - Não testado em aparelho real nem com o som ouvido por uma pessoa.
+
+## Versão 9.3 — Até a meia-noite
+- **O fim perdia força por três motivos medidos:** a história acabava no 1662, o ouro batia no teto perto do 1700 e alguns chefes seguravam o grupo por mais de 20 minutos.
+- **Folga no ouro, e não outro tipo de número:** trocar `number` por números gigantes mexeria no jogo inteiro. Comprimir ganhos e preços do mesmo jeito acima de 1e250 mantém o ritmo e só muda quem já passou de lá. O save (versão 37) encolhe o ouro guardado pela mesma conta.
+- **A festa no 2250:** em 24 horas simuladas a maioria dos estilos chega ao 2250 entre 22 e 24 horas de jogo, e a vida dos monstros para de crescer perto do 2280. O final cai antes disso.
+- **O dia acelera depois do 1700:** com uma hora a cada 100 andares a meia-noite ficava no 3201, onde quase ninguém chega. As três conquistas de hora desceram para 1806, 2016 e 2226; quem já tinha continua com elas.
+- **Três paradas de luta achadas nas simulações:** a carta Cerco com chefes que perguntam (9.2.1), o dano que passava do maior número possível e virava zero perto do andar 2500, e o Maestro, que esticava um chefe por até seis minutos (agora vale nos dois primeiros).
+- **Leilão até 4 vezes:** com 8, a Feira chegava ao 810 e 830 em 8 horas, contra 678 a 714 dos outros estilos.
+- Não testado em aparelho real nem com o som ouvido por uma pessoa.

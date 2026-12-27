@@ -24,6 +24,9 @@ import { Minuto } from './Minuto';
 import { PracaToca } from './PracaToca';
 import { efeitoDoReflexo, REFLEXO_POR_HEROI } from '../game/data/reflexos';
 import { minutoLiberado } from '../game/reflexos';
+import { CENA_DA_FESTA } from '../game/data/festa';
+import { ARTE_DE_FORA, DE_FORA } from './elenco';
+import { Festa } from './Festa';
 import { Abertura } from './Abertura';
 import { MargemResponde } from './MargemResponde';
 import { useVoltarFecha } from './voltar';
@@ -38,6 +41,7 @@ export function Historia() {
   if (leitura.tipo === 'abertura') return <Abertura />;
   if (leitura.tipo === 'final') return <Final />;
   if (leitura.tipo === 'minuto') return <Minuto />;
+  if (leitura.tipo === 'festa') return <Festa />;
   if (leitura.tipo === 'praca') return <PracaToca />;
   if (leitura.tipo === 'margem') return <MargemResponde />;
   if (leitura.tipo === 'reliquia') return <Achado key={leitura.id} id={leitura.id as ReliquiaId} />;
@@ -141,8 +145,6 @@ export function Vozes({ ate }: { ate: number }) {
   );
 }
 
-const DE_FORA = { regente: 'A Regente', silencio: 'O Silêncio', replica: 'Dona Réplica', lanterninha: 'O Lanterninha', ponto: 'O Ponto', galo: 'Galo Atrasado', chaleira: 'Dona Chaleira', vizinha: 'Vizinha do Corredor', carteiro: 'Carteiro Adiantado' };
-const ARTE_DE_FORA: Partial<Record<Fala['quem'], string>> = { silencio: 'chefe-silencio', replica: 'chefe-teatro-replica', lanterninha: 'chefe-teatro-lanterninha', ponto: 'chefe-teatro-ponto', galo: 'chefe-manha-galo', chaleira: 'chefe-manha-chaleira', vizinha: 'chefe-manha-vizinha', carteiro: 'chefe-manha-carteiro' };
 
 function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }) {
   const heroi = id as HeroiId;
@@ -151,6 +153,7 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
   const ler = useJogo((s) => s.ler);
   const herois = useJogo((s) => s.estado.herois);
   const chamaMinuto = useJogo((s) => id === 'combinado' && minutoLiberado(s.estado));
+  const chamaFesta = tipo === 'cena' && id === CENA_DA_FESTA;
   const ehHeroi = (q: Fala['quem']): q is HeroiId => q in HEROI_POR_ID;
   // o elenco é o de quando a conversa começou
   const [falas] = useState<Fala[]>(() => def.falas.filter((f) => tipo !== 'cena' || !ehHeroi(f.quem) || herois[f.quem].nivel > 0));
@@ -164,6 +167,7 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
     if (!ultima) return setI(i + 1);
     fechar();
     if (chamaMinuto) ler({ tipo: 'minuto', id: 'minuto' });
+    if (chamaFesta) ler({ tipo: 'festa', id: 'festa' });
   };
   // quem não é do grupo aparece grande: o último que falou, ou o primeiro que vai falar
   const deFora = falas.slice(0, i + 1).findLast((f) => !ehHeroi(f.quem)) ?? falas.find((f) => !ehHeroi(f.quem));
@@ -194,10 +198,10 @@ function Conversa({ id, tipo }: { id: string; tipo: 'cena' | 'voz' | 'reflexo' }
           </span>
         </span>
         <span className="conversa-seguir">
-          {!ultima ? 'Continuar' : chamaMinuto ? 'Sentar com ele' : 'Voltar para a luta'} <Icone nome={!ultima ? 'direita' : chamaMinuto ? 'lua' : 'espadas'} tam={18} />
+          {!ultima ? 'Continuar' : chamaMinuto ? 'Sentar com ele' : chamaFesta ? 'Ir para a praça' : 'Voltar para a luta'} <Icone nome={!ultima ? 'direita' : chamaMinuto ? 'lua' : chamaFesta ? 'sino' : 'espadas'} tam={18} />
         </span>
       </button>
-      {(!ultima || chamaMinuto) && (
+      {(!ultima || chamaMinuto || chamaFesta) && (
         <button className="conversa-pular" onClick={fechar}>
           {ultima ? 'Agora não' : 'Pular'}
         </button>

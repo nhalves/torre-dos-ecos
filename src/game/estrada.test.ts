@@ -237,7 +237,9 @@ describe('o que volta para a torre', () => {
     s.ecos = 430_000;
     for (const id in s.construcoes) s.construcoes[id as keyof typeof s.construcoes] = 2000;
     for (const andar of [1250, 1700, 1760, 2500, 9000]) expect(ouroInimigo(s, andar)).toBeGreaterThan(1e200);
-    expect(ouroInimigo(s, 9000)).toBe(OURO_MAXIMO);
+    // a folga deixa o ouro crescer até onde a vida dos monstros para
+    expect(ouroInimigo(s, 2000)).toBeGreaterThan(ouroInimigo(s, 1760));
+    expect(ouroInimigo(s, 9000)).toBeLessThanOrEqual(OURO_MAXIMO);
     s.andarAtual = 1;
     expect(ouroDoTrecho(s, 2500)).toBe(OURO_MAXIMO);
     expect(calcularOuroPorSegundo(s)).toBeGreaterThan(0);
