@@ -7,6 +7,7 @@ import { emitir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { useFormato } from './useFormato';
 import { useVoltarFecha } from './voltar';
 import { Figura, Rosto } from './Retrato';
@@ -30,6 +31,7 @@ export function Final() {
   const naTorre = quadro === 'coroa' || quadro === 'badalada';
   return (
     <div ref={ref} tabIndex={-1} className={`final q-${quadro}`} role="dialog" aria-modal="true" aria-label="O final da história">
+      <BotaoSom />
       <div className="final-praca" style={{ backgroundImage: `url(${arte('praca')})` }} aria-hidden="true" />
       {naTorre && (
         <div className="final-torre" aria-hidden="true">

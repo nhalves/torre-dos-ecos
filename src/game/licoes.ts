@@ -1,5 +1,6 @@
 // O tutorial: lições dentro da luta, uma por vez, do primeiro toque à primeira nota da partitura.
 import { esperandoChefe } from './combate';
+import { ANDAR_DOS_AVISOS } from './config';
 import { compassoAtivo } from './compasso';
 import { NOS_ECO } from './data/arvore';
 import { IDS_HEROIS } from './data/herois';
@@ -29,20 +30,20 @@ export interface Licao {
 export const LICOES: Record<LicaoId, Licao> = {
   toque: { texto: 'Toque no monstro para ajudar Bruna', acao: 'pular' },
   nivel: { texto: 'Gaste o ouro aqui: Bruna fica mais forte', luz: 'melhor' },
-  anel: { texto: 'Toque quando o anel fechar no círculo' },
-  ravi: { texto: 'Ravi quer subir com você', luz: 'ravi', acao: 'chamar' },
+  anel: { texto: 'Toque quando os dois círculos se juntarem: o golpe sai mais forte' },
+  ravi: { texto: 'Ravi quer entrar no grupo', luz: 'ravi', acao: 'chamar' },
   habilidade: { texto: 'Habilidade pronta: toque no botão colorido', luz: 'habilidade' },
-  chefe: { texto: 'Chefe tem relógio: vença antes que ele acabe' },
-  peca: { texto: 'Você ganhou uma peça. Vista para bater mais forte', acao: 'vestir' },
-  pecaMelhor: { texto: 'Chegou uma peça melhor que a em uso', acao: 'vestir' },
-  refrao: { texto: 'Escolha uma carta: ela muda uma regra até o Sino', luz: 'refroes' },
-  perdeuPeca: { texto: 'O tempo acabou, e nada se perdeu. Vista a peça nova', acao: 'vestir' },
-  perdeuRefrao: { texto: 'O tempo acabou, e nada se perdeu. Escolha um refrão', luz: 'refroes' },
-  perdeuHabilidade: { texto: 'O tempo acabou, e nada se perdeu. Use a habilidade no chefe', luz: 'habilidade' },
-  perdeuNivel: { texto: 'O tempo acabou, e nada se perdeu. Junte ouro e compre níveis', luz: 'melhor' },
-  sino: { texto: 'Toque o Sino: a subida recomeça e o grupo volta mais forte', luz: 'sino' },
-  vila: { texto: 'A Fogueira da Vila rende ouro sozinha, até com o jogo fechado' },
-  partitura: { texto: 'Você ganhou Ecos. Na aba Sino, escreva a primeira nota', luz: 'partitura' },
+  chefe: { texto: 'Chefe! Vença antes que o tempo acabe' },
+  peca: { texto: 'Equipamento novo. Vista para ficar mais forte', acao: 'vestir' },
+  pecaMelhor: { texto: 'Chegou um equipamento melhor', acao: 'vestir' },
+  refrao: { texto: 'Escolha uma carta: ela ajuda o grupo nesta subida', luz: 'refroes' },
+  perdeuPeca: { texto: 'Quase! Vista o equipamento novo e tente de novo', acao: 'vestir' },
+  perdeuRefrao: { texto: 'Quase! Escolha uma carta e tente de novo', luz: 'refroes' },
+  perdeuHabilidade: { texto: 'Quase! Use a habilidade no chefe', luz: 'habilidade' },
+  perdeuNivel: { texto: 'Quase! Junte ouro e compre níveis', luz: 'melhor' },
+  sino: { texto: 'Toque o Sino: você volta ao andar 1 com o grupo mais forte', luz: 'sino' },
+  vila: { texto: 'A Fogueira dá ouro sozinha, até com o jogo fechado' },
+  partitura: { texto: 'Você ganhou Ecos. Gaste na aba Sino para ficar mais forte', luz: 'partitura' },
 };
 
 /** A lista de Configurações, para rever. */
@@ -74,6 +75,9 @@ export const alguemVestido = (s: GameState): boolean => IDS_HEROIS.some((id) => 
 
 /** As lições valem só na primeira subida da vida, e quem já sabe jogar pode desligar. */
 export const licoesLigadas = (s: GameState): boolean => s.configuracoes.licoes && s.estatisticas.prestigios === 0 && s.metal.refundicoes === 0 && !s.tentativa && !s.camaras.luta && s.desafio === '';
+
+/** Nos primeiros andares só as lições falam: missão, conquista e proeza rendem do mesmo jeito, mas esperam no Diário. */
+export const comecando = (s: GameState): boolean => licoesLigadas(s) && s.andarMax < ANDAR_DOS_AVISOS;
 
 const nuncaUsouHabilidade = (s: GameState): boolean => s.estatisticas.habilidadesUsadas === 0 && !s.configuracoes.habilidadesAuto && !semHabilidades(s);
 

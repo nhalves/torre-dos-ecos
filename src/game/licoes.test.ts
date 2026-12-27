@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { NOS_ECO } from './data/arvore';
 import { criarEstadoInicial } from './estado';
 import { equiparMelhores } from './equipar';
-import { LICOES, licaoAtual, licoesLigadas, luzDaLicao, temPecaMelhor } from './licoes';
+import { comecando, LICOES, licaoAtual, licoesLigadas, luzDaLicao, temPecaMelhor } from './licoes';
 import { comprarNo, podeComprarNo } from './partitura';
 import { desserializar, serializar } from './save';
 import type { GameState, Item } from './types';
@@ -21,6 +21,12 @@ const base = (mudar: (s: GameState) => void = () => {}): GameState => {
 const espada: Item = { id: 'i1', nome: 'Espada de Ferro', slot: 'arma', raridade: 'comum', andar: 10, melhoria: 0, novo: true };
 
 describe('lições da primeira subida', () => {
+  it('os avisos comuns esperam até o andar 10, e só na primeira subida', () => {
+    expect(comecando(base((s) => { s.andarMax = 9; }))).toBe(true);
+    expect(comecando(base((s) => { s.andarMax = 10; }))).toBe(false);
+    expect(comecando(base((s) => { s.andarMax = 3; s.estatisticas.prestigios = 1; }))).toBe(false);
+  });
+
   it('começa pelo toque e passa para a primeira compra', () => {
     const s = criarEstadoInicial(0);
     expect(licaoAtual(s)).toBe('toque');

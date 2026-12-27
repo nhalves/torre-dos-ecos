@@ -25,6 +25,7 @@ import { torreDaSemana } from '../game/semana';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
 import { habilidadeAprendida, podeUsarHabilidade, semHabilidades } from '../game/habilidades';
+import { conviteDaCanja } from '../game/canja';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, lugarDoAvesso, temaDoAndar } from '../game/monstros';
 import { reflexosSoltos } from '../game/reflexos';
@@ -181,12 +182,14 @@ export function Cena() {
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const licao = useJogo((s) => licaoAtual(s.estado));
   const licaoDaMania = useLicaoDaMania();
+  // a primeira canja diz o que é e o que rende, antes do toque
+  const convida = useJogo((s) => (s.estado.canja.tocadas === 0 ? conviteDaCanja(s.estado) : null));
   const vez = useJogo((s) => s.estado.combate.maniaEm); // quem entra no lugar de um fujão não muda a contagem de vencidos
   const ensinar = useJogo((s) => dica(s.estado));
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
     const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta && (alguemVestido(s.estado) || s.estado.andarMax > 14) ? proximaAbertura(s.estado) : null;
-    return a ? `No andar ${a.andar}: ${a.nome}. ${a.texto}` : '';
+    return a ? `A seguir, no andar ${a.andar}: ${a.texto}` : '';
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
@@ -759,7 +762,7 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {encruzilhada ? null : licaoDaMania ? <div className="ensinar">{licaoDaMania}</div> : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
+      {encruzilhada ? null : convida ? <div className="licao" role="status">{`${HEROI_POR_ID[convida].nome} quer tocar com você: acerte as notas e ganhe ouro e dano`}</div> : licaoDaMania ? <div className="ensinar">{licaoDaMania}</div> : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
       <Encruzilhada />
       <Pergunta />
       <Placar nome={inimigo.nome} chefe={chefe} />

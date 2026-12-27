@@ -10,6 +10,7 @@ import { useJogo } from '../store/jogo';
 
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { Figura } from './Retrato';
 import { Tira } from './Tira';
 import { useVoltarFecha } from './voltar';
@@ -28,6 +29,7 @@ export function PracaToca() {
   const agora = quadro === 'toca' ? (casas[vez] ?? '') : '';
   return (
     <div ref={ref} tabIndex={-1} className={`final praca-toca q-${quadro}`} role="dialog" aria-modal="true" aria-label="A praça toca a sua música">
+      <BotaoSom />
       <div className="praca-toca-fundo" style={{ backgroundImage: `url(${arte('praca-festa')})` }} aria-hidden="true" />
       <div className="praca-toca-palco" aria-hidden="true">
         {/* quem já ouviu vai chegando, um grupo por compasso */}

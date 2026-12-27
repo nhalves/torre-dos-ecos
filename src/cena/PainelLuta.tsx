@@ -13,7 +13,7 @@ import { dpsDoEco } from '../game/ecoAnterior';
 import { emExpedicao } from '../game/expedicoes';
 import { calcularDPS, lutando, ofertaHeroi } from '../game/herois';
 import { rondando } from '../game/partitura';
-import { melhorCompra } from '../game/sugestao';
+import { ganhoDaCompra, melhorCompra } from '../game/sugestao';
 import { useJogo } from '../store/jogo';
 import { Rosto } from '../components/Retrato';
 
@@ -45,7 +45,13 @@ export function PainelLuta() {
   if (sug?.tipo === 'heroi') {
     const nome = HEROI_POR_ID[sug.id].nome;
     acaoSug = estado.herois[sug.id].nivel === 0 ? `Recrutar ${nome}` : `${nome} +${sug.quantidade}`;
-  } else if (sug) acaoSug = `${CONSTRUCAO_POR_ID[sug.id].nome} +${sug.quantidade}`;
+  } else if (sug) {
+    const { nome } = CONSTRUCAO_POR_ID[sug.id];
+    acaoSug = estado.construcoes[sug.id] === 0 ? `Construir ${nome}` : `${nome} +${sug.quantidade}`;
+  }
+  const ganho = sug ? fmt(ganhoDaCompra(estado, sug)) : '0';
+  // o que a compra faz, sem depender de passar o mouse por cima
+  const rende = !sug || ganho === '0' ? '' : sug.tipo === 'heroi' ? `+${ganho} de dano/s` : `Vila: +${ganho} de ouro/s`;
 
   return (
     <div className="painel-luta">
@@ -119,6 +125,7 @@ export function PainelLuta() {
             <span className="melhor-texto">
               <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : 'Juntando para'}</small>
               {acaoSug}
+              {rende && <small className="melhor-rende">{rende}</small>}
             </span>
             <span className="melhor-custo">
               <Icone nome="ouro" /> {fmt(sug.custo)}

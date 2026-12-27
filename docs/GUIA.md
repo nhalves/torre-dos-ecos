@@ -30,7 +30,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 
 1. Bruna luta sozinha. Toque no monstro para ajudar.
 2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
-3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
+3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais, com o dano ou o ouro por segundo que você ganha.
 4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte.
 5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe. A primeira badalada também traz o botão **Gastar**: ligado, o grupo faz a melhor compra sozinho sempre que o ouro dá.
 
@@ -603,6 +603,8 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | F | Praça |
 | D | Diário |
 | Esc | Fechar painel |
+
+Nas telas que cobrem a engrenagem, como a abertura e as canjas, o volume fica no botão de som do canto.
 
 Na engrenagem ficam o volume da música e dos efeitos, o nível dos efeitos visuais, a vibração, os números de dano, a notação dos números grandes e a cópia do progresso.
 

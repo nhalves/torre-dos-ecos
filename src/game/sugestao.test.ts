@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { criarEstadoInicial } from './estado';
-import { melhorCompra } from './sugestao';
+import { ganhoDaCompra, melhorCompra } from './sugestao';
 
 describe('melhor compra', () => {
   it('no começo sugere algo que cabe nos 15 de ouro', () => {
@@ -34,5 +34,15 @@ describe('melhor compra com o bolso cheio', () => {
     s.herois.ravi.nivel = 130;
     s.herois.lucia.nivel = 110;
     expect(melhorCompra(s)!.custo).toBeGreaterThan(1000);
+  });
+});
+
+describe('ganhoDaCompra', () => {
+  it('diz o dano que o herói soma e o ouro que a construção rende', () => {
+    const s = criarEstadoInicial(0);
+    const heroi = ganhoDaCompra(s, { tipo: 'heroi', id: 'bruna', quantidade: 1, custo: 1, podeComprar: true });
+    expect(heroi).toBeGreaterThan(0);
+    expect(ganhoDaCompra(s, { tipo: 'heroi', id: 'bruna', quantidade: 10, custo: 1, podeComprar: true })).toBeGreaterThan(heroi);
+    expect(ganhoDaCompra(s, { tipo: 'construcao', id: 'horta', quantidade: 2, custo: 1, podeComprar: true })).toBeCloseTo(8);
   });
 });

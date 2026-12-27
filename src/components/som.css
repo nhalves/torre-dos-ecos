@@ -1,0 +1,43 @@
+/* ---------- Volume nas telas que cobrem a engrenagem ---------- */
+.som-rapido {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  z-index: 6;
+}
+
+.som-rapido > button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(11, 8, 32, 0.62);
+  color: #f3ead7;
+}
+
+.som-caixa {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  width: min(300px, calc(100vw - 20px));
+  padding: 4px 14px;
+  border-radius: 16px;
+  background: var(--fundo-2);
+  box-shadow: 0 0 0 1px rgba(243, 234, 215, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: var(--texto);
+  text-align: left;
+  touch-action: auto;
+}
+
+/* na barra da noite a caixa se prende à tela, e não ao botão, para caber no celular */
+.som-rapido.na-barra {
+  position: static;
+}
+
+.na-barra .som-caixa {
+  z-index: 6;
+  top: calc(66px + env(safe-area-inset-top));
+  left: auto;
+  right: 10px;
+}
