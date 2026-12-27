@@ -166,6 +166,32 @@
   color: var(--eco);
 }
 
+.selo-estilo {
+  position: absolute;
+  z-index: 2;
+  top: 50px;
+  left: calc(50% + 12px);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--estilo);
+  color: #0a1a1d;
+}
+
+.reliquia-estilo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--estilo);
+}
+
+.achado-carta .reliquia-estilo {
+  justify-content: center;
+}
+
 .peca-nova {
   position: absolute;
   z-index: 2;

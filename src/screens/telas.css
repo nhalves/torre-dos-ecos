@@ -852,6 +852,21 @@
   color: var(--eco);
 }
 
+.sino-cartas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--eco);
+}
+
+.sino-cartas .icone {
+  flex: none;
+}
+
 /* quanto a espera já rendeu: a barra enche até o limite */
 .sino-espera {
   display: flex;
@@ -3464,6 +3479,11 @@
   transform: rotate(-20deg);
 }
 
+.refrao-rumo b.marco {
+  width: 17px;
+  height: 13px;
+}
+
 .refrao-rumo .tem,
 .refrao-rumo .viria {
   background: var(--estilo);
@@ -3517,6 +3537,76 @@
 .refrao-despertares strong,
 .refrao-desperto strong {
   color: var(--estilo);
+}
+
+.refrao-despertares p {
+  margin: 0;
+}
+
+.refrao-despertares p + p {
+  margin-top: 6px;
+}
+
+.refrao-despertares .refrao-rumo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--estilo);
+}
+
+.refrao-despertares .refrao-reliquia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarefa {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+.tarefa .icone {
+  color: var(--eco);
+}
+
+.tarefa span small {
+  white-space: nowrap;
+}
+
+.tarefa small {
+  color: var(--texto-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tarefa i {
+  display: block;
+  height: 8px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--estilo) 24%, transparent);
+}
+
+.tarefa i b {
+  display: block;
+  height: 100%;
+  background: var(--estilo);
+  transform-origin: 0 50%;
+}
+
+.tarefa > strong {
+  text-align: right;
+  color: var(--eco);
+}
+
+.tarefa > strong small {
+  display: block;
 }
 
 .refrao-despertares .acordado {

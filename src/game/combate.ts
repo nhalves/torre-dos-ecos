@@ -36,6 +36,8 @@ import {
   REFRAO_ENSAIO_MANUAL,
   REFRAO_FOLEGO_ESPERA_S,
   REFRAO_FOLEGO_S,
+  REFRAO_LEILAO_MAX,
+  REFRAO_MAESTRO_S,
   REFRAO_PRECO_VIDA,
   REFRAO_REGENCIA_A_CADA,
   REFRAO_REGENCIA_S,
@@ -68,6 +70,7 @@ import {
   TEMPO_ARRASTA_RELOGIO,
   TEMPO_ENTRE_MONSTROS_S,
   TEMPO_SEQUENCIA_S,
+  SOSSEGO_ESPERA_S,
   VOLTA_CHEFE_S,
   VOLTA_FOLGA,
   VOLTA_PISO,
@@ -91,7 +94,7 @@ import { ehAndarChefe, haChefe, hpInimigo, ouroInimigo } from './monstros';
 import { forcaAutomatica, multAcerto, sequenciaMax } from './partitura';
 import { proximaCena, regiaoCompleta, vozDevolvida } from './memorias';
 import { conferirDesafio } from './desafios';
-import { chanceDourado, despertou, monstrosPorAndar, multOuroRefroes, temRefrao } from './refroes';
+import { chanceDourado, despertou, domina, monstrosPorAndar, multOuroRefroes, temRefrao } from './refroes';
 import { ganharOuro } from './ouro';
 import { reliquiaDoChefe, temReliquia } from './reliquias';
 import { forcaDoEco } from './ecoAnterior';
@@ -122,6 +125,7 @@ export function iniciarInimigo(s: GameState, rng: Rng = Math.random, eventos: Ev
   s.combate.dourado = (chance > 0 && rng() < chance) || (!chefe && vezDoDourado(s));
   s.combate.golpeEm = chefe && encontraReflexo(s) ? REFLEXO_PRIMEIRO_GOLPE_S : PRIMEIRO_GOLPE_S * pressaDosGolpes(s);
   s.combate.luta = 0;
+  s.combate.turne = 0;
   s.combate.provocado = 0;
   s.combate.velaAcesa = false;
   s.combate.areia = 0;
@@ -208,6 +212,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   receberOuro(s, ouro, chefe, eventos);
   if (temReliquia(s, 'caderneta')) adiantarHabilidades(s, RELIQUIA_CADERNETA_S);
   s.estatisticas.monstrosDerrotados++;
+  if (s.combate.dourado) s.refroes.dourados++;
   if (!chefe && naToada(s, 'baiao')) s.toada.conta = (s.toada.conta + 1) % BAIAO_A_CADA;
   eventos.push({ tipo: 'abate', chefe, ouro });
   aoDerrotarInimigo(s, chefe, rng, eventos);
@@ -215,6 +220,7 @@ function derrotarInimigo(s: GameState, rng: Rng, eventos: EventoJogo[], seguidos
   if (chefe) {
     s.estatisticas.chefesDerrotados++;
     s.combate.quedas = 0;
+    if (domina(s, 'feira')) s.refroes.leilao = Math.min(REFRAO_LEILAO_MAX, s.refroes.leilao + 1);
     if (s.combate.rufar > 0 && instrumento(s, 'bruna') > 0) s.recargas.bruna = 0;
     s.instrumentos.orgao = Math.min(limiteDoOrgao(s), s.combate.chefeTempoRestante ?? 0);
     if (s.andarAtual >= s.estatisticas.andarMaxHistorico && !s.tentativa && ehAndarChefe(s.andarAtual)) {
@@ -299,6 +305,7 @@ function falharChefe(s: GameState, eventos: EventoJogo[]): void {
   s.andarAtual = Math.max(1, andar - 1);
   s.monstrosNoAndar = monstrosPorAndar(s);
   s.refroes.andares = 0;
+  s.refroes.leilao = Math.max(0, s.refroes.leilao - 1);
   s.combate.autoSubir = false;
   s.combate.espera = TEMPO_ENTRE_MONSTROS_S;
   iniciarInimigo(s);
@@ -413,6 +420,9 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (c.espera > 0) {
       const uso = Math.min(c.espera, t, ateOCompasso(s));
       c.espera -= uso;
+      // o intervalo entre dois inimigos também é tempo com as mãos longe da tela
+      c.quieto = Math.min(RONDA_ESPERA_S, c.quieto + uso);
+      if (c.quieto >= SOSSEGO_ESPERA_S) s.refroes.sossego += uso;
       andarMusica(s, uso, eventos);
       t -= uso;
       continue;
@@ -456,6 +466,7 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     c.quieto = Math.min(RONDA_ESPERA_S, c.quieto + trecho);
     if (RONDA_ESPERA_S - c.quieto < 1e-9) c.quieto = RONDA_ESPERA_S;
     c.luta += trecho;
+    if (c.quieto >= SOSSEGO_ESPERA_S) s.refroes.sossego += trecho;
     if (parado) {
       c.areia = areiaMax - gastar(areiaMax - c.areia, trecho);
     }
@@ -600,6 +611,7 @@ export function tocarInimigo(estado: GameState, rng: Rng = Math.random, ritmo: R
     s.estatisticas.perfeitos++;
     s.acertosNaSubida++;
     s.estatisticas.melhorSequencia = Math.max(s.estatisticas.melhorSequencia, c.sequencia);
+    if (domina(s, 'compasso') && c.chefeTempoRestante !== null && !s.camaras.luta) c.chefeTempoRestante = Math.max(c.chefeTempoRestante, Math.min(tempoChefe(s), c.chefeTempoRestante + REFRAO_MAESTRO_S));
     interromperGolpe(s, eventos);
     responderMania(s, 'anel', eventos);
     anotarProeza(s, 'anel', eventos);

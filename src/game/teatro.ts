@@ -1,5 +1,6 @@
 // Os chefes do teatro: acima do andar 500, a vida deles para em partes, e cada parte espera uma resposta do grupo.
 import {
+  ANDARES_DA_ESTREIA,
   ANDAR_MANHA,
   ANDAR_TEATRO,
   ATORDOADO_S,
@@ -14,6 +15,7 @@ import {
   PERGUNTA_PRAZO_MINIMO_S,
   PERGUNTA_PRAZO_S,
   PERGUNTA_VIDA,
+  PERGUNTA_VIDA_ESTREIA,
   PERGUNTAS_POR_ANDAR,
   PSIU_S,
   REPLICA_ACERTOS,
@@ -35,7 +37,8 @@ export const elencoDoAndar = (andar: number): FiguraDoTeatro[] => (andar > ANDAR
 
 /** Quem guarda este andar, ou null. Os múltiplos de 50 são dos guardiões e das plateias. */
 export function figuraDoAndar(andar: number): FiguraDoTeatro | null {
-  if (andar < ANDAR_TEATRO || andar % INTERVALO_REGENTE === 0) return null;
+  if (andar < ANDAR_TEATRO) return TEATRO[ANDARES_DA_ESTREIA.indexOf(andar)] ?? null;
+  if (andar % INTERVALO_REGENTE === 0) return null;
   const elenco = elencoDoAndar(andar);
   const primeiro = andar > ANDAR_MANHA ? ANDAR_MANHA + INTERVALO_CHEFE : ANDAR_TEATRO;
   const dez = Math.floor(andar / INTERVALO_CHEFE) - primeiro / INTERVALO_CHEFE;
@@ -51,7 +54,7 @@ export function perguntasDoAndar(andar: number): PerguntaId[] {
   const { quantas } = PERGUNTAS_POR_ANDAR.findLast((p) => andar >= p.de)!;
   const elenco = elencoDoAndar(andar);
   const dele = elenco.indexOf(figura);
-  return Array.from({ length: quantas }, (_, i) => (quantas === 2 ? figura.pergunta : elenco[(dele + i) % elenco.length].pergunta));
+  return Array.from({ length: quantas }, (_, i) => (quantas <= 2 ? figura.pergunta : elenco[(dele + i) % elenco.length].pergunta));
 }
 
 /** Só chefe que nunca caiu pergunta: refazer o caminho continua rápido. */
@@ -90,7 +93,7 @@ export function prazoDaPergunta(s: GameState): number {
 }
 
 /** Quantas vezes a vida de um chefe comum. Volta a ser a de um comum depois de algumas derrotas: ninguém fica preso. */
-export const vidaDoTeatro = (s: GameState): number => (!s.tentativa && perguntasDaLuta(s).length > 0 ? Math.max(1, PERGUNTA_VIDA - derrotasAqui(s) * TROPECO_VIDA) : 1);
+export const vidaDoTeatro = (s: GameState): number => (!s.tentativa && perguntasDaLuta(s).length > 0 ? Math.max(1, (perguntasDaLuta(s).length === 1 ? PERGUNTA_VIDA_ESTREIA : PERGUNTA_VIDA) - derrotasAqui(s) * TROPECO_VIDA) : 1);
 
 export const metaDaPergunta = (p: PerguntaId, notas = 1): number => (p === 'canto' ? notas : p === 'replica' ? REPLICA_ACERTOS : p === 'psiu' ? PSIU_S : 1);
 
@@ -135,7 +138,7 @@ export function perguntar(s: GameState, rng: () => number, eventos: EventoJogo[]
 /** Segundos até a pergunta de agora mudar sozinha, ou até o chefe terminar de se apresentar. */
 export function ateResponder(s: GameState): number {
   const t = s.combate.teatro;
-  if (t.pergunta === '') return s.combate.luta < PERGUNTA_ENTRADA_S && s.andarAtual >= ANDAR_TEATRO ? PERGUNTA_ENTRADA_S - s.combate.luta : Infinity;
+  if (t.pergunta === '') return s.combate.luta < PERGUNTA_ENTRADA_S && perguntasDaLuta(s).length > 0 ? PERGUNTA_ENTRADA_S - s.combate.luta : Infinity;
   const prazo = prazoDaPergunta(s) - t.tempo;
   return Math.max(1e-6, Math.min(prazo, t.folga > 0 ? t.folga : Infinity, t.pergunta === 'psiu' && t.folga <= 0 ? PSIU_S - t.feito : Infinity));
 }

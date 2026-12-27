@@ -1,6 +1,6 @@
 import {
   ANDAR_MANHA,
-  ANDAR_REGENTE,
+  ANDAR_FIM_DAS_VOZES, ANDAR_REGENTE,
   ANDAR_TROCA_FATOR_HP,
   DIVISOR_OURO_MONSTRO,
   FATOR_HP_ANDAR,
@@ -120,7 +120,7 @@ export function chefeDoAndar(andar: number, comReflexos = false, comMusica = fal
   if (instrumento) return instrumento.guardiao;
   const reflexo = comReflexos ? reflexoDoAndar(andar) : null;
   if (reflexo) return reflexo.chefe;
-  if (andar >= ANDAR_REGENTE && andar % INTERVALO_REGENTE === 0) return REGENTE;
+  if (andar >= ANDAR_REGENTE && andar < ANDAR_FIM_DAS_VOZES && andar % INTERVALO_REGENTE === 0) return REGENTE;
   const doTeatro = figuraDoAndar(andar);
   if (doTeatro) return doTeatro.chefe;
   const { chefes } = TEMAS[temaDoAndar(andar).indice];

@@ -303,7 +303,7 @@ function aplaudir(ctx: AudioContext, d: AudioNode, t: number, quantas: number, s
 }
 
 /** Momentos que pedem a frente: a música recua um instante. */
-const GRANDES = new Set<EventoCena['tipo']>(['golpeAnunciado', 'golpeAcertou', 'golpeInterrompido', 'golpeCamara', 'dueto', 'despertou', 'chefeEntrou', 'chefeFalhou', 'camaraVencida', 'camaraPerdida', 'instrumento', 'reflexo', 'reliquiaAchada', 'rachadura', 'promoveu']);
+const GRANDES = new Set<EventoCena['tipo']>(['golpeAnunciado', 'golpeAcertou', 'golpeInterrompido', 'golpeCamara', 'dueto', 'despertou', 'dominou', 'chefeEntrou', 'chefeFalhou', 'camaraVencida', 'camaraPerdida', 'instrumento', 'reflexo', 'reliquiaAchada', 'rachadura', 'promoveu']);
 
 function tocarEfeito(e: EventoCena): void {
   if (!mesa || mesa.ctx.state !== 'running' || useJogo.getState().estado.configuracoes.volumeEfeitos <= 0) return;
@@ -403,6 +403,11 @@ function tocarEfeito(e: EventoCena): void {
     case 'refrao':
       [62, 69, 74].forEach((n) => vidro(ctx, d, n, t, 1.1, 1.4));
       tambor(ctx, d, t, 0.6, 74);
+      break;
+    case 'dominou':
+      tambor(ctx, d, t, 0.9, 60);
+      [57, 62, 66, 69, 74, 78, 81].forEach((n, i) => vidro(ctx, d, n, t + 0.1 + i * 0.06, 1.5, 2.4));
+      badalada(ctx, d, t + 0.1, 220, 0.8, 4);
       break;
     case 'despertou':
       [62, 66, 69, 74, 78].forEach((n, i) => vidro(ctx, d, n, t + 0.15 + i * 0.07, 1.4, 2));

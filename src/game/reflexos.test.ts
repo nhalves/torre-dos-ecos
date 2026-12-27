@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { afazeres, ABERTURAS } from './agora';
 import { passoCombate, tocarInimigo, usarHabilidade } from './combate';
-import { AVISO_GOLPE_S, MINUTO_HORAS, PRIMEIRO_GOLPE_S, REFLEXO_ESPERA_S } from './config';
+import { ANDAR_CENA_SEM_FINAL, AVISO_GOLPE_S, MINUTO_HORAS, PRIMEIRO_GOLPE_S, REFLEXO_ESPERA_S } from './config';
 import { CENAS_DO_AVESSO } from './data/minuto';
 import { IDS_HEROIS } from './data/herois';
 import { REFLEXOS } from './data/reflexos';
@@ -57,7 +57,7 @@ describe('reflexos', () => {
       expect(r.chefe.golpes![1]).toMatchObject({ golpe: r.chefe.golpe, quieto: true });
     }
     expect(new Set(REFLEXOS.map((r) => r.heroi)).size).toBe(IDS_HEROIS.length);
-    expect(chefeDoAndar(400, true).arte).not.toContain('reflexo');
+    expect(chefeDoAndar(440, true).arte).not.toContain('reflexo');
   });
 
   it('antes do final da Regente o andar tem um chefe comum e ninguém ganha reflexo', () => {
@@ -171,8 +171,12 @@ describe('o minuto de silêncio', () => {
     const s = no();
     s.cenas = CENAS.map((c) => c.id);
     s.vozes = 5;
+    expect(proximaCena(s, 230)).toBeNull();
+    // só a apresentação do teatro vem antes do final
+    s.cenas.push(...CENAS_DO_TEATRO.filter((c) => c.andar < ANDAR_CENA_SEM_FINAL).map((c) => c.id));
     expect(proximaCena(s, 500)).toBeNull();
     comFinal(s);
+    s.cenas.push(...CENAS_DO_TEATRO.filter((c) => c.andar < ANDAR_CENA_SEM_FINAL).map((c) => c.id));
     expect(proximaCena(s, 300)).toBeNull();
     for (const c of CENAS_DO_AVESSO) {
       expect(proximaCena(s, 500)?.id).toBe(c.id);
@@ -180,7 +184,7 @@ describe('o minuto de silêncio', () => {
       s.cenas.push(c.id);
     }
     // daqui em diante é a vez do pessoal do teatro
-    expect(proximaCena(s, 999)?.id).toBe(CENAS_DO_TEATRO[0].id);
+    expect(proximaCena(s, 999)?.id).toBe('teatro-papel');
   });
 
   it('pede as conversas e os seis reflexos, e aparece no Diário', () => {

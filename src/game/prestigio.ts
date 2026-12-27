@@ -1,6 +1,4 @@
 import {
-  ANEL_ACERTOS,
-  ANEL_ECOS_MAX,
   ANDAR_PRESTIGIO,
   ANDARES_SALTO,
   ESPERA_MAX,
@@ -26,7 +24,7 @@ import { emExpedicao, receberNoRascunho } from './expedicoes';
 import { calcularDPS } from './herois';
 import { multEcosDoBronze } from './metal';
 import { recomecarPortas } from './portas';
-import { recomecarRefroes } from './refroes';
+import { ecosDasTarefas, recomecarRefroes } from './refroes';
 import { recomecarReliquias } from './reliquias';
 import { regiaoCompleta } from './memorias';
 import { recomecarToada } from './toadas';
@@ -54,16 +52,11 @@ export function multDaEspera(s: GameState): number {
   return Math.min(ESPERA_MAX, 1 + (Math.max(0, s.alemDoRecordeS - SINO_BOA_HORA_S) / 3600) * ESPERA_POR_HORA);
 }
 
-/** Ecos a mais (0,15 = 15%) pelos acertos no anel desta subida. */
-export function bonusDoAnel(s: GameState): number {
-  return ANEL_ECOS_MAX * Math.min(1, Math.max(0, s.acertosNaSubida) / ANEL_ACERTOS);
-}
-
-/** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes, o da espera e o do anel. */
+/** Ecos de quem tocar o Sino tendo chegado a este andar, com os bônus permanentes, o da espera e os das cartas. */
 function ecosNoAndar(s: GameState, andar: number): number {
   const base = ecosPorAndar(andar);
   const primeiro = base > 0 && s.estatisticas.prestigios === 0 ? PRIMEIRO_SINO_ECOS : 0;
-  return primeiro + Math.floor(base * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s) * (1 + bonusDoAnel(s)));
+  return primeiro + Math.floor(base * (1 + (regiaoCompleta(s, 4) ? MEMORIA_BONUS_ECOS : 0) + PREMIO_PRIMEIRA * s.desafiosFeitos.primeira) * multEcosDoBronze(s) * multDaEspera(s) * (1 + ecosDasTarefas(s)));
 }
 
 export function ecosAoPrestigiar(s: GameState): number {

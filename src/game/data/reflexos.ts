@@ -96,7 +96,7 @@ export const REFLEXOS: ReflexoDef[] = [
   },
   {
     heroi: 'icaro',
-    andar: 420,
+    andar: 400,
     chefe: {
       arte: 'chefe-reflexo-icaro',
       nome: 'Ícaro do Avesso',
@@ -115,7 +115,7 @@ export const REFLEXOS: ReflexoDef[] = [
   },
   {
     heroi: 'kira',
-    andar: 440,
+    andar: 430,
     chefe: {
       arte: 'chefe-reflexo-kira',
       nome: 'Kira do Avesso',

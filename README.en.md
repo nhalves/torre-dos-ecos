@@ -64,7 +64,7 @@ Short lessons inside the fight show the rest up to the first Bell. If you know t
 | **Gear chambers** | Three guardians that attack in sequence: defend on the beat and take home a guaranteed item |
 | **Crossroads** | After floor 300, two doors every 25 floors. Each one changes the rule of that stretch and pays a prize |
 | **Six reflections** | After the ending, each hero meets in the Reverse what they kept silent. That attack only misses if you touch nothing |
-| **Six instruments** | Bosses from floor 350 on guard each hero's instrument, which changes their skill for good |
+| **Six instruments** | Six bosses, from floor 230 on, guard each hero's instrument, which changes their skill for good |
 | **Your music** | After floor 600 you write the music of the fight in eight bars. There are 24 phrases, and their order changes what happens |
 | **Concerts** | Six audiences with a request in place of the boss. The bar shows applause, and pleasing them teaches you new phrases |
 | **The road** | Six cities, each listening in its own way. Take three heroes, write them a song and play five streets before the night ends |

@@ -613,3 +613,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Na torre da semana a cópia sai de `guardado`,** o progresso de verdade. Antes saía o grupo emprestado.
 - **`.caminho` existe na partitura e na promoção:** o estilo de uma vazava na outra e juntava as notas do Sino.
 - Save igual ao da 9.0, na versão 35.
+
+## Versão 9.2 — Escolha o seu jeito
+- **De onde veio:** a nota 8,6 da 9.1. As escolhas quase não mudavam até onde se chega, e o teatro e a música só vinham depois de 8 horas.
+- **Dano não faz a escolha pesar, Eco faz.** A vida cresce 1,35 por andar, então qualquer multiplicador de dano só soma alguns andares fixos. O recorde de longo prazo muda com o ritmo dos Ecos. Por isso cada estilo ganhou uma tarefa que rende Ecos.
+- **15% por carta:** com 25%, 8 horas chegavam ao andar 770 a 920; com 0, ao 490 a 560, igual para todo mundo. O bônus antigo do anel, que servia a um estilo só, saiu.
+- **Relíquia só conta com uma carta do estilo na mão,** e no máximo uma por estilo, para a carta continuar sendo a escolha principal.
+- **Medido em 8 h simuladas:** sem cartas, andar 467 (antes da mudança de andares); com um estilo cumprido, de 675 a 751 em todos os estilos. Quem escolhe Coro e não para de tocar fica em 530, e deixando o grupo lutar sozinho chega a 704. O Leilão para em 8 vezes: com 16, a Feira passava dos 800.
+- **Instrumentos em seis andares fixos** (`ANDARES_INSTRUMENTOS`), sem a volta que recomeçava a cada 300 andares. A Regente não aparece mais depois do 300.
+- **Teatro em duas partes:** a apresentação, com uma pergunta e pouca vida a mais, não espera o final da Regente. As outras conversas esperam.
+- **Tempo sem tocar inclui o intervalo entre dois inimigos.** Antes, um grupo que derrubava tudo de uma vez quase não contava tempo parado.
+- Save na versão 36: os concertos já ouvidos descem 200 andares, junto com as plateias.
+- Não testado em aparelho real nem com o som ouvido por uma pessoa.

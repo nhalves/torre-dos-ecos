@@ -64,7 +64,7 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 | **Câmaras de equipamento** | Três guardiões que atacam em sequência: defenda no ritmo e leve uma peça garantida |
 | **Encruzilhadas** | Depois do andar 300, duas portas a cada 25 andares. São 12, e cada uma muda a regra do trecho e paga um prêmio |
 | **Seis reflexos** | Depois do final, cada herói encontra no Avesso o que calou. O golpe deles só falha se você não tocar em nada |
-| **Seis instrumentos** | Chefes a partir do andar 350 guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
+| **Seis instrumentos** | Seis chefes, a partir do andar 230, guardam o instrumento de cada herói, que muda a habilidade dele para sempre |
 | **Sua música** | Depois do andar 600 você escreve a música da luta em oito compassos. São 24 frases, e a ordem delas muda o que acontece |
 | **Concertos** | Seis plateias com um pedido no lugar do chefe, e depois em dupla. A barra é de aplauso, e quem agrada aprende frases novas |
 | **A estrada** | Seis cidades que escutam cada uma de um jeito. Leve três heróis, escreva uma música para elas e toque cinco ruas antes de a noite acabar |
@@ -160,7 +160,7 @@ Lições curtas dentro da luta mostram o resto até o primeiro Sino. Quem já co
 </tr>
 <tr>
 <td><img src="docs/imagens/encruzilhada.webp" alt="Uma encruzilhada: duas portas, cada uma com a regra e o prêmio"></td>
-<td><img src="docs/imagens/guardiao.webp" alt="Luta contra o Tambor-Mor, no andar 350"></td>
+<td><img src="docs/imagens/guardiao.webp" alt="Luta contra o Tambor-Mor, no andar 230"></td>
 <td><img src="docs/imagens/instrumento.webp" alt="Ravi encontra a Harpa inteira"></td>
 </tr>
 <tr>

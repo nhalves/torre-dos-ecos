@@ -58,7 +58,7 @@ export function classesIniciais(): Classes {
 }
 
 export function refroesIniciais(): Refroes {
-  return { meus: [], oferta: [], trocou: false, recorde: 1, estreia: true, sozinho: '', andares: 0, solos: 0, unissono: REFRAO_UNISSONO_A_CADA_S, conhecidos: [], despertos: [] };
+  return { meus: [], oferta: [], trocou: false, recorde: 1, estreia: true, sozinho: '', andares: 0, solos: 0, leilao: 0, sossego: 0, dourados: 0, unissono: REFRAO_UNISSONO_A_CADA_S, conhecidos: [], despertos: [] };
 }
 
 export function metalInicial(): Metal {
@@ -146,6 +146,7 @@ export function combateInicial(): Combate {
     tempo: 0,
     mare: 0,
     luta: 0,
+    turne: 0,
     provocado: 0,
     velaAcesa: false,
     areia: 0,

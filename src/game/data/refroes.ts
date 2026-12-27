@@ -3,7 +3,7 @@ import {
   REFRAO_BIS_ACERTOS, REFRAO_CAIXINHA_OURO, REFRAO_CERCO_MULT, REFRAO_CONTRATEMPO_S, REFRAO_DOBRO_BATIDAS, REFRAO_DOURADO_CHANCE, REFRAO_DOURADO_CHEIO, REFRAO_DOURADO_OURO,
   REFRAO_ENSAIO_MANUAL, REFRAO_FINAL_A_CADA, REFRAO_FINAL_S, REFRAO_FOLEGO_ESPERA_S, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFRAO_MONSTROS_POR_ANDAR, REFRAO_PALCO_MULT, REFRAO_PALMAS,
   REFRAO_PASSA_VEZ_S, REFRAO_PECHINCHA, REFRAO_PLATEIA_MULT, REFRAO_PRECO_OURO, REFRAO_PRECO_VIDA, REFRAO_REGENCIA_A_CADA, REFRAO_REGENCIA_S, REFRAO_SUBIDA_MAX, REFRAO_SUBIDA_POR_ANDAR,
-  REFRAO_ULTIMA, REFRAO_ULTIMA_CHEFE, REFRAO_UNISSONO_A_CADA_S, REFRAO_UNISSONO_S,
+  REFRAO_LEILAO_MAX, REFRAO_LEILAO_MULT, REFRAO_MAESTRO_S, REFRAO_TURNE_DANO, REFRAO_TURNE_MAX, REFRAO_ULTIMA, REFRAO_ULTIMA_CHEFE, REFRAO_UNISSONO_A_CADA_S, REFRAO_UNISSONO_S, REFRAO_VOZES_MAX, REFRAO_VOZES_POR_S, TAREFA_META,
 } from '../config';
 import type { EstiloId, RefraoId } from '../types';
 import type { NomeIcone } from './icones';
@@ -16,6 +16,11 @@ export interface EstiloDef {
   /** O efeito maior, que acorda com dois refrões do estilo. */
   desperto: string;
   efeito: string;
+  /** O efeito de quem fez a subida inteira no mesmo estilo, com quatro cartas dele. */
+  dominio: string;
+  efeitoDominio: string;
+  /** O que fazer na subida para o Sino render mais Ecos. */
+  tarefa: string;
 }
 
 export interface RefraoDef {
@@ -29,10 +34,10 @@ export interface RefraoDef {
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 export const ESTILOS: EstiloDef[] = [
-  { id: 'compasso', nome: 'Compasso', resumo: 'para quem toca no anel', icone: 'alvo', desperto: 'Regência', efeito: `A cada ${REFRAO_REGENCIA_A_CADA} acertos seguidos no anel, o grupo inteiro bate junto: ${REFRAO_REGENCIA_S} s de dano de uma vez.` },
-  { id: 'solo', nome: 'Solo', resumo: 'para quem usa habilidades', icone: 'tambor', desperto: 'Noite de gala', efeito: `A cada ${REFRAO_FINAL_A_CADA} habilidades sai um grande final: ${REFRAO_FINAL_S} s de dano de uma vez.` },
-  { id: 'coro', nome: 'Coro', resumo: 'para quem deixa o grupo lutar', icone: 'espadas', desperto: 'Coro inteiro', efeito: 'O relógio dos chefes corre pela metade da velocidade.' },
-  { id: 'feira', nome: 'Feira', resumo: 'para quem quer ouro', icone: 'loja', desperto: 'Dia de festa', efeito: `${pct(REFRAO_DOURADO_CHEIO)} dos monstros aparecem dourados e pagam ${REFRAO_DOURADO_OURO} vezes mais.` },
+  { id: 'compasso', nome: 'Compasso', resumo: 'para quem toca no anel', icone: 'alvo', desperto: 'Regência', efeito: `A cada ${REFRAO_REGENCIA_A_CADA} acertos seguidos no anel, o grupo inteiro bate junto: ${REFRAO_REGENCIA_S} s de dano de uma vez.`, dominio: 'Maestro', efeitoDominio: `Cada acerto no anel devolve ${decimal(REFRAO_MAESTRO_S)} s ao relógio do chefe. Quem não erra, não perde.`, tarefa: `Acerte ${TAREFA_META.compasso} vezes no anel` },
+  { id: 'solo', nome: 'Solo', resumo: 'para quem usa habilidades', icone: 'tambor', desperto: 'Noite de gala', efeito: `A cada ${REFRAO_FINAL_A_CADA} habilidades sai um grande final: ${REFRAO_FINAL_S} s de dano de uma vez.`, dominio: 'Turnê', efeitoDominio: `Contra um chefe, cada habilidade usada deixa o grupo ${pct(REFRAO_TURNE_DANO)} mais forte até o fim da luta, até ${pct(REFRAO_TURNE_MAX)}.`, tarefa: `Use ${TAREFA_META.solo} habilidades` },
+  { id: 'coro', nome: 'Coro', resumo: 'para quem deixa o grupo lutar', icone: 'espadas', desperto: 'Coro inteiro', efeito: 'O relógio dos chefes corre pela metade da velocidade.', dominio: 'Mil vozes', efeitoDominio: `Contra um chefe, o grupo cresce ${pct(REFRAO_VOZES_POR_S)} por segundo de luta, até ${pct(REFRAO_VOZES_MAX)}.`, tarefa: `Deixe o grupo lutar ${TAREFA_META.coro / 60} min sem tocar no inimigo` },
+  { id: 'feira', nome: 'Feira', resumo: 'para quem quer ouro', icone: 'loja', desperto: 'Dia de festa', efeito: `${pct(REFRAO_DOURADO_CHEIO)} dos monstros aparecem dourados e pagam ${REFRAO_DOURADO_OURO} vezes mais.`, dominio: 'Leilão', efeitoDominio: `Cada chefe vencido dobra todo o ouro da subida, até ${REFRAO_LEILAO_MULT ** REFRAO_LEILAO_MAX} vezes. Perder para um chefe desfaz um passo.`, tarefa: `Derrote ${TAREFA_META.feira} monstros dourados` },
 ];
 
 /** Refrões: valem até o próximo Sino. Nunca trocar um id: eles vão no save. */

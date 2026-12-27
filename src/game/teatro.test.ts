@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { iniciarInimigo, tocarInimigo, usarHabilidade } from './combate';
-import { PERGUNTA_ERRO_S, PERGUNTA_VIDA, PSIU_S } from './config';
+import { ANDARES_DA_ESTREIA, PERGUNTA_ERRO_S, PERGUNTA_VIDA, PSIU_S } from './config';
 import { equiparMelhores } from './equipar';
 import { criarEstadoInicial } from './estado';
 import { IDS_HEROIS } from './data/herois';
@@ -40,30 +40,39 @@ function ate(s: GameState, limite = 60): GameState {
 
 describe('quem guarda os andares', () => {
   it('os três se revezam e deixam os múltiplos de 50 para os guardiões', () => {
-    const nomes = [510, 520, 530, 540, 560].map((a) => figuraDoAndar(a)?.pergunta);
+    const nomes = [410, 420, 430, 440, 460].map((a) => figuraDoAndar(a)?.pergunta);
     expect(nomes).toEqual(['replica', 'psiu', 'deixa', 'replica', 'psiu']);
-    for (const a of [500, 550, 600, 1300]) expect(figuraDoAndar(a)).toBeNull();
-    expect(chefeDoAndar(510).nome).toBe(TEATRO[0].chefe.nome);
+    for (const a of [400, 450, 600, 1300]) expect(figuraDoAndar(a)).toBeNull();
+    expect(chefeDoAndar(410).nome).toBe(TEATRO[0].chefe.nome);
+  });
+
+  it('antes disso cada ator se apresenta sozinho, com uma pergunta só', () => {
+    expect(ANDARES_DA_ESTREIA.map((a) => figuraDoAndar(a)?.pergunta)).toEqual(['replica', 'psiu', 'deixa']);
+    for (const a of ANDARES_DA_ESTREIA) expect(perguntasDoAndar(a)).toHaveLength(1);
+    for (const a of [230, 250, 280, 400]) expect(figuraDoAndar(a)).toBeNull();
+    const s = ate(diante(240));
+    expect(perguntaAgora(s)).toBe('replica');
+    expect(s.combate.hp / s.combate.hpMax).toBeCloseTo(1 / 2);
   });
 
   it('mais acima são mais perguntas, e misturadas', () => {
-    expect(perguntasDoAndar(510)).toEqual(['replica', 'replica']);
+    expect(perguntasDoAndar(410)).toEqual(['replica', 'replica']);
     expect(new Set(perguntasDoAndar(810)).size).toBe(3);
     expect(perguntasDoAndar(1110)).toHaveLength(4);
-    expect(perguntasDoAndar(515)).toEqual([]);
+    expect(perguntasDoAndar(415)).toEqual([]);
   });
 });
 
 describe('as perguntas', () => {
   it('a vida para na parte e o chefe não cai sem resposta', () => {
-    const s = ate(diante(510));
+    const s = ate(diante(410));
     expect(perguntaAgora(s)).toBe('replica');
     expect(s.combate.hp / s.combate.hpMax).toBeCloseTo(2 / 3);
     expect(regrasDeAgora(s)).toEqual([]);
   });
 
   it('atordoar o chefe sem parar não impede a pergunta', () => {
-    let s = diante(510);
+    let s = diante(410);
     for (let i = 0; i < 100 && perguntaAgora(s) === ''; i++) {
       s.combate.atordoado = 4;
       s = tick(s, 0.1, meio).estado;
@@ -73,22 +82,22 @@ describe('as perguntas', () => {
   });
 
   it('três acertos no anel respondem; tudo certo dá o embalo até o próximo chefe', () => {
-    let s = diante(510);
+    let s = diante(410);
     const antes = monstrosPorAndar(s);
     for (let p = 0; p < 2; p++) {
       s = ate(s);
       for (let i = 0; i < 3; i++) s = tocarInimigo(s, meio, 'perfeito').estado;
       if (p === 0) expect(s.combate.teatro).toMatchObject({ respondidas: 1, limpas: 1 });
     }
-    for (let i = 0; i < 50 && s.andarAtual === 510; i++) s = tick(s, 0.1, meio).estado;
-    expect(s.andarAtual).toBe(511);
+    for (let i = 0; i < 50 && s.andarAtual === 410; i++) s = tick(s, 0.1, meio).estado;
+    expect(s.andarAtual).toBe(411);
     expect(s.estatisticas.decor).toBe(1);
     expect(monstrosPorAndar(s)).toBe(antes / 2);
-    expect(monstrosPorAndar({ ...s, andarAtual: 520 })).toBe(antes);
+    expect(monstrosPorAndar({ ...s, andarAtual: 420 })).toBe(antes);
   });
 
   it('o Lanterninha aceita o silêncio e pune o barulho', () => {
-    let s = ate(diante(520));
+    let s = ate(diante(420));
     s = tick(s, 1, meio).estado;
     const relogio = s.combate.chefeTempoRestante!;
     const r = tocarInimigo(s, meio);
@@ -102,7 +111,7 @@ describe('as perguntas', () => {
   });
 
   it('O Ponto chama alguém, e só a habilidade dele responde de cor', () => {
-    const s = ate(diante(530));
+    const s = ate(diante(430));
     const { heroi } = s.combate.teatro;
     expect(heroi).not.toBe('');
     if (heroi === '') return;
@@ -115,43 +124,43 @@ describe('as perguntas', () => {
   });
 
   it('sem ninguém que saiba uma habilidade, O Ponto vira réplica', () => {
-    const s = diante(530);
+    const s = diante(430);
     for (const id of IDS_HEROIS) s.herois[id].nivel = 0;
     s.herois.bruna.nivel = 5;
     expect(perguntaAgora(ate(s, 200))).toMatch(/replica|^$/);
   });
 
   it('com as mãos longe da tela o grupo responde sozinho e passa', () => {
-    let s = diante(540);
+    let s = diante(440);
     s = tick(s, 25, meio).estado;
-    expect(s.estatisticas.andarMaxHistorico).toBeGreaterThan(540);
+    expect(s.estatisticas.andarMaxHistorico).toBeGreaterThan(440);
     expect(s.estatisticas.decor).toBe(0);
   });
 
   it('cada derrota encurta a espera e tira a vida a mais', () => {
-    let s = diante(510);
+    let s = diante(410);
     s.combate.chefeTempoRestante = 0.5;
     s = tick(ate(s), 1, meio).estado;
     expect(s.combate.teatro.tropecos).toBe(1);
-    s.andarAtual = 510;
+    s.andarAtual = 410;
     iniciarInimigo(s, meio);
-    expect(prazoDaPergunta(s)).toBeLessThan(prazoDaPergunta(diante(510)));
-    expect(s.combate.hpMax / hpInimigo(510)).toBeLessThan(PERGUNTA_VIDA);
+    expect(prazoDaPergunta(s)).toBeLessThan(prazoDaPergunta(diante(410)));
+    expect(s.combate.hpMax / hpInimigo(410)).toBeLessThan(PERGUNTA_VIDA);
     s.combate.teatro.tropecos = 9;
     iniciarInimigo(s, meio);
-    expect(s.combate.hpMax).toBeCloseTo(hpInimigo(510));
+    expect(s.combate.hpMax).toBeCloseTo(hpInimigo(410));
   });
 
   it('chefe que já caiu não pergunta', () => {
-    const s = diante(510);
+    const s = diante(410);
     s.estatisticas.andarMaxHistorico = 700;
-    expect(tick(s, 3, meio).estado.andarAtual).toBeGreaterThan(510);
+    expect(tick(s, 3, meio).estado.andarAtual).toBeGreaterThan(410);
   });
 });
 
 describe('o resto da 5.3', () => {
   it('save antigo abre sem pergunta, e uma pergunta quebrada some', () => {
-    const s = ate(diante(530));
+    const s = ate(diante(430));
     const ida = desserializar(serializar(s));
     expect(ida.ok && ida.estado.combate.teatro).toEqual(s.combate.teatro);
     const dados = JSON.parse(serializar(s));

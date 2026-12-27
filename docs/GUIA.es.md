@@ -59,17 +59,18 @@ Todo lo que tiene Torre de los Ecos, en el orden en que aparece. Los números ex
 | Piso 301 | Encrucijadas |
 | Pisos 310 a 480, después del final | Charlas en el Revés y el reflejo de cada héroe |
 | Piso 351 en adelante, cada 50 | Un lugar nuevo del Revés |
-| Pisos 350 a 600, cada 50 | El instrumento de cada héroe |
-| Piso 510 en adelante | La gente del teatro |
+| Pisos 230 a 350 | El instrumento de cada héroe |
+| Pisos 240, 270 y 290 | La gente del teatro se presenta |
+| Piso 410 en adelante | El teatro entero |
 | Los seis instrumentos | Tu música |
-| Pisos 650 a 900, cada 50 | Conciertos |
-| Piso 900, después del concierto de la ciudad | El camino y Algarabía |
-| Piso 950 en adelante | Conciertos con dos públicos |
-| Piso 1000 | Ventanal |
-| Piso 1100 | Contramano |
-| Piso 1200 | Tres Pasos |
-| Piso 1250 | Pasapáginas |
-| Piso 1400 | Otra Orilla, el fin del camino |
+| Pisos 450 a 700, cada 50 | Conciertos |
+| Piso 700, después del concierto de la ciudad | El camino y Algarabía |
+| Piso 750 en adelante | Conciertos con dos públicos |
+| Piso 800 | Ventanal |
+| Piso 900 | Contramano |
+| Piso 1000 | Tres Pasos |
+| Piso 1050 | Pasapáginas |
+| Piso 1200 | Otra Orilla, el fin del camino |
 | Piso 1301 | El Día Siguiente |
 
 En la primera subida, la línea debajo del grupo muestra la próxima novedad y su piso.
@@ -127,6 +128,19 @@ Son cuatro estilos con seis cartas cada uno. **Dos del mismo estilo despiertan u
 | Solo | usa habilidades | **Noche de gala:** cada 5 habilidades, un gran final |
 | Coro | deja luchar al grupo | **Coro entero:** el reloj de los jefes corre a la mitad |
 | Feria | quiere oro | **Día de fiesta:** más de la mitad de los monstruos viene dorada y paga 6 veces más |
+
+**Con cuatro del mismo estilo**, la subida es suya:
+
+| Estilo | El último efecto | Tarea de la subida |
+|---|---|---|
+| Compás | **Maestro:** cada acierto en el anillo devuelve 1,2 s al reloj del jefe | Acertar 200 veces en el anillo |
+| Solo | **Gira:** contra un jefe, cada habilidad hace al grupo un 20% más fuerte hasta el final de la pelea | Usar 150 habilidades |
+| Coro | **Mil voces:** contra un jefe, el grupo crece un 5% por segundo | Dejar que el grupo luche 10 min sin tocar al enemigo |
+| Feria | **Subasta:** cada jefe vencido duplica el oro de la subida, hasta 8 veces. Perder deshace un paso | Derrotar a 150 monstruos dorados |
+
+- **La tarea rinde Ecos.** Con el estilo despierto, cumplir la tarea da +15% de Ecos por carta suya, hasta +60% con cuatro. Lo que ya hiciste cuenta en parte.
+- **Una reliquia vale por una carta.** Una reliquia del mismo estilo en la mochila cuenta como una carta más, si ya llevaste alguna de él. Con ella, tres cartas ya liberan el último efecto.
+- Cuando un estilo despierta, siempre viene al menos una carta suya a la mesa.
 
 Si prefieres no parar a elegir, marca un estilo en **Quién elige** y el grupo decide solo. El **Cancionero**, en la misma pantalla, anota las cartas que ya llevaste.
 
@@ -223,7 +237,7 @@ Después del piso 300, cada 25 pisos el grupo se detiene ante dos puertas. Toca 
 
 ### Los seis instrumentos
 
-Cada héroe busca su instrumento desde el comienzo. Del piso 350 en adelante, cada 50 pisos, un jefe guarda uno de ellos: el de Bruna en el 350, el de Ravi en el 400, el de Lúcia en el 450, el de Tomé en el 500, el de Ícaro en el 550 y el de Kira en el 600.
+Cada héroe busca su instrumento desde el comienzo. Entre los pisos 230 y 350, seis jefes guardan uno cada uno: el de Bruna en el 230, el de Ravi en el 260, el de Lúcia en el 280, el de Tomé en el 310, el de Ícaro en el 330 y el de Kira en el 350.
 
 El instrumento cambia la habilidad del héroe y se queda con él para siempre, en cualquier reinicio. Vencer al mismo jefe en otra subida afina un punto más, hasta cinco. La ficha del héroe muestra qué hace y qué da la próxima afinación.
 
@@ -231,7 +245,7 @@ Esos jefes tienen golpes propios. Interrúmpelos como a los demás: acierta al a
 
 ### La gente del teatro
 
-Del piso 510 en adelante, los jefes que nunca venciste detienen la lucha y hacen una pregunta. Su vida no baja mientras nadie responda.
+En los pisos 240, 270 y 290 se presentan tres actores. Del 410 en adelante se encargan de los jefes. Los que nunca venciste detienen la lucha y hacen una pregunta. Su vida no baja mientras nadie responda.
 
 | Jefe | Qué quiere |
 |---|---|
@@ -239,7 +253,7 @@ Del piso 510 en adelante, los jefes que nunca venciste detienen la lucha y hacen
 | El Acomodador | Tres segundos sin tocar nada |
 | El Apuntador | La habilidad del héroe que él llame, que vuelve al instante |
 
-Son dos preguntas por jefe, tres del piso 800 en adelante y cuatro desde el 1100. Equivocarse cuesta 2 segundos del reloj. Si no respondes, el grupo se las arregla solo, más despacio. Quien acierta todo sin ayuda se sabe la lucha **de memoria** y enfrenta la mitad de los monstruos hasta el próximo jefe.
+Es una pregunta en la presentación, dos del piso 410 en adelante, tres del piso 800 en adelante y cuatro desde el 1100. Equivocarse cuesta 2 segundos del reloj. Si no respondes, el grupo se las arregla solo, más despacio. Quien acierta todo sin ayuda se sabe la lucha **de memoria** y enfrenta la mitad de los monstruos hasta el próximo jefe.
 
 <p align="center"><img src="imagens/teatro.webp" width="260" alt="El Apuntador sale del hueco del escenario y llama a un héroe; su habilidad brilla"></p>
 
@@ -262,7 +276,7 @@ Cada jefe nuevo vencido abre una **ventana** en la calle: daño ×1,35 para siem
 
 ### Los reflejos
 
-Quien ya vio el final de la Directora encuentra los reflejos de los héroes entre los jefes del Revés: Bruna en el 320, Ravi en el 340, Lúcia en el 360, Tomé en el 380, Ícaro en el 420 y Kira en el 440.
+Quien ya vio el final de la Directora encuentra los reflejos de los héroes entre los jefes del Revés: Bruna en el 320, Ravi en el 340, Lúcia en el 360, Tomé en el 380, Ícaro en el 400 y Kira en el 430.
 
 <p align="center"><img src="imagens/reflexo.webp" width="260" alt="Bruna del Revés prepara un golpe que pide silencio: el aviso dice que no toques nada"></p>
 
@@ -272,7 +286,7 @@ Quien ya vio el final de la Directora encuentra los reflejos de los héroes entr
 
 ## Tu música
 
-Cuando vuelven los seis instrumentos, en el piso 600, la lucha empieza a tocar lo que tú escribas. Una franja con ocho compases aparece encima de las habilidades. Tócala para abrir la pauta.
+Cuando vuelven los seis instrumentos, en el piso 350, la lucha empieza a tocar lo que tú escribas. Una franja con ocho compases aparece encima de las habilidades. Tócala para abrir la pauta.
 
 <p align="center"><img src="imagens/es/sheet.webp" width="260" alt="La pantalla Tu música: la pauta en pergamino con ocho compases, la cara de quien toca en cada uno y las frases abajo"></p>
 
@@ -296,28 +310,28 @@ Cuando vuelven los seis instrumentos, en el piso 600, la lucha empieza a tocar l
 
 ### Los conciertos
 
-Cada 50 pisos, del 650 en adelante, quien espera es un público. La barra es de **aplauso** y se llena hasta el 100%. Cada público tiene un pedido, que aparece en la pantalla de la pauta desde antes. Si no lo cumples, el aplauso crece 8 veces más despacio.
+Cada 50 pisos, del 450 en adelante, quien espera es un público. La barra es de **aplauso** y se llena hasta el 100%. Cada público tiene un pedido, que aparece en la pantalla de la pauta desde antes. Si no lo cumples, el aplauso crece 8 veces más despacio.
 
-<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concierto del piso 700: una pila de niños escucha al grupo, y la barra de arriba es de aplauso"></p>
+<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concierto del piso 500: una pila de niños escucha al grupo, y la barra de arriba es de aplauso"></p>
 
 - **Adaptar** cambia lo mínimo de tu pauta para agradar. Si no te gusta, puedes deshacerlo.
 - La primera vez con cada público enseña una frase, y alguien de él los alcanza unos 20 pisos después con otra. Después de eso, cada bis afina una frase de tu pauta, hasta cinco.
-- Del piso 950 en adelante vienen de a dos, cada uno con su pedido. Las seis primeras parejas enseñan una frase cada una.
-- En el 900 es la ciudad entera. Cuando ella aplaude, la plaza toca tu música de principio a fin. Después suena en la Villa, y cada bis afina dos frases.
+- Del piso 750 en adelante vienen de a dos, cada uno con su pedido. Las seis primeras parejas enseñan una frase cada una.
+- En el 700 es la ciudad entera. Cuando ella aplaude, la plaza toca tu música de principio a fin. Después suena en la Villa, y cada bis afina dos frases.
 - El código que le mandas a un amigo, en la Plaza, lleva tu música. Quien lo recibe puede oírla.
 
 ### El camino
 
-Cuando la plaza ya se sabe tu música y el récord pasa del 900, las ciudades de afuera mandan cartas. La entrada está en la Villa. Tres héroes viajan, y los otros siguen luchando en la torre.
+Cuando la plaza ya se sabe tu música y el récord pasa del 700, las ciudades de afuera mandan cartas. La entrada está en la Villa. Tres héroes viajan, y los otros siguen luchando en la torre.
 
 | Ciudad | Récord | Cómo escucha | Costumbre que trae el grupo |
 |---|---|---|---|
-| Algarabía | 900 | La frase después de una pausa pierde la mitad de la fuerza. Llena los ocho compases | Cada piso de la torre pasa a tener 8 monstruos en vez de 10 |
-| Ventanal | 1000 | Tomé, Bruna e Ícaro suenan con el 40% de la fuerza. Lleva a quien toca agudo | Interrumpir un golpe de jefe salta la música al compás más fuerte |
-| Contramano | 1100 | Lee del final al principio, y la segunda mitad vale tres veces la primera. Lo mejor va en los cuatro primeros compases | La entrada directa empieza 100 pisos más cerca del récord |
-| Tres Pasos | 1200 | Baila de tres en tres: los compases 1, 4 y 7 suenan con el doble de fuerza, y los otros, con el 25% | Los compases 1, 4 y 7 de tu pauta suenan un 50% más fuertes |
-| Pasapáginas | 1250 | Escribes dos hojas, y la ciudad pasa la página en cada vuelta. La frase que está en las dos pierde fuerza: reparte | En el concierto, si tu pauta no agrada y otra de las guardadas sí, el grupo cambia solo |
-| Otra Orilla | 1400 | Escribes cuatro compases, y la calle responde con cuatro. El grave pide respuesta aguda, y el agudo pide grave. La respuesta cambia en cada calle | Las pausas de tu pauta ganan una voz, con +100% de daño |
+| Algarabía | 700 | La frase después de una pausa pierde la mitad de la fuerza. Llena los ocho compases | Cada piso de la torre pasa a tener 8 monstruos en vez de 10 |
+| Ventanal | 800 | Tomé, Bruna e Ícaro suenan con el 40% de la fuerza. Lleva a quien toca agudo | Interrumpir un golpe de jefe salta la música al compás más fuerte |
+| Contramano | 900 | Lee del final al principio, y la segunda mitad vale tres veces la primera. Lo mejor va en los cuatro primeros compases | La entrada directa empieza 100 pisos más cerca del récord |
+| Tres Pasos | 1000 | Baila de tres en tres: los compases 1, 4 y 7 suenan con el doble de fuerza, y los otros, con el 25% | Los compases 1, 4 y 7 de tu pauta suenan un 50% más fuertes |
+| Pasapáginas | 1050 | Escribes dos hojas, y la ciudad pasa la página en cada vuelta. La frase que está en las dos pierde fuerza: reparte | En el concierto, si tu pauta no agrada y otra de las guardadas sí, el grupo cambia solo |
+| Otra Orilla | 1200 | Escribes cuatro compases, y la calle responde con cuatro. El grave pide respuesta aguda, y el agudo pide grave. La respuesta cambia en cada calle | Las pausas de tu pauta ganan una voz, con +100% de daño |
 
 <p align="center"><img src="imagens/es/road.webp" width="260" alt="El mapa del camino"> <img src="imagens/noite.webp" width="260" alt="Una noche en Ventanal: el trío toca, el público de vidrio escucha y el botón de aplaudir espera abajo"> <img src="imagens/virafolha.webp" width="260" alt="Pasapáginas: las pestañas Frente y Reverso encima de la pauta"></p>
 
@@ -392,6 +406,7 @@ Son 24 objetos perdidos en la torre. Cada uno cambia una regla del juego, y el g
 - En el estante, la sombra de cada pieza que falta dice de dónde viene. Tócala para ver más.
 - Cada intento sin encontrar nada aumenta la probabilidad del próximo. Cada jefe cuenta una vez por subida.
 - Cambiar es gratis, menos en medio de una lucha con un jefe o un guardián.
+- El sello de color es el estilo de carta que la reliquia refuerza: en la mochila, vale por [una carta](#cartas) suya.
 - Toda ficha dice con qué combina la reliquia. Tres que se ayudan valen mucho más que tres sueltas.
 - Nada te quita una reliquia: ni la Campana ni el horno.
 
@@ -486,7 +501,7 @@ Tres caminos terminan en un **solo**, un efecto fuerte que se abre con 5 niveles
 
 **Cuándo tocarla.** Cuando un jefe ya no caiga. Después de la segunda derrota ante el mismo jefe, la lucha muestra cuánta vida le quedó, el daño que lo derriba y cuánto más fuerte deja la Campana al grupo. Si ningún jefe los frena, la Campana también se enciende después de 20 minutos de lucha más allá del récord. Si no puedes tocarla en ese momento, no pasa nada: de ahí en adelante los Ecos de la subida rinden más, hasta ×5 después de 1 hora y 20 de lucha. La pantalla de la Campana muestra cuánto rindió.
 
-**Quien toca junto se lleva más.** Cada acierto al anillo durante la subida aumenta sus Ecos, hasta +15% con 200 aciertos. La pestaña Campana muestra la cuenta.
+**Las cartas rinden Ecos.** Cumplir la tarea del estilo que despertaste da hasta +15% de Ecos por carta. La pestaña Campana muestra cuánto suma ya, y la pantalla de las cartas muestra lo que falta.
 
 **La vieja guardia.** El grupo que tocó la Campana vuelve en azul y lucha con ustedes hasta cerca de donde se detuvo, así que rehacer el camino lleva pocos minutos.
 

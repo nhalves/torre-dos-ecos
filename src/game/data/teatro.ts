@@ -25,7 +25,7 @@ export const TEATRO_POR_PERGUNTA = Object.fromEntries([...TEATRO, ...VIZINHANCA.
 export const CENAS_DO_TEATRO: CenaDef[] = [
   {
     id: 'teatro-replica',
-    andar: 510,
+    andar: 240,
     titulo: 'A senhora da corneta',
     falas: [
       { quem: 'replica', texto: 'Boa noite! Boa noite. Alguém responde "boa noite", por favor? Estou parada nessa fala há anos.' },
@@ -37,7 +37,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-lanterninha',
-    andar: 520,
+    andar: 270,
     titulo: 'Fila errada',
     falas: [
       { quem: 'lanterninha', texto: 'Ingressos.' },
@@ -49,7 +49,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-ponto',
-    andar: 530,
+    andar: 290,
     titulo: 'Quem sopra as falas',
     falas: [
       { quem: 'ponto', texto: '"Quem está aí?" Essa é a sua, moça de azul. "Quem está aí?"' },
@@ -61,7 +61,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-papel',
-    andar: 570,
+    andar: 420,
     titulo: 'Falta gente',
     falas: [
       { quem: 'replica', texto: 'O elenco era de nove. Sobramos três. Os outros cansaram de esperar e viraram cenário.' },
@@ -73,7 +73,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-titulo',
-    andar: 620,
+    andar: 460,
     titulo: 'Como se chama',
     falas: [
       { quem: 'icaro', texto: 'Se é para eu atuar, preciso saber o nome da peça.' },
@@ -84,7 +84,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-ensaio',
-    andar: 680,
+    andar: 510,
     titulo: 'Primeiro ensaio',
     falas: [
       { quem: 'replica', texto: 'Ícaro, a sua fala é "sim". Só "sim".' },
@@ -96,7 +96,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-lanterna',
-    andar: 730,
+    andar: 560,
     titulo: 'Para que serve a lanterna',
     falas: [
       { quem: 'ravi', texto: 'Você nunca aponta a luz para o palco.' },
@@ -107,7 +107,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-pagina',
-    andar: 780,
+    andar: 610,
     titulo: 'A última página',
     falas: [
       { quem: 'ponto', texto: 'Preciso contar uma coisa. Falta a última página do texto.' },
@@ -118,7 +118,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-autor',
-    andar: 870,
+    andar: 670,
     titulo: 'Notícia do autor',
     falas: [
       { quem: 'kira', texto: 'Achei o autor de vocês. Vende pastel na rua de baixo.' },
@@ -130,7 +130,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-final',
-    andar: 960,
+    andar: 760,
     titulo: 'O que ele respondeu',
     falas: [
       { quem: 'kira', texto: 'Pedi a última página. Ele mandou um guardanapo.' },
@@ -142,7 +142,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-estreia',
-    andar: 1060,
+    andar: 860,
     titulo: 'Casa cheia',
     falas: [
       { quem: 'lanterninha', texto: 'Terceira fila completa. Quarta também. Tem gente em pé. Eu mandei sentar e ela me abraçou.' },
@@ -154,7 +154,7 @@ export const CENAS_DO_TEATRO: CenaDef[] = [
   },
   {
     id: 'teatro-pano',
-    andar: 1160,
+    andar: 960,
     titulo: 'Cai o pano',
     falas: [
       { quem: 'tome', texto: 'Como terminou? Eu estava de costas, segurando a árvore.' },

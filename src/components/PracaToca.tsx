@@ -69,7 +69,7 @@ export function PracaToca() {
             <li>
               <Icone nome="som" tam={24} />
               <span>
-                <strong>Quer que eles cantem outra?</strong> Toque a nova no andar 900, em outra subida.
+                <strong>Quer que eles cantem outra?</strong> Toque a nova no andar 700, em outra subida.
               </span>
             </li>
           </ul>

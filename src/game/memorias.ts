@@ -1,5 +1,5 @@
 import { COLECOES, MEMORIA_POR_ID, MEMORIAS, type MemoriaDef } from './data/memorias';
-import { ANDAR_INSTRUMENTOS, ANDAR_REGENTE, INTERVALO_REGENTE } from './config';
+import { ANDAR_CENA_SEM_FINAL, ANDAR_FIM_DAS_VOZES, ANDAR_REGENTE, INTERVALO_REGENTE } from './config';
 import { CENAS, VOZES, type CenaDef, type VozDef } from './data/regente';
 import { pautaAberta } from './pauta';
 import { CENAS_DA_ESTRADA } from './data/cenas-estrada';
@@ -51,13 +51,13 @@ export function proximaCena(s: GameState, andarDoChefe: number): CenaDef | null 
   const c = CENAS.find(falta) ?? (finalVisto(s) ? (CENAS_DO_AVESSO.find(falta) ?? (pautaAberta(s) ? CENAS_DOS_CONCERTOS.find(falta) : undefined)) : undefined);
   if (c && c.andar <= andarDoChefe) return c;
   // as do teatro ocupam os vazios, uma por chefe que nunca tinha caído
-  if (!finalVisto(s) || andarDoChefe < s.estatisticas.andarMaxHistorico) return null;
+  if (andarDoChefe < s.estatisticas.andarMaxHistorico) return null;
   // no Dia Seguinte, quem mora lá fala primeiro
-  return [CENAS_DA_MANHA, CENAS_DO_TEATRO].map((l) => l.find(falta)).find((x) => x && x.andar <= andarDoChefe) ?? null;
+  return [CENAS_DA_MANHA, CENAS_DO_TEATRO].map((l) => l.find(falta)).find((x) => x && x.andar <= andarDoChefe && (x.andar < ANDAR_CENA_SEM_FINAL || finalVisto(s))) ?? null;
 }
 
 /** Voz que a Regente devolve por ser vencida neste andar. Cada andar dela vale uma vez por subida. */
 export function vozDevolvida(s: GameState, andar: number): VozDef | null {
-  if (s.tentativa || andar < ANDAR_REGENTE || andar % INTERVALO_REGENTE !== 0 || andar >= ANDAR_INSTRUMENTOS || andar < s.andarMax) return null;
+  if (s.tentativa || andar < ANDAR_REGENTE || andar % INTERVALO_REGENTE !== 0 || andar >= ANDAR_FIM_DAS_VOZES || andar < s.andarMax) return null;
   return VOZES[s.vozes] ?? null;
 }

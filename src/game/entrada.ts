@@ -1,6 +1,6 @@
 // Entrada direta: a subida começa perto do recorde, com o ouro e os instrumentos do trecho que ficou para trás.
 import { iniciarInimigo } from './combate';
-import { ANDAR_CONCERTOS, ANDAR_INSTRUMENTOS, ANDAR_REGENTE, AUSENCIA_ALCANCE, AUSENCIA_ANDARES_POR_HORA, INTERVALO_REGENTE, OURO_MAXIMO, VOLTA_COM_JANELA_S } from './config';
+import { ANDAR_CONCERTOS, ANDARES_INSTRUMENTOS, ANDAR_REGENTE, AUSENCIA_ALCANCE, AUSENCIA_ANDARES_POR_HORA, INTERVALO_REGENTE, OURO_MAXIMO, VOLTA_COM_JANELA_S } from './config';
 import { finalVisto } from './desafios';
 import { ganharInstrumento } from './instrumentos';
 import { ehAndarChefe, ouroInimigo } from './monstros';
@@ -19,7 +19,7 @@ export function ouroDoTrecho(s: GameState, ate: number): number {
 /** Põe o grupo neste andar com os instrumentos e os bis do trecho pulado (rascunho mutável). Devolve quantas frases os bis afinaram. */
 function levarAte(s: GameState, andar: number, eventos: EventoJogo[]): number {
   const de = s.andarMax;
-  for (let a = ANDAR_INSTRUMENTOS; a < andar; a += INTERVALO_REGENTE) if (a >= de) ganharInstrumento(s, a, eventos);
+  for (const a of ANDARES_INSTRUMENTOS) if (a >= de && a < andar) ganharInstrumento(s, a, eventos);
   // as plateias do caminho já conhecem o grupo: cada concerto pulado vale o bis
   let bis = 0;
   for (let a = ANDAR_CONCERTOS; a < andar; a += INTERVALO_REGENTE) if (a >= de && s.musica.concertos.includes(a)) bis += afinarNoBis(s).length;

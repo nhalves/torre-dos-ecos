@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { tocarInimigo, usarHabilidade } from './combate';
-import { ANDARES_REFRAO_ESTREIA, RECORDE_MINIMO_REFRAO, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFROES_POR_SUBIDA } from './config';
+import { ANDARES_REFRAO_ESTREIA, RECORDE_MINIMO_REFRAO, REFRAO_DOBRO_BATIDAS, REFRAO_FOLEGO_S, REFRAO_IMPROVISO_S, REFRAO_MAESTRO_S, REFRAO_TURNE_MAX, REFRAO_VOZES_MAX, REFROES_POR_SUBIDA } from './config';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
+import { RELIQUIAS } from './data/reliquias';
 import { dpsDoEco, forcaDoEco } from './ecoAnterior';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo } from './habilidades';
 import { calcularDPS, danoHeroi, ofertaHeroi } from './herois';
 import { hpInimigo, ouroInimigo } from './monstros';
 import { prestigiar } from './prestigio';
-import { andaresDosRefroes, despertou, escolhasPendentes, escolherRefrao, escolherSozinho, prepararOferta, sortearOferta, trocarOferta } from './refroes';
+import { andaresDosRefroes, despertou, domina, escolhasPendentes, escolherRefrao, escolherSozinho, forcaDoEstilo, multLeilao, prepararOferta, sortearOferta, trocarOferta } from './refroes';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
 import type { GameState, RefraoId } from './types';
@@ -234,5 +235,55 @@ describe('save da versão 13', () => {
     const r = desserializar(JSON.stringify(s), 0);
     if (!r.ok) throw new Error('não carregou');
     expect(r.estado.refroes).toMatchObject({ meus: ['bis'], oferta: ['cerco'], sozinho: '' });
+  });
+});
+
+describe('o último efeito e as relíquias', () => {
+  const compasso: RefraoId[] = ['bis', 'palmas', 'contratempo', 'doisTempos'];
+
+  it('duas despertam, quatro liberam o último', () => {
+    expect([1, 2, 3, 4].map((n) => despertou(comRefroes(...compasso.slice(0, n)), 'compasso'))).toEqual([false, true, true, true]);
+    expect([1, 2, 3, 4].map((n) => domina(comRefroes(...compasso.slice(0, n)), 'compasso'))).toEqual([false, false, false, true]);
+  });
+
+  it('relíquia do estilo vale uma carta, mas não sozinha nem em dobro', () => {
+    const com = (n: number, ...usando: GameState['reliquias']['usando']) => {
+      const s = comRefroes(...compasso.slice(0, n));
+      s.reliquias.usando = usando;
+      return s;
+    };
+    expect(forcaDoEstilo(com(0, 'baqueta'), 'compasso')).toBe(0);
+    expect(forcaDoEstilo(com(1, 'baqueta'), 'compasso')).toBe(2);
+    expect(forcaDoEstilo(com(1, 'baqueta', 'fivela'), 'compasso')).toBe(2);
+    expect(forcaDoEstilo(com(1, 'vela'), 'compasso')).toBe(1);
+    expect(domina(com(3, 'baqueta'), 'compasso')).toBe(true);
+    for (const e of ESTILOS) expect(RELIQUIAS.filter((r) => r.estilo === e.id)).toHaveLength(6);
+  });
+
+  it('quem despertou um estilo sempre acha uma carta dele na mesa', () => {
+    const s = comRefroes('bis', 'palmas');
+    for (let i = 0; i < 40; i++) expect(sortearOferta(s, Math.random).some((id) => REFRAO_POR_ID[id].estilo === 'compasso')).toBe(true);
+  });
+
+  it('Maestro devolve tempo ao relógio, Turnê e Mil vozes crescem contra o chefe até o teto', () => {
+    const maestro = comRefroes(...compasso);
+    maestro.combate.espera = 0;
+    maestro.combate.chefeTempoRestante = 10;
+    expect(tocarInimigo(maestro, meio, 'perfeito').estado.combate.chefeTempoRestante).toBeCloseTo(10 + REFRAO_MAESTRO_S);
+    const turne = comRefroes('ecoNoPalco', 'duetoAberto', 'passaVez', 'abertura');
+    const vozes = comRefroes('maosTrocadas', 'cerco', 'unissono', 'semPausa');
+    const vezes = (s: GameState, c: Partial<GameState['combate']>) => dpsEfetivo({ ...s, combate: { ...s.combate, ...c } }) / dpsEfetivo(s);
+    expect(vezes(turne, { turne: 5 })).toBeCloseTo(2);
+    expect(vezes(turne, { turne: 1e6 })).toBeCloseTo(1 + REFRAO_TURNE_MAX);
+    vozes.combate.luta = 0;
+    expect(vezes(vozes, { luta: 20 })).toBeCloseTo(2);
+    expect(vezes(vozes, { luta: 1e9 })).toBeCloseTo(1 + REFRAO_VOZES_MAX);
+    expect(vezes(vozes, { luta: 20, chefeTempoRestante: null })).toBeLessThanOrEqual(1);
+  });
+
+  it('Leilão dobra o ouro por chefe, até o teto', () => {
+    const s = comRefroes('chuva', 'caixinha', 'pechincha', 'precoAlto');
+    expect([0, 1, 4, 99].map((leilao) => multLeilao({ ...s, refroes: { ...s.refroes, leilao } }))).toEqual([1, 2, 8, 8]);
+    expect(multLeilao({ ...comRefroes('chuva'), refroes: { ...s.refroes, meus: ['chuva'], leilao: 4 } })).toBe(1);
   });
 });

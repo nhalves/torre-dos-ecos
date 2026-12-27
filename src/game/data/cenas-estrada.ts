@@ -5,7 +5,7 @@ import type { CenaDef } from './regente';
 export const CENAS_DA_ESTRADA: CenaDef[] = [
   {
     id: 'estrada-carta',
-    andar: 900,
+    andar: 700,
     titulo: 'Uma carta de fora',
     falas: [
       { quem: 'kira', texto: 'Carta. De uma cidade chamada Falatório. Oito páginas, frente e verso.' },
@@ -18,7 +18,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-falatorio',
-    andar: 900,
+    andar: 700,
     titulo: 'Não deu para falar',
     falas: [
       { quem: 'silencio', texto: 'Tentei me apresentar a noite toda. Toda vez que eu abria a boca, alguém já estava respondendo.' },
@@ -30,7 +30,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-vidraca',
-    andar: 1000,
+    andar: 800,
     titulo: 'Convidado de honra',
     falas: [
       { quem: 'silencio', texto: 'Em Vidraça me deram a melhor cadeira. Bateram palmas para mim com a ponta dos dedos.' },
@@ -42,7 +42,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-contramao',
-    andar: 1100,
+    andar: 900,
     titulo: 'A despedida veio antes',
     falas: [
       { quem: 'kira', texto: 'Alguém entendeu Contramão?' },
@@ -54,7 +54,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-trespassos',
-    andar: 1200,
+    andar: 1000,
     titulo: 'Quem dança com ele',
     falas: [
       { quem: 'silencio', texto: 'Me tiraram para dançar. Avisei que eu não fazia barulho.' },
@@ -66,7 +66,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-virafolha',
-    andar: 1250,
+    andar: 1050,
     titulo: 'Arquivado',
     falas: [
       { quem: 'kira', texto: 'Eles têm uma prateleira só para o que já ouviram. Nós estamos nela, entre um espirro e um trovão.' },
@@ -78,7 +78,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-outramargem',
-    andar: 1400,
+    andar: 1200,
     titulo: 'Agora é a vez deles',
     falas: [
       { quem: 'silencio', texto: 'Não vão embora ainda. Eles pediram para vocês ficarem na beira do rio.' },
@@ -90,7 +90,7 @@ export const CENAS_DA_ESTRADA: CenaDef[] = [
   },
   {
     id: 'estrada-volta',
-    andar: 1400,
+    andar: 1200,
     titulo: 'O caminho de volta',
     falas: [
       { quem: 'regente', texto: 'Vocês voltaram com uma música que não é nossa.' },

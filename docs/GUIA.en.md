@@ -59,17 +59,18 @@ Everything in Belfry of Echoes, in the order it shows up. The exact numbers and 
 | Floor 301 | Crossroads |
 | Floors 310 to 480, after the ending | Conversations in the Reverse and each hero's reflection |
 | Floor 351 on, every 50 | A new place in the Reverse |
-| Floors 350 to 600, every 50 | Each hero's instrument |
-| Floor 510 on | The theater folk |
+| Floors 230 to 350 | Each hero's instrument |
+| Floors 240, 270 and 290 | The theater folk introduce themselves |
+| Floor 410 on | The whole theater |
 | All six instruments | Your music |
-| Floors 650 to 900, every 50 | Concerts |
-| Floor 900, after the city's concert | The road and Hubbub |
-| Floor 950 on | Concerts with two audiences |
-| Floor 1000 | Pane |
-| Floor 1100 | Wrongway |
-| Floor 1200 | Three Steps |
-| Floor 1250 | Page-Turner |
-| Floor 1400 | Farbank, the end of the road |
+| Floors 450 to 700, every 50 | Concerts |
+| Floor 700, after the city's concert | The road and Hubbub |
+| Floor 750 on | Concerts with two audiences |
+| Floor 800 | Pane |
+| Floor 900 | Wrongway |
+| Floor 1000 | Three Steps |
+| Floor 1050 | Page-Turner |
+| Floor 1200 | Farbank, the end of the road |
 | Floor 1301 | The Day After |
 
 On your first climb, the line under your party shows the next new thing and its floor.
@@ -127,6 +128,19 @@ There are four styles with six cards each. **Two of the same style awaken a bigg
 | Solo | use skills | **Gala night:** every 5 skills, a grand finale |
 | Choir | let the party fight | **Full choir:** the boss clock runs at half speed |
 | Fair | want gold | **Festival day:** more than half the monsters turn up golden and pay 6 times as much |
+
+**With four of the same style**, the climb is yours:
+
+| Style | The last effect | Task for the climb |
+|---|---|---|
+| Beat | **Maestro:** each ring hit gives 1.2 s back to the boss clock | Hit the ring 200 times |
+| Solo | **On tour:** against a boss, each skill makes your party 20% stronger until the fight ends | Use 150 skills |
+| Choir | **A thousand voices:** against a boss, your party grows 5% per second | Let your party fight for 10 min without tapping the enemy |
+| Fair | **Auction:** each boss beaten doubles the climb's gold, up to 8 times. Losing undoes one step | Beat 150 golden monsters |
+
+- **The task earns Echoes.** With the style awake, finishing its task gives +15% Echoes per card of it, up to +60% with four. Partial progress counts in part.
+- **A relic counts as a card.** A relic of the same style in your pack counts as one more card, as long as you have taken at least one. With it, three cards already unlock the last effect.
+- Once a style awakens, there is always at least one card of it on the table.
 
 If you would rather not stop to choose, pick a style under **Who chooses** and your party decides by itself. The **Songbook**, on the same screen, lists the cards you have already taken.
 
@@ -223,7 +237,7 @@ After floor 300, every 25 floors your party stops in front of two doors. Tap one
 
 ### The six instruments
 
-Every hero has been looking for their instrument since the beginning. From floor 350 on, every 50 floors, a boss guards one of them: Bruna's on 350, Ravi's on 400, Lúcia's on 450, Tomé's on 500, Ícaro's on 550 and Kira's on 600.
+Every hero has been looking for their instrument since the beginning. Between floors 230 and 350, six bosses guard one each: Bruna's on 230, Ravi's on 260, Lúcia's on 280, Tomé's on 310, Ícaro's on 330 and Kira's on 350.
 
 The instrument changes the hero's skill and stays with them forever, through any restart. Beating the same boss on another climb tunes it one step further, up to five. The hero's page shows what it does and what the next tuning gives.
 
@@ -231,7 +245,7 @@ These bosses have attacks of their own. Interrupt them like the others: hit the 
 
 ### The theater folk
 
-From floor 510 on, bosses you have never beaten stop the fight and ask a question. Their health doesn't go down until someone answers.
+On floors 240, 270 and 290 three actors introduce themselves. From 410 on they take over the bosses. The ones you have never beaten stop the fight and ask a question. Their health doesn't go down until someone answers.
 
 | Boss | What they want |
 |---|---|
@@ -239,7 +253,7 @@ From floor 510 on, bosses you have never beaten stop the fight and ask a questio
 | The Usher | Three seconds without touching anything |
 | The Prompter | The skill of the hero he calls, which comes back at once |
 
-There are two questions per boss, three from floor 800 on and four from 1100. A mistake costs 2 seconds of the clock. If you don't answer, your party manages by itself, more slowly. Get everything right with no help and you know the fight **by heart**: you face half as many monsters until the next boss.
+There is one question at the introductions, two from floor 410 on, three from floor 800 on and four from 1100. A mistake costs 2 seconds of the clock. If you don't answer, your party manages by itself, more slowly. Get everything right with no help and you know the fight **by heart**: you face half as many monsters until the next boss.
 
 <p align="center"><img src="imagens/teatro.webp" width="260" alt="The Prompter comes out of the hole in the stage and calls a hero, whose skill glows"></p>
 
@@ -262,7 +276,7 @@ Each new boss beaten opens a **window** on the street: ×1.35 damage forever. Th
 
 ### The reflections
 
-If you have seen the Conductor's ending, you meet the heroes' reflections among the bosses of the Reverse: Bruna on 320, Ravi on 340, Lúcia on 360, Tomé on 380, Ícaro on 420 and Kira on 440.
+If you have seen the Conductor's ending, you meet the heroes' reflections among the bosses of the Reverse: Bruna on 320, Ravi on 340, Lúcia on 360, Tomé on 380, Ícaro on 400 and Kira on 430.
 
 <p align="center"><img src="imagens/reflexo.webp" width="260" alt="Bruna of the Reverse prepares an attack that asks for silence: the warning says not to touch anything"></p>
 
@@ -272,7 +286,7 @@ If you have seen the Conductor's ending, you meet the heroes' reflections among 
 
 ## Your music
 
-Once all six instruments are back, on floor 600, the fight starts playing what you write. A strip with eight bars appears above the skills. Tap it to open the sheet.
+Once all six instruments are back, on floor 350, the fight starts playing what you write. A strip with eight bars appears above the skills. Tap it to open the sheet.
 
 <p align="center"><img src="imagens/en/sheet.webp" width="260" alt="The Your music screen: a parchment sheet with eight bars, the face of whoever plays in each one and the phrases below"></p>
 
@@ -296,28 +310,28 @@ Once all six instruments are back, on floor 600, the fight starts playing what y
 
 ### The concerts
 
-Every 50 floors, from 650 on, an audience is waiting. The bar is for **applause** and fills up to 100%. Each audience has a request, which you can see on the sheet screen beforehand. If you don't meet it, applause grows 8 times more slowly.
+Every 50 floors, from 450 on, an audience is waiting. The bar is for **applause** and fills up to 100%. Each audience has a request, which you can see on the sheet screen beforehand. If you don't meet it, applause grows 8 times more slowly.
 
-<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concert on floor 700: a pile of children listens to the party, and the bar at the top is for applause"></p>
+<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concert on floor 500: a pile of children listens to the party, and the bar at the top is for applause"></p>
 
 - **Adapt** changes as little of your sheet as possible to please them. If you don't like it, you can undo it.
 - The first time with each audience teaches a phrase, and someone from it catches up with you some 20 floors later with another. After that, each encore tunes one phrase of your sheet, up to five.
-- From floor 950 on they come in pairs, each with its own request. The first six pairs teach one phrase each.
-- On 900 it is the whole city. When it applauds, the square plays your music from start to finish. After that it plays in the Village, and each encore tunes two phrases.
+- From floor 750 on they come in pairs, each with its own request. The first six pairs teach one phrase each.
+- On 700 it is the whole city. When it applauds, the square plays your music from start to finish. After that it plays in the Village, and each encore tunes two phrases.
 - The code you send to a friend, in the Square, carries your music. Whoever gets it can listen.
 
 ### The road
 
-Once the square knows your music and your record passes 900, the cities beyond send letters. The way in is in the Village. Three heroes travel, and the others keep fighting in the tower.
+Once the square knows your music and your record passes 700, the cities beyond send letters. The way in is in the Village. Three heroes travel, and the others keep fighting in the tower.
 
 | City | Record | How it listens | Custom your party brings back |
 |---|---|---|---|
-| Hubbub | 900 | A phrase after a rest loses half its strength. Fill all eight bars | Each tower floor has 8 monsters instead of 10 |
-| Pane | 1000 | Tomé, Bruna and Ícaro sound at 40% strength. Bring the ones who play high | Interrupting a boss attack skips the music to the strongest bar |
-| Wrongway | 1100 | It reads from the end to the beginning, and the second half counts three times as much as the first. Your best goes in the first four bars | Direct entry starts 100 floors closer to your record |
-| Three Steps | 1200 | It dances in threes: bars 1, 4 and 7 sound at double strength, and the others at 25% | Bars 1, 4 and 7 of your sheet sound 50% stronger |
-| Page-Turner | 1250 | You write two pages, and the city turns the page every round. A phrase that is on both loses strength: split them up | At a concert, if your sheet doesn't please and another saved one does, your party switches by itself |
-| Farbank | 1400 | You write four bars, and the street replies with four. Low asks for a high reply, and high asks for a low one. The reply changes on every street | The rests on your sheet gain a voice, with +100% damage |
+| Hubbub | 700 | A phrase after a rest loses half its strength. Fill all eight bars | Each tower floor has 8 monsters instead of 10 |
+| Pane | 800 | Tomé, Bruna and Ícaro sound at 40% strength. Bring the ones who play high | Interrupting a boss attack skips the music to the strongest bar |
+| Wrongway | 900 | It reads from the end to the beginning, and the second half counts three times as much as the first. Your best goes in the first four bars | Direct entry starts 100 floors closer to your record |
+| Three Steps | 1000 | It dances in threes: bars 1, 4 and 7 sound at double strength, and the others at 25% | Bars 1, 4 and 7 of your sheet sound 50% stronger |
+| Page-Turner | 1050 | You write two pages, and the city turns the page every round. A phrase that is on both loses strength: split them up | At a concert, if your sheet doesn't please and another saved one does, your party switches by itself |
+| Farbank | 1200 | You write four bars, and the street replies with four. Low asks for a high reply, and high asks for a low one. The reply changes on every street | The rests on your sheet gain a voice, with +100% damage |
 
 <p align="center"><img src="imagens/en/road.webp" width="260" alt="The road map"> <img src="imagens/noite.webp" width="260" alt="A night in Pane: the trio plays, the glass audience listens and the clap button waits below"> <img src="imagens/virafolha.webp" width="260" alt="Page-Turner: the Front and Back tabs above the sheet"></p>
 
@@ -392,6 +406,7 @@ They are 24 objects lost in the tower. Each one changes a rule of the game, and 
 - On the shelf, the shadow of each missing piece says where it comes from. Tap it to see more.
 - Each try that finds nothing raises the chance of the next. Each boss counts once per climb.
 - Swapping is free, except in the middle of a fight with a boss or a guardian.
+- The colored seal is the card style the relic strengthens: in your pack, it counts as [one card](#cards) of it.
 - Every relic's page says what it goes well with. Three that help each other are worth far more than three on their own.
 - Nothing takes a relic away from you: not the Bell, not the furnace.
 
@@ -486,7 +501,7 @@ Three of the paths end in a **solo**, a strong effect that opens with 5 levels i
 
 **When to ring it.** When a boss won't fall anymore. After the second loss to the same boss, the fight shows how much of its life was left, the damage that brings it down and how much stronger the Bell makes your party. If no boss holds you back, the Bell also lights up after 20 minutes of fighting past your record. If you can't ring it right then, that's fine: from there on the climb's Echoes are worth more, up to ×5 after 1 hour and 20 minutes of fighting. The Bell screen shows how much it has earned.
 
-**Playing along earns more.** Every hit on the ring during the climb raises its Echoes, up to +15% with 200 hits. The Bell tab shows the count.
+**Cards earn Echoes.** Finishing the task of a style you awakened gives up to +15% Echoes per card. The Bell tab shows the total so far, and the cards screen shows what is left.
 
 **The old guard.** The party that rang the Bell comes back in blue and fights beside you until close to where it stopped, so retracing the way takes a few minutes.
 

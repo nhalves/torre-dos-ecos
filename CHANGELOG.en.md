@@ -4,6 +4,19 @@ What changed in each version of Belfry of Echoes, from newest to oldest. Your ga
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+## 9.2 · Play it your way
+Cards and relics now decide what a climb is like, and the best of the game arrives much sooner.
+
+- **Four cards of the same style** unlock one last effect: Maestro gives time back to the boss clock, On tour gets stronger with every skill, A thousand voices grows with every second of the fight, and Auction doubles your gold with every boss.
+- **Each style has a task that earns Echoes:** hitting the ring, using skills, letting your party fight alone or beating golden monsters. With four cards, the Bell gives up to 60% more. This replaces the 15% for ring hits.
+- **A relic counts as a card.** Each of the 24 has a style, with a seal on the shelf, and counts as a card of it.
+- **Awakened a style?** There is always at least one card of it on the table.
+- **The theater introduces itself on floor 240** instead of 510: one actor at a time, with a single question. The full cast arrives on 410.
+- **The six instruments** are between floors 230 and 350, and **your music** opens on 350 instead of 600.
+- **Concerts and the road** start 200 floors earlier: the first audience on 450, the first city on 700.
+- **Your progress carries on.** Instruments, phrases, concerts and cities you already have stay with you.
+- **Fix:** the bells' staff no longer covers the boss attack warning while your music is playing.
+
 ## 9.1 · Everything in its place
 Buttons, windows and settings reviewed one by one.
 

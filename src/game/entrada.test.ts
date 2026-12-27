@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { ANEL_ACERTOS, ANEL_ECOS_MAX, AUSENCIA_ANDARES_POR_HORA } from './config';
+import { AUSENCIA_ANDARES_POR_HORA, REFROES_PARA_DOMINAR, TAREFA_ECOS_POR_CARTA, TAREFA_META } from './config';
 import { VOZES } from './data/regente';
 import { tocarInimigo } from './combate';
 import { andarNaVolta } from './entrada';
 import { criarEstadoInicial } from './estado';
 import { aplicarGanhosOffline, calcularGanhosOffline } from './offline';
-import { bonusDoAnel, ecosAoPrestigiar, prestigiar } from './prestigio';
+import { ecosAoPrestigiar, prestigiar } from './prestigio';
+import { contaDaTarefa, ecosDasTarefas } from './refroes';
 import { desserializar, serializar } from './save';
 import { tick } from './tick';
-import type { GameState } from './types';
+import type { GameState, RefraoId } from './types';
 
 const H = 3600;
 const meio = () => 0.5;
@@ -60,27 +61,45 @@ describe('a subida de quem está fora', () => {
   });
 });
 
-describe('Ecos de quem acerta o anel', () => {
-  it('cada acerto conta, e o bônus tem teto', () => {
+describe('a tarefa de cada estilo', () => {
+  /** Subida com estas cartas, sem relíquia. */
+  const com = (meus: RefraoId[], refroes: Partial<GameState['refroes']> = {}, acertosNaSubida = 0): GameState => {
+    const s = depoisDoSino(205);
+    return { ...s, andarMax: 205, acertosNaSubida, refroes: { ...s.refroes, meus, ...refroes } };
+  };
+  it('cada estilo tem a sua conta', () => {
     const s = depoisDoSino(205);
     s.combate.espera = 0;
-    const t = tocarInimigo(s, meio, 'perfeito').estado;
-    expect(t.acertosNaSubida).toBe(1);
-    expect(tocarInimigo(s, meio).estado.acertosNaSubida).toBe(0);
-    expect(bonusDoAnel({ ...s, acertosNaSubida: ANEL_ACERTOS / 2 })).toBeCloseTo(ANEL_ECOS_MAX / 2);
-    expect(bonusDoAnel({ ...s, acertosNaSubida: 1e9 })).toBe(ANEL_ECOS_MAX);
+    expect(contaDaTarefa(tocarInimigo(s, meio, 'perfeito').estado, 'compasso')).toBe(1);
+    expect(contaDaTarefa(tocarInimigo(s, meio).estado, 'compasso')).toBe(0);
+    const quieto = tick(s, 60, meio).estado;
+    expect(contaDaTarefa(quieto, 'coro')).toBeGreaterThan(30);
+    expect(contaDaTarefa(com([], { solos: 7, dourados: 9 }), 'solo')).toBe(7);
+    expect(contaDaTarefa(com([], { solos: 7, dourados: 9 }), 'feira')).toBe(9);
+  });
+  it('só rende com o estilo desperto, cresce com as cartas e tem teto', () => {
+    const cheio = TAREFA_META.solo;
+    expect(ecosDasTarefas(com(['abertura'], { solos: cheio }))).toBe(0);
+    expect(ecosDasTarefas(com(['abertura', 'passaVez'], { solos: cheio }))).toBeCloseTo(2 * TAREFA_ECOS_POR_CARTA);
+    expect(ecosDasTarefas(com(['abertura', 'passaVez'], { solos: cheio / 2 }))).toBeCloseTo(TAREFA_ECOS_POR_CARTA);
+    const todas: RefraoId[] = ['abertura', 'passaVez', 'semEnsaio', 'palcoAceso', 'ecoNoPalco'];
+    expect(ecosDasTarefas(com(todas, { solos: 1e9 }))).toBeCloseTo(REFROES_PARA_DOMINAR * TAREFA_ECOS_POR_CARTA);
   });
   it('soma aos Ecos do Sino e recomeça com a subida', () => {
-    const s = { ...depoisDoSino(205), andarMax: 205 };
-    const sem = ecosAoPrestigiar(s);
-    const com = { ...s, acertosNaSubida: ANEL_ACERTOS };
-    expect(ecosAoPrestigiar(com)).toBeGreaterThan(sem * (1 + ANEL_ECOS_MAX) - 2);
-    expect(prestigiar(com, 0, [], meio).acertosNaSubida).toBe(0);
+    const cartas: RefraoId[] = ['bis', 'palmas'];
+    const sem = ecosAoPrestigiar(com(cartas));
+    const feita = com(cartas, { sossego: 50, dourados: 3, leilao: 2 }, TAREFA_META.compasso);
+    expect(ecosAoPrestigiar(feita)).toBeGreaterThan(sem * (1 + 2 * TAREFA_ECOS_POR_CARTA) - 2);
+    const depois = prestigiar(feita, 0, [], meio);
+    expect(depois.acertosNaSubida).toBe(0);
+    expect(depois.refroes).toMatchObject({ sossego: 0, dourados: 0, leilao: 0 });
   });
-  it('save sem a conta abre em zero', () => {
+  it('save sem as contas abre em zero', () => {
     const velho = JSON.parse(serializar(depoisDoSino(205)));
     delete velho.acertosNaSubida;
+    delete velho.refroes.sossego;
+    velho.refroes.dourados = 'x';
     const r = desserializar(JSON.stringify(velho));
-    expect(r.ok && r.estado.acertosNaSubida).toBe(0);
+    expect(r.ok && [r.estado.acertosNaSubida, r.estado.refroes.sossego, r.estado.refroes.dourados]).toEqual([0, 0, 0]);
   });
 });

@@ -1,4 +1,4 @@
-import { EXPOENTE_CUSTO_VILA, NIVEL_VILA_MAX, MANIA_A_CADA, MELHORIA_MAX, DOBRAS_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
+import { EXPOENTE_CUSTO_VILA, NIVEL_VILA_MAX, MANIA_A_CADA, MELHORIA_MAX, DOBRAS_MAX, NUM_MISSOES, FRASE_NIVEL_MAX, JANELA_VOLTAS_MAX, PAUTA_COMPASSOS, PAUTAS_GUARDADAS, AMIGOS_MAX, ANDAR_CONCERTOS, ANDAR_REGENTE, ANDARES_DUETO, CHAVES_INICIAIS, INSTRUMENTO_MAX, INTERVALO_REGENTE, MARE_FASE_S, MERCADOR_VOLTA_MAX_H, MELODIA_NOTAS, PORTA_ESPERA_S, PORTA_REFROES_MAX, REFROES_POR_SUBIDA, RELIQUIA_CONCHA, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA, SEMANA_HISTORICO, SEMANA_METAS, SINOS_MELODIA, TEMPO_FASE_S, VERSAO_SAVE, NOITES_POR_CIDADE, TRIO, TOADAS_NA_MESA } from './config';
 import { arrumarCanja } from './canja';
 import { TOADAS } from './data/toadas';
 import { arrumarToada } from './toadas';
@@ -248,6 +248,9 @@ function mesclar(padrao: unknown, fonte: unknown, chave: string): unknown {
   return padrao;
 }
 
+/** Onde ficava o primeiro concerto até a v35. */
+const CONCERTOS_ANTES = 650;
+
 /** Migrações entre versões de save. Cada função leva da versão N para N+1. */
 const MIGRACOES: Record<number, (s: Obj) => Obj> = {
   // v2 (jogo 2.0): som e nível de efeitos. Os campos novos ganham o valor padrão em `mesclar`.
@@ -342,7 +345,13 @@ const MIGRACOES: Record<number, (s: Obj) => Obj> = {
     // a missão de construir pedia dezenas de unidades: outra entra no lugar dela
     const missoes = Array.isArray(s.missoes) ? s.missoes.filter((m) => !(ehObjeto(m) && m.tipo === 'comprarConstrucao')) : s.missoes;
     return { ...s, missoes, construcoes: vila, fragmentos: (typeof s.fragmentos === 'number' ? s.fragmentos : 0) + troca };
+  },  // v36 (jogo 9.2): instrumentos, concertos e estrada ficam mais perto do começo. Os concertos já ouvidos descem com as plateias.
+  35: (s) => {
+    const musica = ehObjeto(s.musica) ? s.musica : {};
+    const concertos = Array.isArray(musica.concertos) ? musica.concertos.filter((a): a is number => typeof a === 'number' && a >= CONCERTOS_ANTES).map((a) => a - CONCERTOS_ANTES + ANDAR_CONCERTOS) : [];
+    return { ...s, musica: { ...musica, concertos } };
   },
+
 };
 
 /** Quantos fragmentos vale cada coisa que saiu na 9.0. */

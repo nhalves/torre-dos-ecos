@@ -132,6 +132,15 @@ describe('save da versão 1 no jogo 2.0', () => {
     expect(r.estado.estatisticas.expedicoes).toBe(0);
   });
 
+  it('v36: os concertos já ouvidos descem junto com as plateias', () => {
+    const v35 = JSON.parse(serializar(criarEstadoInicial(0)));
+    v35.versaoSave = 35;
+    v35.musica.concertos = [650, 700, 'x', 900, 300];
+    const r = desserializar(JSON.stringify(v35), 0);
+    expect(r.ok && r.estado.musica.concertos).toEqual([450, 500, 700]);
+    delete v35.musica;
+    expect(desserializar(JSON.stringify(v35), 0).ok).toBe(true);
+  });
   it('save da versão 34 troca as unidades da Vila por níveis e devolve em fragmentos o que saiu', () => {
     const v34 = JSON.parse(serializar(criarEstadoInicial(0)));
     Object.assign(v34, { versaoSave: 34, fragmentos: 10, ouro: 5, timbres: { rufar: 40, xote: 3, estragado: 'x' } });

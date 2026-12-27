@@ -1,5 +1,5 @@
 // Instrumentos: onde está cada um, como afinam e as perguntas que a luta faz sobre eles.
-import { ANDAR_INSTRUMENTOS, INSTRUMENTO_MAX, INTERVALO_REGENTE, ORGAO_MAX_NIVEL_S, ORGAO_MAX_S } from './config';
+import { ANDARES_INSTRUMENTOS, INSTRUMENTO_MAX, ORGAO_MAX_NIVEL_S, ORGAO_MAX_S } from './config';
 import { INSTRUMENTOS, type InstrumentoDef } from './data/instrumentos';
 import type { EventoJogo, GameState, HeroiId } from './types';
 
@@ -8,21 +8,16 @@ export const instrumento = (s: GameState, id: HeroiId): number => s.instrumentos
 
 /** O instrumento que o chefe deste andar guarda, ou null. */
 export function instrumentoDoAndar(andar: number): InstrumentoDef | null {
-  if (andar < ANDAR_INSTRUMENTOS || andar % INTERVALO_REGENTE !== 0) return null;
-  return INSTRUMENTOS[((andar - ANDAR_INSTRUMENTOS) / INTERVALO_REGENTE) % INSTRUMENTOS.length];
+  return INSTRUMENTOS[ANDARES_INSTRUMENTOS.indexOf(andar)] ?? null;
 }
 
 /** Andar em que cada um aparece pela primeira vez. */
-export const andarDoInstrumento = (id: HeroiId): number => ANDAR_INSTRUMENTOS + INTERVALO_REGENTE * INSTRUMENTOS.findIndex((i) => i.heroi === id);
+export const andarDoInstrumento = (id: HeroiId): number => ANDARES_INSTRUMENTOS[INSTRUMENTOS.findIndex((i) => i.heroi === id)];
 
 /** O próximo guardião acima deste andar que ainda tem o que dar. */
 export function proximoInstrumento(s: GameState): { andar: number; def: InstrumentoDef } | null {
-  for (let i = 0; i < INSTRUMENTOS.length; i++) {
-    const andar = Math.max(ANDAR_INSTRUMENTOS, Math.ceil(s.andarMax / INTERVALO_REGENTE) * INTERVALO_REGENTE) + i * INTERVALO_REGENTE;
-    const def = instrumentoDoAndar(andar);
-    if (def && instrumento(s, def.heroi) < INSTRUMENTO_MAX) return { andar, def };
-  }
-  return null;
+  const i = ANDARES_INSTRUMENTOS.findIndex((a, n) => a >= s.andarMax && instrumento(s, INSTRUMENTOS[n].heroi) < INSTRUMENTO_MAX);
+  return i < 0 ? null : { andar: ANDARES_INSTRUMENTOS[i], def: INSTRUMENTOS[i] };
 }
 
 /** O guardião caiu: o instrumento é do herói, ou afina um ponto. Cada andar vale uma vez por subida (rascunho mutável). */

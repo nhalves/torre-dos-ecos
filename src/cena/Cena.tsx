@@ -597,12 +597,12 @@ export function Cena() {
         c3.duplaAtaca([...e.par], classes(), 1.6);
         flutuarRef.current('Improviso', medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', COR_ESTILO.solo);
         flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, 'critico');
-      } else if (e.tipo === 'despertou') {
+      } else if (e.tipo === 'despertou' || e.tipo === 'dominou') {
         const c = centro();
         const { palco: q, esc: k, y0, w } = medidas.current;
         for (const id of grupo()) p.explosao(c3.heroi(id).x, c3.heroi(id).y - 30, COR_ESTILO[e.id], 16, 1.3);
         p.onda(w / 2, y0 + (q.chao - q.tamHeroi * 0.4) * k, w * 0.6, COR_ESTILO[e.id], 0.8);
-        flutuarRef.current(`${ESTILO_POR_ID[e.id].desperto} despertou`, w / 2, c.y, 'grito refrao', COR_ESTILO[e.id]);
+        flutuarRef.current(e.tipo === 'dominou' ? ESTILO_POR_ID[e.id].dominio : `${ESTILO_POR_ID[e.id].desperto} despertou`, w / 2, c.y, 'grito refrao', COR_ESTILO[e.id]);
       } else if (e.tipo === 'compasso') {
         const { tocando } = useJogo.getState().estado.musica;
         const casa = tocando[e.casa];

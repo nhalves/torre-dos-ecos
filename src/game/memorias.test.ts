@@ -74,6 +74,6 @@ describe('memórias', () => {
     s.cenas = ['voz'];
     expect(proximaCena(s, 10)).toBeNull();
     s.cenas = CENAS.map((c) => c.id);
-    expect(proximaCena(s, 500)).toBeNull();
+    expect(proximaCena(s, 230)).toBeNull();
   });
 });

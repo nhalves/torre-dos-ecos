@@ -1090,6 +1090,7 @@ body:has(.painel) .app .toasts {
 /* ---------- Golpe do chefe ---------- */
 .golpe {
   position: absolute;
+  z-index: 3; /* o aviso do golpe passa na frente da pauta dos sinos */
   left: 50%;
   top: calc(100% - 20px);
   width: min(340px, calc(100% - 24px));
@@ -1901,7 +1902,17 @@ body:has(.painel) .app .toasts {
 /* com a faixa da música embaixo, a cena encolhe: os sinos descem para não cobrir o placar */
 @media (min-height: 701px) {
   .app:not(.larga):has(.faixa-pauta) .sinos {
-    bottom: 8%;
+    bottom: 5%;
+    gap: 5px;
+  }
+
+  .app:not(.larga):has(.faixa-pauta) .sinos-linha {
+    gap: 5px;
+  }
+
+  .app:not(.larga):has(.faixa-pauta) .sino-solto {
+    width: 52px;
+    height: 52px;
   }
 }
 

@@ -24,7 +24,7 @@ import { ATALHOS } from '../../useAtalhos';
 import { AUTO } from '../TelaMochila';
 import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '9.1';
+export const VERSAO_JOGO = '9.2';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },

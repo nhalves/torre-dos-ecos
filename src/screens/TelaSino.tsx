@@ -4,15 +4,17 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Sino } from '../components/Sino';
 import { useFormato } from '../components/useFormato';
-import { ANDAR_PRESTIGIO, ANEL_ACERTOS, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
+import { ANDAR_PRESTIGIO, ECO_ALCANCE, ESPERA_MAX, NIVEIS_PARA_SOLO } from '../game/config';
 import { CAMINHOS, NO_POR_ID, NOS_ECO, type CaminhoDef } from '../game/data/arvore';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
+import { ESTILOS } from '../game/data/refroes';
 import { formatarGanho, formatarPercentual, formatarVezes, decimal } from '../game/format';
 import { multEcos } from '../game/multiplicadores';
 import { custoNo, ecosAcumulados, ecosGastos, efeitoNo, noNoMaximo, podeComprarNo, podeRefazer, travaDoNo, type Trava } from '../game/partitura';
 import { andarDaEntrada } from '../game/pauta';
 import { horaDoSino, type HoraDoSino } from '../game/horaDoSino';
-import { andarInicialRun, bonusDoAnel, ecosAoPrestigiar, forcaDoSino, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
+import { andarInicialRun, ecosAoPrestigiar, forcaDoSino, prestigioLiberado, proximoAndarComMaisEcos } from '../game/prestigio';
+import { ecosDasTarefas, ecosDoEstilo } from '../game/refroes';
 import { EntradaDesafios } from './Desafios';
 import { EntradaFundicao } from './Fundicao';
 import { EntradaToadas } from './Toadas';
@@ -96,7 +98,7 @@ export function TelaSino() {
       <div className="sino-pe">
         {temEcos && !estreando && <FichaNota id={escolhido} />}
         {hora && <LinhaDaHora hora={hora} />}
-        {liberado && <LinhaDoAnel />}
+        {liberado && <EcosDasCartas />}
         {liberado ? (
           <button className={`melhor ${hora && hora.fase !== 'boa' ? 'calmo' : 'pode'}`} onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
@@ -190,17 +192,18 @@ function LinhaDaHora({ hora }: { hora: HoraDoSino }) {
   );
 }
 
-/** Quanto os acertos no anel já somaram aos Ecos desta subida. */
-function LinhaDoAnel() {
-  const estado = useJogo((s) => s.estado);
-  const acertos = Math.min(ANEL_ACERTOS, estado.acertosNaSubida);
+/** Quanto as cartas da subida já somam aos Ecos. A conta de cada tarefa fica na janela das cartas. */
+function EcosDasCartas() {
+  const abrir = useJogo((s) => s.abrirPainel);
+  const agora = useJogo((s) => ecosDasTarefas(s.estado));
+  const inteiro = useJogo((s) => ESTILOS.reduce((t, e) => t + ecosDoEstilo(s.estado, e.id), 0));
+  if (inteiro === 0) return null;
   return (
-    <div className="sino-hora">
-      <Icone nome="alvo" tam={20} />
-      <div className="cresce">
-        Acertos no anel: +{formatarPercentual(bonusDoAnel(estado))} de Ecos ({acertos} de {ANEL_ACERTOS})
-      </div>
-    </div>
+    <button className="sino-cartas" onClick={() => abrir('refroes')}>
+      <Icone nome="carta" tam={20} />
+      <span className="cresce">{agora >= inteiro ? `As cartas somam ${formatarPercentual(agora)} de Ecos` : `As cartas somam ${formatarPercentual(agora)} de Ecos, e podem chegar a ${formatarPercentual(inteiro)}`}</span>
+      <Icone nome="direita" tam={18} />
+    </button>
   );
 }
 

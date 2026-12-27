@@ -54,7 +54,7 @@ describe('botão da novidade', () => {
   it('não persegue quem já passou longe', () => {
     expect(novidadeNaTela(em(400))).toBeNull();
     // a primeira carta da estrada também vira botão, até o grupo vencer uma noite
-    const carta = em(901);
+    const carta = em(701);
     for (const id of IDS_HEROIS) carta.instrumentos.niveis[id] = 1;
     carta.musica.daCidade = ['marcha'];
     expect(novidadeNaTela(carta)?.id).toBe('estrada');

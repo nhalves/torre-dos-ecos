@@ -21,7 +21,7 @@ export interface InstrumentoDef {
 const num = (v: number) => decimal(Math.round(v * 10) / 10);
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
-/** Na ordem dos andares: um a cada 50, e depois do sexto a volta recomeça. */
+/** Na ordem dos andares: em ANDARES_INSTRUMENTOS. */
 export const INSTRUMENTOS: InstrumentoDef[] = [
   {
     heroi: 'bruna',

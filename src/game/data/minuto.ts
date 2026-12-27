@@ -29,6 +29,18 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
     ],
   },
   {
+    id: 'concertos',
+    andar: 350,
+    titulo: 'Uma que eu não conheça',
+    falas: [
+      { quem: 'regente', texto: 'Posso pedir uma coisa? Passei anos ouvindo as mesmas músicas.' },
+      { quem: 'kira', texto: 'Eram as nossas.' },
+      { quem: 'regente', texto: 'Eram lindas. Mas eu queria uma que eu não soubesse como acaba.' },
+      { quem: 'lucia', texto: 'A gente nunca escreveu nada junto.' },
+      { quem: 'silencio', texto: 'Eu escuto. Se ficar ruim, eu aviso. Se ficar bom, vocês vão perceber.' },
+    ],
+  },
+  {
     id: 'pedido',
     andar: 370,
     titulo: 'A letra do pedido',
@@ -41,7 +53,7 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
   },
   {
     id: 'confissao',
-    andar: 410,
+    andar: 380,
     titulo: 'Quem pediu',
     falas: [
       { quem: 'regente', texto: 'Fui eu.' },
@@ -53,7 +65,7 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
   },
   {
     id: 'divida',
-    andar: 460,
+    andar: 390,
     titulo: 'O minuto que faltou',
     falas: [
       { quem: 'silencio', texto: 'Então posso ir embora?' },
@@ -64,7 +76,7 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
   },
   {
     id: 'combinado',
-    andar: 480,
+    andar: 410,
     titulo: 'O combinado',
     falas: [
       { quem: 'regente', texto: 'Um minuto inteiro. Nós sete, os seis do outro lado e ele. Ninguém toca, ninguém fala.' },
@@ -76,23 +88,11 @@ export const CENAS_DO_AVESSO: CenaDef[] = [
   },
 ];
 
-/** Depois que os seis instrumentos voltam: por que escrever música nova, e o que cada plateia deixou. */
+/** O que cada plateia deixou. */
 export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   {
-    id: 'concertos',
-    andar: 610,
-    titulo: 'Uma que eu não conheça',
-    falas: [
-      { quem: 'regente', texto: 'Posso pedir uma coisa? Passei anos ouvindo as mesmas músicas.' },
-      { quem: 'kira', texto: 'Eram as nossas.' },
-      { quem: 'regente', texto: 'Eram lindas. Mas eu queria uma que eu não soubesse como acaba.' },
-      { quem: 'lucia', texto: 'A gente nunca escreveu nada junto.' },
-      { quem: 'silencio', texto: 'Eu escuto. Se ficar ruim, eu aviso. Se ficar bom, vocês vão perceber.' },
-    ],
-  },
-  {
     id: 'madrugada',
-    andar: 650,
+    andar: 450,
     titulo: 'Dormiram no meio',
     falas: [
       { quem: 'bruna', texto: 'Metade da plateia dormiu antes do fim. Foi ruim assim?' },
@@ -103,7 +103,7 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   },
   {
     id: 'criancas',
-    andar: 700,
+    andar: 500,
     titulo: 'Agora outra',
     falas: [
       { quem: 'icaro', texto: 'Repeti um toque e fui vaiado. Por um menino de seis anos.' },
@@ -115,7 +115,7 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   },
   {
     id: 'sineiros',
-    andar: 750,
+    andar: 550,
     titulo: 'Do maior para o menor',
     falas: [
       { quem: 'tome', texto: 'Os sineiros subiram a pé até aqui. Carregando os sinos.' },
@@ -127,10 +127,10 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   },
   {
     id: 'companhia',
-    andar: 800,
+    andar: 600,
     titulo: 'Quarenta presentes',
     falas: [
-      { quem: 'bruna', texto: 'Vieram os quarenta. Subiram oitocentos andares marchando fora do passo.' },
+      { quem: 'bruna', texto: 'Vieram os quarenta. Subiram seiscentos andares marchando fora do passo.' },
       { quem: 'icaro', texto: 'Fora do passo? E você deixou?' },
       { quem: 'bruna', texto: 'Fui eu que ensinei. A gente marchava junto e nunca se ouvia. Agora cada um espera o outro bater.' },
       { quem: 'silencio', texto: 'O espaço entre dois tambores também marcha. Só não faz barulho.' },
@@ -138,7 +138,7 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   },
   {
     id: 'vizinhos',
-    andar: 850,
+    andar: 650,
     titulo: 'Reclamação por escrito',
     falas: [
       { quem: 'tome', texto: 'Entregaram uma carta. Três páginas contra o órgão, uma contra a trombeta.' },
@@ -149,7 +149,7 @@ export const CENAS_DOS_CONCERTOS: CenaDef[] = [
   },
   {
     id: 'cidade',
-    andar: 900,
+    andar: 700,
     titulo: 'Uma que ninguém conhecia',
     falas: [
       { quem: 'regente', texto: 'Desci hoje cedo para comprar pão. O padeiro estava assobiando a música de vocês. Errado.' },

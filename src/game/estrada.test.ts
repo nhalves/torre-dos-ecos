@@ -39,7 +39,7 @@ const vence = (s: GameState, n: Noite) => andarNoite(s, { ...n, aplauso: metaDaR
 
 describe('as cidades', () => {
   it('abrem com o recorde e só depois do concerto da praça', () => {
-    const s = naEstrada(999);
+    const s = naEstrada(799);
     expect(cidadeAberta(s, 'falatorio')).toBe(true);
     expect(cidadeAberta(s, 'vidraca')).toBe(false);
     s.estatisticas.andarMaxHistorico = andarDaCidade('vidraca');
@@ -120,7 +120,7 @@ describe('a noite', () => {
     const s = naEstrada();
     expect(comecarNoite(s, 'falatorio', 1, TRIO, [])).toBeNull();
     expect(comecarNoite(s, 'falatorio', 0, ['bruna', 'bruna', 'ravi'], [])).toBeNull();
-    expect(comecarNoite(naEstrada(700), 'falatorio', 0, TRIO, [])).toBeNull();
+    expect(comecarNoite(naEstrada(690), 'falatorio', 0, TRIO, [])).toBeNull();
   });
   it('vence rua a rua com uma ajuda em cada, e a quinta termina', () => {
     const s = naEstrada();
@@ -205,7 +205,7 @@ describe('o que volta para a torre', () => {
   });
   it('Vira-Folha troca para a pauta guardada que agrada a plateia, e só quando a atual não agrada', () => {
     const s = naEstrada(1400);
-    s.andarAtual = 650;
+    s.andarAtual = 450;
     s.combate.chefeTempoRestante = 60;
     const plateia = concertoAtual(s)!;
     const boa = adaptarPauta(s, musicaDoTrio(s, 'falatorio', TRIO), plateia);

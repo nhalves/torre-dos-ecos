@@ -15,14 +15,20 @@ import {
   REFRAO_PRECO_OURO,
   REFRAO_SUBIDA_MAX,
   REFRAO_SUBIDA_POR_ANDAR,
+  REFRAO_LEILAO_MAX,
+  REFRAO_LEILAO_MULT,
   REFROES_PARA_DESPERTAR,
+  REFROES_PARA_DOMINAR,
   RELIQUIA_SAPATO_MONSTROS,
+  TAREFA_ECOS_POR_CARTA,
+  TAREFA_META,
   SEMANA_DOURADO,
   SEMANA_MONSTROS,
 } from './config';
 import { temCostume } from './costumes';
 import { temCondicao } from './condicoes';
 import { ESTILOS, REFRAO_POR_ID, REFROES } from './data/refroes';
+import { RELIQUIA_POR_ID } from './data/reliquias';
 import { clonarEstado, refroesIniciais } from './estado';
 import { refroesDaTentativa } from './semana';
 import { naPorta } from './portas';
@@ -41,8 +47,26 @@ export function quantosDoEstilo(s: GameState, estilo: EstiloId): number {
   return s.refroes.meus.filter((id) => REFRAO_POR_ID[id].estilo === estilo).length;
 }
 
-/** Dois refrões do mesmo estilo acordam o efeito maior dele. */
-export const despertou = (s: GameState, estilo: EstiloId): boolean => quantosDoEstilo(s, estilo) >= REFROES_PARA_DESPERTAR;
+/** O grupo leva uma relíquia deste estilo. */
+export const reliquiaDoEstilo = (s: GameState, estilo: EstiloId): boolean => s.reliquias.usando.some((id) => RELIQUIA_POR_ID[id].estilo === estilo);
+
+/** Cartas do estilo, e mais uma se há relíquia dele na mochila. Sem carta nenhuma, a relíquia sozinha não conta. */
+export function forcaDoEstilo(s: GameState, estilo: EstiloId): number {
+  const cartas = quantosDoEstilo(s, estilo);
+  return cartas > 0 && reliquiaDoEstilo(s, estilo) ? cartas + 1 : cartas;
+}
+
+/** Com duas do mesmo estilo acorda o efeito maior dele. */
+export const despertou = (s: GameState, estilo: EstiloId): boolean => forcaDoEstilo(s, estilo) >= REFROES_PARA_DESPERTAR;
+
+/** Com quatro, a subida é dele. */
+export const domina = (s: GameState, estilo: EstiloId): boolean => forcaDoEstilo(s, estilo) >= REFROES_PARA_DOMINAR;
+
+/** O estilo desperto mais adiantado, que sempre tem uma carta na mesa, ou null. */
+function estiloDaSubida(s: GameState): EstiloId | null {
+  const melhor = ESTILOS.map((e) => ({ id: e.id, n: forcaDoEstilo(s, e.id) })).reduce((a, b) => (b.n > a.n ? b : a));
+  return melhor.n >= REFROES_PARA_DESPERTAR ? melhor.id : null;
+}
 
 // ---------- Quando chegam ----------
 
@@ -81,7 +105,7 @@ function disponiveis(s: GameState, fora: RefraoId[] = []): RefraoId[] {
 
 /**
  * Três cartas de pelo menos dois estilos. Estilo já começado nesta subida sai mais,
- * e a escolha automática sempre encontra uma do estilo preferido.
+ * a escolha automática sempre encontra uma do estilo preferido, e quem já despertou um estilo sempre pode seguir nele.
  */
 export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): RefraoId[] {
   // a primeira mesa da vida é sempre a mesma: três cartas que se entendem sem saber mais nada do jogo
@@ -92,8 +116,8 @@ export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): Re
   const estilo = (id: RefraoId) => REFRAO_POR_ID[id].estilo;
   while (r.length < 3) {
     let bolo = disponiveis(s, [...fora, ...r]);
-    const { sozinho } = s.refroes;
-    if (r.length === 0 && sozinho && bolo.some((id) => estilo(id) === sozinho)) bolo = bolo.filter((id) => estilo(id) === sozinho);
+    const certo = s.refroes.sozinho || estiloDaSubida(s);
+    if (r.length === 0 && certo && bolo.some((id) => estilo(id) === certo)) bolo = bolo.filter((id) => estilo(id) === certo);
     if (r.length === 2 && estilo(r[0]) === estilo(r[1])) bolo = bolo.filter((id) => estilo(id) !== estilo(r[0]));
     if (bolo.length === 0) break;
     const peso = (id: RefraoId) => (quantosDoEstilo(s, estilo(id)) > 0 ? PESO_ESTILO_COMECADO : 1);
@@ -128,10 +152,12 @@ function aprender(s: GameState, id: RefraoId, eventos: EventoJogo[]): void {
   const { refroes } = s;
   const { estilo } = REFRAO_POR_ID[id];
   const antes = despertou(s, estilo);
+  const dominava = domina(s, estilo);
   refroes.meus.push(id);
   refroes.oferta = [];
   if (!refroes.conhecidos.includes(id)) refroes.conhecidos.push(id);
   eventos.push({ tipo: 'refrao', id });
+  if (!dominava && domina(s, estilo)) eventos.push({ tipo: 'dominou', id: estilo });
   if (antes || !despertou(s, estilo)) return;
   if (!refroes.despertos.includes(estilo)) refroes.despertos.push(estilo);
   eventos.push({ tipo: 'despertou', id: estilo });
@@ -169,6 +195,25 @@ export function recomecarRefroes(s: GameState): void {
   s.refroes = { ...refroesIniciais(), recorde: s.metal.recorde, estreia: false, sozinho, conhecidos, despertos };
 }
 
+// ---------- A tarefa de cada estilo ----------
+
+/** Quanto da tarefa deste estilo já foi feito na subida (0 a 1). */
+export function tarefaFeita(s: GameState, estilo: EstiloId): number {
+  return Math.min(1, contaDaTarefa(s, estilo) / TAREFA_META[estilo]);
+}
+
+/** O número que aparece ao lado da meta. */
+export function contaDaTarefa(s: GameState, estilo: EstiloId): number {
+  const { solos, sossego, dourados } = s.refroes;
+  return Math.max(0, { compasso: s.acertosNaSubida, solo: solos, coro: sossego, feira: dourados }[estilo]);
+}
+
+/** Ecos a mais (0,5 = 50%) que este estilo dá com a tarefa inteira feita. Só os despertos contam. */
+export const ecosDoEstilo = (s: GameState, estilo: EstiloId): number => (despertou(s, estilo) ? TAREFA_ECOS_POR_CARTA * Math.min(REFROES_PARA_DOMINAR, quantosDoEstilo(s, estilo)) : 0);
+
+/** Ecos a mais no Sino pelas cartas da subida, conforme o que já foi feito de cada tarefa. */
+export const ecosDasTarefas = (s: GameState): number => ESTILOS.reduce((t, e) => t + ecosDoEstilo(s, e.id) * tarefaFeita(s, e.id), 0);
+
 // ---------- O que mudam na conta ----------
 
 export const monstrosPorAndar = (s: GameState): number => Math.ceil(multEmbalo(s) * (naPorta(s, 'torta') ? 2 : 1) * (andarDoSapato(s) ? RELIQUIA_SAPATO_MONSTROS : temRefrao(s, 'doisDegraus') ? REFRAO_MONSTROS_POR_ANDAR : temCondicao(s, 'degraus') ? SEMANA_MONSTROS : temCostume(s, 'falatorio') ? PREMIO_FALATORIO_MONSTROS : MONSTROS_POR_ANDAR));
@@ -177,9 +222,12 @@ export function chanceDourado(s: GameState): number {
   return (temRefrao(s, 'chuva') ? REFRAO_DOURADO_CHANCE : 0) + (despertou(s, 'feira') ? REFRAO_DOURADO_CHEIO : 0) + (temCondicao(s, 'feira') ? SEMANA_DOURADO : 0) + chanceDoVagalume(s);
 }
 
+/** Leilão: quantas vezes o ouro vale, conforme os chefes vencidos. */
+export const multLeilao = (s: GameState): number => (domina(s, 'feira') ? REFRAO_LEILAO_MULT ** Math.min(REFRAO_LEILAO_MAX, s.refroes.leilao) : 1);
+
 export function multOuroRefroes(s: GameState, chefe: boolean): number {
-  if (chefe) return temRefrao(s, 'caixinha') ? REFRAO_CAIXINHA_OURO : 1;
-  return (s.combate.dourado ? REFRAO_DOURADO_OURO : 1) * (temRefrao(s, 'precoAlto') ? REFRAO_PRECO_OURO : 1);
+  if (chefe) return multLeilao(s) * (temRefrao(s, 'caixinha') ? REFRAO_CAIXINHA_OURO : 1);
+  return multLeilao(s) * (s.combate.dourado ? REFRAO_DOURADO_OURO : 1) * (temRefrao(s, 'precoAlto') ? REFRAO_PRECO_OURO : 1);
 }
 
 export function multSemPausa(s: GameState): number {

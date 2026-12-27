@@ -4,6 +4,19 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 9.2 · A tu manera
+Las cartas y las reliquias ahora deciden cómo es la subida, y lo mejor del juego llega mucho antes.
+
+- **Cuatro cartas del mismo estilo** liberan un último efecto: Maestro devuelve tiempo al reloj del jefe, Gira se hace más fuerte con cada habilidad, Mil voces crece con cada segundo de pelea, y Subasta duplica el oro con cada jefe.
+- **Cada estilo tiene una tarea que rinde Ecos:** acertar en el anillo, usar habilidades, dejar que el grupo luche solo o derrotar dorados. Con cuatro cartas, la Campana rinde hasta un 60% más. Esto reemplaza el 15% por aciertos en el anillo.
+- **Una reliquia vale por una carta.** Cada una de las 24 tiene un estilo, con un sello en el estante, y cuenta como una carta suya.
+- **¿Despertaste un estilo?** Siempre viene al menos una carta suya a la mesa.
+- **El teatro se presenta en el piso 240,** y ya no en el 510: un actor a la vez, con una sola pregunta. El elenco entero llega en el 410.
+- **Los seis instrumentos** están entre los pisos 230 y 350, y **tu música** se abre en el 350, en lugar del 600.
+- **Los conciertos y el camino** empiezan 200 pisos antes: el primer público en el 450, la primera ciudad en el 700.
+- **Tu progreso sigue.** Los instrumentos, frases, conciertos y ciudades que ya tienes se quedan contigo.
+- **Arreglo:** la pauta de las campanas ya no tapa el aviso de golpe del jefe mientras suena tu música.
+
 ## 9.1 · Todo en su lugar
 Botones, ventanas y configuración revisados uno por uno.
 

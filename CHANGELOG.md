@@ -4,6 +4,19 @@ O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. 
 
 [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
 
+## 9.2 · Escolha o seu jeito
+As cartas e as relíquias agora decidem como é a subida, e o melhor do jogo chega bem mais cedo.
+
+- **Quatro cartas do mesmo estilo** liberam um último efeito: Maestro devolve tempo ao relógio do chefe, Turnê fica mais forte a cada habilidade, Mil vozes cresce a cada segundo de luta, e Leilão dobra o ouro a cada chefe.
+- **Cada estilo tem uma tarefa que rende Ecos:** acertar o anel, usar habilidades, deixar o grupo lutar sozinho ou derrotar dourados. Com quatro cartas, o Sino rende até 60% mais. Isso entrou no lugar dos 15% por acertos no anel.
+- **Relíquia vale carta.** Cada uma das 24 tem um estilo, com um selo na estante, e conta como uma carta dele.
+- **Despertou um estilo?** Sempre vem pelo menos uma carta dele na mesa.
+- **O teatro se apresenta no andar 240,** e não mais no 510: um ator por vez, com uma pergunta só. O elenco inteiro chega no 410.
+- **Os seis instrumentos** estão entre os andares 230 e 350, e a **sua música** abre no 350, no lugar do 600.
+- **Concertos e estrada** começam 200 andares antes: a primeira plateia no 450, a primeira cidade no 700.
+- **Seu progresso continua.** Instrumentos, frases, concertos e cidades que você já tem ficam com você.
+- **Conserto:** a pauta dos sinos não cobre mais o aviso de golpe do chefe quando a sua música está tocando.
+
 ## 9.1 · Tudo no lugar
 Botões, janelas e configurações revistos um por um.
 

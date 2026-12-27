@@ -1,20 +1,47 @@
 import { useEffect, useState } from 'react';
+import { FiguraReliquia } from './Reliquias';
 import { Icone } from '../components/Icone';
-import { REFROES_PARA_DESPERTAR } from '../game/config';
-import { ESTILOS, ESTILO_POR_ID, REFROES, REFRAO_POR_ID } from '../game/data/refroes';
-import { andaresDosRefroes, despertou, escolhasPendentes, quantosDoEstilo } from '../game/refroes';
-import type { EstiloId, RefraoId } from '../game/types';
+import { REFROES_PARA_DESPERTAR, REFROES_PARA_DOMINAR, TAREFA_ECOS_POR_CARTA } from '../game/config';
+import { ESTILOS, ESTILO_POR_ID, REFROES, REFRAO_POR_ID, type EstiloDef } from '../game/data/refroes';
+import { RELIQUIA_POR_ID } from '../game/data/reliquias';
+import { formatarPercentual, formatarTempo } from '../game/format';
+import { andaresDosRefroes, contaDaTarefa, despertou, domina, ecosDoEstilo, escolhasPendentes, forcaDoEstilo, quantosDoEstilo, tarefaFeita } from '../game/refroes';
+import type { EstiloId, GameState, RefraoId } from '../game/types';
 import { useJogo } from '../store/jogo';
 
 /** Tempo em que as cartas recém-chegadas ainda não aceitam toque: um toque duplo não escolhe a seguinte sem querer. */
 const CARTAS_CHEGANDO_MS = 450;
 
+/** O caminho do estilo em quatro notas: na segunda acorda o efeito maior, na quarta vem o último. */
+function Rumo({ tem, viria = tem }: { tem: number; viria?: number }) {
+  return (
+    <i aria-hidden="true">
+      {Array.from({ length: REFROES_PARA_DOMINAR }, (_, i) => (
+        <b key={i} className={`${i < tem ? 'tem' : i < viria ? 'viria' : ''} ${i + 1 === REFROES_PARA_DESPERTAR || i + 1 === REFROES_PARA_DOMINAR ? 'marco' : ''}`} />
+      ))}
+    </i>
+  );
+}
+
+/** Quantas cartas do estilo o grupo teria com mais esta, contando a relíquia. */
+const forcaCom = (s: GameState, id: RefraoId): number => forcaDoEstilo({ ...s, refroes: { ...s.refroes, meus: [...s.refroes.meus, id] } }, REFRAO_POR_ID[id].estilo);
+
 function Carta({ id, chegando, aoEscolher }: { id: RefraoId; chegando: boolean; aoEscolher: () => void }) {
   const estado = useJogo((s) => s.estado);
   const r = REFRAO_POR_ID[id];
   const estilo = ESTILO_POR_ID[r.estilo];
-  const ja = quantosDoEstilo(estado, r.estilo);
-  const com = Math.min(REFROES_PARA_DESPERTAR, ja + 1);
+  const ja = forcaDoEstilo(estado, r.estilo);
+  const com = Math.min(REFROES_PARA_DOMINAR, forcaCom(estado, id));
+  const rumo =
+    ja >= REFROES_PARA_DOMINAR
+      ? `${estilo.nome}: ${estilo.dominio} já é do grupo`
+      : com === REFROES_PARA_DOMINAR
+        ? `${estilo.nome}: libera ${estilo.dominio}`
+        : ja >= REFROES_PARA_DESPERTAR
+          ? `${estilo.nome}: ${com} de ${REFROES_PARA_DOMINAR} para ${estilo.dominio}`
+          : com >= REFROES_PARA_DESPERTAR
+            ? `${estilo.nome}: desperta ${estilo.desperto}`
+            : `${estilo.nome}: ${com} de ${REFROES_PARA_DESPERTAR} para ${estilo.desperto}`;
   return (
     <button className={`refrao-carta e-${r.estilo}`} disabled={chegando} onClick={aoEscolher}>
       <span className="refrao-selo">
@@ -24,15 +51,37 @@ function Carta({ id, chegando, aoEscolher }: { id: RefraoId; chegando: boolean; 
         <strong>{r.nome}</strong>
         <span>{r.efeito}</span>
         <span className="refrao-rumo">
-          <i aria-hidden="true">
-            {Array.from({ length: REFROES_PARA_DESPERTAR }, (_, i) => (
-              <b key={i} className={i < ja ? 'tem' : i < com ? 'viria' : ''} />
-            ))}
-          </i>
-          {ja >= REFROES_PARA_DESPERTAR ? `${estilo.nome}: ${estilo.desperto} já despertou` : com === REFROES_PARA_DESPERTAR ? `${estilo.nome}: desperta ${estilo.desperto}` : `${estilo.nome}: ${com} de ${REFROES_PARA_DESPERTAR} para ${estilo.desperto}`}
+          <Rumo tem={ja} viria={com} />
+          {rumo}
         </span>
       </span>
     </button>
+  );
+}
+
+/** A tarefa de um estilo desperto: o que fazer, quanto já foi e os Ecos que rende. */
+function TarefaDoEstilo({ id }: { id: EstiloId }) {
+  const estado = useJogo((s) => s.estado);
+  const { tarefa } = ESTILO_POR_ID[id];
+  const feita = tarefaFeita(estado, id);
+  const inteira = ecosDoEstilo(estado, id);
+  const conta = contaDaTarefa(estado, id);
+  return (
+    <div className={`tarefa e-${id}`}>
+      <Icone nome="eco" tam={20} />
+      <div className="cresce">
+        <span>
+          {tarefa} <small>{feita >= 1 ? 'Feito' : id === 'coro' ? `Já foram ${formatarTempo(Math.floor(conta))}` : `Já foram ${Math.floor(conta)}`}</small>
+        </span>
+        <i aria-hidden="true">
+          <b style={{ transform: `scaleX(${feita})` }} />
+        </i>
+      </div>
+      <strong>
+        +{formatarPercentual(inteira * feita)}
+        <small>{feita >= 1 ? 'de Ecos' : `de ${formatarPercentual(inteira)} de Ecos`}</small>
+      </strong>
+    </div>
   );
 }
 
@@ -94,6 +143,35 @@ function Pauta() {
   );
 }
 
+/** Onde a subida está neste estilo: o que já acordou, o que falta e a tarefa que rende Ecos. */
+function EstiloDaSubida({ estilo: e }: { estilo: EstiloDef }) {
+  const estado = useJogo((s) => s.estado);
+  const forca = forcaDoEstilo(estado, e.id);
+  const acordado = despertou(estado, e.id);
+  const reliquia = estado.reliquias.usando.find((id) => RELIQUIA_POR_ID[id].estilo === e.id);
+  return (
+    <div className={`e-${e.id} ${acordado ? 'acordado' : ''}`}>
+      <p className="refrao-rumo">
+        <Rumo tem={forca} /> {e.nome}
+      </p>
+      <p>
+        <strong>{e.desperto}</strong> {acordado ? e.efeito : `${forca} de ${REFROES_PARA_DESPERTAR} em ${e.nome}`}
+      </p>
+      {acordado && (
+        <p>
+          <strong>{e.dominio}</strong> {domina(estado, e.id) ? e.efeitoDominio : `${forca} de ${REFROES_PARA_DOMINAR} em ${e.nome}`}
+        </p>
+      )}
+      {reliquia && (
+        <p className="refrao-reliquia">
+          <FiguraReliquia id={reliquia} tam={34} /> {`${RELIQUIA_POR_ID[reliquia].nome} conta como uma carta.`}
+        </p>
+      )}
+      {acordado && <TarefaDoEstilo id={e.id} />}
+    </div>
+  );
+}
+
 function MinhaSubida() {
   const estado = useJogo((s) => s.estado);
   const { meus } = estado.refroes;
@@ -106,14 +184,9 @@ function MinhaSubida() {
       ) : (
         <>
           <div className="refrao-despertares">
-            {ESTILOS.filter((e) => quantosDoEstilo(estado, e.id) > 0).map((e) => {
-              const acordado = despertou(estado, e.id);
-              return (
-                <p key={e.id} className={`e-${e.id} ${acordado ? 'acordado' : ''}`}>
-                  <strong>{e.desperto}</strong> {acordado ? e.efeito : `${quantosDoEstilo(estado, e.id)} de ${REFROES_PARA_DESPERTAR} em ${e.nome}`}
-                </p>
-              );
-            })}
+            {ESTILOS.filter((e) => quantosDoEstilo(estado, e.id) > 0).map((e) => (
+              <EstiloDaSubida key={e.id} estilo={e} />
+            ))}
           </div>
           <ul className="refrao-lista">
             {meus.map((id) => (
@@ -174,6 +247,12 @@ function Cancioneiro() {
             <p className="refrao-desperto">
               <strong>Com duas, desperta {e.desperto}.</strong> {e.efeito}
             </p>
+            <p className="refrao-desperto">
+              <strong>Com quatro, vem {e.dominio}.</strong> {e.efeitoDominio}
+            </p>
+            <p className="refrao-desperto">
+              <strong>{e.tarefa}</strong> depois de despertar e o Sino rende até {formatarPercentual(TAREFA_ECOS_POR_CARTA)} mais Ecos por carta.
+            </p>
             <ul className="refrao-lista">
               {cartas.map((r) => {
                 const sabe = conhecidos.includes(r.id);
@@ -195,7 +274,7 @@ function Cancioneiro() {
 export function Refroes() {
   return (
     <>
-      <p>Cada carta muda uma regra até o próximo Sino. Duas do mesmo estilo despertam um efeito maior.</p>
+      <p>Cada carta muda uma regra até o próximo Sino. Duas do mesmo estilo despertam um efeito maior, e quatro liberam o último. Uma relíquia do mesmo estilo na mochila vale por uma carta.</p>
       <Oferta />
       <MinhaSubida />
       <Sozinho />

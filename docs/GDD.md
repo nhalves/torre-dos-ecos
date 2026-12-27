@@ -175,7 +175,10 @@ No código elas ainda se chamam refrões.
 - Quatro escolhas por subida (cinco, com a melhoria de Bronze), cada uma entre três cartas de pelo menos dois estilos. Valem até o próximo Sino. A luta não para: a oferta espera na mesa.
 - **Quando chegam:** na primeira vez, nos andares 18, 28, 38 e 50. A primeira mesa de todas é sempre Uníssono, Chuva de ouro e Dois tempos. Nas subidas seguintes, a 10%, 30%, 50% e 75% do recorde (contado como 40 no mínimo).
 - Trocar as três cartas: uma vez por subida. Estilo já começado sai mais.
-- Duas do mesmo estilo despertam o efeito maior dele.
+- Duas do mesmo estilo despertam o efeito maior dele. Quatro liberam o último: **Maestro** (cada acerto no anel devolve 1,2 s ao relógio do chefe), **Turnê** (contra um chefe, cada habilidade dá +20% de dano até o fim da luta, até 400%), **Mil vozes** (contra um chefe, +5% de dano por segundo, até 400%) e **Leilão** (cada chefe vencido dobra o ouro da subida, até 8 vezes; perder desfaz um passo).
+- **Relíquia conta como carta:** cada relíquia tem um estilo. Na mochila, vale por uma carta dele, desde que a subida já tenha ao menos uma. Duas do mesmo estilo não somam.
+- Com um estilo desperto, uma das três cartas da mesa é sempre dele, enquanto houver.
+- **Tarefa do estilo:** 200 acertos no anel (Compasso), 150 habilidades (Solo), 10 min sem tocar no inimigo (Coro) ou 150 dourados (Feira). Com o estilo desperto, a tarefa inteira dá +15% de Ecos por carta dele, até quatro, e em parte dá em parte (`TAREFA_META`, `TAREFA_ECOS_POR_CARTA`).
 - Escolha automática: a pessoa marca um estilo, e uma carta dele vem sempre que ainda houver.
 - Sem a velha guarda, a Velha guarda fiel não sai. No desafio do silêncio, não saem as cartas de habilidade.
 
@@ -239,34 +242,34 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | Sossego | Poço das vozes | Sem as regras do Avesso; chefes +10 s; monstros pagam metade | 600 fragmentos |
 
 ### 6.8 Guardiões e instrumentos
-- Do andar 350 em diante, um guardião a cada 50 andares. Depois do sexto, a volta recomeça no 650.
+- Seis guardiões, nos andares 230, 260, 280, 310, 330 e 350 (`ANDARES_INSTRUMENTOS`).
 - A primeira vitória dá o instrumento ao herói; cada outra vitória, uma por andar e por subida, afina um ponto, até 5. O instrumento não se perde em nenhum recomeço.
 - A Regente aparece no 150, 200, 250 e 300. Quem ainda não juntou as seis vozes a reencontra na próxima subida.
 
 | Andar | Guardião | Golpe | Instrumento | Efeito |
 |---|---|---|---|---|
-| 350 | Tambor-Mor | Relógio em dobro por 6 s | Bruna, Caixa de guerra | Rufar +0,8 por ponto; volta na hora se um chefe cai com ele tocando |
-| 400 | O Luthier | Zera a sequência e as habilidades ativas | Ravi, Harpa inteira | Acerto no anel adianta as habilidades em 0,4 s + 0,2 s por ponto; crítico da Nota certeira +0,5 por ponto |
-| 450 | Dama de Vidro | Por 4 s o dano contínuo do grupo não fere | Lúcia, Harmônica de vidro | No Estilhaço, a vida do chefe racha a 2/3 e a 1/3: cada vez, 6% + 3% por ponto e 4 s atordoado |
-| 500 | Organista Surdo | Recupera 1,5% da vida por segundo, por 8 s | Tomé, Órgão de tubos | O tempo que sobra em um chefe passa para o próximo, até 6 s + 4 s por ponto |
-| 550 | Galo de Bronze | Por 8 s, grupo -40% e anel escondido | Ícaro, Trombeta da alvorada | Alvorada +80% por ponto; meia recarga se derrubar um chefe |
-| 600 | Macaco de Corda | Leva 15% do ouro | Kira, Realejo | Dedo leve +10 por ponto; usado em um chefe, dobra o prêmio da porta |
+| 230 | Tambor-Mor | Relógio em dobro por 6 s | Bruna, Caixa de guerra | Rufar +0,8 por ponto; volta na hora se um chefe cai com ele tocando |
+| 260 | O Luthier | Zera a sequência e as habilidades ativas | Ravi, Harpa inteira | Acerto no anel adianta as habilidades em 0,4 s + 0,2 s por ponto; crítico da Nota certeira +0,5 por ponto |
+| 280 | Dama de Vidro | Por 4 s o dano contínuo do grupo não fere | Lúcia, Harmônica de vidro | No Estilhaço, a vida do chefe racha a 2/3 e a 1/3: cada vez, 6% + 3% por ponto e 4 s atordoado |
+| 310 | Organista Surdo | Recupera 1,5% da vida por segundo, por 8 s | Tomé, Órgão de tubos | O tempo que sobra em um chefe passa para o próximo, até 6 s + 4 s por ponto |
+| 330 | Galo de Bronze | Por 8 s, grupo -40% e anel escondido | Ícaro, Trombeta da alvorada | Alvorada +80% por ponto; meia recarga se derrubar um chefe |
+| 350 | Macaco de Corda | Leva 15% do ouro | Kira, Realejo | Dedo leve +10 por ponto; usado em um chefe, dobra o prêmio da porta |
 
 ### 6.9 Reflexos e o minuto de silêncio
 - Só para quem já viu o final da Regente: antes dele, esses andares têm os chefes comuns do Avesso. Os dados estão em [`reflexos.ts`](../src/game/data/reflexos.ts) e [`minuto.ts`](../src/game/data/minuto.ts).
-- **Conversas no Avesso:** seis, em ordem, uma por chefe vencido, a partir dos andares 310, 330, 370, 410, 460 e 480.
-- **Reflexos:** chefes dos andares 320 (Bruna), 340 (Ravi), 360 (Lúcia), 380 (Tomé), 420 (Ícaro) e 440 (Kira). Cada um alterna um golpe comum e um que **pede silêncio**, a começar por este.
+- **Conversas no Avesso:** sete, em ordem, uma por chefe vencido, a partir dos andares 310, 330, 350, 370, 380, 390 e 410.
+- **Reflexos:** chefes dos andares 320 (Bruna), 340 (Ravi), 360 (Lúcia), 380 (Tomé), 400 (Ícaro) e 430 (Kira). Cada um alterna um golpe comum e um que **pede silêncio**, a começar por este.
 - **Golpe que pede silêncio:** toque, acerto no anel ou habilidade usada por quem joga fazem o golpe sair na hora. Os primeiros 0,7 s perdoam, para quem já estava tocando. Sem barulho, ele falha e o chefe fica atordoado como em qualquer interrupção. As habilidades automáticas e o grupo esperam sozinhos.
 - **Reflexo vencido:** permanente. 5 s depois de cada habilidade do herói, repete com 40% da força. A repetição não começa dueto, não conta como solo, não é copiada e não gasta relógio.
-- **O minuto:** com as seis conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
+- **O minuto:** com as sete conversas e os seis reflexos, 60 s sem tocar em nada. Um barulho pausa a contagem por 2,2 s, sem zerar. Prêmio permanente: o primeiro golpe de cada chefe falha sozinho, e +4 h no limite de ganhos com o jogo fechado.
 
 ### 6.9.1 O pessoal do teatro
-- **Quando:** chefes do andar 510 ao 1300, menos os múltiplos de 50, e só os que nunca foram vencidos. Fora de câmaras, desafios e torre da semana. Regras em [`teatro.ts`](../src/game/teatro.ts), textos em [`data/teatro.ts`](../src/game/data/teatro.ts).
+- **Quando:** os três se apresentam um por vez, nos andares 240, 270 e 290, com uma pergunta só. Tomam conta dos chefes do andar 410 ao 1300, menos os múltiplos de 50, e só os que nunca foram vencidos. Fora de câmaras, desafios e torre da semana. Regras em [`teatro.ts`](../src/game/teatro.ts), textos em [`data/teatro.ts`](../src/game/data/teatro.ts).
 - **Quem:** em rodízio, Dona Réplica (acertar o anel 3 vezes), O Lanterninha (3 s sem tocar em nada) e O Ponto (usar a habilidade do herói chamado, que recarrega na hora).
-- **Quantas perguntas:** 2, todas da figura; 3 a partir do andar 800 e 4 a partir do 1100, misturadas. A vida do chefe é 3 vezes a de um comum e para em cada marca até a resposta.
+- **Quantas perguntas:** 1 na apresentação e 2 a partir do 410, todas da figura; 3 a partir do andar 800 e 4 a partir do 1100, misturadas. A vida do chefe é 3 vezes a de um comum (1,5 na apresentação) e para em cada marca até a resposta.
 - **Erro:** custa 2 s do relógio. **Sem resposta:** o grupo responde sozinho em 9 s. Cada derrota no mesmo andar tira 2 s dessa espera (mínimo 3 s) e 0,7 da vida extra.
 - **De cor:** todas respondidas sem erro e sem ajuda. Metade dos monstros até o próximo chefe.
-- **Conversas:** doze, em ordem, entre os andares 510 e 1160, só ao vencer um chefe novo.
+- **Conversas:** doze, em ordem, entre os andares 240 e 960, só ao vencer um chefe novo. As três primeiras não esperam o final da Regente.
 
 ### 6.9.2 A vizinhança do Dia Seguinte
 - **Quando:** chefes acima do andar 1300, com as mesmas condições e contas do pessoal do teatro e sempre 4 perguntas misturadas. Textos em [`data/manha.ts`](../src/game/data/manha.ts).
@@ -276,7 +279,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 - **Conversas:** dez, em ordem, entre os andares 1310 e 1660, antes das do teatro que ainda faltarem.
 
 ### 6.10 A pauta e os concertos
-- **Abre** com os seis instrumentos recuperados (andar 600). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
+- **Abre** com os seis instrumentos recuperados (andar 350). Não toca nas câmaras nem na torre da semana. Regras em [`pauta.ts`](../src/game/pauta.ts), frases em [`frases.ts`](../src/game/data/frases.ts), plateias em [`plateias.ts`](../src/game/data/plateias.ts).
 - **Pauta:** 8 compassos de 3 s, 25% mais rápidos contra chefes. Cada um tem uma frase ou uma pausa. São 3 pautas guardadas, ou a que o grupo escreve sozinho, que é o padrão. Uma mudança vale a partir da volta seguinte.
 - **Pausa:** dobra a frase seguinte. **Repetição:** a frase que aparece mais de uma vez vale metade. **Afinação:** cada ponto soma 25% da força, até 5. Quem está em viagem não toca.
 
@@ -285,7 +288,7 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | Tomé | Amém curto | Vem com a pauta | O relógio do chefe anda na metade da velocidade. O grupo causa +200% de dano. | Com 2 pausas na pauta, o relógio para de vez. |
 | Tomé | Oração baixa | A madrugada | +400% de dano para cada pausa da pauta. | Quanto mais silêncio em volta, melhor. Vale até quatro pausas. |
 | Tomé | Procissão | A cidade | +130% de dano para cada compasso desde a última frase de Tomé, contando o dela. | Quando é a única dele na pauta, conta a volta inteira: oito. |
-| Tomé | Nave vazia | Andar 1150 | +550% de dano do grupo. | Com uma pausa antes e outra depois, dobra mais uma vez. |
+| Tomé | Nave vazia | Andar 950 | +550% de dano do grupo. | Com uma pausa antes e outra depois, dobra mais uma vez. |
 | Bruna | Marcha torta | Vem com a pauta | +700% de dano do grupo. | Depois de uma pausa vale o triplo, e não o dobro. |
 | Bruna | Passo dobrado | As crianças | +250% de dano para cada compasso seguido sem pausa até ela, contando o dela. | No fim de uma sequência longa. Conta até 6 compassos, e uma pausa zera a conta. |
 | Bruna | Rufo | A companhia de Bruna | +200% de dano do grupo. A frase seguinte soa 60% mais forte. | Antes da frase mais forte, quando não sobra lugar para uma pausa. |
@@ -293,39 +296,39 @@ Quando um chefe resiste, o grupo desce um andar e junta ouro. Ele tenta de novo 
 | Ícaro | Alvorada baixa | Vem com a pauta | As habilidades recarregam 2,5 vezes mais depressa. O grupo causa +200% de dano. | No último compasso, a pressa das habilidades dobra. |
 | Ícaro | Toque de reunir | Os sineiros | +160% de dano para cada herói diferente na pauta. | Com os seis na música, em qualquer compasso. |
 | Ícaro | Degrau | A cidade | +600% de dano do grupo. | Dobra entre um instrumento mais grave, antes, e um mais agudo, depois. |
-| Ícaro | Retreta | Andar 1050 | +140% de dano para cada compasso já tocado na volta, contando o dela. | Quanto mais perto do último compasso, melhor. |
+| Ícaro | Retreta | Andar 850 | +140% de dano para cada compasso já tocado na volta, contando o dela. | Quanto mais perto do último compasso, melhor. |
 | Ravi | Assobio longo | Vem com a pauta | +600% de dano do grupo. | Dobra com outra frase de Ravi do lado oposto, quatro compassos depois. |
 | Ravi | Refrão da janela | A madrugada | +300% de dano, e mais +120% a cada volta da mesma música, até 5 voltas. | Em uma pauta que você não pretende mudar. |
-| Ravi | Cantiga de roda | Andar 1000 | +600% de dano do grupo. | Dobra se o primeiro e o último compasso forem do mesmo herói. |
+| Ravi | Cantiga de roda | Andar 800 | +600% de dano do grupo. | Dobra se o primeiro e o último compasso forem do mesmo herói. |
 | Ravi | Moda a dois | Os vizinhos de baixo | +550% de dano do grupo. | Dobra ao lado de uma frase de Lúcia, antes ou depois. |
 | Kira | Troco errado | Vem com a pauta | Cada monstro paga 2 vezes o ouro. O grupo leva metade do dano a mais da frase anterior. | Logo depois da frase mais forte da pauta. |
 | Kira | Dedo no trinco | As crianças | +800% de dano. Um golpe que o chefe anunciar enquanto ela soa é cortado na hora. | Contra quem bate muito. Não faz barulho nem quando o golpe pede silêncio. |
-| Kira | Bolso fundo | Andar 1100 | Cada monstro paga +50% de ouro neste compasso e nos dois seguintes. O grupo causa +200% de dano. | Perto do Troco errado: os dois somam. |
-| Kira | Porta dos fundos | Andar 950 | +600% de dano do grupo. | Logo depois de uma pausa: a frase que vier em seguida também ganha a força dela. |
+| Kira | Bolso fundo | Andar 900 | Cada monstro paga +50% de ouro neste compasso e nos dois seguintes. O grupo causa +200% de dano. | Perto do Troco errado: os dois somam. |
+| Kira | Porta dos fundos | Andar 750 | +600% de dano do grupo. | Logo depois de uma pausa: a frase que vier em seguida também ganha a força dela. |
 | Lúcia | Meia nota | Vem com a pauta | O relógio do chefe anda 2 vezes mais devagar. O grupo causa +200% de dano. | No último compasso, ela continua soando no primeiro da volta seguinte. |
 | Lúcia | Vidro fino | Os sineiros | +300% de dano neste compasso e nos dois seguintes. | Antes de uma pausa: a nota continua soando dentro dela. |
 | Lúcia | Água corrente | Os vizinhos de baixo | +500% de dano do grupo. | Dobra em uma pauta sem nenhuma pausa. |
-| Lúcia | Tinido | Andar 1200 | +500% de dano do grupo. Com ela na pauta, frase repetida perde menos força: fica com 70%, e não com a metade. | Em uma pauta que repete as suas favoritas. |
+| Lúcia | Tinido | Andar 1000 | +500% de dano do grupo. Com ela na pauta, frase repetida perde menos força: fica com 70%, e não com a metade. | Em uma pauta que repete as suas favoritas. |
 
-- **Concertos:** a cada 50 andares, do 650 em diante. A barra é de aplauso. Fora do pedido, ela cresce 8 vezes mais devagar.
+- **Concertos:** a cada 50 andares, do 450 em diante. A barra é de aplauso. Fora do pedido, ela cresce 8 vezes mais devagar.
 
 | Andar | Plateia | Pedido | Ensina |
 |---|---|---|---|
-| 650 | A madrugada | Duas pausas ou mais, e nenhum tambor no último compasso | Oração baixa, Refrão da janela |
-| 700 | As crianças | Nenhuma frase repetida e no máximo uma pausa | Passo dobrado, Dedo no trinco |
-| 750 | Os sineiros | Três heróis seguidos, do grave ao agudo (Tomé, Bruna, Ícaro, Ravi, Kira, Lúcia) | Toque de reunir, Vidro fino |
-| 800 | A companhia de Bruna | Três tambores ou mais, nunca dois seguidos | Rufo, Bumbo da frente |
-| 850 | Os vizinhos de baixo | Sem trombeta e sem órgão | Moda a dois, Água corrente |
-| 900 | A cidade | Os seis heróis na mesma música, e uma pausa | Procissão, Degrau |
+| 450 | A madrugada | Duas pausas ou mais, e nenhum tambor no último compasso | Oração baixa, Refrão da janela |
+| 500 | As crianças | Nenhuma frase repetida e no máximo uma pausa | Passo dobrado, Dedo no trinco |
+| 550 | Os sineiros | Três heróis seguidos, do grave ao agudo (Tomé, Bruna, Ícaro, Ravi, Kira, Lúcia) | Toque de reunir, Vidro fino |
+| 600 | A companhia de Bruna | Três tambores ou mais, nunca dois seguidos | Rufo, Bumbo da frente |
+| 650 | Os vizinhos de baixo | Sem trombeta e sem órgão | Moda a dois, Água corrente |
+| 700 | A cidade | Os seis heróis na mesma música, e uma pausa | Procissão, Degrau |
 
-- **Uma frase por vez:** a primeira vitória ensina a primeira frase da linha. A segunda chega no primeiro chefe vencido a partir do 670, 720, 770, 820, 880 e 920, na ordem das plateias, com o grupo na frente da subida (`ANDARES_SEGUNDA_FRASE`).
-- **Duplas:** do 950 em diante, duas plateias por concerto, com o primeiro pedido de cada uma. São 13, e depois recomeçam. 950: a madrugada e os vizinhos; 1000: as crianças e os sineiros; 1050: a madrugada e a companhia; 1100: os sineiros e a cidade; 1150: a companhia e os vizinhos; 1200: a madrugada e as crianças; 1250: os sineiros e os vizinhos; 1300: a madrugada e a cidade; 1350: a companhia e as crianças; 1400: a madrugada e os sineiros; 1450: as crianças e os vizinhos; 1500: a companhia e os sineiros; 1550: as crianças e a cidade.
-- **O final da turnê:** na primeira vitória do 900 a praça toca a pauta que venceu. Ela passa a tocar na Vila fora dos chefes, e cada bis afina duas frases em vez de uma. Vencer a cidade de novo troca a música.
+- **Uma frase por vez:** a primeira vitória ensina a primeira frase da linha. A segunda chega no primeiro chefe vencido a partir do 470, 520, 570, 620, 680 e 720, na ordem das plateias, com o grupo na frente da subida (`ANDARES_SEGUNDA_FRASE`).
+- **Duplas:** do 750 em diante, duas plateias por concerto, com o primeiro pedido de cada uma. São 13, e depois recomeçam. 750: a madrugada e os vizinhos; 800: as crianças e os sineiros; 850: a madrugada e a companhia; 900: os sineiros e a cidade; 950: a companhia e os vizinhos; 1000: a madrugada e as crianças; 1050: os sineiros e os vizinhos; 1100: a madrugada e a cidade; 1150: a companhia e as crianças; 1200: a madrugada e os sineiros; 1250: as crianças e os vizinhos; 1300: a companhia e os sineiros; 1350: as crianças e a cidade.
+- **O final da turnê:** na primeira vitória do 700 a praça toca a pauta que venceu. Ela passa a tocar na Vila fora dos chefes, e cada bis afina duas frases em vez de uma. Vencer a cidade de novo troca a música.
 - Vencer de novo afina um ponto da frase mais desafinada da pauta. **Adaptar** muda o mínimo da pauta para atender o pedido, e dá para desfazer.
-- **Conversas:** sete, em ordem, a partir dos andares 610, 650, 700, 750, 800, 850 e 900, depois das do Avesso.
+- **Conversas:** seis, em ordem, a partir dos andares 450, 500, 550, 600, 650 e 700, depois das do Avesso.
 
 ### 6.11 A estrada
-- Abre com a final da turnê vencida e recorde 900. Cada cidade abre no seu recorde: Falatório 900, Vidraça 1000, Contramão 1100, Três Passos 1200, Vira-Folha 1250 e Outra Margem 1400. Uma cidade com noite vencida fica aberta em qualquer recorde.
+- Abre com a final da turnê vencida e recorde 700. Cada cidade abre no seu recorde: Falatório 700, Vidraça 800, Contramão 900, Três Passos 1000, Vira-Folha 1050 e Outra Margem 1200. Uma cidade com noite vencida fica aberta em qualquer recorde.
 - A pessoa escolhe **três heróis** e escreve a música só com as frases deles: oito compassos, 16 em Vira-Folha e quatro em Outra Margem. Os três não lutam na torre até a noite acabar; ela continua por trás.
 - **O que viaja:** as frases, todas no nível 1. Nível, ouro, equipamento e afinação ficam. Cada herói promovido dá +10% de aplauso, e cada relíquia em uso, +3%.
 - **Como cada cidade escuta:**
@@ -492,7 +495,7 @@ Nada do grupo de verdade entra na tentativa, e nada dela sai além do melhor and
 
 - O solo abre com 5 níveis no caminho, e só um soa por vez (dois, com a melhoria de Bronze). Refazer a partitura devolve todos os Ecos, uma vez por subida.
 
-- **Anel:** cada acerto no anel durante a subida soma aos Ecos dela, até +15% com 200 acertos. A conta recomeça a cada badalada.
+- **Cartas:** as tarefas dos estilos despertos somam aos Ecos da subida (seção 6.5). A conta recomeça a cada badalada.
 - **Espera:** depois da boa hora, os Ecos da subida são multiplicados por `1 + 3 × horas de luta`, até ×5 (80 minutos). Fica em ×1 na primeira subida, na primeira depois de refundir e nos desafios. Só o tempo de luta conta, como na boa hora.
 - **Boa hora:** o jogo recomenda o toque 20 minutos de luta depois de a subida passar do recorde que valia quando ela começou. Se esse recorde é menor que 30 (primeira subida, ou a primeira depois de refundir), a boa hora vem ao vencer o chefe do andar 30. Perder duas vezes para o mesmo chefe, acima do recorde, também é boa hora: a luta mostra quanto faltou e o ganho de tocar. Um aviso aparece nessa hora e outro quando a espera enche, a aba Sino acende e o Diário conta o toque. Em desafio não há aviso.
 

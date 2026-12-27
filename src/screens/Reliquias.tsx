@@ -4,6 +4,7 @@ import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_RELIQUIAS, RELIQUIA_APITO_DANO, RELIQUIA_APITO_MAX, RELIQUIA_BAQUETA_TOQUES, RELIQUIA_MALA_DANO, RELIQUIA_TERCO_MAX_S, RELIQUIAS_NA_MOCHILA } from '../game/config';
+import { ESTILO_POR_ID } from '../game/data/refroes';
 import { LUGAR_POR_ID, RELIQUIA_POR_ID, RELIQUIAS, type LugarId } from '../game/data/reliquias';
 import { formatarTempo } from '../game/format';
 import { chanceDaReliquia, podeTrocarReliquias, reliquiasAbertas } from '../game/reliquias';
@@ -12,6 +13,16 @@ import { useJogo } from '../store/jogo';
 
 export function FiguraReliquia({ id, tam, sombra = false }: { id: ReliquiaId; tam: number; sombra?: boolean }) {
   return <img className={`figura-reliquia ${sombra ? 'sombra' : ''}`} src={arte(`reliquia-${id}`)} width={tam} height={tam} alt="" draggable={false} />;
+}
+
+/** O estilo de carta que a relíquia reforça. */
+function EstiloDaReliquia({ id }: { id: ReliquiaId }) {
+  const e = ESTILO_POR_ID[RELIQUIA_POR_ID[id].estilo];
+  return (
+    <p className={`reliquia-estilo e-${e.id}`}>
+      <Icone nome={e.icone} tam={20} /> {`Na mochila, vale por uma carta de ${e.nome}.`}
+    </p>
+  );
 }
 
 /** As três que o grupo leva, com as vagas vazias à mostra. */
@@ -83,7 +94,7 @@ function Estante({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () =
   const olhar = useJogo((s) => s.olharReliquia);
   return (
     <Painel titulo="Relíquias" aoFechar={aoFechar} aoVoltar={aoVoltar} classe="painel-reliquias">
-      <p>{abertas ? 'Cada objeto muda uma regra do jogo. O grupo leva três por vez, e a coleção não se perde nem no Sino nem na fornalha.' : `Os chefes começam a deixar relíquias no andar ${ANDAR_RELIQUIAS}.`}</p>
+      <p>{abertas ? 'Cada objeto muda uma regra do jogo. O grupo leva três por vez, e cada uma também vale por uma carta do estilo dela. A coleção não se perde nem no Sino nem na fornalha.' : `Os chefes começam a deixar relíquias no andar ${ANDAR_RELIQUIAS}.`}</p>
       <div className="levando" role="group" aria-label="O grupo leva">
         <Vagas tam={84} aoTocar={olhar} />
       </div>
@@ -103,6 +114,11 @@ function Estante({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () =
                   return (
                     <button key={id} className={`peca-estante ${tem ? '' : 'falta'} ${usando.includes(id) ? 'levada' : ''}`} aria-label={tem ? `${r.nome}${usando.includes(id) ? ', o grupo leva' : ''}` : `Ainda não achada. ${LUGAR_POR_ID[r.lugar].nome}`} onClick={() => olhar(id)}>
                       <FiguraReliquia id={id} tam={64} sombra={!tem} />
+                      {tem && (
+                        <i className={`selo-estilo e-${r.estilo}`}>
+                          <Icone nome={ESTILO_POR_ID[r.estilo].icone} tam={16} />
+                        </i>
+                      )}
                       <span>{tem ? r.nome : LUGAR_POR_ID[r.lugar].curto}</span>
                       {novas.includes(id) && <i className="peca-nova">nova</i>}
                     </button>
@@ -188,6 +204,7 @@ function Ficha({ id, aoVoltar, aoFechar }: { id: ReliquiaId; aoVoltar: () => voi
         )}
       </div>
       <p className="reliquia-efeito">{r.efeito}</p>
+      <EstiloDaReliquia id={id} />
       {situacao && <p className="reliquia-agora">{situacao}</p>}
       <p>
         <strong>Combina com</strong> {r.combina}.
@@ -234,6 +251,7 @@ export function ReliquiaAchada({ id, aoFechar }: { id: ReliquiaId; aoFechar: () 
         <FiguraReliquia id={id} tam={210} />
         <h2 id="achado-nome">{r.nome}</h2>
         <p className="reliquia-efeito">{r.efeito}</p>
+        <EstiloDaReliquia id={id} />
         <p className="texto-2">{leva ? 'O grupo já está levando.' : 'Está na estante, na aba Mochila.'} {total === 1 ? 'É a primeira de 24.' : `${total} de ${RELIQUIAS.length}.`}</p>
         <div className="achado-acoes">
           <button

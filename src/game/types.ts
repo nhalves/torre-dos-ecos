@@ -149,6 +149,9 @@ export interface Refroes {
   // contadores desta subida
   andares: number; // vencidos desde a última derrota para um chefe
   solos: number; // habilidades usadas
+  sossego: number; // segundos de luta sem ninguém tocar no inimigo
+  dourados: number; // monstros dourados vencidos
+  leilao: number; // passos do Leilão da Feira
   unissono: number; // segundos até o próximo ataque em conjunto
   // para sempre
   conhecidos: RefraoId[];
@@ -328,6 +331,7 @@ export interface Combate {
   mare: number; // segundos no ciclo da maré
   // relíquias
   luta: number; // segundos contra este inimigo
+  turne: number; // habilidades usadas contra este inimigo
   provocado: number; // golpes interrompidos deste chefe com o Apito
   velaAcesa: boolean; // o relógio já zerou uma vez
   areia: number; // segundos que o relógio do chefe já ficou parado (Ampulheta)
@@ -574,6 +578,7 @@ export type EventoJogo =
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }
   | { tipo: 'despertou'; id: EstiloId }
+  | { tipo: 'dominou'; id: EstiloId }
   | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId; dano: number }
   | { tipo: 'reliquia'; id: ReliquiaId } // o efeito dela acabou de acontecer
   | { tipo: 'porquinho'; ouro: number }

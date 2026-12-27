@@ -979,6 +979,11 @@ function processarEventos(eventos: EventoJogo[]): void {
       avisar(`${ESTILO_POR_ID[e.id].desperto} despertou`, 'raro', { icone: ESTILO_POR_ID[e.id].icone });
       continue;
     }
+    if (e.tipo === 'dominou') {
+      vibrarSeLigado([40, 40, 40, 40, 200]);
+      avisar(`${ESTILO_POR_ID[e.id].dominio}: o último efeito de ${ESTILO_POR_ID[e.id].nome} é do grupo`, 'raro', { icone: ESTILO_POR_ID[e.id].icone });
+      continue;
+    }
     if (e.tipo === 'golpeDeRefrao' && e.id in ESTILO_POR_ID) vibrarSeLigado([25, 40, 70]);
     if (e.tipo === 'pergunta') vibrarSeLigado(e.id === 'psiu' ? 20 : [30, 50, 30]);
     if (e.tipo === 'respostaErrada') vibrarSeLigado(120);

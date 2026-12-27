@@ -1,7 +1,7 @@
 // Todas as constantes de balanceamento do jogo (GDD = docs/GDD.md).
 // Altere aqui para ajustar o ritmo do jogo.
 
-export const VERSAO_SAVE = 35;
+export const VERSAO_SAVE = 36;
 export const CHAVE_SAVE = 'torre-dos-ecos-save';
 export const CHAVE_SAVE_CORROMPIDO = 'torre-dos-ecos-save-corrompido';
 export const CHAVE_SAVE_RESERVA = 'torre-dos-ecos-save-reserva'; // cópia recente, usada se o save principal estragar
@@ -106,6 +106,11 @@ export const FRACAO_QUINTO_REFRAO = 0.65;
 export const FRACOES_REFRAO = [0.1, 0.3, 0.5, 0.75]; // do recorde com que a subida começou
 export const RECORDE_MINIMO_REFRAO = 50; // recorde baixo não faz os refrões chegarem todos juntos
 export const REFROES_PARA_DESPERTAR = 2;
+// a tarefa de cada estilo desperto rende Ecos a mais no Sino, conforme as cartas dele
+export const TAREFA_ECOS_POR_CARTA = 0.15;
+export const TAREFA_META = { compasso: 200, solo: 150, coro: 600, feira: 150 }; // acertos no anel, habilidades, segundos sem tocar, dourados
+export const SOSSEGO_ESPERA_S = 5; // sem tocar, para começar a contar a do Coro
+export const REFROES_PARA_DOMINAR = 4; // a subida inteira em um estilo só: o efeito que muda a luta contra os chefes
 export const PESO_ESTILO_COMECADO = 2; // chance maior de vir um estilo que a pessoa já escolheu nesta subida
 // Compasso
 export const REFRAO_DOBRO_BATIDAS = 3;
@@ -118,6 +123,7 @@ export const REFRAO_ULTIMA_CHEFE = 0.15;
 export const REFRAO_PALMAS = 0.03;
 export const REFRAO_REGENCIA_A_CADA = 5;
 export const REFRAO_REGENCIA_S = 15;
+export const REFRAO_MAESTRO_S = 1.2; // cada acerto devolve isto ao relógio do chefe
 // Solo
 export const REFRAO_ECO_FORCA = 0.5;
 export const REFRAO_IMPROVISO_S = 15;
@@ -126,6 +132,8 @@ export const REFRAO_ENSAIO_MANUAL = 1.4;
 export const REFRAO_PALCO_MULT = 2;
 export const REFRAO_FINAL_A_CADA = 5;
 export const REFRAO_FINAL_S = 40;
+export const REFRAO_TURNE_DANO = 0.2; // por habilidade usada na luta contra o chefe
+export const REFRAO_TURNE_MAX = 4;
 // Coro
 export const REFRAO_UNISSONO_A_CADA_S = 10;
 export const REFRAO_UNISSONO_S = 12;
@@ -134,6 +142,8 @@ export const REFRAO_SUBIDA_MAX = 2;
 export const REFRAO_PLATEIA_MULT = 2;
 export const REFRAO_CERCO_MULT = 2.5;
 export const REFRAO_RELOGIO = 0.5; // velocidade do relógio dos chefes com o Coro desperto
+export const REFRAO_VOZES_POR_S = 0.05; // na luta contra o chefe
+export const REFRAO_VOZES_MAX = 4;
 // Feira
 export const REFRAO_DOURADO_CHANCE = 1 / 6;
 export const REFRAO_DOURADO_CHEIO = 0.6;
@@ -143,6 +153,8 @@ export const REFRAO_CAIXINHA_OURO = 20;
 export const REFRAO_PECHINCHA = 0.5; // fração do preço que sobra
 export const REFRAO_PRECO_VIDA = 1.5;
 export const REFRAO_PRECO_OURO = 5;
+export const REFRAO_LEILAO_MULT = 2; // por chefe vencido na subida
+export const REFRAO_LEILAO_MAX = 3; // vezes que dobra
 
 // ---- Relíquias ----
 export const ANDAR_RELIQUIAS = 40; // recorde a partir do qual os chefes deixam relíquias; a primeira é certa
@@ -308,9 +320,12 @@ export const JANELA_DANO = 1.35; // cada chefe novo de lá abre uma janela, e ca
 export const CANTO_NOTAS = [{ de: 0, notas: 3 }, { de: 1500, notas: 4 }, { de: 1800, notas: 5 }]; // tamanho do canto do Galo
 export const CANTO_NOTA_S = 0.6; // quanto cada nota fica à mostra
 export const MEMORIA_BONUS_ENTRADA = 50; // Dia Seguinte: a entrada direta começa mais perto do recorde
-export const ANDAR_TEATRO = 510;
-export const PERGUNTAS_POR_ANDAR = [{ de: ANDAR_TEATRO, quantas: 2 }, { de: 800, quantas: 3 }, { de: 1100, quantas: 4 }];
+export const ANDARES_DA_ESTREIA = [240, 270, 290]; // os três atores se apresentam, um por vez, com uma pergunta só
+export const ANDAR_TEATRO = 410; // daqui em diante o teatro toma conta dos chefes
+export const ANDAR_CENA_SEM_FINAL = 300; // até aqui as conversas do teatro não esperam o final da Regente
+export const PERGUNTAS_POR_ANDAR = [{ de: 0, quantas: 1 }, { de: ANDAR_TEATRO, quantas: 2 }, { de: 800, quantas: 3 }, { de: 1100, quantas: 4 }];
 export const PERGUNTA_VIDA = 3; // o chefe aguenta mais, para a luta ter meio entre uma pergunta e outra
+export const PERGUNTA_VIDA_ESTREIA = 1.5; // na apresentação dos atores, com uma pergunta só
 export const TROPECO_VIDA = 0.7; // o que ele perde dessa vida a cada derrota no mesmo andar
 export const PERGUNTA_ENTRADA_S = 1.8; // o nome dele aparece antes da primeira pergunta
 export const PERGUNTA_PRAZO_S = 9; // depois disto o grupo responde sozinho, e a resposta não conta como de cor
@@ -328,7 +343,8 @@ export const PORTA_POCO_TEMPO = 10;
 export const PORTA_POCO_OURO = 0.5;
 
 // ---- Instrumentos ----
-export const ANDAR_INSTRUMENTOS = 350; // daqui em diante, um guardião a cada INTERVALO_REGENTE andares
+export const ANDARES_INSTRUMENTOS = [230, 260, 280, 310, 330, 350]; // um guardião em cada; com o sexto instrumento a pauta abre
+export const ANDAR_FIM_DAS_VOZES = 350; // daqui em diante a Regente não tem mais voz para devolver
 export const INSTRUMENTO_MAX = 5; // afinação
 export const CAIXA_RUFAR = 0.8; // por nível, somado ao ×2
 export const HARPA_ADIANTA_S = 0.4;
@@ -395,9 +411,9 @@ export const FRASE_FUNDOS = 6; // e a pausa de antes vale também para a frase s
 export const FRASE_CORRENTE = 5; // dobra numa pauta sem pausa
 export const FRASE_TINIDO = 5;
 export const FRASE_REPETIDA_TINIDO = 0.7; // com o Tinido na pauta, repetir custa menos
-export const ANDAR_CONCERTOS = 650;
+export const ANDAR_CONCERTOS = 450;
 /** Cada uma das seis primeiras plateias ensina uma frase no concerto e a outra no primeiro chefe a partir destes andares. */
-export const ANDARES_SEGUNDA_FRASE = [670, 720, 770, 820, 880, 920];
+export const ANDARES_SEGUNDA_FRASE = [470, 520, 570, 620, 680, 720];
 export const BIS_DEPOIS_DA_PRACA = 2; // frases afinadas em cada bis
 export const CONCERTO_VIDA = 8; // sem atender o pedido, o aplauso custa tudo isto
 export const ANDAR_ENTRADA_DIRETA = 225; // recorde que libera
@@ -406,7 +422,7 @@ export const ENTRADA_ATRAS_DO_RECORDE = 250; // andares antes dele, o que for ma
 export const OURO_MAXIMO = 1e300;
 
 // ---- A estrada ----
-export const ANDARES_ESTRADA = [900, 1000, 1100, 1200, 1250, 1400]; // recorde que abre cada parada
+export const ANDARES_ESTRADA = [700, 800, 900, 1000, 1050, 1200]; // recorde que abre cada parada
 export const NOITES_POR_CIDADE = 3;
 export const TRIO = 3;
 export const RUAS_POR_NOITE = 5; // a última é a praça
@@ -578,8 +594,6 @@ export const ANDAR_PRESTIGIO = 30;
 export const QUEDAS_PARA_O_SINO = 2; // derrotas seguidas para o mesmo chefe, acima do recorde, que já pedem o toque
 export const SINO_BOA_HORA_S = 1200; // tempo de luta depois de passar do recorde até o jogo sugerir o toque
 export const ESPERA_POR_HORA = 3; // depois da boa hora, cada hora de luta soma isto ao multiplicador de Ecos da subida
-export const ANEL_ECOS_MAX = 0.15; // Ecos a mais para quem acerta o anel durante a subida
-export const ANEL_ACERTOS = 200; // acertos para o bônus inteiro
 export const ESPERA_MAX = 5; // e para aqui, 80 minutos depois
 export const PRESTIGIO_ANDAR_DESCONTO = 20;
 export const PRESTIGIO_DIVISOR = 5;

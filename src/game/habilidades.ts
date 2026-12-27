@@ -37,6 +37,10 @@ import {
   REFRAO_IMPROVISO_S,
   REFRAO_PALCO_MULT,
   REFRAO_PALMAS,
+  REFRAO_TURNE_DANO,
+  REFRAO_TURNE_MAX,
+  REFRAO_VOZES_MAX,
+  REFRAO_VOZES_POR_S,
   REFRAO_PASSA_VEZ_S,
   REFRAO_PLATEIA_MULT,
   REFLEXO_ESPERA_S,
@@ -82,7 +86,7 @@ import { naEncruzilhada, naPorta, portaAtual } from './portas';
 import { temCostume } from './costumes';
 import { atende, concertoAtual, musicaAgora, saltarParaOForte } from './pauta';
 import { rondando, sequenciaMax } from './partitura';
-import { despertou, temRefrao } from './refroes';
+import { despertou, domina, temRefrao } from './refroes';
 import { temReliquia } from './reliquias';
 import { temReflexo } from './reflexos';
 import { bonusVila } from './vila';
@@ -184,6 +188,10 @@ function multRefroes(s: GameState): number {
   if (temRefrao(s, 'palcoAceso') && (c.rufar > 0 || c.certeira > 0 || c.estilhaco > 0 || c.roda > 0)) m *= REFRAO_PALCO_MULT;
   if (temRefrao(s, 'semPlateia') && c.quieto >= RONDA_ESPERA_S) m *= REFRAO_PLATEIA_MULT;
   if (temRefrao(s, 'cerco') && cercado(s)) m *= REFRAO_CERCO_MULT;
+  if (c.chefeTempoRestante !== null) {
+    if (domina(s, 'solo')) m *= 1 + Math.min(REFRAO_TURNE_MAX, REFRAO_TURNE_DANO * c.turne);
+    if (domina(s, 'coro')) m *= 1 + Math.min(REFRAO_VOZES_MAX, REFRAO_VOZES_POR_S * c.luta);
+  }
   return m;
 }
 
@@ -305,6 +313,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   if (reflexo) return;
   responderDueto(s, id, forca, eventos);
   s.refroes.solos++;
+  c.turne++;
   if (despertou(s, 'solo') && s.refroes.solos % REFRAO_FINAL_A_CADA === 0) golpeDoGrupo(s, REFRAO_FINAL_S, 'solo', eventos);
   comecarCopia(s, id, eventos);
 }

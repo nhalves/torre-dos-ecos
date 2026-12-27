@@ -64,7 +64,7 @@ Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Camp
 | **Cámaras de equipo** | Tres guardianes que atacan en secuencia: defiende al ritmo y llévate una pieza segura |
 | **Encrucijadas** | Después del piso 300, dos puertas cada 25 pisos. Cada una cambia la regla del tramo y paga un premio |
 | **Seis reflejos** | Después del final, cada héroe encuentra en el Revés lo que calló. Ese golpe solo falla si no tocas nada |
-| **Seis instrumentos** | Los jefes desde el piso 350 guardan el instrumento de cada héroe, que cambia su habilidad para siempre |
+| **Seis instrumentos** | Seis jefes, desde el piso 230, guardan el instrumento de cada héroe, que cambia su habilidad para siempre |
 | **Tu música** | Después del piso 600 escribes la música de la lucha en ocho compases. Son 24 frases, y su orden cambia lo que pasa |
 | **Conciertos** | Seis públicos con un pedido en lugar del jefe. La barra es de aplausos, y quien agrada aprende frases nuevas |
 | **El camino** | Seis ciudades que escuchan cada una a su modo. Lleva tres héroes, escríbeles una música y toca cinco calles antes de que acabe la noche |

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { escolherPorta, passoCombate, tocarInimigo, usarHabilidade } from './combate';
-import { ANDARES_POR_PORTA, INSTRUMENTO_MAX, PORTA_ESPERA_S, PORTA_REFROES_MAX } from './config';
+import { ANDARES_INSTRUMENTOS, ANDARES_POR_PORTA, INSTRUMENTO_MAX, PORTA_ESPERA_S, PORTA_REFROES_MAX } from './config';
 import { PORTA_POR_ID, PORTAS } from './data/portas';
-import { INSTRUMENTOS } from './data/instrumentos';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo, podeUsarHabilidade } from './habilidades';
 import { ofertaHeroi, tempoChefe } from './herois';
@@ -193,18 +192,17 @@ describe('prêmio da saída', () => {
 });
 
 describe('instrumentos', () => {
-  it('um guardião a cada 50 andares, do 350 em diante, e a volta recomeça', () => {
-    expect(INSTRUMENTOS.map((_, i) => instrumentoDoAndar(350 + i * 50)?.heroi)).toEqual(['bruna', 'ravi', 'lucia', 'tome', 'icaro', 'kira']);
-    expect(instrumentoDoAndar(650)?.heroi).toBe('bruna');
-    expect(instrumentoDoAndar(300)).toBe(null);
-    expect(chefeDoAndar(350).nome).toBe('Tambor-Mor');
+  it('um guardião para cada herói, e nenhum outro', () => {
+    expect(ANDARES_INSTRUMENTOS.map((a) => instrumentoDoAndar(a)?.heroi)).toEqual(['bruna', 'ravi', 'lucia', 'tome', 'icaro', 'kira']);
+    for (const a of [220, 300, 400, 650]) expect(instrumentoDoAndar(a)).toBe(null);
+    expect(chefeDoAndar(ANDARES_INSTRUMENTOS[0]).nome).toBe('Tambor-Mor');
   });
   it('cada vitória inédita na subida afina um ponto, até o máximo', () => {
-    const s = no(350, 'cofre');
-    for (let i = 0; i < INSTRUMENTO_MAX + 2; i++) ganharInstrumento(s, 350, []);
+    const s = no(230, 'cofre');
+    for (let i = 0; i < INSTRUMENTO_MAX + 2; i++) ganharInstrumento(s, 230, []);
     expect(s.instrumentos.niveis.bruna).toBe(INSTRUMENTO_MAX);
-    const t = no(360, 'cofre');
-    ganharInstrumento(t, 350, []);
+    const t = no(240, 'cofre');
+    ganharInstrumento(t, 230, []);
     expect(t.instrumentos.niveis.bruna).toBe(0);
   });
   it('o tempo que sobra fica no Órgão e entra no chefe seguinte', () => {

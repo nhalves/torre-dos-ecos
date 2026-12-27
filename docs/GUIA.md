@@ -59,17 +59,18 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 301 | Encruzilhadas |
 | Andares 310 a 480, depois do final | Conversas no Avesso e o reflexo de cada herói |
 | Andar 351 em diante, a cada 50 | Um lugar novo do Avesso |
-| Andares 350 a 600, a cada 50 | O instrumento de cada herói |
-| Andar 510 em diante | O pessoal do teatro |
+| Andares 230 a 350 | O instrumento de cada herói |
+| Andares 240, 270 e 290 | O pessoal do teatro se apresenta |
+| Andar 410 em diante | O teatro inteiro |
 | Os seis instrumentos | A sua música |
-| Andares 650 a 900, a cada 50 | Concertos |
-| Andar 900, depois do concerto da cidade | A estrada e Falatório |
-| Andar 950 em diante | Concertos com duas plateias |
-| Andar 1000 | Vidraça |
-| Andar 1100 | Contramão |
-| Andar 1200 | Três Passos |
-| Andar 1250 | Vira-Folha |
-| Andar 1400 | Outra Margem, o fim da estrada |
+| Andares 450 a 700, a cada 50 | Concertos |
+| Andar 700, depois do concerto da cidade | A estrada e Falatório |
+| Andar 750 em diante | Concertos com duas plateias |
+| Andar 800 | Vidraça |
+| Andar 900 | Contramão |
+| Andar 1000 | Três Passos |
+| Andar 1050 | Vira-Folha |
+| Andar 1200 | Outra Margem, o fim da estrada |
 | Andar 1301 | O Dia Seguinte |
 
 Na primeira subida, a linha embaixo do grupo mostra a próxima novidade e o andar dela.
@@ -127,6 +128,19 @@ São quatro estilos com seis cartas cada um. **Duas do mesmo estilo despertam um
 | Solo | usa habilidades | **Noite de gala:** a cada 5 habilidades, um grande final |
 | Coro | deixa o grupo lutar | **Coro inteiro:** o relógio dos chefes anda pela metade |
 | Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 6 vezes mais |
+
+**Com quatro do mesmo estilo**, a subida é dele:
+
+| Estilo | O último efeito | Tarefa da subida |
+|---|---|---|
+| Compasso | **Maestro:** cada acerto no anel devolve 1,2 s ao relógio do chefe | Acertar 200 vezes no anel |
+| Solo | **Turnê:** contra um chefe, cada habilidade deixa o grupo 20% mais forte até o fim da luta | Usar 150 habilidades |
+| Coro | **Mil vozes:** contra um chefe, o grupo cresce 5% por segundo | Deixar o grupo lutar 10 min sem tocar no inimigo |
+| Feira | **Leilão:** cada chefe vencido dobra o ouro da subida, até 8 vezes. Perder desfaz um passo | Derrotar 150 monstros dourados |
+
+- **A tarefa rende Ecos.** Com o estilo desperto, cumprir a tarefa dá +15% de Ecos por carta dele, até +60% com quatro. O que já foi feito conta em parte.
+- **Relíquia vale carta.** Uma relíquia do mesmo estilo na mochila conta como mais uma carta, se você já levou alguma dele. Com ela, três cartas já liberam o último efeito.
+- Depois que um estilo desperta, sempre vem pelo menos uma carta dele na mesa.
 
 Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota as cartas que você já levou.
 
@@ -223,7 +237,7 @@ Depois do andar 300, a cada 25 andares o grupo para diante de duas portas. Toque
 
 ### Os seis instrumentos
 
-Cada herói procura o instrumento dele desde o começo. Do andar 350 em diante, a cada 50 andares, um chefe guarda um deles: Bruna no 350, Ravi no 400, Lúcia no 450, Tomé no 500, Ícaro no 550 e Kira no 600.
+Cada herói procura o instrumento dele desde o começo. Entre os andares 230 e 350, seis chefes guardam um cada: Bruna no 230, Ravi no 260, Lúcia no 280, Tomé no 310, Ícaro no 330 e Kira no 350.
 
 O instrumento muda a habilidade do herói e fica com ele para sempre, em qualquer recomeço. Vencer o mesmo chefe em outra subida afina mais um ponto, até cinco. A ficha do herói mostra o que ele faz e o que a próxima afinação dá.
 
@@ -231,7 +245,7 @@ Esses chefes têm golpes próprios. Interrompa como os outros: acerte o anel ou 
 
 ### O pessoal do teatro
 
-Do andar 510 em diante, chefes que você nunca venceu param a luta e fazem uma pergunta. A vida deles não desce enquanto ninguém responde.
+Nos andares 240, 270 e 290 três atores se apresentam. Do 410 em diante eles tomam conta dos chefes. Os que você nunca venceu param a luta e fazem uma pergunta. A vida deles não desce enquanto ninguém responde.
 
 | Chefe | O que ele quer |
 |---|---|
@@ -239,7 +253,7 @@ Do andar 510 em diante, chefes que você nunca venceu param a luta e fazem uma p
 | O Lanterninha | Três segundos sem tocar em nada |
 | O Ponto | A habilidade do herói que ele chamar, que volta na hora |
 
-São duas perguntas por chefe, três do andar 800 em diante e quatro do 1100. Errar custa 2 segundos do relógio. Se você não responder, o grupo se vira sozinho, mais devagar. Quem acerta tudo sem ajuda leva a luta **de cor** e enfrenta metade dos monstros até o próximo chefe.
+É uma pergunta na apresentação, duas do andar 410 em diante, três do andar 800 em diante e quatro do 1100. Errar custa 2 segundos do relógio. Se você não responder, o grupo se vira sozinho, mais devagar. Quem acerta tudo sem ajuda leva a luta **de cor** e enfrenta metade dos monstros até o próximo chefe.
 
 <p align="center"><img src="imagens/teatro.webp" width="260" alt="O Ponto sai do buraco do palco e chama um herói; a habilidade dele brilha"></p>
 
@@ -262,7 +276,7 @@ Cada chefe novo vencido abre uma **janela** na rua: dano ×1,35 para sempre. O m
 
 ### Os reflexos
 
-Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes do Avesso: Bruna no 320, Ravi no 340, Lúcia no 360, Tomé no 380, Ícaro no 420 e Kira no 440.
+Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes do Avesso: Bruna no 320, Ravi no 340, Lúcia no 360, Tomé no 380, Ícaro no 400 e Kira no 430.
 
 <p align="center"><img src="imagens/reflexo.webp" width="260" alt="Bruna do Avesso prepara um golpe que pede silêncio: o aviso diz para não tocar em nada"></p>
 
@@ -272,7 +286,7 @@ Quem já viu o final da Regente encontra os reflexos dos heróis entre os chefes
 
 ## Sua música
 
-Quando os seis instrumentos voltam, no andar 600, a luta passa a tocar o que você escrever. Uma faixa com oito compassos aparece acima das habilidades. Toque nela para abrir a pauta.
+Quando os seis instrumentos voltam, no andar 350, a luta passa a tocar o que você escrever. Uma faixa com oito compassos aparece acima das habilidades. Toque nela para abrir a pauta.
 
 <p align="center"><img src="imagens/pauta.webp" width="260" alt="A tela Sua música: a pauta em pergaminho com oito compassos, o rosto de quem toca em cada um e as frases embaixo"></p>
 
@@ -296,28 +310,28 @@ Quando os seis instrumentos voltam, no andar 600, a luta passa a tocar o que voc
 
 ### Os concertos
 
-A cada 50 andares, do 650 em diante, quem espera é uma plateia. A barra é de **aplauso** e enche até 100%. Cada plateia tem um pedido, que aparece na tela da pauta desde antes. Sem atender, o aplauso cresce 8 vezes mais devagar.
+A cada 50 andares, do 450 em diante, quem espera é uma plateia. A barra é de **aplauso** e enche até 100%. Cada plateia tem um pedido, que aparece na tela da pauta desde antes. Sem atender, o aplauso cresce 8 vezes mais devagar.
 
-<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concerto do andar 700: uma pilha de crianças ouve o grupo, e a barra em cima é de aplauso"></p>
+<p align="center"><img src="imagens/concerto.webp" width="260" alt="Concerto do andar 500: uma pilha de crianças ouve o grupo, e a barra em cima é de aplauso"></p>
 
 - **Adaptar** muda o mínimo da sua pauta para agradar. Se não gostar, dá para desfazer.
 - A primeira vez em cada plateia ensina uma frase, e alguém dela alcança vocês uns 20 andares depois com outra. Depois disso, cada bis afina uma frase da sua pauta, até cinco.
-- Do andar 950 em diante elas vêm em dupla, cada uma com um pedido. As seis primeiras duplas ensinam uma frase cada.
-- No 900 é a cidade inteira. Quando ela aplaude, a praça toca a sua música do começo ao fim. Depois ela toca na Vila, e cada bis afina duas frases.
+- Do andar 750 em diante elas vêm em dupla, cada uma com um pedido. As seis primeiras duplas ensinam uma frase cada.
+- No 700 é a cidade inteira. Quando ela aplaude, a praça toca a sua música do começo ao fim. Depois ela toca na Vila, e cada bis afina duas frases.
 - O código que você manda para um amigo, na Praça, leva a sua música. Quem recebe pode ouvir.
 
 ### A estrada
 
-Quando a praça já sabe a sua música e o recorde passa do 900, as cidades de fora mandam cartas. A entrada fica na Vila. Três heróis viajam, e os outros continuam lutando na torre.
+Quando a praça já sabe a sua música e o recorde passa do 700, as cidades de fora mandam cartas. A entrada fica na Vila. Três heróis viajam, e os outros continuam lutando na torre.
 
 | Cidade | Recorde | Como ela escuta | Costume que o grupo traz |
 |---|---|---|---|
-| Falatório | 900 | A frase depois de uma pausa perde metade da força. Encha os oito compassos | Cada andar da torre passa a ter 8 monstros em vez de 10 |
-| Vidraça | 1000 | Tomé, Bruna e Ícaro soam com 40% da força. Leve quem toca agudo | Interromper um golpe de chefe pula a música para o compasso mais forte |
-| Contramão | 1100 | Lê do fim para o começo, e a segunda metade vale três vezes a primeira. O melhor vai nos quatro primeiros compassos | A entrada direta começa 100 andares mais perto do recorde |
-| Três Passos | 1200 | Dança de três em três: o 1º, o 4º e o 7º compasso soam com o dobro da força, e os outros, com 25% | O 1º, o 4º e o 7º compasso da sua pauta soam 50% mais fortes |
-| Vira-Folha | 1250 | Você escreve duas folhas, e a cidade vira a cada volta. Frase que está nas duas perde força: divida | No concerto, se a sua pauta não agrada e outra das guardadas agrada, o grupo troca sozinho |
-| Outra Margem | 1400 | Você escreve quatro compassos, e a rua responde com quatro. Grave pede resposta aguda, e agudo pede grave. A resposta muda em cada rua | As pausas da sua pauta ganham uma voz, com +100% de dano |
+| Falatório | 700 | A frase depois de uma pausa perde metade da força. Encha os oito compassos | Cada andar da torre passa a ter 8 monstros em vez de 10 |
+| Vidraça | 800 | Tomé, Bruna e Ícaro soam com 40% da força. Leve quem toca agudo | Interromper um golpe de chefe pula a música para o compasso mais forte |
+| Contramão | 900 | Lê do fim para o começo, e a segunda metade vale três vezes a primeira. O melhor vai nos quatro primeiros compassos | A entrada direta começa 100 andares mais perto do recorde |
+| Três Passos | 1000 | Dança de três em três: o 1º, o 4º e o 7º compasso soam com o dobro da força, e os outros, com 25% | O 1º, o 4º e o 7º compasso da sua pauta soam 50% mais fortes |
+| Vira-Folha | 1050 | Você escreve duas folhas, e a cidade vira a cada volta. Frase que está nas duas perde força: divida | No concerto, se a sua pauta não agrada e outra das guardadas agrada, o grupo troca sozinho |
+| Outra Margem | 1200 | Você escreve quatro compassos, e a rua responde com quatro. Grave pede resposta aguda, e agudo pede grave. A resposta muda em cada rua | As pausas da sua pauta ganham uma voz, com +100% de dano |
 
 <p align="center"><img src="imagens/estrada.webp" width="260" alt="O mapa da estrada"> <img src="imagens/noite.webp" width="260" alt="Uma noite em Vidraça: o trio toca, a plateia de vidro ouve e o botão de palma espera embaixo"> <img src="imagens/virafolha.webp" width="260" alt="Vira-Folha: as abas Frente e Verso em cima da pauta"></p>
 
@@ -392,6 +406,7 @@ São 24 objetos perdidos na torre. Cada um muda uma regra do jogo, e o grupo lev
 - Na estante, a sombra de cada peça que falta diz de onde ela vem. Toque nela para ver mais.
 - Cada tentativa sem achar aumenta a chance da próxima. Cada chefe conta uma vez por subida.
 - Trocar é de graça, menos no meio da luta com um chefe ou um guardião.
+- O selo colorido é o estilo de carta que a relíquia reforça: na mochila, ela vale por [uma carta](#cartas) dele.
 - Toda ficha diz com o que a relíquia combina. Três que se ajudam valem bem mais do que três soltas.
 - Nada tira uma relíquia de você: nem o Sino, nem a fornalha.
 
@@ -486,7 +501,7 @@ Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis n
 
 **Quando tocar.** Quando um chefe não cair mais. Depois da segunda derrota para o mesmo chefe, a luta mostra quanto faltou da vida dele, o dano que o derruba e quanto o Sino deixa o grupo mais forte. Se nenhum chefe segurar vocês, o Sino também acende depois de 20 minutos de luta além do recorde. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu.
 
-**Quem toca junto leva mais.** Cada acerto no anel durante a subida aumenta os Ecos dela, até +15% com 200 acertos. A aba Sino mostra a conta.
+**As cartas rendem Ecos.** Cumprir a tarefa do estilo que você despertou dá até +15% de Ecos por carta. A aba Sino mostra quanto já somou, e a tela das cartas mostra o que falta.
 
 **A velha guarda.** O grupo que tocou o Sino volta em azul e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
