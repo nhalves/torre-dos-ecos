@@ -2595,7 +2595,7 @@
  "Dá: ": "Gives: ",
  "Soando": "Playing",
  "Completo": "Complete",
- "Devolve {0} Ecos para escolher de novo. Vale uma vez por subida.": "Returns {0} Echoes so you can choose again. Once per climb.",
+ "Devolve os Ecos gastos para escolher de novo. Vale uma vez por subida.": "Returns the Echoes you spent so you can choose again. Once per climb.",
  "Você já refez a partitura nesta subida. Volta a valer na próxima badalada.": "You already redid your sheet music this climb. Available again after the next toll.",
  "Refazer mesmo": "Yes, redo",
  "Refazer": "Redo",

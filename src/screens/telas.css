@@ -822,6 +822,12 @@
   width: 100%;
 }
 
+/* fora da boa hora o botão funciona, mas não chama */
+.sino-pe .melhor.calmo {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--dourado) 55%, transparent);
+  color: var(--dourado);
+}
+
 .sino-hora {
   margin: 0;
   display: flex;

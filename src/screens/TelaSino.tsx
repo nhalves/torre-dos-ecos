@@ -97,7 +97,7 @@ export function TelaSino() {
         {hora && <LinhaDaHora hora={hora} />}
         {liberado && <LinhaDoAnel />}
         {liberado ? (
-          <button className="melhor pode" onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
+          <button className={`melhor ${hora && hora.fase !== 'boa' ? 'calmo' : 'pode'}`} onClick={() => (estado.configuracoes.confirmarPrestigio ? setConfirmando(true) : prestigiar())}>
             <span className="melhor-texto">
               <small>{hora?.fase === 'boa' ? (hora.vezes >= 1.1 ? `Boa hora: Ecos ${formatarVezes(hora.vezes)}` : 'Boa hora para recomeçar') : 'Recomeçar mais forte'}</small>
               Tocar o Sino
@@ -314,7 +314,6 @@ function FichaNota({ id }: { id: NoEcoId }) {
 
 /** Devolve os Ecos para escolher de novo, uma vez por subida. */
 function Refazer() {
-  const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const refazer = useJogo((s) => s.refazerPartitura);
   const [certeza, setCerteza] = useState(false);
@@ -323,7 +322,7 @@ function Refazer() {
   const pode = podeRefazer(estado);
   return (
     <div className="linha-entre sino-refazer">
-      <span className="texto-2">{pode ? `Devolve ${fmt(gastos)} Ecos para escolher de novo. Vale uma vez por subida.` : 'Você já refez a partitura nesta subida. Volta a valer na próxima badalada.'}</span>
+      <span className="texto-2">{pode ? 'Devolve os Ecos gastos para escolher de novo. Vale uma vez por subida.' : 'Você já refez a partitura nesta subida. Volta a valer na próxima badalada.'}</span>
       {pode && (
         <button
           className="botao botao-sec"
