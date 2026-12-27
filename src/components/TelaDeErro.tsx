@@ -15,7 +15,7 @@ export class TelaDeErro extends Component<{ children: ReactNode }, { quebrou: bo
       <div className="tela-de-erro" role="alert">
         <h1>O jogo tropeçou</h1>
         <p>Seu progresso está guardado, com no máximo alguns segundos de diferença.</p>
-        <button className="botao botao-ouro" onClick={() => location.reload()}>
+        <button className="botao" onClick={() => location.reload()}>
           Abrir de novo
         </button>
         <button className="botao botao-sec" onClick={baixarSaveGuardado}>

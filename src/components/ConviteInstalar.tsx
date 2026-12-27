@@ -27,7 +27,7 @@ export function ConviteInstalar() {
       {IPHONE ? (
         <>
           <p>O Safari pode apagar o progresso de um jogo que fica dias sem ser aberto. Instalado na tela de início, ele fica bem mais seguro.</p>
-          <p>O jogo instalado começa com um progresso separado. Baixe a cópia antes e, no jogo instalado, use Configurações, Importar save.</p>
+          <p>O jogo instalado começa com um progresso separado. Baixe a cópia antes e, no jogo instalado, abra Configurações, Progresso e escolha a cópia.</p>
           <BaixarBackup />
         </>
       ) : (

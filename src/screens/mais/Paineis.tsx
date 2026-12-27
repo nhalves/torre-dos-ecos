@@ -24,13 +24,16 @@ const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias' | 'estrada'>, 
 export function Paineis() {
   const painel = useJogo((s) => s.painel);
   const fechar = useJogo((s) => s.fecharPainel);
+  const temVolta = useJogo((s) => s.trilha.length > 0);
+  const voltarPainel = useJogo((s) => s.voltarPainel);
+  const voltar = temVolta ? voltarPainel : undefined;
   const naSemana = useJogo((s) => s.abaPraca === 'semana');
   if (!painel) return null;
-  if (painel === 'metal') return <Fundicao aoFechar={fechar} />;
-  if (painel === 'estrada') return <Estrada aoFechar={fechar} />;
-  if (painel === 'reliquias') return <Reliquias aoFechar={fechar} />;
+  if (painel === 'metal') return <Fundicao aoFechar={fechar} aoVoltar={voltar} />;
+  if (painel === 'estrada') return <Estrada aoFechar={fechar} aoVoltar={voltar} />;
+  if (painel === 'reliquias') return <Reliquias aoFechar={fechar} aoVoltar={voltar} />;
   return (
-    <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} classe={`painel-${painel}`} rodape={painel === 'mapa' ? (
+    <Painel key={painel} titulo={TITULOS[painel]} aoFechar={fechar} aoVoltar={voltar} semSom={painel === 'configuracoes'} classe={`painel-${painel}`} rodape={painel === 'mapa' ? (
         <div className="rodape-mapa">
           <EntradaEncruzilhadas />
           <EntradaCamaras />

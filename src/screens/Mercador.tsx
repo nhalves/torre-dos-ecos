@@ -187,13 +187,7 @@ export function Mercador() {
             <p className="texto-2">Valem as Épicas da mochila que ainda não foram melhoradas.</p>
           ) : (
             <>
-              <div className="troca-tipos" role="group" aria-label="Tipo da peça nova">
-                {SLOTS.map((t) => (
-                  <button key={t} className={slot === t ? 'escolhido' : ''} aria-pressed={slot === t} onClick={() => setSlot(t)}>
-                    <Icone nome={t} tam={20} /> {NOMES_SLOT[t]}
-                  </button>
-                ))}
-              </div>
+              <Segmentos rotulo="Tipo da peça nova" opcoes={SLOTS.map((t) => ({ valor: t, rotulo: NOMES_SLOT[t] }))} valor={slot} aoMudar={setSlot} />
               <button className="botao botao-eco botao-largo" onClick={() => comprar(slot)}>
                 Trocar as três
               </button>

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAjuda } from '../store/ajuda';
 import { useJogo } from '../store/jogo';
+import { Icone } from './Icone';
 import { useVoltarFecha } from './voltar';
 import './dicas.css';
 
@@ -40,7 +41,7 @@ export function BotaoAjuda() {
   const alternar = useAjuda((s) => s.alternar);
   return (
     <button className={`botao-ajuda ${ligada ? 'ligada' : ''}`} aria-label="O que é isto?" aria-pressed={ligada} data-dica="Toque aqui e depois em qualquer coisa contornada, para saber o que ela faz" onClick={alternar}>
-      ?
+      <Icone nome="ajuda" tam={25} />
     </button>
   );
 }

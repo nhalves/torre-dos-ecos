@@ -70,19 +70,19 @@ function naOrdem(lugares: (l: LugarId) => boolean, colunas: number): ReliquiaId[
   return colunas === 4 ? todas : [...todas.filter((_, i) => i % 2 === 0), ...todas.filter((_, i) => i % 2 === 1)];
 }
 
-export function Reliquias({ aoFechar }: { aoFechar: () => void }) {
+export function Reliquias({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () => void }) {
   const aberta = useJogo((s) => s.reliquiaAberta);
   const olhar = useJogo((s) => s.olharReliquia);
-  return aberta ? <Ficha key={aberta} id={aberta} aoVoltar={() => olhar(null)} /> : <Estante aoFechar={aoFechar} />;
+  return aberta ? <Ficha key={aberta} id={aberta} aoVoltar={() => olhar(null)} aoFechar={aoFechar} /> : <Estante aoFechar={aoFechar} aoVoltar={aoVoltar} />;
 }
 
-function Estante({ aoFechar }: { aoFechar: () => void }) {
+function Estante({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () => void }) {
   const estado = useJogo((s) => s.estado);
   const { achadas, novas, usando } = estado.reliquias;
   const abertas = useJogo((s) => reliquiasAbertas(s.estado));
   const olhar = useJogo((s) => s.olharReliquia);
   return (
-    <Painel titulo="Relíquias" aoFechar={aoFechar} classe="painel-reliquias">
+    <Painel titulo="Relíquias" aoFechar={aoFechar} aoVoltar={aoVoltar} classe="painel-reliquias">
       <p>{abertas ? 'Cada objeto muda uma regra do jogo. O grupo leva três por vez, e a coleção não se perde nem no Sino nem na fornalha.' : `Os chefes começam a deixar relíquias no andar ${ANDAR_RELIQUIAS}.`}</p>
       <div className="levando" role="group" aria-label="O grupo leva">
         <Vagas tam={84} aoTocar={olhar} />
@@ -141,7 +141,7 @@ function agora(s: GameState, id: ReliquiaId, fmt: (n: number) => string): string
   }
 }
 
-function Ficha({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
+function Ficha({ id, aoVoltar, aoFechar }: { id: ReliquiaId; aoVoltar: () => void; aoFechar: () => void }) {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const ver = useJogo((s) => s.verReliquia);
@@ -153,7 +153,7 @@ function Ficha({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
   useEffect(() => {
     if (tem) ver(id);
   }, [id, tem, ver]);
-  if (!tem) return <FichaVazia id={id} aoVoltar={aoVoltar} />;
+  if (!tem) return <FichaVazia id={id} aoVoltar={aoVoltar} aoFechar={aoFechar} />;
   const leva = usando.includes(id);
   const cheio = !leva && usando.length >= RELIQUIAS_NA_MOCHILA;
   const livre = podeTrocarReliquias(estado);
@@ -178,7 +178,7 @@ function Ficha({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
     </button>
   );
   return (
-    <Painel titulo={r.nome} aoFechar={aoVoltar} classe="painel-reliquias" rodape={rodape}>
+    <Painel titulo={r.nome} aoFechar={aoFechar} aoVoltar={aoVoltar} classe="painel-reliquias" rodape={rodape}>
       <div className="reliquia-vitrine">
         <FiguraReliquia id={id} tam={190} />
         {leva && (
@@ -207,11 +207,11 @@ function comoAchar(s: GameState, lugar: LugarId): string {
   return `${chance < 100 ? `Chance de ${chance}% ${vez}. Ela cresce a cada vez que não vem.` : `Certa ${vez}.`}${lugar.startsWith('regiao') ? ' Cada chefe conta uma vez por subida.' : ''}`;
 }
 
-function FichaVazia({ id, aoVoltar }: { id: ReliquiaId; aoVoltar: () => void }) {
+function FichaVazia({ id, aoVoltar, aoFechar }: { id: ReliquiaId; aoVoltar: () => void; aoFechar: () => void }) {
   const estado = useJogo((s) => s.estado);
   const { lugar } = RELIQUIA_POR_ID[id];
   return (
-    <Painel titulo="Ainda não achada" aoFechar={aoVoltar} classe="painel-reliquias">
+    <Painel titulo="Ainda não achada" aoFechar={aoFechar} aoVoltar={aoVoltar} classe="painel-reliquias">
       <div className="reliquia-vitrine">
         <FiguraReliquia id={id} tam={190} sombra />
       </div>

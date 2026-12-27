@@ -44,7 +44,7 @@ export const ATALHOS: [string, string][] = [
   ['I', 'Abrir a estrada'],
   ['Espaço, na cidade', 'Bater palma'],
   ['D', 'Abrir o diário'],
-  ['Esc', 'Fechar painel'],
+  ['Esc', 'Voltar ou fechar a janela'],
 ];
 
 export function useAtalhos(): void {
@@ -70,9 +70,10 @@ export function useAtalhos(): void {
       const alvo = e.target as HTMLElement;
       if (alvo.matches('textarea, input:not([type=range])')) return;
       if (e.key === 'Escape') {
-        // fecha o painel de cima
-        const botoes = document.querySelectorAll<HTMLButtonElement>('.painel-fechar');
-        botoes[botoes.length - 1]?.click();
+        // no painel de cima: volta ao anterior ou, se não houver, fecha
+        const paineis = document.querySelectorAll('.painel');
+        const topo = paineis[paineis.length - 1];
+        (topo?.querySelector<HTMLButtonElement>('.painel-voltar') ?? topo?.querySelector<HTMLButtonElement>('.painel-topo > .painel-fechar'))?.click();
         return;
       }
       if (document.querySelector('.painel')) return;

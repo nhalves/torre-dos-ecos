@@ -561,9 +561,9 @@ Vale la pena cuando la subida se puso lenta. Jugando activo, la primera vuelta a
 
 ## Controles y configuración
 
-Las lecciones del comienzo están en **Configuración, Ver las lecciones de nuevo**: puedes repasarlas todas y, hasta la segunda Campana, encenderlas o apagarlas. Justo abajo, **Palabras de la torre** explica cada término que ya apareció en tu subida.
+Las lecciones del comienzo están en **Configuración, Ayuda**: puedes repasarlas todas y, hasta la segunda Campana, encenderlas o apagarlas en la pestaña Automático. Justo abajo, **Palabras de la torre** explica cada término que ya apareció en tu subida.
 
-El juego está en portugués, inglés y español, y pregunta el idioma la primera vez que se abre. El nombre lo acompaña: Torre dos Ecos en portugués y Belfry of Echoes en inglés. Se cambia en **Configuración, Idioma**, y no toca el progreso.
+El juego está en portugués, inglés y español, y pregunta el idioma la primera vez que se abre. El nombre lo acompaña: Torre dos Ecos en portugués y Belfry of Echoes en inglés. Se cambia en **Configuración, General**, y no toca el progreso.
 
 **¿Qué es esto?** El botón **?**, arriba, explica lo que hay en la pantalla. En el celular, tócalo y luego toca cualquier cosa con contorno: la lucha espera. En la computadora, basta con dejar el mouse encima.
 
@@ -622,13 +622,13 @@ En Configuración, en la parte Pantalla, enciende **Texto más grande** o **Mant
 Solo una pestaña juega a la vez, para que una no borre el progreso de la otra. Toca **Continuar aquí** para traer el juego de vuelta.
 
 **Quiero contar un problema o dar una opinión.**
-En Configuración, **Copiar resumen de la prueba** junta la versión, el piso, el tiempo de juego, la pantalla y el navegador. Pégalo en tu comentario o en una [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
+En **Configuración, Ayuda**, **Copiar resumen de la prueba** junta la versión, el piso, el tiempo de juego, la pantalla y el navegador. Pégalo en tu comentario o en una [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
 
 **¿Cómo llevo el progreso a otro dispositivo?**
-En Configuración, toca **Descargar copia**. En el otro dispositivo, usa **Importar partida** y elige el archivo, o pega el código. El progreso que estaba allí se reemplaza. Si fue un error, abre **Copias en este dispositivo**, en Configuración, y vuelve a **Antes del último cambio**.
+En **Configuración, Progreso**, toca **Descargar copia**. En el otro dispositivo, abre el mismo lugar, elige el archivo o pega el código, revisa el récord y confirma. El progreso que estaba allí se reemplaza. Si fue un error, abre **Copias en este dispositivo**, en Configuración, y vuelve a **Antes del último cambio**.
 
 **Hice algo que no quería. ¿Se puede volver?**
-El juego guarda solo cómo estabas al comienzo de los últimos tres días en que jugaste. En Configuración, abre **Copias en este dispositivo** y elige una. El progreso de ahora también queda guardado, en **Antes del último cambio**, hasta que importes, vuelvas o borres otra vez.
+El juego guarda solo cómo estabas al comienzo de los últimos tres días en que jugaste. En **Configuración, Progreso**, abre **Copias en este dispositivo** y elige una. El progreso de ahora también queda guardado, en **Antes del último cambio**, hasta que importes, vuelvas o borres otra vez.
 
 **Lo instalé en el iPhone y el progreso desapareció.**
 En el iPhone, el juego instalado y Safari guardan progresos separados. Abre el juego en Safari, descarga la copia e impórtala en el juego instalado.

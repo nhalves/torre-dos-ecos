@@ -561,9 +561,9 @@ Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesm
 
 ## Controles e configurações
 
-As lições do começo ficam em **Configurações, Ver as lições de novo**: dá para rever todas e, até o segundo Sino, ligar ou desligar. Logo abaixo, **Palavras da torre** explica cada termo que já apareceu na sua subida.
+As lições do começo ficam em **Configurações, Ajuda**: dá para rever todas e, até o segundo Sino, ligar ou desligar na aba Automático. Logo abaixo, **Palavras da torre** explica cada termo que já apareceu na sua subida.
 
-O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. O nome acompanha: Belfry of Echoes em inglês e Torre de los Ecos em espanhol. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
+O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. O nome acompanha: Belfry of Echoes em inglês e Torre de los Ecos em espanhol. A troca fica em **Configurações, Geral**, e não mexe no progresso.
 
 **O que é isto?** O botão **?**, no topo, explica o que está na tela. No celular, toque nele e depois em qualquer coisa contornada: a luta espera. No computador, basta parar o mouse em cima.
 
@@ -622,13 +622,13 @@ Em Configurações, na parte Tela, ligue **Texto maior** ou **Manter a tela aces
 Só uma aba joga por vez, para uma não apagar o progresso da outra. Toque em **Continuar aqui** para trazer o jogo de volta.
 
 **Quero contar um problema ou dar uma opinião.**
-Em Configurações, **Copiar resumo do teste** junta a versão, o andar, o tempo de jogo, a tela e o navegador. Cole no seu comentário ou em uma [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
+Em **Configurações, Ajuda**, **Copiar resumo do teste** junta a versão, o andar, o tempo de jogo, a tela e o navegador. Cole no seu comentário ou em uma [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
 
 **Como levo o progresso para outro aparelho?**
-Em Configurações, toque em **Baixar cópia**. No outro aparelho, use **Importar save** e escolha o arquivo, ou cole o código. O progresso que estava lá é substituído. Se foi engano, abra **Cópias neste aparelho**, nas Configurações, e volte para **Antes da última troca**.
+Em **Configurações, Progresso**, toque em **Baixar cópia**. No outro aparelho, abra o mesmo lugar, escolha o arquivo ou cole o código, confira o recorde e confirme. O progresso que estava lá é substituído. Se foi engano, abra **Cópias neste aparelho**, nas Configurações, e volte para **Antes da última troca**.
 
 **Fiz algo que não queria. Dá para voltar?**
-O jogo guarda sozinho como você estava no começo dos últimos três dias em que jogou. Em Configurações, abra **Cópias neste aparelho** e escolha uma. O progresso de agora também fica guardado, em **Antes da última troca**, até você importar, voltar ou apagar de novo.
+O jogo guarda sozinho como você estava no começo dos últimos três dias em que jogou. Em **Configurações, Progresso**, abra **Cópias neste aparelho** e escolha uma. O progresso de agora também fica guardado, em **Antes da última troca**, até você importar, voltar ou apagar de novo.
 
 **Instalei no iPhone e o progresso sumiu.**
 No iPhone, o jogo instalado e o Safari guardam progressos separados. Abra o jogo no Safari, baixe a cópia e importe no jogo instalado.

@@ -20,7 +20,7 @@ function Janela({ outraAba }: { outraAba: boolean }) {
       <div ref={ref} tabIndex={-1} className="modal" role="alertdialog" aria-modal="true" aria-labelledby="parado-titulo">
         <h2 id="parado-titulo">{outraAba ? 'O jogo está aberto em outra aba' : 'Este progresso é de uma versão mais nova'}</h2>
         <p>{outraAba ? 'Esta aba parou, para não gravar por cima do seu progresso.' : 'Atualize o jogo para continuar. Nada foi apagado.'}</p>
-        <button className="botao botao-ouro botao-largo" onClick={() => (outraAba ? location.reload() : void atualizarJogo())}>
+        <button className="botao botao-largo" onClick={() => (outraAba ? location.reload() : void atualizarJogo())}>
           {outraAba ? 'Continuar aqui' : 'Atualizar o jogo'}
         </button>
         {!outraAba && (

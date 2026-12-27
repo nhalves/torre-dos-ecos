@@ -103,7 +103,7 @@ El juego se abre directo en el navegador, pero instalado va a pantalla completa 
 
 Se guarda solo en tu dispositivo, cada 10 segundos. No hay cuenta, servidor ni seguimiento, así que borrar los datos del navegador borra el juego.
 
-En **Configuración** (el engranaje de arriba) puedes **Descargar copia** y, en otro dispositivo o navegador, **Importar partida**. Hazlo de vez en cuando. Si importas por error, en el mismo lugar hay un botón para volver atrás.
+En **Configuración** (el engranaje de arriba) puedes **Descargar copia** y, en otro dispositivo o navegador, **Elegir la copia descargada**, en la pestaña Progreso. Hazlo de vez en cuando. Si importas por error, en el mismo lugar hay un botón para volver atrás.
 
 ## Ayuda a probarlo
 

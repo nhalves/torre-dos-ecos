@@ -17,9 +17,12 @@ export function useAfazeres(): Afazer[] {
   return lista;
 }
 
+const ABRE_JANELA: AfazerId[] = ['refrao', 'viagem', 'mercadora', 'reliquia', 'chaves', 'concerto', 'estrada', 'semana'];
+
 function ir(id: AfazerId): void {
   const jogo = useJogo.getState();
-  jogo.fecharPainel();
+  // uma janela abre por cima do Diário, e a seta volta a ele; para uma aba, o Diário fecha
+  if (!ABRE_JANELA.includes(id)) jogo.fecharPainel();
   if (id === 'minuto') jogo.ler({ tipo: 'minuto', id: 'minuto' });
   else if (id === 'refrao') jogo.abrirPainel('refroes');
   else if (id === 'viagem') jogo.abrirPainel('expedicoes');

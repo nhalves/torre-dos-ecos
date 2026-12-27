@@ -169,6 +169,7 @@
   display: flex;
   gap: 8px;
   padding: 10px 16px 14px;
+  border-top: 1px solid var(--borda);
 }
 
 .ficha-heroi {
@@ -701,6 +702,7 @@
 
 /* as cinco linhas da pauta passam atrás das notas */
 .caminho-notas {
+  align-self: stretch;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 4px -12px 0;
@@ -1733,15 +1735,8 @@
 
 /* ---------- Cópia do save ---------- */
 .backup {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 10px 0;
-}
-
-.backup .botao {
-  flex: none;
+  display: grid;
+  gap: 6px;
 }
 
 .campo-arquivo {
@@ -1967,6 +1962,7 @@
   list-style: none;
 }
 
+/* um trilho, e não botões: a parte cheia é o que já foi feito */
 .desafio-metas li {
   flex: 1;
   display: flex;
@@ -1974,20 +1970,26 @@
   justify-content: center;
   gap: 4px;
   min-height: 30px;
-  border-radius: 8px;
-  background: var(--fundo-2);
+  border-bottom: 5px solid var(--borda);
   color: var(--texto-2);
   font-weight: 700;
 }
 
+.desafio-metas li:first-child {
+  border-bottom-left-radius: 3px;
+}
+
+.desafio-metas li:last-child {
+  border-bottom-right-radius: 3px;
+}
+
 .desafio-metas .proxima {
   color: var(--texto);
-  box-shadow: inset 0 0 0 2px var(--texto-2);
 }
 
 .desafio-metas .feita {
-  background: var(--eco);
-  color: var(--fundo);
+  border-color: var(--eco);
+  color: var(--eco);
 }
 
 .desafio-acao {
@@ -3034,8 +3036,7 @@
   color: var(--eco);
 }
 
-.troca,
-.troca-tipos {
+.troca {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
@@ -3062,23 +3063,6 @@
   background: none;
   outline: 2px dashed var(--borda);
   outline-offset: -2px;
-}
-
-.troca-tipos button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 4px;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 2px var(--borda);
-  font-weight: 700;
-}
-
-.troca-tipos .escolhido {
-  box-shadow: inset 0 0 0 2px var(--eco);
-  color: var(--eco);
 }
 
 .volta-chegadas .rosto-mercadora {
@@ -3575,16 +3559,19 @@
 .refrao-sozinho {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 3px;
   margin-bottom: 8px;
+  padding: 3px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
 }
 
 .refrao-sozinho button {
   --estilo: var(--eco);
   min-height: 48px;
   padding: 0 4px;
-  border-radius: 24px;
-  background: var(--fundo-3);
+  border-radius: 9px;
+  color: var(--estilo);
   font-weight: 700;
 }
 
@@ -3747,6 +3734,7 @@
 }
 
 .botao-bronze {
+  --aresta: #8f4826;
   background: linear-gradient(#f0a070, #c96f42);
   color: #2a0f0a;
 }

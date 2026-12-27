@@ -19,7 +19,7 @@ export function BotaoCompra({ rotulo, custo, habilitado, aoComprar, classe = '',
   const gestos = useSegurar(aoComprar, naLista);
   // aria-disabled, e não disabled: o ouro vai e volta, e o foco do teclado não pode sumir junto
   return (
-    <button className={`botao botao-compra ${habilitado ? '' : 'nao-da'} ${classe}`} aria-disabled={!habilitado} {...gestos}>
+    <button className={`botao botao-ouro botao-compra ${habilitado ? '' : 'nao-da'} ${classe}`} aria-disabled={!habilitado} {...gestos}>
       <span>{rotulo}</span>
       <span className="preco"><Icone nome="ouro" tam={16} /> {fmt(custo)}</span>
     </button>

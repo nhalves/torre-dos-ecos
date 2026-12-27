@@ -53,8 +53,9 @@
 }
 
 .no-painel > button {
-  background: none;
-  color: var(--texto-2);
+  padding: 4px;
+  background: var(--fundo-3) content-box;
+  color: var(--texto);
 }
 
 .no-painel .som-caixa {

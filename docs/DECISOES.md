@@ -601,3 +601,15 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Os quatro estilos de carta valem parecido:** em 8 h simuladas (3 partidas de cada), Feira chegava a 651 e os outros a 523 a 560. Dois degraus passou de 5 para 8 monstros por andar, dourados pagam 6 vezes e não 12, Pechincha desconta metade, e Solo e Coro ganharam golpes maiores: agora ficam todos entre 538 e 560.
 - **A Fogueira rende a metade:** 0,05 monstro por segundo por nível, para a luta continuar sendo a maior fonte de ouro por mais tempo.
 - **9.0.1, tela vazia na troca de versão:** uma página antiga pedia arquivos que já tinham saído do servidor. `public/reabrir.js`, de nome fixo e carregado antes de tudo, abre de novo uma vez; se falhar, larga a cópia guardada e tenta a última. Para quem ainda tem a página antiga, o service worker novo responde ao pedido velho com um recarregar.
+
+## Versão 9.1 — Tudo no lugar
+- **De onde veio:** uma auditoria de botões, janelas e configurações, com fotos de todas as telas no celular e no computador.
+- **Cor do botão é a moeda.** Dourado estava em botões que não gastavam ouro e perdia o sentido. Tocar o Sino continua dourado, por ser o botão dourado daquela tela.
+- **Botão indisponível tem contorno,** porque a cor antiga era a mesma do cartão embaixo dele.
+- **Configurações em quatro abas** (Geral, Automático, Progresso, Ajuda), em vez de uma lista com quatro dobras. O desmontar sozinho aparece também ali, além da Mochila.
+- **Trazer uma cópia mostra o recorde das duas** antes de trocar. Só o aviso escrito não dizia se a cópia era a certa.
+- **Apagar pede uma confirmação, e não três,** porque o progresso de antes fica em Cópias neste aparelho.
+- **Voltar entre janelas:** `trilha` no store guarda de onde a janela foi aberta. O X fecha todas, a seta volta uma.
+- **Na torre da semana a cópia sai de `guardado`,** o progresso de verdade. Antes saía o grupo emprestado.
+- **`.caminho` existe na partitura e na promoção:** o estilo de uma vazava na outra e juntava as notas do Sino.
+- Save igual ao da 9.0, na versão 35.

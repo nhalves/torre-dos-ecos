@@ -36,7 +36,7 @@ export function EntradaEstrada() {
   );
 }
 
-export function Estrada({ aoFechar }: { aoFechar: () => void }) {
+export function Estrada({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () => void }) {
   const [cidade, setCidade] = useState<CidadeId | null>(null);
   const { desafio, desafiar } = useNoite();
   const amigo = useEstado((s) => s.praca.amigos.find((a) => a.id === desafio) ?? null);
@@ -50,7 +50,7 @@ export function Estrada({ aoFechar }: { aoFechar: () => void }) {
   if (amigo?.noite) return <Preparo key={amigo.id} def={CIDADE_POR_ID[amigo.noite.cidade]} amigo={amigo} aoVoltar={() => desafiar(null)} aoFechar={aoFechar} />;
   if (cidade) return <Preparo key={cidade} def={CIDADE_POR_ID[cidade]} aoVoltar={() => setCidade(null)} aoFechar={aoFechar} />;
   return (
-    <Painel titulo="A estrada" aoFechar={aoFechar} classe="painel-estrada">
+    <Painel titulo="A estrada" aoFechar={aoFechar} aoVoltar={aoVoltar} classe="painel-estrada">
       <MapaDaEstrada aoEntrar={setCidade} />
     </Painel>
   );
@@ -170,15 +170,9 @@ function Preparo({ def, amigo, aoVoltar, aoFechar }: { def: CidadeDef; amigo?: A
   const ocupado = estado.camaras.luta !== null || estado.tentativa !== null;
   return (
     <Painel
-      titulo={
-        <span className="titulo-cidade">
-          <button className="painel-fechar" aria-label={amigo ? 'Voltar para a Praça' : 'Voltar para o mapa'} onClick={aoVoltar}>
-            <Icone nome="voltar" tam={24} />
-          </button>
-          {def.nome}
-        </span>
-      }
+      titulo={def.nome}
       aoFechar={aoFechar}
+      aoVoltar={aoVoltar}
       classe="painel-estrada painel-cidade"
       rodape={
         <>

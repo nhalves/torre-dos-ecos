@@ -195,7 +195,7 @@ O jogo abre direto no navegador, mas instalado ele roda em tela cheia e protege 
 
 O progresso fica salvo no próprio aparelho, sozinho, a cada 10 segundos. Não existe conta nem servidor: limpar os dados do navegador apaga o jogo.
 
-Em **Configurações** (a engrenagem no topo) dá para **Baixar cópia** e, em outro aparelho ou navegador, **Importar save**. Vale baixar uma cópia de vez em quando. Se importar por engano, o mesmo lugar tem um botão para voltar ao progresso de antes.
+Em **Configurações** (a engrenagem no topo) dá para **Baixar cópia** e, em outro aparelho ou navegador, **Escolher a cópia baixada**, na aba Progresso. Vale baixar uma cópia de vez em quando. Se importar por engano, o mesmo lugar tem um botão para voltar ao progresso de antes.
 
 ## Rodar no seu computador
 

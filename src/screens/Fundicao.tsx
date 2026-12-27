@@ -38,7 +38,7 @@ export function EntradaFundicao() {
   );
 }
 
-export function Fundicao({ aoFechar }: { aoFechar: () => void }) {
+export function Fundicao({ aoFechar, aoVoltar }: { aoFechar: () => void; aoVoltar?: () => void }) {
   const estado = useJogo((s) => s.estado);
   const refundir = useJogo((s) => s.refundir);
   const [confirmando, setConfirmando] = useState(false);
@@ -73,7 +73,7 @@ export function Fundicao({ aoFechar }: { aoFechar: () => void }) {
     </div>
   );
   return (
-    <Painel key={confirmando ? 'confirma' : 'oficina'} titulo={confirmando ? 'Refundir o Sino?' : 'Refundir o Sino'} aoFechar={confirmando ? () => setConfirmando(false) : aoFechar} classe="painel-metal" rodape={rodape}>
+    <Painel key={confirmando ? 'confirma' : 'oficina'} titulo={confirmando ? 'Refundir o Sino?' : 'Refundir o Sino'} aoFechar={confirmando ? () => setConfirmando(false) : aoFechar} aoVoltar={confirmando ? undefined : aoVoltar} classe="painel-metal" rodape={rodape}>
       {confirmando ? <Confirmacao /> : <Oficina />}
     </Painel>
   );
@@ -131,7 +131,7 @@ function Peca({ m }: { m: MetalDef }) {
           <Icone nome="ok" tam={20} /> Forjado
         </span>
       ) : (
-        <button className="botao botao-compra" disabled={!podeComprarMetal(estado, m.id)} aria-label={`Forjar ${m.nome} por ${custoMetal(estado, m.id)} de Bronze`} onClick={() => comprar(m.id)}>
+        <button className="botao botao-bronze botao-compra" disabled={!podeComprarMetal(estado, m.id)} aria-label={`Forjar ${m.nome} por ${custoMetal(estado, m.id)} de Bronze`} onClick={() => comprar(m.id)}>
           <span>Forjar</span>
           <span className="preco">
             <Icone nome="bronze" tam={16} /> {custoMetal(estado, m.id)}

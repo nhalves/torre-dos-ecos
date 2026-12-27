@@ -1,8 +1,21 @@
 # What's new
 
-What changed in each version of Belfry of Echoes, from newest to oldest. Your game's version is at the bottom of Settings. The 2.x versions are from December 2026. Every update keeps your saved progress.
+What changed in each version of Belfry of Echoes, from newest to oldest. Your game's version is at the bottom of Settings, in the Help tab. The 2.x versions are from December 2026. Every update keeps your saved progress.
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
+
+## 9.1 · Everything in its place
+Buttons, windows and settings reviewed one by one.
+
+- **Settings in four tabs:** General, Automatic, Progress and Help, instead of one long list. Everything the party does by itself is together, dismantling included.
+- **Loading a backup shows what is in it before the switch:** record, Echoes and play time, yours and the backup's. Copying the code takes one tap, and erasing everything asks once, with a way back in Backups on this device.
+- **A button's color tells you what it spends:** gold is gold, mint is Echoes or confirming, bronze is Bronze. A button you can't use yet has an outline instead of fading into the background.
+- **A window inside a window has a back arrow.** Esc and the phone's back button do the same, and the X closes everything.
+- **Tap the speaker** to mute music or effects, and again to return to the previous volume.
+- **Dismantling an Epic, Legendary or upgraded piece** asks for a second tap.
+- **Notices** no longer cover your gold and Echoes on the Bell tab, or the dismantle button in the Bag.
+- **The Bell's notes** fill the whole staff again, with no names touching.
+- **Fix:** during the weekly tower, a backup saved the borrowed party. Now it always saves yours.
 
 ## 9.0 · The tower, again
 The whole game reviewed from the first tap to the end: fewer systems, each one stronger, and everything telling you what it is for.

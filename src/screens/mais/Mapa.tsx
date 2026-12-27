@@ -1,5 +1,5 @@
 import { Rosto } from '../../components/Retrato';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { arte } from '../../arte';
 import { Sino } from '../../components/Sino';
 import { Icone } from '../../components/Icone';
@@ -157,7 +157,7 @@ export function Viagem({ aoViajar }: { aoViajar: () => void }) {
           Andar {alvo}
           {haChefe(useJogo.getState().estado, alvo) && <span className="negativo"> (chefe)</span>}
         </span>
-        <input type="range" min={1} max={max} value={Math.min(alvo, max)} onChange={(e) => setAlvo(Number(e.target.value))} aria-label="Escolher andar" />
+        <input type="range" min={1} max={max} value={Math.min(alvo, max)} style={{ '--v': `${((Math.min(alvo, max) - 1) / (max - 1)) * 100}%` } as CSSProperties} onChange={(e) => setAlvo(Number(e.target.value))} aria-label="Escolher andar" />
       </label>
       <button
         className="botao botao-eco"

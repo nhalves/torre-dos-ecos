@@ -107,8 +107,13 @@
 
 /* a Vila e o Sino têm botões embaixo */
 .app:not(.larga)[data-tela='sino'] .toasts {
-  top: calc(env(safe-area-inset-top) + 8px);
+  top: calc(env(safe-area-inset-top) + var(--topo-h) + 6px);
   bottom: auto;
+}
+
+/* a barra da Mochila tem o botão de desmontar */
+.app:not(.larga)[data-tela='mochila'] .toasts {
+  bottom: calc(env(safe-area-inset-bottom) + var(--abas-h) + 78px);
 }
 
 .app:not(.larga)[data-tela='vila'] .toasts {
@@ -720,6 +725,11 @@ body:has(.painel) .app .toasts {
   overflow: hidden;
   text-overflow: ellipsis;
   opacity: 0.85;
+}
+
+/* no computador o botão é estreito: o ganho desce para a segunda linha em vez de sumir */
+.app.larga .painel-luta .melhor-rende {
+  white-space: normal;
 }
 
 .melhor-progresso {
@@ -2379,7 +2389,7 @@ body:has(.painel) .app .toasts {
   border-radius: 9px;
   background: var(--eco);
   color: #0a1a1d;
-  font-size: 13px;
+  font-size: 14px;
   font-style: normal;
 }
 

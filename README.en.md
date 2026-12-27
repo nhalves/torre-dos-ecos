@@ -103,7 +103,7 @@ The game opens right in the browser, but installed it runs full screen and prote
 
 It is saved on your device, on its own, every 10 seconds. There is no account, server or tracking, so clearing the browser data deletes the game.
 
-In **Settings** (the gear at the top) you can **Save backup** and, on another device or browser, **Import save**. Do it now and then. If you import by mistake, the same place has a button to go back.
+In **Settings** (the gear at the top) you can **Save backup** and, on another device or browser, **Choose a backup file**, in the Progress tab. Do it now and then. If you import by mistake, the same place has a button to go back.
 
 ## Help test it
 

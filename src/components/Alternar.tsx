@@ -4,12 +4,7 @@ export function Alternar({ rotulo, descricao, ligado, aoMudar }: { rotulo: strin
     <button className="cartao linha alternar" role="switch" aria-checked={ligado} onClick={aoMudar}>
       <span className="cresce">
         <span className="nome">{rotulo}</span>
-        {descricao && (
-          <>
-            <br />
-            <span className="texto-2">{descricao}</span>
-          </>
-        )}
+        {descricao && <span className="texto-2">{descricao}</span>}
       </span>
       <span className={`chave ${ligado ? 'ligada' : ''}`}>
         <span />

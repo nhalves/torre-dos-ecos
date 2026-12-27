@@ -1,8 +1,21 @@
 # Novidades
 
-O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
+O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. A versão do seu jogo aparece no fim das Configurações, na aba Ajuda. As versões 2.x são de dezembro de 2026. Todas as atualizações mantêm o progresso salvo.
 
 [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
+
+## 9.1 · Tudo no lugar
+Botões, janelas e configurações revistos um por um.
+
+- **Configurações em quatro abas:** Geral, Automático, Progresso e Ajuda, no lugar de uma lista comprida. Tudo o que o grupo faz sozinho está junto, com o desmontar também.
+- **Trazer um progresso mostra o que vem antes de trocar:** recorde, Ecos e tempo de jogo, do seu e da cópia. Copiar o código leva um toque, e apagar tudo pede uma confirmação só, com volta em Cópias neste aparelho.
+- **A cor do botão diz o que ele gasta:** dourado é ouro, menta é Ecos ou confirmar, bronze é Bronze. O botão que ainda não dá para usar tem contorno, em vez de sumir no fundo.
+- **Janela dentro de janela tem seta de voltar.** O Esc e o voltar do celular fazem o mesmo, e o X fecha tudo.
+- **Toque no alto-falante** para calar a música ou os efeitos, e de novo para voltar ao volume de antes.
+- **Desmontar uma peça Épica, Lendária ou melhorada** pede um segundo toque.
+- **Os avisos** não cobrem mais o ouro e os Ecos na aba Sino, nem o botão de desmontar na Mochila.
+- **As notas do Sino** voltaram a ocupar a pauta inteira, sem nomes encostados.
+- **Conserto:** na torre da semana, a cópia do progresso levava o grupo emprestado. Agora leva sempre o seu.
 
 ## 9.0 · A torre de novo
 O jogo inteiro revisto do primeiro toque ao fim: menos sistemas, cada um mais forte, e tudo dizendo para que serve.

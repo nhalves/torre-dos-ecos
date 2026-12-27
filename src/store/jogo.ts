@@ -132,6 +132,9 @@ interface StoreJogo {
   toasts: Toast[];
   novidadesDiario: boolean;
   painel: PainelAberto | null;
+  /** Os painéis por onde a pessoa passou até chegar ao que está aberto. */
+  trilha: PainelAberto[];
+  voltarPainel: () => void;
   abrirPainel: (p: PainelAberto) => void;
   fecharPainel: () => void;
   leitura: Leitura | null;
@@ -376,12 +379,18 @@ export const useJogo = create<StoreJogo>((set, get) => {
   toasts: [],
   novidadesDiario: false,
   painel: null,
+  trilha: [],
+  voltarPainel: () => set((s) => (s.trilha.length > 0 ? { painel: s.trilha[s.trilha.length - 1], trilha: s.trilha.slice(0, -1) } : { painel: null })),
   abrirPainel: (painel) => {
     // na torre da semana só cabe o que é dela
     if (get().guardado && !['refroes', 'configuracoes', 'dev'].includes(painel)) return;
-    set(painel === 'diario' ? { painel, novidadesDiario: false, resultadoCamara: null } : { painel, resultadoCamara: null });
+    const { painel: antes, trilha } = get();
+    // reabrir um que já ficou para trás volta a ele, em vez de dar voltas
+    const passou = trilha.indexOf(painel);
+    const nova = antes === null ? [] : antes === painel ? trilha : passou >= 0 ? trilha.slice(0, passou) : [...trilha, antes];
+    set({ painel, trilha: nova, resultadoCamara: null, ...(painel === 'diario' && { novidadesDiario: false }) });
   },
-  fecharPainel: () => set((s) => ({ painel: null, estado: esperarDeNovo(s.estado) })),
+  fecharPainel: () => set((s) => ({ painel: null, trilha: [], estado: esperarDeNovo(s.estado) })),
   // quem fechou o jogo no meio do final volta para ele
   leitura: !inicial.estado.cenas.includes('abertura') ? ABERTURA : finalVisto(inicial.estado) && !inicial.estado.cenas.includes('final') ? { tipo: 'final', id: 'final' } : null,
   filaLeitura: [],
@@ -689,7 +698,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
       aplicar(depois, eventos.filter((e) => e !== fundiu));
       get().salvar();
     }, 1800);
-    setTimeout(() => set({ fundindo: null, painel: 'metal' }), 4400);
+    setTimeout(() => set({ fundindo: null, painel: 'metal', trilha: [] }), 4400);
   },
   comprarMetal: (id) => {
     const antes = get().estado;
@@ -833,20 +842,23 @@ export const useJogo = create<StoreJogo>((set, get) => {
   voltarACopia: (estado) => trocarProgresso(estado),
   baixarBackup: () => {
     const agora = Date.now();
+    // na torre da semana, o progresso que vale é o guardado, e não o grupo emprestado
+    const deVerdade = () => get().guardado ?? get().estado;
+    const anotar = () => set((s) => (s.guardado ? { guardado: { ...s.guardado, ultimoBackup: agora } } : { estado: { ...s.estado, ultimoBackup: agora } }));
     if (!PODE_BAIXAR) {
       // a página de teste por link não pode baixar arquivos: copia o mesmo código
-      navigator.clipboard.writeText(exportarBase64(get().estado)).then(
+      navigator.clipboard.writeText(exportarBase64(deVerdade())).then(
         () => {
-          set((s) => ({ estado: { ...s.estado, ultimoBackup: agora } }));
+          anotar();
           get().avisar('Código copiado. Guarde em um lugar seguro.', 'bom');
         },
         () => get().avisar('Não deu para copiar aqui.', 'ruim'),
       );
       return;
     }
-    set((s) => ({ estado: { ...s.estado, ultimoBackup: agora } }));
+    anotar();
     get().salvar();
-    baixarTexto(exportarBase64(get().estado));
+    baixarTexto(exportarBase64(deVerdade()));
   },
   conviteVisto: () => {
     set((s) => ({ estado: { ...s.estado, conviteInstalar: true } }));

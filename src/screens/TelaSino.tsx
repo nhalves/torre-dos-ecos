@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Alternar } from '../components/Alternar';
 import { Icone } from '../components/Icone';
 import { Painel } from '../components/Painel';
 import { Sino } from '../components/Sino';
@@ -127,7 +128,7 @@ export function TelaSino() {
               <button className="botao botao-sec" onClick={() => setConfirmando(false)}>
                 Agora não
               </button>
-              <button className="botao cresce" onClick={() => prestigiar()}>
+              <button className="botao botao-ouro cresce" onClick={() => prestigiar()}>
                 <span>Tocar o Sino</span>
                 <span className="preco">
                   <Icone nome="eco" tam={16} /> +{fmt(ganho)}
@@ -151,13 +152,7 @@ export function TelaSino() {
           {estado.desafio === '' ? <p>O grupo de agora vira a velha guarda e luta com vocês até perto do andar {Math.floor(estado.andarMax * ECO_ALCANCE)}.</p> : <p>O desafio {DESAFIO_POR_ID[estado.desafio].nome} termina aqui. As metas cumpridas ficam.</p>}
           {!hora && <p className="texto-2">No andar {proximoAndarComMaisEcos(estado)} o Sino rende mais.</p>}
           {entrada !== null && entrada > andarInicialRun(estado) && (
-            <label className="porta-direto">
-              <input type="checkbox" checked={estado.musica.direto} onChange={(e) => preferir(e.target.checked)} />
-              <span>
-                <strong>Entrar direto pelo andar {entrada}</strong>
-                <small>O ouro e as cartas dos andares pulados vêm junto.</small>
-              </span>
-            </label>
+            <Alternar rotulo={`Entrar direto pelo andar ${entrada}`} descricao="O ouro e as cartas dos andares pulados vêm junto." ligado={estado.musica.direto} aoMudar={() => preferir(!estado.musica.direto)} />
           )}
         </Painel>
       )}

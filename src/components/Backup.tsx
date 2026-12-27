@@ -11,14 +11,15 @@ function desde(quando: number): string {
 
 /** Quanto tempo faz desde a última cópia, com o botão para baixar outra. */
 export function BaixarBackup() {
-  const quando = useJogo((s) => s.estado.ultimoBackup);
+  // na torre da semana o progresso de verdade está guardado ao lado
+  const quando = useJogo((s) => (s.guardado ?? s.estado).ultimoBackup);
   const baixar = useJogo((s) => s.baixarBackup);
   return (
     <div className="backup">
-      <span className="texto-2">{desde(quando)}</span>
-      <button className="botao botao-sec" onClick={baixar}>
+      <button className="botao botao-largo" onClick={baixar}>
         <span className="com-icone"><Icone nome="baixar" /> {PODE_BAIXAR ? 'Baixar cópia' : 'Copiar progresso'}</span>
       </button>
+      <span className="texto-2">{desde(quando)}</span>
     </div>
   );
 }

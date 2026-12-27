@@ -66,6 +66,7 @@ export const ICONES = {
   presente: '<path d="M4 9h16v4H4zM5.5 13v7h13v-7M12 9v11M12 9C9 9 7 7.5 8 5.5S12 6 12 9zM12 9c3 0 5-1.5 4-3.5S12 6 12 9z"/>',
   lua: '<path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/>',
   aviso: '<path d="M12 4l9 16H3zM12 10v5M12 17.5v.1"/>',
+  ajuda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.7a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1-1.3 1.8M12 16.7v.1"/>',
   interroga: '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M12 18v.1"/>',
   rapido: '<path d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/>',
   brilho: '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',

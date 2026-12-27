@@ -1,8 +1,21 @@
 # Novedades
 
-Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más antigua. La versión de tu juego aparece al final de Configuración. Las versiones 2.x son de diciembre de 2026. Todas las actualizaciones mantienen el progreso guardado.
+Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más antigua. La versión de tu juego aparece al final de Configuración, en la pestaña Ayuda. Las versiones 2.x son de diciembre de 2026. Todas las actualizaciones mantienen el progreso guardado.
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
+
+## 9.1 · Todo en su lugar
+Botones, ventanas y configuración revisados uno por uno.
+
+- **Configuración en cuatro pestañas:** General, Automático, Progreso y Ayuda, en vez de una lista larga. Todo lo que el grupo hace solo está junto, también desmontar.
+- **Traer un progreso muestra lo que hay antes de cambiar:** récord, Ecos y tiempo de juego, del tuyo y de la copia. Copiar el código pide un toque, y borrar todo pide una sola confirmación, con vuelta en Copias en este dispositivo.
+- **El color del botón dice qué gasta:** dorado es oro, menta es Ecos o confirmar, bronce es Bronce. El botón que aún no se puede usar tiene contorno, en vez de perderse en el fondo.
+- **Una ventana dentro de otra tiene flecha para volver.** Esc y el botón atrás del celular hacen lo mismo, y la X cierra todo.
+- **Toca el altavoz** para silenciar la música o los efectos, y otra vez para recuperar el volumen anterior.
+- **Desmontar una pieza Épica, Legendaria o mejorada** pide un segundo toque.
+- **Los avisos** ya no tapan el oro y los Ecos en la pestaña Campana, ni el botón de desmontar en la Mochila.
+- **Las notas de la Campana** vuelven a ocupar todo el pentagrama, sin nombres pegados.
+- **Arreglo:** en la torre de la semana, la copia del progreso llevaba el grupo prestado. Ahora lleva siempre el tuyo.
 
 ## 9.0 · La torre, otra vez
 El juego entero revisado del primer toque al final: menos sistemas, cada uno más fuerte, y todo diciendo para qué sirve.

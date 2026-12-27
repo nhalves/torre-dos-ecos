@@ -501,6 +501,12 @@
   color: var(--texto-2);
 }
 
+.coluna-praca .bolinha {
+  top: 50%;
+  right: 16px;
+  translate: 0 -50%;
+}
+
 /* durante a tentativa */
 .topo-relogio.acabando .topo-valor {
   color: var(--vermelho);

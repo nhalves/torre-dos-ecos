@@ -74,3 +74,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **8.2 — Cada peça tem um som.** Nove timbres nas peças Épicas e Lendárias, relíquias que despertam depois de uma proeza, e oito acordes de três relíquias.
 - [x] **8.3 — Sem adivinhação.** Volume nas telas que cobrem a engrenagem, compra que diz o que rende, primeira memória, canja e refrões explicados, e menos avisos no começo.
 - [x] **9.0 — A torre de novo.** O jogo inteiro revisto: quatro sistemas a menos, chefes que seguram a subida, Sino que diz o ganho, Vila de poucos níveis, cartas mais fortes e uma explicação para tudo na tela.
+- [x] **9.1 — Tudo no lugar.** Botões com uma cor para cada moeda, volta entre janelas, configurações em quatro abas e cópia do progresso com prévia.

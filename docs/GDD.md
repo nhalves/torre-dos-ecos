@@ -547,10 +547,12 @@ O botão **?** no topo explica o que está na tela: no celular, liga um modo em 
 
 Enquanto uma memória ou conversa está aberta, a luta para. Conversas esperam quem está em outra tela voltar para a luta.
 
-No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
+No topo ficam o **Diário** (missões, conquistas, números) e as **Configurações**, em quatro abas: Geral (som, tela, idioma), Automático (o que o grupo faz sozinho e as confirmações), Progresso (cópias, instalar, apagar) e Ajuda. Antes de trocar o progresso por uma cópia, o jogo mostra o recorde das duas.
+
+Janela aberta de dentro de outra tem seta de voltar; o X fecha todas. Em tela larga a luta fica sempre à vista; a partir de 1360 px há uma terceira coluna com missões e mapa.
 
 ## 14. Estilo visual
 - Gravura noturna iluminada pelo som: silhuetas escuras com contorno de luz, um cenário por região, tudo desenhado para o jogo (sem emojis e sem imagens de terceiros).
-- Cores: fundo #0a1a1d, painéis #10272a e #1a3639, texto #f3ead7, eco #9ff0c8, perigo #ff7a5c. O latão #e0b25c é reservado para ouro e para o que dá para comprar agora.
+- Cores: fundo #0a1a1d, painéis #10272a e #1a3639, texto #f3ead7, eco #9ff0c8, perigo #ff7a5c. O latão #e0b25c é reservado para ouro e para o que dá para comprar agora. O botão tem a cor do que gasta: latão para ouro, eco para Ecos, fragmentos e confirmar, bronze para Bronze, vermelho para apagar. O indisponível fica só com o contorno.
 - Títulos em Grenze Gotisch, interface em Alegreya Sans (as duas embutidas no jogo).
 - Botões grandes (mínimo 48 px de altura), fonte legível, nada que dependa de hover.

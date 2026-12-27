@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const FOCAVEIS = 'button:not([disabled]), a[href], input:not([disabled]), textarea, [tabindex="0"]';
+const FOCAVEIS = 'button:not([disabled]), a[href], input:not([disabled]), textarea, summary, [tabindex="0"]';
 
 /** Leva o foco para o painel ao abrir, segura o Tab dentro dele e devolve o foco ao fechar. */
 export function useFocoPreso<T extends HTMLElement>() {

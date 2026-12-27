@@ -180,12 +180,6 @@
   font: 600 23px/1.1 var(--titulo);
 }
 
-.titulo-cidade {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .cidade-foto {
   position: relative;
   flex: none;

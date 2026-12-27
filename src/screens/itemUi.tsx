@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FiguraItem } from '../components/FiguraItem';
 import { Icone } from '../components/Icone';
@@ -79,6 +80,7 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
   const desequipar = useJogo((s) => s.desequipar);
   const desmontar = useJogo((s) => s.desmontar);
   const melhorar = useJogo((s) => s.melhorar);
+  const [certeza, setCerteza] = useState(false);
   const local = acharItem(estado, itemId);
   if (!local) return null;
   const { item, heroi } = local;
@@ -103,12 +105,15 @@ export function PainelItem({ itemId, aoFechar }: { itemId: string; aoFechar: () 
           ) : (
             <button
               className="botao botao-sec"
+              onBlur={() => setCerteza(false)}
               onClick={() => {
+                // Épica, Lendária e melhorada custam a voltar: a primeira vez só pergunta
+                if (!certeza && (item.raridade === 'epico' || item.raridade === 'lendario' || item.melhoria > 0)) return setCerteza(true);
                 desmontar(item.id);
                 aoFechar();
               }}
             >
-              <span>Desmontar</span>
+              <span>{certeza ? 'Desmontar mesmo' : 'Desmontar'}</span>
               <span className="preco">
                 <Icone nome="fragmento" tam={16} /> +{fmt(fragmentosDoItem(estado, item))}
               </span>

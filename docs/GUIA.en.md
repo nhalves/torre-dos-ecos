@@ -561,9 +561,9 @@ It is worth it when the climb has slowed down. With active play, the first retur
 
 ## Controls and settings
 
-The lessons from the beginning are in **Settings, See the lessons again**: you can review them all and, until the second Bell, turn them on or off. Right below, **Words of the tower** explains every term that has shown up in your climb so far.
+The lessons from the beginning are in **Settings, Help**: you can review them all and, until the second Bell, turn them on or off in the Automatic tab. Right below, **Words of the tower** explains every term that has shown up in your climb so far.
 
-The game is in Portuguese, English and Spanish, and asks for your language the first time it opens. The name follows: Torre dos Ecos in Portuguese and Torre de los Ecos in Spanish. You can change it in **Settings, Language**, and your progress isn't touched.
+The game is in Portuguese, English and Spanish, and asks for your language the first time it opens. The name follows: Torre dos Ecos in Portuguese and Torre de los Ecos in Spanish. You can change it in **Settings, General**, and your progress isn't touched.
 
 **What is this?** The **?** button at the top explains what is on the screen. On a phone, tap it and then anything outlined: the fight waits. On a computer, just rest the mouse on it.
 
@@ -622,13 +622,13 @@ In Settings, under Display, turn on **Larger text** or **Keep screen on**.
 Only one tab plays at a time, so one doesn't erase the other's progress. Tap **Continue here** to bring the game back.
 
 **I want to report a problem or share an opinion.**
-In Settings, **Copy test summary** puts together the version, floor, play time, screen and browser. Paste it in your comment or in an [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
+In **Settings, Help**, **Copy test summary** puts together the version, floor, play time, screen and browser. Paste it in your comment or in an [issue](https://github.com/nhalves/torre-dos-ecos/issues/new/choose).
 
 **How do I take my progress to another device?**
-In Settings, tap **Save backup**. On the other device, use **Import save** and choose the file, or paste the code. The progress that was there is replaced. If it was a mistake, open **Copies on this device**, in Settings, and go back to **Before the last switch**.
+In **Settings, Progress**, tap **Save backup**. On the other device, open the same place, choose the file or paste the code, check the record and confirm. The progress that was there is replaced. If it was a mistake, open **Backups on this device**, in Settings, and go back to **Before the last switch**.
 
 **I did something I didn't mean to. Can I go back?**
-The game keeps, on its own, how you were at the start of the last three days you played. In Settings, open **Copies on this device** and choose one. Your current progress is kept too, under **Before the last switch**, until you import, go back or erase again.
+The game keeps, on its own, how you were at the start of the last three days you played. In **Settings, Progress**, open **Backups on this device** and choose one. Your current progress is kept too, under **Before the last switch**, until you import, go back or erase again.
 
 **I installed it on my iPhone and my progress is gone.**
 On iPhone, the installed game and Safari keep separate progress. Open the game in Safari, save a backup and import it in the installed game.

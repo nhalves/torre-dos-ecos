@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { arte } from '../arte';
+import { Alternar } from '../components/Alternar';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_PORTAS, ANDARES_POR_PORTA, PORTA_ESPERA_S } from '../game/config';
@@ -93,13 +94,7 @@ function Preferencia() {
       <p className="texto-2">
         {sozinho === '' ? `O grupo espera ${PORTA_ESPERA_S} segundos e entra em uma das duas.` : `Uma das duas portas será sempre de ${TIPO_POR_ID[sozinho].nome}, ${TIPO_POR_ID[sozinho].resumo}. Se você não escolher, o grupo entra nela.`}
       </p>
-      <label className="porta-direto">
-        <input type="checkbox" checked={direto} onChange={(e) => mudar(sozinho, e.target.checked)} />
-        <span>
-          <strong>Entrar sem esperar</strong>
-          <small>O grupo não para mais nas encruzilhadas.</small>
-        </span>
-      </label>
+      <Alternar rotulo="Entrar sem esperar" descricao="O grupo não para mais nas encruzilhadas." ligado={direto} aoMudar={() => mudar(sozinho, !direto)} />
     </section>
   );
 }

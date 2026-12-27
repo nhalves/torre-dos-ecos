@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { localDoIdioma } from '../idioma';
 import { useJogo } from '../store/jogo';
 import { lerCopias, type Copia } from '../store/persistencia';
+import { Dobra } from './Dobra';
 import { useFormato } from './useFormato';
 
 function quando(dia: Date | null): string {
@@ -22,8 +23,7 @@ export function CopiasDoSave() {
   const fmt = useFormato();
   if (copias.length === 0) return null;
   return (
-    <details className="cartao licoes-rever grupo-config">
-      <summary>Cópias neste aparelho</summary>
+    <Dobra icone="relogio" titulo="Cópias neste aparelho">
       <p className="texto-2">O jogo guarda sozinho como você estava no começo dos últimos dias.</p>
       {copias.map((c) => (
         <div key={c.chave} style={{ marginTop: 8 }}>
@@ -44,7 +44,7 @@ export function CopiasDoSave() {
                 Cancelar
               </button>
               <button
-                className="botao botao-ouro cresce"
+                className="botao cresce"
                 onClick={() => {
                   voltar(c.estado);
                   avisar('Cópia de volta. O progresso de antes também ficou guardado.', 'bom');
@@ -56,6 +56,6 @@ export function CopiasDoSave() {
           )}
         </div>
       ))}
-    </details>
+    </Dobra>
   );
 }

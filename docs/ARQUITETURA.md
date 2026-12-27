@@ -130,7 +130,7 @@ Abrir os arquivos do repositório direto em um servidor comum mostra uma página
 
 **Ritmo do jogo.** `src/game/simulacao.ts` joga sozinho, sem tela, comprando o que o botão "Melhor compra" sugere. O teste `simulacao.test.ts` falha se a primeira subida sair da meta de 30 a 50 minutos até o andar 30. Rode depois de mexer em `config.ts`.
 
-**Painel dev.** Sete toques no número da versão, no fim das Configurações, abrem um painel com ouro, andares, Ecos, itens, velocidade do tempo e simulação de ausência. Ele altera o save de verdade, então baixe uma cópia antes.
+**Painel dev.** Sete toques no número da versão, no fim da aba Ajuda das Configurações, abrem um painel com ouro, andares, Ecos, itens, velocidade do tempo e simulação de ausência. Ele altera o save de verdade, então baixe uma cópia antes.
 
 ## Arte e ícones
 

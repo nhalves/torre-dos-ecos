@@ -16,10 +16,12 @@ export function AjusteDoSom() {
   const ms = Math.round(atrasoDoSom() * 1000);
   return (
     <>
-      <button className="botao botao-sec botao-largo" onClick={() => setAberto(true)}>
-        <span className="com-icone">
-          <Icone nome="som" /> {ms > 0 ? `Fone sem fio: ajustado em ${ms} ms` : 'Ajustar para fone sem fio'}
+      <button className="config-ir" onClick={() => setAberto(true)}>
+        <span className="cresce">
+          <span className="nome">Ajustar para fone sem fio</span>
+          <span className="texto-2">{ms > 0 ? `Ajustado em ${ms} ms` : 'Acerta o anel com o som que chega atrasado'}</span>
         </span>
+        <Icone nome="direita" tam={20} />
       </button>
       {aberto && createPortal(<Medida aoFechar={() => setAberto(false)} />, document.body)}
     </>

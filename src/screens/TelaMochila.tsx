@@ -26,7 +26,7 @@ const FILTROS: { valor: Filtro; rotulo: string }[] = [
   { valor: 'amuleto', rotulo: 'Amuletos' },
 ];
 
-const AUTO: { valor: DesmontarAuto; rotulo: string }[] = [
+export const AUTO: { valor: DesmontarAuto; rotulo: string }[] = [
   { valor: 'nao', rotulo: 'Não' },
   { valor: 'comum', rotulo: 'Comuns' },
   { valor: 'incomum', rotulo: 'Até Incomuns' },
