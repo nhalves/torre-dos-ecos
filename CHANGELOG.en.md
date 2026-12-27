@@ -4,6 +4,9 @@ What changed in each version of Belfry of Echoes, from newest to oldest. Your ga
 
 [Português](CHANGELOG.md) · [Español](CHANGELOG.es.md) · [Player's guide](docs/GUIA.en.md) · [▶ Play](https://nhalves.github.io/torre-dos-ecos/?lang=en)
 
+## 9.2.1 · Fix
+- **The fight no longer stops halfway.** With the Siege card, a theater or street boss could freeze, with the clock stopped, and never ask its question.
+
 ## 9.2 · Play it your way
 Cards and relics now decide what a climb is like, and the best of the game arrives much sooner.
 

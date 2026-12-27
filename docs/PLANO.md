@@ -76,3 +76,4 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **9.0 — A torre de novo.** O jogo inteiro revisto: quatro sistemas a menos, chefes que seguram a subida, Sino que diz o ganho, Vila de poucos níveis, cartas mais fortes e uma explicação para tudo na tela.
 - [x] **9.1 — Tudo no lugar.** Botões com uma cor para cada moeda, volta entre janelas, configurações em quatro abas e cópia do progresso com prévia.
 - [x] **9.2 — Escolha o seu jeito.** Quatro cartas do mesmo estilo mudam a subida, relíquia vale carta, cada estilo tem uma tarefa que rende Ecos, e o teatro, os instrumentos e a sua música chegam horas antes.
+- [x] **9.2.1 — Conserto.** A carta Cerco congelava a luta contra chefes que perguntam.

@@ -4,6 +4,9 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 9.2.1 · Arreglo
+- **El combate ya no se detiene a mitad.** Con la carta Cerco, un jefe del teatro o de la calle podía congelarse, con el reloj parado, sin hacer nunca su pregunta.
+
 ## 9.2 · A tu manera
 Las cartas y las reliquias ahora deciden cómo es la subida, y lo mejor del juego llega mucho antes.
 

@@ -447,7 +447,6 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     const relogio = parado || cantando(s) ? 0 : musica.relogio * (despertou(s, 'coro') ? REFRAO_RELOGIO : 1) * (tempoArrasta(s) ? TEMPO_ARRASTA_RELOGIO : 1) * (feiticoAtual(s) === 'marcha' ? MARCHA_RELOGIO : 1);
     const dps = dpsEfetivo(s) - (feiticoAtual(s) === 'acorde' ? c.hpMax * ACORDE_CURA_S : 0);
     let trecho = t;
-    if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s)) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
     for (const d of DURACOES) if (c[d] > 0 && (d !== 'certeira' || !chefe || !temReliquia(s, 'palheta'))) trecho = Math.min(trecho, c[d]);
     if (parado) trecho = Math.min(trecho, areiaMax - c.areia);
     trecho = Math.min(trecho, ateMudarRegra(s), ateOCompasso(s), ateResponder(s));
@@ -456,6 +455,8 @@ export function passoCombate(s: GameState, dt: number, rng: Rng, eventos: Evento
     if (c.aviso > 0) trecho = Math.min(trecho, c.aviso);
     if (chefe) trecho = Math.min(trecho, (c.chefeTempoRestante as number) / relogio, s.camaras.luta || parado || perguntaAgora(s) !== '' || c.aviso > 0 || c.golpeEm <= 0 ? Infinity : c.golpeEm);
     const piso = pisoDaVida(s);
+    // o Cerco muda a conta na metade da vida, a não ser que uma pergunta segure o chefe antes disso
+    if (dps > 0 && temRefrao(s, 'cerco') && !cercado(s) && piso < c.hpMax / 2) trecho = Math.min(trecho, (c.hp - c.hpMax / 2) / dps);
     // para exatamente onde a próxima pergunta começa
     if (!s.camaras.luta && piso > 0 && dps > 0 && c.hp > piso * (1 + 1e-9)) trecho = Math.min(trecho, (c.hp - piso) / dps);
     const tempoMatar = dps > 0 && piso <= 0 ? c.hp / dps : Infinity;

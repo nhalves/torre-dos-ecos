@@ -4,6 +4,9 @@ O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. 
 
 [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
 
+## 9.2.1 · Conserto
+- **A luta não para mais no meio.** Quem tinha a carta Cerco podia ver o chefe do teatro ou da rua congelar, com o relógio parado, sem nunca fazer a pergunta.
+
 ## 9.2 · Escolha o seu jeito
 As cartas e as relíquias agora decidem como é a subida, e o melhor do jogo chega bem mais cedo.
 

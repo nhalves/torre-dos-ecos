@@ -81,6 +81,15 @@ describe('as perguntas', () => {
     expect(s.combate.atordoado).toBe(0);
   });
 
+  it('a carta Cerco não congela a luta quando a pergunta segura a vida acima da metade', () => {
+    let s = diante(810);
+    s.refroes.meus = ['cerco'];
+    s = ate(s, 10);
+    expect(perguntaAgora(s)).not.toBe('');
+    for (let i = 0; i < 1200 && s.andarAtual === 810; i++) s = tick(s, 0.1, meio).estado;
+    expect(s.andarAtual).toBe(811);
+  });
+
   it('três acertos no anel respondem; tudo certo dá o embalo até o próximo chefe', () => {
     let s = diante(410);
     const antes = monstrosPorAndar(s);
