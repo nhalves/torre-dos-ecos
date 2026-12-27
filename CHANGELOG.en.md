@@ -9,7 +9,7 @@ The opening says less and explains more. It came from an outside player's test.
 
 - **Volume within reach:** the opening, conversations, jams, the ending and nights on the road now have a sound button, with music and effects apart.
 - **What a purchase does:** the golden button shows the damage per second or gold per second you gain, and tells you when the purchase is for the Village.
-- **The glowing scroll:** the first one says **Read** and opens its story right away. The rest go to the Journal, as before.
+- **The glowing scroll:** every memory opens on screen again as soon as you tap it, and the first one says **Read**. They are all kept in the Journal.
 - **Jams and refrains:** the first invitation tells you what it's for before you tap.
 - **Fewer notices:** on your first climb, up to floor 10, quests and achievements pay out without a notice in the fight. They wait in the Journal.
 - **Shorter texts** in the opening and the lessons.

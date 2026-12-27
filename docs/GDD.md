@@ -45,7 +45,7 @@
 - **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
 - **Melhor compra:** compara o próximo nível de cada herói e a próxima unidade de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação.
 - **O que ela mostra:** o dano por segundo que o herói soma ou o ouro por segundo que a construção rende, com o nome da Vila.
-- **Primeiros andares:** na primeira subida, até o andar 10 (`ANDAR_DOS_AVISOS`), missão, conquista e a proeza do andar não avisam na luta; rendem igual e acendem o Diário. A primeira memória recolhida abre na hora.
+- **Primeiros andares:** na primeira subida, até o andar 10 (`ANDAR_DOS_AVISOS`), missão, conquista e a proeza do andar não avisam na luta; rendem igual e acendem o Diário. Toda memória abre na hora em que é recolhida.
 - **Gastar ouro sozinho:** abre no primeiro Sino e começa desligado. Uma vez por segundo de jogo, faz até 10 compras da Melhor compra. Com muito ouro, cada uma leva vários níveis, até 10% do que há no bolso. Recruta heróis também, e vale na torre da semana. Não age com o jogo fechado.
 - **Dano total do grupo (DPS):** soma de todos os heróis × bônus globais.
 
