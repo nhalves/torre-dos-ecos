@@ -21,6 +21,7 @@ El juego entero revisado del primer toque al final: menos sistemas, cada uno má
 - **Las historias detienen la lucha** mientras lees, y no interrumpen a quien está en otra pantalla. La memoria ya no desaparece: espera tu toque.
 - **Salieron** los timbres, los acordes, el dominio de las tonadas y el despertar de las reliquias. Todo lo que tenías en ellos se volvió fragmentos, y las reliquias ya valen lo que valían despiertas.
 - **Tu progreso continúa.** La Villa antigua se cambió por niveles nuevos del mismo valor.
+- **Arreglo (9.0.1):** si una versión nueva llega justo al abrir el juego, se vuelve a abrir solo, en vez de quedarse con la pantalla vacía.
 
 ## 8.3 · Sin adivinar
 El comienzo habla menos y explica mejor. Salió de la prueba de un jugador de fuera.

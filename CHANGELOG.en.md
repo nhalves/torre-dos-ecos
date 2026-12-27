@@ -21,6 +21,7 @@ The whole game reviewed from the first tap to the end: fewer systems, each one s
 - **Stories pause the fight** while you read, and don't interrupt you on another screen. A memory no longer disappears: it waits for your tap.
 - **Gone:** timbres, chords, tune mastery and relic awakening. Everything you had in them became fragments, and relics are already as strong as they were awakened.
 - **Your progress continues.** The old Village was swapped for new levels of the same value.
+- **Fix (9.0.1):** if a new version arrives right as you open the game, it reopens by itself instead of showing an empty screen.
 
 ## 8.3 · No guesswork
 The opening says less and explains more. It came from an outside player's test.

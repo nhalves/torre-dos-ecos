@@ -600,3 +600,4 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - Não testado em aparelho real nem com o som ouvido por uma pessoa.
 - **Os quatro estilos de carta valem parecido:** em 8 h simuladas (3 partidas de cada), Feira chegava a 651 e os outros a 523 a 560. Dois degraus passou de 5 para 8 monstros por andar, dourados pagam 6 vezes e não 12, Pechincha desconta metade, e Solo e Coro ganharam golpes maiores: agora ficam todos entre 538 e 560.
 - **A Fogueira rende a metade:** 0,05 monstro por segundo por nível, para a luta continuar sendo a maior fonte de ouro por mais tempo.
+- **9.0.1, tela vazia na troca de versão:** uma página antiga pedia arquivos que já tinham saído do servidor. `public/reabrir.js`, de nome fixo e carregado antes de tudo, abre de novo uma vez; se falhar, larga a cópia guardada e tenta a última. Para quem ainda tem a página antiga, o service worker novo responde ao pedido velho com um recarregar.

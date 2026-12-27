@@ -151,7 +151,7 @@ Cada push na `main` roda [`pages.yml`](../.github/workflows/pages.yml): instala,
 
 Em uma cópia do repositório, ative em **Settings → Pages → Source: GitHub Actions**. O caminho do site vem do nome do repositório, pela variável `BASE_PATH`.
 
-**Atualização de quem já joga.** O service worker novo fica esperando. `src/store/atualizar.ts` troca a versão quando a pessoa esconde a aba e nada está no meio; o botão em Configurações troca na hora. O código, os estilos e as fontes entram no cache da instalação; a arte entra quando aparece (`runtimeCaching` no `vite.config.ts`).
+**Atualização de quem já joga.** O service worker novo fica esperando. `src/store/atualizar.ts` troca a versão quando a pessoa esconde a aba e nada está no meio; o botão em Configurações troca na hora. O código, os estilos e as fontes entram no cache da instalação; a arte entra quando aparece (`runtimeCaching` no `vite.config.ts`). Se a página pedir um arquivo que já saiu do servidor, `public/reabrir.js` abre o jogo de novo.
 
 **Imagem do link.** `public/capa.jpg` (1200 × 630) aparece quando o endereço é compartilhado. As etiquetas ficam no `index.html`.
 

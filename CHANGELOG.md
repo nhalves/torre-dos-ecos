@@ -21,6 +21,7 @@ O jogo inteiro revisto do primeiro toque ao fim: menos sistemas, cada um mais fo
 - **Histórias param a luta** enquanto você lê, e não interrompem quem está em outra tela. Memória não some mais: espera o seu toque.
 - **Saíram** os timbres, os acordes, o domínio das toadas e o despertar das relíquias. Tudo o que você tinha neles virou fragmentos, e as relíquias já valem o que valiam despertas.
 - **Seu progresso continua.** A Vila antiga foi trocada pelos níveis novos de mesmo valor.
+- **Conserto (9.0.1):** se uma versão nova chega bem na hora de abrir o jogo, ele abre de novo sozinho, em vez de ficar com a tela vazia.
 
 ## 8.3 · Sem adivinhação
 O começo fala menos e explica melhor. Veio do teste de um jogador de fora.

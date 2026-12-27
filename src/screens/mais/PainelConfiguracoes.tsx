@@ -19,7 +19,7 @@ import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '9.0.0';
+export const VERSAO_JOGO = '9.0.1';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },

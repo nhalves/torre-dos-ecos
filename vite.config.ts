@@ -66,6 +66,16 @@ const adiantarJogo = (): Plugin => ({
   },
 });
 
+/** Entra antes de tudo na página: é quem percebe quando nem o arquivo de entrada carrega. */
+const reabrirSozinho = (): Plugin => ({
+  name: 'reabrir-sozinho',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: () => [{ tag: 'script', attrs: { src: (process.env.BASE_PATH ?? '/torre-dos-ecos/') + 'reabrir.js' }, injectTo: 'head-prepend' }],
+  },
+});
+
 /** O app instalado leva o nome da língua: a página troca o manifesto por um destes (ver vestirPagina em src/idioma.ts). */
 const manifestosTraduzidos = (): Plugin => ({
   name: 'manifestos-traduzidos',
@@ -90,6 +100,7 @@ export default defineConfig(({ command, isPreview }) => ({
     // nos testes o jogo fica em português, como está no código
     !process.env.VITEST && idiomas(),
     react(),
+    process.env.VITE_ARQUIVO_UNICO !== '1' && reabrirSozinho(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && politica(), // no arquivo único o código vai dentro da página
     process.env.VITE_ARQUIVO_UNICO !== '1' && adiantarJogo(),
     process.env.VITE_ARQUIVO_UNICO !== '1' && process.env.VITE_ITCH !== '1' && manifestosTraduzidos(),
@@ -103,7 +114,19 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallback: 'index.html',
         clientsClaim: true, // já na primeira visita a arte passa a ser guardada
         // a arte (10 MB) fica guardada conforme aparece, para a primeira visita não gastar os dados do celular
-        runtimeCaching: [{ urlPattern: /\/assets\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'arte', expiration: { maxEntries: 600 }, cacheableResponse: { statuses: [200] } } }],
+        runtimeCaching: [
+          {
+            // só chega aqui o que não é desta versão: uma página antiga, aberta bem na troca, pedindo o jogo que já saiu do servidor
+            urlPattern: /\/assets\/(index|main)-[^/]*\.js$/,
+            handler: async ({ request }) => {
+              const r = await fetch(request);
+              if (r.status !== 404) return r;
+              const reabre = "const u=new URL(location.href);if(!u.searchParams.has('de-novo')){u.searchParams.set('de-novo','1');location.replace(u)}";
+              return new Response(reabre, { headers: { 'Content-Type': 'text/javascript' } });
+            },
+          },
+          { urlPattern: /\/assets\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'arte', expiration: { maxEntries: 600 }, cacheableResponse: { statuses: [200] } } },
+        ],
       },
     }),
   ],
