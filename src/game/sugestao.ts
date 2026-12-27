@@ -21,6 +21,9 @@ export type Sugestao = ({ tipo: 'heroi'; id: HeroiId; ateMarco?: boolean; aprend
 const PESO_DANO = 0.5;
 /** Compras de troco (abaixo desta fração do ouro) contam como se custassem isso: com o bolso cheio, vale o ganho maior. */
 const TROCO = 0.02;
+/** Todo herói chega pelo menos a este nível quando isso custa só esta fração do ouro. */
+const NIVEL_EM_DIA = 50;
+const TROCO_ATRASADO = 0.01;
 /** Cada compra de níveis soma pelo menos este tanto ao herói: um nível no meio de duzentos ninguém nota. */
 const PASSO_NOTAVEL = 0.05;
 const PASSO_MAX = 25; // mais que isto de uma vez custa várias vezes o primeiro nível do passo
@@ -66,6 +69,17 @@ export function ganhoDeOuro(s: GameState, sug: Sugestao): number {
   return Math.max(0, ouroPorSegundoTotal(comMais(s, sug)) - ouroPorSegundoTotal(s));
 }
 
+/** Quem ficou para trás enquanto o ouro de um herói crescia: por um troco do bolso, chega ao próximo dobro de dano e aprende a habilidade. */
+function heroiAtrasado(s: GameState): Sugestao | null {
+  for (const h of HEROIS) {
+    const { nivel } = s.herois[h.id];
+    if (nivel === 0 || nivel >= NIVEL_EM_DIA || foraDoDesafio(s, h.id)) continue;
+    const marco = ofertaHeroiAteMarco(s, h.id);
+    if (marco?.podeComprar && marco.custo <= s.ouro * TROCO_ATRASADO) return { tipo: 'heroi', id: h.id, ateMarco: true, ...marco };
+  }
+  return null;
+}
+
 /**
  * A compra que mais ajuda pelo que custa. Pode não caber ainda: se juntar uns segundos rende bem mais, vale juntar.
  * Quem perdeu de um chefe só ouve falar de dano, quem viaja longe da luta não entra, e herói novo que cabe no bolso vem antes de tudo.
@@ -94,6 +108,8 @@ export function melhorCompra(s: GameState): Sugestao | null {
     if (!perto || nota < perto.nota) perto = { nota, sug };
   };
 
+  const atrasado = soDano ? null : heroiAtrasado(s);
+  if (atrasado) return atrasado;
   for (const h of HEROIS) {
     if (foraDoDesafio(s, h.id)) continue;
     const { nivel } = s.herois[h.id];

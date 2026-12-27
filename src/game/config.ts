@@ -23,7 +23,7 @@ export const OURO_INICIAL = 15;
 // ---- Acampamento (GDD §7) ----
 export const EXPOENTE_CUSTO_VILA = 0.25; // o nível n custa custoBase × 10^(n·(n+1)·isto): os primeiros vêm logo, os últimos são o prêmio de uma subida inteira
 export const NIVEL_VILA_MAX = 60;
-export const FOGUEIRA_MONSTROS_S = 0.1; // por nível: que parte de um monstro do andar mais alto ela rende por segundo
+export const FOGUEIRA_MONSTROS_S = 0.05; // por nível: que parte de um monstro do andar mais alto ela rende por segundo
 export const FOGUEIRA_MINIMO = 0.5; // ouro por segundo por nível, nos primeiros andares
 export const BONUS_VILA = { horta: 0.25, mina: 0.25, ferraria: 0.25, mercado: 0.25, biblioteca: 0.1 }; // por nível
 export const FRACAO_REVELAR_CONSTRUCAO = 0.5; // "???" até ter 50% do custo
@@ -123,24 +123,24 @@ export const REFRAO_ECO_FORCA = 0.5;
 export const REFRAO_IMPROVISO_S = 15;
 export const REFRAO_PASSA_VEZ_S = 3;
 export const REFRAO_ENSAIO_MANUAL = 1.4;
-export const REFRAO_PALCO_MULT = 1.5;
+export const REFRAO_PALCO_MULT = 2;
 export const REFRAO_FINAL_A_CADA = 5;
-export const REFRAO_FINAL_S = 15;
+export const REFRAO_FINAL_S = 40;
 // Coro
 export const REFRAO_UNISSONO_A_CADA_S = 10;
-export const REFRAO_UNISSONO_S = 6;
-export const REFRAO_SUBIDA_POR_ANDAR = 0.02;
-export const REFRAO_SUBIDA_MAX = 1;
+export const REFRAO_UNISSONO_S = 12;
+export const REFRAO_SUBIDA_POR_ANDAR = 0.04;
+export const REFRAO_SUBIDA_MAX = 2;
 export const REFRAO_PLATEIA_MULT = 2;
 export const REFRAO_CERCO_MULT = 2.5;
 export const REFRAO_RELOGIO = 0.5; // velocidade do relógio dos chefes com o Coro desperto
 // Feira
 export const REFRAO_DOURADO_CHANCE = 1 / 6;
 export const REFRAO_DOURADO_CHEIO = 0.6;
-export const REFRAO_DOURADO_OURO = 12;
-export const REFRAO_MONSTROS_POR_ANDAR = 5;
+export const REFRAO_DOURADO_OURO = 6;
+export const REFRAO_MONSTROS_POR_ANDAR = 8;
 export const REFRAO_CAIXINHA_OURO = 20;
-export const REFRAO_PECHINCHA = 0.3; // fração do preço que sobra
+export const REFRAO_PECHINCHA = 0.5; // fração do preço que sobra
 export const REFRAO_PRECO_VIDA = 1.5;
 export const REFRAO_PRECO_OURO = 5;
 

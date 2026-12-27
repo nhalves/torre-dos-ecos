@@ -1902,6 +1902,23 @@ body:has(.painel) .app .toasts {
   }
 }
 
+/* no celular a coluna inteira cabe abaixo da vida do monstro */
+@media (min-height: 701px) {
+  .app:not(.larga):not(:has(.faixa-pauta)) .sinos {
+    bottom: 9%;
+    gap: 6px;
+  }
+
+  .app:not(.larga):not(:has(.faixa-pauta)) .sinos-linha {
+    gap: 6px;
+  }
+
+  .app:not(.larga):not(:has(.faixa-pauta)) .sino-solto {
+    width: 52px;
+    height: 52px;
+  }
+}
+
 /* a fala da plateia não passa por baixo dos sinos */
 .cena:has(.sinos) .anuncio-chefe span {
   display: block;

@@ -126,7 +126,7 @@ There are four styles with six cards each. **Two of the same style awaken a bigg
 | Beat | tap on the ring | **Conducting:** every 5 hits in a row, the whole party strikes together |
 | Solo | use skills | **Gala night:** every 5 skills, a grand finale |
 | Choir | let the party fight | **Full choir:** the boss clock runs at half speed |
-| Fair | want gold | **Festival day:** more than half the monsters turn up golden and pay 12 times as much |
+| Fair | want gold | **Festival day:** more than half the monsters turn up golden and pay 6 times as much |
 
 If you would rather not stop to choose, pick a style under **Who chooses** and your party decides by itself. The **Songbook**, on the same screen, lists the cards you have already taken.
 

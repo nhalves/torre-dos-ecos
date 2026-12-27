@@ -126,7 +126,7 @@ Son cuatro estilos con seis cartas cada uno. **Dos del mismo estilo despiertan u
 | Compás | toca al anillo | **Batuta:** cada 5 aciertos seguidos, el grupo entero pega a la vez |
 | Solo | usa habilidades | **Noche de gala:** cada 5 habilidades, un gran final |
 | Coro | deja luchar al grupo | **Coro entero:** el reloj de los jefes corre a la mitad |
-| Feria | quiere oro | **Día de fiesta:** más de la mitad de los monstruos viene dorada y paga 12 veces más |
+| Feria | quiere oro | **Día de fiesta:** más de la mitad de los monstruos viene dorada y paga 6 veces más |
 
 Si prefieres no parar a elegir, marca un estilo en **Quién elige** y el grupo decide solo. El **Cancionero**, en la misma pantalla, anota las cartas que ya llevaste.
 

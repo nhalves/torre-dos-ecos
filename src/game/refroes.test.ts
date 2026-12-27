@@ -179,12 +179,12 @@ describe('refrões: o que mudam', () => {
   });
 
   it('Feira: preço, andar mais curto, vida e ouro', () => {
-    expect(ofertaHeroi(comRefroes('pechincha'), 'bruna', 1).custo).toBeLessThan(ofertaHeroi(comRefroes(), 'bruna', 1).custo / 3);
+    expect(ofertaHeroi(comRefroes('pechincha'), 'bruna', 1).custo).toBeLessThan(ofertaHeroi(comRefroes(), 'bruna', 1).custo * 0.6);
     const s = criarEstadoInicial(0);
     s.herois.bruna.nivel = 500;
     s.refroes.meus = ['doisDegraus', 'precoAlto'];
     let r = tick(s, 1, meio);
-    for (let i = 0; i < 9 && r.estado.andarAtual === 1; i++) r = tick(r.estado, 0.25, meio);
+    for (let i = 0; i < 18 && r.estado.andarAtual === 1; i++) r = tick(r.estado, 0.25, meio);
     expect(r.estado.andarAtual).toBeGreaterThan(1);
     expect(r.estado.combate.hpMax).toBeCloseTo(hpInimigo(r.estado.andarAtual) * 1.5);
     const m = comRefroes('moedaNoAnel');

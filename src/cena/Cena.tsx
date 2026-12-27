@@ -1,4 +1,4 @@
-import { alguemVestido, licaoAtual } from '../game/licoes';
+import { alguemVestido, comecando, licaoAtual } from '../game/licoes';
 import { Licao } from './Licao';
 import { decimal } from '../game/format';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -7,7 +7,7 @@ import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { formatarNumero } from '../game/format';
-import { descricaoMissao, missaoQuase, premioMissao, progressoMissao } from '../game/progresso';
+import { descricaoMissao, missaoQuase, progressoMissao } from '../game/progresso';
 import { proximaAbertura } from '../game/agora';
 import { ANDAR_MANHA, JANELA_DANO, AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
@@ -195,12 +195,10 @@ export function Cena() {
   });
   const poucosSinos = useJogo((s) => s.estado.estatisticas.prestigios <= 3);
   const missao = useJogo((s) => {
-    const m = missaoQuase(s.estado);
+    const m = comecando(s.estado) ? null : missaoQuase(s.estado);
     if (!m) return '';
     const fmt = (n: number) => formatarNumero(n, s.estado.configuracoes.notacao);
-    const premio = premioMissao(s.estado, m);
-    const falta = `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
-    return m.recompensa.tipo === 'ouro' ? `${falta}. Prêmio: ${fmt(premio)} de ouro` : `${falta}. Prêmio: ${fmt(premio)} fragmentos`;
+    return `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar

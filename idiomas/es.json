@@ -3303,8 +3303,6 @@
  "Atalhos do teclado": "Atajos del teclado",
  "Missão: {0}, {1} de {2}": "Misión: {0}, {1} de {2}",
  "No andar {0}: {1}": "En el piso {0}: {1}",
- "{0}. Prêmio: {1} de ouro": "{0}. Premio: {1} de oro",
- "{0}. Prêmio: {1} fragmentos": "{0}. Premio: {1} fragmentos",
  "Cada toque no monstro tira vida dele. Se tocar quando o anel fecha no círculo, o golpe sai bem mais forte": "Cada toque al monstruo le quita vida. Si tocas cuando el anillo se cierra en el círculo, el golpe sale mucho más fuerte",
  "O dano que o grupo causa sozinho, por segundo. O número ao lado é a velha guarda, o grupo da última subida, que ajuda nos primeiros andares": "El daño que hace el grupo solo, por segundo. El número de al lado es la vieja guardia, el grupo de la última subida, que ayuda en los primeros pisos",
  "O dano que o grupo causa sozinho, por segundo, sem contar os seus toques": "El daño que hace el grupo solo, por segundo, sin contar tus toques",
@@ -3314,5 +3312,6 @@
  "Escolha uma de três cartas, e mude uma regra da luta.": "Elige una de tres cartas y cambia una regla de la lucha.",
  "Cada acerto no anel bate {0} vezes e vale por dois acertos seguidos.": "Cada acierto en el anillo golpea {0} veces y vale por dos aciertos seguidos.",
  "A cada {0} s, o grupo inteiro ataca junto: {1} s de dano de uma vez.": "Cada {0} s, todo el grupo ataca junto: {1} s de daño de una vez.",
- "Daqui para cima cada chefe é bem mais duro. Recomeçar é o jeito de ir mais longe.": "De aquí para arriba cada jefe es mucho más duro. Volver a empezar es la forma de llegar más lejos."
+ "Daqui para cima cada chefe é bem mais duro. Recomeçar é o jeito de ir mais longe.": "De aquí para arriba cada jefe es mucho más duro. Volver a empezar es la forma de llegar más lejos.",
+ "{0} bate o dobro": "{0} golpea el doble"
 }

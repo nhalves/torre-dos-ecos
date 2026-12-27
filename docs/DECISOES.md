@@ -595,6 +595,8 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **"Cartas" em vez de "refrões", "velha guarda" em vez de "eco do grupo":** eco já era a moeda, e refrão não dizia o que era. No código e no save os nomes antigos continuam.
 - **Explicação por toque e por mouse** (`data-dica`), em vez de mais lições no começo.
 - **Metas de desafio em parte do recorde:** andares fixos ficavam triviais ou impossíveis.
-- **Medido:** primeira subida até o andar 30 em 7 a 9 minutos com toques e compras em dia, e uns 12 sem cartas nem peças; 8 h seguidas chegam ao andar 480 a 510 em 16 ou 17 subidas (3 a 4 partidas simuladas de cada).
+- **Medido:** primeira subida até o andar 30 em 7 a 9 minutos com toques e compras em dia, e uns 12 sem cartas nem peças; 8 h seguidas chegam ao andar 540 a 570.
 - Save na versão 35.
 - Não testado em aparelho real nem com o som ouvido por uma pessoa.
+- **Os quatro estilos de carta valem parecido:** em 8 h simuladas (3 partidas de cada), Feira chegava a 651 e os outros a 523 a 560. Dois degraus passou de 5 para 8 monstros por andar, dourados pagam 6 vezes e não 12, Pechincha desconta metade, e Solo e Coro ganharam golpes maiores: agora ficam todos entre 538 e 560.
+- **A Fogueira rende a metade:** 0,05 monstro por segundo por nível, para a luta continuar sendo a maior fonte de ouro por mais tempo.

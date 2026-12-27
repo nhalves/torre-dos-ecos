@@ -43,7 +43,7 @@
 - **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
 - **Dano do herói:** `danoBase × nível × multiplicadores`.
 - **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
-- **Melhor compra:** compara o próximo nível de cada herói e o próximo nível de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação. Aprender a habilidade (nível 10) vale mais do que o dano desses níveis. Até o primeiro Sino, o botão não junta para nada que custe mais de 20 s de renda.
+- **Melhor compra:** compara o próximo nível de cada herói e o próximo nível de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação. Aprender a habilidade (nível 10) vale mais do que o dano desses níveis. Quem ficou para trás sobe até o próximo dobro de dano, até o nível 50, quando isso custa menos de 1% do ouro. Até o primeiro Sino, o botão não junta para nada que custe mais de 20 s de renda.
 - **O que ela mostra:** quanto o grupo inteiro fica mais forte (+33% de dano, ×2,4 de dano), o ouro por segundo da Fogueira ou o efeito da construção, e em quantos segundos o ouro chega.
 - **Primeiros andares:** na primeira subida, até o andar 10 (`ANDAR_DOS_AVISOS`), missão, conquista e a proeza do andar não avisam na luta; rendem igual e acendem o Diário. Toda memória abre na hora em que é recolhida.
 - **Gastar ouro sozinho:** abre no primeiro Sino e começa desligado. Uma vez por segundo de jogo, faz até 10 compras da Melhor compra. Com muito ouro, cada uma leva vários níveis, até 10% do que há no bolso. Recruta heróis também, e vale na torre da semana. Não age com o jogo fechado.
@@ -182,9 +182,9 @@ No código elas ainda se chamam refrões.
 | Estilo | Para quem | Com duas, desperta |
 |---|---|---|
 | Compasso | toca no anel | Regência: a cada 5 acertos seguidos, 15 s de dano de uma vez |
-| Solo | usa habilidades | Noite de gala: a cada 5 habilidades, 15 s de dano de uma vez |
+| Solo | usa habilidades | Noite de gala: a cada 5 habilidades, 40 s de dano de uma vez |
 | Coro | deixa o grupo lutar | Coro inteiro: o relógio dos chefes corre pela metade |
-| Feira | quer ouro | Dia de festa: 60% dos monstros aparecem dourados e pagam 12 vezes mais |
+| Feira | quer ouro | Dia de festa: 60% dos monstros aparecem dourados e pagam 6 vezes mais |
 
 As 24 cartas, com o efeito de cada uma, estão em [`src/game/data/refroes.ts`](../src/game/data/refroes.ts).
 

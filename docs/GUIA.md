@@ -126,7 +126,7 @@ São quatro estilos com seis cartas cada um. **Duas do mesmo estilo despertam um
 | Compasso | toca no anel | **Regência:** a cada 5 acertos seguidos, o grupo inteiro bate junto |
 | Solo | usa habilidades | **Noite de gala:** a cada 5 habilidades, um grande final |
 | Coro | deixa o grupo lutar | **Coro inteiro:** o relógio dos chefes anda pela metade |
-| Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 12 vezes mais |
+| Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 6 vezes mais |
 
 Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota as cartas que você já levou.
 

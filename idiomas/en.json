@@ -3303,8 +3303,6 @@
  "Atalhos do teclado": "Keyboard shortcuts",
  "Missão: {0}, {1} de {2}": "Quest: {0}, {1} of {2}",
  "No andar {0}: {1}": "On floor {0}: {1}",
- "{0}. Prêmio: {1} de ouro": "{0}. Reward: {1} gold",
- "{0}. Prêmio: {1} fragmentos": "{0}. Reward: {1} fragments",
  "Cada toque no monstro tira vida dele. Se tocar quando o anel fecha no círculo, o golpe sai bem mais forte": "Every tap on the monster hurts it. Tap when the ring closes on the circle and the hit is much stronger",
  "O dano que o grupo causa sozinho, por segundo. O número ao lado é a velha guarda, o grupo da última subida, que ajuda nos primeiros andares": "The damage your party deals by itself every second. The number beside it is the old guard, your party from the last climb, helping on the first floors",
  "O dano que o grupo causa sozinho, por segundo, sem contar os seus toques": "The damage your party deals by itself every second, not counting your taps",
@@ -3314,5 +3312,6 @@
  "Escolha uma de três cartas, e mude uma regra da luta.": "Pick one of three cards and change a rule of the fight.",
  "Cada acerto no anel bate {0} vezes e vale por dois acertos seguidos.": "Each ring hit strikes {0} times and counts as two hits in a row.",
  "A cada {0} s, o grupo inteiro ataca junto: {1} s de dano de uma vez.": "Every {0} s, the whole party attacks together: {1} s of damage at once.",
- "Daqui para cima cada chefe é bem mais duro. Recomeçar é o jeito de ir mais longe.": "From here up every boss is much tougher. Starting over is how you get further."
+ "Daqui para cima cada chefe é bem mais duro. Recomeçar é o jeito de ir mais longe.": "From here up every boss is much tougher. Starting over is how you get further.",
+ "{0} bate o dobro": "{0} hits twice as hard"
 }

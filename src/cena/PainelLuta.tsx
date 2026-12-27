@@ -63,7 +63,9 @@ export function PainelLuta() {
         : textoUtilidade(sug.id, 1)
       : maisDano >= 0.001
         ? `${formatarGanho(1 + maisDano)} de dano`
-        : 'Entra no grupo';
+        : estado.herois[sug.id].nivel > 0
+          ? `${HEROI_POR_ID[sug.id].nome} bate o dobro`
+          : 'Entra no grupo';
   const aprende = sug?.tipo === 'heroi' && sug.aprende ? HABILIDADES[sug.id].nome : '';
   const espera = sug && !sug.podeComprar ? Math.ceil((sug.custo - estado.ouro) / Math.max(1e-9, ouroPorSegundoTotal(estado))) : 0;
 
