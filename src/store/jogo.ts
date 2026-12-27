@@ -21,8 +21,7 @@ import { FRASE_POR_ID } from '../game/data/frases';
 import { ESTILO_POR_ID, REFRAO_POR_ID } from '../game/data/refroes';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
 import { despertarReliquia, levarAcorde, levarReliquia, verReliquia } from '../game/reliquias';
-import { achadasNaRegiao, CENA_POR_ID, recolherMemoria } from '../game/memorias';
-import { COLECOES, MEMORIA_POR_ID } from '../game/data/memorias';
+import { CENA_POR_ID, recolherMemoria } from '../game/memorias';
 import { DUETO_POR_ID } from '../game/data/duetos';
 import { alternarDueto } from '../game/duetos';
 import { DESAFIO_POR_ID } from '../game/data/desafios';
@@ -993,14 +992,7 @@ function processarEventos(eventos: EventoJogo[]): void {
     }
     if (e.tipo === 'memoria' || e.tipo === 'cena') {
       if (e.tipo === 'memoria' && e.completou) vibrarSeLigado([40, 40, 40, 40, 120]);
-      // memória solta não interrompe a luta: vai para o Diário. Só a que completa a região abre na hora.
-      // A primeira de todas também, para a pessoa ver o que são esses pergaminhos.
-      if (e.tipo === 'memoria' && !e.completou && useJogo.getState().estado.memorias.length > 1) {
-        avisar(`História guardada no Diário: ${MEMORIA_POR_ID[e.id].titulo} (${achadasNaRegiao(useJogo.getState().estado, e.regiao)} de ${COLECOES[e.regiao].memorias.length})`, 'bom', { icone: 'pergaminho' });
-        novidade = true;
-        continue;
-      }
-      // uma memória que a pessoa acabou de pegar passa na frente; a cena fica guardada no diário
+      // a memória abre no toque de quem pegou e passa na frente; a cena fica guardada no diário
       if (e.tipo === 'memoria' || !useJogo.getState().leitura) useJogo.getState().ler({ tipo: e.tipo, id: e.id });
       else {
         avisar(`Conversa no Diário: ${CENA_POR_ID[e.id].titulo}`, 'bom', { icone: 'pergaminho' });

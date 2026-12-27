@@ -9,7 +9,7 @@ O começo fala menos e explica melhor. Veio do teste de um jogador de fora.
 
 - **Volume à mão:** a abertura, as conversas, as canjas, o final e as noites na estrada ganharam um botão de som, com música e efeitos separados.
 - **O que a compra faz:** o botão dourado mostra o dano por segundo ou o ouro por segundo que você ganha, e avisa quando a compra é da Vila.
-- **O pergaminho que brilha:** o primeiro traz um **Ler** e abre a história na hora. Os seguintes vão para o Diário, como antes.
+- **O pergaminho que brilha:** toda memória volta a abrir na tela assim que você toca nela, e a primeira traz um **Ler**. Todas ficam guardadas no Diário.
 - **Canjas e refrões:** o primeiro convite diz para que serve antes do toque.
 - **Menos avisos:** na primeira subida, até o andar 10, missões e conquistas rendem sem aviso na luta. Elas esperam no Diário.
 - **Textos mais curtos** na abertura e nas lições.

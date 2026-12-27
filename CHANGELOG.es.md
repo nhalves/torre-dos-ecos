@@ -9,7 +9,7 @@ El comienzo habla menos y explica mejor. Salió de la prueba de un jugador de fu
 
 - **Volumen a mano:** la apertura, las conversaciones, las improvisaciones, el final y las noches en el camino tienen un botón de sonido, con música y efectos por separado.
 - **Qué hace la compra:** el botón dorado muestra el daño por segundo o el oro por segundo que ganas, y avisa cuando la compra es de la Villa.
-- **El pergamino que brilla:** el primero dice **Leer** y abre la historia al instante. Los siguientes van al Diario, como antes.
+- **El pergamino que brilla:** toda memoria vuelve a abrirse en pantalla en cuanto la tocas, y la primera dice **Leer**. Todas quedan guardadas en el Diario.
 - **Improvisaciones y estribillos:** la primera invitación dice para qué sirve antes de tocar.
 - **Menos avisos:** en la primera subida, hasta el piso 10, las misiones y los logros se cobran sin aviso en la pelea. Esperan en el Diario.
 - **Textos más cortos** en la apertura y las lecciones.

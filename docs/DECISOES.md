@@ -583,3 +583,4 @@ Por que cada coisa ficou do jeito que está, na ordem em que foi decidida. É um
 - **Missões e conquistas calam só até o andar 10 da primeira subida:** em um teste do zero apareciam 17 avisos em 2 minutos, e passaram a 12.
 - **O Minuto não ganhou botão de som:** ali tocar na tela quebra o silêncio.
 - Save igual ao da 8.2, na versão 34.
+- **8.3.1: toda memória abre no toque,** e não só a primeira e a que completa a região. Mandar a história direto para o Diário escondia o que o pergaminho era. Substitui a regra antiga da memória solta.
