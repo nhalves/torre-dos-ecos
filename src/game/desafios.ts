@@ -1,4 +1,5 @@
 // Desafios da praça: subidas com uma regra a mais, abertas pelo final da história.
+import { DESAFIO_PARTES } from './config';
 import { temCondicao } from './condicoes';
 import { DESAFIO_POR_ID } from './data/desafios';
 import { VOZES } from './data/regente';
@@ -10,9 +11,18 @@ export function finalVisto(s: GameState): boolean {
   return s.vozes >= VOZES.length;
 }
 
+/** Os andares das três metas. Para quem já foi longe elas sobem junto: uma meta que se alcança dormindo não é desafio. */
+export function metasDoDesafio(s: GameState, id: DesafioId): number[] {
+  const d = DESAFIO_POR_ID[id];
+  if (d.fixas) return d.metas;
+  // durante o desafio vale o recorde com que a subida começou: a meta não foge de quem corre atrás dela
+  const recorde = s.desafio === id ? s.refroes.recorde : s.metal.recorde;
+  return d.metas.map((m, i) => Math.max(m, Math.round((recorde * DESAFIO_PARTES[i]) / 10) * 10));
+}
+
 /** Andar da próxima meta, ou null se não falta nenhuma. */
 export function proximaMeta(s: GameState, id: DesafioId): number | null {
-  return DESAFIO_POR_ID[id].metas[s.desafiosFeitos[id]] ?? null;
+  return metasDoDesafio(s, id)[s.desafiosFeitos[id]] ?? null;
 }
 
 const TRIO: HeroiId[] = ['bruna', 'ravi', 'lucia'];

@@ -4,6 +4,34 @@ O que mudou em cada versão do Torre dos Ecos, da mais nova para a mais antiga. 
 
 [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Guia do jogador](docs/GUIA.md) · [▶ Jogar](https://nhalves.github.io/torre-dos-ecos/)
 
+## 9.0 · A torre de novo
+O jogo inteiro revisto do primeiro toque ao fim: menos sistemas, cada um mais forte, e tudo dizendo para que serve.
+
+- **O que é isto?** O botão **?** no topo explica qualquer coisa da tela. No computador, basta parar o mouse em cima.
+- **Chefe voltou a ser parede:** do andar 30 em diante eles aguentam bem mais. Perdeu, a luta mostra quanto faltou da vida dele e o dano que o derruba. Perdeu duas vezes, é hora do Sino.
+- **Tocar o Sino diz o ganho antes:** quanto o grupo fica mais forte, o que volta e o que fica. A primeira melhoria é uma escolha entre quatro, sem a tela cheia.
+- **Vila nova:** poucos níveis, e cada um muda algo que se nota: dano, fragmentos, equipamentos, ouro ou habilidades. Quem rende ouro é a Fogueira.
+- **Botão dourado mais claro:** mostra quanto o grupo inteiro fica mais forte e em quantos segundos o ouro chega.
+- **Os refrões agora se chamam cartas:** são quatro por subida em vez de seis, mais fortes, e duas do mesmo estilo já despertam o efeito maior.
+- **Toadas e canjas** rendem bem mais. As toadas chegam no segundo Sino, e as canjas aparecem com menos frequência.
+- **Quem viaja continua lutando** na torre.
+- **O grupo funde peças paradas sozinho.** Dá para desligar nas Configurações.
+- **Desafios** pedem metas perto do seu recorde, e não mais andares fixos.
+- **Números gigantes** usam letras (1,5aa, 1,5ab) depois de Dc.
+- **Histórias param a luta** enquanto você lê, e não interrompem quem está em outra tela. Memória não some mais: espera o seu toque.
+- **Saíram** os timbres, os acordes, o domínio das toadas e o despertar das relíquias. Tudo o que você tinha neles virou fragmentos, e as relíquias já valem o que valiam despertas.
+- **Seu progresso continua.** A Vila antiga foi trocada pelos níveis novos de mesmo valor.
+
+## 8.3 · Sem adivinhação
+O começo fala menos e explica melhor. Veio do teste de um jogador de fora.
+
+- **Volume à mão:** a abertura, as conversas, as canjas, o final e as noites na estrada ganharam um botão de som, com música e efeitos separados.
+- **O que a compra faz:** o botão dourado mostra o dano por segundo ou o ouro por segundo que você ganha, e avisa quando a compra é da Vila.
+- **O pergaminho que brilha:** toda memória volta a abrir na tela assim que você toca nela, e a primeira traz um **Ler**. Todas ficam guardadas no Diário.
+- **Canjas e refrões:** o primeiro convite diz para que serve antes do toque.
+- **Menos avisos:** na primeira subida, até o andar 10, missões e conquistas rendem sem aviso na luta. Elas esperam no Diário.
+- **Textos mais curtos** na abertura e nas lições.
+
 ## 8.2 · Cada peça tem um som
 Peças raras ganharam efeito próprio, e as relíquias agora evoluem.
 

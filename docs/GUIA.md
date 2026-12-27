@@ -7,7 +7,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 - [Primeiros minutos](#primeiros-minutos)
 - [Quando cada coisa abre](#quando-cada-coisa-abre)
 - [A luta](#a-luta)
-- [Refrões](#refrões)
+- [Cartas](#cartas)
 - [Toadas](#toadas)
 - [Canjas](#canjas)
 - [Os heróis](#os-heróis)
@@ -30,7 +30,7 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 
 1. Bruna luta sozinha. Toque no monstro para ajudar.
 2. Cada monstro dá ouro. Vencer 10 leva ao andar seguinte.
-3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções e aponta o que rende mais.
+3. Gaste o ouro no botão dourado **Melhor compra**. Ele compara heróis e construções, diz quanto o grupo fica mais forte e em quantos segundos o ouro chega.
 4. A cada 10 andares há um **chefe**, com 30 segundos no relógio. Se o tempo acabar, o grupo desce um andar, junta ouro e tenta de novo sozinho quando fica mais forte.
 5. No andar 30 o **Grande Sino** abre. Tocar recomeça a subida com um bônus permanente, e é assim que se chega longe. A primeira badalada também traz o botão **Gastar**: ligado, o grupo faz a melhor compra sozinho sempre que o ouro dá.
 
@@ -42,15 +42,14 @@ Tudo o que o Torre dos Ecos tem, na ordem em que aparece. Os números exatos e a
 | Andar 3 | Monstros com manias |
 | Andar 8 | Primeira proeza |
 | Andar 12 | Canjas, para tocar junto com um herói |
-| Andar 18 | Primeiro refrão |
+| Andar 18 | Primeira carta |
 | Andar 26 | Primeiro dueto |
 | Andar 30 | Grande Sino, e gastar ouro sozinho depois da primeira badalada |
-| Depois do primeiro Sino | Toadas, o ritmo de cada subida |
+| Depois do segundo Sino | Toadas, o ritmo de cada subida |
 | Andar 32 | Expedições, na Vila |
 | Andar 40 | Relíquias, com os chefes |
 | Andar 45 | Bancada, na Mochila |
 | Andar 50 | Câmaras de equipamento, e os dois caminhos de classe aparecem na ficha dos heróis |
-| Andar 58 | Timbres, na Bancada |
 | Andar 60 | Segundo dueto |
 | Andar 70 | Visitas da mercadora |
 | Andar 80 | Praça: torre da semana, amigos e cartão |
@@ -114,37 +113,37 @@ Em alguns andares, do 8 ao 100, o nome da região dá lugar a um desafio com uma
 
 São opcionais e só valem na primeira vez que você passa por aquele andar. Perdeu do chefe? A proeza recomeça na próxima tentativa.
 
-## Refrões
+## Cartas
 
-Seis vezes por subida a torre põe três cartas na mesa, e você fica com uma. Cada refrão muda uma regra: monstros dourados, golpes em dobro no anel, um eco que não vai embora. Todos valem até o próximo Sino.
+Quatro vezes por subida a torre põe três cartas na mesa, e você fica com uma. Cada carta muda uma regra: monstros dourados, golpes em dobro no anel, uma velha guarda que não vai embora. Todas valem até o próximo Sino.
 
 A luta não para enquanto você decide. O botão com a nota, à esquerda do monstro, fica verde quando há cartas esperando. Uma vez por subida dá para trocar as três.
 
-São quatro estilos com seis cartas cada um. **Três do mesmo estilo despertam um efeito maior:**
+São quatro estilos com seis cartas cada um. **Duas do mesmo estilo despertam um efeito maior:**
 
 | Estilo | Combina com quem | Desperta |
 |---|---|---|
 | Compasso | toca no anel | **Regência:** a cada 5 acertos seguidos, o grupo inteiro bate junto |
 | Solo | usa habilidades | **Noite de gala:** a cada 5 habilidades, um grande final |
 | Coro | deixa o grupo lutar | **Coro inteiro:** o relógio dos chefes anda pela metade |
-| Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 12 vezes mais |
+| Feira | quer ouro | **Dia de festa:** mais da metade dos monstros vem dourada e paga 6 vezes mais |
 
-Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota os refrões que você já levou.
+Se preferir não parar para escolher, marque um estilo em **Quem escolhe** e o grupo decide sozinho. O **Cancioneiro**, na mesma tela, anota as cartas que você já levou.
 
 ## Toadas
 
-Depois do primeiro Sino, cada subida tem um ritmo. A torre põe três cartas na mesa, e a que você escolher muda **a música e uma regra da luta** até o próximo Sino. O botão **Ouvir** toca a batida antes de você decidir.
+Depois do segundo Sino, cada subida tem um ritmo. A torre põe três cartas na mesa, e a que você escolher muda **a música e uma regra da luta** até o próximo Sino. O botão **Ouvir** toca a batida antes de você decidir.
 
 | Toada | O que dá | O que cobra |
 |---|---|---|
 | Valsa | O anel fecha mais vezes. A cada 3 acertos seguidos, o grupo inteiro bate | O grupo causa 10% menos dano |
-| Frevo | 50% mais dano em monstros comuns | O relógio dos chefes tem 6 s a menos |
+| Frevo | O dobro de dano em monstros comuns | O relógio dos chefes tem 6 s a menos |
 | Maracatu | Cada habilidade atordoa e dá um golpe do grupo | As habilidades demoram 25% mais para voltar |
-| Ciranda | 35% mais dano depois de 5 s sem você tocar no monstro | Seus toques causam metade do dano |
-| Baião | De 5 em 5 monstros, um vem dourado | O grupo causa 10% menos dano |
+| Ciranda | 75% mais dano depois de 5 s sem você tocar no monstro | Seus toques causam metade do dano |
+| Baião | De 4 em 4 monstros, um vem dourado | O grupo causa 10% menos dano |
 | Choro | As canjas vêm duas vezes mais e rendem o dobro | Não ajuda quem deixa a canja passar |
 
-A toada da subida anterior nunca volta logo em seguida. Suba até perto do recorde antes de tocar o Sino e o grupo ganha uma marca de **domínio** naquela toada: +2% de dano para sempre, até cinco marcas em cada uma.
+A toada da subida anterior nunca volta logo em seguida.
 
 Não quer escolher? Ligue **O grupo escolhe sozinho**, na mesma tela. Ela fica na aba Sino.
 
@@ -152,7 +151,7 @@ Não quer escolher? Ligue **O grupo escolhe sozinho**, na mesma tela. Ela fica n
 
 A partir do andar 12, de vez em quando um herói aparece na beira da luta e convida para uma canja. Toque nele: a luta para, e as notas descem por três cordas no compasso da música. **Toque em cada corda quando a nota chegar.** No teclado, são J, K e L.
 
-Uma frase bem tocada paga ouro e deixa o grupo com até 50% mais dano por 30 segundos. Com duas notas acesas ou mais no fim, sobe a sua afinidade com aquele herói, que vale dano para sempre. Deixar o convite passar ou errar tudo não tira nada.
+Uma frase bem tocada paga ouro e deixa o grupo com até o dobro de dano por 1 minuto. Com duas notas acesas ou mais no fim, sobe a sua afinidade com aquele herói, que vale dano para sempre. Deixar o convite passar ou errar tudo não tira nada.
 
 ## Os heróis
 
@@ -344,7 +343,7 @@ Monstros às vezes deixam peças, e chefes sempre deixam. Cada herói usa três:
 - **Armadura:** também aumenta o dano dele, com metade da força da arma.
 - **Amuleto:** aumenta o ouro por monstro.
 
-As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +50. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
+As raridades vão de Comum a Lendário, e a peça vale mais quanto mais alto foi o andar em que caiu. **Equipar melhores**, na Mochila, arruma o grupo inteiro em um toque. Ligue **Equipar sozinho**, logo abaixo, para o grupo vestir cada peça melhor assim que ela aparece, sem desmontar nada. Se você trocar uma peça à mão e ele fosse desfazer, ele se desliga. Desmonte o que sobra para ganhar **fragmentos** e use-os para melhorar as peças boas, até +200. Quando uma peça melhor entra no lugar de outra, as melhorias passam para ela. Quando os fragmentos dão para vários níveis, um botão melhora tudo de uma vez.
 
 Equipamentos e fragmentos continuam com você depois do Sino.
 
@@ -356,14 +355,7 @@ Abre no recorde 45, na Mochila. Cinco peças paradas da mesma raridade viram uma
 - Ficam de fora o que os heróis usam, o que já foi melhorado e as melhores peças da mochila.
 - Fundir Comuns e Incomuns é de graça. Raras e Épicas pedem fragmentos.
 - Desmontar também serve: peça de andar mais alto rende mais fragmentos.
-
-### Timbres
-
-A partir do recorde 58, a ficha de cada peça Épica ou Lendária mostra um **timbre**: um efeito além do número, como habilidade que volta na hora ou fragmentos a cada chefe vencido. A Bancada ganha a aba **Timbres**.
-
-- Desmonte ou funda uma peça e o timbre dela fica guardado. Uma Lendária vale cinco cópias, e cópias sobem o grau, até o 5.
-- Para gravar, toque em um timbre guardado e depois em **Gravar** ao lado do herói. Custa fragmentos.
-- O gravado fica com o herói quando ele troca de peça, mas precisa de uma peça Épica ou Lendária para soar.
+- **Fundir sozinho**, nas Configurações, faz tudo isso por você quando os fragmentos sobram. Já vem ligado.
 
 ### Câmaras de equipamento
 
@@ -403,28 +395,24 @@ São 24 objetos perdidos na torre. Cada um muda uma regra do jogo, e o grupo lev
 - Toda ficha diz com o que a relíquia combina. Três que se ajudam valem bem mais do que três soltas.
 - Nada tira uma relíquia de você: nem o Sino, nem a fornalha.
 
-**Despertar.** A ficha de cada relíquia mostra uma proeza, que conta enquanto o grupo a leva. Quando a proeza se completa, a relíquia ganha o aviso **pronta**: pague os fragmentos e ela fica mais forte para sempre. Cada uma custa mais que a anterior. As despertas que ficam na estante também ajudam, com 5% de dano cada.
-
-**Acordes.** Oito trios de relíquias soam juntos e dão um bônus só deles. No fim da estante há uma pista para cada um. Leve as três certas para descobrir, e depois use **Levar** para trazer o trio de volta em um toque.
-
 ## A Vila
 
 <p align="center"><img src="imagens/vila.webp" width="260" alt="A Vila, com as construções e a mercadora"></p>
 
-As seis construções rendem ouro o tempo todo. A primeira de cada tipo, e cada marco (25, 50, 100 e a cada 50), também ajuda o grupo:
+São seis construções. Cada nível custa bem mais que o anterior e muda algo que você nota na hora:
 
-| Construção | Ajuda com |
+| Construção | O que cada nível dá |
 |---|---|
-| Fogueira | Ouro ganho enquanto você está fora |
-| Horta | Viagens mais rápidas |
-| Mina | Mais fragmentos |
-| Ferraria | Equipamentos mais fortes |
-| Mercado | Ouro por monstro |
-| Biblioteca | Habilidades que voltam mais rápido |
+| Fogueira | Ouro o tempo todo, até com o jogo fechado |
+| Horta | +25% de dano do grupo |
+| Mina | +25% de fragmentos |
+| Ferraria | Equipamentos 25% mais fortes |
+| Mercado | +25% de ouro por monstro |
+| Biblioteca | Habilidades 10% mais rápidas |
 
 ### Expedições
 
-Mande um herói para fora da torre. Ele deixa de lutar enquanto viaja e volta com fragmentos e, às vezes, uma **lembrança**. O Sino não interrompe a viagem: quem está longe segue na estrada e entra na subida nova quando voltar.
+Mande um herói para fora da torre. Ele continua lutando enquanto viaja e volta com fragmentos e, às vezes, uma **lembrança**. O Sino não interrompe a viagem.
 
 | Destino | Duração | Chance de lembrança |
 |---|---|---|
@@ -458,7 +446,7 @@ Uma subida de 10 minutos com um grupo emprestado, igual para todo mundo. Quem co
 
 - Tente quantas vezes quiser. Vale o andar mais alto, mesmo se você sair no meio.
 - As três metas dão fragmentos, chaves das câmaras e uma peça Lendária, uma vez por semana.
-- O relógio para enquanto você escolhe um refrão ou deixa o jogo de lado.
+- O relógio para enquanto você escolhe uma carta ou deixa o jogo de lado.
 - O seu grupo continua juntando ouro enquanto isso.
 - A região pode ser o Dia Seguinte, mesmo que você ainda não tenha chegado lá. Nela, cada chefe faz uma pergunta.
 - A praça mostra a região da próxima segunda-feira.
@@ -483,7 +471,7 @@ A cada toque, alguém lá em cima comenta a subida. O que ela diz muda com a his
 
 | Volta ao começo | Fica com você |
 |---|---|
-| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, relíquias, classes, duetos, domínio das toadas, afinidade das canjas e conquistas |
+| Ouro, andar, níveis dos heróis e construções | Ecos, partitura, equipamentos, fragmentos, chaves, memórias, lembranças, relíquias, classes, duetos, afinidade das canjas e conquistas |
 
 Cada Eco já ganho aumenta dano e ouro, **mesmo depois de gasto**. Pode gastar sem medo.
 
@@ -496,13 +484,13 @@ Os Ecos compram notas na **Partitura**, em quatro caminhos:
 
 Três caminhos terminam em um **solo**, um efeito forte que abre com 5 níveis naquele caminho. Só um solo soa por vez, até você forjar o segundo com Bronze. Se mudar de ideia, dá para refazer a partitura uma vez por subida e receber todos os Ecos de volta.
 
-**Quando tocar.** Pouco depois de passar do recorde. O jogo avisa: uns 10 minutos de luta depois disso, o Sino acende na barra de baixo e entra na lista do Diário. Na primeira subida ele acende logo no andar 30. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu. Depois do ×5, esperar não aumenta mais.
+**Quando tocar.** Quando um chefe não cair mais. Depois da segunda derrota para o mesmo chefe, a luta mostra quanto faltou da vida dele, o dano que o derruba e quanto o Sino deixa o grupo mais forte. Se nenhum chefe segurar vocês, o Sino também acende depois de 20 minutos de luta além do recorde. Se você não puder tocar nessa hora, tudo bem: dali em diante os Ecos da subida rendem mais, até ×5 depois de 1 hora e 20 de luta. A tela do Sino mostra quanto já rendeu.
 
 **Quem toca junto leva mais.** Cada acerto no anel durante a subida aumenta os Ecos dela, até +15% com 200 acertos. A aba Sino mostra a conta.
 
-**O eco da subida anterior.** O grupo que tocou o Sino volta como fantasma e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
+**A velha guarda.** O grupo que tocou o Sino volta em azul e luta junto até perto de onde parou, então refazer o caminho leva poucos minutos.
 
-**Entrar direto.** Com recorde acima do andar 225, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, os refrões e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
+**Entrar direto.** Com recorde acima do andar 225, a tela que confirma o toque do Sino deixa pular o começo da subida: na metade dele ou 250 andares antes, o que for mais alto. O ouro, as cartas e os concertos do trecho pulado vêm junto. Enquanto faltar alguma voz, a entrada para no andar 149, antes da Regente.
 
 ## Classes
 
@@ -550,7 +538,7 @@ A história segue no Avesso. Seis conversas esperam nos chefes dos andares 310, 
 
 Depois disso o Silêncio segura o primeiro golpe de cada chefe da torre, e o jogo fechado junta ouro por mais 4 horas.
 
-Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, escolhidas na hora de tocar o Sino. Cada um tem três metas de andar, com prêmios permanentes.
+Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, escolhidas na hora de tocar o Sino. Cada um tem três metas, perto do seu recorde, com prêmios permanentes.
 
 | Desafio | Regra | Prêmio por meta |
 |---|---|---|
@@ -565,7 +553,7 @@ Com o final visto, a praça pede **desafios**: subidas com uma regra a mais, esc
 
 Com o final visto e o andar 250 alcançado, a aba Sino oferece um recomeço maior. O Sino inteiro volta ao fogo: vocês perdem **todos os Ecos e a partitura** e recebem **Bronze**, 5 no andar 250 e mais 1 a cada dez andares. Equipamentos, classes, memórias e o resto da coleção ficam.
 
-Cada Bronze já ganho aumenta em 5% os Ecos de toda badalada, mesmo depois de gasto. Na oficina ele compra um sétimo refrão, um terceiro dueto, dois solos ao mesmo tempo e +20% de dano quantas vezes você quiser.
+Cada Bronze já ganho aumenta em 5% os Ecos de toda badalada, mesmo depois de gasto. Na oficina ele compra uma quinta carta, um terceiro dueto, dois solos ao mesmo tempo e +20% de dano quantas vezes você quiser.
 
 Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesmo andar leva umas 3 a 4 horas, e as seguintes levam menos.
 
@@ -573,9 +561,11 @@ Vale a pena quando a subida ficou lenta. Jogando ativo, a primeira volta ao mesm
 
 ## Controles e configurações
 
-As lições do começo ficam em **Configurações, Como jogar**: dá para rever todas e, até o segundo Sino, ligar ou desligar. Logo abaixo, **Palavras da torre** explica cada termo que já apareceu na sua subida.
+As lições do começo ficam em **Configurações, Ver as lições de novo**: dá para rever todas e, até o segundo Sino, ligar ou desligar. Logo abaixo, **Palavras da torre** explica cada termo que já apareceu na sua subida.
 
 O jogo está em português, inglês e espanhol, e pergunta a língua na primeira vez que abre. O nome acompanha: Belfry of Echoes em inglês e Torre de los Ecos em espanhol. A troca fica em **Configurações, Idioma**, e não mexe no progresso.
+
+**O que é isto?** O botão **?**, no topo, explica o que está na tela. No celular, toque nele e depois em qualquer coisa contornada: a luta espera. No computador, basta parar o mouse em cima.
 
 No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 
@@ -591,7 +581,7 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | A | Mapa |
 | P | Câmaras de equipamento |
 | N | Mercadora |
-| R | Refrões |
+| R | Cartas |
 | Y | Toadas |
 | 0 | Dar canja. Nela, J, K e L tocam as cordas |
 | G | Relíquias |
@@ -603,6 +593,8 @@ No celular, tudo é toque. No computador, o mouse funciona igual, e há atalhos:
 | F | Praça |
 | D | Diário |
 | Esc | Fechar painel |
+
+Nas telas que cobrem a engrenagem, como a abertura e as canjas, o volume fica no botão de som do canto.
 
 Na engrenagem ficam o volume da música e dos efeitos, o nível dos efeitos visuais, a vibração, os números de dano, a notação dos números grandes e a cópia do progresso.
 

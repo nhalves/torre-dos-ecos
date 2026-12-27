@@ -4,9 +4,9 @@ import { Vozes } from '../components/Historia';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { ANDAR_PRESTIGIO } from '../game/config';
-import { DESAFIO_POR_ID, DESAFIOS, type DesafioDef } from '../game/data/desafios';
+import { DESAFIO_POR_ID, DESAFIOS } from '../game/data/desafios';
 import { VOZES } from '../game/data/regente';
-import { finalVisto, proximaMeta } from '../game/desafios';
+import { finalVisto, metasDoDesafio, proximaMeta } from '../game/desafios';
 import { ecosAoPrestigiar, prestigioLiberado } from '../game/prestigio';
 import { useJogo } from '../store/jogo';
 
@@ -75,7 +75,7 @@ export function Desafios() {
               </div>
             </div>
             <p className="texto-2">{d.pedido}</p>
-            <Metas d={d} feitas={feitas} />
+            <Metas metas={metasDoDesafio(estado, d.id)} feitas={feitas} />
             {feitas > 0 && <p className="eco">Você já tem: {d.premio(feitas)}</p>}
             {meta !== null && (
               <div className="desafio-acao">
@@ -107,11 +107,11 @@ export function Desafios() {
   );
 }
 
-function Metas({ d, feitas }: { d: DesafioDef; feitas: number }) {
+function Metas({ metas, feitas }: { metas: number[]; feitas: number }) {
   return (
-    <ol className="desafio-metas" aria-label={`${feitas} de ${d.metas.length} metas cumpridas`}>
-      {d.metas.map((m, i) => (
-        <li key={m} className={i < feitas ? 'feita' : i === feitas ? 'proxima' : ''}>
+    <ol className="desafio-metas" aria-label={`${feitas} de ${metas.length} metas cumpridas`}>
+      {metas.map((m, i) => (
+        <li key={i} className={i < feitas ? 'feita' : i === feitas ? 'proxima' : ''}>
           {i < feitas && <Icone nome="ok" tam={16} />} {m}
         </li>
       ))}

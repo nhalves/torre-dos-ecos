@@ -6,6 +6,7 @@ import { emitir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { useFocoPreso } from './foco';
 import { Icone } from './Icone';
+import { BotaoSom } from './Som';
 import { Figura } from './Retrato';
 import { useVoltarFecha } from './voltar';
 
@@ -45,7 +46,7 @@ export function Abertura() {
     <div ref={ref} tabIndex={-1} className={`final abertura-cena q-${quadro}`} role="dialog" aria-modal="true" aria-label="A noite em que o Sino rachou">
       <div key={quadro === 'porta' ? 'porta' : 'praca'} className="abertura-fundo" style={{ backgroundImage: `url(${arte(quadro === 'porta' ? 'porta-torre' : 'praca-festa')})` }} aria-hidden="true" />
       {quadro !== 'porta' && (
-        <div className="abertura-sino" aria-hidden="true">
+        <div className="abertura-sino" aria-hidden="true" onClick={quadro === 'festa' ? avancar : undefined}>
           <img className="rachado" src={arte('sino')} alt="" />
           <img className="inteiro" src={arte('sino-festa')} alt="" />
         </div>
@@ -66,6 +67,7 @@ export function Abertura() {
           {BOTAO[quadro]} <Icone nome={quadro === 'festa' ? 'sino' : quadro === 'porta' ? 'escada' : 'direita'} tam={20} />
         </button>
       </div>
+      <BotaoSom />
       <button className="conversa-pular" onClick={fechar}>
         Pular
       </button>

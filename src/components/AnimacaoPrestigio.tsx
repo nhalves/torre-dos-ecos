@@ -1,4 +1,5 @@
 import { useJogo } from '../store/jogo';
+import { Icone } from './Icone';
 import { Sino } from './Sino';
 
 export function AnimacaoPrestigio() {
@@ -15,6 +16,11 @@ export function AnimacaoPrestigio() {
         <Sino classe="sino" />
       </div>
       <div className="texto-eco">O Grande Sino toca</div>
+      {fala && (
+        <p className="ganho-do-sino">
+          <Icone nome="eco" tam={26} /> {fala.ganho}
+        </p>
+      )}
       {fala && (
         <p className="fala-do-sino" role="status">
           <strong>{fala.quem}</strong>

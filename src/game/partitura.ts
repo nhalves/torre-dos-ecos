@@ -153,6 +153,6 @@ export function efeitoNo(id: NoEcoId, nivel: number, fmt: (n: number) => string 
     case 'passoLeve':
       return `viagens ${pct(BONUS_PASSO_LEVE * nivel)} mais rápidas`;
     case 'caravana':
-      return `quem viaja continua lutando, e cada um dá +${pct(BONUS_CARAVANA)} de dano ao grupo`;
+      return `cada herói em viagem dá +${pct(BONUS_CARAVANA)} de dano ao grupo`;
   }
 }

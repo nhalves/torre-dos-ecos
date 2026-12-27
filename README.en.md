@@ -53,14 +53,14 @@ Short lessons inside the fight show the rest up to the first Bell. If you know t
 |---|---|
 | **9 regions** | From the Damp Cellar to the first morning of the tower, by way of a stopped clockworks and a sea indoors, each with its own scenery, music, monsters and fighting rule |
 | **4 quirks and 20 feats** | Monsters that ask for a different answer and short challenges on the first floors |
-| **24 refrains** | Six times per climb you pick one card out of three, and it changes a rule until you start over |
-| **6 tunes** | After the first Bell, each climb has a rhythm of your choice, which changes the music and one rule of the fight |
+| **24 cards** | Four times per climb you pick one out of three, and it changes a rule until you start over |
+| **6 tunes** | After the second Bell, each climb has a rhythm of your choice, which changes the music and one rule of the fight |
 | **Jam sessions** | Now and then a hero invites you to play a phrase together, on three strings |
 | **6 heroes, 12 classes** | Each hero is promoted down one of two paths: one for tappers, one for those who let the party fight |
 | **6 duets** | Combined strikes that get better in tune the more you play them |
 | **Bosses** | They announce their attacks, and you can interrupt them |
-| **Workbench** | Five idle items become a better one. Epic and Legendary gear has a timbre, an effect you keep and engrave on any hero |
-| **24 relics** | Objects with a story that change one rule of the game. Your party carries three at a time. Each has a feat to awaken it and make it stronger, and eight trios sound together for a bonus of their own |
+| **Workbench** | Five idle items become a better one, and your party does it by itself |
+| **24 relics** | Objects with a story that change one rule of the game. Your party carries three at a time. |
 | **Gear chambers** | Three guardians that attack in sequence: defend on the beat and take home a guaranteed item |
 | **Crossroads** | After floor 300, two doors every 25 floors. Each one changes the rule of that stretch and pays a prize |
 | **Six reflections** | After the ending, each hero meets in the Reverse what they kept silent. That attack only misses if you touch nothing |
@@ -70,7 +70,7 @@ Short lessons inside the fight show the rest up to the first Bell. If you know t
 | **The road** | Six cities, each listening in its own way. Take three heroes, write them a song and play five streets before the night ends |
 | **Weekly tower** | A 10-minute climb with a borrowed party, the same for everyone, new every Monday |
 | **Friends' echoes** | Send a code and your party fights as a ghost in someone else's tower. No account |
-| **Village** | Six buildings that earn gold and help the party, expeditions of 1 to 8 hours, and Quitéria, a merchant who takes orders |
+| **Village** | Six buildings that give gold or make the party stronger, expeditions of 1 to 8 hours, and Quitéria, a merchant who takes orders |
 | **The Bell's score** | 16 notes on four paths to spend your Echoes your way |
 | **Recasting the Bell** | After the ending, melt the whole Bell and trade your Echoes for upgrades that no restart erases |
 | **A story with an ending** | 36 memories, 12 keepsakes from the heroes, a Conductor at the top and six challenges for after the ending |
@@ -82,9 +82,9 @@ Short lessons inside the fight show the rest up to the first Bell. If you know t
 <td><img src="docs/imagens/en/village.webp" alt="The village at night"></td>
 </tr>
 <tr>
-<td><img src="docs/imagens/en/bell.webp" alt="The Great Bell and its score"></td>
-<td><img src="docs/imagens/en/timbres.webp" alt="Timbres at the Workbench"></td>
-<td><img src="docs/imagens/en/relics.webp" alt="The relic shelf, with a chord playing"></td>
+<td><img src="docs/imagens/en/bell.webp" alt="The Great Bell and its sheet music"></td>
+<td><img src="docs/imagens/en/cards.webp" alt="Three cards on the table: choose one"></td>
+<td><img src="docs/imagens/en/relics.webp" alt="The relic shelf"></td>
 </tr>
 </table>
 

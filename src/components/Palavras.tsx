@@ -7,7 +7,7 @@ import { Icone } from './Icone';
 export function Palavras() {
   const recorde = useEstado(recordeDe);
   return (
-    <details className="cartao licoes-rever">
+    <details className="cartao licoes-rever grupo-config">
       <summary>Palavras da torre</summary>
       <ul className="palavras">
         {palavrasConhecidas(recorde).map((p) => (

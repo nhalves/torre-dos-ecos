@@ -1,7 +1,7 @@
 // Refrões: cartas que mudam as regras de uma subida e somem no próximo Sino.
 import {
   ANDARES_REFRAO_ESTREIA,
-  FRACAO_SETIMO_REFRAO,
+  FRACAO_QUINTO_REFRAO,
   FRACOES_REFRAO,
   MONSTROS_POR_ANDAR,
   PREMIO_FALATORIO_MONSTROS,
@@ -33,13 +33,15 @@ import type { EstiloId, EventoJogo, GameState, RefraoId } from './types';
 
 type Rng = () => number;
 
+const MESA_DA_ESTREIA: readonly RefraoId[] = ['unissono', 'chuva', 'doisTempos'];
+
 export const temRefrao = (s: GameState, id: RefraoId): boolean => s.refroes.meus.includes(id);
 
 export function quantosDoEstilo(s: GameState, estilo: EstiloId): number {
   return s.refroes.meus.filter((id) => REFRAO_POR_ID[id].estilo === estilo).length;
 }
 
-/** Três refrões do mesmo estilo acordam o efeito maior dele. */
+/** Dois refrões do mesmo estilo acordam o efeito maior dele. */
 export const despertou = (s: GameState, estilo: EstiloId): boolean => quantosDoEstilo(s, estilo) >= REFROES_PARA_DESPERTAR;
 
 // ---------- Quando chegam ----------
@@ -49,7 +51,7 @@ export function andaresDosRefroes(s: GameState): number[] {
   if (s.tentativa) return refroesDaTentativa(s);
   if (s.refroes.estreia) return ANDARES_REFRAO_ESTREIA;
   const base = Math.max(RECORDE_MINIMO_REFRAO, s.refroes.recorde);
-  const fracoes = s.metal.compras.refrao > 0 ? [...FRACOES_REFRAO, FRACAO_SETIMO_REFRAO].sort((a, b) => a - b) : FRACOES_REFRAO;
+  const fracoes = s.metal.compras.refrao > 0 ? [...FRACOES_REFRAO, FRACAO_QUINTO_REFRAO].sort((a, b) => a - b) : FRACOES_REFRAO;
   return fracoes.map((f) => Math.max(2, Math.round(base * f)));
 }
 
@@ -82,6 +84,8 @@ function disponiveis(s: GameState, fora: RefraoId[] = []): RefraoId[] {
  * e a escolha automática sempre encontra uma do estilo preferido.
  */
 export function sortearOferta(s: GameState, rng: Rng, fora: RefraoId[] = []): RefraoId[] {
+  // a primeira mesa da vida é sempre a mesma: três cartas que se entendem sem saber mais nada do jogo
+  if (s.refroes.estreia && s.refroes.conhecidos.length === 0 && !s.tentativa && s.refroes.sozinho === '' && fora.length === 0) return [...MESA_DA_ESTREIA];
   // na torre da semana as cartas são as mesmas para todo mundo que escolheu igual até aqui
   if (s.tentativa) rng = sorteioDe(`refroes-${s.tentativa.semana}-${s.refroes.meus.join('-')}-${fora.length}`);
   const r: RefraoId[] = [];

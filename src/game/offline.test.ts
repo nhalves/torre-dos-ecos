@@ -1,3 +1,4 @@
+import { calcularOuroPorSegundo } from './acampamento';
 import { describe, expect, it } from 'vitest';
 import { criarEstadoInicial } from './estado';
 import { calcularDPS } from './herois';
@@ -18,12 +19,12 @@ describe('ganhos offline', () => {
   });
   it('soma acampamento e 50% do combate, limitado ao máximo', () => {
     const s = criarEstadoInicial(0);
-    s.construcoes.horta = 1; // 4/s
+    s.construcoes.fogueira = 1;
     s.andarAtual = 5;
     s.herois.bruna.nivel = 10;
     const g = calcularGanhosOffline(s, 100 * 3600);
     expect(g.segundos).toBe(8 * 3600);
-    expect(g.ouroAcampamento).toBeCloseTo(4 * 8 * 3600);
+    expect(g.ouroAcampamento).toBeCloseTo(calcularOuroPorSegundo(s) * 8 * 3600);
     const tempoAbate = hpMonstro(5) / calcularDPS(s) + 0.25;
     const abates = Math.floor((8 * 3600) / tempoAbate);
     expect(g.abates).toBe(abates);

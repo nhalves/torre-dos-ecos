@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { desafiarChefe, tocarInimigo, usarHabilidade } from './combate';
-import {
+import { RELIQUIA_TALABARTE_MULT, RELIQUIA_SAPATO_ALCANCE, RELIQUIA_GUDE_CHEFE,
   ANDAR_RELIQUIAS, PRECO_RELIQUIA, RELIQUIA_AMPULHETA_S, RELIQUIA_BAQUETA_TOQUES, RELIQUIA_BOCAL_MULT, RELIQUIA_BRASA_MAX, RELIQUIA_CADERNETA_S, RELIQUIA_CONCHA, RELIQUIA_DADO_MULT,
   RELIQUIA_LUVA_INIMIGOS, RELIQUIA_MALA_DANO, RELIQUIA_PORQUINHO_MULT, RELIQUIA_ROLHA_MULT, RELIQUIA_SAPATO_MONSTROS, RELIQUIA_TERCO_MAX_S, RELIQUIA_VELA_S, RELIQUIAS_NA_MOCHILA,
 } from './config';
@@ -192,11 +192,11 @@ describe('relíquias: o que cada uma muda', () => {
     expect(tocarInimigo(d, nunca).estado.reliquias.feridaAndar).toBe(0);
   });
 
-  it('Sapato: poucos monstros até metade do recorde', () => {
+  it('Sapato: poucos monstros em boa parte da subida', () => {
     const s = com('sapato');
-    s.andarAtual = 30;
+    s.andarAtual = 60 * RELIQUIA_SAPATO_ALCANCE;
     expect(monstrosPorAndar(s)).toBe(RELIQUIA_SAPATO_MONSTROS);
-    s.andarAtual = 31;
+    s.andarAtual++;
     expect(monstrosPorAndar(s)).toBe(10);
   });
 
@@ -279,7 +279,7 @@ describe('relíquias: o que cada uma muda', () => {
     s.combate.rufar = 100;
     s.recargas.icaro = s.recargas.bruna = 60;
     const d = tick(s, 10, meio).estado;
-    expect(d.recargas.icaro).toBeCloseTo(30);
+    expect(d.recargas.icaro).toBeCloseTo(60 - 10 * RELIQUIA_TALABARTE_MULT);
     expect(d.recargas.bruna).toBeCloseTo(50);
   });
 
@@ -358,7 +358,7 @@ describe('relíquias: o que cada uma muda', () => {
     f.andarAtual = f.andarMax = 9;
     const d = usarHabilidade(f, 'icaro', nunca).estado;
     expect(d.andarAtual).toBe(10);
-    expect(d.combate.hp / d.combate.hpMax).toBeCloseTo(0.75);
+    expect(d.combate.hp / d.combate.hpMax).toBeCloseTo(1 - RELIQUIA_GUDE_CHEFE);
   });
 });
 

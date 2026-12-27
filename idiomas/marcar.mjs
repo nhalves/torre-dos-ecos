@@ -7,7 +7,7 @@ import MagicString from 'magic-string';
 const traverse = traverseMod.default ?? traverseMod;
 
 /** Atributos que nunca são texto para ler. */
-const ATRIBUTOS_FORA = /^(className|classe|style|key|id|d|viewBox|transform|points|fill|stroke|src|href|type|role|nome|icone|rel|target|accept|pointerEvents|preserveAspectRatio|data-.*|aria-(hidden|modal|live|labelledby|controls|describedby|pressed|checked))$/;
+const ATRIBUTOS_FORA = /^(className|classe|style|key|id|d|viewBox|transform|points|fill|stroke|src|href|type|role|nome|icone|rel|target|accept|pointerEvents|preserveAspectRatio|data-(?!dica).*|aria-(hidden|modal|live|labelledby|controls|describedby|pressed|checked))$/;
 /** Listas cujo texto vai para o save: ficam em português e são traduzidas ao mostrar. */
 const SEMPRE_PORTUGUES = new Set(['BASES_ITEM', 'SUFIXOS_ITEM']);
 const PULAR = new Set(['FIGURAS', 'PADRAO', 'ICONES', 'VOADORES']);

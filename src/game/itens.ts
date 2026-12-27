@@ -19,8 +19,7 @@ import {
 import { BASES_ITEM, SUFIXOS_ITEM } from './data/itens';
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
-import { desperta, temReliquia } from './reliquias';
-import { guardarTimbre } from './timbres';
+import { temReliquia } from './reliquias';
 import { bonusVila, multFragmentos } from './vila';
 import type { EventoJogo, GameState, HeroiEstado, HeroiId, Item, Raridade, Slot } from './types';
 
@@ -141,7 +140,7 @@ export function receberItem(s: GameState, item: Item, eventos: EventoJogo[], gua
 export function tentarDrop(s: GameState, chefe: boolean, rng: Rng, eventos: EventoJogo[]): void {
   if (rng() >= chanceDrop(s, chefe)) return;
   const raridade = sortearRaridade(chefe, rng);
-  receberItem(s, gerarItem(s, chefe && desperta(s, 'pedra') ? Math.max(s.andarAtual, s.estatisticas.andarMaxHistorico) : s.andarAtual, chefe, rng, chefe && temReliquia(s, 'pedra') && raridade !== 'lendario' ? 'epico' : raridade), eventos);
+  receberItem(s, gerarItem(s, chefe && temReliquia(s, 'pedra') ? Math.max(s.andarAtual, s.estatisticas.andarMaxHistorico) : s.andarAtual, chefe, rng, chefe && temReliquia(s, 'pedra') && raridade !== 'lendario' ? 'epico' : raridade), eventos);
 }
 
 // ---------- Ações da mochila ----------
@@ -190,10 +189,9 @@ export function fragmentosDoItem(s: GameState, item: Item): number {
   return Math.round(FRAGMENTOS_DESMONTAR[item.raridade] * (1 + item.andar / DIVISOR_ANDAR_ITEM) * multFragmentos(s)) + Math.floor(investido(item) / 2);
 }
 
-/** A peça vai embora: ficam os fragmentos e o timbre (rascunho mutável). */
+/** A peça vai embora: ficam os fragmentos (rascunho mutável). */
 function virarFragmentos(s: GameState, item: Item): void {
   s.fragmentos += fragmentosDoItem(s, item);
-  guardarTimbre(s, item);
 }
 
 export function desmontar(estado: GameState, itemId: string): GameState {

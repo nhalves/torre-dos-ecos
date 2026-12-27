@@ -53,14 +53,14 @@ Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Camp
 |---|---|
 | **9 regiones** | Del Sótano Húmedo a la primera mañana de la torre, pasando por una relojería parada y un mar allí dentro, cada una con su escenario, su música, sus monstruos y una regla propia de lucha |
 | **4 manías y 20 proezas** | Monstruos que piden otra respuesta y desafíos cortos en los primeros pisos |
-| **24 estribillos** | Seis veces por subida eliges una carta entre tres, y ella cambia una regla hasta que vuelvas a empezar |
-| **6 tonadas** | Después de la primera Campana, cada subida tiene un ritmo a tu elección, que cambia la música y una regla de la lucha |
+| **24 cartas** | Cuatro veces por subida eliges una entre tres, y ella cambia una regla hasta que vuelvas a empezar |
+| **6 tonadas** | Después de la segunda Campana, cada subida tiene un ritmo a tu elección, que cambia la música y una regla de la lucha |
 | **Improvisaciones** | De vez en cuando un héroe te invita a tocar una frase con él, en tres cuerdas |
 | **6 héroes, 12 clases** | Cada héroe asciende por uno de dos caminos: uno para quien toca y otro para quien deja luchar al grupo |
 | **6 dúos** | Golpes combinados que se afinan cuanto más los tocas |
 | **Jefes** | Anuncian el golpe, y se puede interrumpir |
-| **Mesa de trabajo** | Cinco piezas sin usar se vuelven una mejor. Las piezas Épicas y Legendarias tienen un timbre, un efecto que guardas y grabas en cualquier héroe |
-| **24 reliquias** | Objetos con historia que cambian una regla del juego. El grupo lleva tres a la vez. Cada una tiene una proeza para despertar y hacerse más fuerte, y ocho tríos suenan juntos con un bono propio |
+| **Mesa de trabajo** | Cinco piezas sin usar se vuelven una mejor, y el grupo lo hace solo |
+| **24 reliquias** | Objetos con historia que cambian una regla del juego. El grupo lleva tres a la vez. |
 | **Cámaras de equipo** | Tres guardianes que atacan en secuencia: defiende al ritmo y llévate una pieza segura |
 | **Encrucijadas** | Después del piso 300, dos puertas cada 25 pisos. Cada una cambia la regla del tramo y paga un premio |
 | **Seis reflejos** | Después del final, cada héroe encuentra en el Revés lo que calló. Ese golpe solo falla si no tocas nada |
@@ -70,7 +70,7 @@ Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Camp
 | **El camino** | Seis ciudades que escuchan cada una a su modo. Lleva tres héroes, escríbeles una música y toca cinco calles antes de que acabe la noche |
 | **Torre de la semana** | Una subida de 10 minutos con un grupo prestado, igual para todos, que cambia cada lunes |
 | **Ecos de amigos** | Manda un código y tu grupo lucha como fantasma en la torre de otra persona. Sin cuenta |
-| **Villa** | Seis construcciones que rinden oro y ayudan al grupo, expediciones de 1 a 8 horas y la mercadera Quitéria, que acepta encargos |
+| **Villa** | Seis construcciones que dan oro o hacen más fuerte al grupo, expediciones de 1 a 8 horas y la mercadera Quitéria, que acepta encargos |
 | **Partitura de la Campana** | 16 notas en cuatro caminos para gastar los Ecos a tu manera |
 | **Refundir la Campana** | Después del final, derrite la Campana entera y cambia los Ecos por mejoras que ningún reinicio borra |
 | **Historia con final** | 36 memorias, 12 recuerdos de los héroes, una Directora en la cima y seis desafíos para después del final |
@@ -83,7 +83,7 @@ Unas lecciones cortas dentro de la lucha muestran el resto hasta la primera Camp
 </tr>
 <tr>
 <td><img src="docs/imagens/es/bell.webp" alt="La Gran Campana y su partitura"></td>
-<td><img src="docs/imagens/es/timbres.webp" alt="Los timbres en la Mesa de trabajo"></td>
+<td><img src="docs/imagens/es/cards.webp" alt="Tres cartas en la mesa: elige una"></td>
 <td><img src="docs/imagens/es/relics.webp" alt="El estante de reliquias, con un acorde sonando"></td>
 </tr>
 </table>

@@ -30,10 +30,10 @@ describe('expedições', () => {
     expect(podeViajar(um, 'icaro')).toBe(false);
   });
 
-  it('um herói por destino, e quem viaja não causa dano', () => {
+  it('um herói por destino, e quem viaja segue lutando', () => {
     const s = pronto();
     const um = enviarExpedicao(s, 'estrada', 'lucia');
-    expect(calcularDPS(um)).toBeLessThan(calcularDPS(s));
+    expect(calcularDPS(um)).toBeCloseTo(calcularDPS(s));
     expect(enviarExpedicao(um, 'estrada', 'ravi')).toBe(um);
     expect(enviarExpedicao(um, 'vilas', 'lucia')).toBe(um);
   });

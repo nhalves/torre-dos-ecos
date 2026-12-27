@@ -1,10 +1,11 @@
-import { FATOR_CUSTO_CONSTRUCAO, FRACAO_REVELAR_CONSTRUCAO, MARCOS_CONSTRUCAO, MARCOS_VILA, MULT_MARCO_CONSTRUCAO, OURO_MAXIMO } from './config';
+// A Vila: seis construções. São poucos níveis, cada um bem mais caro que o anterior, e cada um muda alguma coisa que se nota na torre.
+import { EXPOENTE_CUSTO_VILA, FOGUEIRA_MINIMO, FOGUEIRA_MONSTROS_S, FRACAO_REVELAR_CONSTRUCAO, NIVEL_VILA_MAX, OURO_MAXIMO } from './config';
 import { vilaParada } from './condicoes';
-import { CONSTRUCAO_POR_ID, CONSTRUCOES } from './data/construcoes';
-import { custoN, maxCompravel, oferta, type Oferta } from './custos';
+import { CONSTRUCAO_POR_ID } from './data/construcoes';
+import type { Oferta } from './custos';
 import { clonarEstado } from './estado';
-import { multOuroGlobal } from './multiplicadores';
-import type { ConstrucaoId, GameState, ModoCompra } from './types';
+import { ehAndarChefe, ouroInimigo } from './monstros';
+import type { ConstrucaoId, GameState } from './types';
 
 export function marcosAtingidos(quantidade: number, marcos: number[]): number {
   return marcos.filter((m) => quantidade >= m).length;
@@ -14,76 +15,40 @@ export function proximoMarco(quantidade: number, marcos: number[]): number | nul
   return marcos.find((m) => quantidade < m) ?? null;
 }
 
-/** Custo da próxima unidade: custoBase × 1,15^quantidade. */
-export function custoConstrucao(id: ConstrucaoId, quantidade: number): number {
-  return CONSTRUCAO_POR_ID[id].custoBase * FATOR_CUSTO_CONSTRUCAO ** quantidade;
+/** Custo do nível seguinte a `nivel`. */
+export function custoConstrucao(id: ConstrucaoId, nivel: number): number {
+  return Math.min(Number.MAX_VALUE, CONSTRUCAO_POR_ID[id].custoBase * 10 ** (EXPOENTE_CUSTO_VILA * nivel * (nivel + 1)));
 }
 
-/** Produção de uma construção, sem os multiplicadores globais. */
-export function producaoBase(id: ConstrucaoId, quantidade: number): number {
-  const def = CONSTRUCAO_POR_ID[id];
-  const marcos = marcosAtingidos(quantidade, MARCOS_CONSTRUCAO);
-  return def.ouroBase * quantidade * MULT_MARCO_CONSTRUCAO ** marcos;
-}
-
-/** Ouro por segundo do acampamento — ponto único com os multiplicadores globais. */
+/** Ouro por segundo da Fogueira: uma parte do que paga um monstro do andar mais alto da subida. */
 export function calcularOuroPorSegundo(s: GameState): number {
-  let total = 0;
-  for (const c of CONSTRUCOES) total += producaoBase(c.id, s.construcoes[c.id]);
-  const r = total * multOuroGlobal(s);
+  const nivel = s.construcoes.fogueira;
+  if (!(nivel > 0)) return 0;
+  const andar = ehAndarChefe(s.andarMax) ? Math.max(1, s.andarMax - 1) : s.andarMax;
+  const r = nivel * Math.max(FOGUEIRA_MINIMO, ouroInimigo(s, andar, false) * FOGUEIRA_MONSTROS_S);
   return r > 0 ? Math.min(OURO_MAXIMO, r) : 0;
 }
 
-export function ofertaConstrucao(s: GameState, id: ConstrucaoId, modo: ModoCompra): Oferta {
-  const def = CONSTRUCAO_POR_ID[id];
-  const ateMarco = modo === 'marco' ? ofertaAteMarco(s, id) : null;
-  if (ateMarco) return ateMarco;
-  const o = oferta(modo === 'marco' ? 1 : modo, def.custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], s.ouro);
-  return vilaParada(s) ? { ...o, podeComprar: false } : o;
+/** O próximo nível de uma construção. */
+export function ofertaConstrucao(s: GameState, id: ConstrucaoId): Oferta {
+  const nivel = s.construcoes[id];
+  if (nivel >= NIVEL_VILA_MAX) return { quantidade: 0, custo: 0, podeComprar: false };
+  const custo = custoConstrucao(id, nivel);
+  return { quantidade: 1, custo, podeComprar: custo <= s.ouro && !vilaParada(s) };
 }
 
-/** Construção aparece como "???" até o jogador ter 50% do custo (ou já ter comprado alguma vez). */
+/** Construção aparece como "?" até o jogador ter metade do custo (ou já ter comprado alguma vez). */
 export function construcaoRevelada(s: GameState, id: ConstrucaoId): boolean {
   if (s.construcoes[id] > 0 || s.estatisticas.construcoesCompradas[id] > 0) return true;
   return s.ouro >= custoConstrucao(id, 0) * FRACAO_REVELAR_CONSTRUCAO;
 }
 
-export function comprarConstrucao(estado: GameState, id: ConstrucaoId, modo: ModoCompra): GameState {
-  const o = ofertaConstrucao(estado, id, modo);
-  return o.podeComprar ? pagarConstrucao(estado, id, o) : estado;
-}
-
-/** O que falta para o próximo marco, tudo de uma vez (null se não há mais marcos). */
-export function ofertaAteMarco(s: GameState, id: ConstrucaoId): Oferta | null {
-  const atual = s.construcoes[id];
-  const marco = proximoMarco(atual, MARCOS_VILA);
-  if (marco === null) return null;
-  const quantidade = marco - atual;
-  const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, atual, quantidade);
-  return { quantidade, custo, podeComprar: custo <= s.ouro && !vilaParada(s) };
-}
-
-export function comprarAteMarco(estado: GameState, id: ConstrucaoId): GameState {
-  const o = ofertaAteMarco(estado, id);
-  return o?.podeComprar ? pagarConstrucao(estado, id, o) : estado;
-}
-
-/** Quantas unidades cabem em `ouro`, sem passar do que a pessoa tem. */
-export function unidadesQueCabem(s: GameState, id: ConstrucaoId, ouro: number): number {
-  return maxCompravel(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, s.construcoes[id], Math.min(ouro, s.ouro));
-}
-
-export function comprarUnidades(estado: GameState, id: ConstrucaoId, quantidade: number): GameState {
-  if (quantidade < 1 || vilaParada(estado)) return estado;
-  const custo = custoN(CONSTRUCAO_POR_ID[id].custoBase, FATOR_CUSTO_CONSTRUCAO, estado.construcoes[id], quantidade);
-  return custo <= estado.ouro ? pagarConstrucao(estado, id, { quantidade, custo }) : estado;
-}
-
-function pagarConstrucao(estado: GameState, id: ConstrucaoId, o: Pick<Oferta, 'quantidade' | 'custo'>): GameState {
+export function comprarConstrucao(estado: GameState, id: ConstrucaoId): GameState {
+  const o = ofertaConstrucao(estado, id);
+  if (!o.podeComprar) return estado;
   const s = clonarEstado(estado);
   s.ouro = Math.max(0, s.ouro - o.custo);
-  s.construcoes[id] += o.quantidade;
-  s.estatisticas.construcoesCompradas[id] += o.quantidade;
+  s.construcoes[id]++;
+  s.estatisticas.construcoesCompradas[id]++;
   return s;
 }
-

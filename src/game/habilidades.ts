@@ -1,4 +1,6 @@
 import {
+  RELIQUIA_VELA_DANO,
+  RELIQUIA_BRASA_INICIO,
   ARAUTO_MULT,
   ATORDOADO_S,
   AUTO_TEMPO_MONSTRO_S,
@@ -50,19 +52,6 @@ import {
   RELIQUIA_LUVA_INIMIGOS,
   RELIQUIA_ROLHA_MULT,
   RELIQUIA_TERCO_MAX_S,
-  ACORDE_ESTRADA_DANO,
-  ACORDE_REVIDE_VIDA,
-  ACORDE_RONDA_RECARGA,
-  ACORDE_SERENATA_S,
-  DESPERTA_APITO_MAX,
-  DESPERTA_BOCAL_MULT,
-  DESPERTA_BRASA_INICIO,
-  DESPERTA_CACO_S,
-  DESPERTA_FIVELA_S,
-  DESPERTA_LUVA_INIMIGOS,
-  DESPERTA_ROLHA_MULT,
-  DESPERTA_TERCO_MAX_S,
-  DESPERTA_VELA_DANO,
   RONDA_ESPERA_S,
   SEGUNDOS_ALVORADA,
   SEGUNDOS_CORO,
@@ -94,15 +83,14 @@ import { temCostume } from './costumes';
 import { atende, concertoAtual, musicaAgora, saltarParaOForte } from './pauta';
 import { rondando, sequenciaMax } from './partitura';
 import { despertou, temRefrao } from './refroes';
-import { contarFeito, desperta, temAcorde, temReliquia } from './reliquias';
+import { temReliquia } from './reliquias';
 import { temReflexo } from './reflexos';
-import { forcaDoTimbre } from './timbres';
 import { bonusVila } from './vila';
 import { aliviarCalor, comecarCopia, feiticoAtual, multRegra, multSono, naMare, pedeSilencio, temRegra, tempoCorre } from './regras';
 import { responderMania } from './manias';
 import { anotarProeza } from './proezas';
 import { perguntaAgora } from './teatro';
-import type { AcordeId, EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId, ToadaId } from './types';
+import type { EstiloId, EventoJogo, GameState, HeroiId, RefraoId, ReliquiaId, ToadaId } from './types';
 
 export function habilidadeAprendida(s: GameState, id: HeroiId): boolean {
   return s.herois[id].nivel >= NIVEL_HABILIDADE;
@@ -118,13 +106,13 @@ export function descricaoDaHabilidade(s: GameState, id: HeroiId): string {
 export const semHabilidades = (s: GameState): boolean => s.desafio === 'silencio' || temReliquia(s, 'rolha') || naPorta(s, 'semeco');
 
 /** Quantos segundos o Terço de sineiro guarda. */
-export const tetoDoTerco = (s: GameState): number => (s.reliquias.despertas.includes('terco') ? DESPERTA_TERCO_MAX_S : RELIQUIA_TERCO_MAX_S);
+export const tetoDoTerco = RELIQUIA_TERCO_MAX_S;
 
 export function podeUsarHabilidade(s: GameState, id: HeroiId): boolean {
   if (semHabilidades(s) || naEncruzilhada(s)) return false;
   if (!habilidadeAprendida(s, id) || !lutando(s, id) || s.recargas[id] > 0 || s.combate.espera > 0 || s.combate.sumido > 0) return false;
   // fora de chefe, o Coro só serve para completar um dueto
-  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id) && !temRefrao(s, 'duetoAberto') && !(temReliquia(s, 'terco') && s.reliquias.coro < tetoDoTerco(s))) return false;
+  if (HABILIDADES[id].soChefe && s.combate.chefeTempoRestante === null && !duetoDoHeroi(s, id) && !temRefrao(s, 'duetoAberto') && !(temReliquia(s, 'terco') && s.reliquias.coro < tetoDoTerco)) return false;
   return !(id === 'kira' && s.combate.dedoLeve > 0);
 }
 
@@ -174,11 +162,10 @@ function multPorta(s: GameState): number {
 function multReliquias(s: GameState): number {
   const c = s.combate;
   let m = 1;
-  if (temReliquia(s, 'rolha')) m *= desperta(s, 'rolha') ? DESPERTA_ROLHA_MULT : RELIQUIA_ROLHA_MULT;
-  if (c.velaAcesa && desperta(s, 'vela')) m *= DESPERTA_VELA_DANO;
-  if (s.andarAtual < s.estatisticas.andarMaxHistorico && temAcorde(s, 'peNaEstrada')) m *= ACORDE_ESTRADA_DANO;
-  if (temReliquia(s, 'brasa')) m *= 1 + Math.min(RELIQUIA_BRASA_MAX, (desperta(s, 'brasa') ? DESPERTA_BRASA_INICIO : 0) + RELIQUIA_BRASA_POR_S * c.luta);
-  if (temReliquia(s, 'apito')) m *= 1 + RELIQUIA_APITO_DANO * Math.min(desperta(s, 'apito') ? DESPERTA_APITO_MAX : RELIQUIA_APITO_MAX, c.provocado);
+  if (temReliquia(s, 'rolha')) m *= RELIQUIA_ROLHA_MULT;
+  if (c.velaAcesa && temReliquia(s, 'vela')) m *= RELIQUIA_VELA_DANO;
+  if (temReliquia(s, 'brasa')) m *= 1 + Math.min(RELIQUIA_BRASA_MAX, RELIQUIA_BRASA_INICIO + RELIQUIA_BRASA_POR_S * c.luta);
+  if (temReliquia(s, 'apito')) m *= 1 + RELIQUIA_APITO_DANO * Math.min(RELIQUIA_APITO_MAX, c.provocado);
   return m;
 }
 
@@ -206,7 +193,7 @@ export function cercado(s: GameState): boolean {
 }
 
 /** Um golpe que vale `segundos` do dano do grupo (rascunho mutável). Quem chama confere se a vida chegou a zero. */
-export function golpeDoGrupo(s: GameState, segundos: number, id: RefraoId | EstiloId | ReliquiaId | ToadaId | AcordeId, eventos: EventoJogo[]): number {
+export function golpeDoGrupo(s: GameState, segundos: number, id: RefraoId | EstiloId | ReliquiaId | ToadaId, eventos: EventoJogo[]): number {
   const dano = dpsEfetivo(s) * segundos;
   ferir(s, dano);
   eventos.push({ tipo: 'golpeDeRefrao', id, dano });
@@ -238,23 +225,17 @@ export function cortarGolpe(s: GameState, eventos: EventoJogo[], porque?: 'quiet
   s.combate.aviso = 0;
   s.combate.copiando = '';
   s.combate.atordoado = Math.max(s.combate.atordoado, ATORDOADO_S * (temReliquia(s, 'ampulheta') ? RELIQUIA_AMPULHETA_MULT : 1));
-  if (temReliquia(s, 'apito') && s.combate.chefeTempoRestante !== null && ++s.combate.provocado === RELIQUIA_APITO_MAX) contarFeito(s, 'apito', eventos);
-  contarFeito(s, 'fivela', eventos);
+  if (temReliquia(s, 'apito') && s.combate.chefeTempoRestante !== null) s.combate.provocado++;
   s.estatisticas.golpesInterrompidos++;
   anotarProeza(s, 'corte', eventos);
   eventos.push({ tipo: 'golpeInterrompido', ...(porque && { porque }) });
   if (!porque && temCostume(s, 'vidraca')) saltarParaOForte(s, eventos);
-  if (temReliquia(s, 'fivela')) golpeDoGrupo(s, desperta(s, 'fivela') ? DESPERTA_FIVELA_S : RELIQUIA_FIVELA_S, 'fivela', eventos);
-  if (s.combate.chefeTempoRestante !== null && !s.camaras.luta && temAcorde(s, 'revide')) {
-    const dano = s.combate.hpMax * ACORDE_REVIDE_VIDA;
-    ferir(s, dano);
-    eventos.push({ tipo: 'golpeDeRefrao', id: 'revide', dano });
-  }
+  if (temReliquia(s, 'fivela')) golpeDoGrupo(s, RELIQUIA_FIVELA_S, 'fivela', eventos);
 }
 
 /** Segundos até a habilidade voltar, com a memória da Biblioteca Viva e a Biblioteca da vila. */
 export function recargaDaHabilidade(s: GameState, id: HeroiId): number {
-  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1) * (naToada(s, 'maracatu') ? MARACATU_RECARGA : 1) * (temAcorde(s, 'ronda') ? ACORDE_RONDA_RECARGA : 1) * (1 - forcaDoTimbre(s, id, 'compasso'));
+  return (HABILIDADES[id].recargaS * (temCondicao(s, 'folego') ? SEMANA_FOLEGO : temCondicao(s, 'garganta') ? SEMANA_GARGANTA : 1) * (regiaoCompleta(s, 2) ? 1 - MEMORIA_BONUS_RECARGA : 1)) / (1 + bonusVila(s, 'biblioteca') + PREMIO_SILENCIO * s.desafiosFeitos.silencio) * (naPorta(s, 'tambores') ? PORTA_TAMBOR_RECARGA : 1) * (naToada(s, 'maracatu') ? MARACATU_RECARGA : 1);
 }
 
 /** Aplica a habilidade no rascunho. Quem chama confere se a vida do inimigo chegou a zero. `noCompasso`: usada com o anel fechado. `reflexo`: é o do Avesso repetindo. */
@@ -264,7 +245,6 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
   let dano = 0;
   if (temRefrao(s, 'ecoNoPalco')) forca *= 1 + REFRAO_ECO_FORCA;
   if (naMare(s, id)) forca *= MARE_HABILIDADE;
-  forca *= 1 + forcaDoTimbre(s, id, 'canto');
   s.recargas[id] = recargaDaHabilidade(s, id);
   if (!reflexo && temReflexo(s, id)) c.reflexos[id] = REFLEXO_ESPERA_S;
   if (!reflexo && temRefrao(s, 'passaVez')) adiantarHabilidades(s, REFRAO_PASSA_VEZ_S, id);
@@ -288,8 +268,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       if (c.chefeTempoRestante === null) {
         if (temReliquia(s, 'terco')) {
           const antes = s.reliquias.coro;
-          s.reliquias.coro = Math.min(tetoDoTerco(s), antes + SEGUNDOS_CORO * forca);
-          contarFeito(s, 'terco', eventos, Math.max(0, s.reliquias.coro - antes));
+          s.reliquias.coro = Math.min(tetoDoTerco, antes + SEGUNDOS_CORO * forca);
         }
         break;
       }
@@ -298,7 +277,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       break;
     case 'kira':
       c.dedoLeve = (MULT_DEDO_LEVE + REALEJO_OURO * instrumento(s, 'kira')) * forca;
-      c.dedoLeveResta = temReliquia(s, 'luva') ? (desperta(s, 'luva') ? DESPERTA_LUVA_INIMIGOS : RELIQUIA_LUVA_INIMIGOS) : 1;
+      c.dedoLeveResta = temReliquia(s, 'luva') ? RELIQUIA_LUVA_INIMIGOS : 1;
       break;
     case 'icaro':
       dano = calcularDPS(s, c.chefeTempoRestante !== null) * SEGUNDOS_ALVORADA * forca * multAlvo(s) * (1 + TROMBETA_DANO * instrumento(s, 'icaro'));
@@ -307,8 +286,7 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
         eventos.push({ tipo: 'classe', id: 'arauto' });
       }
       if (temReliquia(s, 'bocal') && c.chefeTempoRestante !== null && c.chefeTempoRestante <= RELIQUIA_BOCAL_S) {
-        dano *= desperta(s, 'bocal') ? DESPERTA_BOCAL_MULT : RELIQUIA_BOCAL_MULT;
-        contarFeito(s, 'bocal', eventos);
+        dano *= RELIQUIA_BOCAL_MULT;
         eventos.push({ tipo: 'reliquia', id: 'bocal' });
       }
       ferir(s, dano);
@@ -316,12 +294,9 @@ export function aplicarHabilidade(s: GameState, id: HeroiId, forca: number, even
       break;
   }
   eventos.push({ tipo: 'habilidade', id, dano, ...(reflexo && { reflexo }) });
-  if (id !== 'bruna' && c.rufar > 0) contarFeito(s, 'talabarte', eventos);
   if (id !== 'lucia' && c.estilhaco > 0 && temReliquia(s, 'caco')) {
-    golpeDoGrupo(s, desperta(s, 'caco') ? DESPERTA_CACO_S : RELIQUIA_CACO_S, 'caco', eventos);
-    contarFeito(s, 'caco', eventos);
+    golpeDoGrupo(s, RELIQUIA_CACO_S, 'caco', eventos);
   }
-  if (!reflexo && temAcorde(s, 'serenata')) golpeDoGrupo(s, ACORDE_SERENATA_S, 'serenata', eventos);
   if (!reflexo && naToada(s, 'maracatu')) {
     c.atordoado = Math.max(c.atordoado, MARACATU_ATORDOA_S);
     golpeDoGrupo(s, MARACATU_GOLPE_S, 'maracatu', eventos);

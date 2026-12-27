@@ -10,10 +10,10 @@ import { finalVisto } from './desafios';
 import { clonarEstado } from './estado';
 import type { EventoJogo, GameState } from './types';
 
-/** Memória que ainda brilha no andar em que o grupo está. */
+/** Memória que o grupo já alcançou e ninguém pegou. Ela espera: não some quando o andar passa. */
 export function memoriaAqui(s: GameState): MemoriaDef | null {
   if (s.tentativa) return null;
-  return MEMORIAS.find((m) => m.andar === s.andarAtual && !s.memorias.includes(m.id)) ?? null;
+  return MEMORIAS.find((m) => m.andar <= s.andarAtual && !s.memorias.includes(m.id)) ?? null;
 }
 
 export function achadasNaRegiao(s: GameState, regiao: number): number {

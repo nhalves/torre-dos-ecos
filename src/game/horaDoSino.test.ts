@@ -31,9 +31,14 @@ function lutar(s: GameState, segundos: number) {
 }
 
 describe('boa hora do Sino', () => {
-  it('na primeira subida, e depois da fornalha, chega junto com o andar do Sino', () => {
+  it('na primeira subida, e depois da fornalha, vem depois do chefe do andar do Sino, vencido ou não', () => {
     expect(horaDoSino(subida(ANDAR_PRESTIGIO - 1, 1))).toBeNull();
-    expect(boaHoraDoSino(subida(ANDAR_PRESTIGIO, 1))).toBe(true);
+    expect(horaDoSino(subida(ANDAR_PRESTIGIO, 1))).toEqual({ fase: 'cedo', recorde: ANDAR_PRESTIGIO });
+    expect(boaHoraDoSino(subida(ANDAR_PRESTIGIO + 1, 1))).toBe(true);
+    const barrado = subida(ANDAR_PRESTIGIO, 1);
+    barrado.combate.quedas = 2;
+    barrado.combate.quedaAndar = ANDAR_PRESTIGIO;
+    expect(boaHoraDoSino(barrado)).toBe(true);
   });
   it('antes do recorde ainda é cedo, por mais que demore', () => {
     const { s, avisos } = lutar(subida(85, 91), SINO_BOA_HORA_S * 2);

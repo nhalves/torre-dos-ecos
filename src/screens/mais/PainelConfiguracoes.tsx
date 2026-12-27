@@ -3,10 +3,12 @@ import { Alternar } from '../../components/Alternar';
 import { BaixarBackup } from '../../components/Backup';
 import { CopiasDoSave } from '../../components/CopiasDoSave';
 import { EscolherIdioma } from '../../components/EscolherIdioma';
+import { Volumes } from '../../components/Som';
 import { Icone } from '../../components/Icone';
 import { SEM_LINKS } from '../../loja';
 import { alternarTelaCheia, PODE_ACENDER, PODE_ENCHER, useTelaCheia } from '../../components/tela';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { bancadaAberta } from '../../game/bancada';
 import { gastarLiberado } from '../../game/automatico';
 import { resumoDoTeste } from '../../game/resumo';
 import { LICOES_PARA_REVER } from '../../game/licoes';
@@ -18,24 +20,13 @@ import { mudarPreferencias, usePreferencias } from '../../store/preferencias';
 import { ATALHOS } from '../../useAtalhos';
 import { AjusteDoSom } from './AjusteDoSom';
 
-export const VERSAO_JOGO = '8.2';
+export const VERSAO_JOGO = '9.0.0';
 
 const EFEITOS: { valor: Efeitos; rotulo: string }[] = [
   { valor: 'auto', rotulo: 'Automático' },
   { valor: 'completo', rotulo: 'Completo' },
   { valor: 'leve', rotulo: 'Leve' },
 ];
-
-function Volume({ rotulo, valor, aoMudar }: { rotulo: string; valor: number; aoMudar: (v: number) => void }) {
-  return (
-    <label className="volume">
-      <Icone nome={valor > 0 ? 'som' : 'mudo'} />
-      <span className="nome">{rotulo}</span>
-      <input type="range" min={0} max={100} step={5} value={Math.round(valor * 100)} onChange={(e) => aoMudar(Number(e.target.value) / 100)} />
-      <span className="volume-valor">{Math.round(valor * 100)}</span>
-    </label>
-  );
-}
 
 export function SecaoInstalar() {
   const [, atualizar] = useState(0);
@@ -45,7 +36,7 @@ export function SecaoInstalar() {
   return (
     <>
       <button
-        className="botao botao-ouro botao-largo"
+        className="botao botao-sec botao-largo"
         onClick={async () => {
           if (podeInstalar()) await instalar();
           else setAjuda(true);
@@ -70,6 +61,16 @@ export function SecaoInstalar() {
   );
 }
 
+/** O que se mexe uma vez só fica fechado, para o resto caber em pouco espaço. */
+function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <details className="cartao licoes-rever grupo-config">
+      <summary>{titulo}</summary>
+      {children}
+    </details>
+  );
+}
+
 /** Quem testa cola este resumo no comentário. Nada é enviado sozinho. */
 function AjudarNoTeste() {
   const avisar = useJogo((s) => s.avisar);
@@ -83,7 +84,6 @@ function AjudarNoTeste() {
   if (SEM_LINKS) return null;
   return (
     <>
-      <h3 className="subtitulo">Ajudar no teste</h3>
       <p className="texto-2">Algo travou, confundiu ou agradou? Conte. O resumo leva a versão, o andar, o tempo de jogo, a tela e o navegador, e nada é enviado sozinho.</p>
       <button className="botao botao-sec botao-largo" onClick={copiar}>
         <span className="com-icone"><Icone nome="pergaminho" /> Copiar resumo do teste</span>
@@ -149,86 +149,20 @@ export function PainelConfiguracoes() {
 
       <h3 className="subtitulo">Som</h3>
       <div className="cartao volumes">
-        <Volume rotulo="Música" valor={c.volumeMusica} aoMudar={(volumeMusica) => setConfig({ volumeMusica })} />
-        <Volume rotulo="Efeitos" valor={c.volumeEfeitos} aoMudar={(volumeEfeitos) => setConfig({ volumeEfeitos })} />
+        <Volumes />
       </div>
       <AjusteDoSom />
-
-      <h3 className="subtitulo">Tela</h3>
-      <Alternar rotulo="Texto maior" descricao="Aumenta as letras das telas, dos painéis e dos avisos neste aparelho" ligado={prefs.textoGrande} aoMudar={() => mudarPreferencias({ textoGrande: !prefs.textoGrande })} />
-      {PODE_ACENDER && <Alternar rotulo="Manter a tela acesa" descricao="O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria." ligado={prefs.telaAcesa} aoMudar={() => mudarPreferencias({ telaAcesa: !prefs.telaAcesa })} />}
-      {PODE_ENCHER && !jaInstalado() && <Alternar rotulo="Tela cheia" descricao="Esconde a barra do navegador" ligado={cheia} aoMudar={alternarTelaCheia} />}
-      <div className="cartao">
-        <div className="nome">Efeitos visuais</div>
-        <div className="texto-2">Use Leve se o jogo travar ou esquentar o aparelho.</div>
-        <div className="seletor" style={{ marginTop: 8 }}>
-          {EFEITOS.map((e) => (
-            <button key={e.valor} className={c.efeitos === e.valor ? 'ativo' : ''} aria-pressed={c.efeitos === e.valor} onClick={() => setConfig({ efeitos: e.valor })}>
-              {e.rotulo}
-            </button>
-          ))}
-        </div>
-      </div>
-      <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
-      <div className="cartao">
-        <div className="nome">Notação dos números</div>
-        <div className="seletor" style={{ marginTop: 8 }}>
-          <button className={c.notacao === 'sufixos' ? 'ativo' : ''} aria-pressed={c.notacao === 'sufixos'} onClick={() => setConfig({ notacao: 'sufixos' })}>
-            1,23M
-          </button>
-          <button className={c.notacao === 'cientifica' ? 'ativo' : ''} aria-pressed={c.notacao === 'cientifica'} onClick={() => setConfig({ notacao: 'cientifica' })}>
-            1,23e6
-          </button>
-        </div>
-      </div>
 
       <h3 className="subtitulo">Jogo</h3>
       <Alternar rotulo="Habilidades automáticas" descricao="O grupo usa sozinho, com 70% da força" ligado={c.habilidadesAuto} aoMudar={() => alternar('habilidadesAuto')} />
       <Alternar rotulo="Equipar sozinho" descricao="O grupo veste a peça melhor assim que ela aparece, sem desmontar nada" ligado={c.equiparSozinho} aoMudar={() => alternar('equiparSozinho')} />
+      {bancadaAberta(estado) && <Alternar rotulo="Fundir sozinho" descricao="Cinco peças paradas viram uma melhor, sempre que os fragmentos sobram" ligado={c.fundirSozinho} aoMudar={() => alternar('fundirSozinho')} />}
       {gastarLiberado(estado) && <Alternar rotulo="Gastar ouro sozinho" descricao="O grupo faz a melhor compra sempre que o ouro dá" ligado={c.gastarSozinho} aoMudar={() => alternar('gastarSozinho')} />}
       <Alternar rotulo="Voltar ao chefe sozinho" descricao="O grupo tenta de novo quando fica forte o bastante, ou a cada 2 minutos" ligado={c.voltarSozinho} aoMudar={() => alternar('voltarSozinho')} />
       <Alternar rotulo="Vibração" descricao="Vibra ao tocar, vencer chefes e achar Lendários" ligado={c.vibracao} aoMudar={() => alternar('vibracao')} />
       <Alternar rotulo="Confirmar antes de tocar o Sino" descricao="Pede um segundo toque antes de recomeçar a subida" ligado={c.confirmarPrestigio} aoMudar={() => alternar('confirmarPrestigio')} />
 
-      <h3 className="subtitulo">Como jogar</h3>
-      {estado.estatisticas.prestigios < 2 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até você escrever a primeira nota no Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}
-      <details className="cartao licoes-rever">
-        <summary>Ver as lições de novo</summary>
-        <ol>
-          {LICOES_PARA_REVER.map((l) => (
-            <li key={l.nome}>
-              <strong>{l.nome}</strong>
-              <span className="texto-2">{l.texto}</span>
-            </li>
-          ))}
-        </ol>
-      </details>
-      <Palavras />
-
-      {window.matchMedia('(pointer: fine)').matches && (
-        <>
-          <h3 className="subtitulo">Atalhos do teclado</h3>
-          <dl className="atalhos">
-            {ATALHOS.map(([tecla, acao]) => (
-              <div key={tecla}>
-                <dt>{tecla}</dt>
-                <dd>{acao}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      )}
-
-      {PODE_VIRAR_APP && (
-        <>
-          <h3 className="subtitulo">Aplicativo</h3>
-          <SecaoInstalar />
-        </>
-      )}
-
-      <AjudarNoTeste />
-
-      <h3 className="subtitulo">Save</h3>
+      <h3 className="subtitulo">Seu progresso</h3>
       <p className="texto-2">O progresso fica salvo neste navegador. Guarde uma cópia de vez em quando: ela também leva o jogo para outro aparelho.</p>
       <BaixarBackup />
       <button className="botao botao-sec botao-largo" onClick={() => setExportado(exportarBase64(estado))}>
@@ -285,46 +219,109 @@ export function PainelConfiguracoes() {
 
       <CopiasDoSave />
 
-      <h3 className="subtitulo">Zona de perigo</h3>
-      {etapaApagar === 0 && (
-        <button className="botao botao-sec botao-largo texto-perigo" onClick={() => setEtapaApagar(1)}>
-          <span className="com-icone"><Icone nome="lixeira" /> Apagar progresso</span>
-        </button>
-      )}
-      {etapaApagar === 1 && (
+      <h3 className="subtitulo">Mais</h3>
+      <Grupo titulo="Tela e efeitos">
+        <Alternar rotulo="Texto maior" descricao="Aumenta as letras das telas, dos painéis e dos avisos neste aparelho" ligado={prefs.textoGrande} aoMudar={() => mudarPreferencias({ textoGrande: !prefs.textoGrande })} />
+        {PODE_ACENDER && <Alternar rotulo="Manter a tela acesa" descricao="O aparelho não apaga a tela enquanto o jogo está aberto. Gasta mais bateria." ligado={prefs.telaAcesa} aoMudar={() => mudarPreferencias({ telaAcesa: !prefs.telaAcesa })} />}
+        {PODE_ENCHER && !jaInstalado() && <Alternar rotulo="Tela cheia" descricao="Esconde a barra do navegador" ligado={cheia} aoMudar={alternarTelaCheia} />}
         <div className="cartao">
-          <p>Tem certeza? Tudo será apagado: ouro, heróis, peças, Ecos e conquistas.</p>
-          <div className="linha" style={{ marginTop: 8 }}>
-            <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>
-              Cancelar
+          <div className="nome">Efeitos visuais</div>
+          <div className="texto-2">Use Leve se o jogo travar ou esquentar o aparelho.</div>
+          <div className="seletor" style={{ marginTop: 8 }}>
+            {EFEITOS.map((e) => (
+              <button key={e.valor} className={c.efeitos === e.valor ? 'ativo' : ''} aria-pressed={c.efeitos === e.valor} onClick={() => setConfig({ efeitos: e.valor })}>
+                {e.rotulo}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Alternar rotulo="Números flutuantes" descricao="Mostra o dano ao tocar no monstro" ligado={c.numerosFlutuantes} aoMudar={() => alternar('numerosFlutuantes')} />
+        <div className="cartao">
+          <div className="nome">Notação dos números</div>
+          <div className="seletor" style={{ marginTop: 8 }}>
+            <button className={c.notacao === 'sufixos' ? 'ativo' : ''} aria-pressed={c.notacao === 'sufixos'} onClick={() => setConfig({ notacao: 'sufixos' })}>
+              1,23M
             </button>
-            <button className="botao botao-perigo cresce" onClick={() => setEtapaApagar(2)}>
-              Sim, continuar
+            <button className={c.notacao === 'cientifica' ? 'ativo' : ''} aria-pressed={c.notacao === 'cientifica'} onClick={() => setConfig({ notacao: 'cientifica' })}>
+              1,23e6
             </button>
           </div>
         </div>
+      </Grupo>
+      {estado.estatisticas.prestigios < 2 && <Alternar rotulo="Lições na luta" descricao="Mostra o que fazer até você escrever a primeira nota no Sino" ligado={c.licoes} aoMudar={() => alternar('licoes')} />}
+      <details className="cartao licoes-rever grupo-config">
+        <summary>Ver as lições de novo</summary>
+        <ol>
+          {LICOES_PARA_REVER.map((l) => (
+            <li key={l.nome}>
+              <strong>{l.nome}</strong>
+              <span className="texto-2">{l.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <Palavras />
+      {window.matchMedia('(pointer: fine)').matches && (
+        <Grupo titulo="Atalhos do teclado">
+          <dl className="atalhos">
+            {ATALHOS.map(([tecla, acao]) => (
+              <div key={tecla}>
+                <dt>{tecla}</dt>
+                <dd>{acao}</dd>
+              </div>
+            ))}
+          </dl>
+        </Grupo>
       )}
-      {etapaApagar === 2 && (
-        <div className="cartao">
-          <p>
-            <strong>Última chance.</strong> Depois disso, só dá para voltar pelas cópias deste aparelho, até você importar ou apagar de novo.
-          </p>
-          <div className="linha" style={{ marginTop: 8 }}>
-            <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>
-              Cancelar
-            </button>
-            <button
-              className="botao botao-perigo cresce"
-              onClick={() => {
-                apagar();
-                avisar('Progresso apagado. Boa sorte na nova jornada!', 'info');
-              }}
-            >
-              Apagar tudo
-            </button>
+      {PODE_VIRAR_APP && (
+        <Grupo titulo="Instalar o jogo">
+          <SecaoInstalar />
+        </Grupo>
+      )}
+      <Grupo titulo="Contar o que achou">
+        <AjudarNoTeste />
+      </Grupo>
+      <Grupo titulo="Apagar o progresso">
+        {etapaApagar === 0 && (
+          <button className="botao botao-sec botao-largo texto-perigo" onClick={() => setEtapaApagar(1)}>
+            <span className="com-icone"><Icone nome="lixeira" /> Apagar progresso</span>
+          </button>
+        )}
+        {etapaApagar === 1 && (
+          <div className="cartao">
+            <p>Tem certeza? Tudo será apagado: ouro, heróis, peças, Ecos e conquistas.</p>
+            <div className="linha" style={{ marginTop: 8 }}>
+              <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>
+                Cancelar
+              </button>
+              <button className="botao botao-perigo cresce" onClick={() => setEtapaApagar(2)}>
+                Sim, continuar
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+        {etapaApagar === 2 && (
+          <div className="cartao">
+            <p>
+              <strong>Última chance.</strong> Depois disso, só dá para voltar pelas cópias deste aparelho, até você importar ou apagar de novo.
+            </p>
+            <div className="linha" style={{ marginTop: 8 }}>
+              <button className="botao botao-sec cresce" onClick={() => setEtapaApagar(0)}>
+                Cancelar
+              </button>
+              <button
+                className="botao botao-perigo cresce"
+                onClick={() => {
+                  apagar();
+                  avisar('Progresso apagado. Boa sorte na nova jornada!', 'info');
+                }}
+              >
+                Apagar tudo
+              </button>
+            </div>
+          </div>
+        )}
+      </Grupo>
 
       <VersaoNova />
       <button

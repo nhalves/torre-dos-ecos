@@ -23,12 +23,14 @@ import { Missoes } from './screens/mais/PainelDiario';
 import { EntradaCamaras, ResultadoCamara } from './screens/Camaras';
 import { EntradaPraca, FimDaSemana } from './screens/Praca';
 import { NoiteNaCidade } from './screens/Noite';
-import { luzDaLicao } from './game/licoes';
+import { camarasAbertas } from './game/camaras';
+import { comecando, luzDaLicao } from './game/licoes';
 import { TelaHerois } from './screens/TelaHerois';
 import { TelaMochila } from './screens/TelaMochila';
 import { TelaSino } from './screens/TelaSino';
 import { TelaVila } from './screens/TelaVila';
-import { useJogo } from './store/jogo';
+import { useEstado, useJogo } from './store/jogo';
+import { Dicas } from './components/Dicas';
 import { useNoite } from './store/noite';
 import { usePreferencias } from './store/preferencias';
 import { useLoop } from './store/useLoop';
@@ -55,13 +57,16 @@ export default function App() {
   // a torre segue por trás, sem interromper quem está tocando em outra cidade
   const tocando = useNoite((s) => s.noite !== null);
   const naSemana = useJogo((s) => s.guardado !== null);
+  // a terceira coluna espera a pessoa aprender a primeira tela
+  const comColuna = useEstado((s) => !comecando(s)) && enorme && !naSemana;
+  const comCamaras = useEstado(camarasAbertas);
   // no celular a câmara ocupa a tela toda
   const aba = larga ? (abaEscolhida === 'torre' ? 'herois' : abaEscolhida) : naCamara ? 'torre' : abaEscolhida;
   const luta = larga || aba === 'torre';
   const luz = useJogo((s) => luzDaLicao(s.estado));
   return (
-    <div data-luz={luz} data-tela={aba} className={`app ${larga ? 'larga' : ''} ${enorme && !naSemana ? 'enorme' : ''}`}>
-      {enorme && !naSemana && (
+    <div data-luz={luz} data-tela={aba} className={`app ${larga ? 'larga' : ''} ${comColuna ? 'enorme' : ''}`}>
+      {comColuna && (
         <aside className="coluna">
           <Agora maximo={2} />
           <ProximaAbertura />
@@ -73,7 +78,7 @@ export default function App() {
               Abrir mapa
             </button>
           </div>
-          <EntradaCamaras />
+          {comCamaras && <EntradaCamaras />}
           <EntradaPraca classe="coluna-praca" />
           <div className="coluna-mapa">
             <Mapa resumo />
@@ -114,6 +119,7 @@ export default function App() {
       <PalcoDaCanja />
       <AnimacaoPrestigio />
       <AnimacaoFundicao />
+      <Dicas />
       <SemGravar />
       <Parado />
     </div>

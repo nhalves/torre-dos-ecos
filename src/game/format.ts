@@ -13,6 +13,13 @@ function milhar(n: number): string {
   return inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, idiomaAtual() === 'en' ? ',' : '.');
 }
 
+/** Depois dos nomes conhecidos vêm as letras: aa, ab, ac... Cada uma é mil vezes a anterior. */
+function sufixo(grupo: number): string {
+  if (grupo < SUFIXOS.length) return SUFIXOS[grupo];
+  const i = grupo - SUFIXOS.length;
+  return String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
+}
+
 function cientifica(n: number): string {
   const [mantissa, exp] = n.toExponential(2).split('e');
   return `${decimal(mantissa)}e${exp.replace('+', '')}`;
@@ -37,14 +44,12 @@ export function formatarNumero(valor: number, notacao: Notacao = 'sufixos'): str
       grupo++;
       m /= 1000;
     }
-    if (grupo >= SUFIXOS.length) {
-      texto = cientifica(n);
-    } else {
+    {
       const casas = m >= 100 ? 0 : m >= 10 ? 1 : 2;
       // trunca (não arredonda) para nunca mostrar "1000M"
       const fator = 10 ** casas;
       m = Math.floor(m * fator + 1e-9) / fator;
-      texto = decimal(m.toFixed(casas)) + SUFIXOS[grupo];
+      texto = decimal(m.toFixed(casas)) + sufixo(grupo);
     }
   }
   return negativo ? `-${texto}` : texto;
@@ -63,9 +68,12 @@ export function formatarTempo(segundos: number): string {
 
 export function formatarPercentual(fracao: number): string {
   const p = fracao * 100;
-  const casas = p >= 100 || p % 1 === 0 ? 0 : 1;
+  const casas = Math.abs(p) >= 10 || Math.abs(p - Math.round(p)) < 0.05 ? 0 : 1;
   return `${decimal(p.toFixed(casas))}%`;
 }
+
+/** Um ganho do jeito que se lê melhor: "+35%" até dobrar, "×12" daí em diante. */
+export const formatarGanho = (vezes: number): string => (vezes < 2 ? `+${formatarPercentual(vezes - 1)}` : formatarVezes(vezes));
 
 /** "×2,4", sem arredondar para cima. */
 export const formatarVezes = (v: number): string => `×${decimal((Math.floor(v * 10 + 1e-9) / 10).toFixed(1)).replace(/[.,]0$/, '')}`;

@@ -18,6 +18,9 @@ import { FaixaDuetos } from './Duetos';
 import { FichaHeroi } from './FichaHeroi';
 import { Figura } from '../components/Retrato';
 
+/** Só horas ou só minutos, para caber na linha do herói; o tempo exato está nas Expedições. */
+const tempoCurto = (segundos: number) => formatarTempo(segundos > 5400 ? Math.round(segundos / 3600) * 3600 : Math.ceil(Math.max(1, segundos) / 60) * 60);
+
 export function TelaHerois() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
@@ -68,11 +71,15 @@ export function TelaHerois() {
                   </span>
                   {classe && <span className="heroi-classe">{CLASSE_POR_ID[classe].nome}</span>}
                   <span className="heroi-dano">
-                    {viagem ? (
-                      <span className="eco">{viagem.resta > 0 ? `Volta em ${formatarTempo(Math.max(60, viagem.resta / velocidadeViagem(estado)))}` : 'Voltou para a Vila'}</span>
-                    ) : nivel > 0 ? (
+                    {nivel > 0 ? (
                       <>
                         {fmt(danoHeroi(estado, h.id) * mult)}/s <em>{Math.round(parte * 100)}%</em>
+                        {viagem && (
+                          <span className="eco">
+                            {' '}
+                            <Icone nome="bussola" tam={15} rotulo="Em viagem" /> {viagem.resta > 0 ? tempoCurto(viagem.resta / velocidadeViagem(estado)) : 'Voltou'}
+                          </span>
+                        )}
                       </>
                     ) : (
                       h.passiva
@@ -92,7 +99,7 @@ export function TelaHerois() {
                   )}
                 </span>
               </button>
-              <BotaoCompra rotulo={nivel === 0 ? 'Recrutar' : `+${o.quantidade}`} custo={o.custo} habilitado={o.podeComprar} aoComprar={() => comprar(h.id)} naLista />
+              <BotaoCompra rotulo={nivel === 0 ? 'Chamar' : `+${o.quantidade}`} custo={o.custo} habilitado={o.podeComprar} aoComprar={() => comprar(h.id)} naLista />
             </div>
           );
         })}

@@ -53,7 +53,7 @@ export function descricaoMissao(m: Missao, fmt: (n: number) => string = String):
       return `Alcance o andar ${m.alvo}`;
     case 'comprarConstrucao': {
       const nome = m.construcao ? CONSTRUCAO_POR_ID[m.construcao].nome : 'construções';
-      return `Compre ${fmt(m.alvo)} × ${nome}`;
+      return m.alvo === 1 ? `Suba ${nome} 1 nível` : `Suba ${nome} ${fmt(m.alvo)} níveis`;
     }
     case 'subirNiveis':
       return `Suba ${fmt(m.alvo)} níveis de heróis`;
@@ -72,6 +72,25 @@ function escolher<T>(lista: T[], rng: Rng): T {
 function ouroReferencia(s: GameState): number {
   const andar = Math.max(1, ehAndarChefe(s.andarMax) ? s.andarMax - 1 : s.andarMax);
   return ouroBaseInimigo(andar, false) * multOuroMonstro(s);
+}
+
+/** O prêmio de agora: o ouro acompanha o andar em que a pessoa está, senão envelhece na lista e atravessa o Sino. */
+export const premioMissao = (s: GameState, m: Missao): number => (m.recompensa.tipo === 'ouro' ? arredondarBonito(ouroReferencia(s) * MISSAO_MONSTROS) : m.recompensa.valor);
+
+/** Quantos monstros do andar atual paga uma missão em ouro. */
+const MISSAO_MONSTROS = 60;
+
+/** A missão mais perto do fim, da metade em diante: aparece na luta enquanto o Diário ainda é novo. */
+export function missaoQuase(s: GameState): Missao | null {
+  if (s.estatisticas.prestigios > 0 || s.tentativa) return null;
+  let melhor: Missao | null = null;
+  let parte = 0.5;
+  for (const m of s.missoes) {
+    if (m.tipo === 'alcancarAndar') continue; // o andar já está escrito no topo
+    const p = m.alvo > 0 ? progressoMissao(s, m) / m.alvo : 0;
+    if (p >= parte && p < 1) [melhor, parte] = [m, p];
+  }
+  return melhor;
 }
 
 export function gerarMissao(s: GameState, rng: Rng): Missao {
@@ -97,7 +116,7 @@ export function gerarMissao(s: GameState, rng: Rng): Missao {
       const reveladas = CONSTRUCOES.filter((c) => construcaoRevelada(s, c.id));
       const c = reveladas.length > 1 ? escolher(reveladas.slice(-3), rng) : CONSTRUCOES[0];
       m.construcao = c.id;
-      m.alvo = arredondarBonito(5 + h / 8);
+      m.alvo = 1 + Math.min(4, Math.floor(h / 40));
       break;
     }
     case 'subirNiveis':
@@ -114,7 +133,7 @@ export function gerarMissao(s: GameState, rng: Rng): Missao {
   if (rng() < 1 / 3) {
     m.recompensa = { tipo: 'fragmentos', valor: arredondarBonito(5 + h / 3) };
   } else {
-    m.recompensa = { tipo: 'ouro', valor: arredondarBonito(ouroReferencia(s) * 60) };
+    m.recompensa = { tipo: 'ouro', valor: arredondarBonito(ouroReferencia(s) * MISSAO_MONSTROS) };
   }
   return m;
 }
@@ -134,10 +153,11 @@ export function atualizarProgressoRascunho(s: GameState, rng: Rng, eventos: Even
   for (let i = 0; i < s.missoes.length; i++) {
     const m = s.missoes[i];
     if (progressoMissao(s, m) >= m.alvo) {
-      if (m.recompensa.tipo === 'ouro') ganharOuro(s, m.recompensa.valor);
-      else s.fragmentos += m.recompensa.valor;
+      const valor = premioMissao(s, m);
+      if (m.recompensa.tipo === 'ouro') ganharOuro(s, valor);
+      else s.fragmentos += valor;
       s.estatisticas.missoesConcluidas++;
-      eventos.push({ tipo: 'missao', missao: m });
+      eventos.push({ tipo: 'missao', missao: { ...m, recompensa: { ...m.recompensa, valor } } });
       s.missoes.splice(i, 1);
       s.missoes.splice(i, 0, gerarMissao(s, rng));
     }

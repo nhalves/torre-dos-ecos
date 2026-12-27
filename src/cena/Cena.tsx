@@ -1,4 +1,4 @@
-import { alguemVestido, licaoAtual } from '../game/licoes';
+import { alguemVestido, comecando, licaoAtual } from '../game/licoes';
 import { Licao } from './Licao';
 import { decimal } from '../game/format';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -6,6 +6,8 @@ import { agoraS, tentar } from '../audio/relogio';
 import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
+import { formatarNumero } from '../game/format';
+import { descricaoMissao, missaoQuase, progressoMissao } from '../game/progresso';
 import { proximaAbertura } from '../game/agora';
 import { ANDAR_MANHA, JANELA_DANO, AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
@@ -25,15 +27,14 @@ import { torreDaSemana } from '../game/semana';
 import { forcaDoEco, limiteDoEco } from '../game/ecoAnterior';
 import { janelaDoCompasso } from '../game/partitura';
 import { habilidadeAprendida, podeUsarHabilidade, semHabilidades } from '../game/habilidades';
+import { conviteDaCanja } from '../game/canja';
 import { lutando, tempoChefe } from '../game/herois';
 import { aparenciaInimigo, lugarDoAvesso, temaDoAndar } from '../game/monstros';
 import { reflexosSoltos } from '../game/reflexos';
 import { monstrosPorAndar } from '../game/refroes';
 import { cochilando, feiticoAtual, golpeAtual, naMare, pedeSilencio, temRegra } from '../game/regras';
 import { RELIQUIA_POR_ID } from '../game/data/reliquias';
-import { ACORDE_POR_ID } from '../game/data/acordes';
-import { TIMBRE_POR_ID } from '../game/data/timbres';
-import type { AcordeId, EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId, ToadaId } from '../game/types';
+import type { EstiloId, GameState, GolpeId, HeroiId, RefraoId, ReliquiaId, ToadaId } from '../game/types';
 import { ouvir } from '../store/eventos';
 import { useJogo } from '../store/jogo';
 import { PORTA_POR_ID, TIPO_POR_ID } from '../game/data/portas';
@@ -92,7 +93,7 @@ function dica(s: GameState): string | null {
   if (s.andarMax < ANDAR_MANHA + 12 && temRegra(s, 'sono')) return 'Ele cochila: toque só quando o anel fechar';
   if (s.combate.aviso > 0 && e.golpesInterrompidos < 3) return 'Interrompa: acerte o anel ou use uma habilidade';
   const basico = s.configuracoes.licoes || e.prestigios > 0; // quem disse que já sabe jogar não recebe o básico
-  if (basico && primeiraHabilidade(s)) return 'Habilidade pronta: toque no botão colorido';
+  if (basico && primeiraHabilidade(s)) return 'Habilidade pronta: toque no botão aceso';
   if (IDS_HEROIS.some((id) => esperandoResposta(s, id) && podeUsarHabilidade(s, id)) && Object.values(s.duetosTocados).every((n) => n < 3)) return 'Agora o par: toque no botão com o arco branco';
   if (e.melodias < 2 && temRegra(s, 'melodia')) return 'Toque os sinos na ordem das notas';
   if (musicaToca(s) && s.musica.sozinha && s.musica.concertos.length === 0) return 'Toque na faixa da música para escrever a sua';
@@ -181,12 +182,23 @@ export function Cena() {
   const daMare = useJogo((s) => IDS_HEROIS.filter((id) => naMare(s.estado, id)).join(' '));
   const licao = useJogo((s) => licaoAtual(s.estado));
   const licaoDaMania = useLicaoDaMania();
+  // no primeiro de todos já há relógio, nome e uma frase na tela: o cartaz sobraria
+  const primeiroChefe = useJogo((s) => s.estado.estatisticas.chefesDerrotados === 0);
+  // a primeira canja diz o que é e o que rende, antes do toque
+  const convida = useJogo((s) => (s.estado.canja.tocadas === 0 ? conviteDaCanja(s.estado) : null));
   const vez = useJogo((s) => s.estado.combate.maniaEm); // quem entra no lugar de um fujão não muda a contagem de vencidos
   const ensinar = useJogo((s) => dica(s.estado));
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
     const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta && (alguemVestido(s.estado) || s.estado.andarMax > 14) ? proximaAbertura(s.estado) : null;
-    return a ? `No andar ${a.andar}: ${a.nome}. ${a.texto}` : '';
+    return a ? `No andar ${a.andar}: ${a.texto}` : '';
+  });
+  const poucosSinos = useJogo((s) => s.estado.estatisticas.prestigios <= 3);
+  const missao = useJogo((s) => {
+    const m = comecando(s.estado) ? null : missaoQuase(s.estado);
+    if (!m) return '';
+    const fmt = (n: number) => formatarNumero(n, s.estado.configuracoes.notacao);
+    return `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
@@ -496,7 +508,7 @@ export function Cena() {
       } else if (e.tipo === 'ecoPartiu') {
         const { palco: q, esc: k, x0, y0 } = medidas.current;
         for (const id of IDS_HEROIS) p.explosao(x0 + (q.herois[id] + q.tamHeroi * 0.4) * k, y0 + (q.chao - q.tamHeroi * 0.7) * k, '#a8ecff', 12, 0.9);
-        flutuarRef.current('O eco se despede', medidas.current.w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito');
+        flutuarRef.current('A velha guarda se despede', medidas.current.w / 2, y0 + (q.chao - q.tamHeroi * 1.4) * k, 'grito');
       } else if (e.tipo === 'mareMudou') {
         const { palco: q, esc: k, y0, w } = medidas.current;
         const daVez = grupo().filter((id) => naMare(useJogo.getState().estado, id));
@@ -525,7 +537,7 @@ export function Cena() {
         const toada = TOADA_POR_ID[e.id as ToadaId];
         const estilo = ESTILO_POR_ID[e.id as EstiloId];
         const reliquia = RELIQUIA_POR_ID[e.id as ReliquiaId];
-        const cor = toada ? '#9ff0c8' : reliquia || e.id in ACORDE_POR_ID ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
+        const cor = toada ? '#9ff0c8' : reliquia ? COR_RELIQUIA : COR_ESTILO[estilo?.id ?? REFRAO_POR_ID[e.id as RefraoId].estilo];
         // o grupo inteiro só para os grandes; os outros são um baque com o nome da carta
         if (estilo || e.id === 'unissono' || e.id === 'valsa') c3.todosAtacam(grupo(), classes(), cor);
         else {
@@ -535,7 +547,7 @@ export function Cena() {
           p.explosao(c.x, c.y, cor, 22, 1.5);
         }
         golpeForte.current = performance.now() + 300;
-        flutuarRef.current(e.id === 'valsa' ? 'Um, dois, três!' : toada?.nome ?? reliquia?.nome ?? ACORDE_POR_ID[e.id as AcordeId]?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
+        flutuarRef.current(e.id === 'valsa' ? 'Um, dois, três!' : toada?.nome ?? reliquia?.nome ?? estilo?.desperto ?? REFRAO_POR_ID[e.id as RefraoId].nome, medidas.current.w / 2, Math.max(medidas.current.placar + 40, c.y - 96), 'grito refrao', cor);
         if (e.dano > 0) flutuarRef.current(fmtRef.current(e.dano), c.x, c.y - 36, estilo ? 'perfeito grito' : 'critico');
       } else if (e.tipo === 'porta') {
         clarear(0, 0.7);
@@ -580,11 +592,6 @@ export function Cena() {
           p.explosao(c.x, c.y, '#7fd6c4', 26, 1.6);
           c3.levar(10);
         }
-      } else if (e.tipo === 'timbre') {
-        const h = e.heroi ? c3.heroi(e.heroi) : centro();
-        const cor = e.heroi ? COR_HEROI[e.heroi] : COR_RELIQUIA;
-        flutuarRef.current(TIMBRE_POR_ID[e.id].nome, h.x, h.y - 60, 'critico');
-        p.onda(h.x, h.y - 20, 60, cor, 0.4);
       } else if (e.tipo === 'improviso') {
         const c = centro();
         c3.duplaAtaca([...e.par], classes(), 1.6);
@@ -745,6 +752,7 @@ export function Cena() {
         id="alvo-monstro"
         ref={alvo}
         className="alvo"
+        data-dica="Cada toque no monstro tira vida dele. Se tocar quando o anel fecha no círculo, o golpe sai bem mais forte"
         aria-label={plateia ? `Tocar para: ${inimigo.nome}` : `Atacar ${inimigo.nome}`}
         onPointerDown={(e) => {
           if (e.button !== 0) return;
@@ -759,11 +767,11 @@ export function Cena() {
         }}
       />
       <div ref={numeros} className="numeros" aria-hidden="true" />
-      {encruzilhada ? null : licaoDaMania ? <div className="ensinar">{licaoDaMania}</div> : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && <div className="ensinar do-eco">{ateEco === Infinity ? 'O eco da última subida luta até o fim' : `O eco da última subida luta até o andar ${ateEco - 1}`}</div>}
+      {encruzilhada ? null : convida ? <div className="licao" role="status">{`${HEROI_POR_ID[convida].nome} quer tocar com você: acerte as notas e ganhe ouro e dano`}</div> : licaoDaMania ? <div className="ensinar">{licaoDaMania}</div> : licao ? <Licao key={licao} id={licao} /> : ensinar ? <div className="ensinar">{ensinar}</div> : missao ? <div className="ensinar do-eco">{missao}</div> : aSeguir ? <div className="ensinar do-eco">{aSeguir}</div> : forcaEco > 0 && poucosSinos && <div className="ensinar do-eco">{ateEco === Infinity ? 'A velha guarda, o grupo da última subida, luta até o fim' : `A velha guarda, o grupo da última subida, luta até o andar ${ateEco - 1}`}</div>}
       <Encruzilhada />
       <Pergunta />
       <Placar nome={inimigo.nome} chefe={chefe} />
-      {chefe && !encruzilhada && (
+      {chefe && !encruzilhada && !primeiroChefe && (
         <div key={`anuncio${porta ?? andar}${nivelCamara}`} className="anuncio-chefe" aria-hidden="true">
           <strong>{inimigo.nome}</strong>
           <span>{camara ? `${camara.nome}, nível ${nivelCamara}` : plateia ? plateia.fala : quantasPerguntas > 0 ? `vai fazer ${quantasPerguntas} perguntas` : `guarda a escada do andar ${andar}`}</span>
@@ -771,7 +779,7 @@ export function Cena() {
       )}
       {plateia && <PedidoNaLuta plateia={plateia} />}
       <AnuncioRegiao regiao={tema.indice} chefe={chefe} />
-      {!porta && <BrilhoMemoria topo={m.placar + 34} />}
+      {!porta && !chefe && <BrilhoMemoria topo={m.placar + 34} />}
       <Sinos />
       {!porta && <BotaoRefroes />}
       {!porta && !encruzilhada && <BotaoNovidade />}
@@ -912,7 +920,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         <button className="seta" aria-label="Andar anterior" disabled={andarAtual <= (estado.tentativa?.de ?? 1)} onClick={() => mudarAndar(-1)}>
           <Icone nome="esquerda" tam={24} />
         </button>
-        <button className="andar-info" aria-label={`${parado ? 'Encruzilhada. ' : ''}Andar ${andarAtual}. Abrir o mapa da torre${chaves > 0 ? `. Chaves das câmaras: ${chaves}` : ''}`} onClick={() => abrirPainel('mapa')}>
+        <button className="andar-info" data-dica="O andar em que vocês estão. Toque para ver o mapa da torre" aria-label={`${parado ? 'Encruzilhada. ' : ''}Andar ${andarAtual}. Abrir o mapa da torre${chaves > 0 ? `. Chaves das câmaras: ${chaves}` : ''}`} onClick={() => abrirPainel('mapa')}>
           <span className="andar-numero">{parado ? 'Encruzilhada' : `Andar ${andarAtual}`}</span>
           <span className="andar-regiao">
             {parado ? `Andares ${inicioDoTrecho(trechoDoAndar(andarAtual))} a ${fimDoTrecho(trechoDoAndar(andarAtual))}` : plateia ? 'Concerto' : temaDoAndar(andarAtual).nome} <Icone nome="escada" tam={15} />
@@ -960,7 +968,7 @@ function Placar({ nome, chefe }: { nome: string; chefe: boolean }) {
         </button>
       </div>
       )}
-      <div className="vida-bloco">
+      <div className="vida-bloco" data-dica={chefe ? 'A vida do chefe e o tempo para vencê-lo. Perder não tira nada: o grupo tenta de novo' : 'A vida do monstro. Cada quadradinho é um monstro vencido; com todos, o grupo sobe'}>
         <div className="vida-nomes">
           <span className={`vida-nome ${agrada ? 'agrada' : ''}`}>{plateia ? situacaoDoPedido : nome}</span>
           <span className="vida-numero">{plateia ? `Aplauso ${aplauso}%` : fmt(Math.ceil(combate.hp))}</span>

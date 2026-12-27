@@ -468,6 +468,7 @@ textarea {
 }
 
 .painel-topo {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -859,6 +860,19 @@ textarea {
   align-items: center;
   font-weight: 700;
   cursor: pointer;
+}
+
+.licoes-rever.grupo-config {
+  padding-block: 0;
+}
+
+.licoes-rever.grupo-config[open] {
+  padding-bottom: 14px;
+}
+
+.licoes-rever.grupo-config > .cartao {
+  border-width: 0;
+  padding-inline: 0;
 }
 
 .licoes-rever ol {

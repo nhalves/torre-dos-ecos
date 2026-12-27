@@ -6,7 +6,7 @@ import { useFormato } from '../../components/useFormato';
 import { CONQUISTAS } from '../../game/data/conquistas';
 import { IDS_CONSTRUCOES } from '../../game/data/construcoes';
 import { formatarTempo } from '../../game/format';
-import { descricaoMissao, progressoMissao } from '../../game/progresso';
+import { descricaoMissao, premioMissao, progressoMissao } from '../../game/progresso';
 import { Rosto } from '../../components/Retrato';
 import { canjasAbertas, multCanjas } from '../../game/canja';
 import { BONUS_PROEZA, CANJA_NIVEL_MAX } from '../../game/config';
@@ -117,7 +117,7 @@ export function Missoes() {
             <div className="linha-entre">
               <strong>{descricaoMissao(m, fmt)}</strong>
               <span className="com-icone missao-premio">
-                <Icone nome={m.recompensa.tipo === 'ouro' ? 'ouro' : 'fragmento'} tam={16} classe={m.recompensa.tipo === 'ouro' ? 'ouro' : 'eco'} /> {fmt(m.recompensa.valor)}
+                <Icone nome={m.recompensa.tipo === 'ouro' ? 'ouro' : 'fragmento'} tam={16} classe={m.recompensa.tipo === 'ouro' ? 'ouro' : 'eco'} /> {fmt(premioMissao(estado, m))}
               </span>
             </div>
             <div className="barra-mini grossa">

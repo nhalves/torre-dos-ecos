@@ -1,7 +1,7 @@
 import { IDS_HEROIS } from './data/herois';
 import { clonarEstado } from './estado';
-import { danoHeroi } from './herois';
-import { efeitoItem, herdarMelhorias } from './itens';
+import { calcularDPS, danoHeroi } from './herois';
+import { efeitoItem, herdarMelhorias, multOuroAmuletos } from './itens';
 import type { GameState, HeroiId, Item, Slot } from './types';
 
 const SLOTS: Slot[] = ['arma', 'armadura', 'amuleto'];
@@ -43,6 +43,25 @@ export function ganhoComHeranca(s: GameState, item: Item, id: HeroiId): number {
   const antiga = s.herois[id].equip[item.slot];
   if (!antiga) return efeitoItem(item);
   return Math.max(efeitoItem(item), efeitoItem({ ...item, melhoria: herdarMelhorias(antiga, item).melhoria })) - efeitoItem(antiga);
+}
+
+/** Quanto o grupo inteiro ganha se este herói vestir a peça (0,2 = 20%): em dano ou, com amuleto, em ouro por monstro. */
+export function ganhoDoGrupo(s: GameState, item: Item, id: HeroiId): number {
+  const com: GameState = { ...s, herois: { ...s.herois, [id]: { ...s.herois[id], equip: { ...s.herois[id].equip, [item.slot]: item } } } };
+  const conta = item.slot === 'amuleto' ? multOuroAmuletos : calcularDPS;
+  const antes = conta(s);
+  return antes > 0 ? conta(com) / antes - 1 : 0;
+}
+
+/** A peça da mochila que mais ajuda agora, ou null se ninguém ganha nada com elas. */
+export function melhorPecaDaMochila(s: GameState): Item | null {
+  let melhor: { item: Item; ganho: number } | null = null;
+  for (const item of s.inventario)
+    for (const id of IDS_HEROIS) {
+      const ganho = s.herois[id].nivel > 0 ? ganhoComHeranca(s, item, id) : 0;
+      if (ganho > (melhor?.ganho ?? 0)) melhor = { item, ganho };
+    }
+  return melhor?.item ?? null;
 }
 
 /** A peça melhora alguém do grupo. Conta também quem ainda não foi recrutado nesta subida, que guarda o que vestia. */

@@ -1,24 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { BAIAO_A_CADA, CIRANDA_DANO, FREVO_DANO, FREVO_RELOGIO_S, TOADA_DOMINIO_DANO, TOADA_DOMINIO_MAX, VALSA_A_CADA } from './config';
+import { BAIAO_A_CADA, CIRANDA_DANO, FREVO_DANO, FREVO_RELOGIO_S, VALSA_A_CADA } from './config';
 import { iniciarInimigo, tocarInimigo, usarHabilidade } from './combate';
 import { novidadeNaTela } from './agora';
 import { TOADAS } from './data/toadas';
 import { criarEstadoInicial } from './estado';
 import { dpsEfetivo, recargaDaHabilidade } from './habilidades';
-import { calcularDPS, tempoChefe } from './herois';
 import { calcularGanhosOffline } from './offline';
 import { criarTentativa, guardarTentativa } from './semana';
-import { prestigiar } from './prestigio';
 import { tick } from './tick';
-import { arrumarToada, escolherToada, multDominio, toadaAgora, toadaSozinha } from './toadas';
+import { arrumarToada, escolherToada, toadaAgora, toadaSozinha } from './toadas';
+import { tempoChefe } from './herois';
 import type { GameState, ToadaId } from './types';
 
 const meio = () => 0.5;
 
-/** Uma subida depois do primeiro Sino, com vida de sobra no monstro. */
+/** Uma subida depois do segundo Sino, com vida de sobra no monstro. */
 function subida(id: ToadaId | '' = '', andar = 12): GameState {
   const s = criarEstadoInicial(0);
-  s.estatisticas.prestigios = 1;
+  s.estatisticas.prestigios = 2;
   s.andarAtual = s.andarMax = s.estatisticas.andarMaxHistorico = andar;
   for (const h of ['bruna', 'ravi', 'lucia'] as const) s.herois[h].nivel = 20;
   s.toada.atual = id;
@@ -28,9 +27,9 @@ function subida(id: ToadaId | '' = '', andar = 12): GameState {
 }
 
 describe('a mesa', () => {
-  it('só abre depois do primeiro Sino', () => {
+  it('só abre depois do segundo Sino: no primeiro, a novidade são os Ecos', () => {
     const s = subida();
-    s.estatisticas.prestigios = 0;
+    s.estatisticas.prestigios = 1;
     expect(tick(s, 1, meio).estado.toada.mesa).toEqual([]);
     const r = tick(subida(), 1, meio);
     expect(r.estado.toada.mesa).toHaveLength(3);
@@ -61,12 +60,10 @@ describe('a mesa', () => {
     expect(escolherToada(r, 'valsa').estado).toBe(r);
   });
 
-  it('o grupo escolhe a que menos domina', () => {
+  it('com a escolha do grupo ligada, a subida já começa com uma', () => {
     const s = tick(subida(), 1, meio).estado;
-    for (const id of s.toada.mesa) s.toada.dominio[id] = 3;
-    s.toada.dominio[s.toada.mesa[2]] = 1;
     const r = tick(toadaSozinha(s, true), 1, meio);
-    expect(r.estado.toada.atual).toBe(s.toada.mesa[2]);
+    expect(s.toada.mesa).toContain(r.estado.toada.atual);
   });
 
   it('desafio e câmara calam a toada', () => {
@@ -148,28 +145,12 @@ describe('onde ela não entra', () => {
   });
 });
 
-describe('domínio', () => {
-  it('conta quando a subida chega perto do recorde, até o teto, e fica depois do Sino', () => {
-    const s = subida('ciranda', 40);
-    s.refroes.recorde = 45;
-    const d = prestigiar(s, 0, [], meio);
-    expect(d.toada).toMatchObject({ atual: '', ultima: 'ciranda' });
-    expect(d.toada.dominio.ciranda).toBe(1);
-    expect(multDominio(d)).toBeCloseTo(1 + TOADA_DOMINIO_DANO);
-    s.refroes.recorde = 80;
-    expect(prestigiar(s, 0, [], meio).toada.dominio.ciranda).toBe(0);
-    s.refroes.recorde = 45;
-    s.toada.dominio.ciranda = TOADA_DOMINIO_MAX;
-    expect(prestigiar(s, 0, [], meio).toada.dominio.ciranda).toBe(TOADA_DOMINIO_MAX);
-    expect(calcularDPS(d)).toBeGreaterThan(0);
-  });
-
+describe('save', () => {
   it('um save escrito à mão volta para os limites', () => {
     const s = subida();
     Object.assign(s.toada, { atual: 'polca', ultima: 'x', conta: 1e9 + 0.5 });
-    s.toada.dominio.valsa = 1e300;
     arrumarToada(s);
-    expect(s.toada).toMatchObject({ atual: '', ultima: '', dominio: { valsa: TOADA_DOMINIO_MAX } });
+    expect(s.toada).toMatchObject({ atual: '', ultima: '' });
     expect(s.toada.conta).toBeLessThan(BAIAO_A_CADA);
   });
 });

@@ -1,6 +1,6 @@
 // O que dá para fazer agora e o que abre depois: um lugar só para quem perdeu o fio de tantos sistemas.
 import { temCostume } from './costumes';
-import { ANDAR_BANCADA, ANDAR_TIMBRES, ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, ANDARES_SEGUNDA_FRASE, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
+import { ANDAR_BANCADA, ANDAR_CAMARAS, ANDAR_CONCERTOS, ANDAR_ENTRADA_DIRETA, INTERVALO_REGENTE,  ANDAR_MANHA, ANDAR_MERCADOR, ANDAR_PORTAS, ANDAR_PRESTIGIO, ANDAR_PROMOCAO, ANDAR_REFUNDIR, ANDAR_REGENTE, ANDAR_RELIQUIAS, ANDAR_TEATRO, ANDARES_DUETO, ANDARES_REFRAO_ESTREIA, ANDARES_SEGUNDA_FRASE, EXPEDICAO_ANDAR, RELIQUIAS_NA_MOCHILA, SEMANA_ANDAR } from './config';
 import { camarasAbertas } from './camaras';
 import { podePromover } from './classes';
 import { NOS_ECO } from './data/arvore';
@@ -51,13 +51,13 @@ export function afazeres(s: GameState, agora: number = Date.now()): Afazer[] {
   const por = (id: AfazerId, icone: NomeIcone, titulo: string, texto: string, conta = true) => r.push({ id, icone, titulo, texto, conta });
 
   if (minutoLiberado(s)) por('minuto', 'lua', 'Guardar o minuto', 'O Silêncio espera no alto da escada. Leva um minuto, sem tocar em nada.');
-  if (escolhasPendentes(s) > 0) por('refrao', 'nota', 'Escolha um refrão', 'Três cartas esperam na mesa.');
+  if (escolhasPendentes(s) > 0) por('refrao', 'nota', 'Escolha uma carta', 'Três cartas esperam na mesa.');
   const voltaram = s.expedicoes.filter((e) => e.resta <= 0);
   if (voltaram.length > 0) por('viagem', 'bussola', voltaram.length === 1 ? `Receba ${HEROI_POR_ID[voltaram[0].heroi].nome}` : `Receba ${voltaram.length} viajantes`, 'Quem está de volta não luta até ser recebido.');
   if (s.mercador.visita && !s.mercador.visita.vista) por('mercadora', 'presente', `${NOME_MERCADORA} está na Vila`, 'Ela trouxe ofertas novas.');
   const promoviveis = IDS_HEROIS.filter((id) => podePromover(s, id));
-  if (promoviveis.length > 0) por('promocao', 'coroa', promoviveis.length === 1 ? `${HEROI_POR_ID[promoviveis[0]].nome} pode ser promovido` : `${promoviveis.length} heróis podem ser promovidos`, 'A classe vale para sempre.');
-  if (podeEscolherDueto(s)) por('dueto', 'nota', 'Forme um dueto', 'Há uma vaga livre para dois heróis tocarem juntos.');
+  if (promoviveis.length > 0) por('promocao', 'coroa', promoviveis.length === 1 ? `Escolha a classe de ${HEROI_POR_ID[promoviveis[0]].nome}` : `${promoviveis.length} heróis podem ser promovidos`, 'A classe vale para sempre.');
+  if (podeEscolherDueto(s)) por('dueto', 'amigos', 'Forme um dueto', 'Há uma vaga livre para dois heróis tocarem juntos.');
   if (equiparMelhores(s) !== s) por('pecas', 'mochila', 'Há peça melhor na Mochila', 'O botão "Equipar melhores" resolve em um toque.');
   if (s.reliquias.usando.length < Math.min(RELIQUIAS_NA_MOCHILA, s.reliquias.achadas.length)) por('reliquia', 'cofre', 'Cabe mais uma relíquia', 'O grupo leva três, e há uma parada na estante.');
   if (NOS_ECO.some((n) => podeComprarNo(s, n.id))) por('partitura', 'eco', 'Gaste seus Ecos', 'Uma nota da partitura já cabe. Eco gasto continua valendo.');
@@ -97,14 +97,13 @@ export interface Abertura {
 
 const TODAS: Abertura[] = [
   { andar: EXPEDICAO_ANDAR, icone: 'bussola', nome: 'Expedições', texto: 'Um herói viaja e volta com fragmentos.', onde: 'na Vila' },
-  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'nota', nome: 'Refrões', texto: 'Cartas que mudam as regras da subida.', onde: '' },
-  { andar: ANDARES_DUETO[0], icone: 'nota', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
-  { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomeçar mais forte, com Ecos.', onde: 'na aba Sino' },
+  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'carta', nome: 'Cartas', texto: 'Escolha uma de três cartas, e mude uma regra da luta.', onde: '' },
+  { andar: ANDARES_DUETO[0], icone: 'amigos', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
+  { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomece do andar 1 com o grupo mais forte.', onde: 'na aba Sino' },
   { andar: ANDAR_RELIQUIAS, icone: 'cofre', nome: 'Relíquias', texto: 'Objetos que mudam uma regra para sempre.', onde: '' },
   { andar: ANDAR_BANCADA, icone: 'espadas', nome: 'Bancada', texto: 'Cinco peças paradas viram uma melhor.', onde: 'na Mochila' },
-  { andar: ANDAR_TIMBRES, icone: 'nota', nome: 'Timbres', texto: 'Peças Épicas e Lendárias ganham um efeito próprio.', onde: 'na Bancada' },
   { andar: ANDAR_CAMARAS, icone: 'chave', nome: 'Câmaras de equipamento', texto: 'Três guardiões com peça garantida.', onde: '' },
-  { andar: ANDARES_DUETO[1], icone: 'nota', nome: 'Segundo dueto', texto: 'Mais um par toca junto.', onde: 'na aba Heróis' },
+  { andar: ANDARES_DUETO[1], icone: 'amigos', nome: 'Segundo dueto', texto: 'Mais um par toca junto.', onde: 'na aba Heróis' },
   { andar: ANDAR_MERCADOR, icone: 'presente', nome: NOME_MERCADORA, texto: 'Uma mercadora passa a visitar a Vila.', onde: '' },
   { andar: SEMANA_ANDAR, icone: 'bandeira', nome: 'Praça', texto: 'Torre da semana, amigos e cartão da subida.', onde: 'na Vila' },
   { andar: ANDAR_PROMOCAO, icone: 'coroa', nome: 'Promoção dos heróis', texto: 'Com uma lembrança de viagem, o herói escolhe uma classe.', onde: 'na aba Heróis' },
@@ -145,7 +144,7 @@ export interface Novidade {
 }
 
 const NOVIDADES: (Novidade & { andar: number; semPrazo?: boolean; usada: (s: GameState) => boolean })[] = [
-  { id: 'duetos', icone: 'nota', nome: 'Duetos', andar: ANDARES_DUETO[0], usada: (s) => !podeEscolherDueto(s) },
+  { id: 'duetos', icone: 'amigos', nome: 'Duetos', andar: ANDARES_DUETO[0], usada: (s) => !podeEscolherDueto(s) },
   { id: 'expedicoes', icone: 'bussola', nome: 'Viagens', andar: EXPEDICAO_ANDAR, usada: (s) => s.expedicoes.length > 0 || s.estatisticas.expedicoes > 0 },
   { id: 'camaras', icone: 'chave', nome: 'Câmaras', andar: ANDAR_CAMARAS, usada: (s) => s.estatisticas.camaras > 0 || s.camaras.chaves === 0 },
   { id: 'mercadora', icone: 'presente', nome: NOME_MERCADORA, andar: ANDAR_MERCADOR, usada: (s) => !s.mercador.visita || s.mercador.visita.vista },

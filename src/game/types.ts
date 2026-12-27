@@ -53,13 +53,10 @@ export interface Item {
 export interface HeroiEstado {
   nivel: number; // 0 = não recrutado
   equip: Record<Slot, Item | null>;
-  gravados: Record<Slot, TimbreId | ''>; // timbre gravado: fica com o herói quando a peça muda
 }
 
-export type TimbreId = 'repique' | 'marcato' | 'dedilhado' | 'abafador' | 'folego' | 'compasso' | 'troco' | 'gorjeta' | 'canto';
 
 /** Trio de relíquias com nome e um bônus só dele. */
-export type AcordeId = 'vigilia' | 'festaMuda' | 'ronda' | 'revide' | 'quermesse' | 'contradanca' | 'serenata' | 'peNaEstrada';
 
 export type TipoMissao =
   | 'derrotarMonstros'
@@ -121,6 +118,7 @@ export interface Configuracoes {
   desmontarAuto: DesmontarAuto;
   equiparSozinho: boolean; // o grupo veste a peça melhor assim que ela aparece
   gastarSozinho: boolean; // o grupo faz as melhores compras (abre no primeiro Sino)
+  fundirSozinho: boolean; // o grupo junta as peças paradas quando sai barato
   licoes: boolean; // as lições da primeira subida
 }
 
@@ -163,9 +161,6 @@ export interface Reliquias {
   novas: ReliquiaId[]; // ainda não olhadas na estante
   usando: ReliquiaId[]; // no máximo três
   azar: Record<string, number>; // tentativas sem achar nada, por lugar
-  feitos: Partial<Record<ReliquiaId, number>>; // quanto da proeza de cada uma já foi cumprido
-  despertas: ReliquiaId[];
-  acordes: AcordeId[]; // já descobertos
   // desta subida
   chefes: number[]; // andares de chefe que já contaram como tentativa
   toques: number; // Baqueta lascada
@@ -290,7 +285,10 @@ export interface Combate {
   espera: number; // tempo até o próximo monstro aparecer
   autoSubir: boolean;
   voltaDano: number; // dano/s com que o grupo volta sozinho ao chefe que resistiu (0 = não está esperando)
-  voltaEm: number; // segundos até tentar de novo mesmo sem chegar lá
+  voltaEm: number;
+  quedas: number; // quantas vezes seguidas o mesmo chefe segurou o grupo
+  quedaAndar: number;
+  quedaResta: number; // 0 a 1: a vida que faltou tirar na última // segundos até tentar de novo mesmo sem chegar lá
   // compasso
   sequencia: number; // acertos seguidos
   sequenciaTempo: number; // segundos até a sequência se perder
@@ -468,7 +466,6 @@ export interface Toadas {
   ultima: ToadaId | ''; // a da subida anterior não volta à mesa
   sozinho: boolean; // o grupo escolhe
   conta: number; // monstros vencidos no Baião
-  dominio: Record<ToadaId, number>;
 }
 
 /** Tocar uma frase junto com um herói. */
@@ -493,7 +490,6 @@ export interface GameState {
   construcoes: Record<ConstrucaoId, number>;
   inventario: Item[];
   fragmentos: number;
-  timbres: Record<TimbreId, number>; // cópias guardadas de cada um
   arvoreEcos: Record<NoEcoId, number>;
   partituraRefeita: boolean; // a troca grátis desta subida já foi usada
   conquistas: string[];
@@ -578,12 +574,8 @@ export type EventoJogo =
   | { tipo: 'refraoChegou'; sozinho: boolean }
   | { tipo: 'refrao'; id: RefraoId }
   | { tipo: 'despertou'; id: EstiloId }
-  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId | AcordeId; dano: number }
+  | { tipo: 'golpeDeRefrao'; id: RefraoId | EstiloId | ReliquiaId | ToadaId; dano: number }
   | { tipo: 'reliquia'; id: ReliquiaId } // o efeito dela acabou de acontecer
-  | { tipo: 'podeDespertar'; id: ReliquiaId } // a proeza dela se completou
-  | { tipo: 'reliquiaDespertou'; id: ReliquiaId }
-  | { tipo: 'acorde'; id: AcordeId } // descoberto agora
-  | { tipo: 'timbre'; id: TimbreId; heroi?: HeroiId } // o efeito dele acabou de acontecer
   | { tipo: 'porquinho'; ouro: number }
   | { tipo: 'reliquiaAchada'; id: ReliquiaId }
   | { tipo: 'improviso'; par: [HeroiId, HeroiId]; dano: number }
@@ -618,7 +610,6 @@ export type EventoJogo =
   | { tipo: 'proezaPerdida' }
   | { tipo: 'toadaChegou' }
   | { tipo: 'toada'; id: ToadaId; sozinho: boolean }
-  | { tipo: 'dominio'; id: ToadaId; nivel: number }
   | { tipo: 'canjaChegou'; id: HeroiId }
   | { tipo: 'canja'; id: HeroiId; estrelas: number; ouro: number; forca: number; segundos: number; nivel: number; subiu: boolean }
   | { tipo: 'conquista'; id: string }

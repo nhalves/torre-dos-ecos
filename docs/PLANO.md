@@ -72,3 +72,5 @@ Marcar cada etapa com [x] ao concluir (build + testes passando + commit).
 - [x] **8.0 — Cada subida, um ritmo.** Seis ritmos que mudam a música e uma regra da subida, domínio permanente, e canjas para tocar junto com um herói.
 - [x] **8.1 — Nada se perde.** Bancada que funde cinco peças paradas em uma melhor, desmontar que vale pelo andar, e a Quitéria por encomenda, chamada na hora por fragmentos.
 - [x] **8.2 — Cada peça tem um som.** Nove timbres nas peças Épicas e Lendárias, relíquias que despertam depois de uma proeza, e oito acordes de três relíquias.
+- [x] **8.3 — Sem adivinhação.** Volume nas telas que cobrem a engrenagem, compra que diz o que rende, primeira memória, canja e refrões explicados, e menos avisos no começo.
+- [x] **9.0 — A torre de novo.** O jogo inteiro revisto: quatro sistemas a menos, chefes que seguram a subida, Sino que diz o ganho, Vila de poucos níveis, cartas mais fortes e uma explicação para tudo na tela.

@@ -1,14 +1,10 @@
 // Toadas: o ritmo de cada subida. Muda a trilha inteira e uma regra da luta, e vai embora no próximo Sino.
 import {
-  ANDAR_PRESTIGIO,
   BAIAO_A_CADA,
   BAIAO_DANO,
   CIRANDA_DANO,
   CIRANDA_ESPERA_S,
   FREVO_DANO,
-  TOADA_DOMINIO_DANO,
-  TOADA_DOMINIO_MAX,
-  TOADA_DOMINIO_PARTE,
   TOADAS_NA_MESA,
   VALSA_DANO,
 } from './config';
@@ -19,16 +15,13 @@ import type { EventoJogo, GameState, ToadaId } from './types';
 
 const IDS = TOADAS.map((t) => t.id);
 
-/** O primeiro Sino traz as toadas. Desafios e a torre da semana têm regras próprias. */
-export const toadasAbertas = (s: GameState): boolean => s.estatisticas.prestigios > 0 && !s.tentativa;
+/** O segundo Sino traz as toadas: no primeiro, a novidade são os Ecos. Desafios e a torre da semana têm regras próprias. */
+export const toadasAbertas = (s: GameState): boolean => s.estatisticas.prestigios > 1 && !s.tentativa;
 
 /** O ritmo que vale agora. As câmaras tocam a música delas. */
 export const toadaAgora = (s: GameState): ToadaId | '' => (s.tentativa || s.desafio !== '' || s.camaras.luta ? '' : s.toada.atual);
 
 export const naToada = (s: GameState, id: ToadaId): boolean => toadaAgora(s) === id;
-
-/** O grupo escolhe a que conhece menos, para o domínio andar. */
-const menosTocada = (s: GameState, ids: readonly ToadaId[]): ToadaId => ids.reduce((a, b) => (s.toada.dominio[b] < s.toada.dominio[a] ? b : a));
 
 function comecar(s: GameState, id: ToadaId, sozinho: boolean, eventos: EventoJogo[]): void {
   s.toada.atual = id;
@@ -45,7 +38,7 @@ export function prepararToada(s: GameState, rng: () => number, eventos: EventoJo
     toada.mesa = embaralhar(IDS.filter((id) => id !== toada.ultima), rng).slice(0, TOADAS_NA_MESA);
     if (!toada.sozinho) eventos.push({ tipo: 'toadaChegou' });
   }
-  if (toada.sozinho) comecar(s, menosTocada(s, toada.mesa), true, eventos);
+  if (toada.sozinho) comecar(s, toada.mesa[0], true, eventos);
 }
 
 export function escolherToada(estado: GameState, id: ToadaId): { estado: GameState; eventos: EventoJogo[] } {
@@ -63,17 +56,7 @@ export function toadaSozinha(estado: GameState, sozinho: boolean): GameState {
   return s;
 }
 
-/** O andar em que esta subida passa a contar para o domínio. */
-export const andarDoDominio = (s: GameState): number => Math.max(ANDAR_PRESTIGIO, Math.ceil(s.refroes.recorde * TOADA_DOMINIO_PARTE));
-
-/** Uma subida que chega perto do recorde ensina a toada ao grupo. Chamar antes de o Sino zerar a subida (rascunho mutável). */
-export function contarDominio(s: GameState, eventos: EventoJogo[]): void {
-  const id = toadaAgora(s);
-  if (id === '' || s.andarMax < andarDoDominio(s) || s.toada.dominio[id] >= TOADA_DOMINIO_MAX) return;
-  eventos.push({ tipo: 'dominio', id, nivel: ++s.toada.dominio[id] });
-}
-
-/** O Sino leva a toada da subida; o domínio fica (rascunho mutável). */
+/** O Sino leva a toada da subida (rascunho mutável). */
 export function recomecarToada(s: GameState): void {
   const { toada } = s;
   if (toada.atual !== '') toada.ultima = toada.atual;
@@ -83,11 +66,6 @@ export function recomecarToada(s: GameState): void {
 }
 
 // ---------- O que mudam na conta ----------
-
-export const dominioTotal = (s: GameState): number => IDS.reduce((t, id) => t + s.toada.dominio[id], 0);
-
-/** Dano do grupo pelo que ele já domina. */
-export const multDominio = (s: GameState): number => 1 + TOADA_DOMINIO_DANO * dominioTotal(s);
 
 /** Dano do grupo nesta subida, conforme a luta. */
 export function multToada(s: GameState): number {
@@ -115,5 +93,4 @@ export function arrumarToada(s: GameState): void {
   if (!IDS.some((id) => id === toada.ultima)) toada.ultima = '';
   if (toada.atual !== '') toada.mesa = [];
   toada.conta = Math.floor(toada.conta) % BAIAO_A_CADA;
-  for (const id of IDS) toada.dominio[id] = Math.min(TOADA_DOMINIO_MAX, Math.floor(toada.dominio[id]));
 }

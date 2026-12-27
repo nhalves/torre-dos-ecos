@@ -9,7 +9,7 @@ import { IDS_NOS_ECO } from './data/arvore';
 import type { Casa, CidadeId, Classes, Combate, ConstrucaoId, DesafioId, DuetoId, Estrada, GameState, HeroiEstado, HeroiId, Instrumentos, Metal, Musica, NoEcoId, Portas, Praca, Refroes, Reliquias, Canja, Toadas } from './types';
 
 export function heroiVazio(nivel = 0): HeroiEstado {
-  return { nivel, equip: { arma: null, armadura: null, amuleto: null }, gravados: { arma: '', armadura: '', amuleto: '' } };
+  return { nivel, equip: { arma: null, armadura: null, amuleto: null } };
 }
 
 export function heroisIniciais(): Record<HeroiId, HeroiEstado> {
@@ -66,7 +66,7 @@ export function metalInicial(): Metal {
 }
 
 export function reliquiasIniciais(): Reliquias {
-  return { achadas: [], novas: [], usando: [], azar: {}, feitos: {}, despertas: [], acordes: [], chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
+  return { achadas: [], novas: [], usando: [], azar: {}, chefes: [], toques: 0, porquinho: 0, coro: 0, musica: RELIQUIA_MUSICA_A_CADA_S, feridaAndar: 0, ferida: 0 };
 }
 
 export function portasIniciais(): Portas {
@@ -110,6 +110,9 @@ export function combateInicial(): Combate {
     autoSubir: true,
     voltaDano: 0,
     voltaEm: 0,
+    quedas: 0,
+    quedaAndar: 0,
+    quedaResta: 0,
     sequencia: 0,
     sequenciaTempo: 0,
     quieto: 0,
@@ -157,7 +160,7 @@ export function combateInicial(): Combate {
 }
 
 export function toadasIniciais(): Toadas {
-  return { atual: '', mesa: [], ultima: '', sozinho: false, conta: 0, dominio: { valsa: 0, frevo: 0, maracatu: 0, ciranda: 0, baiao: 0, choro: 0 } };
+  return { atual: '', mesa: [], ultima: '', sozinho: false, conta: 0 };
 }
 
 export function canjaInicial(): Canja {
@@ -199,7 +202,6 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
     alemDoRecordeS: 0,
     acertosNaSubida: 0,
     metal: metalInicial(),
-    timbres: { repique: 0, marcato: 0, dedilhado: 0, abafador: 0, folego: 0, compasso: 0, troco: 0, gorjeta: 0, canto: 0 },
     reliquias: reliquiasIniciais(),
     portas: portasIniciais(),
     instrumentos: instrumentosIniciais(),
@@ -254,6 +256,7 @@ export function criarEstadoInicial(agora: number = Date.now()): GameState {
       desmontarAuto: 'nao',
       equiparSozinho: false,
       gastarSozinho: false,
+      fundirSozinho: true,
       licoes: true,
     },
     combate: combateInicial(),

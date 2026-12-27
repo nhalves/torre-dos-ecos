@@ -18,7 +18,7 @@ import { PainelConfiguracoes } from './PainelConfiguracoes';
 import { PainelDev } from './PainelDev';
 import { PainelDiario } from './PainelDiario';
 
-const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias' | 'estrada'>, string> = { praca: 'Praça', bancada: 'Bancada', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Refrões', toadas: 'Toadas', encruzilhadas: 'Encruzilhadas', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', pauta: 'Sua música', configuracoes: 'Configurações', dev: 'Painel dev' };
+const TITULOS: Record<Exclude<PainelAberto, 'metal' | 'reliquias' | 'estrada'>, string> = { praca: 'Praça', bancada: 'Bancada', camaras: 'Câmaras de equipamento', mercador: 'Mercadora', desafios: 'Desafios da praça', refroes: 'Cartas', toadas: 'Toadas', encruzilhadas: 'Encruzilhadas', expedicoes: 'Expedições', diario: 'Diário', mapa: 'A torre', pauta: 'Sua música', configuracoes: 'Configurações', dev: 'Painel dev' };
 
 /** Painéis que abrem de qualquer tela. */
 export function Paineis() {

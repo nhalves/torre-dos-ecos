@@ -4,6 +4,34 @@ Lo que cambió en cada versión de Torre de los Ecos, de la más nueva a la más
 
 [Português](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Guía del jugador](docs/GUIA.es.md) · [▶ Jugar](https://nhalves.github.io/torre-dos-ecos/?lang=es)
 
+## 9.0 · La torre, otra vez
+El juego entero revisado del primer toque al final: menos sistemas, cada uno más fuerte, y todo diciendo para qué sirve.
+
+- **¿Qué es esto?** El botón **?** de arriba explica cualquier cosa de la pantalla. En la computadora, basta con dejar el mouse encima.
+- **El jefe vuelve a ser un muro:** del piso 30 en adelante aguantan mucho más. Si pierdes, la lucha muestra cuánta vida le quedó y el daño que lo derriba. Si pierdes dos veces, es hora de la Campana.
+- **Tocar la Campana dice la ganancia antes:** cuánto más fuerte queda el grupo, qué vuelve al comienzo y qué se queda. La primera mejora es una elección entre cuatro, sin la pantalla llena.
+- **Villa nueva:** pocos niveles, y cada uno cambia algo que se nota: daño, fragmentos, equipo, oro o habilidades. La que rinde oro es la Fogata.
+- **Botón dorado más claro:** muestra cuánto más fuerte queda el grupo entero y en cuántos segundos llega el oro.
+- **Los estribillos ahora se llaman cartas:** son cuatro por subida en vez de seis, más fuertes, y dos del mismo estilo ya despiertan el efecto mayor.
+- **Las tonadas y las improvisaciones** rinden mucho más. Las tonadas llegan con la segunda Campana, y las improvisaciones aparecen con menos frecuencia.
+- **Quien viaja sigue luchando** en la torre.
+- **El grupo funde solo las piezas sin uso.** Se puede apagar en Configuración.
+- **Los desafíos** piden metas cerca de tu récord, y ya no pisos fijos.
+- **Los números gigantes** usan letras (1,5aa, 1,5ab) después de Dc.
+- **Las historias detienen la lucha** mientras lees, y no interrumpen a quien está en otra pantalla. La memoria ya no desaparece: espera tu toque.
+- **Salieron** los timbres, los acordes, el dominio de las tonadas y el despertar de las reliquias. Todo lo que tenías en ellos se volvió fragmentos, y las reliquias ya valen lo que valían despiertas.
+- **Tu progreso continúa.** La Villa antigua se cambió por niveles nuevos del mismo valor.
+
+## 8.3 · Sin adivinar
+El comienzo habla menos y explica mejor. Salió de la prueba de un jugador de fuera.
+
+- **Volumen a mano:** la apertura, las conversaciones, las improvisaciones, el final y las noches en el camino tienen un botón de sonido, con música y efectos por separado.
+- **Qué hace la compra:** el botón dorado muestra el daño por segundo o el oro por segundo que ganas, y avisa cuando la compra es de la Villa.
+- **El pergamino que brilla:** toda memoria vuelve a abrirse en pantalla en cuanto la tocas, y la primera dice **Leer**. Todas quedan guardadas en el Diario.
+- **Improvisaciones y estribillos:** la primera invitación dice para qué sirve antes de tocar.
+- **Menos avisos:** en la primera subida, hasta el piso 10, las misiones y los logros se cobran sin aviso en la lucha. Esperan en el Diario.
+- **Textos más cortos** en la apertura y las lecciones.
+
 ## 8.2 · Cada pieza tiene un sonido
 Las piezas raras ganaron un efecto propio, y las reliquias ahora evolucionan.
 
@@ -258,7 +286,7 @@ La versión que se prepara para recibir gente nueva. Cuatro revisiones del juego
 - Con los seis instrumentos de vuelta, en el piso 600, pasas a escribir la música de la lucha. Son ocho compases, y cada uno recibe la frase de un héroe o una pausa. Lo que está en la pauta es lo que suena, y cada frase hace una cosa mientras suena.
 - Son 12 frases. Seis ya vienen con la pauta, una de cada héroe. El orden importa: la frase después de una pausa vale el doble, y la repetida vale la mitad.
 - Una franja encima de las habilidades muestra la música pasando. Tócala para abrir la pauta, cambiar frases y oír cómo quedó. Puedes guardar tres pautas, o dejar que escriba el grupo.
-- Tres conciertos, en los pisos 650, 700 y 750. El público no quiere pelea: tiene un pedido, y la barra es de aplauso. Quien agrada aprende dos frases. El botón Adaptar arregla tu pauta cambiando lo mínimo.
+- Tres conciertos, en los pisos 650, 700 y 750. El público no quiere lucha: tiene un pedido, y la barra es de aplauso. Quien agrada aprende dos frases. El botón Adaptar arregla tu pauta cambiando lo mínimo.
 - Del 800 en adelante los tres públicos vuelven para el bis, y cada bis afina una frase, hasta cinco.
 - Quien ya pasó del piso 600 puede empezar la subida en la mitad del récord. La opción aparece al tocar la Campana, apagada al principio, y el oro y los estribillos del tramo saltado vienen incluidos.
 - Cuatro charlas nuevas y dos logros. En la computadora, la tecla T abre la pauta.

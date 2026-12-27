@@ -7,11 +7,9 @@ import { bancadaAberta, custoDaFusao, FUNDIVEIS, fundir, pecasParadas, raridadeS
 import { PECAS_NA_FUSAO, RARIDADES } from '../game/config';
 import { NOMES_RARIDADE, NOMES_SLOT, nomeDaPeca } from '../game/data/itens';
 import { bonusItem } from '../game/itens';
-import { timbresAbertos } from '../game/timbres';
 import type { GameState, Item, Slot } from '../game/types';
 import { useJogo } from '../store/jogo';
 import { efeitoCurto, PainelItem, QuemEquipa } from './itemUi';
-import { Timbres } from './Timbres';
 import './bancada.css';
 
 const TIPOS: { valor: Slot | ''; rotulo: string }[] = [
@@ -116,24 +114,7 @@ function Resultado({ aoAbrir }: { aoAbrir: (id: string) => void }) {
   );
 }
 
-const ABAS: { valor: 'fundir' | 'timbres'; rotulo: string }[] = [
-  { valor: 'fundir', rotulo: 'Fundir' },
-  { valor: 'timbres', rotulo: 'Timbres' },
-];
-
 export function Bancada() {
-  const comTimbres = useJogo((s) => timbresAbertos(s.estado));
-  const [aba, setAba] = useState<'fundir' | 'timbres'>('fundir');
-  if (!comTimbres) return <Fundir />;
-  return (
-    <>
-      <Segmentos rotulo="O que fazer na Bancada" opcoes={ABAS} valor={aba} aoMudar={setAba} />
-      {aba === 'fundir' ? <Fundir /> : <Timbres />}
-    </>
-  );
-}
-
-function Fundir() {
   const fmt = useFormato();
   const estado = useJogo((s) => s.estado);
   const aplicar = useJogo((s) => s.fundir);
@@ -148,7 +129,8 @@ function Fundir() {
   }, [paradas, tipo, estado.fragmentos]);
   return (
     <>
-      <p className="texto-2">Cinco peças paradas da mesma raridade viram uma da seguinte, na força do seu recorde. O que os heróis usam, o que já foi melhorado e as melhores da mochila ficam de fora.</p>
+      <p className="texto-2">Cinco peças paradas viram uma da raridade seguinte. O que os heróis usam e o que você já melhorou ficam de fora.</p>
+      {estado.configuracoes.fundirSozinho && <p className="texto-2">O grupo já faz isso sozinho quando os fragmentos sobram. Dá para desligar nas Configurações.</p>}
 
       <Segmentos rotulo="O que sai da bancada" opcoes={TIPOS} valor={tipo} aoMudar={setTipo} />
       {tipo === '' && <p className="texto-2">Agora falta: {NOMES_SLOT[tipoQueFalta(estado)].toLowerCase()}.</p>}

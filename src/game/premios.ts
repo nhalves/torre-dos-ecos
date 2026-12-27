@@ -21,7 +21,7 @@ export function textoDoPremio(s: GameState, id: PortaId, fmt: (n: number) => str
     case 'chave':
       return 'Uma chave das câmaras';
     case 'refrao':
-      return 'Um refrão a mais nesta subida';
+      return 'Uma carta a mais nesta subida';
     case 'ouro':
       return `Baú com ${fmt(ouroInimigo(s, Math.max(s.andarMax, s.andarAtual), false) * PORTA_BAU)} de ouro`;
     case 'peca':

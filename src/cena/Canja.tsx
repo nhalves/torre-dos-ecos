@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Icone } from '../components/Icone';
+import { BotaoSom } from '../components/Som';
 import { Figura, Rosto } from '../components/Retrato';
 import { useFocoPreso } from '../components/foco';
 import { useFormato } from '../components/useFormato';
@@ -25,7 +26,7 @@ export function ConviteDaCanja() {
         <span className="canja-disco">
           <Rosto heroi={heroi} />
         </span>
-        <span>Dar canja</span>
+        <span>Tocar junto</span>
       </button>
     );
   if (embalo <= 0) return null;
@@ -98,6 +99,7 @@ function Palco({ sessao }: { sessao: SessaoDeCanja }) {
 
   return (
     <div ref={caixa} tabIndex={-1} className={`canja ${fim ? 'acabou' : ''}`} role="dialog" aria-modal="true" aria-label={`Canja com ${nome}`} style={{ '--cor': COR_HEROI[heroi] } as React.CSSProperties}>
+      <BotaoSom />
       <div className="canja-quem">
         <Figura key={resposta?.n ?? 0} heroi={heroi} className={resposta && resposta.saiu !== 'fora' ? 'pulou' : ''} />
         <button className="canja-sair" aria-label="Sair da canja" onClick={sair}>

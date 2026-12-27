@@ -7,7 +7,7 @@ Everything in Belfry of Echoes, in the order it shows up. The exact numbers and 
 - [First minutes](#first-minutes)
 - [When each thing opens](#when-each-thing-opens)
 - [The fight](#the-fight)
-- [Refrains](#refrains)
+- [Cards](#cards)
 - [Tunes](#tunes)
 - [Jams](#jams)
 - [The heroes](#the-heroes)
@@ -30,7 +30,7 @@ Everything in Belfry of Echoes, in the order it shows up. The exact numbers and 
 
 1. Bruna fights on her own. Tap the monster to help.
 2. Every monster gives gold. Beating 10 takes you to the next floor.
-3. Spend your gold on the golden **Best buy** button. It compares heroes and buildings and points to what pays off most.
+3. Spend your gold on the golden **Best buy** button. It compares heroes and buildings, and tells you how much stronger the party gets and in how many seconds the gold will be there.
 4. Every 10 floors there is a **boss**, with 30 seconds on the clock. If time runs out, your party goes down one floor, gathers gold and tries again on its own once it is stronger.
 5. On floor 30 the **Great Bell** opens. Ringing it restarts the climb with a permanent bonus, and that is how you get far. The first toll also brings the **Spend** button: when it is on, your party makes the best buy by itself whenever there is enough gold.
 
@@ -42,15 +42,14 @@ Everything in Belfry of Echoes, in the order it shows up. The exact numbers and 
 | Floor 3 | Monsters with quirks |
 | Floor 8 | First feat |
 | Floor 12 | Jams, to play along with a hero |
-| Floor 18 | First refrain |
+| Floor 18 | First card |
 | Floor 26 | First duet |
 | Floor 30 | Great Bell, and spending gold automatically after the first toll |
-| After the first Bell | Tunes, the rhythm of each climb |
+| After the second Bell | Tunes, the rhythm of each climb |
 | Floor 32 | Expeditions, in the Village |
 | Floor 40 | Relics, from bosses |
 | Floor 45 | Workbench, in the Pack |
 | Floor 50 | Gear chambers, and the two class paths show up on each hero's page |
-| Floor 58 | Timbres, at the Workbench |
 | Floor 60 | Second duet |
 | Floor 70 | Visits from the merchant |
 | Floor 80 | Square: weekly tower, friends and card |
@@ -114,37 +113,37 @@ On some floors, from 8 to 100, the region name gives way to a challenge with a m
 
 They are optional and only count the first time you go through that floor. Lost to the boss? The feat starts over on your next try.
 
-## Refrains
+## Cards
 
-Six times per climb the tower lays three cards on the table, and you keep one. Each refrain changes a rule: golden monsters, double strikes on the ring, an echo that won't leave. They all last until the next Bell.
+Four times per climb the tower lays three cards on the table, and you keep one. Each card changes a rule: golden monsters, double strikes on the ring, an old guard that won't leave. They all last until the next Bell.
 
 The fight goes on while you decide. The button with the note, to the left of the monster, turns green when cards are waiting. Once per climb you can swap all three.
 
-There are four styles with six cards each. **Three of the same style awaken a bigger effect:**
+There are four styles with six cards each. **Two of the same style awaken a bigger effect:**
 
 | Style | Suits players who | Awakens |
 |---|---|---|
 | Beat | tap on the ring | **Conducting:** every 5 hits in a row, the whole party strikes together |
 | Solo | use skills | **Gala night:** every 5 skills, a grand finale |
 | Choir | let the party fight | **Full choir:** the boss clock runs at half speed |
-| Fair | want gold | **Festival day:** more than half the monsters turn up golden and pay 12 times as much |
+| Fair | want gold | **Festival day:** more than half the monsters turn up golden and pay 6 times as much |
 
-If you would rather not stop to choose, pick a style under **Who chooses** and your party decides by itself. The **Songbook**, on the same screen, lists the refrains you have already carried.
+If you would rather not stop to choose, pick a style under **Who chooses** and your party decides by itself. The **Songbook**, on the same screen, lists the cards you have already taken.
 
 ## Tunes
 
-After the first Bell, each climb has a rhythm. The tower lays three cards on the table, and the one you choose changes **the music and one rule of the fight** until the next Bell. The **Listen** button plays the beat before you decide.
+After the second Bell, each climb has a rhythm. The tower lays three cards on the table, and the one you choose changes **the music and one rule of the fight** until the next Bell. The **Listen** button plays the beat before you decide.
 
 | Tune | What it gives | What it costs |
 |---|---|---|
 | Waltz | The ring closes more often. Every 3 hits in a row, the whole party strikes | Your party deals 10% less damage |
-| Frevo | 50% more damage to regular monsters | Boss clocks are 6 s shorter |
+| Frevo | Double damage to regular monsters | Boss clocks are 6 s shorter |
 | Maracatu | Every skill stuns and sets off a party strike | Skills take 25% longer to come back |
-| Ciranda | 35% more damage once you go 5 s without tapping the monster | Your taps deal half damage |
-| Baião | Every 5th monster is golden | Your party deals 10% less damage |
+| Ciranda | 75% more damage once you go 5 s without tapping the monster | Your taps deal half damage |
+| Baião | Every 4th monster is golden | Your party deals 10% less damage |
 | Choro | Jams come twice as often and pay double | No help if you let the jams pass by |
 
-The tune from your last climb never comes right back. Climb close to your record before ringing the Bell and your party earns a **mastery** mark in that tune: +2% damage forever, up to five marks in each.
+The tune from your last climb never comes right back.
 
 Don't want to choose? Turn on **Your party chooses**, on the same screen. You'll find it in the Bell tab.
 
@@ -152,7 +151,7 @@ Don't want to choose? Turn on **Your party chooses**, on the same screen. You'll
 
 From floor 12 on, now and then a hero steps up to the edge of the fight and invites you to a jam. Tap the hero: the fight stops, and notes slide down three strings in time with the music. **Tap each string when its note arrives.** On a keyboard, the strings are J, K and L.
 
-A phrase played well pays gold and gives your party up to 50% more damage for 30 seconds. With two or more notes lit at the end, your bond with that hero goes up, and that is worth damage forever. Letting the invitation pass or missing everything takes nothing away.
+A phrase played well pays gold and gives your party up to double damage for 1 minute. With two or more notes lit at the end, your bond with that hero goes up, and that is worth damage forever. Letting the invitation pass or missing everything takes nothing away.
 
 ## The heroes
 
@@ -344,7 +343,7 @@ Monsters sometimes drop gear, and bosses always do. Each hero wears three items:
 - **Armor:** also raises their damage, at half the strength of the weapon.
 - **Amulet:** raises gold per monster.
 
-Rarities go from Common to Legendary, and an item is worth more the higher the floor it dropped on. **Equip best**, in the Pack, sorts out the whole party in one tap. Turn on **Equip automatically**, just below, and your party puts on every better item as soon as it shows up, without dismantling anything. If you change an item by hand and it would undo that, it turns itself off. Dismantle what's left over for **fragments** and use them to upgrade good items, up to +50. When a better item replaces another, the upgrades move over to it. When you have enough fragments for several levels, one button upgrades them all at once.
+Rarities go from Common to Legendary, and an item is worth more the higher the floor it dropped on. **Equip best**, in the Pack, sorts out the whole party in one tap. Turn on **Equip automatically**, just below, and your party puts on every better item as soon as it shows up, without dismantling anything. If you change an item by hand and it would undo that, it turns itself off. Dismantle what's left over for **fragments** and use them to upgrade good items, up to +200. When a better item replaces another, the upgrades move over to it. When you have enough fragments for several levels, one button upgrades them all at once.
 
 Gear and fragments stay with you after the Bell.
 
@@ -355,15 +354,8 @@ Opens at record 45, in the Pack. Five idle items of the same rarity become one o
 - **Forge all** does every possible forging at once, and the button shows beforehand how many items go in and what it costs.
 - It leaves out what the heroes are wearing, anything already upgraded and the best items in the pack.
 - Forging Common and Uncommon items is free. Rare and Epic ones cost fragments.
-- Dismantling is useful too: an item from a higher floor gives more fragments.
-
-### Timbres
-
-From record 58 on, the page of every Epic or Legendary item shows a **timbre**: an effect beyond the number, such as a skill that comes back at once or fragments for every boss beaten. The Workbench gets a **Timbres** tab.
-
-- Dismantle or forge an item and its timbre is kept. A Legendary is worth five copies, and copies raise the grade, up to 5.
-- To engrave, tap a timbre you have kept and then **Engrave** next to the hero. It costs fragments.
-- An engraved timbre stays with the hero when their item changes, but it needs an Epic or Legendary item to sound.
+- Dismantling works too: gear from a higher floor gives more fragments.
+- **Forge automatically**, in Settings, does all this for you when there are fragments to spare. It is on from the start.
 
 ### Gear chambers
 
@@ -403,28 +395,24 @@ They are 24 objects lost in the tower. Each one changes a rule of the game, and 
 - Every relic's page says what it goes well with. Three that help each other are worth far more than three on their own.
 - Nothing takes a relic away from you: not the Bell, not the furnace.
 
-**Awakening.** Each relic's page shows a feat, which counts while your party carries it. When the feat is complete, the relic is marked **ready**: pay the fragments and it gets stronger forever. Each one costs more than the last. Awakened relics that stay on the shelf help too, with 5% damage each.
-
-**Chords.** Eight trios of relics sound together and give a bonus of their own. At the end of the shelf there is a hint for each. Carry the right three to discover it, and from then on use **Carry** to bring the trio back in one tap.
-
 ## The Village
 
 <p align="center"><img src="imagens/en/village.webp" width="260" alt="The Village, with its buildings"></p>
 
-The six buildings earn gold all the time. The first of each type, and each milestone (25, 50, 100 and every 50), also helps your party:
+There are six buildings. Each level costs a lot more than the one before and changes something you notice right away:
 
-| Building | Helps with |
+| Building | What each level gives |
 |---|---|
-| Campfire | Gold earned while you are away |
-| Garden | Faster journeys |
-| Mine | More fragments |
-| Smithy | Stronger gear |
-| Market | Gold per monster |
-| Library | Skills that come back faster |
+| Campfire | Gold all the time, even with the game closed |
+| Garden | +25% party damage |
+| Mine | +25% fragments |
+| Smithy | Gear 25% stronger |
+| Market | +25% gold per monster |
+| Library | Skills 10% faster |
 
 ### Expeditions
 
-Send a hero outside the tower. They stop fighting while they travel and come back with fragments and, sometimes, a **keepsake**. The Bell doesn't cut the journey short: whoever is far away stays on the road and joins the new climb on their return.
+Send a hero outside the tower. They keep fighting while they travel and come back with fragments and, sometimes, a **keepsake**. The Bell doesn't cut the journey short.
 
 | Destination | Duration | Keepsake chance |
 |---|---|---|
@@ -458,7 +446,7 @@ A 10-minute climb with a borrowed party, the same for everyone. People who start
 
 - Try as many times as you like. The highest floor counts, even if you leave halfway.
 - The three goals give fragments, chamber keys and a Legendary item, once a week.
-- The clock stops while you choose a refrain or set the game aside.
+- The clock stops while you choose a card or set the game aside.
 - Your own party keeps gathering gold in the meantime.
 - The region can be the Day After, even if you haven't reached it yet. There, every boss asks a question.
 - The square shows next Monday's region.
@@ -483,7 +471,7 @@ With each toll, someone up there comments on the climb. What she says changes wi
 
 | Starts over | Stays with you |
 |---|---|
-| Gold, floor, hero levels and buildings | Echoes, score, gear, fragments, keys, memories, keepsakes, relics, classes, duets, tune mastery, jam bonds and achievements |
+| Gold, floor, hero levels and buildings | Echoes, sheet music, gear, fragments, keys, memories, keepsakes, relics, classes, duets, jam bonds and achievements |
 
 Every Echo you have ever earned raises damage and gold, **even after you spend it**. Spend without fear.
 
@@ -494,15 +482,15 @@ Echoes buy notes in the **Score**, along four paths:
 - **Vigil:** for those who let the party fight alone and are away a lot.
 - **Road:** journeys, fragments and items.
 
-Three of the paths end in a **solo**, a strong effect that opens with 5 levels in that path. Only one solo sounds at a time, until you forge the second one with Bronze. If you change your mind, you can redo the score once per climb and get every Echo back.
+Three of the paths end in a **solo**, a strong effect that opens with 5 levels in that path. Only one solo sounds at a time, until you forge the second one with Bronze. If you change your mind, you can redo your sheet music once per climb and get every Echo back.
 
-**When to ring it.** Shortly after you pass your record. The game tells you: about 10 minutes of fighting after that, the Bell lights up in the bottom bar and joins the list in the Journal. On your first climb it lights up right on floor 30. If you can't ring it then, that's fine: from there on the climb's Echoes are worth more, up to ×5 after 1 hour and 20 minutes of fighting. The Bell screen shows how much you have so far. After ×5, waiting adds nothing more.
+**When to ring it.** When a boss won't fall anymore. After the second loss to the same boss, the fight shows how much of its life was left, the damage that brings it down and how much stronger the Bell makes your party. If no boss holds you back, the Bell also lights up after 20 minutes of fighting past your record. If you can't ring it right then, that's fine: from there on the climb's Echoes are worth more, up to ×5 after 1 hour and 20 minutes of fighting. The Bell screen shows how much it has earned.
 
 **Playing along earns more.** Every hit on the ring during the climb raises its Echoes, up to +15% with 200 hits. The Bell tab shows the count.
 
-**The echo of your last climb.** The party that rang the Bell comes back as a ghost and fights beside you until close to where it stopped, so retracing the way takes a few minutes.
+**The old guard.** The party that rang the Bell comes back in blue and fights beside you until close to where it stopped, so retracing the way takes a few minutes.
 
-**Direct entry.** Once your record passes floor 225, the screen that confirms ringing the Bell lets you skip the start of the climb: to half your record or 250 floors before it, whichever is higher. The gold, refrains and concerts of the skipped stretch come along. While any voice is missing, the entry stops at floor 149, before the Conductor.
+**Direct entry.** Once your record passes floor 225, the screen that confirms ringing the Bell lets you skip the start of the climb: to half your record or 250 floors before it, whichever is higher. The gold, cards and concerts of the skipped stretch come along. While any voice is missing, the entry stops at floor 149, before the Conductor.
 
 ## Classes
 
@@ -550,7 +538,7 @@ The story continues in the Reverse. Six conversations wait at the bosses of floo
 
 After that, Silence holds back the first attack of every boss in the tower, and the closed game gathers gold for 4 more hours.
 
-Once you have seen the ending, the square asks for **challenges**: climbs with one extra rule, chosen when you ring the Bell. Each has three floor goals, with permanent rewards.
+Once you have seen the ending, the square asks for **challenges**: climbs with one extra rule, chosen when you ring the Bell. Each has three goals, close to your record, with permanent rewards.
 
 | Challenge | Rule | Reward per goal |
 |---|---|---|
@@ -563,9 +551,9 @@ Once you have seen the ending, the square asks for **challenges**: climbs with o
 
 ### Recasting the Bell
 
-With the ending seen and floor 250 reached, the Bell tab offers a bigger restart. The whole Bell goes back to the fire: you lose **all your Echoes and the score** and receive **Bronze**, 5 at floor 250 and 1 more for every ten floors. Gear, classes, memories and the rest of the collection stay.
+With the ending seen and floor 250 reached, the Bell tab offers a bigger restart. The whole Bell goes back to the fire: you lose **all your Echoes and your sheet music** and receive **Bronze**, 5 at floor 250 and 1 more for every ten floors. Gear, classes, memories and the rest of the collection stay.
 
-Every Bronze you have ever earned raises the Echoes of each toll by 5%, even after you spend it. In the workshop it buys a seventh refrain, a third duet, two solos at the same time and +20% damage as many times as you like.
+Every Bronze you have ever earned raises the Echoes of each toll by 5%, even after you spend it. In the workshop it buys a fifth card, a third duet, two solos at the same time and +20% damage as many times as you like.
 
 It is worth it when the climb has slowed down. With active play, the first return to the same floor takes about 3 to 4 hours, and the next ones take less.
 
@@ -573,9 +561,11 @@ It is worth it when the climb has slowed down. With active play, the first retur
 
 ## Controls and settings
 
-The lessons from the beginning are in **Settings, How to play**: you can review them all and, until the second Bell, turn them on or off. Right below, **Words of the tower** explains every term that has shown up in your climb so far.
+The lessons from the beginning are in **Settings, See the lessons again**: you can review them all and, until the second Bell, turn them on or off. Right below, **Words of the tower** explains every term that has shown up in your climb so far.
 
 The game is in Portuguese, English and Spanish, and asks for your language the first time it opens. The name follows: Torre dos Ecos in Portuguese and Torre de los Ecos in Spanish. You can change it in **Settings, Language**, and your progress isn't touched.
+
+**What is this?** The **?** button at the top explains what is on the screen. On a phone, tap it and then anything outlined: the fight waits. On a computer, just rest the mouse on it.
 
 On a phone, everything is touch. On a computer, the mouse works the same way, and there are shortcuts:
 
@@ -591,7 +581,7 @@ On a phone, everything is touch. On a computer, the mouse works the same way, an
 | A | Map |
 | P | Gear chambers |
 | N | Merchant |
-| R | Refrains |
+| R | Cards |
 | Y | Tunes |
 | 0 | Jam. During one, J, K and L play the strings |
 | G | Relics |
@@ -603,6 +593,8 @@ On a phone, everything is touch. On a computer, the mouse works the same way, an
 | F | Square |
 | D | Journal |
 | Esc | Close panel |
+
+On screens that cover the gear, such as the opening and jams, the volume is in the sound button in the corner.
 
 The gear at the top has the volume of the music and the sound effects, the level of visual effects, vibration, damage numbers, the format of big numbers and the backup of your progress.
 

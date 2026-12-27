@@ -9,7 +9,10 @@ import {
   HP_BASE_MONSTRO,
   INTERVALO_CHEFE,
   INTERVALO_REGENTE,
+  ANDAR_CHEFE_CHEIO,
+  ANDAR_PRESTIGIO,
   MULT_HP_CHEFE,
+  MULT_HP_CHEFE_MAX,
   MULT_OURO_CHEFE,
   NEGOCIANTE_OURO,
   PASSIVA_KIRA_OURO,
@@ -49,9 +52,15 @@ export function hpMonstro(andar: number): number {
   return Math.max(1, Math.round(hp));
 }
 
-/** HP do inimigo do andar (chefe = ×10). */
+/** Quantos monstros valem a vida do chefe: 10 até o primeiro Sino, e daí cresce. */
+export function vidaDeChefe(andar: number): number {
+  const caminho = Math.min(1, Math.max(0, (andar - ANDAR_PRESTIGIO) / (ANDAR_CHEFE_CHEIO - ANDAR_PRESTIGIO)));
+  return MULT_HP_CHEFE + (MULT_HP_CHEFE_MAX - MULT_HP_CHEFE) * caminho;
+}
+
+/** HP do inimigo do andar. */
 export function hpInimigo(andar: number, chefe = ehAndarChefe(andar)): number {
-  return Math.min(HP_MAXIMO, hpMonstro(andar) * (chefe ? MULT_HP_CHEFE : 1));
+  return Math.min(HP_MAXIMO, hpMonstro(andar) * (chefe ? vidaDeChefe(andar) : 1));
 }
 
 /** Ouro base de um inimigo, sem multiplicadores: HP/15 (mín. 1), chefe ×5. */
