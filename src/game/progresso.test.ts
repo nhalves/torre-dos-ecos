@@ -3,7 +3,7 @@ import { comprarConstrucao } from './acampamento';
 import { CONQUISTAS } from './data/conquistas';
 import { criarEstadoInicial } from './estado';
 import { multDanoGlobal } from './herois';
-import { arredondarBonito, atualizarProgresso, gerarMissao, missaoQuase, progressoMissao } from './progresso';
+import { arredondarBonito, atualizarProgresso, gerarMissao, missaoQuase, premioMissao, progressoMissao } from './progresso';
 import { tick } from './tick';
 
 const rng = () => 0.5;
@@ -79,5 +79,21 @@ describe('missões', () => {
     const r = tick(s, 30, rng);
     expect(r.estado.missoes.length).toBe(3);
     expect(r.estado.conquistas).toContain('andar10');
+  });
+});
+
+describe('prêmio em ouro', () => {
+  it('acompanha o andar, e a missão paga o que está escrito', () => {
+    const s = criarEstadoInicial(0);
+    const m = { id: 'mx', tipo: 'comprarConstrucao' as const, construcao: 'fogueira' as const, alvo: 1, inicio: 0, recompensa: { tipo: 'ouro' as const, valor: 5 } };
+    s.missoes = [m];
+    const cedo = premioMissao(s, m);
+    s.andarMax = 29;
+    const tarde = premioMissao(s, m);
+    expect(tarde).toBeGreaterThan(cedo * 100);
+    s.estatisticas.construcoesCompradas.fogueira = 1;
+    const r = atualizarProgresso(s, () => 0.5);
+    expect(r.estado.ouro - s.ouro).toBeCloseTo(tarde, 0);
+    expect(r.eventos.find((e) => e.tipo === 'missao')).toMatchObject({ missao: { recompensa: { valor: tarde } } });
   });
 });

@@ -20,8 +20,8 @@ function Par({ d, tam }: { d: DuetoDef; tam?: 'grande' }) {
   );
 }
 
-/** Quantos do par ainda não chegaram: os que já dá para tocar vêm primeiro. */
-const faltando = (s: GameState, d: DuetoDef) => d.par.filter((h) => s.herois[h].nivel === 0).length;
+/** O que falta ao par: gente pesa mais que nível, para os que já dá para tocar virem primeiro. */
+const faltando = (s: GameState, d: DuetoDef) => d.par.reduce((n, h) => n + (s.herois[h].nivel === 0 ? 10 : s.herois[h].nivel < NIVEL_HABILIDADE ? 1 : 0), 0);
 
 const nomes = (d: DuetoDef) => listar(d.par.map((h) => HEROI_POR_ID[h].nome));
 

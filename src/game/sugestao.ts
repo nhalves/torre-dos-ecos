@@ -1,16 +1,17 @@
 // O botão dourado: a compra que mais ajuda agora, sempre com um ganho que se nota.
 import { calcularOuroPorSegundo, comprarConstrucao, construcaoRevelada, ofertaConstrucao } from './acampamento';
-import { TEMPO_ENTRE_MONSTROS_S } from './config';
+import { ANDAR_PRESTIGIO, NIVEL_HABILIDADE, TEMPO_ENTRE_MONSTROS_S } from './config';
 import { vilaParada } from './condicoes';
 import { esperandoChefe } from './combate';
 import { CONSTRUCOES } from './data/construcoes';
 import { HEROIS } from './data/herois';
 import { foraDoDesafio } from './desafios';
 import { calcularDPS, comprarNiveis, custoDeNiveis, danoHeroi, lutando, multDanoGlobal, niveisQueCabem, ofertaHeroi, ofertaHeroiAteMarco } from './herois';
+import { semHabilidades } from './habilidades';
 import { hpMonstro, ouroInimigo } from './monstros';
 import type { ConstrucaoId, GameState, HeroiId } from './types';
 
-export type Sugestao = ({ tipo: 'heroi'; id: HeroiId; ateMarco?: boolean } | { tipo: 'construcao'; id: ConstrucaoId }) & {
+export type Sugestao = ({ tipo: 'heroi'; id: HeroiId; ateMarco?: boolean; aprende?: boolean } | { tipo: 'construcao'; id: ConstrucaoId }) & {
   quantidade: number;
   custo: number;
   podeComprar: boolean;
@@ -28,6 +29,12 @@ const VALOR_CONFORTO: Partial<Record<ConstrucaoId, number>> = { mina: 0.03, bibl
 /** Juntar para uma compra melhor vale a pena até aqui; e cada tanto de espera pesa como outro preço. */
 const ESPERA_MAX_S = 60;
 const ESPERA_PESA_S = 25;
+/** Antes do primeiro Sino o botão não fica apagado por muito tempo. */
+const ESPERA_MAX_ESTREIA_S = 12;
+/** E, com o ouro subindo, não troca de alvo para algo cada vez mais caro: nada acima disto em segundos de renda. */
+const CUSTO_MAX_ESTREIA_S = 20;
+/** Aprender a habilidade vale mais do que o dano dos dez níveis diz. */
+const VALOR_HABILIDADE = 0.25;
 
 /** Ouro por segundo que o grupo faz lutando neste andar, com esse dano. */
 function rendaDaLuta(s: GameState, dps: number): number {
@@ -67,6 +74,8 @@ export function melhorCompra(s: GameState): Sugestao | null {
   const dps = calcularDPS(s);
   const renda = rendaDaLuta(s, dps) + calcularOuroPorSegundo(s);
   const soDano = esperandoChefe(s) && s.combate.voltaDano > 0;
+  const estreia = s.estatisticas.andarMaxHistorico <= ANDAR_PRESTIGIO;
+  const esperaMax = estreia ? ESPERA_MAX_ESTREIA_S : ESPERA_MAX_S;
   const alguemLuta = HEROIS.some((h) => lutando(s, h.id));
   let melhor: { nota: number; sug: Sugestao } | null = null;
   let perto: { nota: number; sug: Sugestao } | null = null;
@@ -80,7 +89,8 @@ export function melhorCompra(s: GameState): Sugestao | null {
     if (!(valor > 1e-9)) return;
     const espera = sug.podeComprar ? 0 : (sug.custo - s.ouro) / Math.max(1e-9, renda);
     const nota = (Math.max(sug.custo, s.ouro * TROCO) / valor) * (1 + espera / ESPERA_PESA_S);
-    if (espera <= ESPERA_MAX_S && (!melhor || nota < melhor.nota)) melhor = { nota, sug };
+    const aoAlcance = sug.podeComprar || (espera <= esperaMax && (!estreia || sug.custo <= renda * CUSTO_MAX_ESTREIA_S));
+    if (aoAlcance && (!melhor || nota < melhor.nota)) melhor = { nota, sug };
     if (!perto || nota < perto.nota) perto = { nota, sug };
   };
 
@@ -94,13 +104,23 @@ export function melhorCompra(s: GameState): Sugestao | null {
       break; // só o próximo a recrutar aparece no jogo
     }
     if (alguemLuta && !lutando(s, h.id)) continue;
+    if (nivel < NIVEL_HABILIDADE && !semHabilidades(s)) {
+      const faltam = NIVEL_HABILIDADE - nivel;
+      const preco = custoDeNiveis(s, h.id, faltam);
+      avaliar({ tipo: 'heroi', id: h.id, aprende: true, quantidade: faltam, custo: preco, podeComprar: preco <= s.ouro }, VALOR_HABILIDADE);
+    }
     const marco = ofertaHeroiAteMarco(s, h.id);
     const passo = Math.max(1, Math.min(marco?.quantidade ?? Infinity, PASSO_MAX, Math.ceil(nivel * PASSO_NOTAVEL)));
     const custo = custoDeNiveis(s, h.id, passo);
     avaliar({ tipo: 'heroi', id: h.id, quantidade: passo, custo, podeComprar: custo <= s.ouro });
-    // o passo inteiro demoraria demais: vale o pedaço que já cabe
-    const cabem = custo > s.ouro + renda * ESPERA_MAX_S ? niveisQueCabem(s, h.id, s.ouro) : 0;
-    if (cabem > 0 && cabem < passo) avaliar({ tipo: 'heroi', id: h.id, quantidade: cabem, custo: custoDeNiveis(s, h.id, cabem), podeComprar: true });
+    // o passo inteiro demoraria demais: vale o pedaço que já cabe ou que cabe logo
+    if (custo > s.ouro + renda * esperaMax)
+      for (const bolso of [s.ouro, s.ouro + renda * esperaMax]) {
+        const cabem = niveisQueCabem(s, h.id, bolso);
+        if (!(cabem > 0 && cabem < passo)) continue;
+        const parte = custoDeNiveis(s, h.id, cabem);
+        avaliar({ tipo: 'heroi', id: h.id, quantidade: cabem, custo: parte, podeComprar: parte <= s.ouro });
+      }
     // dobrar o dano pode valer mais que o próximo passo de outro
     if (marco && marco.quantidade > passo) avaliar({ tipo: 'heroi', id: h.id, ateMarco: true, ...marco });
   }

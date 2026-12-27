@@ -130,7 +130,13 @@ export function TelaVila() {
                 aria-label={vista ? `${CONSTRUCAO_POR_ID[id].nome}, nível ${n}` : 'Terreno vazio'}
               >
                 <img key={figura} src={arte(figura)} alt="" draggable={false} />
-                <span className="predio-placa">{!vista ? '?' : n === 0 ? 'Construir' : n}</span>
+                <span className="predio-placa">
+                  {!vista ? '?' : n === 0 ? 'Construir' : (
+                    <>
+                      {CONSTRUCAO_POR_ID[id].nome} <b>{n}</b>
+                    </>
+                  )}
+                </span>
               </button>
             );
           })}

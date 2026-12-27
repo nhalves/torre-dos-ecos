@@ -37,7 +37,7 @@ export const ESTILOS: EstiloDef[] = [
 
 /** Refrões: valem até o próximo Sino. Nunca trocar um id: eles vão no save. */
 export const REFROES: RefraoDef[] = [
-  { id: 'doisTempos', estilo: 'compasso', nome: 'Dois tempos', icone: 'nota', efeito: `Cada acerto no anel bate ${REFRAO_DOBRO_BATIDAS} vezes e conta por dois na sequência.` },
+  { id: 'doisTempos', estilo: 'compasso', nome: 'Dois tempos', icone: 'nota', efeito: `Cada acerto no anel bate ${REFRAO_DOBRO_BATIDAS} vezes e vale por dois acertos seguidos.` },
   { id: 'folegoPreso', estilo: 'compasso', nome: 'Fôlego preso', icone: 'folego', efeito: `Fique ${REFRAO_FOLEGO_ESPERA_S} s sem tocar no inimigo. O toque seguinte vale ${REFRAO_FOLEGO_S} s de dano.` },
   { id: 'bis', estilo: 'compasso', nome: 'Bis', icone: 'infinito', efeito: `Errar corta a sequência só pela metade, ela dura três vezes mais e cresce por mais ${REFRAO_BIS_ACERTOS} acertos.` },
   { id: 'contratempo', estilo: 'compasso', nome: 'Contratempo', icone: 'rapido', efeito: `Cada acerto no anel adianta todas as habilidades em ${decimal(REFRAO_CONTRATEMPO_S)} s.` },
@@ -52,7 +52,7 @@ export const REFROES: RefraoDef[] = [
   { id: 'palcoAceso', estilo: 'solo', nome: 'Palco aceso', icone: 'brilho', efeito: `Enquanto uma habilidade estiver valendo, o grupo bate ${pct(REFRAO_PALCO_MULT - 1)} mais forte.` },
 
   { id: 'maosTrocadas', estilo: 'coro', nome: 'Mãos trocadas', icone: 'arma', efeito: 'O herói mais fraco do grupo bate igual ao mais forte.' },
-  { id: 'unissono', estilo: 'coro', nome: 'Uníssono', icone: 'espadas', efeito: `A cada ${REFRAO_UNISSONO_A_CADA_S} s, os seis atacam juntos: ${REFRAO_UNISSONO_S} s de dano de uma vez.` },
+  { id: 'unissono', estilo: 'coro', nome: 'Uníssono', icone: 'espadas', efeito: `A cada ${REFRAO_UNISSONO_A_CADA_S} s, o grupo inteiro ataca junto: ${REFRAO_UNISSONO_S} s de dano de uma vez.` },
   { id: 'semPausa', estilo: 'coro', nome: 'Subida sem pausa', icone: 'escada', efeito: `Cada andar vencido soma ${pct(REFRAO_SUBIDA_POR_ANDAR)} de dano, até ${pct(REFRAO_SUBIDA_MAX)}. Perder para um chefe zera.` },
   { id: 'semPlateia', estilo: 'coro', nome: 'Sem plateia', icone: 'lua', efeito: `Depois de 15 s sem você tocar no inimigo, o grupo bate ${REFRAO_PLATEIA_MULT} vezes mais forte.` },
   { id: 'cerco', estilo: 'coro', nome: 'Cerco', icone: 'estilhaco', efeito: `Abaixo de metade da vida, o inimigo recebe ${decimal(REFRAO_CERCO_MULT)} vezes o dano do grupo.` },

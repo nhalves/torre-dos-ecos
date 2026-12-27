@@ -43,7 +43,7 @@
 - **Custo do próximo nível:** `custoBase × 1,07^nível` (custoBase = custo de recrutar; Bruna = 10).
 - **Dano do herói:** `danoBase × nível × multiplicadores`.
 - **Marcos:** nos níveis 25, 50, 100 e, daí em diante, a cada 25 níveis o dano do herói **dobra** (×2 cada marco).
-- **Melhor compra:** compara o próximo nível de cada herói e o próximo nível de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação.
+- **Melhor compra:** compara o próximo nível de cada herói e o próximo nível de cada construção pelo tempo que levam para se pagar; o dano pesa 50% a mais. Quando o ouro já paga o caminho até o próximo marco de um herói ou de uma construção, esse caminho também entra na comparação. Aprender a habilidade (nível 10) vale mais do que o dano desses níveis. Até o primeiro Sino, o botão não junta para nada que custe mais de 20 s de renda.
 - **O que ela mostra:** quanto o grupo inteiro fica mais forte (+33% de dano, ×2,4 de dano), o ouro por segundo da Fogueira ou o efeito da construção, e em quantos segundos o ouro chega.
 - **Primeiros andares:** na primeira subida, até o andar 10 (`ANDAR_DOS_AVISOS`), missão, conquista e a proeza do andar não avisam na luta; rendem igual e acendem o Diário. Toda memória abre na hora em que é recolhida.
 - **Gastar ouro sozinho:** abre no primeiro Sino e começa desligado. Uma vez por segundo de jogo, faz até 10 compras da Melhor compra. Com muito ouro, cada uma leva vários níveis, até 10% do que há no bolso. Recruta heróis também, e vale na torre da semana. Não age com o jogo fechado.
@@ -527,7 +527,7 @@ Com recorde acima de 225, a confirmação do Sino oferece começar na metade do 
 
 ## 11. Missões e conquistas
 - **Agora:** o Diário abre com o que espera pela pessoa (carta, viajante, mercadora, promoção, dueto, peça melhor, relíquia, Ecos, Bronze, 3 chaves ou mais, pauta fora do pedido a 25 andares do concerto, a boa hora do Sino). O número no botão conta só esses. O Sino com o grupo travado, a fornalha e a torre da semana entram como sugestão, sem contar. Embaixo, a próxima novidade por recorde.
-- **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Suba a Mina 1 nível"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso.
+- **Missões:** lista de 3 metas ativas de progresso (ex.: "Derrote 200 monstros", "Suba a Mina 1 nível"). Concluiu → recompensa em ouro ou fragmentos → nova missão sorteada, sempre escalando com o progresso. O prêmio em ouro vale 60 monstros do andar atual e acompanha a subida.
 - **Conquistas:** marcos permanentes, cada uma dá **+1% de dano** global. Ex.: alcançar andar 10/50/100/200, derrotar 1.000/10.000 monstros, primeiro Lendário, primeiro prestígio, 10 prestígios, 1 milhão / 1 bilhão de ouro total, todos os heróis recrutados. São 80 ao todo, em [`conquistas.ts`](../src/game/data/conquistas.ts).
 
 ## 12. Números grandes

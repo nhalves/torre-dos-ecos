@@ -97,7 +97,7 @@ export interface Abertura {
 
 const TODAS: Abertura[] = [
   { andar: EXPEDICAO_ANDAR, icone: 'bussola', nome: 'Expedições', texto: 'Um herói viaja e volta com fragmentos.', onde: 'na Vila' },
-  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'carta', nome: 'Cartas', texto: 'Três na mesa, você leva uma: vale até o próximo Sino.', onde: '' },
+  { andar: ANDARES_REFRAO_ESTREIA[0], icone: 'carta', nome: 'Cartas', texto: 'Escolha uma de três cartas, e mude uma regra da luta.', onde: '' },
   { andar: ANDARES_DUETO[0], icone: 'amigos', nome: 'Duetos', texto: 'Dois heróis tocam um golpe juntos.', onde: 'na aba Heróis' },
   { andar: ANDAR_PRESTIGIO, icone: 'sino', nome: 'Grande Sino', texto: 'Recomece do andar 1 com o grupo mais forte.', onde: 'na aba Sino' },
   { andar: ANDAR_RELIQUIAS, icone: 'cofre', nome: 'Relíquias', texto: 'Objetos que mudam uma regra para sempre.', onde: '' },

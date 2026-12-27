@@ -85,7 +85,7 @@ export function TelaSino() {
           ) : (
             <>
               <p>Tocar o Sino recomeça a subida no andar 1, com todo mundo mais forte para sempre.</p>
-              <p>A torre fica mais dura a cada chefe. Quando um deles não cair mais, é hora de tocar.</p>
+              <p>Daqui para cima cada chefe é bem mais duro. Recomeçar é o jeito de ir mais longe.</p>
             </>
           )}
           <EntradaFundicao />

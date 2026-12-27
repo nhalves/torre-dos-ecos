@@ -48,12 +48,14 @@ export function BarraAbas({ aba, semTorre }: { aba: Aba; semTorre: boolean }) {
   useEffect(() => {
     if (aba === 'sino') setVistos(ecos);
   }, [aba, ecos]);
+  // depois do primeiro Sino a bolinha fica até os Ecos acabarem: ainda não é hábito gastar
+  const aprendendo = useEstado((s) => s.estatisticas.prestigios === 1);
   const boaHora = useEstado(boaHoraDoSino);
   const faltaDueto = useEstado(podeEscolherDueto);
   const alguemPromove = useEstado((s) => IDS_HEROIS.some((id) => podePromover(s, id)));
   const alguemVoltou = useEstado((s) => s.expedicoes.some((e) => e.resta <= 0));
   const mercadoraNova = useEstado((s) => s.mercador.visita !== null && !s.mercador.visita.vista);
-  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos && !semVestir || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: ((sinoPronto && ecos > vistos) || boaHora) && aba !== 'sino' };
+  const bolinhas: Partial<Record<Aba, boolean>> = { herois: (faltaDueto || alguemPromove) && aba !== 'herois', mochila: (itensNovos && !semVestir || reliquiaNova) && aba !== 'mochila', vila: alguemVoltou || mercadoraNova, sino: ((sinoPronto && (ecos > vistos || aprendendo)) || boaHora) && aba !== 'sino' };
   return (
     <nav className="abas" aria-label="Navegação">
       {ABAS.filter((a) => !(semTorre && a.id === 'torre') && !(naSemana && a.id !== 'torre' && a.id !== 'herois')).map((a) => (

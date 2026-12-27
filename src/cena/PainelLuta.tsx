@@ -8,6 +8,7 @@ import { textoUtilidade } from '../game/vila';
 import { gastarLiberado } from '../game/automatico';
 import { BONUS_RONDA, QUEDAS_PARA_O_SINO, VOLTA_CHEFE_S } from '../game/config';
 import { CONSTRUCAO_POR_ID } from '../game/data/construcoes';
+import { HABILIDADES } from '../game/data/habilidades';
 import { HEROIS, HEROI_POR_ID } from '../game/data/herois';
 import { foraDoDesafio } from '../game/desafios';
 import { habilidadeAprendida } from '../game/habilidades';
@@ -63,13 +64,14 @@ export function PainelLuta() {
       : maisDano >= 0.001
         ? `${formatarGanho(1 + maisDano)} de dano`
         : 'Entra no grupo';
+  const aprende = sug?.tipo === 'heroi' && sug.aprende ? HABILIDADES[sug.id].nome : '';
   const espera = sug && !sug.podeComprar ? Math.ceil((sug.custo - estado.ouro) / Math.max(1e-9, ouroPorSegundoTotal(estado))) : 0;
 
   return (
     <div className="painel-luta">
       {chefeEspera && combate.voltaDano > 0 && <Parede />}
       <div className="luta-linha">
-        <div className="luta-dano" data-dica="O dano que o grupo causa sozinho, por segundo. A velha guarda é o grupo da última subida, que ajuda nos primeiros andares">
+        <div className="luta-dano" data-dica={dpsDoEco(estado) > 0 ? 'O dano que o grupo causa sozinho, por segundo. O número ao lado é a velha guarda, o grupo da última subida, que ajuda nos primeiros andares' : 'O dano que o grupo causa sozinho, por segundo, sem contar os seus toques'}>
           <strong>{fmt(calcularDPS(estado))}</strong> <span className="texto-2">dano/s</span>
           {dpsDoEco(estado) > 0 && <span className="luta-eco"><Icone nome="amigos" tam={15} rotulo="Velha guarda" /> +{fmt(dpsDoEco(estado))}</span>}
           {rondando(estado) && <span className="luta-eco">Ronda +{BONUS_RONDA * 100}%</span>}
@@ -138,9 +140,9 @@ export function PainelLuta() {
           <BotaoSegurar data-dica="A compra que mais ajuda agora, entre os heróis e a Vila. Segure para comprar várias" className={`melhor ${sug.podeComprar && !gastando ? 'pode' : ''}`} aria-disabled={!sug.podeComprar} fazer={comprarMelhor}>
             {!sug.podeComprar && <span className="melhor-progresso" style={{ transform: `scaleX(${Math.min(1, estado.ouro / sug.custo)})` }} />}
             <span className="melhor-texto">
-              <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : espera <= 90 ? `Em ${espera} s` : 'Juntando para'}</small>
+              <small>{gastando ? 'No automático' : sug.podeComprar ? 'Melhor compra' : espera <= 90 ? `Juntando: ${espera} s` : 'Juntando para'}</small>
               {acaoSug}
-              {rende && <small className="melhor-rende">{rende}</small>}
+              {rende && <small className="melhor-rende">{aprende ? `Aprende ${aprende}` : rende}</small>}
             </span>
             <span className="melhor-custo">
               <Icone nome="ouro" /> {fmt(sug.custo)}

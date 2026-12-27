@@ -84,4 +84,16 @@ describe('o que o botão promete', () => {
     expect(sug.tipo).toBe('heroi');
     expect(sug.quantidade).toBeGreaterThanOrEqual(11);
   });
+  it('herói perto da habilidade ganha os níveis que faltam para aprender', () => {
+    const s = criarEstadoInicial(0);
+    s.andarAtual = s.andarMax = 29;
+    s.herois.bruna.nivel = 175;
+    s.herois.ravi.nivel = 125;
+    s.herois.lucia.nivel = 100;
+    s.herois.tome.nivel = 1;
+    s.herois.kira.nivel = s.herois.icaro.nivel = 30;
+    s.construcoes = { fogueira: 12, horta: 12, mina: 12, ferraria: 12, mercado: 12, biblioteca: 12 };
+    s.ouro = 3e6;
+    expect(melhorCompra(s)).toMatchObject({ tipo: 'heroi', id: 'tome', aprende: true, quantidade: 9, podeComprar: true });
+  });
 });

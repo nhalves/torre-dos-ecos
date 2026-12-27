@@ -7,7 +7,7 @@ import { arte, prepararArte } from '../arte';
 import { Icone } from '../components/Icone';
 import { useFormato } from '../components/useFormato';
 import { formatarNumero } from '../game/format';
-import { descricaoMissao, missaoQuase, progressoMissao } from '../game/progresso';
+import { descricaoMissao, missaoQuase, premioMissao, progressoMissao } from '../game/progresso';
 import { proximaAbertura } from '../game/agora';
 import { ANDAR_MANHA, JANELA_DANO, AVISO_GOLPE_S, CAMARA_PARTES, JANELA_DEFESA_S, PERGUNTA_ERRO_S, PSIU_S, REPLICA_ACERTOS, RELIQUIA_VELA_S, SEGUNDOS_CORO } from '../game/config';
 import { camarasAbertas, marcaAtual, tempoCamara } from '../game/camaras';
@@ -191,14 +191,16 @@ export function Cena() {
   // até o primeiro Sino, a linha das dicas também diz o que vem pela frente
   const aSeguir = useJogo((s) => {
     const a = s.estado.estatisticas.prestigios === 0 && !s.estado.tentativa && !s.estado.camaras.luta && (alguemVestido(s.estado) || s.estado.andarMax > 14) ? proximaAbertura(s.estado) : null;
-    return a ? `Andar ${a.andar}: ${a.nome}` : '';
+    return a ? `No andar ${a.andar}: ${a.texto}` : '';
   });
   const poucosSinos = useJogo((s) => s.estado.estatisticas.prestigios <= 3);
   const missao = useJogo((s) => {
     const m = missaoQuase(s.estado);
     if (!m) return '';
     const fmt = (n: number) => formatarNumero(n, s.estado.configuracoes.notacao);
-    return `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
+    const premio = premioMissao(s.estado, m);
+    const falta = `Missão: ${descricaoMissao(m, fmt)}, ${fmt(Math.floor(progressoMissao(s.estado, m)))} de ${fmt(m.alvo)}`;
+    return m.recompensa.tipo === 'ouro' ? `${falta}. Prêmio: ${fmt(premio)} de ouro` : `${falta}. Prêmio: ${fmt(premio)} fragmentos`;
   });
   const alvoEstado = useJogo((s) => situacao(s.estado));
   // em degraus, para não redesenhar a cena a cada andar
@@ -752,6 +754,7 @@ export function Cena() {
         id="alvo-monstro"
         ref={alvo}
         className="alvo"
+        data-dica="Cada toque no monstro tira vida dele. Se tocar quando o anel fecha no círculo, o golpe sai bem mais forte"
         aria-label={plateia ? `Tocar para: ${inimigo.nome}` : `Atacar ${inimigo.nome}`}
         onPointerDown={(e) => {
           if (e.button !== 0) return;

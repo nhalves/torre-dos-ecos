@@ -74,6 +74,12 @@ function ouroReferencia(s: GameState): number {
   return ouroBaseInimigo(andar, false) * multOuroMonstro(s);
 }
 
+/** O prêmio de agora: o ouro acompanha o andar em que a pessoa está, senão envelhece na lista e atravessa o Sino. */
+export const premioMissao = (s: GameState, m: Missao): number => (m.recompensa.tipo === 'ouro' ? arredondarBonito(ouroReferencia(s) * MISSAO_MONSTROS) : m.recompensa.valor);
+
+/** Quantos monstros do andar atual paga uma missão em ouro. */
+const MISSAO_MONSTROS = 60;
+
 /** A missão mais perto do fim, da metade em diante: aparece na luta enquanto o Diário ainda é novo. */
 export function missaoQuase(s: GameState): Missao | null {
   if (s.estatisticas.prestigios > 0 || s.tentativa) return null;
@@ -127,7 +133,7 @@ export function gerarMissao(s: GameState, rng: Rng): Missao {
   if (rng() < 1 / 3) {
     m.recompensa = { tipo: 'fragmentos', valor: arredondarBonito(5 + h / 3) };
   } else {
-    m.recompensa = { tipo: 'ouro', valor: arredondarBonito(ouroReferencia(s) * 60) };
+    m.recompensa = { tipo: 'ouro', valor: arredondarBonito(ouroReferencia(s) * MISSAO_MONSTROS) };
   }
   return m;
 }
@@ -147,10 +153,11 @@ export function atualizarProgressoRascunho(s: GameState, rng: Rng, eventos: Even
   for (let i = 0; i < s.missoes.length; i++) {
     const m = s.missoes[i];
     if (progressoMissao(s, m) >= m.alvo) {
-      if (m.recompensa.tipo === 'ouro') ganharOuro(s, m.recompensa.valor);
-      else s.fragmentos += m.recompensa.valor;
+      const valor = premioMissao(s, m);
+      if (m.recompensa.tipo === 'ouro') ganharOuro(s, valor);
+      else s.fragmentos += valor;
       s.estatisticas.missoesConcluidas++;
-      eventos.push({ tipo: 'missao', missao: m });
+      eventos.push({ tipo: 'missao', missao: { ...m, recompensa: { ...m.recompensa, valor } } });
       s.missoes.splice(i, 1);
       s.missoes.splice(i, 0, gerarMissao(s, rng));
     }

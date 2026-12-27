@@ -210,7 +210,7 @@ interface StoreJogo {
   trocarCaminho: (classe: ClasseId) => void;
   animandoPrestigio: boolean;
   /** O que a Regente diz neste toque do Sino, e quanto tempo a cena espera pela leitura. */
-  falaDoToque: { texto: string; quem: string; duraMs: number } | null;
+  falaDoToque: { texto: string; quem: string; duraMs: number; ganho: string } | null;
   /** Fecha a cena do Sino antes da hora, depois que a subida nova já começou. */
   terminarToque: () => void;
   prestigiar: (desafio?: DesafioId) => void;
@@ -658,7 +658,7 @@ export const useJogo = create<StoreJogo>((set, get) => {
     if (depois === antes || get().animandoPrestigio) return;
     const fala = falaDoSino(antes, agora);
     const nova = !antes.falasDoSino.includes(fala.id);
-    set({ animandoPrestigio: true, painel: null, falaDoToque: { texto: fala.texto, quem: antes.cenas.includes('verdade') ? 'A Regente' : 'Alguém, lá em cima', duraMs: nova ? 6200 : 4200 } });
+    set({ animandoPrestigio: true, painel: null, falaDoToque: { texto: fala.texto, quem: antes.cenas.includes('verdade') ? 'A Regente' : 'Alguém, lá em cima', duraMs: nova ? 6200 : 4200, ganho: `+${ganho} ${ganho === 1 ? 'Eco' : 'Ecos'}: dano e ouro ${formatarGanho(forca)}, para sempre` } });
     emitir({ tipo: 'sino' });
     // troca o estado no meio da animação
     setTimeout(() => {
@@ -667,7 +667,6 @@ export const useJogo = create<StoreJogo>((set, get) => {
       get().salvar();
       aoTerminarToque = () => {
         if (desafio) get().avisar(`${DESAFIO_POR_ID[desafio].nome}: chegue ao andar ${proximaMeta(depois, desafio)}`, 'info', { icone: DESAFIO_POR_ID[desafio].icone });
-        get().avisar(`+${ganho} ${ganho === 1 ? 'Eco' : 'Ecos'}: dano e ouro ${formatarGanho(forca)}, para sempre`, 'bom', { icone: 'eco' });
         const { estado, leitura, painel } = get();
         if (estado.toada.mesa.length > 0 && estado.toada.atual === '' && !leitura && !painel) get().abrirPainel('toadas');
       };

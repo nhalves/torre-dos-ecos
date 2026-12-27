@@ -13,7 +13,26 @@ interface Aberta {
   texto: string;
 }
 
-const comDica = (e: Event): HTMLElement | null => (e.target instanceof Element ? e.target.closest<HTMLElement>('[data-dica]') : null);
+/**
+ * O que explicar no ponto tocado. Na luta o monstro cobre quase a cena toda, e por cima dele há textos que deixam o toque passar:
+ * vale o menor elemento com dica debaixo do dedo, sem sair da janela aberta.
+ */
+function comDica(e: PointerEvent): HTMLElement | null {
+  if (!(e.target instanceof Element)) return null;
+  const direto = e.target.closest<HTMLElement>('[data-dica]');
+  if (direto && !direto.classList.contains('alvo')) return direto;
+  const cena = e.target.closest('.luta');
+  if (!cena) return direto;
+  let menor = direto;
+  let area = Infinity;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-dica]')) {
+    if (el === direto || !(el.closest('.luta') ?? el.closest('.topo'))) continue;
+    const r = el.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue;
+    if (r.width * r.height < area) [menor, area] = [el, r.width * r.height];
+  }
+  return menor;
+}
 
 /** O ponto de interrogação do topo. No celular é o jeito de perguntar; no computador basta parar o mouse. */
 export function BotaoAjuda() {
@@ -51,19 +70,21 @@ export function Dicas() {
     };
     const entrar = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const alvo = comDica(e);
+      const achado = comDica(e);
+      // o mouse mora em cima do monstro: explicar ali a cada parada atrapalharia a luta
+      const alvo = achado?.classList.contains('alvo') ? null : achado;
       if (alvo === sobre) return;
       sair();
       sobre = alvo;
       if (alvo) relogio = window.setTimeout(() => alvo.isConnected && setAberta({ alvo, texto: alvo.dataset.dica ?? '' }), ESPERA_MS);
     };
-    document.addEventListener('pointerover', entrar);
+    document.addEventListener('pointermove', entrar, { passive: true });
     document.addEventListener('pointerdown', sair);
     document.addEventListener('wheel', sair, { passive: true });
     document.documentElement.addEventListener('pointerleave', sair);
     return () => {
       sair();
-      document.removeEventListener('pointerover', entrar);
+      document.removeEventListener('pointermove', entrar);
       document.removeEventListener('pointerdown', sair);
       document.removeEventListener('wheel', sair);
       document.documentElement.removeEventListener('pointerleave', sair);
@@ -80,9 +101,8 @@ export function Dicas() {
       e.preventDefault();
       e.stopPropagation();
       if (e.type !== 'pointerdown') return;
-      const alvo = comDica(e);
-      if (alvo) setAberta({ alvo, texto: alvo.dataset.dica ?? '' });
-      else desligar();
+      const alvo = comDica(e as PointerEvent);
+      setAberta(alvo && { alvo, texto: alvo.dataset.dica ?? '' });
     };
     const eventos = ['pointerdown', 'pointerup', 'mousedown', 'click'];
     for (const nome of eventos) document.addEventListener(nome, perguntar, true);
@@ -109,7 +129,7 @@ export function Dicas() {
     <>
       {ligada && !aberta && (
         <div className="ajuda-faixa" role="status">
-          Toque no que quer entender. A luta espera.
+          Toque no que quer entender. Para sair, toque no ? de novo.
         </div>
       )}
       {aberta && (
